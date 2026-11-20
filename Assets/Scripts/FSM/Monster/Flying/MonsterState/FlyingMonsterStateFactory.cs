@@ -39,9 +39,9 @@ namespace ProjectRE
             lost.AddTransition(new FlyingMonsterTransition(typeof(FlyingReturnState), () => lost.Finished));
             returning.AddTransition(new FlyingMonsterTransition(typeof(FlyingPatrolState), () => returning.Arrived));
             states[typeof(FlyingChaseState)].AddTransition(new FlyingMonsterTransition(typeof(FlyingLostTargetWaitState), () => !data.Target.HasValidTarget));
-            states[typeof(FlyingChaseState)].AddTransition(new FlyingMonsterTransition(typeof(AttackState), () => data.InAttackRange && UnityEngine.Time.time >= data.NextAttackTime));
-            states[typeof(AttackState)].AddTransition(new FlyingMonsterAnimationEndTransition(data, true));
-            states[typeof(HitState)].AddTransition(new FlyingMonsterAnimationEndTransition(data, false));
+            states[typeof(FlyingChaseState)].AddTransition(new FlyingMonsterTransition(typeof(AttackState), data.Attack.TryPrepareAttack));
+            states[typeof(AttackState)].AddTransition(new FlyingMonsterAttackEndTransition(data));
+            states[typeof(HitState)].AddTransition(new FlyingMonsterAnimationEndTransition(data));
         }
     }
 }

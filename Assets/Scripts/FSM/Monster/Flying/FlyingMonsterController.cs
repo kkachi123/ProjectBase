@@ -7,6 +7,7 @@ namespace ProjectRE
     public class FlyingMonsterController : FlyingAgentController
     {
         [SerializeField] private FlyingMonsterBehaviorDataSO _behaviorData;
+        [SerializeField] private FlyingMonsterAttackHandler _attackHandler = new();
         private FlyingMonsterAnimator _animator;
         private FlyingMonsterImpactHandler _impact;
         private FlyingMonsterTargetHandler _target;
@@ -26,12 +27,14 @@ namespace ProjectRE
         // 최초 복귀 위치와 FSM 연결.
         protected override void Start()
         {
+            _attackHandler.Initialize(transform, _flyingMotor, _movementHandler, _animator, _target);
             _states = new FlyingMonsterStateFactory().CreateStates(new FlyingMonsterStateData
             {
                 Owner = transform,
                 Home = transform.position,
                 Behavior = _behaviorData,
                 Target = _target,
+                Attack = _attackHandler,
                 Motor = _flyingMotor,
                 MovementHandler = _movementHandler,
                 MoveSpeed = _motorData.flyMoveSpeed,
@@ -86,6 +89,23 @@ namespace ProjectRE
             else _impact.Clear();
         }
 
+        // 공격 상태의 고정 물리 갱신.
+        protected override void FixedUpdate()
+        {
+            if (!Health.IsDead.Value && !_impact.HasPending && _currentState is FlyingMonsterAttackState attack)
+                attack.FixedExecute(Time.fixedDeltaTime);
+        }
+
+        public override void OnAnimationEvent(AnimEventType type, int intParameter = 0)
+        {
+            if (type == AnimEventType.End && _currentState is FlyingMonsterAttackState attack)
+            {
+                attack.OnAnimationEnd();
+                return;
+            }
+            base.OnAnimationEvent(type, intParameter);
+        }
+
         private void OnEnable()
         {
             if (!_started) return;
@@ -107,5 +127,11 @@ namespace ProjectRE
         }
 
         public override void OnDeathFinished() => Destroy(gameObject);
+
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
+            _attackHandler.Dispose();
+        }
     }
 }

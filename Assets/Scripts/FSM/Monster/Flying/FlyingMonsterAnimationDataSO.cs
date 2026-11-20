@@ -8,5 +8,6 @@ namespace ProjectRE
     {
         public string IsAttackBool = "IsAttack";
         public string AttackTypeInt = "AttackType";
+        public string AttackPhaseInt = "AttackPhase";
     }
 }

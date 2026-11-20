@@ -541,9 +541,10 @@ ScenePlayerManager가 실제 Player를 참조하는 InGame에서 사용자가 Pl
 ### Flying Eye 비행 FSM
 
 - 비행 Motor·이동 Handler를 재사용하고 최초 위치 주변 원형 순찰, XY 추적·상실 대기·복귀와 피격·사망 전이를 구성했다. Player 연결은 지상 Monster와 같은 ScenePlayerManager 우선·Player Manager 등록 흐름을 사용한다.
-- Attack Sub State Machine에서 AttackType 1의 Attack1 모션을 재생한다. 공격 거리·간격은 행동 SO로 설정하며 돌진·피해·다른 공격은 후속 작업이다.
+- Attack Sub State Machine에 Attack1 돌진·Attack2 단발 타격·Attack3 투사체를 연결하고, 공격 거리·간격과 동작을 비행 전용 공격 SO로 분리했다. 후보 공격은 거리 조건에 따라 선택하고, 각 개체가 실행 SO를 복제한다.
 - 피격 시 이전 State 이동을 정리한 뒤 대기 중인 넉백을 적용하고, 사망 시 이동을 정지한다. 비행 Motor의 좌우 전환은 기존 Scale 크기를 유지한다.
 - Flying 공용 Prefab·Animator와 Flying Eye Variant·Override·SO를 연결했다. Unity 컴파일과 Prefab 참조·Clip Event 구성을 확인했다. Play에서 순찰 대기·XY 추적·Attack1 모션 반복을 관찰했고, 피격 넉백과 사망 모션 후 제거는 사용자 확인을 받았다. 별도 Play에서 `eval`로 Player 위치를 이동하여 상실 대기 → 복귀와 복귀 중 재인식 → 추적을 확인했다. 공격 간격·중단과 전체 회귀는 확인이 필요하다.
+- 공격 1차 Play에서 세 공격 선택과 각 피해량 적용을 관찰하고, 두 Flying Eye의 SO 복제본이 서로 다른 것을 확인했다. 이후 단발 피해 중복 방지·비활성 대상의 충돌 복구 조건을 수정했으며 해당 최종 변경은 재컴파일·Play 확인이 남았다. 벽·공격 중단·투사체 독립 수명·기존 Agent 회귀도 미검증이다.
 
 ## 6. 보류 및 예정 사항
 

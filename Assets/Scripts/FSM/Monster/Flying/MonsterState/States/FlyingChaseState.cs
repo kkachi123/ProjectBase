@@ -1,5 +1,7 @@
 namespace ProjectRE
 {
+    using UnityEngine;
+
     public class FlyingChaseState : AgentStateBase
     {
         private readonly FlyingMonsterStateData _data;
@@ -7,10 +9,12 @@ namespace ProjectRE
         protected override void OnEnter() { }
         protected override void OnExecute(float deltaTime)
         {
-            if (_data.InAttackRange)
+            Vector2 delta = (Vector2)_data.Target.Root.position - (Vector2)_data.Owner.position;
+            float stopDistance = _data.Attack.ClosestAttackDistance;
+            if (delta.magnitude <= stopDistance)
                 _data.MovementHandler.Stop();
             else
-                _data.MoveTowards(_data.Target.Root.position, deltaTime);
+                _data.MoveTowards((Vector2)_data.Target.Root.position - delta.normalized * stopDistance, deltaTime);
         }
         protected override void OnExit() => _data.MovementHandler.Stop();
     }
