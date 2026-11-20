@@ -9,11 +9,9 @@ namespace ProjectRE
         public Vector2 Home { get; set; }
         public FlyingMonsterBehaviorDataSO Behavior { get; set; }
         public FlyingMonsterTargetHandler Target { get; set; }
+        public FlyingMonsterAttackHandler Attack { get; set; }
         public float MoveSpeed { get; set; }
-        public float NextAttackTime { get; set; }
         public FlyingMonsterAnimator FlyingAnimator => (FlyingMonsterAnimator)Animator;
-        public bool InAttackRange => Target.HasValidTarget &&
-            ((Vector2)Target.Root.position - (Vector2)Owner.position).sqrMagnitude <= Behavior.AttackDistance * Behavior.AttackDistance;
 
         // 목적지까지 마지막 이동 속도 제한.
         public void MoveTowards(Vector2 destination, float deltaTime)

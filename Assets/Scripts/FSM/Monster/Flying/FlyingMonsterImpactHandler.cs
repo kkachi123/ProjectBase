@@ -9,6 +9,7 @@ namespace ProjectRE
         private float _force;
         private Vector2 _direction;
         private bool _pending;
+        public bool HasPending => _pending;
 
         public void Initialize(FlyingMotor2D motor, float force)
         {

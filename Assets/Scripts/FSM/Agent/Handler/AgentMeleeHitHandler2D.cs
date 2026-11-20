@@ -22,15 +22,7 @@ public class AgentMeleeHitHandler2D : MonoBehaviour
         Collider2D[] hitTargets = Physics2D.OverlapBoxAll(center, size, 0f, _targetLayer);
         foreach (Collider2D target in hitTargets)
         {
-            if (target.TryGetComponent(out IDamageable damageable))
-            {
-                damageable.TakeDamage(data.damage);
-            }
-            if(target.TryGetComponent(out IKnockbackListener knockbackListener))
-            {
-                Vector2 knockbackDir = (target.transform.position - transform.position).normalized;
-                knockbackListener.HandleKnockback(knockbackDir);
-            }
+            AgentAttackHitUtility2D.Apply(target, data.damage, transform.position);
         }
     }
     /// <summary>실행 선택과 무관한 Gizmo 표시 데이터 설정.</summary>

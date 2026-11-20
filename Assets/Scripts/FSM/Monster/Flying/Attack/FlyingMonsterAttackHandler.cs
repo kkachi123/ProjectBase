@@ -1,0 +1,99 @@
+namespace ProjectRE
+{
+    using System;
+    using System.Collections.Generic;
+    using UnityEngine;
+
+    /// <summary>비행 공격 선택·간격·개체별 실행 수명.</summary>
+    [Serializable]
+    public class FlyingMonsterAttackHandler
+    {
+        [Serializable]
+        public struct AttackDefinition
+        {
+            public int AnimatorAttackType;
+            public FlyingMonsterAttackSO Attack;
+        }
+
+        [SerializeField] private AttackDefinition[] _attackDefinitions = Array.Empty<AttackDefinition>();
+        [SerializeField] private LayerMask _targetMask;
+        [SerializeField] private LayerMask _obstacleMask;
+        [SerializeField] private AttackRangeIndicator2D _indicator;
+        private readonly List<FlyingMonsterAttackSO> _attacks = new();
+        private readonly List<FlyingMonsterAttackSO> _eligible = new();
+        private FlyingMonsterAttackContext _context;
+        private FlyingMonsterTargetHandler _target;
+        private FlyingMonsterAttackSO _pending;
+        private FlyingMonsterAttackSO _active;
+        private float _nextAttackTime;
+        public bool Completed => _active.Completed;
+        public float ClosestAttackDistance { get; private set; }
+
+        // 원본 SO를 개체별 실행 복제본으로 연결.
+        public void Initialize(Transform owner, FlyingMotor2D motor, FlyingMovementHandler2D movement,
+            FlyingMonsterAnimator animator, FlyingMonsterTargetHandler target)
+        {
+            _target = target;
+            _context = new FlyingMonsterAttackContext(owner, motor, movement, animator, _indicator, _targetMask, _obstacleMask);
+            ClosestAttackDistance = float.PositiveInfinity;
+            foreach (var definition in _attackDefinitions)
+            {
+                var attack = UnityEngine.Object.Instantiate(definition.Attack);
+                attack.name = definition.Attack.name + " (Runtime)";
+                attack.hideFlags = HideFlags.DontSave;
+                attack.Initialize(_context, definition.AnimatorAttackType);
+                _attacks.Add(attack);
+                ClosestAttackDistance = Mathf.Min(ClosestAttackDistance, attack.AttackDistance);
+            }
+        }
+
+        // 거리·간격에 맞는 전략 중 하나 선택.
+        public bool TryPrepareAttack()
+        {
+            if (!_target.HasValidTarget || Time.time < _nextAttackTime) return false;
+            float distance = Vector2.Distance(_context.Owner.position, _target.Root.position);
+            _eligible.Clear();
+            foreach (var attack in _attacks)
+                if (distance <= attack.AttackDistance) _eligible.Add(attack);
+            if (_eligible.Count == 0) return false;
+            _pending = _eligible[UnityEngine.Random.Range(0, _eligible.Count)];
+            return true;
+        }
+
+        public void BeginAttack()
+        {
+            _active = _pending;
+            _pending = null;
+            _context.Target = _target.BodyCollider;
+            Vector2 direction = ((Vector2)_target.Root.position - (Vector2)_context.Owner.position).normalized;
+            if (direction == Vector2.zero) direction = _context.Owner.localScale.x >= 0 ? Vector2.right : Vector2.left;
+            _active.Begin(direction);
+        }
+
+        public void Execute(float deltaTime) => _active.Execute(deltaTime);
+        public void FixedExecute(float deltaTime) => _active.FixedExecute(deltaTime);
+        public void OnFrame(int parameter) => _active.OnFrame(parameter);
+
+        // 정상 종료 시 다음 요청 가능 시각 기록.
+        public void OnAnimationEnd()
+        {
+            _active.OnAnimationEnd();
+            if (_active.Completed) _nextAttackTime = Time.time + _active.AttackInterval;
+        }
+
+        public void EndAttack()
+        {
+            _active.End();
+            _active = null;
+        }
+
+        public void Dispose()
+        {
+            foreach (var attack in _attacks) UnityEngine.Object.Destroy(attack);
+            _attacks.Clear();
+            _eligible.Clear();
+            _active = null;
+            _pending = null;
+        }
+    }
+}

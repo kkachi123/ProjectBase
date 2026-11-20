@@ -9,6 +9,7 @@ namespace ProjectRE
         private Health _health;
         private Collider2D _collider;
         public Transform Root { get; private set; }
+        public Collider2D BodyCollider => _collider;
         public bool HasValidTarget => Root != null;
 
         public FlyingMonsterTargetHandler(PlayerDetector detector) => _detector = detector;

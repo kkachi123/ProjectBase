@@ -11,7 +11,5 @@ namespace ProjectRE
         public float PatrolWaitMax = 2f;
         public float LostTargetWait = 1.5f;
         public float ArrivalDistance = 0.15f;
-        public float AttackDistance = 1f;
-        public float AttackInterval = 1.5f;
     }
 }
