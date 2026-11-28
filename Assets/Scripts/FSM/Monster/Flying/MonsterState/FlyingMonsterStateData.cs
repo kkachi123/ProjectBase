@@ -14,13 +14,15 @@ namespace ProjectRE
         public FlyingMonsterAnimator FlyingAnimator => (FlyingMonsterAnimator)Animator;
 
         // 목적지까지 마지막 이동 속도 제한.
-        public void MoveTowards(Vector2 destination, float deltaTime)
+        public void MoveTowards(Vector2 destination, float deltaTime) => MoveTowards(destination, deltaTime, MoveSpeed);
+
+        public void MoveTowards(Vector2 destination, float deltaTime, float speed)
         {
             Vector2 delta = destination - (Vector2)Owner.position;
             float distance = delta.magnitude;
-            float maxDistance = MoveSpeed * deltaTime;
+            float maxDistance = speed * deltaTime;
             MovementHandler.HandleMove(distance > 0f && maxDistance > 0f
-                ? delta / distance * Mathf.Min(1f, distance / maxDistance) : Vector2.zero);
+                ? delta / distance * Mathf.Min(1f, distance / maxDistance) : Vector2.zero, speed);
         }
     }
 }

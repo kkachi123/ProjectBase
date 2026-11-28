@@ -17,6 +17,8 @@ namespace ProjectRE
         // 대각선 속도를 제한한 XY 이동.
         public void HandleMove(Vector2 movement) => _motor.Move2D(Vector2.ClampMagnitude(movement, 1f), _data.flyMoveSpeed);
 
+        public void HandleMove(Vector2 movement, float speed) => _motor.Move2D(Vector2.ClampMagnitude(movement, 1f), speed);
+
         public void Stop() => _motor.Stop();
     }
 }

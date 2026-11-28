@@ -11,5 +11,9 @@ namespace ProjectRE
         public float PatrolWaitMax = 2f;
         public float LostTargetWait = 1.5f;
         public float ArrivalDistance = 0.15f;
+        public float ChaseSpeed = 4.5f;
+        public float RetreatSpeed = 6f;
+        public float RetreatDistance = 2f;
+        public float RetreatMaxTime = 1f;
     }
 }

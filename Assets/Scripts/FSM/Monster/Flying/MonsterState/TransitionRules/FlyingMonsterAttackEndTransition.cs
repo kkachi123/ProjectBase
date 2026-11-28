@@ -11,7 +11,13 @@ namespace ProjectRE
         public bool ShouldTransition(float deltaTime)
         {
             if (!_data.Attack.Completed) return false;
-            NextStateType = _data.Target.HasValidTarget ? typeof(FlyingChaseState) : typeof(FlyingLostTargetWaitState);
+            if (!_data.Target.HasValidTarget)
+            {
+                if (_data.Attack.RetreatAfterAttack) _data.Attack.StartCooldown();
+                NextStateType = typeof(FlyingLostTargetWaitState);
+            }
+            else
+                NextStateType = _data.Attack.RetreatAfterAttack ? typeof(FlyingRetreatState) : typeof(FlyingChaseState);
             return true;
         }
     }

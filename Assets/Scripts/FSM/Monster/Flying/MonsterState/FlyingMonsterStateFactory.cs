@@ -11,6 +11,7 @@ namespace ProjectRE
             states.Add(typeof(FlyingPatrolWaitState), new FlyingPatrolWaitState(data));
             states.Add(typeof(FlyingPatrolState), new FlyingPatrolState(data));
             states.Add(typeof(FlyingChaseState), new FlyingChaseState(data));
+            states.Add(typeof(FlyingRetreatState), new FlyingRetreatState(data));
             states.Add(typeof(FlyingLostTargetWaitState), new FlyingLostTargetWaitState(data));
             states.Add(typeof(FlyingReturnState), new FlyingReturnState(data));
             states.Add(typeof(AttackState), new FlyingMonsterAttackState(data));
@@ -40,6 +41,9 @@ namespace ProjectRE
             returning.AddTransition(new FlyingMonsterTransition(typeof(FlyingPatrolState), () => returning.Arrived));
             states[typeof(FlyingChaseState)].AddTransition(new FlyingMonsterTransition(typeof(FlyingLostTargetWaitState), () => !data.Target.HasValidTarget));
             states[typeof(FlyingChaseState)].AddTransition(new FlyingMonsterTransition(typeof(AttackState), data.Attack.TryPrepareAttack));
+            var retreat = (FlyingRetreatState)states[typeof(FlyingRetreatState)];
+            retreat.AddTransition(new FlyingMonsterTransition(typeof(FlyingLostTargetWaitState), () => !data.Target.HasValidTarget));
+            retreat.AddTransition(new FlyingMonsterTransition(typeof(FlyingChaseState), () => retreat.Finished));
             states[typeof(AttackState)].AddTransition(new FlyingMonsterAttackEndTransition(data));
             states[typeof(HitState)].AddTransition(new FlyingMonsterAnimationEndTransition(data));
         }
