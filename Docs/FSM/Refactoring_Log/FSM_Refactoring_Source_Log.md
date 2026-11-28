@@ -474,6 +474,13 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 공중 행동과 Animator 설계가 확정되지 않아 Animator와 Animation Event는 연결하지 않았다. Clip 시각 확인과 실제 공중 동작 검증은 남아 있다.
 - Monster 스크립트는 `Assets/Scripts/FSM/Monster/` 아래 지상 `Grounded/`, 공중 `Flying/`으로 분류했다. 이전 `NPC/AIMonstor/` 스크립트는 지상 폴더로 옮겼다. 사용하지 않는 기존 Behavior Action 2개와 해당 폴더는 제거했다.
 
+### 4.14 Demon Slime 모션 에셋 준비
+
+- 보스 에셋은 `Assets/Prefabs/Boss/DemonSlime/`, 전용 스크립트 폴더는 `Assets/Scripts/FSM/Boss/DemonSlime/`에 구성했다.
+- 원본 시트의 288×160 셀을 개별 PNG와 대조하고, 작업용 복사본에 60개 프레임과 공통 바닥 피벗을 설정했다. 원본 Aseprite 속도인 10 FPS로 Idle·Move·Cleave·Hit·Death Clip을 제작했다.
+- Unity에서 전체 프레임 참조·순서, 원본 해상도, 피벗, Clip 길이·반복 설정과 Console 오류 0건을 확인했다. 전투 동작과 Clip Event는 FSM 설계 후 연결한다.
+- 일반 피격에는 피해와 피격 표현을 적용하며 패턴을 유지한다. 경직 조건을 충족할 때만 패턴을 중단하며, 치명 피해는 사망으로 전환한다. 구체적인 경직 조건은 전투 설계에서 결정한다.
+
 ## 5. 검증 상태
 
 아래 이전 단계의 완료 기록은 당시 검증 이력이다. 최신 Skeleton Play 확인은 4.12절 범위이며 전체 Monster·Player 회귀는 남아 있다.
