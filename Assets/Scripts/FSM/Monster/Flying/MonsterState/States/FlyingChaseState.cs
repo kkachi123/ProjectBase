@@ -14,7 +14,7 @@ namespace ProjectRE
             if (delta.magnitude <= stopDistance)
                 _data.MovementHandler.Stop();
             else
-                _data.MoveTowards((Vector2)_data.Target.Root.position - delta.normalized * stopDistance, deltaTime);
+                _data.MoveTowards((Vector2)_data.Target.Root.position - delta.normalized * stopDistance, deltaTime, _data.Behavior.ChaseSpeed);
         }
         protected override void OnExit() => _data.MovementHandler.Stop();
     }

@@ -89,11 +89,12 @@ namespace ProjectRE
             else _impact.Clear();
         }
 
-        // 공격 상태의 고정 물리 갱신.
+        // 공격·후퇴 상태의 고정 물리 갱신.
         protected override void FixedUpdate()
         {
-            if (!Health.IsDead.Value && !_impact.HasPending && _currentState is FlyingMonsterAttackState attack)
-                attack.FixedExecute(Time.fixedDeltaTime);
+            if (Health.IsDead.Value || _impact.HasPending) return;
+            if (_currentState is FlyingMonsterAttackState attack) attack.FixedExecute(Time.fixedDeltaTime);
+            else if (_currentState is FlyingRetreatState retreat) retreat.FixedExecute(Time.fixedDeltaTime);
         }
 
         public override void OnAnimationEvent(AnimEventType type, int intParameter = 0)

@@ -13,6 +13,7 @@ namespace ProjectRE
         {
             public int AnimatorAttackType;
             public FlyingMonsterAttackSO Attack;
+            public bool RetreatAfterAttack;
         }
 
         [SerializeField] private AttackDefinition[] _attackDefinitions = Array.Empty<AttackDefinition>();
@@ -21,12 +22,15 @@ namespace ProjectRE
         [SerializeField] private AttackRangeIndicator2D _indicator;
         private readonly List<FlyingMonsterAttackSO> _attacks = new();
         private readonly List<FlyingMonsterAttackSO> _eligible = new();
+        private readonly HashSet<FlyingMonsterAttackSO> _retreatAttacks = new();
         private FlyingMonsterAttackContext _context;
         private FlyingMonsterTargetHandler _target;
         private FlyingMonsterAttackSO _pending;
         private FlyingMonsterAttackSO _active;
         private float _nextAttackTime;
+        private float _completedInterval;
         public bool Completed => _active.Completed;
+        public bool RetreatAfterAttack => _retreatAttacks.Contains(_active);
         public float ClosestAttackDistance { get; private set; }
 
         // 원본 SO를 개체별 실행 복제본으로 연결.
@@ -43,6 +47,7 @@ namespace ProjectRE
                 attack.hideFlags = HideFlags.DontSave;
                 attack.Initialize(_context, definition.AnimatorAttackType);
                 _attacks.Add(attack);
+                if (definition.RetreatAfterAttack) _retreatAttacks.Add(attack);
                 ClosestAttackDistance = Mathf.Min(ClosestAttackDistance, attack.AttackDistance);
             }
         }
@@ -74,12 +79,18 @@ namespace ProjectRE
         public void FixedExecute(float deltaTime) => _active.FixedExecute(deltaTime);
         public void OnFrame(int parameter) => _active.OnFrame(parameter);
 
-        // 정상 종료 시 다음 요청 가능 시각 기록.
+        // 종료된 공격의 간격을 보관하고 후퇴가 없으면 즉시 적용.
         public void OnAnimationEnd()
         {
             _active.OnAnimationEnd();
-            if (_active.Completed) _nextAttackTime = Time.time + _active.AttackInterval;
+            if (!_active.Completed) return;
+            _completedInterval = _active.AttackInterval;
+            if (!RetreatAfterAttack) StartCooldown();
         }
+
+        public void StartCooldown() => _nextAttackTime = Time.time + _completedInterval;
+
+        public float WallDistance(Vector2 direction, float distance) => _context.WallDistance(direction, distance);
 
         public void EndAttack()
         {
@@ -92,6 +103,7 @@ namespace ProjectRE
             foreach (var attack in _attacks) UnityEngine.Object.Destroy(attack);
             _attacks.Clear();
             _eligible.Clear();
+            _retreatAttacks.Clear();
             _active = null;
             _pending = null;
         }
