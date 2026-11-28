@@ -2,7 +2,7 @@
 
 Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 다음 작업을 정리한다. 작업 방법은 Guide를, 상세 변경·검증 이력은 [리팩토링 로그](Refactoring_Log/FSM_Refactoring_Source_Log.md)를 기준으로 한다.
 
-> 기준: 2026-11-08 소스·에셋 확인과 기존 검증 기록. 실제 작업 전에는 현재 코드와 에셋을 다시 확인한다.
+> 기준: 2026-11-28 Flying Eye 공격 검증과 기존 검증 기록. 실제 작업 전에는 현재 코드와 에셋을 다시 확인한다.
 
 ## 현재 상태
 
@@ -11,7 +11,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 | 기존 FSM | 진행 중 | 공용 State·Transition·Factory와 Player·지상 Monster 구성이 있음. 현재 연결과 기존 검증 이력을 대조한다. |
 | Player | 구현 완료/검증 필요 | Grounded·Jump·Fall·Dash·Attack·Hit·Death 구성. 이동·공격·중단·복귀를 현재 에셋 기준으로 회귀 검증한다. |
 | 지상 Monster | 구현 완료/검증 필요 | 공용 판단 FSM과 Goblin·Skeleton Variant가 있음. 두 몬스터의 전체 행동·범위·밸런스를 확인한다. |
-| Flying Monster | 진행 중 | Flying Eye의 행동 FSM과 세 공격을 1차 구현했다. 공격 중단·벽·투사체·회귀 검증이 남았다. |
+| Flying Monster | 구현 완료/검증 필요 | Flying Eye의 행동 FSM과 세 공격을 구현하고 핵심 충돌·중단을 확인했다. 추가 경계 조건과 전체 Agent 회귀가 남았다. |
 | Boss 1종 | 미시작 | 보스 FSM 조사 자료가 있음. 대상·패턴·전이·중단·사망 요구사항을 정하고 제작한다. |
 | 통합 마무리 | 미시작 | 공용 코드 영향, Agent 간 회귀와 문서·설정 연결을 확인한다. |
 
@@ -56,7 +56,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 
 완료 기준: 두 Variant의 정상·상실·중단·사망 흐름과 개체별 공격 실행을 Play에서 확인한다.
 
-### 4. Flying Monster 제작 — 진행 중
+### 4. Flying Monster 제작 — 구현 완료/검증 필요
 
 목표: 공중 이동과 요구된 공격을 수행하는 Flying Monster를 제작한다.
 
@@ -66,8 +66,13 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 - [x] Play에서 순찰 대기·XY 추적·Attack1 모션 반복과 상실 대기 전환을 관찰했다. 피격 넉백과 사망 모션 후 제거는 사용자 확인을 받았다.
 - [x] Play에서 Player 위치를 이동하며 대상 상실 대기 → 복귀와 복귀 중 재인식 → 추적 전이를 확인했다.
 - [x] 돌진·단발 타격·투사체 공격을 SO 전략으로 1차 구현했다. Play에서 세 공격의 선택과 피해 적용, 두 개체의 SO 복제본 독립성을 확인했다.
-- [ ] 공격 중 피격·사망·비활성화 정리, 벽 충돌·투사체 소멸·발사 후 소유자 사망과 공격 범위 표시를 검증한다.
-- [ ] 공중 이동·공격·벽·중단·복귀를 검증하고 Player·지상 Monster 회귀를 확인한다.
+- [x] 최종 공격 코드의 컴파일과 세 공격 선택·피해, 공격 간격·근접 거리 접근을 확인했다.
+- [x] Attack1의 첫 타격·벽·최대 거리 종료와 Attack2의 벽 접촉 후 타격 Event·모션 진행을 확인했다.
+- [x] 투사체의 대상·벽 충돌과 수명 종료, 발사 후 소유자 사망, 공격 중 피격·돌진 중 사망/비활성화 정리를 확인했다.
+- [x] Attack2 표시의 중심·크기·대각선 방향과 판정을 비교하고, 두 Flying Eye의 공격 SO 독립 및 제거 시 복제본 정리를 확인했다.
+- [x] 공용 피해 전달 변경 후 Player가 Goblin·Skeleton을 타격하고 두 Monster가 Player를 공격하는 것을 확인했다.
+- [ ] 공격별 다양한 중단 시점과 대각선 돌진·투사체의 표시 및 판정 경계를 추가로 확인한다.
+- [ ] Player의 콤보·공중 공격·Dash와 지상 Monster의 전체 행동·넉백을 회귀 확인한다.
 
 완료 기준: 확정된 행동과 공격이 Prefab에서 동작하고 정상·중단 흐름을 Play에서 확인한다.
 
