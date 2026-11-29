@@ -480,6 +480,8 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 원본 시트의 288×160 셀을 개별 PNG와 대조하고, 작업용 복사본에 60개 프레임과 공통 바닥 피벗을 설정했다. 원본 Aseprite 속도인 10 FPS로 Idle·Move·Cleave·Hit·Death Clip을 제작했다.
 - Unity에서 전체 프레임 참조·순서, 원본 해상도, 피벗, Clip 길이·반복 설정과 Console 오류 0건을 확인했다. 전투 동작과 Clip Event는 FSM 설계 후 연결한다.
 - 일반 피격에는 피해와 피격 표현을 적용하며 패턴을 유지한다. 경직 조건을 충족할 때만 패턴을 중단하며, 치명 피해는 사망으로 전환한다. 구체적인 경직 조건은 전투 설계에서 결정한다.
+- 보스 원본을 `Assets/@tempAssets/@Boss/demon_slime.aseprite`로 교체했다. 기존 Clip 5개를 가져온 프레임과 타이밍으로 갱신하고 BigAttack·JumpAttack·Howling Clip을 추가했다. 8개 Clip이 같은 Aseprite의 Sprite를 참조하며, Clip은 Unity에서 편집할 수 있다.
+- Unity 미리보기에서 Idle → Move → Cleave → BigAttack → JumpAttack → Howling → Hit → Death 순으로 재생한 뒤 사망 마지막 프레임에 머무는 것을 확인했다. 참조가 없어진 이전 원본 폴더와 작업용 PNG 시트를 제거했다.
 
 ## 5. 검증 상태
 
