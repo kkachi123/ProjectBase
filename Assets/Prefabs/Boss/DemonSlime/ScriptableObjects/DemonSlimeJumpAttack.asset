@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2669776f2d890ee47979628c7e86a1d7, type: 3}
+  m_Name: DemonSlimeJumpAttack
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.DemonSlimeJumpAttackSO
+  _maxDistance: 6
+  _recoveryDuration: 0.5
+  _hit:
+    damage: 3
+    offset: {x: 0, y: 1.6}
+    size: {x: 6.4, y: 3.2}
+    usedStamina: 0
+  _jumpImpulse: 4
+  _travelSpeed: 5.5
+  _maxTravelDistance: 4.5
+  _landingTimeout: 1.2
