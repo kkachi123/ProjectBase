@@ -483,6 +483,19 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 보스 원본을 `Assets/@tempAssets/@Boss/demon_slime.aseprite`로 교체했다. 기존 Clip 5개를 가져온 프레임과 타이밍으로 갱신하고 BigAttack·JumpAttack·Howling Clip을 추가했다. 8개 Clip이 같은 Aseprite의 Sprite를 참조하며, Clip은 Unity에서 편집할 수 있다.
 - Unity 미리보기에서 Idle → Move → Cleave → BigAttack → JumpAttack → Howling → Hit → Death 순으로 재생한 뒤 사망 마지막 프레임에 머무는 것을 확인했다. 참조가 없어진 이전 원본 폴더와 작업용 PNG 시트를 제거했다.
 
+### 4.15 보스 구현 전 FSM 미사용 코드 정리
+
+| 영역 | 정리 내용과 근거 |
+| --- | --- |
+| 기존 클래스 | `StateMachine<T>`·`IState`, `Calculators`, `FieldOfView2D`, `JumpFloorDetector`는 외부 코드 참조와 에셋 의존성이 없어 4개 스크립트와 메타를 제거했다. |
+| 상태·전이 | 공개 조회용 `MonsterController.CurrentStateType`·`GroundedAgentController.IsGrounded`, 미호출 `AttackEndTransition`·`GetHitEndTransition` 생성자, 기반과 같은 `DeathState.OnExit()`를 제거했다. |
+| 이동·공격 | 지상 이동 Handler의 넉백 전달과 미호출 전체 정지 계약, 비행 이동의 기본 속도 오버로드와 읽히지 않는 Factory Motor·공격 Context 마스크 필드를 제거했다. 지상 넉백은 ImpactHandler가, 비행 장애물 판정은 기존 필터가 처리한다. |
+| Player 입력·데이터 | 읽히지 않는 `IsJumpHeld`와 취소 구독, 구독처에서 사용하지 않는 상호작용 인터페이스, 미사용 `maxComboCount`와 Stats 에셋 4개의 해당 값을 제거했다. 콤보 진행은 Animator 전이로 관리한다. |
+
+- 최초 FSM 스크립트 116개를 대상으로 런타임·에디터 C# 심볼, Unity 직렬화와 Animation Event를 대조했다. Combat Editor가 사용하는 공개 공격 설정 조회와 `attackDatas`는 유지했다.
+- Unity 컴파일 오류 0건, Player·Monster·Boss Prefab 9개의 Missing Script 0건을 확인했다. InGame Play에서 Player 점프·낙하·착지와 지상·공중 단발 공격 후 복귀, Flying Eye의 공격 후 추적 및 이동을 확인했다. InGame 직접 실행에서 기존 `InGameUI.Awake()` 오류가 재현됐다. 몬스터 전체 패턴과 Player 콤보 회귀는 기존 검증 항목에 남긴다.
+- 2026-11-30 Title의 Start 버튼으로 InGameChunk를 열어 맵 생성, Player Variant 등록 및 HUD 초기화, 가상 키 입력으로 이동·점프·지상 단발 공격·대시를 확인했다. Player를 출구에 옮겨 실제 Goal 발동, 클리어 대화, 맵·Player 정리, Title 복귀와 재시작을 확인했다. 검증 구간 Console 오류 0건.
+
 ## 5. 검증 상태
 
 아래 이전 단계의 완료 기록은 당시 검증 이력이다. 최신 Skeleton Play 확인은 4.12절 범위이며 전체 Monster·Player 회귀는 남아 있다.

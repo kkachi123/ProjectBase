@@ -35,7 +35,6 @@ namespace ProjectRE
                 Behavior = _behaviorData,
                 Target = _target,
                 Attack = _attackHandler,
-                Motor = _flyingMotor,
                 MovementHandler = _movementHandler,
                 MoveSpeed = _motorData.flyMoveSpeed,
                 Animator = _animator,

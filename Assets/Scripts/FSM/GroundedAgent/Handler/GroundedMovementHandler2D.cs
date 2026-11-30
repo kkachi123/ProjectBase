@@ -2,7 +2,7 @@
 {
 using UnityEngine;
 /// <summary>
-/// 지상 이동·공중 수평 제어·점프·넉백 실행.
+/// 지상 이동·공중 수평 제어·점프 실행.
 /// </summary>
 public class GroundedMovementHandler2D : IAgentMovementStop
 {
@@ -30,13 +30,6 @@ public class GroundedMovementHandler2D : IAgentMovementStop
     public void HandleJump()
     {
         _motor.Jump(_data.jumpForce);
-    }
-
-    /// <summary>상향 보정이 포함된 넉백 힘 적용.</summary>
-    public void HandleKnockback(Vector2 direction)
-    {
-        Vector2 finalForce = (direction + Vector2.up * 0.5f).normalized;
-        _motor.Knockback(finalForce, _data.knockbackForce);
     }
 
     // 수직 속도·중력 유지 후 수평 이동만 정지.

@@ -6,17 +6,13 @@ namespace ProjectRE
     public class FlyingMovementHandler2D : IAgentMovementStop
     {
         private readonly FlyingMotor2D _motor;
-        private readonly FlyingMotorData _data;
 
-        public FlyingMovementHandler2D(FlyingMotor2D motor, FlyingMotorData data)
+        public FlyingMovementHandler2D(FlyingMotor2D motor)
         {
             _motor = motor;
-            _data = data;
         }
 
         // 대각선 속도를 제한한 XY 이동.
-        public void HandleMove(Vector2 movement) => _motor.Move2D(Vector2.ClampMagnitude(movement, 1f), _data.flyMoveSpeed);
-
         public void HandleMove(Vector2 movement, float speed) => _motor.Move2D(Vector2.ClampMagnitude(movement, 1f), speed);
 
         public void Stop() => _motor.Stop();

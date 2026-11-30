@@ -18,9 +18,6 @@
             _rb.linearVelocity = new Vector2(0f, _rb.linearVelocity.y);
         }
 
-        // 전체 이동 속도 정지.
-        public void Stop() => _rb.linearVelocity = Vector2.zero;
-
         public void Move(Vector2 horizontalInput, float moveSpeed)
         {
             Turn(horizontalInput);

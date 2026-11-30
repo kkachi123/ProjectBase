@@ -1,6 +1,5 @@
 namespace ProjectRE
 {
-    using System;
     using UnityEngine;
 
     [RequireComponent(typeof(MonsterAnimator), typeof(AgentMeleeHitHandler2D))]
@@ -14,7 +13,6 @@ namespace ProjectRE
         [SerializeField] private MonsterBehaviorDataSO _behaviorData;
         [SerializeField] private MonsterAttackHandler _attackHandler = new();
         public MonsterAttackHandler AttackHandler => _attackHandler;
-        public Type CurrentStateType => _currentState?.GetType();
 
         private MonsterAnimator _monsterAnimator;
         private GroundedMotor2D _motor;

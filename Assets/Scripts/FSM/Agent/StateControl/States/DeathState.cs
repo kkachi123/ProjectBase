@@ -21,6 +21,5 @@ public class DeathState : AgentStateBase
     {
         return;
     }
-    protected override void OnExit() { }
 }
 }
