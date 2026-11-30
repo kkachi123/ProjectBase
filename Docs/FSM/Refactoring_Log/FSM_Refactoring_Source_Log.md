@@ -506,6 +506,13 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 전투 Prefab의 Visual을 미리보기와 같은 1배로 복원했다. 몸통 Collider·접지 폭·두 공격의 타격 범위를 원래 외형에 맞췄다.
 - 전투 Animator의 Cleave·JumpAttack 세부 모션을 `Attack` 서브 상태 머신에 모았다. 미리보기와 전투가 Hit·Death 원본 Clip을 공유하도록 이벤트를 옮기고 중복 Clip 2개를 제거했다. 1배 크기의 InGame Play에서 JumpAttack 착지·Idle 복귀, Cleave 회복 중 경직, 공중 사망과 보스 제거를 다시 확인했다. 미리보기의 Hit·Death 순차 재생도 확인했다.
 
+### 4.17 공격 Stats의 구형 경로와 미사용 Inspector 참조 정리
+
+- `AgentStatData.attackDatas`, Combat Editor의 Stats 조회·저장 분기 및 그 분기에서만 쓰던 `AgentController.StatData`를 제거했다. Stats SO 5개에서 빈 배열을 지웠다. `AttackData` 구조체와 Player·지상 Monster의 전략 SO 편집 경로는 유지한다.
+- Player와 기본 지상 Monster에서 `Awake`가 항상 자체 컴포넌트로 덮어쓰던 Inspector 참조 6개를 제거했다. Player Animator·타격·충격 참조는 초기화 지역 변수로 정리했다. 컴포넌트와 런타임 초기화는 보존했다.
+- 런타임·Editor C# 심볼과 Prefab·SO·Animation Event를 대조했다. Unity 컴파일 오류 0건, Prefab 9개의 Missing Script 0건, Combat Editor의 Player 전략 4개와 Goblin·Skeleton 전략 각 2개 조회 및 메모리 복제본 저장을 확인했다.
+- InGame Play에서 가상 키보드로 Player 이동·점프·공중 공격·착지·5유닛 대시 후 복귀를 확인했다. Goblin·Skeleton의 실제 Prefab을 Play에서 배치해 Player 지상 공격의 피해와 Monster 피격·반격을 확인했다. Player는 두 몬스터에게 각각 피해 2와 넉백을 받고 지상 상태로 돌아왔다. Flying Eye 투사체와 데몬 슬라임 Cleave의 피해 2도 확인했다. 기존 `InGameUI.Awake()` 오류 1건을 제외한 추가 오류는 없었다.
+
 ## 5. 검증 상태
 
 아래 이전 단계의 완료 기록은 당시 검증 이력이다. 데몬 슬라임의 최신 검증은 4.16절에 기록한다. 전체 Monster·Player 회귀는 남아 있다.

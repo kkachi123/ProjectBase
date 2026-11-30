@@ -11,11 +11,8 @@
     public class PlayerController : GroundedAgentController
     {
 
-        [SerializeField] private PlayerAnimator _playerAnimator;
-        [SerializeField] private AgentImpactHandler _impactHandler;
         [SerializeField] private PlayerMotorData _motorData;
         [SerializeField] private PlayerAttackHandler _attackHandler = new();
-        [SerializeField] private AgentMeleeHitHandler2D _combatHandler;
         public PlayerAttackHandler AttackHandler => _attackHandler;
         protected override GroundedMotorData MovementData => _motorData;
 
@@ -30,25 +27,25 @@
         {
             base.Awake();
 
-            _playerAnimator = GetComponent<PlayerAnimator>();
-            _playerAnimator.Initialize();
+            var playerAnimator = GetComponent<PlayerAnimator>();
+            playerAnimator.Initialize();
             Stamina = GetComponent<Stamina>();
             Stamina?.Initialize(_statData.maxStamina, _statData.staminaRegenRate);
 
 
             _playerInput = GetComponent<PlayerInput>();
-            _combatHandler = GetComponent<AgentMeleeHitHandler2D>();
+            var combatHandler = GetComponent<AgentMeleeHitHandler2D>();
             _dashHandler = GetComponent<AgentDashHandler2D>();
             _wallDetector = GetComponent<WallDetector>();
             _dashHandler.Initialize(_motorData, _groundDetector, _wallDetector);
-            _impactHandler = GetComponent<AgentImpactHandler>();
-            _impactHandler.Initialize(_groundedMotor, _motorData.knockbackForce);
-            _attackHandler.Initialize(_groundDetector, Stamina, _groundedMotor, _playerInput, _playerAnimator, _combatHandler);
+            var impactHandler = GetComponent<AgentImpactHandler>();
+            impactHandler.Initialize(_groundedMotor, _motorData.knockbackForce);
+            _attackHandler.Initialize(_groundDetector, Stamina, _groundedMotor, _playerInput, playerAnimator, combatHandler);
 
             _states = new PlayerStateFactory().CreateStates(
                 new PlayerStateFactoryData
                 {
-                    PlayerAnimator = _playerAnimator,
+                    PlayerAnimator = playerAnimator,
                     Motor = _groundedMotor,
                     MovementHandler = _movementHandler,
                     MovementInput = _playerInput,

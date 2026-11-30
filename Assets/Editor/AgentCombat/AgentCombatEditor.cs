@@ -7,15 +7,12 @@ public class AgentCombatEditor : EditorWindow
 {
     private AgentMeleeHitHandler2D _targetHandler;
     private Animator _animator;
-    private AgentStatData _statData;
     private PlayerController _playerController;
-    private MonsterController _monsterController;
     private readonly List<(PlayerAttackSO Asset, int Step)> _attackAssets = new();
     private readonly List<MonsterAttackSO> _monsterAttackAssets = new();
     private readonly List<string> _attackLabels = new();
     private int _selectedIndex = 0;
-    private int AttackCount => _playerController != null ? _attackAssets.Count
-        : _monsterController != null ? _monsterAttackAssets.Count : _statData != null ? _statData.attackDatas.Count : 0;
+    private int AttackCount => _attackLabels.Count;
 
     private AnimationClip _currentClip;
     private float _animationTime;
@@ -66,24 +63,11 @@ public class AgentCombatEditor : EditorWindow
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Data Management", EditorStyles.boldLabel);
 
-        if (_playerController == null && _monsterController == null)
-        {
-            EditorGUI.BeginChangeCheck();
-            _statData = (AgentStatData)EditorGUILayout.ObjectField("Stat Data Asset", _statData, typeof(AgentStatData), false);
-            if (EditorGUI.EndChangeCheck())
-            {
-                _selectedIndex = 0;
-                LoadFromSO();
-            }
-        }
         if (AttackCount > 0)
         {
-            string[] options = new string[AttackCount];
-            for (int i = 0; i < AttackCount; i++)
-                options[i] = _playerController != null || _monsterController != null ? _attackLabels[i] : $"Attack {i + 1}";
             _selectedIndex = Mathf.Clamp(_selectedIndex, 0, AttackCount - 1);
             EditorGUI.BeginChangeCheck();
-            _selectedIndex = EditorGUILayout.Popup("Select Index", _selectedIndex, options);
+            _selectedIndex = EditorGUILayout.Popup("Select Index", _selectedIndex, _attackLabels.ToArray());
             if (EditorGUI.EndChangeCheck()) LoadFromSO();
 
             if (_playerController != null)
@@ -91,13 +75,13 @@ public class AgentCombatEditor : EditorWindow
                 using (new EditorGUI.DisabledScope(true))
                     EditorGUILayout.ObjectField("Attack Strategy Asset", _attackAssets[_selectedIndex].Asset, typeof(PlayerAttackSO), false);
             }
-            else if (_monsterController != null)
+            else
             {
                 using (new EditorGUI.DisabledScope(true))
                     EditorGUILayout.ObjectField("Attack Strategy Asset", _monsterAttackAssets[_selectedIndex], typeof(MonsterAttackSO), false);
             }
 
-            if (EditorApplication.isPlaying && (_playerController != null || _monsterController != null))
+            if (EditorApplication.isPlaying)
                 EditorGUILayout.HelpBox("Editing source settings. Running attack copies update on the next Play session.", MessageType.Info);
 
             EditorGUILayout.BeginHorizontal();
@@ -158,9 +142,7 @@ public class AgentCombatEditor : EditorWindow
     {
         StopAnimationMode();
         _animator = null;
-        _statData = null;
         _playerController = null;
-        _monsterController = null;
         _attackAssets.Clear();
         _monsterAttackAssets.Clear();
         _attackLabels.Clear();
@@ -171,7 +153,6 @@ public class AgentCombatEditor : EditorWindow
         _animator = _targetHandler.GetComponentInChildren<Animator>();
         AgentController controller = _targetHandler.GetComponent<AgentController>();
         _playerController = controller as PlayerController;
-        _monsterController = controller as MonsterController;
         if (_playerController != null)
         {
             foreach (PlayerAttackHandler.AttackDefinition definition in _playerController.AttackHandler.AttackDefinitions)
@@ -184,17 +165,15 @@ public class AgentCombatEditor : EditorWindow
                 }
             }
         }
-        else if (_monsterController != null)
+        else if (controller is MonsterController monsterController)
         {
-            foreach (MonsterAttackHandler.AttackDefinition definition in _monsterController.AttackHandler.AttackDefinitions)
+            foreach (MonsterAttackHandler.AttackDefinition definition in monsterController.AttackHandler.AttackDefinitions)
             {
                 if (definition.Attack == null) continue;
                 _monsterAttackAssets.Add(definition.Attack);
                 _attackLabels.Add(definition.Attack.name);
             }
         }
-        else if (controller != null)
-            _statData = controller.StatData;
         LoadFromSO();
     }
 
@@ -202,7 +181,7 @@ public class AgentCombatEditor : EditorWindow
     {
         if (_selectedIndex >= AttackCount) return;
         _tempData = _playerController != null ? _attackAssets[_selectedIndex].Asset.Attacks[_attackAssets[_selectedIndex].Step]
-            : _monsterController != null ? _monsterAttackAssets[_selectedIndex].Data : _statData.attackDatas[_selectedIndex];
+            : _monsterAttackAssets[_selectedIndex].Data;
         SceneView.RepaintAll();
     }
 
@@ -210,13 +189,12 @@ public class AgentCombatEditor : EditorWindow
     {
         if (_selectedIndex >= AttackCount) return;
         Object asset = _playerController != null ? _attackAssets[_selectedIndex].Asset
-            : _monsterController != null ? _monsterAttackAssets[_selectedIndex] : (Object)_statData;
+            : _monsterAttackAssets[_selectedIndex];
         Undo.RecordObject(asset, "Save Attack Range");
         var serializedAsset = new SerializedObject(asset);
         SerializedProperty data = _playerController != null
             ? serializedAsset.FindProperty("_attacks").GetArrayElementAtIndex(_attackAssets[_selectedIndex].Step)
-            : _monsterController != null ? serializedAsset.FindProperty("Data")
-            : serializedAsset.FindProperty("attackDatas").GetArrayElementAtIndex(_selectedIndex);
+            : serializedAsset.FindProperty("Data");
         data.FindPropertyRelative("damage").floatValue = _tempData.damage;
         data.FindPropertyRelative("usedStamina").floatValue = _tempData.usedStamina;
         data.FindPropertyRelative("offset").vector2Value = _tempData.offset;
