@@ -8,8 +8,6 @@ namespace ProjectRE
     public class MonsterController : AgentController
     {
         [SerializeField] private GroundedMotorData _motorData;
-        [SerializeField] private GroundDetector _groundDetector;
-        [SerializeField] private AgentMeleeHitHandler2D _combatHandler;
         [SerializeField] private MonsterBehaviorDataSO _behaviorData;
         [SerializeField] private MonsterAttackHandler _attackHandler = new();
         public MonsterAttackHandler AttackHandler => _attackHandler;
@@ -17,6 +15,8 @@ namespace ProjectRE
         private MonsterAnimator _monsterAnimator;
         private GroundedMotor2D _motor;
         private GroundedMovementHandler2D _movement;
+        private GroundDetector _groundDetector;
+        private AgentMeleeHitHandler2D _combatHandler;
         private PlayerDetector _detector;
         private Collider2D _bodyCollider;
         private MonsterTargetHandler _target;

@@ -8,7 +8,7 @@ using UnityEngine;
 /// </summary>
 public abstract class GroundedAgentController : AgentController 
 {
-    [SerializeField] protected GroundDetector _groundDetector;
+    protected GroundDetector _groundDetector;
     protected GroundedMovementHandler2D _movementHandler;
     protected GroundedMotor2D _groundedMotor;
     protected abstract GroundedMotorData MovementData { get; }

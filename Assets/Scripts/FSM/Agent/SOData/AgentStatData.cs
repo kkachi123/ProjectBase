@@ -2,7 +2,6 @@
 {
 using System;
 using UnityEngine;
-using System.Collections.Generic;
 
 [Serializable]
 public struct AttackData
@@ -20,6 +19,5 @@ public class AgentStatData : ScriptableObject
     public float maxHealth = 10f;
     public float maxStamina = 10f;
     public float staminaRegenRate = 1f;
-    public List<AttackData> attackDatas = new List<AttackData>();
 }
 }
