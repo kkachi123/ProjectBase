@@ -25,6 +25,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 
 - [x] Player·지상 Monster의 Factory와 Flying 이동 기반을 소스에서 확인한다.
 - [x] Skeleton Variant·공격 에셋과 기존 검증 이력을 확인한다.
+- [x] 보스 구현 전 FSM 스크립트의 C# 참조와 Unity 에셋 의존성을 확인하고 미사용 코드와 설정을 정리했다. 검증 범위는 [리팩토링 로그](Refactoring_Log/FSM_Refactoring_Source_Log.md#415-보스-구현-전-fsm-미사용-코드-정리)를 참고한다.
 - [ ] 작업 시작 시 대상 Prefab·Animator·Animation Event와 관련 로그를 현재 상태에 맞게 대조한다.
 
 완료 기준: 대상별 실제 연결과 남은 검증을 확인하고 후속 단계의 기준을 갱신한다.
@@ -102,7 +103,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 
 ## 보류·의존성
 
-- **Managers 연결:** InGame 직접 실행 중 InGameUI 초기화와 Player 사망 처리 오류가 관찰됐다. 해당 경로 검증 전 현재 재현 여부와 실행 환경을 확인하고 필요한 경우 별도 수정한다.
+- **Managers 연결:** Title에서 시작한 InGameChunk에서 맵·Player·HUD 초기화, 클리어 후 Title 복귀·재시작을 확인했다. InGame 직접 실행에서는 기존 InGameUI 초기화 오류가 재현됐으며, Player 사망 처리는 기존 오류 이력이 있다.
 - **Player Dash 참조 이력:** 과거 로그에는 Player Variant의 DashHandler 누락이 기록되어 있으나 현재 Variant에 컴포넌트가 있다. 현재 Prefab 초기화와 Play 동작을 다시 확인한다.
 - **Flying·Boss 세부 요구사항:** 공격·상태·전이 및 보스 패턴은 해당 작업에서 확정한다. 조사 자료와 과거 제안은 완성된 구현으로 간주하지 않는다.
 

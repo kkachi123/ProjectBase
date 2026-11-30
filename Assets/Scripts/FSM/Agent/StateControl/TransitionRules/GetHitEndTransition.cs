@@ -13,9 +13,6 @@ public class GetHitEndTransition : IEventTransitionRule
     private bool _isSubscribed;
     private bool _shouldTransition;
 
-    public GetHitEndTransition(IAnimationEventSource eventSource)
-        : this(eventSource, typeof(GroundedState)) { }
-
     public GetHitEndTransition(IAnimationEventSource eventSource, Type returnStateType)
     {
         _eventSource = eventSource;

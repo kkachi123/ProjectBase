@@ -14,7 +14,7 @@ namespace ProjectRE
         {
             base.Awake();
             _flyingMotor = GetComponent<FlyingMotor2D>();
-            _movementHandler = new FlyingMovementHandler2D(_flyingMotor, _motorData);
+            _movementHandler = new FlyingMovementHandler2D(_flyingMotor);
         }
 
         protected override void FixedUpdate() { }

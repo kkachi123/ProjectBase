@@ -13,10 +13,6 @@ public abstract class GroundedAgentController : AgentController
     protected GroundedMotor2D _groundedMotor;
     protected abstract GroundedMotorData MovementData { get; }
 
-    // State Check Properties
-    /// <summary>현재 지면 접촉 여부.</summary>
-    public bool IsGrounded => _groundDetector != null && _groundDetector.IsGrounded;
-
     protected override void Awake()
     {
         base.Awake();

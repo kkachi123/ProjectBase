@@ -14,7 +14,6 @@ namespace ProjectRE
         public readonly FlyingMonsterAnimator Animator;
         public readonly AttackRangeIndicator2D Indicator;
         public readonly LayerMask TargetMask;
-        public readonly LayerMask ObstacleMask;
         public Collider2D Target { get; set; }
         private readonly ContactFilter2D _wallFilter;
         private readonly List<RaycastHit2D> _wallHits = new();
@@ -32,7 +31,6 @@ namespace ProjectRE
             Animator = animator;
             Indicator = indicator;
             TargetMask = targetMask;
-            ObstacleMask = obstacleMask;
             _wallFilter = new ContactFilter2D();
             _wallFilter.SetLayerMask(obstacleMask);
             _wallFilter.useTriggers = false;

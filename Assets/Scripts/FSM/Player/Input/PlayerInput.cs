@@ -3,12 +3,11 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerInput : MonoBehaviour , IAgentMovementInput , IAgentJumpInput , IAgentDashInput , IAgentCombatInput , IAgentInteractionInput
+public class PlayerInput : MonoBehaviour , IAgentMovementInput , IAgentJumpInput , IAgentDashInput , IAgentCombatInput
 {
     public PlayerInputCommands inputActions;
 
     public Vector2 Horizontal { get; private set; }
-    public bool IsJumpHeld { get; private set; }
     public event System.Action OnJumpRequested;
     public event System.Action OnDashRequested;
     public event System.Action OnAttackRequested;
@@ -31,7 +30,6 @@ public class PlayerInput : MonoBehaviour , IAgentMovementInput , IAgentJumpInput
         inputActions.gamePlay.Move.canceled += MoveInput;
 
         inputActions.gamePlay.Jump.performed += JumpInput;
-        inputActions.gamePlay.Jump.canceled += JumpInput;
 
         inputActions.gamePlay.Dash.performed += DashInput;
 
@@ -58,14 +56,8 @@ public class PlayerInput : MonoBehaviour , IAgentMovementInput , IAgentJumpInput
 
     public void JumpInput(InputAction.CallbackContext context)
     {
-        if (IsInputBlocked) return;
-        if (context.performed)
-        {
-            IsJumpHeld = true;
+        if (!IsInputBlocked && context.performed)
             OnJumpRequested?.Invoke();
-        }
-        else if (context.canceled)
-            IsJumpHeld = false;
     }
 
     private void AttackInput(InputAction.CallbackContext context)
