@@ -2,7 +2,7 @@
 
 Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 다음 작업을 정리한다. 작업 방법은 Guide를, 상세 변경·검증 이력은 [리팩토링 로그](Refactoring_Log/FSM_Refactoring_Source_Log.md)를 기준으로 한다.
 
-> 기준: 2026-11-28 Flying Eye 공격 검증과 기존 검증 기록. 실제 작업 전에는 현재 코드와 에셋을 다시 확인한다.
+> 2026-11-30 데몬 슬라임 1차 전투 검증까지 반영. 실제 작업 전에는 현재 코드와 에셋을 다시 확인한다.
 
 ## 현재 상태
 
@@ -12,7 +12,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 | Player | 구현 완료/검증 필요 | Grounded·Jump·Fall·Dash·Attack·Hit·Death 구성. 이동·공격·중단·복귀를 현재 에셋 기준으로 회귀 검증한다. |
 | 지상 Monster | 구현 완료/검증 필요 | 공용 판단 FSM과 Goblin·Skeleton Variant가 있음. 두 몬스터의 전체 행동·범위·밸런스를 확인한다. |
 | Flying Monster | 구현 완료/검증 필요 | Flying Eye의 행동 FSM과 세 공격을 구현하고 핵심 충돌·중단을 확인했다. 추가 경계 조건과 전체 Agent 회귀가 남았다. |
-| Boss 1종 | 진행 중 | Demon Slime Aseprite의 모션 8개를 테스트 Prefab에 연결했다. 전투 시작·패턴·경직 조건을 설계한다. |
+| Boss 1종 | 완료 | InGame에서 데몬 슬라임의 거리별 공격, 회복 중 경직, 사망 및 공격 정리를 검증했다. |
 | 통합 마무리 | 미시작 | 공용 코드 영향, Agent 간 회귀와 문서·설정 연결을 확인한다. |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분하며, 필요한 검증이 남아 있으면 완료로 표시하지 않는다.
@@ -79,17 +79,16 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 
 완료 기준: 확정된 행동과 공격이 Prefab에서 동작하고 정상·중단 흐름을 Play에서 확인한다.
 
-### 5. Boss 1종 제작 — 진행 중
+### 5. Boss 1종 제작 — 완료
 
 목표: 패턴 선택부터 피격·사망까지 동작하는 보스 한 종류를 완성한다.
 
-- [x] Demon Slime을 선정하고 `demon_slime.aseprite`의 Sprite 103개와 모션 8개를 테스트 Prefab에 연결했다. Unity 미리보기에서 순차 재생을 확인했다.
-- [ ] 전투 시작·패턴·상태 전이·대상 인식·경직·사망 조건을 정한다.
-- [ ] 일반 피격 시 피해·피격 표현을 적용하며 패턴을 유지한다. 경직 조건을 충족하면 패턴을 중단하고, 치명 피해는 사망으로 전환한다.
-- [ ] 요구사항에 맞춰 FSM·공격 실행·Animator·데이터 및 Prefab을 설계하고 제작한다.
-- [ ] 패턴 전환·피격/사망 중단·판정 정리와 전투 종료를 검증한다.
+- [x] 원본 Aseprite 모션 8개를 기존 테스트 Prefab에서 순차 재생할 수 있다.
+- [x] 실제 전투 Prefab·Animator·공격 SO를 연결했다. InGame에서 구역 진입·이탈과 거리별 접근·Cleave·JumpAttack을 확인했다.
+- [x] Cleave의 좌우 단발 타격·회피와 JumpAttack의 고정 목표, 벽 정지, 착지 단발 피해·제한 시간 종료를 확인했다.
+- [x] 실제 Player 공격으로 일반 피격과 두 패턴의 회복 중 경직을 확인했다. 추가 피격의 경직 시간, 공중 사망, 비활성화·재활성화, SO 복제본 제거를 확인했다.
 
-완료 기준: 확정된 보스 전투의 시작부터 패턴 수행·중단·사망까지 Play에서 확인한다. 구체적인 패턴과 구현 방식은 별도 설계에서 결정한다.
+1차 전투의 검증 범위는 InGame 구역 진입부터 보스 사망 및 제거까지다. [검증 기록](Refactoring_Log/FSM_Refactoring_Source_Log.md#416-데몬-슬라임-1차-전투-fsm)을 참고한다.
 
 ### 6. 통합 마무리 — 미시작
 
@@ -105,7 +104,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 
 - **Managers 연결:** Title에서 시작한 InGameChunk에서 맵·Player·HUD 초기화, 클리어 후 Title 복귀·재시작을 확인했다. InGame 직접 실행에서는 기존 InGameUI 초기화 오류가 재현됐으며, Player 사망 처리는 기존 오류 이력이 있다.
 - **Player Dash 참조 이력:** 과거 로그에는 Player Variant의 DashHandler 누락이 기록되어 있으나 현재 Variant에 컴포넌트가 있다. 현재 Prefab 초기화와 Play 동작을 다시 확인한다.
-- **Flying·Boss 세부 요구사항:** 공격·상태·전이 및 보스 패턴은 해당 작업에서 확정한다. 조사 자료와 과거 제안은 완성된 구현으로 간주하지 않는다.
+- **보스방 통합:** 데몬 슬라임은 InGame에 배치돼 있다. Title 이후 Run의 보스방 진입·처치 후 진행은 별도 작업이다.
 
 ## 관련 문서와 갱신
 

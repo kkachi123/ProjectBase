@@ -496,9 +496,19 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - Unity 컴파일 오류 0건, Player·Monster·Boss Prefab 9개의 Missing Script 0건을 확인했다. InGame Play에서 Player 점프·낙하·착지와 지상·공중 단발 공격 후 복귀, Flying Eye의 공격 후 추적 및 이동을 확인했다. InGame 직접 실행에서 기존 `InGameUI.Awake()` 오류가 재현됐다. 몬스터 전체 패턴과 Player 콤보 회귀는 기존 검증 항목에 남긴다.
 - 2026-11-30 Title의 Start 버튼으로 InGameChunk를 열어 맵 생성, Player Variant 등록 및 HUD 초기화, 가상 키 입력으로 이동·점프·지상 단발 공격·대시를 확인했다. Player를 출구에 옮겨 실제 Goal 발동, 클리어 대화, 맵·Player 정리, Title 복귀와 재시작을 확인했다. 검증 구간 Console 오류 0건.
 
+### 4.16 데몬 슬라임 1차 전투 FSM
+
+- `DemonSlimeController`와 전용 Factory로 대기·접근·공격·회복·경직·사망을 연결했다. 최초 위치 기준의 고정 구역에서 `ScenePlayerManager`의 Player 좌표를 읽는다. 거리와 접지로 공격을 선택하며, 두 공격 SO의 실행 복제본은 인스턴스에서 관리한다.
+- Cleave는 공격 시작 시 고정한 방향으로 첫 베기 프레임에 한 번 타격한다. JumpAttack은 준비 Event에서 점프한 뒤 구역 경계·벽을 고려해 이동하며 실제 착지 접촉에서 한 번 타격한다. 공격 후 회복 상태에서만 체력 감소를 경직으로 처리한다. 사망 전이가 우선하며 일반 피해는 색상 변화로 표시한다.
+- 전투용 Prefab·Animator·SO를 추가하고 InGame의 미리보기 배치를 전투 Prefab으로 교체했다. 순차 재생용 Prefab과 원본 모션은 보존했다.
+- 2026-11-30 Unity CLI `eval`과 가상 키보드로 구역 진입·이탈, 거리별 접근과 두 공격의 선택을 검증했다. Cleave는 좌우에서 각각 피해 2, JumpAttack은 착지에서만 피해 3을 한 번 적용했다. 회피, 점프 목표 고정, 벽 정지, 착지 제한 시간과 대상 비활성화 때의 정리를 확인했다.
+- 실제 Player 단발 공격으로 준비 중 패턴 유지와 두 패턴의 회복 중 경직을 확인했다. 경직 중 추가 피격은 경직을 연장하지 않았다. 공중 치명 피해와 비활성화에서 추가 타격이 없었고, Death 모션 종료 후 인스턴스와 SO 복제본이 제거됐다. 컴파일 오류와 전투 Prefab의 Missing Script는 0건이었다. InGame 직접 실행의 기존 `InGameUI.Awake()` 오류 1건이 재현됐다.
+- 전투 Prefab의 Visual을 미리보기와 같은 1배로 복원했다. 몸통 Collider·접지 폭·두 공격의 타격 범위를 원래 외형에 맞췄다.
+- 전투 Animator의 Cleave·JumpAttack 세부 모션을 `Attack` 서브 상태 머신에 모았다. 미리보기와 전투가 Hit·Death 원본 Clip을 공유하도록 이벤트를 옮기고 중복 Clip 2개를 제거했다. 1배 크기의 InGame Play에서 JumpAttack 착지·Idle 복귀, Cleave 회복 중 경직, 공중 사망과 보스 제거를 다시 확인했다. 미리보기의 Hit·Death 순차 재생도 확인했다.
+
 ## 5. 검증 상태
 
-아래 이전 단계의 완료 기록은 당시 검증 이력이다. 최신 Skeleton Play 확인은 4.12절 범위이며 전체 Monster·Player 회귀는 남아 있다.
+아래 이전 단계의 완료 기록은 당시 검증 이력이다. 데몬 슬라임의 최신 검증은 4.16절에 기록한다. 전체 Monster·Player 회귀는 남아 있다.
 
 
 | 항목 | 상태 | 근거 / 남은 확인 |
