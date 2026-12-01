@@ -33,6 +33,14 @@ namespace ProjectRE
         public bool RetreatAfterAttack => _retreatAttacks.Contains(_active);
         public float ClosestAttackDistance { get; private set; }
 
+        // 장착된 공격 원본 조회.
+        internal IEnumerable<(ScriptableObject Asset, string Label)> GetEquippedAttacks()
+        {
+            foreach (AttackDefinition definition in _attackDefinitions)
+                if (definition.Attack != null)
+                    yield return (definition.Attack, definition.Attack.name);
+        }
+
         // 원본 SO를 개체별 실행 복제본으로 연결.
         public void Initialize(Transform owner, FlyingMotor2D motor, FlyingMovementHandler2D movement,
             FlyingMonsterAnimator animator, FlyingMonsterTargetHandler target)

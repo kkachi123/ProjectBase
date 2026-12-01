@@ -9,6 +9,7 @@ namespace ProjectRE
     {
         [SerializeField] private AttackData[] _attacks = Array.Empty<AttackData>();
         string IAttackDataSource.AttackDataFieldName => nameof(_attacks);
+        AttackBoxOffsetMode IAttackDataSource.BoxOffsetMode => AttackBoxOffsetMode.MirrorHorizontal;
 
         /// <summary>공격 단계별 데이터 조회.</summary>
         public IReadOnlyList<AttackData> Attacks => _attacks;

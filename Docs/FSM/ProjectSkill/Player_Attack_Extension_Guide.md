@@ -26,7 +26,7 @@
 | Event·타격·Animator 계약 | `Agent/Handler/AgentAnimationEventProxy.cs`, `AgentMeleeHitHandler2D.cs`, `Agent/@Hub/IAgentAnimator.cs` |
 | Parameter 연결 | `Player/@Hub/PlayerAnimator.cs`, `Player/SOData/PlayerAnimationDataSO.cs` |
 | 입력·선택 정책 | `Player/Input/PlayerInput.cs`, `PlayerInputCommands.inputactions`, `Player/Attack/PlayerAttackHandler.cs` |
-| 범위 편집 | `Assets/Editor/AgentCombat/AgentCombatEditor.cs`, `AgentMeleeHitHandler2DEditor.cs` |
+| 범위 편집 | `Assets/Editor/AgentCombat/`의 `AgentCombatEditor.cs`, `AgentControllerEditor.cs` |
 
 Animator·Clip은 `Assets/Prefabs/Player/Animations/`의 `Hero_Anim.controller`와 기존 `Hero_Attack*.anim`을 기준으로 확인한다. 이름이 같은 지상 3타·공중 State는 계층 경로로 구분한다.
 
@@ -73,7 +73,7 @@ Clip End → OnAnimationEnded → AttackEndTransition → State.Exit → 전략 
 - AttackState는 공통 Bool 활성화·해제 및 종료 시 모션 타입 0 초기화를 담당한다. PlayerAttackHandler의 Animator 필드는 모션 타입 적용에 사용한다.
 - 전략은 State를 직접 전환하지 않는다. 정상 종료·피격·사망·파괴는 기존 Exit 경로로 정리한다. 비활성화·풀링 재사용 수명은 별도 요구가 있을 때 설계한다.
 - Handler는 타격 Handler를 보관하지 않고 복제본 초기화 시 전달한다. 입력 구독·ComboTrigger·Gizmo Preview의 정리는 사용하는 전략의 End에서 수행한다.
-- `AttackDefinitions` 공개 접근자는 Combat Editor 조회용이다. 직렬화된 `_attackDefinitions`는 런타임 전략 생성에도 사용한다.
+- `PlayerController` Inspector의 **Open Agent Combat Editor**로 범위 편집기를 연다. Controller는 `IAttackLoadoutSource`를 통해 `_attackDefinitions`에 장착한 원본 SO를 제공한다.
 - 원본 SO에는 단계별 수치만 직렬화한다. 실행 참조·구독은 복제본에만 보관하며 원본 변경을 실행 중 자동 동기화하지 않는다.
 - Controller.OnDestroy는 기존 State Exit 후 Handler.Dispose를 호출하여 실행 복제본을 제거한다. 공격마다 복제·제거하거나 재활성화 때 재생성하지 않는다.
 

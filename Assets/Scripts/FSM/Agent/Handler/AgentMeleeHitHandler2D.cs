@@ -11,7 +11,9 @@ public class AgentMeleeHitHandler2D : MonoBehaviour
     /// <summary>시선 방향을 반영한 실제 타격·Editor 공용 범위 계산.</summary>
     public void GetHitBox(AttackData data, out Vector2 center, out Vector2 size)
     {
-        center = (Vector2)transform.position + new Vector2(data.offset.x * (transform.localScale.x > 0 ? 1 : -1), data.offset.y);
+        Vector2 facing = new Vector2(transform.localScale.x, 0f);
+        center = AttackBoxGeometry2D.GetPose(transform.position, data.offset, facing,
+            AttackBoxOffsetMode.MirrorHorizontal).Center;
         size = data.size;
     }
 

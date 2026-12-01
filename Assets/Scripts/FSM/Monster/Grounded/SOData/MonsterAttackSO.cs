@@ -15,6 +15,7 @@ namespace ProjectRE
         public MonsterAttackStatus Status { get; protected set; }
 
         string IAttackDataSource.AttackDataFieldName => nameof(Data);
+        AttackBoxOffsetMode IAttackDataSource.BoxOffsetMode => AttackBoxOffsetMode.MirrorHorizontal;
 
         /// <summary>복제본에 실행 참조·모션 진입값 주입.</summary>
         public abstract void Initialize(GroundedMotor2D motor, GroundedMovementHandler2D movement,

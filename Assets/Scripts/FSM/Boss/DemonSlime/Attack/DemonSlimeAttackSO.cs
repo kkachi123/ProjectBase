@@ -9,6 +9,7 @@ namespace ProjectRE
         [SerializeField] private AttackData _hit;
 
         string IAttackDataSource.AttackDataFieldName => nameof(_hit);
+        AttackBoxOffsetMode IAttackDataSource.BoxOffsetMode => AttackBoxOffsetMode.MirrorHorizontal;
 
         protected AttackData Hit => _hit;
         private protected DemonSlimeAttackContext Context { get; private set; }

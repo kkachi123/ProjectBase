@@ -10,15 +10,15 @@ public class AgentCombatEditor : EditorWindow
         public readonly string Label;
         public readonly ScriptableObject Asset;
         public readonly string DataPath;
-        public readonly IAttackRangeEditor RangeEditor;
+        public readonly AttackBoxOffsetMode BoxOffsetMode;
 
         public AttackEditorEntry(string label, ScriptableObject asset, string dataPath,
-            IAttackRangeEditor rangeEditor)
+            AttackBoxOffsetMode boxOffsetMode)
         {
             Label = label;
             Asset = asset;
             DataPath = dataPath;
-            RangeEditor = rangeEditor;
+            BoxOffsetMode = boxOffsetMode;
         }
     }
 
@@ -92,7 +92,7 @@ public class AgentCombatEditor : EditorWindow
 
         if (_attacks.Count == 0)
         {
-            EditorGUILayout.HelpBox("This agent has no supported melee attack assets assigned.", MessageType.Info);
+            EditorGUILayout.HelpBox("This agent has no supported box attacks assigned.", MessageType.Info);
             return;
         }
 
@@ -122,7 +122,7 @@ public class AgentCombatEditor : EditorWindow
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Editing Values", EditorStyles.boldLabel);
         EditorGUILayout.PropertyField(_attackData.FindPropertyRelative(nameof(AttackData.damage)), new GUIContent("Damage"));
-        entry.RangeEditor.DrawFields(_attackData);
+        BoxAttackRangeEditor.DrawFields(_attackData);
         _isSceneHandleEnabled = EditorGUILayout.Toggle("Show Scene Handles", _isSceneHandleEnabled);
     }
 
@@ -163,7 +163,7 @@ public class AgentCombatEditor : EditorWindow
         if (GUILayout.Button("Reset Pose / Stop Mode")) StopAnimationMode();
     }
 
-    // 대상 변경 시 장착 공격과 사각형 편집에 필요한 참조 확보.
+    // 대상 변경 시 장착 공격과 애니메이션 조회.
     private void RefreshTarget()
     {
         StopAnimationMode();
@@ -173,10 +173,7 @@ public class AgentCombatEditor : EditorWindow
         _attacks.Clear();
 
         if (_target != null && _target is IAttackLoadoutSource loadout)
-        {
-            _target.TryGetComponent(out AgentMeleeHitHandler2D hitHandler);
-            BuildAttackEntries(loadout, new MeleeAttackRangeEditor(hitHandler));
-        }
+            BuildAttackEntries(loadout);
 
         _attackLabels = _attacks.ConvertAll(entry => entry.Label).ToArray();
         _selectedIndex = 0;
@@ -184,7 +181,7 @@ public class AgentCombatEditor : EditorWindow
     }
 
     // 장착 설정을 공통 편집 항목으로 변환.
-    private void BuildAttackEntries(IAttackLoadoutSource loadout, IAttackRangeEditor rangeEditor)
+    private void BuildAttackEntries(IAttackLoadoutSource loadout)
     {
         foreach (var (asset, label) in loadout.GetEquippedAttacks())
         {
@@ -196,14 +193,14 @@ public class AgentCombatEditor : EditorWindow
 
             if (!data.isArray)
             {
-                _attacks.Add(new AttackEditorEntry(label, asset, data.propertyPath, rangeEditor));
+                _attacks.Add(new AttackEditorEntry(label, asset, data.propertyPath, dataSource.BoxOffsetMode));
                 continue;
             }
 
             for (int i = 0; i < data.arraySize; i++)
             {
                 string path = data.GetArrayElementAtIndex(i).propertyPath;
-                _attacks.Add(new AttackEditorEntry($"{label} / {i + 1}", asset, path, rangeEditor));
+                _attacks.Add(new AttackEditorEntry($"{label} / {i + 1}", asset, path, dataSource.BoxOffsetMode));
             }
         }
     }
@@ -279,7 +276,7 @@ public class AgentCombatEditor : EditorWindow
     {
         if (!_isSceneHandleEnabled || _target == null || _attackData == null) return;
 
-        if (_attacks[_selectedIndex].RangeEditor.DrawSceneHandles(_attackData))
+        if (BoxAttackRangeEditor.DrawSceneHandles(_target.transform, _attacks[_selectedIndex].BoxOffsetMode, _attackData))
         {
             Repaint();
             sceneView.Repaint();

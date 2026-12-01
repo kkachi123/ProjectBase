@@ -513,6 +513,14 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 런타임·Editor C# 심볼과 Prefab·SO·Animation Event를 대조했다. Unity 컴파일 오류 0건, Prefab 9개의 Missing Script 0건, Combat Editor의 Player 전략 4개와 Goblin·Skeleton 전략 각 2개 조회 및 메모리 복제본 저장을 확인했다.
 - InGame Play에서 가상 키보드로 Player 이동·점프·공중 공격·착지·5유닛 대시 후 복귀를 확인했다. Goblin·Skeleton의 실제 Prefab을 Play에서 배치해 Player 지상 공격의 피해와 Monster 피격·반격을 확인했다. Player는 두 몬스터에게 각각 피해 2와 넉백을 받고 지상 상태로 돌아왔다. Flying Eye 투사체와 데몬 슬라임 Cleave의 피해 2도 확인했다. 기존 `InGameUI.Awake()` 오류 1건을 제외한 추가 오류는 없었다.
 
+### 4.18 Combat Editor 사각형 타격 편집 확장
+
+- Flying Eye의 장착 공격 원본을 `IAttackLoadoutSource`로 제공하고, Attack2만 `IAttackDataSource`를 구현한다. Combat Editor는 사각형 타격의 피해량·오프셋·크기를 편집한다. Attack1과 Attack3은 각각 기존 SO Inspector에서 설정한다.
+- `BoxOffsetMode`에 따라 기존 캐릭터는 오프셋 X만 반전하고 Flying Eye Attack2는 공격 방향으로 오프셋을 회전한다. `AttackBoxGeometry2D`의 계산을 런타임 판정과 `BoxAttackRangeEditor`가 공유한다. 편집 모드의 미리보기는 현재 좌우 시선을 기준으로 한다.
+- `IAttackLoadoutSource`를 구현한 Agent의 Controller Inspector에 **Open Agent Combat Editor** 버튼을 배치한다. Flying Eye Inspector에서 버튼을 눌러 Attack2가 표시되는 것을 확인했다.
+- 2026-12-01 Unity 컴파일과 다섯 Prefab의 공격 목록을 확인했다. Flying Eye의 좌우 중심 핸들·크기 조절과 테스트 SO에서의 저장·불러오기·Undo/Redo, 애니메이션 미리보기 복원을 확인했다.
+- InGame Play에서 Attack2의 좌·우·대각선 판정이 지정 Event에서 동작했고, Player Collider 두 개가 겹쳐도 피해는 한 번 적용됐다. 데몬 슬라임 Cleave 좌우 타격·Jump 착지 피해와 가상 입력을 사용한 Player 지상 3타 콤보를 확인했다. InGame 직접 실행 시 기존 `InGameUI.Awake` 오류가 재현됐다.
+
 ## 5. 검증 상태
 
 아래 이전 단계의 완료 기록은 당시 검증 이력이다. 데몬 슬라임의 최신 검증은 4.16절에 기록한다. 전체 Monster·Player 회귀는 남아 있다.
