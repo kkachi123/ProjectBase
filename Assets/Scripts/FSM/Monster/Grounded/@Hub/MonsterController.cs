@@ -1,16 +1,16 @@
 namespace ProjectRE
 {
+    using System.Collections.Generic;
     using UnityEngine;
 
     [RequireComponent(typeof(MonsterAnimator), typeof(AgentMeleeHitHandler2D))]
     [RequireComponent(typeof(GroundDetector), typeof(GroundedMotor2D), typeof(PlayerDetector))]
     /// <summary>입력·BT 없이 지상 Monster 대상 갱신·판단 FSM·공격 초기화.</summary>
-    public class MonsterController : AgentController
+    public class MonsterController : AgentController, IAttackLoadoutSource
     {
         [SerializeField] private GroundedMotorData _motorData;
         [SerializeField] private MonsterBehaviorDataSO _behaviorData;
         [SerializeField] private MonsterAttackHandler _attackHandler = new();
-        public MonsterAttackHandler AttackHandler => _attackHandler;
 
         private MonsterAnimator _monsterAnimator;
         private GroundedMotor2D _motor;
@@ -23,6 +23,9 @@ namespace ProjectRE
         private TestPlayerManager _playerManager;
         // 최초 Start 전의 OnEnable·OnDisable만 구분.
         private bool _started;
+
+        IEnumerable<(ScriptableObject Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
+            => _attackHandler.GetEquippedAttacks();
 
         protected override void Awake()
         {

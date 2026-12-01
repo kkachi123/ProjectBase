@@ -5,7 +5,7 @@ namespace ProjectRE
     public enum MonsterAttackStatus { Preparing, Attacking, Completed, Failed, TargetLost }
 
     /// <summary>Monster 공격 설정·실행 계약. 진행 상태는 개체별 복제본에만 보관.</summary>
-    public abstract class MonsterAttackSO : ScriptableObject
+    public abstract class MonsterAttackSO : ScriptableObject, IAttackDataSource
     {
         public AttackData Data;
         // 추적 종료·공격 선택에 사용할 수평 거리.
@@ -13,6 +13,8 @@ namespace ProjectRE
         // 실제 공격 모션 정상 종료 후 다음 요청까지의 간격.
         public float AttackInterval = 1f;
         public MonsterAttackStatus Status { get; protected set; }
+
+        string IAttackDataSource.AttackDataFieldName => nameof(Data);
 
         /// <summary>복제본에 실행 참조·모션 진입값 주입.</summary>
         public abstract void Initialize(GroundedMotor2D motor, GroundedMovementHandler2D movement,

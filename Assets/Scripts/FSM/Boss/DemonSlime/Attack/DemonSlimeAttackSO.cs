@@ -2,11 +2,13 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    public abstract class DemonSlimeAttackSO : ScriptableObject
+    public abstract class DemonSlimeAttackSO : ScriptableObject, IAttackDataSource
     {
         [SerializeField, Min(0f)] private float _maxDistance;
         [SerializeField, Min(0f)] private float _recoveryDuration;
         [SerializeField] private AttackData _hit;
+
+        string IAttackDataSource.AttackDataFieldName => nameof(_hit);
 
         protected AttackData Hit => _hit;
         private protected DemonSlimeAttackContext Context { get; private set; }

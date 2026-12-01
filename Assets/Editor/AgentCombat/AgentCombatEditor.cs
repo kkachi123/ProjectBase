@@ -11,16 +11,14 @@ public class AgentCombatEditor : EditorWindow
         public readonly ScriptableObject Asset;
         public readonly string DataPath;
         public readonly IAttackRangeEditor RangeEditor;
-        public readonly bool EditStamina;
 
         public AttackEditorEntry(string label, ScriptableObject asset, string dataPath,
-            IAttackRangeEditor rangeEditor, bool editStamina = false)
+            IAttackRangeEditor rangeEditor)
         {
             Label = label;
             Asset = asset;
             DataPath = dataPath;
             RangeEditor = rangeEditor;
-            EditStamina = editStamina;
         }
     }
 
@@ -124,9 +122,6 @@ public class AgentCombatEditor : EditorWindow
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Editing Values", EditorStyles.boldLabel);
         EditorGUILayout.PropertyField(_attackData.FindPropertyRelative(nameof(AttackData.damage)), new GUIContent("Damage"));
-        if (entry.EditStamina)
-            EditorGUILayout.PropertyField(_attackData.FindPropertyRelative(nameof(AttackData.usedStamina)), new GUIContent("Used Stamina"));
-
         entry.RangeEditor.DrawFields(_attackData);
         _isSceneHandleEnabled = EditorGUILayout.Toggle("Show Scene Handles", _isSceneHandleEnabled);
     }
@@ -177,8 +172,11 @@ public class AgentCombatEditor : EditorWindow
         _animationTime = 0f;
         _attacks.Clear();
 
-        if (_target != null && _target.TryGetComponent(out AgentMeleeHitHandler2D hitHandler))
-            BuildAttackEntries(new MeleeAttackRangeEditor(hitHandler));
+        if (_target != null && _target is IAttackLoadoutSource loadout)
+        {
+            _target.TryGetComponent(out AgentMeleeHitHandler2D hitHandler);
+            BuildAttackEntries(loadout, new MeleeAttackRangeEditor(hitHandler));
+        }
 
         _attackLabels = _attacks.ConvertAll(entry => entry.Label).ToArray();
         _selectedIndex = 0;
@@ -186,46 +184,27 @@ public class AgentCombatEditor : EditorWindow
     }
 
     // 장착 설정을 공통 편집 항목으로 변환.
-    private void BuildAttackEntries(IAttackRangeEditor rangeEditor)
+    private void BuildAttackEntries(IAttackLoadoutSource loadout, IAttackRangeEditor rangeEditor)
     {
-        switch (_target)
+        foreach (var (asset, label) in loadout.GetEquippedAttacks())
         {
-            case PlayerController player:
-                foreach (PlayerAttackHandler.AttackDefinition definition in player.AttackHandler.AttackDefinitions)
-                {
-                    PlayerAttackSO attack = definition.Attack;
-                    if (attack == null) continue;
+            if (asset == null || asset is not IAttackDataSource dataSource) continue;
 
-                    for (int i = 0; i < attack.Attacks.Count; i++)
-                        _attacks.Add(new AttackEditorEntry(
-                            $"{definition.Role} / {i + 1}", attack, $"_attacks.Array.data[{i}]", rangeEditor, editStamina: true));
-                }
-                break;
+            using var serializedAsset = new SerializedObject(asset);
+            SerializedProperty data = serializedAsset.FindProperty(dataSource.AttackDataFieldName);
+            if (data == null) continue;
 
-            case MonsterController monster:
-                foreach (MonsterAttackHandler.AttackDefinition definition in monster.AttackHandler.AttackDefinitions)
-                {
-                    MonsterAttackSO attack = definition.Attack;
-                    if (attack != null)
-                        _attacks.Add(new AttackEditorEntry(attack.name, attack, nameof(MonsterAttackSO.Data), rangeEditor));
-                }
-                break;
+            if (!data.isArray)
+            {
+                _attacks.Add(new AttackEditorEntry(label, asset, data.propertyPath, rangeEditor));
+                continue;
+            }
 
-            case DemonSlimeController boss:
-                using (var serializedBoss = new SerializedObject(boss))
-                {
-                    SerializedProperty definitions = serializedBoss.FindProperty("_attack._attackDefinitions");
-                    for (int i = 0; i < definitions.arraySize; i++)
-                    {
-                        var attack = definitions.GetArrayElementAtIndex(i).FindPropertyRelative("Attack").objectReferenceValue
-                            as DemonSlimeAttackSO;
-                        if (attack == null) continue;
-
-                        string label = attack is DemonSlimeJumpAttackSO ? $"{attack.name} (Landing Origin)" : attack.name;
-                        _attacks.Add(new AttackEditorEntry(label, attack, "_hit", rangeEditor));
-                    }
-                }
-                break;
+            for (int i = 0; i < data.arraySize; i++)
+            {
+                string path = data.GetArrayElementAtIndex(i).propertyPath;
+                _attacks.Add(new AttackEditorEntry($"{label} / {i + 1}", asset, path, rangeEditor));
+            }
         }
     }
 
