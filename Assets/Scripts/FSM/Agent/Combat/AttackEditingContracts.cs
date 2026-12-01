@@ -13,5 +13,8 @@ namespace ProjectRE
     {
         /// <summary>AttackData 단일 값 또는 배열의 직렬화 필드 이름.</summary>
         string AttackDataFieldName { get; }
+
+        /// <summary>사각형 타격의 오프셋 기준.</summary>
+        AttackBoxOffsetMode BoxOffsetMode { get; }
     }
 }

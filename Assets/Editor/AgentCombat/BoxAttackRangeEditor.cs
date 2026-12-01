@@ -2,35 +2,22 @@ using ProjectRE;
 using UnityEditor;
 using UnityEngine;
 
-internal interface IAttackRangeEditor
+internal static class BoxAttackRangeEditor
 {
-    void DrawFields(SerializedProperty attackData);
-    bool DrawSceneHandles(SerializedProperty attackData);
-}
-
-internal sealed class MeleeAttackRangeEditor : IAttackRangeEditor
-{
-    private readonly AgentMeleeHitHandler2D _hitHandler;
-
-    public MeleeAttackRangeEditor(AgentMeleeHitHandler2D hitHandler) => _hitHandler = hitHandler;
-
-    public void DrawFields(SerializedProperty attackData)
+    public static void DrawFields(SerializedProperty attackData)
     {
         EditorGUILayout.PropertyField(attackData.FindPropertyRelative(nameof(AttackData.offset)), new GUIContent("Offset"));
         EditorGUILayout.PropertyField(attackData.FindPropertyRelative(nameof(AttackData.size)), new GUIContent("Size"));
     }
 
-    public bool DrawSceneHandles(SerializedProperty attackData)
+    public static bool DrawSceneHandles(Transform origin, AttackBoxOffsetMode mode, SerializedProperty attackData)
     {
-        if (_hitHandler == null) return false;
-
         SerializedProperty offset = attackData.FindPropertyRelative(nameof(AttackData.offset));
         SerializedProperty size = attackData.FindPropertyRelative(nameof(AttackData.size));
-        var data = new AttackData { offset = offset.vector2Value, size = size.vector2Value };
-        Transform origin = _hitHandler.transform;
-        float facing = origin.localScale.x > 0f ? 1f : -1f;
-        _hitHandler.GetHitBox(data, out Vector2 center, out Vector2 boxSize);
-        var areaCenter = new Vector3(center.x, center.y, origin.position.z);
+        Vector2 facing = new Vector2(origin.localScale.x, 0f);
+        var pose = AttackBoxGeometry2D.GetPose(origin.position, offset.vector2Value, facing, mode);
+        Vector2 boxSize = size.vector2Value;
+        var areaCenter = new Vector3(pose.Center.x, pose.Center.y, origin.position.z);
 
         using (new Handles.DrawingScope(Color.yellow))
             Handles.DrawWireCube(areaCenter, new Vector3(boxSize.x, boxSize.y, 0.1f));
@@ -40,8 +27,8 @@ internal sealed class MeleeAttackRangeEditor : IAttackRangeEditor
         bool centerChanged = EditorGUI.EndChangeCheck();
         if (centerChanged)
         {
-            Vector3 delta = newCenter - origin.position;
-            offset.vector2Value = new Vector2(delta.x * facing, delta.y);
+            Vector2 delta = newCenter - origin.position;
+            offset.vector2Value = new Vector2(Vector2.Dot(delta, pose.OffsetX), Vector2.Dot(delta, pose.OffsetY));
         }
 
         using (new Handles.DrawingScope(Color.white))
@@ -59,7 +46,7 @@ internal sealed class MeleeAttackRangeEditor : IAttackRangeEditor
                 boxSize.y = Mathf.Max(0.1f, (newTop.y - areaCenter.y) * 2f);
         }
 
-        bool sizeChanged = boxSize != data.size;
+        bool sizeChanged = boxSize != size.vector2Value;
         if (sizeChanged) size.vector2Value = boxSize;
 
         return centerChanged || sizeChanged;

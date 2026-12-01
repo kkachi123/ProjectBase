@@ -5,13 +5,18 @@ namespace ProjectRE
 
     /// <summary>모션 중 돌진과 Event 단발 사각형 타격.</summary>
     [CreateAssetMenu(fileName = "FlyingFrameRushAttack", menuName = "ProjectRE/Monster/Flying Frame Rush")]
-    public class FlyingFrameRushAttackSO : FlyingMonsterAttackSO
+    public class FlyingFrameRushAttackSO : FlyingMonsterAttackSO, IAttackDataSource
     {
+        private const AttackBoxOffsetMode OffsetMode = AttackBoxOffsetMode.RotateWithAttackDirection;
+
         public float Speed = 5f;
         private bool _moving;
         private bool _started;
         private bool _hitConsumed;
         private readonly HashSet<IDamageable> _hitTargets = new();
+
+        string IAttackDataSource.AttackDataFieldName => nameof(Data);
+        AttackBoxOffsetMode IAttackDataSource.BoxOffsetMode => OffsetMode;
 
         public override void Begin(Vector2 direction)
         {
@@ -64,8 +69,9 @@ namespace ProjectRE
 
         private void GetRange(out Vector2 center, out float angle)
         {
-            angle = Mathf.Atan2(Direction.y, Direction.x) * Mathf.Rad2Deg;
-            center = (Vector2)Context.Owner.position + (Vector2)(Quaternion.Euler(0f, 0f, angle) * (Vector3)Data.offset);
+            var pose = AttackBoxGeometry2D.GetPose(Context.Owner.position, Data.offset, Direction, OffsetMode);
+            center = pose.Center;
+            angle = pose.Angle;
         }
 
         private void ShowRange()
