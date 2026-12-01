@@ -1,25 +1,41 @@
-using UnityEngine;
-using UnityEditor;
 using System.Collections.Generic;
 using ProjectRE;
+using UnityEditor;
+using UnityEngine;
 
 public class AgentCombatEditor : EditorWindow
 {
-    private AgentMeleeHitHandler2D _targetHandler;
+    private readonly struct AttackEditorEntry
+    {
+        public readonly string Label;
+        public readonly ScriptableObject Asset;
+        public readonly string DataPath;
+        public readonly IAttackRangeEditor RangeEditor;
+        public readonly bool EditStamina;
+
+        public AttackEditorEntry(string label, ScriptableObject asset, string dataPath,
+            IAttackRangeEditor rangeEditor, bool editStamina = false)
+        {
+            Label = label;
+            Asset = asset;
+            DataPath = dataPath;
+            RangeEditor = rangeEditor;
+            EditStamina = editStamina;
+        }
+    }
+
+    private AgentController _target;
     private Animator _animator;
-    private PlayerController _playerController;
-    private readonly List<(PlayerAttackSO Asset, int Step)> _attackAssets = new();
-    private readonly List<MonsterAttackSO> _monsterAttackAssets = new();
-    private readonly List<string> _attackLabels = new();
-    private int _selectedIndex = 0;
-    private int AttackCount => _attackLabels.Count;
+    private readonly List<AttackEditorEntry> _attacks = new();
+    private string[] _attackLabels;
+    private int _selectedIndex;
+    private SerializedObject _draft;
+    private SerializedProperty _attackData;
 
     private AnimationClip _currentClip;
     private float _animationTime;
+    private bool _isPreviewing;
     private bool _isSceneHandleEnabled = true;
-
-    // Local storage for editing
-    private AttackData _tempData;
 
     [MenuItem("Window/Custom/Agent Combat Editor")]
     public static void ShowWindow()
@@ -27,10 +43,10 @@ public class AgentCombatEditor : EditorWindow
         GetWindow<AgentCombatEditor>("Agent Combat Editor");
     }
 
-    public static void OpenWithTarget(AgentMeleeHitHandler2D handler)
+    public static void OpenWithTarget(AgentController controller)
     {
         AgentCombatEditor window = GetWindow<AgentCombatEditor>("Agent Combat Editor");
-        window._targetHandler = handler;
+        window._target = controller;
         window.RefreshTarget();
         window.Show();
     }
@@ -38,12 +54,17 @@ public class AgentCombatEditor : EditorWindow
     private void OnEnable()
     {
         SceneView.duringSceneGui += OnSceneGUI;
+        Undo.undoRedoPerformed += LoadFromSO;
     }
 
     private void OnDisable()
     {
         SceneView.duringSceneGui -= OnSceneGUI;
+        Undo.undoRedoPerformed -= LoadFromSO;
         StopAnimationMode();
+        _draft?.Dispose();
+        _draft = null;
+        _attackData = null;
     }
 
     private void OnGUI()
@@ -52,55 +73,66 @@ public class AgentCombatEditor : EditorWindow
         EditorGUILayout.LabelField("Target Setup", EditorStyles.boldLabel);
 
         EditorGUI.BeginChangeCheck();
-        _targetHandler = (AgentMeleeHitHandler2D)EditorGUILayout.ObjectField("Target Handler", _targetHandler, typeof(AgentMeleeHitHandler2D), true);
+        _target = (AgentController)EditorGUILayout.ObjectField(
+            "Target Agent", _target, typeof(AgentController), true);
         if (EditorGUI.EndChangeCheck()) RefreshTarget();
-        if (_targetHandler == null)
+        if (_target == null)
         {
-            EditorGUILayout.HelpBox("Assign an AgentMeleeHitHandler2D to edit its attack ranges.", MessageType.Info);
+            EditorGUILayout.HelpBox("Assign an AgentController to edit its attack ranges.", MessageType.Info);
+            return;
+        }
+
+        DrawAttackEditor();
+        DrawAnimationPreview();
+        if (GUI.changed) SceneView.RepaintAll();
+    }
+
+    private void DrawAttackEditor()
+    {
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Data Management", EditorStyles.boldLabel);
+
+        if (_attacks.Count == 0)
+        {
+            EditorGUILayout.HelpBox("This agent has no supported melee attack assets assigned.", MessageType.Info);
+            return;
+        }
+
+        EditorGUI.BeginChangeCheck();
+        _selectedIndex = EditorGUILayout.Popup("Select Attack", _selectedIndex, _attackLabels);
+        if (EditorGUI.EndChangeCheck()) SelectAttack();
+
+        AttackEditorEntry entry = _attacks[_selectedIndex];
+        using (new EditorGUI.DisabledScope(true))
+            EditorGUILayout.ObjectField("Attack Strategy Asset", entry.Asset, typeof(ScriptableObject), false);
+
+        if (EditorApplication.isPlaying)
+            EditorGUILayout.HelpBox("Editing source settings. Running attack copies update on the next Play session.", MessageType.Info);
+
+        using (new EditorGUILayout.HorizontalScope())
+        {
+            if (GUILayout.Button("Load from SO")) LoadFromSO();
+            if (GUILayout.Button("Save to SO")) SaveToSO();
+        }
+
+        if (_attackData == null)
+        {
+            EditorGUILayout.HelpBox("The selected asset no longer has this attack entry. Select the target again.", MessageType.Info);
             return;
         }
 
         EditorGUILayout.Space();
-        EditorGUILayout.LabelField("Data Management", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField("Editing Values", EditorStyles.boldLabel);
+        EditorGUILayout.PropertyField(_attackData.FindPropertyRelative(nameof(AttackData.damage)), new GUIContent("Damage"));
+        if (entry.EditStamina)
+            EditorGUILayout.PropertyField(_attackData.FindPropertyRelative(nameof(AttackData.usedStamina)), new GUIContent("Used Stamina"));
 
-        if (AttackCount > 0)
-        {
-            _selectedIndex = Mathf.Clamp(_selectedIndex, 0, AttackCount - 1);
-            EditorGUI.BeginChangeCheck();
-            _selectedIndex = EditorGUILayout.Popup("Select Index", _selectedIndex, _attackLabels.ToArray());
-            if (EditorGUI.EndChangeCheck()) LoadFromSO();
+        entry.RangeEditor.DrawFields(_attackData);
+        _isSceneHandleEnabled = EditorGUILayout.Toggle("Show Scene Handles", _isSceneHandleEnabled);
+    }
 
-            if (_playerController != null)
-            {
-                using (new EditorGUI.DisabledScope(true))
-                    EditorGUILayout.ObjectField("Attack Strategy Asset", _attackAssets[_selectedIndex].Asset, typeof(PlayerAttackSO), false);
-            }
-            else
-            {
-                using (new EditorGUI.DisabledScope(true))
-                    EditorGUILayout.ObjectField("Attack Strategy Asset", _monsterAttackAssets[_selectedIndex], typeof(MonsterAttackSO), false);
-            }
-
-            if (EditorApplication.isPlaying)
-                EditorGUILayout.HelpBox("Editing source settings. Running attack copies update on the next Play session.", MessageType.Info);
-
-            EditorGUILayout.BeginHorizontal();
-            if (GUILayout.Button("Load from SO")) LoadFromSO();
-            if (GUILayout.Button("Save to SO")) SaveToSO();
-            EditorGUILayout.EndHorizontal();
-
-            EditorGUILayout.Space();
-            EditorGUILayout.LabelField("Editing Values", EditorStyles.boldLabel);
-            _tempData.damage = EditorGUILayout.FloatField("Damage", _tempData.damage);
-            _tempData.usedStamina = EditorGUILayout.FloatField("Used Stamina", _tempData.usedStamina);
-            _tempData.offset = EditorGUILayout.Vector2Field("Offset", _tempData.offset);
-            _tempData.size = EditorGUILayout.Vector2Field("Size", _tempData.size);
-
-            _isSceneHandleEnabled = EditorGUILayout.Toggle("Show Scene Handles", _isSceneHandleEnabled);
-        }
-        else
-            EditorGUILayout.HelpBox("Assign attack SOs in the Player or Monster Attack Handler.", MessageType.Info);
-
+    private void DrawAnimationPreview()
+    {
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Animation Preview", EditorStyles.boldLabel);
 
@@ -134,81 +166,116 @@ public class AgentCombatEditor : EditorWindow
         _animationTime = EditorGUILayout.Slider("Timeline", _animationTime, 0f, 1f);
         if (EditorGUI.EndChangeCheck()) SampleAnimation();
         if (GUILayout.Button("Reset Pose / Stop Mode")) StopAnimationMode();
-        if (GUI.changed) SceneView.RepaintAll();
     }
 
-    // 대상 변경 시에만 Controller·Animator 및 편집할 SO 목록 확보.
+    // 대상 변경 시 장착 공격과 사각형 편집에 필요한 참조 확보.
     private void RefreshTarget()
     {
         StopAnimationMode();
-        _animator = null;
-        _playerController = null;
-        _attackAssets.Clear();
-        _monsterAttackAssets.Clear();
-        _attackLabels.Clear();
-        _selectedIndex = 0;
-        _tempData = default;
-        if (_targetHandler == null) return;
+        _animator = _target != null ? _target.GetComponentInChildren<Animator>() : null;
+        _currentClip = null;
+        _animationTime = 0f;
+        _attacks.Clear();
 
-        _animator = _targetHandler.GetComponentInChildren<Animator>();
-        AgentController controller = _targetHandler.GetComponent<AgentController>();
-        _playerController = controller as PlayerController;
-        if (_playerController != null)
+        if (_target != null && _target.TryGetComponent(out AgentMeleeHitHandler2D hitHandler))
+            BuildAttackEntries(new MeleeAttackRangeEditor(hitHandler));
+
+        _attackLabels = _attacks.ConvertAll(entry => entry.Label).ToArray();
+        _selectedIndex = 0;
+        SelectAttack();
+    }
+
+    // 장착 설정을 공통 편집 항목으로 변환.
+    private void BuildAttackEntries(IAttackRangeEditor rangeEditor)
+    {
+        switch (_target)
         {
-            foreach (PlayerAttackHandler.AttackDefinition definition in _playerController.AttackHandler.AttackDefinitions)
-            {
-                if (definition.Attack == null) continue;
-                for (int i = 0; i < definition.Attack.Attacks.Count; i++)
+            case PlayerController player:
+                foreach (PlayerAttackHandler.AttackDefinition definition in player.AttackHandler.AttackDefinitions)
                 {
-                    _attackAssets.Add((definition.Attack, i));
-                    _attackLabels.Add($"{definition.Role} / {i + 1}");
+                    PlayerAttackSO attack = definition.Attack;
+                    if (attack == null) continue;
+
+                    for (int i = 0; i < attack.Attacks.Count; i++)
+                        _attacks.Add(new AttackEditorEntry(
+                            $"{definition.Role} / {i + 1}", attack, $"_attacks.Array.data[{i}]", rangeEditor, editStamina: true));
                 }
-            }
+                break;
+
+            case MonsterController monster:
+                foreach (MonsterAttackHandler.AttackDefinition definition in monster.AttackHandler.AttackDefinitions)
+                {
+                    MonsterAttackSO attack = definition.Attack;
+                    if (attack != null)
+                        _attacks.Add(new AttackEditorEntry(attack.name, attack, nameof(MonsterAttackSO.Data), rangeEditor));
+                }
+                break;
+
+            case DemonSlimeController boss:
+                using (var serializedBoss = new SerializedObject(boss))
+                {
+                    SerializedProperty definitions = serializedBoss.FindProperty("_attack._attackDefinitions");
+                    for (int i = 0; i < definitions.arraySize; i++)
+                    {
+                        var attack = definitions.GetArrayElementAtIndex(i).FindPropertyRelative("Attack").objectReferenceValue
+                            as DemonSlimeAttackSO;
+                        if (attack == null) continue;
+
+                        string label = attack is DemonSlimeJumpAttackSO ? $"{attack.name} (Landing Origin)" : attack.name;
+                        _attacks.Add(new AttackEditorEntry(label, attack, "_hit", rangeEditor));
+                    }
+                }
+                break;
         }
-        else if (controller is MonsterController monsterController)
-        {
-            foreach (MonsterAttackHandler.AttackDefinition definition in monsterController.AttackHandler.AttackDefinitions)
-            {
-                if (definition.Attack == null) continue;
-                _monsterAttackAssets.Add(definition.Attack);
-                _attackLabels.Add(definition.Attack.name);
-            }
-        }
+    }
+
+    // 선택한 원본의 편집 버퍼 준비.
+    private void SelectAttack()
+    {
+        _draft?.Dispose();
+        _draft = _attacks.Count > 0 && _attacks[_selectedIndex].Asset != null
+            ? new SerializedObject(_attacks[_selectedIndex].Asset)
+            : null;
         LoadFromSO();
     }
 
+    // 저장값을 다시 읽어 입력란과 Scene 표시 동기화.
     private void LoadFromSO()
     {
-        if (_selectedIndex >= AttackCount) return;
-        _tempData = _playerController != null ? _attackAssets[_selectedIndex].Asset.Attacks[_attackAssets[_selectedIndex].Step]
-            : _monsterAttackAssets[_selectedIndex].Data;
+        _attackData = null;
+        if (_draft != null && _draft.targetObject != null)
+        {
+            _draft.Update();
+            _attackData = _draft.FindProperty(_attacks[_selectedIndex].DataPath);
+        }
+
+        Repaint();
         SceneView.RepaintAll();
     }
 
+    // 한 번의 저장을 하나의 Undo 단계로 기록.
     private void SaveToSO()
     {
-        if (_selectedIndex >= AttackCount) return;
-        Object asset = _playerController != null ? _attackAssets[_selectedIndex].Asset
-            : _monsterAttackAssets[_selectedIndex];
-        Undo.RecordObject(asset, "Save Attack Range");
-        var serializedAsset = new SerializedObject(asset);
-        SerializedProperty data = _playerController != null
-            ? serializedAsset.FindProperty("_attacks").GetArrayElementAtIndex(_attackAssets[_selectedIndex].Step)
-            : serializedAsset.FindProperty("Data");
-        data.FindPropertyRelative("damage").floatValue = _tempData.damage;
-        data.FindPropertyRelative("usedStamina").floatValue = _tempData.usedStamina;
-        data.FindPropertyRelative("offset").vector2Value = _tempData.offset;
-        data.FindPropertyRelative("size").vector2Value = _tempData.size;
-        serializedAsset.ApplyModifiedPropertiesWithoutUndo();
-        AssetDatabase.SaveAssetIfDirty(asset);
+        if (_attackData == null || _draft.targetObject == null || !_draft.hasModifiedProperties) return;
+
+        Undo.IncrementCurrentGroup();
+        Undo.SetCurrentGroupName("Save Attack Range");
+        if (_draft.ApplyModifiedProperties())
+            AssetDatabase.SaveAssetIfDirty(_draft.targetObject);
+        LoadFromSO();
     }
 
     private void SampleAnimation()
     {
-        if (_animator == null || _currentClip == null || _targetHandler == null) return;
+        if (_animator == null || _currentClip == null || _target == null) return;
 
-        if (!AnimationMode.InAnimationMode())
+        if (!_isPreviewing)
+        {
+            if (AnimationMode.InAnimationMode()) return;
+
             AnimationMode.StartAnimationMode();
+            _isPreviewing = true;
+        }
 
         AnimationMode.BeginSampling();
         AnimationMode.SampleAnimationClip(_animator.gameObject, _currentClip, _animationTime * _currentClip.length);
@@ -220,52 +287,23 @@ public class AgentCombatEditor : EditorWindow
 
     private void StopAnimationMode()
     {
+        if (!_isPreviewing) return;
+
         if (AnimationMode.InAnimationMode())
             AnimationMode.StopAnimationMode();
-        if (_animator != null) _animator.Rebind();
+
+        _isPreviewing = false;
         SceneView.RepaintAll();
     }
 
     private void OnSceneGUI(SceneView sceneView)
     {
-        if (!_isSceneHandleEnabled || _targetHandler == null || AttackCount == 0) return;
+        if (!_isSceneHandleEnabled || _target == null || _attackData == null) return;
 
-        float facing = _targetHandler.transform.localScale.x > 0 ? 1f : -1f;
-        Vector3 pos = _targetHandler.transform.position;
-        _targetHandler.GetHitBox(_tempData, out Vector2 center, out Vector2 size);
-        Vector3 areaCenter = new Vector3(center.x, center.y, pos.z);
-
-        Handles.color = Color.yellow;
-        Handles.DrawWireCube(areaCenter, new Vector3(size.x, size.y, 0.1f));
-
-        // Center Handle
-        EditorGUI.BeginChangeCheck();
-        Vector3 newCenter = Handles.FreeMoveHandle(areaCenter, 0.1f, Vector3.zero, Handles.RectangleHandleCap);
-        if (EditorGUI.EndChangeCheck())
+        if (_attacks[_selectedIndex].RangeEditor.DrawSceneHandles(_attackData))
         {
-            Vector3 delta = newCenter - pos;
-            _tempData.offset = new Vector2(delta.x * facing, delta.y);
             Repaint();
-        }
-
-        // Size Handles
-        Handles.color = Color.white;
-        EditorGUI.BeginChangeCheck();
-        Vector3 rightPoint = areaCenter + new Vector3(_tempData.size.x * 0.5f, 0, 0);
-        Vector3 newRight = Handles.Slider(rightPoint, Vector3.right, 0.05f, Handles.DotHandleCap, 0f);
-        if (EditorGUI.EndChangeCheck())
-        {
-            _tempData.size.x = Mathf.Max(0.1f, (newRight.x - areaCenter.x) * 2f);
-            Repaint();
-        }
-
-        EditorGUI.BeginChangeCheck();
-        Vector3 topPoint = areaCenter + new Vector3(0, _tempData.size.y * 0.5f, 0);
-        Vector3 newTop = Handles.Slider(topPoint, Vector3.up, 0.05f, Handles.DotHandleCap, 0f);
-        if (EditorGUI.EndChangeCheck())
-        {
-            _tempData.size.y = Mathf.Max(0.1f, (newTop.y - areaCenter.y) * 2f);
-            Repaint();
+            sceneView.Repaint();
         }
     }
 }
