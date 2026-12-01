@@ -28,7 +28,7 @@
 | 입력·선택 정책 | `Player/Input/PlayerInput.cs`, `PlayerInputCommands.inputactions`, `Player/Attack/PlayerAttackHandler.cs` |
 | 범위 편집 | `Assets/Editor/AgentCombat/`의 `AgentCombatEditor.cs`, `AgentControllerEditor.cs` |
 
-Animator·Clip은 `Assets/Prefabs/Player/Animations/`의 `Hero_Anim.controller`와 기존 `Hero_Attack*.anim`을 기준으로 확인한다. 이름이 같은 지상 3타·공중 State는 계층 경로로 구분한다.
+Animator·Clip은 `Assets/Prefabs/Agent/Player/Animations/`의 `Hero_Anim.controller`와 기존 `Hero_Attack*.anim`을 기준으로 확인한다. 이름이 같은 지상 3타·공중 State는 계층 경로로 구분한다.
 
 ## 2. 지정 모션에서 시작하는 작업 순서
 
@@ -86,7 +86,7 @@ Clip End → OnAnimationEnded → AttackEndTransition → State.Exit → 전략 
 
 - 역할 목록 순서는 선택에 영향을 주지 않는다. **지상 SO 내부의 AttackData 배열 순서는 콤보 단계와 대응**하므로 임의로 바꾸지 않는다.
 - PlayerAttackSO는 피해·범위·비용 배열과 실행 계약을 보유한다. 모션 선택값은 `AttackDefinition.AnimatorAttackType`에 역할별로 설정한다.
-- 공격 SO는 `Assets/Prefabs/Player/ScriptableObjects/Attacks/`에 배치한다. 현재 PlayerGroundComboAttack.asset과 PlayerAirAttack.asset 두 개다.
+- 공격 SO는 `Assets/Prefabs/Agent/Player/ScriptableObjects/Attacks/`에 배치한다. 현재 PlayerGroundComboAttack.asset과 PlayerAirAttack.asset 두 개다.
 - Player Stats의 공격 목록은 사용하지 않는다. 새 Player 공격을 기존 `AgentStatData.attackDatas`에 중복 등록하지 않는다. 지상 Monster도 전용 MonsterAttackSO를 사용한다.
 - 모션 선택값은 콤보 단계 번호가 아니다. 현재 지상 콤보 중 AttackType은 1을 유지한다.
 
@@ -182,7 +182,7 @@ Base Layer
 - Proxy·Controller의 `intParameter`는 일반 정수 전달용이며, 공격 경로에서만 `attackStep`으로 해석한다. 현재 OnFrame 처리 대상은 AttackState 계열이다.
 - 실제 Unity Animator와 Proxy는 같은 GameObject에 연결한다. 기존 함수 이름·Event 시점을 임의로 바꾸지 않는다.
 - 타격 Handler의 `_targetLayer`, 기존 SO 값·GUID·Prefab Override를 보존한다. 역할별 Attack과 AnimatorAttackType은 PlayerController의 `_attackHandler._attackDefinitions`에 설정한다.
-- 지정·신규 Clip과 End Clip은 `Assets/Prefabs/Player/Animations/`, 공격 SO는 `Assets/Prefabs/Player/ScriptableObjects/Attacks/`, 전용 SO 전략 클래스는 `Assets/Scripts/FSM/Player/Attack/AttackStrategy/`에 배치한다. 기존 사용자 경로·공유 에셋은 필요 없이 이동하지 않는다.
+- 지정·신규 Clip과 End Clip은 `Assets/Prefabs/Agent/Player/Animations/`, 공격 SO는 `Assets/Prefabs/Agent/Player/ScriptableObjects/Attacks/`, 전용 SO 전략 클래스는 `Assets/Scripts/FSM/Player/Attack/AttackStrategy/`에 배치한다. 기존 사용자 경로·공유 에셋은 필요 없이 이동하지 않는다.
 - Scene·Prefab·Animator·Clip·SO는 Unity Editor API로 변경한다. CLI는 샌드박스 밖에서 실행한다. 미저장 Scene을 자동 저장·재로드하지 않으며, 연결 불가 시 수동 설정 위치·값을 안내한다.
 - 코드 주석은 짧은 단답형으로 작성한다. 과도한 throw 검증·중복 null 체크·임시 Migration·Verification 스크립트를 추가하지 않는다.
 

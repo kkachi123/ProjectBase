@@ -521,6 +521,11 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 2026-12-01 Unity 컴파일과 다섯 Prefab의 공격 목록을 확인했다. Flying Eye의 좌우 중심 핸들·크기 조절과 테스트 SO에서의 저장·불러오기·Undo/Redo, 애니메이션 미리보기 복원을 확인했다.
 - InGame Play에서 Attack2의 좌·우·대각선 판정이 지정 Event에서 동작했고, Player Collider 두 개가 겹쳐도 피해는 한 번 적용됐다. 데몬 슬라임 Cleave 좌우 타격·Jump 착지 피해와 가상 입력을 사용한 Player 지상 3타 콤보를 확인했다. InGame 직접 실행 시 기존 `InGameUI.Awake` 오류가 재현됐다.
 
+### 4.19 Agent 프리팹 폴더 정리
+
+- `Assets/Prefabs/Agent/` 아래에 `Player/`, `Monster/`, `Boss/`를 모았다. 각 폴더의 하위 구조를 보존하고 제작 가이드와 Goblin 프리팹을 불러오는 EditMode 테스트 경로를 갱신했다.
+- Unity Editor에서 이동한 에셋과 `.meta` 파일 305개의 내용, 프리팹 10개와 `InGame`·`InGameChunk` 씬의 의존 GUID가 기존과 일치했다. 기존 `InGame` 씬 작업본을 보존했고 Unity 컴파일과 대상 EditMode 테스트를 통과했다.
+
 ## 5. 검증 상태
 
 아래 이전 단계의 완료 기록은 당시 검증 이력이다. 데몬 슬라임의 최신 검증은 4.16절에 기록한다. 전체 Monster·Player 회귀는 남아 있다.

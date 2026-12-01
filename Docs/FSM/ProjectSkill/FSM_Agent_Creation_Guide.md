@@ -22,7 +22,7 @@
 | 기본 Monster 재사용 사례 | `Monster/Grounded/@Hub/`, `MonsterState/`, `Attack/`, `Handler/`, `SOData/` |
 | 추가 행동이 있을 때 | `GroundedAgent/`, `Player/`의 해당 State·Factory·Handler |
 
-지상 에셋은 `Assets/Prefabs/Monster/Grounded/`의 `BasicMonster.prefab`, `Goblin/Goblin.prefab`, `Animations/BasicMonster_Anim.controller`를 확인한다. 지상 일반 Monster는 [현재 제작 가이드](FSM_Grounded_Monster_Creation_Guide.md)를 따른다. 과거 계획·가상 설계를 구현된 기능으로 취급하지 않는다.
+Agent 에셋은 `Assets/Prefabs/Agent/` 아래 `Player/`, `Monster/`, `Boss/`로 분류한다. 지상 에셋은 `Assets/Prefabs/Agent/Monster/Grounded/`의 `BasicMonster.prefab`, `Goblin/Goblin.prefab`, `Animations/BasicMonster_Anim.controller`를 확인한다. 지상 일반 Monster는 [현재 제작 가이드](FSM_Grounded_Monster_Creation_Guide.md)를 따른다. 과거 계획·가상 설계를 구현된 기능으로 취급하지 않는다.
 
 ## 3. 재사용 또는 확장 결정
 
@@ -77,10 +77,10 @@ Monster: 대상·거리·간격 → MonsterAttackTransition → TryPrepareAttack
 
 | 결과물 | 경로 |
 | --- | --- |
-| 지상 공용 템플릿·Animator·이름 데이터 | `Assets/Prefabs/Monster/Grounded/BasicMonster.prefab`, `Grounded/Animations/` |
-| 지상 완성 Variant | `Assets/Prefabs/Monster/Grounded/{AgentName}/{AgentName}.prefab` |
-| 지상 종별 Clip·Override·Stat·Motor·작업용 Sprite | `Assets/Prefabs/Monster/Grounded/{AgentName}/` 아래 `Animations/`, `ScriptableObjects/`, `Sprites/` |
-| 공중 Monster 에셋 | `Assets/Prefabs/Monster/Flying/{AgentName}/` 아래 종별 분류 |
+| 지상 공용 템플릿·Animator·이름 데이터 | `Assets/Prefabs/Agent/Monster/Grounded/BasicMonster.prefab`, `Grounded/Animations/` |
+| 지상 완성 Variant | `Assets/Prefabs/Agent/Monster/Grounded/{AgentName}/{AgentName}.prefab` |
+| 지상 종별 Clip·Override·Stat·Motor·작업용 Sprite | `Assets/Prefabs/Agent/Monster/Grounded/{AgentName}/` 아래 `Animations/`, `ScriptableObjects/`, `Sprites/` |
+| 공중 Monster 에셋 | `Assets/Prefabs/Agent/Monster/Flying/{AgentName}/` 아래 종별 분류 |
 
 - `BasicMonster.prefab`은 Stat·Motor 데이터가 비어 있는 템플릿이다. `Goblin.prefab`을 연결 사례로 삼고 Variant에 종별 참조를 채운다.
 - Root에는 Controller·Animator 어댑터·Motor·Rigidbody2D·Collider2D·Health·근접 타격·GroundDetector·PlayerDetector를 둔다. Monster에는 Input·BT를 추가하지 않는다. Visual에는 SpriteRenderer·실제 Unity Animator·Proxy를 둔다.
