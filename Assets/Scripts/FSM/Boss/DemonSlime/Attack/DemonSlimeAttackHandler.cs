@@ -27,6 +27,14 @@ namespace ProjectRE
         internal int RecoveryType { get; private set; }
         internal float RecoveryDuration { get; private set; }
 
+        // 장착된 공격 원본 조회.
+        internal IEnumerable<(ScriptableObject Asset, string Label)> GetEquippedAttacks()
+        {
+            foreach (AttackDefinition definition in _attackDefinitions)
+                if (definition.Attack != null)
+                    yield return (definition.Attack, definition.Attack.name);
+        }
+
         /// <summary>장착 SO마다 개체별 실행 복제본 생성.</summary>
         internal void Initialize(DemonSlimeAttackContext context)
         {

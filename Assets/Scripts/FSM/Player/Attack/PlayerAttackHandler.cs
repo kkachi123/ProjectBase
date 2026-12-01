@@ -25,7 +25,13 @@ namespace ProjectRE
 
         [SerializeField] private AttackDefinition[] _attackDefinitions = Array.Empty<AttackDefinition>();
         /// <summary>Combat Editor의 역할별 공격 SO 목록 조회용 접근자.</summary>
-        public IReadOnlyList<AttackDefinition> AttackDefinitions => _attackDefinitions;
+        // 역할별 장착 원본 조회.
+        internal IEnumerable<(ScriptableObject Asset, string Label)> GetEquippedAttacks()
+        {
+            foreach (AttackDefinition definition in _attackDefinitions)
+                if (definition.Attack != null)
+                    yield return (definition.Attack, definition.Role.ToString());
+        }
 
         private readonly Dictionary<PlayerAttackRole, (PlayerAttackSO Strategy, int AnimatorAttackType)> _strategies = new();
         private GroundDetector _groundDetector;

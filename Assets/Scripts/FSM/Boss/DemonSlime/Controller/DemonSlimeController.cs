@@ -1,12 +1,13 @@
 namespace ProjectRE
 {
     using System;
+    using System.Collections.Generic;
     using UniRx;
     using UnityEngine;
 
     [RequireComponent(typeof(DemonSlimeAnimator), typeof(GroundedMotor2D), typeof(GroundDetector))]
     [RequireComponent(typeof(AgentMeleeHitHandler2D), typeof(Collider2D))]
-    public sealed class DemonSlimeController : AgentController
+    public sealed class DemonSlimeController : AgentController, IAttackLoadoutSource
     {
         [SerializeField] private GroundedMotorData _motorData;
         [SerializeField] private SpriteRenderer _sprite;
@@ -33,6 +34,9 @@ namespace ProjectRE
         internal bool HasLivingPlayer => _player != null && _player.isActiveAndEnabled && !_player.Health.IsDead.Value;
         internal bool HasPlayerInArena => HasLivingPlayer && _arena.Contains(_player.transform.position);
         internal float PlayerX => _player.transform.position.x;
+
+        IEnumerable<(ScriptableObject Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
+            => _attack.GetEquippedAttacks();
 
         protected override void Awake()
         {

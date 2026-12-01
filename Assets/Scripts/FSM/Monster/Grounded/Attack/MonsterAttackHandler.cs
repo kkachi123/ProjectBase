@@ -17,7 +17,13 @@ namespace ProjectRE
 
         [SerializeField] private AttackDefinition[] _attackDefinitions = Array.Empty<AttackDefinition>();
         /// <summary>Combat Editor의 장착 공격 원본 SO 조회.</summary>
-        public IReadOnlyList<AttackDefinition> AttackDefinitions => _attackDefinitions;
+        // 장착된 공격 원본 조회.
+        internal IEnumerable<(ScriptableObject Asset, string Label)> GetEquippedAttacks()
+        {
+            foreach (AttackDefinition definition in _attackDefinitions)
+                if (definition.Attack != null)
+                    yield return (definition.Attack, definition.Attack.name);
+        }
 
         private readonly List<MonsterAttackSO> _strategies = new();
         private readonly List<MonsterAttackSO> _eligible = new();
