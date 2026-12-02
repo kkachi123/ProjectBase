@@ -7,12 +7,25 @@ namespace ProjectRE
     [RequireComponent(typeof(AgentMeleeHitHandler2D), typeof(Collider2D))]
     public sealed class DemonSlimeController : AgentController, IAttackLoadoutSource
     {
-        [SerializeField] private GroundedMotorData _motorData;
-        [SerializeField] private SpriteRenderer _sprite;
-        [SerializeField] private LayerMask _terrainLayers;
-        [SerializeField] private Vector2 _arenaOffset = new(0f, 2f);
-        [SerializeField] private Vector2 _arenaSize = new(12f, 6f);
-        [SerializeField] private DemonSlimeAttackHandler _attack = new();
+        [Header("이동과 피격 연출")]
+        [SerializeField, Tooltip("플레이어에게 걸어서 접근할 때 사용하는 이동 설정입니다.")]
+        private GroundedMotorData _motorData;
+        [SerializeField, Tooltip("비치명 피해를 받았을 때 잠시 색을 바꿀 스프라이트입니다.")]
+        private SpriteRenderer _sprite;
+
+        [Header("점프 공격 지형")]
+        [SerializeField, Tooltip("점프 공격 중 착지 타격을 일으키는 바닥과 수평 이동을 막는 벽의 레이어입니다.")]
+        private LayerMask _terrainLayers;
+
+        [Header("전투 구역")]
+        [SerializeField, Tooltip("보스의 초기 위치에서 전투 구역 중심까지의 XY 오프셋입니다.")]
+        private Vector2 _arenaOffset = new(0f, 2f);
+        [SerializeField, Tooltip("교전 시작과 접근·점프 이동 경계에 사용하는 구역의 가로·세로 크기입니다.")]
+        private Vector2 _arenaSize = new(12f, 6f);
+
+        [Header("장착 공격")]
+        [SerializeField, Tooltip("사용할 공격 SO와 각 공격의 Animator 타입을 설정합니다.")]
+        private DemonSlimeAttackHandler _attack = new();
 
         private DemonSlimeAnimator _animator;
         private GroundDetector _ground;
