@@ -6,24 +6,20 @@ namespace ProjectRE
     public sealed class DemonSlimeJumpAttackSO : DemonSlimeAttackSO
     {
         [SerializeField, Min(0f)] private float _jumpImpulse = 4f;
-        [SerializeField, Min(0f)] private float _travelSpeed = 5.5f;
-        [SerializeField, Min(0f)] private float _maxTravelDistance = 4.5f;
         [SerializeField, Min(0f)] private float _landingTimeout = 1.2f;
 
         private readonly RaycastHit2D[] _terrainHits = new RaycastHit2D[8];
         private readonly ContactPoint2D[] _terrainContacts = new ContactPoint2D[8];
         private float _goalX;
         private float _direction;
+        private float _horizontalSpeed;
         private float _elapsed;
         private bool _launched;
         private bool _leftGround;
         private bool _wallBlocked;
 
-        protected override void OnBegin(float targetX, float direction)
+        protected override void OnBegin()
         {
-            float originX = Context.Owner.position.x;
-            _goalX = Context.ClampX(Mathf.Clamp(targetX, originX - _maxTravelDistance, originX + _maxTravelDistance));
-            _direction = direction;
             _elapsed = 0f;
             _launched = false;
             _leftGround = false;
@@ -35,9 +31,23 @@ namespace ProjectRE
             if (cue != DemonSlimeAnimationCue.JumpLaunch || _launched || IsComplete)
                 return;
 
+            Rigidbody2D body = Context.Body.attachedRigidbody;
+            _goalX = Context.Encounter.ClampX(Context.Encounter.PlayerX);
+            float deltaX = _goalX - body.position.x;
+            _direction = Mathf.Sign(deltaX == 0f ? Context.Owner.localScale.x : deltaX);
+            _horizontalSpeed = Mathf.Abs(deltaX) / GetTravelTime(body);
             _launched = true;
             Context.Motor.Jump(_jumpImpulse);
             Context.Animator.SetJumpAirborne(true);
+        }
+
+        private float GetTravelTime(Rigidbody2D body)
+        {
+            float gravity = -Physics2D.gravity.y * body.gravityScale;
+            float launchSpeed = _jumpImpulse / body.mass;
+            float flightTime = gravity > 0f ? 2f * launchSpeed / gravity : _landingTimeout;
+            // 출발 높이로 돌아오는 물리 스텝 전에 수평 이동을 마친다.
+            return Mathf.Max(Time.fixedDeltaTime, flightTime - Time.fixedDeltaTime);
         }
 
         /// <summary>실제 접지 이탈과 하강 후 착지를 기준으로 타격.</summary>
@@ -76,8 +86,9 @@ namespace ProjectRE
         private void MoveTowardsGoal(float deltaTime)
         {
             Vector2 forward = Vector2.right * _direction;
-            float remaining = Mathf.Max(0f, (_goalX - Context.Owner.position.x) * _direction);
-            float stepDistance = Mathf.Min(remaining, _travelSpeed * deltaTime);
+            float currentX = Context.Body.attachedRigidbody.position.x;
+            float remaining = Mathf.Max(0f, (_goalX - currentX) * _direction);
+            float stepDistance = Mathf.Min(remaining, _horizontalSpeed * deltaTime);
             if (!_wallBlocked && stepDistance > 0f)
                 _wallBlocked = HasWallAhead(forward, stepDistance);
 

@@ -6,11 +6,19 @@
 
 ## 1단계 — 데몬 슬라임 행동 판단 분리
 
-- [ ] `DemonSlimeStateData.Boss`를 제거하고 State와 Factory에 대상·구역, 이동, 공격에 필요한 의존성을 전달한다. 보스 전투 구역 객체가 Player의 생존·위치·구역 진입 여부를 제공한다. 최초 구역 좌표와 몸통 폭을 반영한 X 경계 계산을 `Approach`와 JumpAttack이 공유한다. 씬에 배치된 Player를 연결하는 기존 시점과 구역의 직렬화 설정을 보존한다.
-- [ ] `DemonSlimeApproachState`가 쿨타임 대기, 접지 상태와 구역 경계를 고려한 접근, 이동 모션을 처리한다. AttackHandler가 접지 후 공격 준비와 예약을 맡고 Factory가 그 메서드를 전이 조건으로 연결한다. 공격 거리, 쿨타임, 예약 시간과 전이 등록 순서를 보존한다.
-- [ ] 피해 색상 표현을 별도 객체로 옮긴다. `Recovery`에만 기존 `GetHitTransition`을 등록해 경직을 처리하고, 사망 전이를 먼저 평가한다. Controller는 Hit·Death 종료 이벤트를 현재 상태에 맞춰 전달하고, 공격 이벤트는 생존 조건을 확인한 뒤 활성 공격 State에 전달한다. 각 공격 전략이 자기 이벤트를 해석한다.
+- [x] `DemonSlimeStateData.Boss`를 제거하고 State와 Factory에 대상·구역, 이동, 공격 의존성을 직접 전달한다. `DemonSlimeEncounter`가 Player의 생존·위치·구역 진입을 판정하고, 최초 위치에 고정된 구역과 몸통 폭을 반영한 X 경계를 제공한다. `Approach`와 JumpAttack이 이 경계를 공유한다.
+- [x] AttackHandler는 접지 상태에서 쿨타임이 끝났고 수평 거리가 해당 공격의 `MaxDistance` 이내인 후보를 고른다. 후보 하나는 즉시 발동하고, 여러 개는 균등 추첨한다. Factory는 이 판정을 기존 전이 순서에서 평가한다.
+- [x] `DemonSlimeApproachState`가 공통 접근을 맡는다. 즉시 발동할 후보가 없고 쿨타임이 끝난 공격이 있으면 구역 경계 안에서 플레이어 쪽으로 이동한다. 모든 공격이 쿨타임이면 거리와 관계없이 정지한다. 이동 중에도 매 프레임 공격을 평가한다. Cleave 전용 접근 예약과 `Pursuit Distance`·`Pursuit Duration` 설정을 제거한다.
+- [x] Cleave는 발동 거리 6 이내에서 근접 타격을 실행한다. JumpAttack은 발동 거리 12 이내에서 시작하고 도약 이벤트에서 Player X를 고정한다. 이동 속도는 목표까지의 거리와 예상 체공 시간으로 정한다. 타격 범위와 회복 진입부터 적용하는 쿨타임을 유지한다.
+- [x] 피해 색상 표현을 별도 객체로 옮긴다. `Recovery`에만 기존 `GetHitTransition`을 등록하고 사망 전이를 먼저 평가한다. Controller는 Hit·Death 종료 이벤트를 해당 상태에 전달하고, 공격 이벤트는 생존 조건을 확인한 뒤 활성 공격 State에 전달한다. 각 공격 전략이 자기 이벤트를 해석한다.
 
-**검증** — `InGame`에서 동일한 입력과 거리로 구역 진입·이탈, 전 공격 쿨타임 대기, Cleave 추적·타격, JumpAttack 착지·경계를 비교한다. 비치명 피격 시 색상 변화와 복원, 회복 중에만 경직, 사망 시 공격 중단·종료를 확인한다. Prefab·Scene 직렬화 값, 공격 거리 Gizmo와 장착 SO 조회도 확인한다.
+**검증**
+
+- `InGame`에서 수평 거리 8일 때 준비된 JumpAttack의 즉시 발동을 확인한다. JumpAttack이 쿨타임이고 Cleave가 준비됐으면 접근하며, 쿨타임이 이어지면 거리 6 이내에서 Cleave를 발동한다. 접근 중 거리 6에 들어오기 전에 JumpAttack이 준비되면 즉시 선택되는지도 확인한다.
+- 두 공격이 준비된 거리 6 이내의 무작위 선택과 모든 공격이 쿨타임일 때의 정지·재개를 확인한다. JumpAttack의 착지·구역 경계와 두 공격의 피해 판정도 확인한다.
+- 비치명 피격의 색상 변화·복원, 회복 중 경직, 사망 우선 처리, 비활성화 시 구독 정리를 확인한다. Unity 컴파일, Prefab·Scene 설정, 장착 SO 조회와 발동 거리 Gizmo도 확인한다.
+
+Unity 컴파일과 전투 Play 시나리오를 통과했다. Gizmo 조회는 Cleave 6, JumpAttack 12를 반환했다. Scene 뷰 캡처에서 거리 라벨은 확인하지 못했다. [검증 기록](Refactoring_Log/FSM_Refactoring_Source_Log.md#421-데몬-슬라임-controller-책임-분리)을 참고한다.
 
 ## 2단계 — 지상·비행 몬스터 Player 연결 공통화
 

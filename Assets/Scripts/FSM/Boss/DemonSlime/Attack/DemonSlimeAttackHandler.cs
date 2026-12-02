@@ -35,10 +35,6 @@ namespace ProjectRE
         private EquippedAttack _prepared;
         private EquippedAttack _active;
         private EquippedAttack _completed;
-        private EquippedAttack _pursuit;
-        private bool _pursuitAttempted;
-        private float _pursuitEndsAt;
-        private float _targetX;
         private float _direction;
 
         internal bool IsComplete => _active.Attack.IsComplete;
@@ -88,60 +84,25 @@ namespace ProjectRE
             return false;
         }
 
-        /// <summary>예약한 추적을 수행하거나 발동 가능한 공격을 추첨.</summary>
+        /// <summary>현재 발동 가능한 공격만 추첨.</summary>
         internal bool TryPrepareAttack(float targetX, float now)
         {
+            if (!_context.Ground.IsGrounded)
+                return false;
+
             float deltaX = targetX - _context.Owner.position.x;
             float distance = Mathf.Abs(deltaX);
 
-            if (_pursuit?.Attack is DemonSlimeCleaveSO reservedCleave)
-            {
-                if (now < _pursuitEndsAt && distance <= reservedCleave.PursuitDistance)
-                    return distance <= reservedCleave.MaxDistance && Prepare(_pursuit, targetX, deltaX);
-
-                _pursuit = null;
-            }
-
             _eligible.Clear();
-            EquippedAttack pursuit = null;
             foreach (var candidate in _strategies)
-            {
-                if (now < candidate.ReadyAt)
-                    continue;
-
-                if (distance <= candidate.Attack.MaxDistance)
+                if (now >= candidate.ReadyAt && distance <= candidate.Attack.MaxDistance)
                     _eligible.Add(candidate);
-                else if (!_pursuitAttempted && pursuit == null && candidate.Attack is DemonSlimeCleaveSO cleave
-                    && distance <= cleave.PursuitDistance && cleave.PursuitDuration > 0f)
-                    pursuit = candidate;
-            }
 
-            if (_eligible.Count > 0)
-            {
-                int index = _eligible.Count == 1 ? 0 : UnityEngine.Random.Range(0, _eligible.Count);
-                return Prepare(_eligible[index], targetX, deltaX);
-            }
+            if (_eligible.Count == 0)
+                return false;
 
-            if (pursuit?.Attack is DemonSlimeCleaveSO pursuitCleave)
-            {
-                _pursuit = pursuit;
-                _pursuitAttempted = true;
-                _pursuitEndsAt = now + pursuitCleave.PursuitDuration;
-            }
-
-            return false;
-        }
-
-        internal void ClearPursuit()
-        {
-            _pursuit = null;
-            _pursuitAttempted = false;
-        }
-
-        private bool Prepare(EquippedAttack attack, float targetX, float deltaX)
-        {
-            _prepared = attack;
-            _targetX = targetX;
+            int index = _eligible.Count == 1 ? 0 : UnityEngine.Random.Range(0, _eligible.Count);
+            _prepared = _eligible[index];
             _direction = deltaX == 0f ? Mathf.Sign(_context.Owner.localScale.x) : Mathf.Sign(deltaX);
             return true;
         }
@@ -152,7 +113,7 @@ namespace ProjectRE
             _prepared = null;
             _completed = null;
             _context.Animator.SetAttackType(_active.AnimatorAttackType);
-            _active.Attack.Begin(_targetX, _direction);
+            _active.Attack.Begin(_direction);
         }
 
         internal void FixedExecute(float deltaTime) => _active.Attack.FixedExecute(deltaTime);

@@ -2,10 +2,14 @@ namespace ProjectRE
 {
     using System;
     using System.Collections.Generic;
+    using UnityEngine;
 
     internal sealed class DemonSlimeStateData : StateFactoryData
     {
-        public DemonSlimeController Boss { get; set; }
+        public Transform Owner { get; set; }
+        public GroundDetector Ground { get; set; }
+        public GroundedMotorData MotorData { get; set; }
+        public DemonSlimeEncounter Encounter { get; set; }
         public DemonSlimeAnimator BossAnimator { get; }
         public GroundedMovementHandler2D Movement { get; set; }
         public DemonSlimeAttackHandler Attack { get; set; }
@@ -35,22 +39,22 @@ namespace ProjectRE
                 if (entry.Key != typeof(DeathState))
                     entry.Value.AddTransition(new DeathTransition(data.Health.IsDead));
 
-            var boss = data.Boss;
+            var encounter = data.Encounter;
             var idle = states[typeof(DemonSlimeIdleState)];
-            idle.AddTransition(new DemonSlimeTransition<DemonSlimeApproachState>(() => boss.HasPlayerInArena));
+            idle.AddTransition(new DemonSlimeTransition<DemonSlimeApproachState>(() => encounter.HasPlayerInArena));
 
             var approach = states[typeof(DemonSlimeApproachState)];
-            approach.AddTransition(new DemonSlimeTransition<DemonSlimeIdleState>(() => !boss.HasPlayerInArena));
-            approach.AddTransition(new DemonSlimeTransition<AttackState>(boss.TryPrepareAttack));
+            approach.AddTransition(new DemonSlimeTransition<DemonSlimeIdleState>(() => !encounter.HasPlayerInArena));
+            approach.AddTransition(new DemonSlimeTransition<AttackState>(() => data.Attack.TryPrepareAttack(encounter.PlayerX, Time.time)));
 
             var attack = states[typeof(AttackState)];
-            attack.AddTransition(new DemonSlimeTransition<DemonSlimeIdleState>(() => !boss.HasLivingPlayer));
+            attack.AddTransition(new DemonSlimeTransition<DemonSlimeIdleState>(() => !encounter.HasLivingPlayer));
             attack.AddTransition(new DemonSlimeTransition<DemonSlimeRecoveryState>(() => data.Attack.IsComplete));
 
             var recovery = (DemonSlimeRecoveryState)states[typeof(DemonSlimeRecoveryState)];
-            recovery.AddTransition(new DemonSlimeTransition<HitState>(() => recovery.StaggerRequested));
-            recovery.AddTransition(new DemonSlimeTransition<DemonSlimeIdleState>(() => !boss.HasLivingPlayer));
-            recovery.AddTransition(new DemonSlimeTransition<DemonSlimeApproachState>(() => recovery.IsComplete && boss.HasPlayerInArena));
+            recovery.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
+            recovery.AddTransition(new DemonSlimeTransition<DemonSlimeIdleState>(() => !encounter.HasLivingPlayer));
+            recovery.AddTransition(new DemonSlimeTransition<DemonSlimeApproachState>(() => recovery.IsComplete && encounter.HasPlayerInArena));
             recovery.AddTransition(new DemonSlimeTransition<DemonSlimeIdleState>(() => recovery.IsComplete));
 
             states[typeof(HitState)].AddTransition(new GetHitEndTransition(data.AnimationEventSource, typeof(DemonSlimeApproachState)));
