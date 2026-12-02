@@ -2,7 +2,7 @@
 
 Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 다음 작업을 정리한다. 작업 방법은 Guide를, 상세 변경·검증 이력은 [리팩토링 로그](Refactoring_Log/FSM_Refactoring_Source_Log.md)를 기준으로 한다.
 
-> 2026-11-30 데몬 슬라임 1차 전투 검증까지 반영. 실제 작업 전에는 현재 코드와 에셋을 다시 확인한다.
+> 2026-12-02 지상·비행 몬스터의 Player 연결 공통화 검증까지 반영. 실제 작업 전에는 현재 코드와 에셋을 다시 확인한다.
 
 ## 현재 상태
 
@@ -26,6 +26,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 - [x] Player·지상 Monster의 Factory와 Flying 이동 기반을 소스에서 확인한다.
 - [x] Skeleton Variant·공격 에셋과 기존 검증 이력을 확인한다.
 - [x] 보스 구현 전 FSM 스크립트의 C# 참조와 Unity 에셋 의존성을 확인하고 미사용 코드와 설정을 정리했다. 검증 범위는 [리팩토링 로그](Refactoring_Log/FSM_Refactoring_Source_Log.md#415-보스-구현-전-fsm-미사용-코드-정리)를 참고한다.
+- [x] 지상·비행 몬스터의 Player 연결을 공통화했다. `InGame` 직접 배치 연결과 `InGameChunk` 등록·해제·교체, 몬스터 재활성화 때의 구독을 확인했다. [검증 기록](Refactoring_Log/FSM_Refactoring_Source_Log.md#423-지상비행-몬스터-player-연결-공통화)
 - [ ] 작업 시작 시 대상 Prefab·Animator·Animation Event와 관련 로그를 현재 상태에 맞게 대조한다.
 
 완료 기준: 대상별 실제 연결과 남은 검증을 확인하고 후속 단계의 기준을 갱신한다.

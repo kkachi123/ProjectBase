@@ -1,7 +1,5 @@
 # 데몬 슬라임 보스전 확장 계획
 
-> **일시정지.** [몬스터 Controller 책임 분리](Monster_Controller_Responsibility_Plan.md)의 두 단계 구현과 검증을 완료한 뒤 2단계부터 재개한다.
-
 ## 목표
 
 `InGame`에 설정된 2-Chunk 전투 구역(38 × 18)에서 Cleave·JumpAttack·BigAttack·Howling을 거리와 공격별 쿨타임에 따라 실행한다. 기존 Attack·Recovery·Hit·Death 흐름을 사용하고, 보스는 회복 중 피해를 받았을 때 경직된다.
@@ -12,15 +10,15 @@
 
 ## 단계별 구현과 검증
 
-### 1. 공격별 쿨타임·Cleave 추적·거리 Gizmo
+### 1. 공격별 쿨타임·공통 접근·거리 Gizmo
 
 - [x] 공격 SO에 `Cooldown`을 추가하고 AttackHandler에 개체별 다음 사용 가능 시각을 기록한다. `Recovery` 진입 시 Cleave 1.5초, JumpAttack 3.5초의 쿨타임을 적용한다.
 - [x] 장착한 공격이 모두 쿨타임이면 거리 판정보다 먼저 `Approach`에서 수평 이동을 멈추고 Idle 모션을 표시한다. 하나라도 쿨타임이 끝나면 공격과 추적 조건을 다시 평가한다.
 - [x] AttackHandler는 발동 거리와 쿨타임을 모두 충족한 공격을 재사용 `List`에 담는다. 후보가 여러 개면 같은 확률로 하나를 선택하고, 하나면 즉시 발동한다.
-- [x] 즉시 발동할 후보가 없으면 쿨타임이 끝난 Cleave를 수평 거리 6 이내에서 예약한다. 기존 `Approach`로 최대 2초 추적하고, SO에서 설정한 `MaxDistance` 이내에서 공격한다. 추적 한계나 대상 이탈로 예약을 해제한 뒤 같은 `Approach`에서는 재예약하지 않는다. 준비된 공격이 있으면 기존 이동으로 접근한다.
+- [x] 준비된 공격이 모두 사거리 밖이면 `Approach`에서 Player 쪽으로 이동한다. 접근 중에도 공격 발동 조건을 평가한다. 발동 거리는 Cleave 6, JumpAttack 12다.
 - [x] 보스 선택 시 전투 구역 Gizmo와 함께 공격별 `MaxDistance`를 이름·값과 높이가 다른 좌우 가로선으로 표시한다. 발동 거리는 공격 SO Inspector에서 조정한다.
 
-**검증** — 두 공격이 모두 쿨타임이면 모든 발동 거리 밖에서도 접근을 멈추고, 하나라도 준비되면 행동을 재개한다. 두 공격이 모두 발동 가능한 근거리에서는 각각 선택될 수 있고, 발동 가능한 공격이 하나면 즉시 실행한다. 중거리에서 JumpAttack이 쿨타임 중이고 Cleave를 예약할 수 있으면 발동 거리까지 추적한다. Cleave 타격 프레임에는 기존 사각형으로 피해를 판정하며, 각 SO의 발동 거리값이 Gizmo에 표시된다.
+**검증** — 전 공격 쿨타임 중 정지와 행동 재개, 근거리 무작위 선택, 중거리 즉시 점프 및 접근 중 공격 발동을 확인했다. Cleave의 타격 판정과 Gizmo가 조회하는 거리값도 확인했다. [검증 기록](Refactoring_Log/FSM_Refactoring_Source_Log.md#421-데몬-슬라임-controller-책임-분리)
 
 ### 2. Player 피격 무적
 

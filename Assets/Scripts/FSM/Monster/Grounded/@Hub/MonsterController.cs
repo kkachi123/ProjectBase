@@ -20,7 +20,7 @@ namespace ProjectRE
         private PlayerDetector _detector;
         private Collider2D _bodyCollider;
         private MonsterTargetHandler _target;
-        private TestPlayerManager _playerManager;
+        private MonsterPlayerConnection _playerConnection;
         // 최초 Start 전의 OnEnable·OnDisable만 구분.
         private bool _started;
 
@@ -59,27 +59,10 @@ namespace ProjectRE
                 AnimationEventSource = this
             });
             base.Start();
+            _playerConnection = new MonsterPlayerConnection(BindPlayer);
             _started = true;
-            ConnectPlayer();
+            _playerConnection.Connect();
             ChangeState(Health.IsDead.Value ? typeof(DeathState) : typeof(MonsterPatrolWaitState));
-        }
-
-        /// <summary>직접 배치 Player 우선 사용. 그 외에는 생성·등록 이벤트 연결.</summary>
-        private void ConnectPlayer()
-        {
-            ScenePlayerManager sceneManager = ScenePlayerManager.Instance;
-            if (sceneManager != null && sceneManager.Player != null)
-            {
-                BindPlayer(sceneManager.Player);
-                return;
-            }
-
-            _playerManager = Managers.Instance?.Player;
-            if (_playerManager != null)
-            {
-                _playerManager.OnPlayerChanged += BindPlayer;
-                BindPlayer(_playerManager.CurrentPlayer);
-            }
         }
 
         /// <summary>등록·해제 시 대상 참조와 인식 결과 즉시 갱신.</summary>
@@ -92,15 +75,6 @@ namespace ProjectRE
             }
             _target.BindPlayer(player.Health, player.GetComponent<Collider2D>());
             _target.UpdateTarget();
-        }
-
-        /// <summary>등록 이벤트 구독 해제.</summary>
-        private void DisconnectPlayer()
-        {
-            if (_playerManager == null)
-                return;
-            _playerManager.OnPlayerChanged -= BindPlayer;
-            _playerManager = null;
         }
 
         /// <summary>대상 판정 갱신 후 현재 State 전이·행동 실행.</summary>
@@ -122,7 +96,7 @@ namespace ProjectRE
         {
             if (!_started)
                 return;
-            ConnectPlayer();
+            _playerConnection.Connect();
             ChangeState(Health.IsDead.Value ? typeof(DeathState)
                 : _target.HasValidTarget ? typeof(MonsterChaseState) : typeof(MonsterPatrolWaitState));
         }
@@ -132,7 +106,7 @@ namespace ProjectRE
         {
             if (!_started)
                 return;
-            DisconnectPlayer();
+            _playerConnection.Disconnect();
             AgentStateBase exitingState = _currentState;
             _currentState = null;
             exitingState?.Exit();

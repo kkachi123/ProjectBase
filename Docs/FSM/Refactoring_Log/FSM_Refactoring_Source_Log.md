@@ -546,9 +546,15 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - `JumpLaunch` 이벤트에 Player X를 한 번 읽어 전투 구역과 몸통 폭을 반영한 위치로 고정한다. 목표 거리와 예상 체공 시간으로 수평 속도를 정하고 Rigidbody2D의 실제 위치를 기준으로 목표에서 정지한다. 고정 수평 속도와 최대 이동 거리 설정을 제거했다. `MaxDistance` 12는 공격 발동에 사용한다.
 - 2026-12-02 Unity 컴파일과 InGame Play를 검증했다. 거리 8·11.8과 왼쪽 목표에서 소수 둘째 자리까지 목표 X와 착지 X가 일치했다. 준비 중 바뀐 Player X를 도약에 반영했고, 도약 후 가상 입력으로 이동한 Player는 회피했다. 착지 피해 3, 전투 구역 경계, 벽 앞 정지도 확인했다. Console에는 직접 실행 시 발생하던 `InGameUI.Awake()` 오류 1건이 기록됐다.
 
+### 4.23 지상·비행 몬스터 Player 연결 공통화
+
+- `MonsterPlayerConnection`이 씬 배치 Player의 우선 연결과 `PlayerManager` 등록 이벤트의 구독·해제를 맡는다. 각 Controller는 자신의 TargetHandler에 Player를 전달하고 기존 감지 갱신과 FSM 실행 순서를 유지한다.
+- 2026-12-02 Unity 컴파일 오류 0건. `InGame`에서 Goblin·Flying Eye의 감지, 대상 상실 후 복귀, 재인식을 확인했다. Flying Eye는 Attack1 후 후퇴했고, 공용 타격 함수로 피해 1을 전달하자 Hit 전이와 수평 넉백이 적용됐다. 직접 실행에서는 기존 `InGameUI.Awake()`와 `PlayerController.OnDeathFinished()` 오류가 발생했다.
+- Title에서 `InGameChunk`를 시작해 생성된 Player를 Skeleton·Flying Eye에 연결했다. Player 해제·교체가 두 몬스터에 즉시 반영됐다. 비활성화·제거 시 구독은 개체별 0개였고, 재활성화하면 최신 Player를 연결하며 개체별 1개를 유지했다.
+
 ## 5. 검증 상태
 
-아래 이전 단계의 완료 기록은 당시 검증 이력이다. 데몬 슬라임의 최신 검증은 4.21~4.22절에 기록한다. 전체 Monster·Player 회귀는 남아 있다.
+아래 완료 기록은 당시 검증 이력이다. 데몬 슬라임의 최신 전투 검증은 4.21~4.22절, 지상·비행 몬스터의 Player 연결 검증은 4.23절에 기록한다. 전체 Monster·Player 회귀는 남아 있다.
 
 
 | 항목 | 상태 | 근거 / 남은 확인 |
