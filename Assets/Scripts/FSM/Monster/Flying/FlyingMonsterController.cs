@@ -12,7 +12,7 @@ namespace ProjectRE
         private FlyingMonsterAnimator _animator;
         private FlyingMonsterImpactHandler _impact;
         private FlyingMonsterTargetHandler _target;
-        private TestPlayerManager _playerManager;
+        private MonsterPlayerConnection _playerConnection;
         private bool _started;
 
         IEnumerable<(ScriptableObject Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
@@ -46,39 +46,16 @@ namespace ProjectRE
                 AnimationEventSource = this
             });
             base.Start();
+            _playerConnection = new MonsterPlayerConnection(BindPlayer);
             _started = true;
-            ConnectPlayer();
+            _playerConnection.Connect();
             ChangeState(Health.IsDead.Value ? typeof(DeathState) : typeof(FlyingPatrolWaitState));
-        }
-
-        // 현재 등록된 Player 연결.
-        private void ConnectPlayer()
-        {
-            ScenePlayerManager sceneManager = ScenePlayerManager.Instance;
-            if (sceneManager != null && sceneManager.Player != null)
-            {
-                BindPlayer(sceneManager.Player);
-                return;
-            }
-            _playerManager = Managers.Instance?.Player;
-            if (_playerManager != null)
-            {
-                _playerManager.OnPlayerChanged += BindPlayer;
-                BindPlayer(_playerManager.CurrentPlayer);
-            }
         }
 
         private void BindPlayer(PlayerController player)
         {
             if (player == null) _target.Clear();
             else _target.BindPlayer(player.Health, player.GetComponent<Collider2D>());
-        }
-
-        private void DisconnectPlayer()
-        {
-            if (_playerManager == null) return;
-            _playerManager.OnPlayerChanged -= BindPlayer;
-            _playerManager = null;
         }
 
         // 전이·이동 정리 후 대기 중인 넉백 적용.
@@ -113,7 +90,7 @@ namespace ProjectRE
         private void OnEnable()
         {
             if (!_started) return;
-            ConnectPlayer();
+            _playerConnection.Connect();
             ChangeState(Health.IsDead.Value ? typeof(DeathState)
                 : _target.HasValidTarget ? typeof(FlyingChaseState) : typeof(FlyingPatrolWaitState));
         }
@@ -121,7 +98,7 @@ namespace ProjectRE
         private void OnDisable()
         {
             if (!_started) return;
-            DisconnectPlayer();
+            _playerConnection.Disconnect();
             AgentStateBase exiting = _currentState;
             _currentState = null;
             exiting?.Exit();
