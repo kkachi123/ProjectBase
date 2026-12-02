@@ -5,6 +5,7 @@ using UnityEngine;
 /// <summary>data에 정의된 범위로 2D 근접 공격 처리.+ 범위 표시(Gizmos).</summary>
 public class AgentMeleeHitHandler2D : MonoBehaviour
 {
+    [Tooltip("타격 사각형 안에서 피해·넉백 대상으로 조회할 Collider2D 레이어입니다.")]
     [SerializeField] private LayerMask _targetLayer;
     private AttackData? _previewData;
 

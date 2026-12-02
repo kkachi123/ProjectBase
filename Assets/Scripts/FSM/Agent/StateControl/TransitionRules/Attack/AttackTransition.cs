@@ -26,6 +26,7 @@ namespace ProjectRE
         {
             if (!_shouldTransition)
                 return false;
+            // 진입 조건이 충족될 때까지 요청을 재평가한다. 상태를 나가면 Unsubscribe에서 해제한다.
             return _attackStarter.TryStartAttack();
         }
 

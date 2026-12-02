@@ -13,12 +13,18 @@ namespace ProjectRE
         {
             public int AnimatorAttackType;
             public FlyingMonsterAttackSO Attack;
+            [Tooltip("공격 완료 후 대상이 유효하면 후퇴합니다. 후퇴에 진입하면 그 상태가 끝날 때 공격 간격을 적용합니다.")]
             public bool RetreatAfterAttack;
         }
 
+        [Header("장착 공격")]
         [SerializeField] private AttackDefinition[] _attackDefinitions = Array.Empty<AttackDefinition>();
+        [Header("공격 판정과 표시")]
+        [Tooltip("돌진·사각형 타격·투사체에서 피해 대상을 찾을 레이어입니다.")]
         [SerializeField] private LayerMask _targetMask;
+        [Tooltip("돌진과 후퇴 중 몸통 이동을 막는 지형 레이어입니다.")]
         [SerializeField] private LayerMask _obstacleMask;
+        [Tooltip("돌진 경로, 사각형 타격 범위, 투사체 조준선을 표시하는 컴포넌트입니다.")]
         [SerializeField] private AttackRangeIndicator2D _indicator;
         private readonly List<FlyingMonsterAttackSO> _attacks = new();
         private readonly List<FlyingMonsterAttackSO> _eligible = new();

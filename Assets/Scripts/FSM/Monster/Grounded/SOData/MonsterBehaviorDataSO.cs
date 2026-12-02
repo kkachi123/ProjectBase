@@ -6,12 +6,17 @@ namespace ProjectRE
     [CreateAssetMenu(fileName = "MonsterBehaviorData", menuName = "ProjectRE/Monster/Behavior Data")]
     public class MonsterBehaviorDataSO : ScriptableObject
     {
+        [Header("순찰")]
+        [Tooltip("최초 위치에서 좌우로 순찰 목적지를 뽑는 최대 수평 거리입니다.")]
         public float PatrolRadius = 2f;
         public float PatrolWaitMin = 1f;
         public float PatrolWaitMax = 2f;
+        [Header("추적과 복귀")]
+        [Tooltip("교전 중 대상을 놓친 뒤 복귀를 시작하기까지 기다리는 시간(초)입니다.")]
         public float LostTargetWait = 1.5f;
+        [Tooltip("순찰·복귀·배후 접근에서 도착으로 처리할 수평 오차입니다.")]
         public float ArrivalDistance = 0.15f;
-        // 자기·대상 몸통 바닥 사이 추적 허용 높이.
+        [Tooltip("추적을 허용하는 몬스터와 플레이어 몸통 Collider 하단의 최대 높이 차이입니다.")]
         public float MaxTargetHeightDifference = 1f;
     }
 }

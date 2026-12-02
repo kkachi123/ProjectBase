@@ -4,8 +4,12 @@
 
     public class PlayerDetector : MonoBehaviour
     {
+        [Header("플레이어 감지")]
+        [Tooltip("감지 원점에서 플레이어 몸통 중심까지의 시야를 가리는 레이어입니다.")]
         [SerializeField] private LayerMask obstacleMask;
+        [Tooltip("몬스터 위치에 더하는 월드 좌표 기준 감지 원점 오프셋입니다.")]
         [SerializeField] Vector3 offset = new Vector3(0f, 1.0f, 0f);
+        [Tooltip("감지 원점에서 플레이어 몸통 중심까지 허용하는 최대 거리입니다.")]
         [Range(0, 20)]
         [SerializeField] private float viewRadius = 5f;
 

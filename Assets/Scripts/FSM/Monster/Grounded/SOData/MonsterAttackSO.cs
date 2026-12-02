@@ -8,9 +8,9 @@ namespace ProjectRE
     public abstract class MonsterAttackSO : ScriptableObject, IAttackDataSource
     {
         public AttackData Data;
-        // 추적 종료·공격 선택에 사용할 수평 거리.
+        [Tooltip("추적을 멈추고 이 공격을 선택할 수 있는 최대 수평 거리입니다.")]
         public float AttackDistance = 1.8f;
-        // 실제 공격 모션 정상 종료 후 다음 요청까지의 간격.
+        [Tooltip("이 공격의 모션이 정상 종료된 뒤 다음 공격까지 기다리는 시간(초)입니다.")]
         public float AttackInterval = 1f;
         public MonsterAttackStatus Status { get; protected set; }
 

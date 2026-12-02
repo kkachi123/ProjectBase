@@ -8,8 +8,12 @@ using System;
 /// </summary>
 public class GroundDetector : MonoBehaviour
 {
+    [Header("접지 검사")]
+    [Tooltip("지상 상태로 판정할 바닥 Collider2D 레이어입니다.")]
     [SerializeField] private LayerMask groundLayers;
+    [Tooltip("발밑을 검사하는 BoxCast의 가로·세로 크기입니다.")]
     [SerializeField] Vector2 rayBoxSize = new Vector2(0.5f, 0.1f);
+    [Tooltip("캐릭터 위치에서 빼서 BoxCast 시작점을 정하는 월드 오프셋입니다. Y가 양수면 아래에서 시작합니다.")]
     [SerializeField] Vector3 playerFootPos = new Vector3(0f, 0.6f, 0f);
 
     /// <summary>마지막 지면 감지 결과.</summary>
@@ -32,21 +36,16 @@ public class GroundDetector : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        // 1. Raycast 시작 위치 계산 (플레이어 발 위치에서 약간 위로)
+        // 실제 접지 검사에 사용하는 BoxCast의 시작점과 끝점.
         Vector3 startPos = transform.position - playerFootPos;
-
-        // 2. Raycast 끝 위치 계산 (시작 위치에서 아래로 0.1f)
         Vector3 endPos = startPos + Vector3.down * 0.1f;
 
-        // 3. Gizmos로 Raycast 시각화 (시작 위치에서 끝 위치까지 선 그리기)
         Gizmos.DrawWireCube(startPos, new Vector3(rayBoxSize.x, rayBoxSize.y, 0.1f));
 
-        // 4. Raycast 결과 시각화
         Gizmos.DrawLine(startPos, endPos);
         Gizmos.color = Color.red;
         if (IsGrounded) Gizmos.color = Color.green; // 땅에 닿아있으면 초록색, 아니면 빨간색
 
-        // 5. Raycast 끝 위치 시각화
         Gizmos.DrawWireCube(endPos, new Vector3(rayBoxSize.x, rayBoxSize.y, 0.1f));
     }
 }

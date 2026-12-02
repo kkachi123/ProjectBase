@@ -5,7 +5,10 @@ namespace ProjectRE
     [CreateAssetMenu(menuName = "Boss/Demon Slime/Jump Attack")]
     public sealed class DemonSlimeJumpAttackSO : DemonSlimeAttackSO
     {
+        [Header("점프 공격")]
+        [Tooltip("도약 시 위로 가하는 충격량입니다. 예상 체공 시간 계산에도 사용합니다.")]
         [SerializeField, Min(0f)] private float _jumpImpulse = 4f;
+        [Tooltip("도약 후 이 시간(초) 안에 착지를 감지하지 못하면 피해 없이 공격을 끝냅니다.")]
         [SerializeField, Min(0f)] private float _landingTimeout = 1.2f;
 
         private readonly RaycastHit2D[] _terrainHits = new RaycastHit2D[8];
