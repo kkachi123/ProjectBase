@@ -552,9 +552,21 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 2026-12-02 Unity 컴파일 오류 0건. `InGame`에서 Goblin·Flying Eye의 감지, 대상 상실 후 복귀, 재인식을 확인했다. Flying Eye는 Attack1 후 후퇴했고, 공용 타격 함수로 피해 1을 전달하자 Hit 전이와 수평 넉백이 적용됐다. 직접 실행에서는 기존 `InGameUI.Awake()`와 `PlayerController.OnDeathFinished()` 오류가 발생했다.
 - Title에서 `InGameChunk`를 시작해 생성된 Player를 Skeleton·Flying Eye에 연결했다. Player 해제·교체가 두 몬스터에 즉시 반영됐다. 비활성화·제거 시 구독은 개체별 0개였고, 재활성화하면 최신 Player를 연결하며 개체별 1개를 유지했다.
 
+### 4.24 데몬 슬라임 전투 구역 컴포넌트
+
+- 보스 루트의 `DemonSlimeEncounter`로 전투 구역 크기·오프셋·미리보기를 옮겼다. 구역은 최초 `Start()`에 고정하며, 공격 거리 Gizmo는 Controller에서 그린다.
+- 2026-12-02 Prefab 기본값 `12 × 6`, 오프셋 `(0, 2)`와 `InGame` Override `38 × 18`, 오프셋 `(0, 5)`를 이전했다. Unity 컴파일 오류와 두 오브젝트의 Missing Script는 0건이었다.
+- `InGame` Play에서 구역 밖 대기, 구역 진입 후 공격, 보스 이동 중 구역 위치 고정, 몸통 폭을 반영한 좌우 이동 한계를 확인했다. Unity의 구역 Gizmo 등록은 확인했으며 Scene 뷰 캡처에서는 노란 경계선을 식별하지 못했다.
+
+### 4.25 데몬 슬라임 피격 연출·점프 지형 설정 분리
+
+- `Visual`의 `DemonSlimeDamageFeedback` 컴포넌트가 체력 구독과 색상 복원을 맡는다. Controller는 초기화와 활성화만 연결한다. 점프 SO에 `Ground | Wall`을 저장하고, 공격별 실행 복제본이 착지 접촉과 벽 검사 필터를 구성한다.
+- 2026-12-02 Unity 컴파일 오류와 Prefab·씬 인스턴스의 Missing Script는 0건이었다. 기존 전투 구역 Override를 확인했다. 비치명 피해의 0.12초 색상 변화와 비활성화 시 즉시 복원을 확인했다. 반복 활성화에서 체력 구독은 개체당 1개, 비활성화하면 0개였다.
+- `InGame` Play에서 JumpAttack 착지 피해 3과 Cleave 피해 2가 각각 한 번 적용됐다. `Wall` 레이어의 장애물 앞에서 수평 속도가 0이 된 뒤 착지·회복했다. 회복 중 경직과 종료 후 접근, 사망 모션 종료 후 제거를 확인했다. Console에는 직접 실행의 기존 `InGameUI.Awake()` 오류가 발생했다.
+
 ## 5. 검증 상태
 
-아래 완료 기록은 당시 검증 이력이다. 데몬 슬라임의 최신 전투 검증은 4.21~4.22절, 지상·비행 몬스터의 Player 연결 검증은 4.23절에 기록한다. 전체 Monster·Player 회귀는 남아 있다.
+아래 완료 기록은 당시 검증 이력이다. 데몬 슬라임의 전투 검증은 4.21~4.22절과 4.24~4.25절, 지상·비행 몬스터의 Player 연결 검증은 4.23절에 기록한다. 전체 Monster·Player 회귀는 남아 있다.
 
 
 | 항목 | 상태 | 근거 / 남은 확인 |
