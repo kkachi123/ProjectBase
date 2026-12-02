@@ -21,15 +21,15 @@ namespace ProjectRE
 
         internal void Initialize(DemonSlimeAttackContext context) => Context = context;
 
-        internal void Begin(float targetX, float direction)
+        internal void Begin(float direction)
         {
             IsComplete = false;
             Context.Motor.Move(Vector2.right * direction, 0f);
             Context.HitHandler.SetPreviewData(Hit);
-            OnBegin(targetX, direction);
+            OnBegin();
         }
 
-        protected virtual void OnBegin(float targetX, float direction) { }
+        protected virtual void OnBegin() { }
         internal abstract void OnFrame(DemonSlimeAnimationCue cue);
         internal virtual void FixedExecute(float deltaTime) { }
 
@@ -62,11 +62,11 @@ namespace ProjectRE
         public AgentMeleeHitHandler2D HitHandler { get; }
         public DemonSlimeAnimator Animator { get; }
         public ContactFilter2D TerrainFilter { get; }
-        private readonly Rect _arena;
+        public DemonSlimeEncounter Encounter { get; }
 
         public DemonSlimeAttackContext(Transform owner, Collider2D body, GroundedMotor2D motor,
             GroundDetector ground, AgentMeleeHitHandler2D hitHandler, DemonSlimeAnimator animator,
-            Rect arena, LayerMask terrainLayers)
+            DemonSlimeEncounter encounter, LayerMask terrainLayers)
         {
             Owner = owner;
             Body = body;
@@ -74,14 +74,8 @@ namespace ProjectRE
             Ground = ground;
             HitHandler = hitHandler;
             Animator = animator;
-            _arena = arena;
+            Encounter = encounter;
             TerrainFilter = new ContactFilter2D { useLayerMask = true, layerMask = terrainLayers };
-        }
-
-        public float ClampX(float x)
-        {
-            float halfWidth = Body.bounds.extents.x;
-            return Mathf.Clamp(x, _arena.xMin + halfWidth, _arena.xMax - halfWidth);
         }
     }
 }

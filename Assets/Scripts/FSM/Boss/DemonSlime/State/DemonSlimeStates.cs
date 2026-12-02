@@ -16,12 +16,30 @@ namespace ProjectRE
 
         protected override void OnEnter() { }
 
-        protected override void OnExecute(float deltaTime) =>
-            _data.BossAnimator.SetMoving(_data.Boss.ApproachPlayer());
-
-        protected override void OnExit()
+        protected override void OnExecute(float deltaTime)
         {
-            _data.Attack.ClearPursuit();
+            if (!_data.Ground.IsGrounded || !_data.Attack.HasReadyAttack(Time.time))
+            {
+                StopMoving();
+                return;
+            }
+
+            float difference = _data.Encounter.ClampX(_data.Encounter.PlayerX) - _data.Owner.position.x;
+            if (Mathf.Abs(difference) <= 0.05f)
+            {
+                StopMoving();
+                return;
+            }
+
+            float input = Mathf.Clamp(difference / (_data.MotorData.moveSpeed * Time.fixedDeltaTime), -1f, 1f);
+            _data.Movement.HandleMove(new Vector2(input, 0f));
+            _data.BossAnimator.SetMoving(true);
+        }
+
+        protected override void OnExit() => StopMoving();
+
+        private void StopMoving()
+        {
             _data.Movement.Stop();
             _data.BossAnimator.SetMoving(false);
         }
@@ -54,21 +72,18 @@ namespace ProjectRE
         private readonly DemonSlimeStateData _data;
         private float _endsAt;
 
-        public bool StaggerRequested { get; private set; }
         public bool IsComplete => Time.time >= _endsAt;
 
         public DemonSlimeRecoveryState(DemonSlimeStateData data) => _data = data;
 
         protected override void OnEnter()
         {
-            StaggerRequested = false;
             float now = Time.time;
             var (attackType, duration) = _data.Attack.BeginRecovery(now);
             _data.BossAnimator.SetRecovery(attackType);
             _endsAt = now + duration;
         }
 
-        public void RequestStagger() => StaggerRequested = true;
         protected override void OnExecute(float deltaTime) { }
         protected override void OnExit() => _data.BossAnimator.SetRecovery(0);
     }

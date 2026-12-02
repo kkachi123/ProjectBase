@@ -533,9 +533,22 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 2026-12-02 Unity 컴파일 오류 0건, 보스 Prefab Missing Script 0건을 확인했다. InGame Play에서 가상 입력으로 이동한 뒤 근거리 두 공격 선택, 중거리 JumpAttack 단독 발동, Cleave 추적 후 거리 2.47에서 발동 및 피해 2를 확인했다. 두 공격이 쿨타임이면 거리 8에서도 수평 속도가 0이었고, 첫 쿨타임 만료 직후 접근을 재개했다.
 - 추적 시간 초과·전투 구역 이탈 시 예약 해제, 회복 중 경직, 공격 중 사망 시 쿨타임 미적용, 보스 두 개체의 독립 쿨타임을 확인했다. Scene 뷰에서 두 거리 표시를 확인하고 메모리 복제 SO로 거리 조정이 Gizmo 조회에 반영되는 것을 확인했다. InGame 직접 실행에서는 Managers가 없어 `InGameUI.Awake()`와 `PlayerController.OnDeathFinished()`의 오류가 발생했다.
 
+### 4.21 데몬 슬라임 Controller 책임 분리
+
+- `DemonSlimeEncounter`가 Player 생존·위치와 최초 전투 구역을 관리한다. `Approach`와 JumpAttack은 몸통 폭을 반영한 X 경계를 공유한다. `Approach`는 이동을, AttackHandler는 접지·거리·쿨타임에 따른 후보 추첨을 맡는다. Cleave 예약과 추적 관련 SO 필드 두 개를 제거했다.
+- `DemonSlimeDamageFeedback`이 비치명 피해의 색상 변화·복원을 맡는다. `Recovery`에서만 체력 감소를 경직 전이로 사용하고 사망을 먼저 평가한다. Controller가 활성 공격에 Animation Event를 전달하며 각 전략이 자기 이벤트를 처리한다.
+- 2026-12-02 Unity 컴파일 오류 0건, 보스 Prefab Missing Script 0건, InGame 구역 38 × 18과 장착 공격 두 개를 확인했다. CLI `eval`과 가상 키보드를 사용한 Play에서 수평 거리 8의 즉시 Jump, 거리 5.97에서 Cleave 발동과 피해 2, 접근 중 거리 7.13에서 Jump로 전환을 확인했다. 두 후보가 준비되면 두 공격이 모두 선택됐다. 전 공격 쿨타임 중 거리 14에서도 정지했고 첫 쿨타임이 끝나면 접근을 재개했다.
+- 구역 이탈 시 정지, Jump의 약 4.5 이동 한도·몸통 경계 제한·착지 피해 3, 회복 진입 시 공격별 쿨타임 시작을 확인했다. 비활성화 후 피해 구독 해제, 재활성화 후 색상 변화·복원, 회복 중 경직과 치명 피해 시 사망 우선·오브젝트 제거도 확인했다.
+- Gizmo가 조회하는 발동 거리는 Cleave 6과 JumpAttack 12를 반환했다. Scene 뷰 캡처에서는 거리 라벨의 표시를 확인하지 못했다. Console에서는 InGame 직접 실행의 기존 `InGameUI.Awake()`와 `PlayerController.OnDeathFinished()` 오류만 발생했다.
+
+### 4.22 데몬 슬라임 점프 공격 착지 목표
+
+- `JumpLaunch` 이벤트에 Player X를 한 번 읽어 전투 구역과 몸통 폭을 반영한 위치로 고정한다. 목표 거리와 예상 체공 시간으로 수평 속도를 정하고 Rigidbody2D의 실제 위치를 기준으로 목표에서 정지한다. 고정 수평 속도와 최대 이동 거리 설정을 제거했다. `MaxDistance` 12는 공격 발동에 사용한다.
+- 2026-12-02 Unity 컴파일과 InGame Play를 검증했다. 거리 8·11.8과 왼쪽 목표에서 소수 둘째 자리까지 목표 X와 착지 X가 일치했다. 준비 중 바뀐 Player X를 도약에 반영했고, 도약 후 가상 입력으로 이동한 Player는 회피했다. 착지 피해 3, 전투 구역 경계, 벽 앞 정지도 확인했다. Console에는 직접 실행 시 발생하던 `InGameUI.Awake()` 오류 1건이 기록됐다.
+
 ## 5. 검증 상태
 
-아래 이전 단계의 완료 기록은 당시 검증 이력이다. 데몬 슬라임의 최신 검증은 4.20절에 기록한다. 전체 Monster·Player 회귀는 남아 있다.
+아래 이전 단계의 완료 기록은 당시 검증 이력이다. 데몬 슬라임의 최신 검증은 4.21~4.22절에 기록한다. 전체 Monster·Player 회귀는 남아 있다.
 
 
 | 항목 | 상태 | 근거 / 남은 확인 |
