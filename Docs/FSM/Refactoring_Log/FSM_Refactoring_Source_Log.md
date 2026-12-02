@@ -526,9 +526,16 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - `Assets/Prefabs/Agent/` 아래에 `Player/`, `Monster/`, `Boss/`를 모았다. 각 폴더의 하위 구조를 보존하고 제작 가이드와 Goblin 프리팹을 불러오는 EditMode 테스트 경로를 갱신했다.
 - Unity Editor에서 이동한 에셋과 `.meta` 파일 305개의 내용, 프리팹 10개와 `InGame`·`InGameChunk` 씬의 의존 GUID가 기존과 일치했다. 기존 `InGame` 씬 작업본을 보존했고 Unity 컴파일과 대상 EditMode 테스트를 통과했다.
 
+### 4.20 데몬 슬라임 공격 선택과 쿨타임 대기
+
+- 공격별 쿨타임을 Cleave 1.5초, JumpAttack 3.5초로 설정했다. 각 보스의 AttackHandler가 회복 진입부터 시간을 기록한다. 모든 공격이 쿨타임이면 `Approach`에서 거리에 관계없이 정지한다. 접지 후 거리와 쿨타임을 충족한 후보는 하나면 즉시 실행하고, 여러 개면 균등하게 추첨한다.
+- 즉시 발동할 공격이 없으면 준비된 Cleave를 수평 거리 6 이내에서 예약하고 최대 2초 동안 추적한다. 보스 선택 시 기존 전투 구역과 함께 공격 SO의 수동 발동 거리 Cleave 2.5, JumpAttack 6을 표시한다.
+- 2026-12-02 Unity 컴파일 오류 0건, 보스 Prefab Missing Script 0건을 확인했다. InGame Play에서 가상 입력으로 이동한 뒤 근거리 두 공격 선택, 중거리 JumpAttack 단독 발동, Cleave 추적 후 거리 2.47에서 발동 및 피해 2를 확인했다. 두 공격이 쿨타임이면 거리 8에서도 수평 속도가 0이었고, 첫 쿨타임 만료 직후 접근을 재개했다.
+- 추적 시간 초과·전투 구역 이탈 시 예약 해제, 회복 중 경직, 공격 중 사망 시 쿨타임 미적용, 보스 두 개체의 독립 쿨타임을 확인했다. Scene 뷰에서 두 거리 표시를 확인하고 메모리 복제 SO로 거리 조정이 Gizmo 조회에 반영되는 것을 확인했다. InGame 직접 실행에서는 Managers가 없어 `InGameUI.Awake()`와 `PlayerController.OnDeathFinished()`의 오류가 발생했다.
+
 ## 5. 검증 상태
 
-아래 이전 단계의 완료 기록은 당시 검증 이력이다. 데몬 슬라임의 최신 검증은 4.16절에 기록한다. 전체 Monster·Player 회귀는 남아 있다.
+아래 이전 단계의 완료 기록은 당시 검증 이력이다. 데몬 슬라임의 최신 검증은 4.20절에 기록한다. 전체 Monster·Player 회귀는 남아 있다.
 
 
 | 항목 | 상태 | 근거 / 남은 확인 |

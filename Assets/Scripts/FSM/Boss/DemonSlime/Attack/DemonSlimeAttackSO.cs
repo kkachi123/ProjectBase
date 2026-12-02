@@ -6,6 +6,7 @@ namespace ProjectRE
     {
         [SerializeField, Min(0f)] private float _maxDistance;
         [SerializeField, Min(0f)] private float _recoveryDuration;
+        [SerializeField, Min(0f)] private float _cooldown;
         [SerializeField] private AttackData _hit;
 
         string IAttackDataSource.AttackDataFieldName => nameof(_hit);
@@ -15,6 +16,7 @@ namespace ProjectRE
         private protected DemonSlimeAttackContext Context { get; private set; }
         internal float MaxDistance => _maxDistance;
         internal float RecoveryDuration => _recoveryDuration;
+        internal float Cooldown => _cooldown;
         internal bool IsComplete { get; private set; }
 
         internal void Initialize(DemonSlimeAttackContext context) => Context = context;

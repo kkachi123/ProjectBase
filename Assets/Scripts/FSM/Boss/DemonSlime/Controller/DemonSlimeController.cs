@@ -101,11 +101,17 @@ namespace ProjectRE
                 attack.FixedExecute(Time.fixedDeltaTime);
         }
 
-        /// <summary>접지 상태에서 플레이어 쪽으로 접근. 구역 경계에서 정지.</summary>
+        /// <summary>공격이 준비되면 플레이어 쪽으로 접근. 구역 경계에서 정지.</summary>
         internal bool ApproachPlayer()
         {
+            if (!_ground.IsGrounded || !_attack.HasReadyAttack(Time.time))
+            {
+                _movement.Stop();
+                return false;
+            }
+
             float difference = _attackContext.ClampX(PlayerX) - transform.position.x;
-            if (!_ground.IsGrounded || Mathf.Abs(difference) <= 0.05f)
+            if (Mathf.Abs(difference) <= 0.05f)
             {
                 _movement.Stop();
                 return false;
@@ -116,7 +122,11 @@ namespace ProjectRE
             return true;
         }
 
-        internal bool TryPrepareAttack() => _ground.IsGrounded && _attack.TryPrepareAttack(PlayerX);
+        internal bool TryPrepareAttack()
+        {
+            float now = Time.time;
+            return _ground.IsGrounded && _attack.HasReadyAttack(now) && _attack.TryPrepareAttack(PlayerX, now);
+        }
 
         /// <summary>체력 손실 표시와 회복 중 경직 요청.</summary>
         private void ObserveDamage(float health)
@@ -175,12 +185,28 @@ namespace ProjectRE
 
         private Rect GetArena() => new((Vector2)transform.position + _arenaOffset - _arenaSize * 0.5f, _arenaSize);
 
+#if UNITY_EDITOR
         private void OnDrawGizmosSelected()
         {
+            Color oldColor = Gizmos.color;
             Rect arena = _started ? _arena : GetArena();
             Gizmos.color = Color.yellow;
             Gizmos.DrawWireCube(new Vector3(arena.center.x, arena.center.y, transform.position.z), arena.size);
+
+            Gizmos.color = Color.cyan;
+            Vector3 center = transform.position;
+            center.y = GetComponent<Collider2D>().bounds.max.y + 0.25f;
+            float handleSize = UnityEditor.HandleUtility.GetHandleSize(center);
+            foreach (var (label, maxDistance) in _attack.GetAttackRanges())
+            {
+                Vector3 offset = Vector3.right * maxDistance;
+                Gizmos.DrawLine(center - offset, center + offset);
+                UnityEditor.Handles.Label(center + offset + Vector3.right * (handleSize * 0.08f), $"{label} {maxDistance:0.##}");
+                center.y += handleSize * 0.25f;
+            }
+            Gizmos.color = oldColor;
         }
+#endif
     }
 
     internal enum DemonSlimeAnimationCue

@@ -21,6 +21,7 @@ namespace ProjectRE
 
         protected override void OnExit()
         {
+            _data.Attack.ClearPursuit();
             _data.Movement.Stop();
             _data.BossAnimator.SetMoving(false);
         }
@@ -61,8 +62,10 @@ namespace ProjectRE
         protected override void OnEnter()
         {
             StaggerRequested = false;
-            _data.BossAnimator.SetRecovery(_data.Attack.RecoveryType);
-            _endsAt = Time.time + _data.Attack.RecoveryDuration;
+            float now = Time.time;
+            var (attackType, duration) = _data.Attack.BeginRecovery(now);
+            _data.BossAnimator.SetRecovery(attackType);
+            _endsAt = now + duration;
         }
 
         public void RequestStagger() => StaggerRequested = true;
