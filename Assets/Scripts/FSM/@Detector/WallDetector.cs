@@ -8,6 +8,7 @@ using UnityEngine;
 /// </summary>
 public class WallDetector : MonoBehaviour
 {
+    [Tooltip("전방 몸통 검사에서 이동을 막는 벽으로 판정할 레이어입니다.")]
     [SerializeField] private LayerMask obstacleMask;
     [Tooltip("몸통 Collider 외곽에서 전방으로 검사할 거리")]
     [Range(0, 20)]

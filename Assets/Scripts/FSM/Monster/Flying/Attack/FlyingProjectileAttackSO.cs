@@ -7,6 +7,7 @@ namespace ProjectRE
     public class FlyingProjectileAttackSO : FlyingMonsterAttackSO
     {
         public ProjectileDataSO Projectile;
+        [Tooltip("몬스터 원점에서 발사 방향으로 투사체 생성 위치를 옮기는 거리입니다.")]
         public float SpawnOffset = 0.55f;
         private bool _fired;
 

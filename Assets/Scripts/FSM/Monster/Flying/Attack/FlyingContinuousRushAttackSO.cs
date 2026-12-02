@@ -7,7 +7,9 @@ namespace ProjectRE
     public class FlyingContinuousRushAttackSO : FlyingMonsterAttackSO
     {
         public float Speed = 8f;
+        [Tooltip("돌진을 시작한 뒤 이동할 수 있는 최대 거리입니다. 벽이나 첫 피해 대상에 닿으면 먼저 멈춥니다.")]
         public float Distance = 3f;
+        [Tooltip("몸통 중심을 따라 피해 대상을 찾는 원형 캐스트의 반지름입니다.")]
         public float HitRadius = 0.3f;
         private float _remaining;
         private bool _rushing;

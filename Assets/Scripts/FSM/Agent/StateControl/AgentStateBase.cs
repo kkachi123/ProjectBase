@@ -21,6 +21,7 @@ namespace ProjectRE
 
         protected abstract void OnEnter();
 
+        /// <summary>등록 순서로 전이를 평가하며, 전이 프레임에는 이전 상태의 동작을 실행하지 않는다.</summary>
         public void Execute(float deltaTime)
         {
             if (ShouldTransition(deltaTime))

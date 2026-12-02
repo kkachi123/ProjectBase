@@ -50,6 +50,7 @@ namespace ProjectRE
         protected override void OnExit()
         {
             _data.MovementHandler.Stop();
+            // 후퇴가 완료되거나 중단되는 시점부터 공격 간격을 적용한다.
             _data.Attack.StartCooldown();
         }
     }

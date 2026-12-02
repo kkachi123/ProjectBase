@@ -4,9 +4,14 @@ namespace ProjectRE
 
     public abstract class DemonSlimeAttackSO : ScriptableObject, IAttackDataSource
     {
+        [Header("공격 발동과 회복")]
+        [Tooltip("이 공격을 선택할 수 있는 최대 수평 거리입니다. 점프 착지 목표는 도약 시 별도로 정합니다.")]
         [SerializeField, Min(0f)] private float _maxDistance;
+        [Tooltip("공격 완료 후 경직될 수 있는 회복 상태의 지속 시간(초)입니다.")]
         [SerializeField, Min(0f)] private float _recoveryDuration;
+        [Tooltip("회복 상태에 들어간 순간부터 이 공격을 다시 선택하기까지의 시간(초)입니다.")]
         [SerializeField, Min(0f)] private float _cooldown;
+        [Header("타격 판정")]
         [SerializeField] private AttackData _hit;
 
         string IAttackDataSource.AttackDataFieldName => nameof(_hit);

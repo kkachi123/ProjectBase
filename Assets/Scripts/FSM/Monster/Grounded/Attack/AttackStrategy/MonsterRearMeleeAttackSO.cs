@@ -6,6 +6,7 @@ namespace ProjectRE
     [CreateAssetMenu(fileName = "MonsterRearMeleeAttack", menuName = "ProjectRE/Monster/Attack/Rear Melee")]
     public class MonsterRearMeleeAttackSO : MonsterMeleeAttackSO
     {
+        [Tooltip("대상의 배후에 도달하지 못하면 공격 준비를 종료하는 제한 시간(초)입니다.")]
         public float RearApproachTimeout = 1.5f;
         private GroundedMovementHandler2D _movement;
         private float _arrivalDistance;
@@ -43,6 +44,7 @@ namespace ProjectRE
                 return;
             }
 
+            // 접근 도중 대상이 돌아서도 배후 방향은 공격 시작 시점의 시선을 기준으로 유지한다.
             float deltaX = Target.DeltaX - _targetFacing * AttackDistance * 0.8f;
             if (Mathf.Abs(deltaX) <= _arrivalDistance)
             {

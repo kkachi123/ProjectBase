@@ -6,7 +6,9 @@ namespace ProjectRE
     public abstract class FlyingMonsterAttackSO : ScriptableObject
     {
         public AttackData Data;
+        [Tooltip("몬스터와 대상의 위치를 기준으로 이 공격을 선택할 수 있는 최대 2D 거리입니다.")]
         public float AttackDistance = 2f;
+        [Tooltip("이 공격 이후 다음 공격까지 기다리는 시간(초)입니다. 후퇴에 진입하면 후퇴 상태 종료부터 계산합니다.")]
         public float AttackInterval = 1.5f;
         protected FlyingMonsterAttackContext Context;
         protected int AnimatorType;
