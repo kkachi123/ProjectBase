@@ -4,25 +4,26 @@ namespace ProjectRE
     using UniRx;
     using UnityEngine;
 
-    internal sealed class DemonSlimeDamageFeedback
+    [RequireComponent(typeof(SpriteRenderer))]
+    public sealed class DemonSlimeDamageFeedback : MonoBehaviour
     {
         private const float FlashDuration = 0.12f;
         private static readonly Color DamageTint = new(1f, 0.48f, 0.48f);
 
-        private readonly SpriteRenderer _sprite;
-        private readonly Health _health;
-        private readonly Color _originalColor;
+        private SpriteRenderer _sprite;
+        private Health _health;
+        private Color _originalColor;
         private IDisposable _subscription;
         private float _flashUntil;
 
-        public DemonSlimeDamageFeedback(SpriteRenderer sprite, Health health)
+        internal void Initialize(Health health)
         {
-            _sprite = sprite;
+            _sprite = GetComponent<SpriteRenderer>();
             _health = health;
-            _originalColor = sprite.color;
+            _originalColor = _sprite.color;
         }
 
-        public void Enable()
+        private void OnEnable()
         {
             _subscription = _health.CurrentHealth.Pairwise()
                 .Where(health => health.Current < health.Previous && health.Current > 0f)
@@ -33,13 +34,13 @@ namespace ProjectRE
                 });
         }
 
-        public void Tick()
+        private void Update()
         {
             if (_flashUntil > 0f && Time.time >= _flashUntil)
                 ResetColor();
         }
 
-        public void Disable()
+        private void OnDisable()
         {
             _subscription.Dispose();
             _subscription = null;

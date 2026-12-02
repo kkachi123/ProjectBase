@@ -16,8 +16,10 @@ classDiagram
     AgentStateBase <|-- DeathState
     AgentStateBase --> ITransitionRule : 등록 순서로 평가
 
-    DemonSlimeController *-- DemonSlimeEncounter
-    DemonSlimeController *-- DemonSlimeDamageFeedback
+    MonoBehaviour <|-- DemonSlimeEncounter
+    MonoBehaviour <|-- DemonSlimeDamageFeedback
+    DemonSlimeController --> DemonSlimeEncounter : 같은 보스 루트에서 조회
+    DemonSlimeController --> DemonSlimeDamageFeedback : Visual의 연출 초기화와 활성화
     DemonSlimeController *-- DemonSlimeAttackHandler
     DemonSlimeController ..> DemonSlimeStateFactory : Start에서 조립
     DemonSlimeStateFactory ..> DemonSlimeStateData : 의존성 주입
@@ -30,10 +32,10 @@ classDiagram
     DemonSlimeStateData --> GroundedMovementHandler2D
 ```
 
-- `DemonSlimeEncounter`는 활성화 시 연결받은 플레이어가 살아 있고 활성 상태인지 확인한다. 전투 구역은 보스의 초기 위치와 Inspector 설정으로 고정한다. `InGame`의 구역은 38 × 18이며, `Approach`와 JumpAttack 모두 보스의 몸통 너비를 반영해 이동 목표의 X를 제한한다.
+- 보스 루트의 `DemonSlimeEncounter`에 구역 크기와 오프셋을 설정한다. 편집 중에는 배치 위치를 기준으로 노란 Gizmo를 표시하고, 최초 `Start()`에서 구역을 고정한다. `InGame`의 구역은 38 × 18이며, `Approach`와 JumpAttack 모두 보스의 몸통 너비를 반영해 이동 목표의 X를 제한한다. Encounter는 연결받은 플레이어의 생존·활성 상태와 구역 진입도 판정한다.
 - `DemonSlimeStateFactory`는 공용 Hit·Death State와 데몬 슬라임 전용 State를 생성한다. `DemonSlimeStateData`로 필요한 참조를 받기 때문에 State가 Controller를 통해 플레이어 위치나 이동 기능을 조회할 필요가 없다.
 - `AgentStateBase`는 매 프레임 전이 조건을 먼저 평가하고, 전이하지 않을 때 현재 행동을 실행한다. `Approach`에서 공격 준비가 완료되는 프레임에는 이동 대신 `Attack`으로 전이한다.
-- `DemonSlimeDamageFeedback`은 비치명 피해에 스프라이트 색을 잠깐 바꾼다. 경직 여부는 `Recovery`의 `GetHitTransition`이 체력 감소를 별도로 감지해서 결정한다. 비활성화 시 State 종료 처리와 피해 구독 해제, 이동 정지와 색상 복원이 이루어진다.
+- `Visual`의 `DemonSlimeDamageFeedback`은 같은 오브젝트의 `SpriteRenderer` 색을 비치명 피해에 반응해 0.12초 동안 바꾼다. Controller가 연출을 비활성화하면 체력 구독을 해제하고 색을 즉시 복원한다. 경직은 `Recovery`의 `GetHitTransition`이 판정한다.
 
 ### 상태 전이
 
@@ -78,7 +80,7 @@ classDiagram
 
 `JumpLaunch` 이벤트에서 플레이어 X를 한 번 읽어 구역 안의 착지 목표로 고정한다. 출발 높이로 되돌아오는 예상 체공 시간과 목표 거리를 이용해 수평 속도를 계산한다. 고정 이동 한도와 고정 수평 속도 설정은 제거됐고, `MaxDistance` 12는 발동 조건에 쓰인다.
 
-도약 후 플레이어가 이동하면 원래 목표를 향해 점프한다. 벽을 만나면 수평 이동을 멈추고 실제 착지한 곳을 기준으로 사각형 타격을 적용한다. 착지 제한 시간 1.2초가 먼저 끝나면 피해 없이 종료한다.
+도약 후 플레이어가 이동하면 원래 목표를 향해 점프한다. 점프 SO에 설정된 `Ground | Wall`로 착지 접촉과 진행 방향 벽을 검사한다. 벽을 만나면 수평 이동을 멈추고 실제 착지한 곳을 기준으로 사각형 타격을 적용한다. 착지 제한 시간 1.2초가 먼저 끝나면 피해 없이 종료한다.
 
 ## 소스와 검증 근거
 

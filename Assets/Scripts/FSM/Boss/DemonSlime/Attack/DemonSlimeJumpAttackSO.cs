@@ -10,9 +10,12 @@ namespace ProjectRE
         [SerializeField, Min(0f)] private float _jumpImpulse = 4f;
         [Tooltip("도약 후 이 시간(초) 안에 착지를 감지하지 못하면 피해 없이 공격을 끝냅니다.")]
         [SerializeField, Min(0f)] private float _landingTimeout = 1.2f;
+        [Tooltip("점프 공격 중 착지 타격을 일으키는 바닥과 수평 이동을 막는 벽의 레이어입니다.")]
+        [SerializeField] private LayerMask _terrainLayers;
 
         private readonly RaycastHit2D[] _terrainHits = new RaycastHit2D[8];
         private readonly ContactPoint2D[] _terrainContacts = new ContactPoint2D[8];
+        private ContactFilter2D _terrainFilter;
         private float _goalX;
         private float _direction;
         private float _horizontalSpeed;
@@ -23,6 +26,7 @@ namespace ProjectRE
 
         protected override void OnBegin()
         {
+            _terrainFilter = new ContactFilter2D { useLayerMask = true, layerMask = _terrainLayers };
             _elapsed = 0f;
             _launched = false;
             _leftGround = false;
@@ -78,7 +82,7 @@ namespace ProjectRE
 
         private bool HasFloorContact()
         {
-            int count = Context.Body.GetContacts(Context.TerrainFilter, _terrainContacts);
+            int count = Context.Body.GetContacts(_terrainFilter, _terrainContacts);
             for (int i = 0; i < count; i++)
                 if (_terrainContacts[i].normal.y > 0.5f)
                     return true;
@@ -102,7 +106,7 @@ namespace ProjectRE
         /// <summary>몸통 경로에서 진행 방향에 맞서는 벽면 확인.</summary>
         private bool HasWallAhead(Vector2 forward, float distance)
         {
-            int count = Context.Body.Cast(forward, Context.TerrainFilter, _terrainHits, distance);
+            int count = Context.Body.Cast(forward, _terrainFilter, _terrainHits, distance);
             for (int i = 0; i < count; i++)
             {
                 if (Vector2.Dot(_terrainHits[i].normal, forward) < -0.5f)

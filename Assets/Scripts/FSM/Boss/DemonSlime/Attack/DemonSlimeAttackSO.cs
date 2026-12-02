@@ -66,12 +66,11 @@ namespace ProjectRE
         public GroundDetector Ground { get; }
         public AgentMeleeHitHandler2D HitHandler { get; }
         public DemonSlimeAnimator Animator { get; }
-        public ContactFilter2D TerrainFilter { get; }
         public DemonSlimeEncounter Encounter { get; }
 
         public DemonSlimeAttackContext(Transform owner, Collider2D body, GroundedMotor2D motor,
             GroundDetector ground, AgentMeleeHitHandler2D hitHandler, DemonSlimeAnimator animator,
-            DemonSlimeEncounter encounter, LayerMask terrainLayers)
+            DemonSlimeEncounter encounter)
         {
             Owner = owner;
             Body = body;
@@ -80,7 +79,6 @@ namespace ProjectRE
             HitHandler = hitHandler;
             Animator = animator;
             Encounter = encounter;
-            TerrainFilter = new ContactFilter2D { useLayerMask = true, layerMask = terrainLayers };
         }
     }
 }

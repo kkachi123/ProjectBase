@@ -2,28 +2,51 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    internal sealed class DemonSlimeEncounter
+    /// <summary>전투 구역 설정과 Player 진입·이동 경계 판정.</summary>
+    public sealed class DemonSlimeEncounter : MonoBehaviour
     {
-        private readonly Collider2D _body;
+        [Header("전투 구역")]
+        [SerializeField, Tooltip("보스의 초기 위치에서 전투 구역 중심까지의 XY 오프셋입니다.")]
+        private Vector2 _arenaOffset = new(0f, 2f);
+        [SerializeField, Tooltip("교전 시작과 접근·점프 이동 경계에 사용하는 구역의 가로·세로 크기입니다.")]
+        private Vector2 _arenaSize = new(12f, 6f);
+
+        private Collider2D _body;
         private PlayerController _player;
+        private Rect? _arena;
 
-        public Rect Arena { get; }
-        public bool HasLivingPlayer => _player != null && _player.isActiveAndEnabled && !_player.Health.IsDead.Value;
-        public bool HasPlayerInArena => HasLivingPlayer && Arena.Contains(_player.transform.position);
-        public float PlayerX => _player.transform.position.x;
+        internal Rect Arena => _arena ?? GetArena();
+        internal bool HasLivingPlayer => _player != null && _player.isActiveAndEnabled && !_player.Health.IsDead.Value;
+        internal bool HasPlayerInArena => HasLivingPlayer && Arena.Contains(_player.transform.position);
+        internal float PlayerX => _player.transform.position.x;
 
-        public DemonSlimeEncounter(Rect arena, Collider2D body)
+        // 최초 Start 위치에 전투 구역 고정.
+        internal void Initialize(Collider2D body)
         {
-            Arena = arena;
+            _arena = GetArena();
             _body = body;
         }
 
-        public void BindPlayer(PlayerController player) => _player = player;
+        internal void BindPlayer(PlayerController player) => _player = player;
 
-        public float ClampX(float x)
+        internal float ClampX(float x)
         {
+            Rect arena = Arena;
             float halfWidth = _body.bounds.extents.x;
-            return Mathf.Clamp(x, Arena.xMin + halfWidth, Arena.xMax - halfWidth);
+            return Mathf.Clamp(x, arena.xMin + halfWidth, arena.xMax - halfWidth);
         }
+
+        private Rect GetArena() => new((Vector2)transform.position + _arenaOffset - _arenaSize * 0.5f, _arenaSize);
+
+#if UNITY_EDITOR
+        private void OnDrawGizmosSelected()
+        {
+            Rect arena = Arena;
+            Color oldColor = Gizmos.color;
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireCube(new Vector3(arena.center.x, arena.center.y, transform.position.z), arena.size);
+            Gizmos.color = oldColor;
+        }
+#endif
     }
 }

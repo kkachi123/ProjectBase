@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 7021748852907473461}
   - component: {fileID: 5501544212142388576}
   - component: {fileID: 8304742546573348055}
+  - component: {fileID: 1468069388218046285}
   m_Layer: 9
   m_Name: DemonSlime
   m_TagString: Untagged
@@ -200,18 +201,26 @@ MonoBehaviour:
   _statData: {fileID: 11400000, guid: fcaf0d3a5361d334a987a8b10377581b, type: 2}
   _animationEventProxy: {fileID: 5125096539790722256}
   _motorData: {fileID: 11400000, guid: c220f82d884dc12489bc00249fb7f2db, type: 2}
-  _sprite: {fileID: 8822567056609335763}
-  _terrainLayers:
-    serializedVersion: 2
-    m_Bits: 192
-  _arenaOffset: {x: 0, y: 2}
-  _arenaSize: {x: 12, y: 6}
   _attack:
     _attackDefinitions:
     - AnimatorAttackType: 1
       Attack: {fileID: 11400000, guid: 8db2fb07274af7540a734b40630a4589, type: 2}
     - AnimatorAttackType: 2
       Attack: {fileID: 11400000, guid: 967c18655008d844ab9eee23b0e9f811, type: 2}
+--- !u!114 &1468069388218046285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6486683030540761018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee0210a1b9c91ab40a5ec6a964e8529b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.DemonSlimeEncounter
+  _arenaOffset: {x: 0, y: 2}
+  _arenaSize: {x: 12, y: 6}
 --- !u!1 &8684973751456314009
 GameObject:
   m_ObjectHideFlags: 0
@@ -224,6 +233,7 @@ GameObject:
   - component: {fileID: 8822567056609335763}
   - component: {fileID: 5915191358087619981}
   - component: {fileID: 5125096539790722256}
+  - component: {fileID: 3349653117336555241}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -340,3 +350,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0342741f2a3f469b9f36640bb82afac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.AgentAnimationEventProxy
+--- !u!114 &3349653117336555241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8684973751456314009}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fb3f5ad8bc96694d82f75d83de65081, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.DemonSlimeDamageFeedback
