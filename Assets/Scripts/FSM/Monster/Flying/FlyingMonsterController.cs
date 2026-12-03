@@ -5,19 +5,23 @@ namespace ProjectRE
     /// <summary>비행 Monster 대상 갱신과 FSM 초기화.</summary>
     [RequireComponent(typeof(FlyingMonsterAnimator), typeof(PlayerDetector), typeof(FlyingMonsterImpactHandler))]
     [RequireComponent(typeof(FlyingMonsterAttackHandler))]
-    public class FlyingMonsterController : FlyingAgentController
+    [RequireComponent(typeof(FlyingMotor2D))]
+    public class FlyingMonsterController : MonsterController
     {
+        [SerializeField] private FlyingMotorData _motorData;
         [SerializeField] private FlyingMonsterBehaviorDataSO _behaviorData;
         private FlyingMonsterAttackHandler _attackHandler;
         private FlyingMonsterAnimator _animator;
         private FlyingMonsterImpactHandler _impact;
         private FlyingMonsterTargetHandler _target;
-        private MonsterPlayerConnection _playerConnection;
-        private bool _started;
+        private FlyingMotor2D _flyingMotor;
+        private FlyingMovementHandler2D _movementHandler;
 
         protected override void Awake()
         {
             base.Awake();
+            _flyingMotor = GetComponent<FlyingMotor2D>();
+            _movementHandler = new FlyingMovementHandler2D(_flyingMotor);
             _attackHandler = GetComponent<FlyingMonsterAttackHandler>();
             _animator = GetComponent<FlyingMonsterAnimator>();
             _animator.Initialize();
@@ -43,25 +47,12 @@ namespace ProjectRE
                 Health = Health,
                 AnimationEventSource = this
             });
-            base.Start();
-            _playerConnection = new MonsterPlayerConnection(BindPlayer);
-            _started = true;
-            _playerConnection.Connect();
-            ChangeState(Health.IsDead.Value ? typeof(DeathState) : typeof(FlyingPatrolWaitState));
-        }
-
-        private void BindPlayer(PlayerController player)
-        {
-            if (player == null) _target.Clear();
-            else _target.BindPlayer(player.Health, player.GetComponent<Collider2D>());
+            StartMonster(_target, _movementHandler, typeof(FlyingPatrolWaitState), typeof(FlyingChaseState));
         }
 
         // 전이·이동 정리 후 대기 중인 넉백 적용.
         protected override void Update()
         {
-            if (!_started) return;
-            if (Health.IsDead.Value) _target.Clear();
-            else _target.Refresh();
             base.Update();
             if (_currentState is HitState && !Health.IsDead.Value) _impact.ApplyPending();
             else _impact.Clear();
@@ -85,27 +76,11 @@ namespace ProjectRE
             base.OnAnimationEvent(type, intParameter);
         }
 
-        private void OnEnable()
+        protected override void OnDisable()
         {
-            if (!_started) return;
-            _playerConnection.Connect();
-            ChangeState(Health.IsDead.Value ? typeof(DeathState)
-                : _target.HasValidTarget ? typeof(FlyingChaseState) : typeof(FlyingPatrolWaitState));
-        }
-
-        private void OnDisable()
-        {
-            if (!_started) return;
-            _playerConnection.Disconnect();
-            AgentStateBase exiting = _currentState;
-            _currentState = null;
-            exiting?.Exit();
+            base.OnDisable();
             _impact.Clear();
-            _movementHandler.Stop();
-            _target.Clear();
         }
-
-        public override void OnDeathFinished() => Destroy(gameObject);
 
         protected override void OnDestroy()
         {

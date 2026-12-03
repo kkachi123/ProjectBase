@@ -2,13 +2,13 @@
 
 Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 다음 작업을 정리한다. 작업 방법은 Guide를, 상세 변경·검증 이력은 [리팩토링 로그](Refactoring_Log/FSM_Refactoring_Source_Log.md)를 기준으로 한다.
 
-> 2026-12-02 지상·비행 몬스터의 Player 연결 공통화 검증까지 반영. 실제 작업 전에는 현재 코드와 에셋을 다시 확인한다.
+> 2026-12-03 Agent FSM 리팩토링 1단계의 구현·회귀 검증을 반영했다.
 
 ## 현재 상태
 
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
-| 기존 FSM | 진행 중 | 공용 State·Transition·Factory와 Player·지상 Monster 구성이 있음. 현재 연결과 기존 검증 이력을 대조한다. |
+| Agent FSM 리팩토링 | 진행 중 | 1단계 Controller 상속과 실행 수명 정리를 완료했다. 다음 단계는 공격 SO 수명과 Combat Editor 진입점 공용화다. [전체 계획](Agent_FSM_Refactoring_Plan.md) |
 | Player | 구현 완료/검증 필요 | Grounded·Jump·Fall·Dash·Attack·Hit·Death 구성. 이동·공격·중단·복귀를 현재 에셋 기준으로 회귀 검증한다. |
 | 지상 Monster | 구현 완료/검증 필요 | 공용 판단 FSM과 Goblin·Skeleton Variant가 있음. 두 몬스터의 전체 행동·범위·밸런스를 확인한다. |
 | Flying Monster | 구현 완료/검증 필요 | Flying Eye의 행동 FSM과 세 공격을 구현하고 핵심 충돌·중단을 확인했다. 추가 경계 조건과 전체 Agent 회귀가 남았다. |
@@ -27,7 +27,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 - [x] Skeleton Variant·공격 에셋과 기존 검증 이력을 확인한다.
 - [x] 보스 구현 전 FSM 스크립트의 C# 참조와 Unity 에셋 의존성을 확인하고 미사용 코드와 설정을 정리했다. 검증 범위는 [리팩토링 로그](Refactoring_Log/FSM_Refactoring_Source_Log.md#415-보스-구현-전-fsm-미사용-코드-정리)를 참고한다.
 - [x] 지상·비행 몬스터의 Player 연결을 공통화했다. `InGame` 직접 배치 연결과 `InGameChunk` 등록·해제·교체, 몬스터 재활성화 때의 구독을 확인했다. [검증 기록](Refactoring_Log/FSM_Refactoring_Source_Log.md#423-지상비행-몬스터-player-연결-공통화)
-- [ ] 작업 시작 시 대상 Prefab·Animator·Animation Event와 관련 로그를 현재 상태에 맞게 대조한다.
+- [x] Agent FSM 리팩토링 1단계에서 Controller 상속과 State 종료를 정리했다. Prefab 7개의 GUID·SO·Animation Event와 InGame 씬 참조를 대조하고 Player 입력, 몬스터 재연결·공격 중단, 보스 전이를 검증했다. [검증 기록](Refactoring_Log/FSM_Refactoring_Source_Log.md#428-agent-controller-상속과-fsm-실행-수명)
 
 완료 기준: 대상별 실제 연결과 남은 검증을 확인하고 후속 단계의 기준을 갱신한다.
 

@@ -3,7 +3,7 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>Player 생존·거리·시야 확인.</summary>
-    public class FlyingMonsterTargetHandler
+    public class FlyingMonsterTargetHandler : IMonsterTarget
     {
         private readonly PlayerDetector _detector;
         private Health _health;
@@ -27,8 +27,7 @@ namespace ProjectRE
         {
             bool detected = _collider != null && !_health.IsDead.Value && _collider.enabled
                 && _collider.gameObject.activeInHierarchy
-                && _detector.IsWithinRange(_collider, out Vector2 origin)
-                && _detector.HasLineOfSight(origin, _collider);
+                && _detector.CanDetect(_collider);
             Root = detected ? _health.transform : null;
         }
 

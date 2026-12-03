@@ -4,8 +4,8 @@ namespace ProjectRE
 
     [RequireComponent(typeof(GroundedMonsterAnimator), typeof(AgentMeleeHitHandler2D), typeof(GroundedMonsterAttackHandler))]
     [RequireComponent(typeof(GroundDetector), typeof(GroundedMotor2D), typeof(PlayerDetector))]
-    /// <summary>입력·BT 없이 지상 Monster 대상 갱신·판단 FSM·공격 초기화.</summary>
-    public class GroundedMonsterController : AgentController
+    /// <summary>지상 몬스터의 이동·공격과 FSM 구성.</summary>
+    public class GroundedMonsterController : MonsterController
     {
         [SerializeField] private GroundedMotorData _motorData;
         [SerializeField] private GroundedMonsterBehaviorDataSO _behaviorData;
@@ -18,10 +18,6 @@ namespace ProjectRE
         private AgentMeleeHitHandler2D _combatHandler;
         private PlayerDetector _detector;
         private Collider2D _bodyCollider;
-        private GroundedMonsterTargetHandler _target;
-        private MonsterPlayerConnection _playerConnection;
-        // 최초 Start 전의 OnEnable·OnDisable만 구분.
-        private bool _started;
 
         protected override void Awake()
         {
@@ -40,8 +36,8 @@ namespace ProjectRE
         /// <summary>대상 유무와 무관하게 최초 위치·전략·FSM 구성 후 Player 연결.</summary>
         protected override void Start()
         {
-            _target = new GroundedMonsterTargetHandler(_detector, _bodyCollider, _behaviorData.MaxTargetHeightDifference);
-            _attackHandler.Initialize(_motor, _movement, _target, _monsterAnimator, _combatHandler, _behaviorData.ArrivalDistance);
+            var target = new GroundedMonsterTargetHandler(_detector, _bodyCollider, _behaviorData.MaxTargetHeightDifference);
+            _attackHandler.Initialize(_motor, _movement, target, _monsterAnimator, _combatHandler, _behaviorData.ArrivalDistance);
             _states = new GroundedMonsterStateFactory().CreateStates(new GroundedMonsterStateFactoryData
             {
                 Owner = transform,
@@ -50,66 +46,15 @@ namespace ProjectRE
                 Motor = _motor,
                 MovementHandler = _movement,
                 BehaviorData = _behaviorData,
-                Target = _target,
+                Target = target,
                 Attack = _attackHandler,
                 Health = Health,
                 AnimationEventSource = this
             });
-            base.Start();
-            _playerConnection = new MonsterPlayerConnection(BindPlayer);
-            _started = true;
-            _playerConnection.Connect();
-            ChangeState(Health.IsDead.Value ? typeof(DeathState) : typeof(GroundedMonsterPatrolWaitState));
-        }
-
-        /// <summary>등록·해제 시 대상 참조와 인식 결과 즉시 갱신.</summary>
-        private void BindPlayer(PlayerController player)
-        {
-            if (player == null)
-            {
-                _target.Clear();
-                return;
-            }
-            _target.BindPlayer(player.Health, player.GetComponent<Collider2D>());
-            _target.UpdateTarget();
-        }
-
-        /// <summary>대상 판정 갱신 후 현재 State 전이·행동 실행.</summary>
-        protected override void Update()
-        {
-            if (!_started)
-                return;
-            if (Health.IsDead.Value)
-                _target.Clear();
-            else
-                _target.UpdateTarget();
-            base.Update();
+            StartMonster(target, _movement, typeof(GroundedMonsterPatrolWaitState), typeof(GroundedMonsterChaseState));
         }
 
         protected override void FixedUpdate() => _groundDetector.UpdateGroundedStatus();
-
-        /// <summary>HomeX·공격 간격 보존 후 대상 재주입·행동 재개.</summary>
-        private void OnEnable()
-        {
-            if (!_started)
-                return;
-            _playerConnection.Connect();
-            ChangeState(Health.IsDead.Value ? typeof(DeathState)
-                : _target.HasValidTarget ? typeof(GroundedMonsterChaseState) : typeof(GroundedMonsterPatrolWaitState));
-        }
-
-        /// <summary>현재 State를 한 번 종료하고 이동·대상 정리.</summary>
-        private void OnDisable()
-        {
-            if (!_started)
-                return;
-            _playerConnection.Disconnect();
-            AgentStateBase exitingState = _currentState;
-            _currentState = null;
-            exitingState?.Exit();
-            _movement.Stop();
-            _target.Clear();
-        }
 
         /// <summary>현재 State 종료 후 개체별 공격 SO 복제본 제거.</summary>
         protected override void OnDestroy()
@@ -129,6 +74,5 @@ namespace ProjectRE
             base.OnAnimationEvent(type, intParameter);
         }
 
-        public override void OnDeathFinished() => Destroy(gameObject);
     }
 }

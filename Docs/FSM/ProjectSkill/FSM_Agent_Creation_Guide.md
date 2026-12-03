@@ -65,7 +65,7 @@ Agent 에셋은 `Assets/Prefabs/Agent/` 아래 `Player/`, `Monster/`, `Boss/`로
 ```text
 Player: 입력 → AttackTransition → PlayerAttackHandler.TryStartAttack
 → PlayerAttackState → 전략 Begin/Frame/End
-Monster: 대상·거리·간격 → GroundedMonsterAttackTransition → TryPrepareAttack
+지상 Monster: 추적 → ConditionTransition에서 TryPrepareAttack으로 대상·거리·간격 확인
 → GroundedMonsterAttackState → 일반/배후 전략 → 실제 종료 결과 → 다음 행동
 ```
 
