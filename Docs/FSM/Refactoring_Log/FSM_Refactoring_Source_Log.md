@@ -572,6 +572,11 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 
 - 2026-12-03 Combat Editor 버튼을 각 AttackHandler Inspector로 옮겼다. Unity에서 다섯 Prefab의 전용 Inspector 등록, Controller의 기본 Inspector 복귀, 편집 항목 수 유지와 컴파일 오류 0건을 확인했다.
 
+### 4.27 지상 몬스터 타입명 통일
+
+- 지상 전용 Controller·Animator·Handler·State·Transition·SO 타입과 스크립트 23개의 접두사를 `GroundedMonster`로 통일했다. 기존 `.meta` GUID를 유지하고 에셋의 타입 표기와 Combat Editor·맵 테스트의 참조를 갱신했다.
+- Unity 컴파일 오류 0건, BasicMonster·Goblin·Skeleton의 Missing Script 0건을 확인했다. 공용 AnimationData와 두 Variant의 기존 행동·공격 SO가 연결됐고, `ObjectiveCandidatesFollowSpawnedContentAndSeed` EditMode 테스트가 통과했다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. 데몬 슬라임의 최신 전투와 Agent 공격 Handler 검증은 4.24~4.26절, 지상·비행 몬스터의 Player 연결 검증은 4.23절에 기록한다. 전체 Monster·Player 회귀는 남아 있다.

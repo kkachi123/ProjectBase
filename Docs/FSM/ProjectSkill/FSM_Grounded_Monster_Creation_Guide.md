@@ -6,7 +6,7 @@
 
 - [AGENTS.md](../../Skill/AGENTS.md)와 [Plan_Guide.md](../../Skill/Plan_Guide.md)를 읽고 사용자 변경을 보존한다.
 - 종 이름, Sprite·Idle/Move/Attack/Hit/Death 모션, Stat·Motor·행동·공격 수치, 장착 전략, 검증 씬을 확인한다.
-- MonsterController·MonsterStateFactory·MonsterTargetHandler·MonsterAttackHandler와 MonsterAttackSO·파생 SO를 읽는다.
+- GroundedMonsterController·GroundedMonsterStateFactory·GroundedMonsterTargetHandler·MonsterAttackHandler와 GroundedMonsterAttackSO·파생 SO를 읽는다.
 - 연결 예시는 BasicMonster.prefab과 Goblin·Skeleton Variant. 변경 전후 구조·검증 이력은 [리팩토링 로그](../Refactoring_Log/FSM_Refactoring_Source_Log.md) 4.10~4.12절 참고.
 - 현재 기준으로 컴파일·연결 확인까지 완료됐으며 새 FSM의 실제 Play 회귀는 수동 확인 대상이다.
 
@@ -22,19 +22,19 @@
 
 ## 3. 공격 장착·확장
 
-몬스터 루트의 `MonsterAttackHandler` 컴포넌트에 `AnimatorAttackType`과 `MonsterAttackSO`를 장착한다. 종별 설정은 해당 Variant에서 Override한다. 각 장착 항목이 후보 하나이며, 같은 행동의 서로 다른 설정도 별도 SO로 장착할 수 있다.
+몬스터 루트의 `GroundedMonsterAttackHandler` 컴포넌트에 `AnimatorAttackType`과 `GroundedMonsterAttackSO`를 장착한다. 종별 설정은 해당 Variant에서 Override한다. 각 장착 항목이 후보 하나이며, 같은 행동의 서로 다른 설정도 별도 SO로 장착할 수 있다.
 
 | 공격 SO | 구현 |
 |---|---|
-| MonsterMeleeAttackSO | 정지·방향 정렬·모션·Frame 타격 |
-| MonsterRearMeleeAttackSO : MonsterMeleeAttackSO | 시작 방향 기준 배후 접근 후 상위 근접 공격 실행 |
+| GroundedMonsterMeleeAttackSO | 정지·방향 정렬·모션·Frame 타격 |
+| GroundedMonsterRearMeleeAttackSO : GroundedMonsterMeleeAttackSO | 시작 방향 기준 배후 접근 후 상위 근접 공격 실행 |
 
 - 조건 충족 전략 중 동일 확률 선택. 선택과 실행은 TryPrepareAttack / BeginAttack으로 분리.
 - 수치만 다르면 같은 SO 클래스의 에셋을 생성한다. 새 실제 동작은 MonsterAttackSO를 상속하고 에셋을 장착한다. Handler의 enum·생성 분기를 수정하지 않는다.
 - 공통 설정: AttackData Data·AttackDistance·AttackInterval. RearApproachTimeout은 배후 SO에만 둔다.
 - 계약: Initialize·Status·Begin·Execute(float)·OnAttackFrame(int)·OnAnimationEnd·End.
 - 전략은 State를 전환하지 않고 Preparing/Attacking/Completed/Failed/TargetLost 결과만 기록.
-- 지속 처리는 MonsterAttackState.OnExecute에서 호출. 전략 자체 Update·Coroutine 없음.
+- 지속 처리는 GroundedMonsterAttackState.OnExecute에서 호출. 전략 자체 Update·Coroutine 없음.
 - End는 정상·피격·사망·Disable·Destroy에 필요한 이동·표시·구독 정리.
 - Handler.Initialize에서 장착 SO를 개체별로 한 번 Instantiate하고 기존 Motor·이동·대상·Animator·타격·도착 범위·모션값을 Initialize로 주입. 각 구현은 사용하는 참조만 저장.
 - 실행 참조·Status·타이머는 복제본에만 보관. 원본의 Play 중 수정은 다음 초기화부터 반영하며 SO 생명주기 콜백에서 공격을 시작하지 않음.
@@ -51,7 +51,7 @@
 6. AnimatorOverride로 Idle·Move·Attack·Hit·Death Clip을 교체한다. 지상 공용 Animator와 파라미터 설정 MonsterAnimationData는 Monster/Grounded/Animations에 둔다. 공용 Animator의 AttackType 1·2는 각각 Monster_Attack·Monster_Attack2 슬롯에 대응한다. 장착한 공격의 AnimatorAttackType과 Override 슬롯을 일치시키고, 그 밖의 모션 분기는 기반 Animator를 확장한다.
 7. 타격 Frame Event는 OnAnimationOnFrame(intParameter), 종료는 OnAnimationEnd. Monster 근접 공격의 기존 인자 0 유지.
 8. 공격 모션 시작 전에는 IsAttack을 켜지 않음. 준비 이동은 Grounded/MoveSpeed 사용.
-9. `MonsterAttackHandler` Inspector에서 Agent Combat Editor를 연다. 편집기는 장착 원본 SO를 에셋 이름으로 표시한다. 편집 대상은 원본 SO이며 타격·Gizmo·Scene Handle은 같은 범위 계산을 사용한다.
+9. `GroundedMonsterAttackHandler` Inspector에서 Agent Combat Editor를 연다. 편집기는 장착 원본 SO를 에셋 이름으로 표시한다. 편집 대상은 원본 SO이며 타격·Gizmo·Scene Handle은 같은 범위 계산을 사용한다.
 
 공격 수치와 로직의 원본은 MonsterAttackSO다. 새 Monster에 StatData.attackDatas를 중복 연결하지 않는다. SO의 AttackDistance는 진입 거리이며 AttackData.size·offset은 실제 타격 범위다. Goblin은 일반·배후 공격 모두 모션값 1을 사용하고, Skeleton은 각각 1·2를 사용한다. 다른 몬스터의 초기값을 복사한 경우 실제 모션과 Collider·타격 범위를 Play에서 확인한다.
 

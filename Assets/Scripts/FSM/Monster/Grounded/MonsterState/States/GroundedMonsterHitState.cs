@@ -1,11 +1,11 @@
 namespace ProjectRE
 {
     /// <summary>공용 피격 표현 및 진입 시 잔여 수평 이동 정지.</summary>
-    public class MonsterHitState : HitState
+    public class GroundedMonsterHitState : HitState
     {
         private readonly GroundedMotor2D _motor;
 
-        public MonsterHitState(IHitAnimation animator, GroundedMotor2D motor)
+        public GroundedMonsterHitState(IHitAnimation animator, GroundedMotor2D motor)
             : base(animator)
         {
             _motor = motor;

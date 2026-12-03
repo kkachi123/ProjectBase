@@ -339,7 +339,7 @@ namespace ProjectRE.MapGeneration.Tests
                     Assert.That(count, Is.EqualTo(activeTriggers + monsters));
                     bool gateExists = room.GetComponentInChildren(Type.GetType("ProjectRE.RoomExitGate, Assembly-CSharp"), true) != null;
                     Assert.That(gateExists, Is.EqualTo(count > 0));
-                    var monster = room.GetComponentInChildren(Type.GetType("ProjectRE.MonsterController, Assembly-CSharp"), true);
+                    var monster = room.GetComponentInChildren(Type.GetType("ProjectRE.GroundedMonsterController, Assembly-CSharp"), true);
                     Assert.That(monsters == 0 || monster != null, Is.True);
                     Assert.That(activeTriggers == 0 || monsters == 0, Is.True);
                     return $"{activeTriggers}:{monsters}:{count}:{gateExists}";

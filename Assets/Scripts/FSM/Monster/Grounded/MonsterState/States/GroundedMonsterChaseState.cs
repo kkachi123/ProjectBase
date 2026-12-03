@@ -3,15 +3,15 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>실행 가능한 공격 거리까지 접근. 간격 대기 중에는 정지.</summary>
-    public class MonsterChaseState : AgentStateBase
+    public class GroundedMonsterChaseState : AgentStateBase
     {
         private readonly GroundedMovementHandler2D _movement;
         private readonly IGroundedAnimation _animator;
-        private readonly MonsterTargetHandler _target;
-        private readonly MonsterAttackHandler _attack;
+        private readonly GroundedMonsterTargetHandler _target;
+        private readonly GroundedMonsterAttackHandler _attack;
 
-        public MonsterChaseState(GroundedMovementHandler2D movement, IGroundedAnimation animator,
-            MonsterTargetHandler target, MonsterAttackHandler attack)
+        public GroundedMonsterChaseState(GroundedMovementHandler2D movement, IGroundedAnimation animator,
+            GroundedMonsterTargetHandler target, GroundedMonsterAttackHandler attack)
         {
             _movement = movement;
             _animator = animator;

@@ -4,7 +4,7 @@ namespace ProjectRE
 
     /// <summary>지상 일반 Monster의 순찰·대상 상실·도착·높이 설정.</summary>
     [CreateAssetMenu(fileName = "MonsterBehaviorData", menuName = "ProjectRE/Monster/Behavior Data")]
-    public class MonsterBehaviorDataSO : ScriptableObject
+    public class GroundedMonsterBehaviorDataSO : ScriptableObject
     {
         [Header("순찰")]
         [Tooltip("최초 위치에서 좌우로 순찰 목적지를 뽑는 최대 수평 거리입니다.")]

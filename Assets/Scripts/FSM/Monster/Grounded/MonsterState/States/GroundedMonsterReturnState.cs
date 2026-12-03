@@ -3,7 +3,7 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>최초 Start 위치로 수평 복귀.</summary>
-    public class MonsterReturnState : AgentStateBase
+    public class GroundedMonsterReturnState : AgentStateBase
     {
         private readonly Transform _owner;
         private readonly GroundedMovementHandler2D _movement;
@@ -12,7 +12,7 @@ namespace ProjectRE
         private readonly float _arrivalDistance;
         public bool HasArrived => Mathf.Abs(_homeX - _owner.position.x) <= _arrivalDistance;
 
-        public MonsterReturnState(Transform owner, GroundedMovementHandler2D movement, IGroundedAnimation animator,
+        public GroundedMonsterReturnState(Transform owner, GroundedMovementHandler2D movement, IGroundedAnimation animator,
             float homeX, float arrivalDistance)
         {
             _owner = owner;

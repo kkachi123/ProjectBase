@@ -2,23 +2,23 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    [RequireComponent(typeof(MonsterAnimator), typeof(AgentMeleeHitHandler2D), typeof(MonsterAttackHandler))]
+    [RequireComponent(typeof(GroundedMonsterAnimator), typeof(AgentMeleeHitHandler2D), typeof(GroundedMonsterAttackHandler))]
     [RequireComponent(typeof(GroundDetector), typeof(GroundedMotor2D), typeof(PlayerDetector))]
     /// <summary>입력·BT 없이 지상 Monster 대상 갱신·판단 FSM·공격 초기화.</summary>
-    public class MonsterController : AgentController
+    public class GroundedMonsterController : AgentController
     {
         [SerializeField] private GroundedMotorData _motorData;
-        [SerializeField] private MonsterBehaviorDataSO _behaviorData;
-        private MonsterAttackHandler _attackHandler;
+        [SerializeField] private GroundedMonsterBehaviorDataSO _behaviorData;
+        private GroundedMonsterAttackHandler _attackHandler;
 
-        private MonsterAnimator _monsterAnimator;
+        private GroundedMonsterAnimator _monsterAnimator;
         private GroundedMotor2D _motor;
         private GroundedMovementHandler2D _movement;
         private GroundDetector _groundDetector;
         private AgentMeleeHitHandler2D _combatHandler;
         private PlayerDetector _detector;
         private Collider2D _bodyCollider;
-        private MonsterTargetHandler _target;
+        private GroundedMonsterTargetHandler _target;
         private MonsterPlayerConnection _playerConnection;
         // 최초 Start 전의 OnEnable·OnDisable만 구분.
         private bool _started;
@@ -26,8 +26,8 @@ namespace ProjectRE
         protected override void Awake()
         {
             base.Awake();
-            _attackHandler = GetComponent<MonsterAttackHandler>();
-            _monsterAnimator = GetComponent<MonsterAnimator>();
+            _attackHandler = GetComponent<GroundedMonsterAttackHandler>();
+            _monsterAnimator = GetComponent<GroundedMonsterAnimator>();
             _monsterAnimator.Initialize();
             _groundDetector = GetComponent<GroundDetector>();
             _motor = GetComponent<GroundedMotor2D>();
@@ -40,13 +40,13 @@ namespace ProjectRE
         /// <summary>대상 유무와 무관하게 최초 위치·전략·FSM 구성 후 Player 연결.</summary>
         protected override void Start()
         {
-            _target = new MonsterTargetHandler(_detector, _bodyCollider, _behaviorData.MaxTargetHeightDifference);
+            _target = new GroundedMonsterTargetHandler(_detector, _bodyCollider, _behaviorData.MaxTargetHeightDifference);
             _attackHandler.Initialize(_motor, _movement, _target, _monsterAnimator, _combatHandler, _behaviorData.ArrivalDistance);
-            _states = new MonsterStateFactory().CreateStates(new MonsterStateFactoryData
+            _states = new GroundedMonsterStateFactory().CreateStates(new GroundedMonsterStateFactoryData
             {
                 Owner = transform,
                 HomeX = transform.position.x,
-                MonsterAnimator = _monsterAnimator,
+                GroundedMonsterAnimator = _monsterAnimator,
                 Motor = _motor,
                 MovementHandler = _movement,
                 BehaviorData = _behaviorData,
@@ -59,7 +59,7 @@ namespace ProjectRE
             _playerConnection = new MonsterPlayerConnection(BindPlayer);
             _started = true;
             _playerConnection.Connect();
-            ChangeState(Health.IsDead.Value ? typeof(DeathState) : typeof(MonsterPatrolWaitState));
+            ChangeState(Health.IsDead.Value ? typeof(DeathState) : typeof(GroundedMonsterPatrolWaitState));
         }
 
         /// <summary>등록·해제 시 대상 참조와 인식 결과 즉시 갱신.</summary>
@@ -95,7 +95,7 @@ namespace ProjectRE
                 return;
             _playerConnection.Connect();
             ChangeState(Health.IsDead.Value ? typeof(DeathState)
-                : _target.HasValidTarget ? typeof(MonsterChaseState) : typeof(MonsterPatrolWaitState));
+                : _target.HasValidTarget ? typeof(GroundedMonsterChaseState) : typeof(GroundedMonsterPatrolWaitState));
         }
 
         /// <summary>현재 State를 한 번 종료하고 이동·대상 정리.</summary>
@@ -121,7 +121,7 @@ namespace ProjectRE
         /// <summary>공격 종료는 전략에 전달. Hit·Death는 공용 Event 흐름 유지.</summary>
         public override void OnAnimationEvent(AnimEventType type, int intParameter = 0)
         {
-            if (type == AnimEventType.End && _currentState is MonsterAttackState attackState)
+            if (type == AnimEventType.End && _currentState is GroundedMonsterAttackState attackState)
             {
                 attackState.OnAnimationEnd();
                 return;

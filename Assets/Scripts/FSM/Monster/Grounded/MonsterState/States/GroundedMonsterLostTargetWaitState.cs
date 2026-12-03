@@ -2,16 +2,16 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    /// <summary>순찰 사이 정지·무작위 대기.</summary>
-    public class MonsterPatrolWaitState : AgentStateBase
+    /// <summary>교전 중 대상 상실 후 재인식 대기.</summary>
+    public class GroundedMonsterLostTargetWaitState : AgentStateBase
     {
         private readonly GroundedMovementHandler2D _movement;
         private readonly IGroundedAnimation _animator;
-        private readonly MonsterBehaviorDataSO _data;
+        private readonly GroundedMonsterBehaviorDataSO _data;
         private float _endTime;
         public bool HasFinished => Time.time >= _endTime;
 
-        public MonsterPatrolWaitState(GroundedMovementHandler2D movement, IGroundedAnimation animator, MonsterBehaviorDataSO data)
+        public GroundedMonsterLostTargetWaitState(GroundedMovementHandler2D movement, IGroundedAnimation animator, GroundedMonsterBehaviorDataSO data)
         {
             _movement = movement;
             _animator = animator;
@@ -23,7 +23,7 @@ namespace ProjectRE
             _movement.Stop();
             _animator.SetMoveSpeed(0f);
             _animator.SetGrounded(true);
-            _endTime = Time.time + Random.Range(_data.PatrolWaitMin, _data.PatrolWaitMax);
+            _endTime = Time.time + _data.LostTargetWait;
         }
 
         protected override void OnExecute(float deltaTime) { }

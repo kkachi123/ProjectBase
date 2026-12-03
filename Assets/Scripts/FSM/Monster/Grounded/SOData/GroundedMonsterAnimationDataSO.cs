@@ -4,7 +4,7 @@ namespace ProjectRE
 
     /// <summary>기본 Monster Animator의 공통·전용 parameter 이름.</summary>
     [CreateAssetMenu(fileName = "MonsterAnimationData", menuName = "ProjectRE/Monster/Animation Data")]
-    public class MonsterAnimationDataSO : AgentAnimationDataSO
+    public class GroundedMonsterAnimationDataSO : AgentAnimationDataSO
     {
         [Header("Monster Animation Bool")]
         // 기본 이동 상태 진입·종료 제어. 지면 센서 값과 별개.
