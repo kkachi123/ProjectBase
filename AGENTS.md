@@ -2,6 +2,11 @@
 
 작업 전에 [공통 지침](Docs/Skill/AGENTS.md)을 확인한다. Plan 또는 Markdown 작성·갱신은 [Plan Guide](Docs/Skill/Plan_Guide.md)를 따른다. 요구사항·기존 사용자 변경·현재 소스와 에셋을 먼저 확인하고, 작업에 필요한 문서만 읽는다.
 
+## 변경 검토와 진행
+
+- 설계나 변경 제안을 받으면 현재 코드에 근거해 허점·영향·대안을 먼저 설명한다.
+- 사용자가 명시적으로 진행을 지시한 범위에서만 문서와 코드를 수정한다. 검토 중인 제안은 합의 후 확정사항으로 기록한다.
+
 ## 분야별 확인
 
 - **FSM·Agent·공격:** [FSM 진행 현황](Docs/FSM/FSM_Progress.md)과 작업에 맞는 [State 확장](Docs/FSM/ProjectSkill/FSM_State_Extension_Guide.md), [Agent 제작](Docs/FSM/ProjectSkill/FSM_Agent_Creation_Guide.md), [지상 Monster 제작](Docs/FSM/ProjectSkill/FSM_Grounded_Monster_Creation_Guide.md), [Player 공격 확장](Docs/FSM/ProjectSkill/Player_Attack_Extension_Guide.md) Guide를 확인한다. 변경 이력은 [FSM 로그](Docs/FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md)를 참고한다.
