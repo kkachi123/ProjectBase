@@ -53,7 +53,7 @@ classDiagram
 
 ## 공격 선택과 실행
 
-보스 루트의 `DemonSlimeAttackHandler`에 공격 원본 SO와 Animator 타입을 장착한다. Combat Editor는 Handler에서 장착 목록을 읽는다. Scene 뷰의 청록색 선과 라벨은 전용 Gizmo가 그리며, 편집 중에는 원본 SO, Play 중에는 실행 복제본의 발동 거리를 표시한다.
+보스 루트의 `DemonSlimeAttackHandler`에 공격 원본 SO와 Animator 타입을 장착한다. 같은 컴포넌트의 **Open Agent Combat Editor**로 장착 공격을 편집한다. Scene 뷰의 청록색 선과 라벨은 전용 Gizmo가 그리며, 편집 중에는 원본 SO, Play 중에는 실행 복제본의 발동 거리를 표시한다.
 
 ```mermaid
 classDiagram
