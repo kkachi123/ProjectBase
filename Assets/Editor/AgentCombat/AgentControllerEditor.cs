@@ -10,11 +10,11 @@ public class AgentControllerEditor : Editor
     {
         base.OnInspectorGUI();
 
-        if (targets.Length != 1 || target is not IAttackLoadoutSource)
+        if (targets.Length != 1 || target is not AgentController controller || !controller.TryGetComponent<IAttackLoadoutSource>(out _))
             return;
 
         EditorGUILayout.Space();
         if (GUILayout.Button("Open Agent Combat Editor", GUILayout.Height(30)))
-            AgentCombatEditor.OpenWithTarget((AgentController)target);
+            AgentCombatEditor.OpenWithTarget(controller);
     }
 }

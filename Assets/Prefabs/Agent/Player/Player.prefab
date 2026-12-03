@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 8565116985865354277}
   - component: {fileID: 396939088099968938}
   - component: {fileID: 7307054896481694828}
+  - component: {fileID: 4642858764327218376}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -59,14 +60,6 @@ MonoBehaviour:
   _statData: {fileID: 11400000, guid: bbd7a6feca900de40b6381f1e29bff55, type: 2}
   _animationEventProxy: {fileID: 8638326237852265103}
   _motorData: {fileID: 11400000, guid: b052bdbf92f96df4ca1699d02055e658, type: 2}
-  _attackHandler:
-    _attackDefinitions:
-    - Role: 0
-      AnimatorAttackType: 1
-      Attack: {fileID: 11400000, guid: 4f479e0b472a37c4896c9a5912a2b47d, type: 2}
-    - Role: 1
-      AnimatorAttackType: 3
-      Attack: {fileID: 11400000, guid: 45c708618f835ba4a97b135105466b48, type: 2}
 --- !u!114 &6786316900135613947
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -255,6 +248,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.PlayerAnimator
   _animationData: {fileID: 11400000, guid: ebd3432f12e891c48b5c0097e836e578, type: 2}
   _anim: {fileID: 3093487027749187603}
+--- !u!114 &4642858764327218376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6748850014222937685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f272d71ec1f11b64a9bfc8d0d9b71c95, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.PlayerAttackHandler
+  _attackDefinitions:
+  - Role: 0
+    AnimatorAttackType: 1
+    Attack: {fileID: 11400000, guid: 4f479e0b472a37c4896c9a5912a2b47d, type: 2}
+  - Role: 1
+    AnimatorAttackType: 3
+    Attack: {fileID: 11400000, guid: 45c708618f835ba4a97b135105466b48, type: 2}
 --- !u!1 &8998790350646415857
 GameObject:
   m_ObjectHideFlags: 0

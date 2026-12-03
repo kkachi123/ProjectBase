@@ -11,8 +11,8 @@ namespace ProjectRE
     }
 
     /// <summary>Player 공격 설정 보관·전략 선택 및 실행 수명 관리.</summary>
-    [Serializable]
-    public class PlayerAttackHandler : IAttackStarter
+    [DisallowMultipleComponent]
+    public class PlayerAttackHandler : MonoBehaviour, IAttackStarter, IAttackLoadoutSource
     {
         [Serializable]
         public struct AttackDefinition
@@ -26,7 +26,7 @@ namespace ProjectRE
         [SerializeField] private AttackDefinition[] _attackDefinitions = Array.Empty<AttackDefinition>();
         /// <summary>Combat Editor의 역할별 공격 SO 목록 조회용 접근자.</summary>
         // 역할별 장착 원본 조회.
-        internal IEnumerable<(ScriptableObject Asset, string Label)> GetEquippedAttacks()
+        IEnumerable<(ScriptableObject Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
         {
             foreach (AttackDefinition definition in _attackDefinitions)
                 if (definition.Attack != null)

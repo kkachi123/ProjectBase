@@ -309,6 +309,7 @@ GameObject:
   - component: {fileID: 587022690778860408}
   - component: {fileID: 5816326904084687230}
   - component: {fileID: 7183894784859105595}
+  - component: {fileID: 2876514588481306907}
   m_Layer: 9
   m_Name: BasicFlyingMonster
   m_TagString: Untagged
@@ -481,12 +482,23 @@ MonoBehaviour:
   _animationEventProxy: {fileID: 4526462472843898347}
   _motorData: {fileID: 0}
   _behaviorData: {fileID: 0}
-  _attackHandler:
-    _attackDefinitions: []
-    _targetMask:
-      serializedVersion: 2
-      m_Bits: 256
-    _obstacleMask:
-      serializedVersion: 2
-      m_Bits: 192
-    _indicator: {fileID: 7222345021874214411}
+--- !u!114 &2876514588481306907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8353837530483268052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 546ebb4074abced42bd7f76a5b398a59, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.FlyingMonsterAttackHandler
+  _attackDefinitions: []
+  _targetMask:
+    serializedVersion: 2
+    m_Bits: 256
+  _obstacleMask:
+    serializedVersion: 2
+    m_Bits: 192
+  _indicator: {fileID: 7222345021874214411}
