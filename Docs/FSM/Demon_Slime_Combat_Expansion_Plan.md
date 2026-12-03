@@ -1,5 +1,7 @@
 # 데몬 슬라임 보스전 확장 계획
 
+Agent FSM 리팩토링을 마친 뒤 최종 구조에 맞게 이 문서를 갱신하고 2단계부터 이어간다.
+
 ## 목표
 
 `InGame`에 설정된 2-Chunk 전투 구역(38 × 18)에서 Cleave·JumpAttack·BigAttack·Howling을 거리와 공격별 쿨타임에 따라 실행한다. 기존 Attack·Recovery·Hit·Death 흐름을 사용하고, 보스는 회복 중 피해를 받았을 때 경직된다.
