@@ -5,8 +5,8 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>장착 SO 복제·동일 확률 선택·정상 종료 간격 및 실행 수명 관리.</summary>
-    [Serializable]
-    public class MonsterAttackHandler
+    [DisallowMultipleComponent]
+    public class MonsterAttackHandler : MonoBehaviour, IAttackLoadoutSource
     {
         [Serializable]
         public struct AttackDefinition
@@ -18,7 +18,7 @@ namespace ProjectRE
         [SerializeField] private AttackDefinition[] _attackDefinitions = Array.Empty<AttackDefinition>();
         /// <summary>Combat Editor의 장착 공격 원본 SO 조회.</summary>
         // 장착된 공격 원본 조회.
-        internal IEnumerable<(ScriptableObject Asset, string Label)> GetEquippedAttacks()
+        IEnumerable<(ScriptableObject Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
         {
             foreach (AttackDefinition definition in _attackDefinitions)
                 if (definition.Attack != null)

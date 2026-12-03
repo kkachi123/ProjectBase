@@ -1,26 +1,24 @@
 namespace ProjectRE
 {
-    using System.Collections.Generic;
     using UnityEngine;
 
     /// <summary>비행 Monster 대상 갱신과 FSM 초기화.</summary>
     [RequireComponent(typeof(FlyingMonsterAnimator), typeof(PlayerDetector), typeof(FlyingMonsterImpactHandler))]
-    public class FlyingMonsterController : FlyingAgentController, IAttackLoadoutSource
+    [RequireComponent(typeof(FlyingMonsterAttackHandler))]
+    public class FlyingMonsterController : FlyingAgentController
     {
         [SerializeField] private FlyingMonsterBehaviorDataSO _behaviorData;
-        [SerializeField] private FlyingMonsterAttackHandler _attackHandler = new();
+        private FlyingMonsterAttackHandler _attackHandler;
         private FlyingMonsterAnimator _animator;
         private FlyingMonsterImpactHandler _impact;
         private FlyingMonsterTargetHandler _target;
         private MonsterPlayerConnection _playerConnection;
         private bool _started;
 
-        IEnumerable<(ScriptableObject Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
-            => _attackHandler.GetEquippedAttacks();
-
         protected override void Awake()
         {
             base.Awake();
+            _attackHandler = GetComponent<FlyingMonsterAttackHandler>();
             _animator = GetComponent<FlyingMonsterAnimator>();
             _animator.Initialize();
             _impact = GetComponent<FlyingMonsterImpactHandler>();

@@ -4,8 +4,8 @@ namespace ProjectRE
     using System.Collections.Generic;
     using UnityEngine;
 
-    [Serializable]
-    public sealed class DemonSlimeAttackHandler
+    [DisallowMultipleComponent]
+    public sealed class DemonSlimeAttackHandler : MonoBehaviour, IAttackLoadoutSource
     {
         [Serializable]
         private struct AttackDefinition
@@ -40,7 +40,7 @@ namespace ProjectRE
         internal bool IsComplete => _active.Attack.IsComplete;
 
         // 장착된 공격 원본 조회.
-        internal IEnumerable<(ScriptableObject Asset, string Label)> GetEquippedAttacks()
+        IEnumerable<(ScriptableObject Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
         {
             foreach (AttackDefinition definition in _attackDefinitions)
                 if (definition.Attack != null)
@@ -48,7 +48,7 @@ namespace ProjectRE
         }
 
 #if UNITY_EDITOR
-        internal IEnumerable<(string Label, float MaxDistance)> GetAttackRanges()
+        public IEnumerable<(string Label, float MaxDistance)> GetAttackRanges()
         {
             for (int i = 0; i < _attackDefinitions.Length; i++)
             {
@@ -56,7 +56,7 @@ namespace ProjectRE
                 if (asset == null)
                     continue;
 
-                var attack = i < _strategies.Count ? _strategies[i].Attack : asset;
+                var attack = Application.isPlaying && i < _strategies.Count ? _strategies[i].Attack : asset;
                 yield return (asset.name, attack.MaxDistance);
             }
         }

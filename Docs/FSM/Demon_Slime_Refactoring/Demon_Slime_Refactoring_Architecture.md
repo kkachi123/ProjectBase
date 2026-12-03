@@ -18,9 +18,10 @@ classDiagram
 
     MonoBehaviour <|-- DemonSlimeEncounter
     MonoBehaviour <|-- DemonSlimeDamageFeedback
+    MonoBehaviour <|-- DemonSlimeAttackHandler
     DemonSlimeController --> DemonSlimeEncounter : 같은 보스 루트에서 조회
     DemonSlimeController --> DemonSlimeDamageFeedback : Visual의 연출 초기화와 활성화
-    DemonSlimeController *-- DemonSlimeAttackHandler
+    DemonSlimeController --> DemonSlimeAttackHandler : 같은 보스 루트에서 초기화
     DemonSlimeController ..> DemonSlimeStateFactory : Start에서 조립
     DemonSlimeStateFactory ..> DemonSlimeStateData : 의존성 주입
     DemonSlimeStateFactory ..> AgentStateBase : State와 전이 구성
@@ -51,6 +52,8 @@ classDiagram
 | `Death` | 사망 애니메이션 종료 이벤트가 오면 오브젝트 제거 |
 
 ## 공격 선택과 실행
+
+보스 루트의 `DemonSlimeAttackHandler`에 공격 원본 SO와 Animator 타입을 장착한다. Combat Editor는 Handler에서 장착 목록을 읽는다. Scene 뷰의 청록색 선과 라벨은 전용 Gizmo가 그리며, 편집 중에는 원본 SO, Play 중에는 실행 복제본의 발동 거리를 표시한다.
 
 ```mermaid
 classDiagram

@@ -564,9 +564,15 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 2026-12-02 Unity 컴파일 오류와 Prefab·씬 인스턴스의 Missing Script는 0건이었다. 기존 전투 구역 Override를 확인했다. 비치명 피해의 0.12초 색상 변화와 비활성화 시 즉시 복원을 확인했다. 반복 활성화에서 체력 구독은 개체당 1개, 비활성화하면 0개였다.
 - `InGame` Play에서 JumpAttack 착지 피해 3과 Cleave 피해 2가 각각 한 번 적용됐다. `Wall` 레이어의 장애물 앞에서 수평 속도가 0이 된 뒤 착지·회복했다. 회복 중 경직과 종료 후 접근, 사망 모션 종료 후 제거를 확인했다. Console에는 직접 실행의 기존 `InGameUI.Awake()` 오류가 발생했다.
 
+### 4.26 Agent 공격 Handler 컴포넌트 분리
+
+- 네 종류의 AttackHandler를 Agent 루트에 배치하고 `IAttackLoadoutSource`를 직접 구현했다. Combat Editor는 루트에서 목록을 조회하고 Controller는 초기화·주입과 State 종료 후 복제본 정리를 맡는다. 데몬 슬라임 발동 거리 표시는 Editor의 전용 Gizmo로 이동했다.
+- 2026-12-02 Unity Editor API로 Prefab·Variant의 장착 순서, SO, Animator 타입, 역할, 후퇴 설정, 비행 베이스의 레이어·표시 참조를 이전하고 이전 전후를 대조했다. Combat Editor의 항목 수는 Player 4개, Goblin·Skeleton 각 2개, Flying Eye 1개, 데몬 슬라임 2개였다. 컴파일 오류와 검사한 Prefab의 Missing Script는 0건이었다.
+- Scene 뷰에서 데몬 슬라임 발동 거리선과 별도의 전투 구역선을 확인했다. Play에서 Cleave·점프 착지·회복과 공격 중 제거 후 SO 복제본 정리를 확인했다. 가상 키보드로 Player 3단 콤보·공중 공격에 진입했다. Goblin·Skeleton의 일반·배후 공격과 Flying Eye의 돌진 후 후퇴, 피격 중단 후 참조 정리를 확인했다. `InGame` 직접 실행에서 기존 `InGameUI.Awake()` 오류가 재현됐다.
+
 ## 5. 검증 상태
 
-아래 완료 기록은 당시 검증 이력이다. 데몬 슬라임의 전투 검증은 4.21~4.22절과 4.24~4.25절, 지상·비행 몬스터의 Player 연결 검증은 4.23절에 기록한다. 전체 Monster·Player 회귀는 남아 있다.
+아래 완료 기록은 당시 검증 이력이다. 데몬 슬라임의 최신 전투와 Agent 공격 Handler 검증은 4.24~4.26절, 지상·비행 몬스터의 Player 연결 검증은 4.23절에 기록한다. 전체 Monster·Player 회귀는 남아 있다.
 
 
 | 항목 | 상태 | 근거 / 남은 확인 |

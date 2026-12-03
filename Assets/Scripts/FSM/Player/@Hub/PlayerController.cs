@@ -1,6 +1,5 @@
 ﻿namespace ProjectRE
 {
-    using System.Collections.Generic;
     using UnityEngine;
     [RequireComponent(typeof(AgentImpactHandler))]
     [RequireComponent(typeof(PlayerAnimator))]
@@ -9,11 +8,12 @@
     /// <summary>
     /// Player 전용 컴포넌트·공격 Handler·FSM 초기화.
     /// </summary>
-    public class PlayerController : GroundedAgentController, IAttackLoadoutSource
+    [RequireComponent(typeof(PlayerAttackHandler))]
+    public class PlayerController : GroundedAgentController
     {
 
         [SerializeField] private PlayerMotorData _motorData;
-        [SerializeField] private PlayerAttackHandler _attackHandler = new();
+        private PlayerAttackHandler _attackHandler;
         protected override GroundedMotorData MovementData => _motorData;
 
         public Stamina Stamina { get; private set; }
@@ -23,12 +23,10 @@
         private AgentDashHandler2D _dashHandler;
         private WallDetector _wallDetector;
 
-        IEnumerable<(ScriptableObject Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
-            => _attackHandler.GetEquippedAttacks();
-
         protected override void Awake()
         {
             base.Awake();
+            _attackHandler = GetComponent<PlayerAttackHandler>();
 
             var playerAnimator = GetComponent<PlayerAnimator>();
             playerAnimator.Initialize();

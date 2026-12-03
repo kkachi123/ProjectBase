@@ -5,8 +5,8 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>비행 공격 선택·간격·개체별 실행 수명.</summary>
-    [Serializable]
-    public class FlyingMonsterAttackHandler
+    [DisallowMultipleComponent]
+    public class FlyingMonsterAttackHandler : MonoBehaviour, IAttackLoadoutSource
     {
         [Serializable]
         public struct AttackDefinition
@@ -40,7 +40,7 @@ namespace ProjectRE
         public float ClosestAttackDistance { get; private set; }
 
         // 장착된 공격 원본 조회.
-        internal IEnumerable<(ScriptableObject Asset, string Label)> GetEquippedAttacks()
+        IEnumerable<(ScriptableObject Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
         {
             foreach (AttackDefinition definition in _attackDefinitions)
                 if (definition.Attack != null)

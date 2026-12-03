@@ -1,20 +1,17 @@
 namespace ProjectRE
 {
-    using System.Collections.Generic;
     using UnityEngine;
 
     [RequireComponent(typeof(DemonSlimeAnimator), typeof(GroundedMotor2D), typeof(GroundDetector))]
     [RequireComponent(typeof(AgentMeleeHitHandler2D), typeof(Collider2D), typeof(DemonSlimeEncounter))]
-    public sealed class DemonSlimeController : AgentController, IAttackLoadoutSource
+    [RequireComponent(typeof(DemonSlimeAttackHandler))]
+    public sealed class DemonSlimeController : AgentController
     {
         [Header("이동")]
         [SerializeField, Tooltip("플레이어에게 걸어서 접근할 때 사용하는 이동 설정입니다.")]
         private GroundedMotorData _motorData;
 
-        [Header("장착 공격")]
-        [SerializeField, Tooltip("사용할 공격 SO와 각 공격의 Animator 타입을 설정합니다.")]
-        private DemonSlimeAttackHandler _attack = new();
-
+        private DemonSlimeAttackHandler _attack;
         private DemonSlimeAnimator _animator;
         private GroundDetector _ground;
         private GroundedMovementHandler2D _movement;
@@ -22,12 +19,10 @@ namespace ProjectRE
         private DemonSlimeDamageFeedback _damageFeedback;
         private bool _started;
 
-        IEnumerable<(ScriptableObject Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
-            => _attack.GetEquippedAttacks();
-
         protected override void Awake()
         {
             base.Awake();
+            _attack = GetComponent<DemonSlimeAttackHandler>();
             _animator = GetComponent<DemonSlimeAnimator>();
             _animator.Initialize();
             _ground = GetComponent<GroundDetector>();
@@ -125,24 +120,6 @@ namespace ProjectRE
             _attack.Dispose();
         }
 
-#if UNITY_EDITOR
-        private void OnDrawGizmosSelected()
-        {
-            Color oldColor = Gizmos.color;
-            Gizmos.color = Color.cyan;
-            Vector3 center = transform.position;
-            center.y = GetComponent<Collider2D>().bounds.max.y + 0.25f;
-            float handleSize = UnityEditor.HandleUtility.GetHandleSize(center);
-            foreach (var (label, maxDistance) in _attack.GetAttackRanges())
-            {
-                Vector3 offset = Vector3.right * maxDistance;
-                Gizmos.DrawLine(center - offset, center + offset);
-                UnityEditor.Handles.Label(center + offset + Vector3.right * (handleSize * 0.08f), $"{label} {maxDistance:0.##}");
-                center.y += handleSize * 0.25f;
-            }
-            Gizmos.color = oldColor;
-        }
-#endif
     }
 
     internal enum DemonSlimeAnimationCue

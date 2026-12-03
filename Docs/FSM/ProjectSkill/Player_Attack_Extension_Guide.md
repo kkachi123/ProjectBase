@@ -73,7 +73,7 @@ Clip End → OnAnimationEnded → AttackEndTransition → State.Exit → 전략 
 - AttackState는 공통 Bool 활성화·해제 및 종료 시 모션 타입 0 초기화를 담당한다. PlayerAttackHandler의 Animator 필드는 모션 타입 적용에 사용한다.
 - 전략은 State를 직접 전환하지 않는다. 정상 종료·피격·사망·파괴는 기존 Exit 경로로 정리한다. 비활성화·풀링 재사용 수명은 별도 요구가 있을 때 설계한다.
 - Handler는 타격 Handler를 보관하지 않고 복제본 초기화 시 전달한다. 입력 구독·ComboTrigger·Gizmo Preview의 정리는 사용하는 전략의 End에서 수행한다.
-- `PlayerController` Inspector의 **Open Agent Combat Editor**로 범위 편집기를 연다. Controller는 `IAttackLoadoutSource`를 통해 `_attackDefinitions`에 장착한 원본 SO를 제공한다.
+- Player 루트의 `PlayerAttackHandler` 컴포넌트에 역할·Animator 타입·공격 SO를 장착한다. `PlayerController` Inspector의 **Open Agent Combat Editor**는 같은 루트의 `IAttackLoadoutSource`에서 장착 원본을 조회한다.
 - 원본 SO에는 단계별 수치만 직렬화한다. 실행 참조·구독은 복제본에만 보관하며 원본 변경을 실행 중 자동 동기화하지 않는다.
 - Controller.OnDestroy는 기존 State Exit 후 Handler.Dispose를 호출하여 실행 복제본을 제거한다. 공격마다 복제·제거하거나 재활성화 때 재생성하지 않는다.
 
@@ -95,7 +95,7 @@ Clip End → OnAnimationEnded → AttackEndTransition → State.Exit → 전략 
 ### 기존 공격의 수치·범위 변경
 
 1. 해당 역할의 공격 SO 내부 AttackData를 수정한다. 공유 에셋인지 확인하여 다음 초기화부터 영향을 받는 개체를 구분한다.
-2. 타격 Handler Inspector의 Combat Editor에서 역할·단계를 선택한다. Undo·Scene Handle·Animation Preview를 유지한다. Play 중 저장도 원본만 편집하며 현재 복제본에는 반영하지 않는다.
+2. `PlayerController` Inspector에서 Combat Editor를 열고 역할·단계를 선택한다. Undo·Scene Handle·Animation Preview를 이용할 수 있다. Play 중 편집 대상도 원본 SO다.
 3. `GetHitBox()`와 실제 타격이 같은 계산을 사용하는지 확인한다. 수치 변경만으로 Controller·State·Transition을 수정하지 않는다.
 
 ### 지상 콤보 단계 추가

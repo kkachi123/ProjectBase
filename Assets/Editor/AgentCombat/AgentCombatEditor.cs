@@ -172,7 +172,7 @@ public class AgentCombatEditor : EditorWindow
         _animationTime = 0f;
         _attacks.Clear();
 
-        if (_target != null && _target is IAttackLoadoutSource loadout)
+        if (_target != null && _target.TryGetComponent<IAttackLoadoutSource>(out var loadout))
             BuildAttackEntries(loadout);
 
         _attackLabels = _attacks.ConvertAll(entry => entry.Label).ToArray();
