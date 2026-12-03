@@ -22,7 +22,7 @@
 | 실행 계약·기존 전략 | `Player/SOData/PlayerAttackSO.cs`, `Player/Attack/AttackStrategy/PlayerGroundComboAttackSO.cs`, `PlayerAirAttackSO.cs`(같은 폴더) |
 | 공격 설정 | 위 공격 SO의 `AttackData[]`. 데이터 전용 SO는 사용하지 않음 |
 | 초기화·State 연결 | `Player/@Hub/PlayerController.cs`, `Player/PlayerState/PlayerStateFactory.cs`, `Player/PlayerState/States/PlayerAttackState.cs` |
-| 공용 State·전이 수명 | `Agent/StateControl/AgentStateBase.cs`, `Agent/StateControl/States/AttackState.cs`, `Agent/StateControl/TransitionRules/Attack/AttackTransition.cs`, `AttackEndTransition.cs` |
+| 공용 State·전이 수명 | `Agent/StateControl/AgentStateBase.cs`, `Agent/StateControl/States/AttackState.cs`, `Agent/StateControl/TransitionRules/Attack/AttackTransition.cs`, `Agent/StateControl/TransitionRules/AnimationEndTransition.cs` |
 | Event·타격·Animator 계약 | `Agent/Handler/AgentAnimationEventProxy.cs`, `AgentMeleeHitHandler2D.cs`, `Agent/@Hub/IAgentAnimator.cs` |
 | Parameter 연결 | `Player/@Hub/PlayerAnimator.cs`, `Player/SOData/PlayerAnimationDataSO.cs` |
 | 입력·선택 정책 | `Player/Input/PlayerInput.cs`, `PlayerInputCommands.inputactions`, `Player/Attack/PlayerAttackHandler.cs` |
@@ -65,7 +65,7 @@ PlayerInput.OnAttackRequested
 → base.OnEnter(): Attack Bool 활성화
 
 Clip OnFrame → Proxy → Controller → 현재 AttackState → Handler → 전략 타격
-Clip End → OnAnimationEnded → AttackEndTransition → State.Exit → 전략 End
+Clip End → OnAnimationEnded → AnimationEndTransition → State.Exit → 전략 End
 ```
 
 - 시작 판정에서는 실행·입력 구독·Stamina 소비를 하지 않는다. 성공한 선택을 State 진입부터 Exit까지 유지한다.
@@ -112,7 +112,7 @@ Clip End → OnAnimationEnded → AttackEndTransition → State.Exit → 전략 
 3. 별도 발동 조건이 필요한 새 역할이면 PlayerAttackRole과 TryStartAttack의 선택 정책을 갱신한다. 전략 클래스 Type·설정 목록 인덱스로 선택하지 않는다.
 4. AttackDefinition의 AnimatorAttackType을 Animator의 해당 공격 진입 조건과 맞추고, StartData.usedStamina는 시작 비용으로 사용한다. 입력 구독은 복제본의 Begin에서 등록하고 End에서 해제한다.
 5. 타격은 OnAttackFrame에서 처리한다. 근접 공격이면 PerformAttack(data)와 공용 GetHitBox를 사용한다. Preview가 필요하면 전략에서 설정하고 End에서 해제한다.
-6. Factory의 `typeof(AttackState)` 키와 기존 PlayerAttackState·AttackTransition·AttackEndTransition을 우선 재사용한다. 별도 State나 지속 실행 계약은 실제 요구가 있을 때만 확장한다.
+6. Factory의 `typeof(AttackState)` 키와 기존 PlayerAttackState·AttackTransition·AnimationEndTransition을 우선 재사용한다. 별도 State나 지속 실행 계약은 실제 요구가 있을 때만 확장한다.
 
 현재 계약은 진입·타격 Event·종료용이며 AttackState.OnExecute는 비어 있다. 돌진·지속 판정·투사체가 필요하면 해당 실행 요구부터 설계한다. Clip 추가만으로 그 동작이 생기지는 않는다.
 
@@ -174,11 +174,11 @@ Base Layer
 | 타격 | `OnAnimationOnFrame(int intParameter)` → Controller.OnAnimationEvent → AttackState.OnAttackFrame |
 | 현재 지상 1·2·3타 | 각각 정수 1·2·3. 3타의 모든 타격 Event는 3 |
 | 공중 타격 | 전략이 단계 인자를 무시하고 모든 타격 Event 처리 |
-| 종료 | `OnAnimationEnd()` → AttackEndTransition. Player는 지면에 따라 Grounded 또는 Fall 복귀 |
+| 종료 | `OnAnimationEnd()` → `AnimationEndTransition`. Player는 종료 시점의 접지 여부에 따라 Grounded 또는 Fall 복귀 |
 
 - 지정 모션의 실제 타격 프레임에 OnAnimationOnFrame Event를 배치한다. 타격 횟수와 Event 개수를 맞춘다. 새로운 전략의 정수 해석은 명시하고 기존 지상 전략에는 반드시 유효한 1부터 시작하는 SO 단계 번호를 전달한다.
 - 최종 종료 Clip의 타격·회복이 끝나는 시점에 OnAnimationEnd Event를 한 번 배치한다. 타격·종료 Event 순서와 전이 중 누락·중복을 확인하고 공격 Clip은 특별한 요구가 없으면 Loop를 끈다.
-- End Event는 FSM 전이 요청이다. AttackEndTransition → State.Exit → IsAttack false·AttackType 0 → Animator Exit의 순서를 유지한다. Animator의 Exit만 연결해 FSM 종료 Event를 생략하지 않는다.
+- End Event는 FSM 전이 요청이다. AnimationEndTransition → State.Exit → IsAttack false·AttackType 0 → Animator Exit의 순서를 유지한다. Animator의 Exit만 연결해 FSM 종료 Event를 생략하지 않는다.
 - Proxy·Controller의 `intParameter`는 일반 정수 전달용이며, 공격 경로에서만 `attackStep`으로 해석한다. 현재 OnFrame 처리 대상은 AttackState 계열이다.
 - 실제 Unity Animator와 Proxy는 같은 GameObject에 연결한다. 기존 함수 이름·Event 시점을 임의로 바꾸지 않는다.
 - 타격 Handler의 `_targetLayer`, 기존 SO 값·GUID·Prefab Override를 보존한다. 역할별 Attack과 AnimatorAttackType은 PlayerController의 `_attackHandler._attackDefinitions`에 설정한다.

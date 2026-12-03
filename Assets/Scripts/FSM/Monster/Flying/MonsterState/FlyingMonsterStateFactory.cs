@@ -55,7 +55,8 @@ namespace ProjectRE
             attack.AddTransition(new FlyingMonsterAttackEndTransition(data));
 
             var hit = states[typeof(HitState)];
-            hit.AddTransition(new FlyingMonsterAnimationEndTransition(data));
+            hit.AddTransition(new AnimationEndTransition(data.AnimationEventSource,
+                () => data.Target.HasValidTarget ? typeof(FlyingChaseState) : typeof(FlyingReturnState)));
         }
     }
 }

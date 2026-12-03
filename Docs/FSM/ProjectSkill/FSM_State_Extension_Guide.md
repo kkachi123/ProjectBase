@@ -47,6 +47,7 @@ Exit: 이벤트 Rule Unsubscribe → OnExit
 ```
 
 - **AddTransition 순서가 우선순위다.** 허용한 출발 State에만 Rule을 붙이고, 기존 순서는 요구가 있을 때만 바꾼다.
+- 공격·피격 애니메이션 종료는 `AnimationEndTransition`을 사용한다. Factory는 고정 목적지 타입이나 종료 신호를 소비한 뒤 목적지를 결정할 함수를 전달한다.
 - 이벤트 Rule 구독을 Controller의 ChangeState에서 다시 관리하지 않는다. State 자체 행동 이벤트는 OnEnter·OnExit에서 대칭으로 관리한다.
 - 지속적인 Detector·Handler 구독은 초기화·종료 수명에 맞춰 따로 해제한다.
 - 공통 Update가 Execute를 호출한다. Handler·Update·FixedUpdate에 같은 행동의 실행 루프를 중복 추가하지 않는다.

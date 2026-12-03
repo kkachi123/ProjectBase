@@ -55,7 +55,15 @@ namespace ProjectRE
             attack.AddTransition(new GroundedMonsterAttackEndTransition(data.Attack, data.Target));
 
             var hit = states[typeof(HitState)];
-            hit.AddTransition(new GroundedMonsterHitEndTransition(data.AnimationEventSource, data.Target, data.Attack));
+            hit.AddTransition(new AnimationEndTransition(data.AnimationEventSource, () => ResolveHitEndState(data)));
+        }
+
+        private static Type ResolveHitEndState(GroundedMonsterStateFactoryData data)
+        {
+            if (!data.Target.HasValidTarget)
+                return typeof(GroundedMonsterReturnState);
+
+            return data.Attack.TryPrepareAttack() ? typeof(AttackState) : typeof(GroundedMonsterChaseState);
         }
     }
 }
