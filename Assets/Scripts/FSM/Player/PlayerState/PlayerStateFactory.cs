@@ -60,7 +60,8 @@
 
             var attack = states[typeof(AttackState)];
             attack.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
-            attack.AddTransition(new AttackEndTransition(data.AnimationEventSource, data.GroundDetector));
+            attack.AddTransition(new AnimationEndTransition(data.AnimationEventSource,
+                () => data.GroundDetector.IsGrounded ? typeof(GroundedState) : typeof(FallState)));
 
             var dash = states[typeof(DashState)];
             dash.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
@@ -71,7 +72,7 @@
 
             var hit = states[typeof(HitState)];
             hit.AddTransition(new DeathTransition(data.Health.IsDead));
-            hit.AddTransition(new GetHitEndTransition(data.AnimationEventSource, typeof(GroundedState)));
+            hit.AddTransition(new AnimationEndTransition(data.AnimationEventSource, typeof(GroundedState)));
         }
     }
 }

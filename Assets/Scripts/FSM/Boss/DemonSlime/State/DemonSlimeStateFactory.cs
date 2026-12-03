@@ -58,7 +58,7 @@ namespace ProjectRE
             recovery.AddTransition(new ConditionTransition(typeof(DemonSlimeIdleState), () => recovery.IsComplete));
 
             var hit = states[typeof(HitState)];
-            hit.AddTransition(new GetHitEndTransition(data.AnimationEventSource, typeof(DemonSlimeApproachState)));
+            hit.AddTransition(new AnimationEndTransition(data.AnimationEventSource, typeof(DemonSlimeApproachState)));
         }
     }
 }
