@@ -2,7 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
     /// <summary>주입한 단일 Player의 거리·시야·생존·허용 높이 판정.</summary>
-    public class GroundedMonsterTargetHandler
+    public class GroundedMonsterTargetHandler : IMonsterTarget
     {
         private readonly PlayerDetector _detector;
         private readonly Collider2D _bodyCollider;
@@ -21,16 +21,16 @@ namespace ProjectRE
             _maxHeightDifference = maxHeightDifference;
         }
 
-        /// <summary>Player 생존·몸통 참조 주입.</summary>
+        /// <summary>Player 참조 연결 후 감지 결과 갱신.</summary>
         public void BindPlayer(Health health, Collider2D bodyCollider)
         {
-            Clear();
             _health = health;
             _cachedCollider = bodyCollider;
+            Refresh();
         }
 
         /// <summary>거리 밖 Linecast 생략 후 현재 감지·추적 유효 여부 갱신.</summary>
-        public void UpdateTarget()
+        public void Refresh()
         {
             if (_cachedCollider == null)
             {
@@ -41,8 +41,7 @@ namespace ProjectRE
 
             bool detected = !_health.IsDead.Value
                 && _cachedCollider.enabled && _cachedCollider.gameObject.activeInHierarchy
-                && _detector.IsWithinRange(_cachedCollider, out Vector2 origin)
-                && _detector.HasLineOfSight(origin, _cachedCollider);
+                && _detector.CanDetect(_cachedCollider);
             Root = detected ? _health.transform : null;
             HasValidTarget = detected && Mathf.Abs(_cachedCollider.bounds.min.y - _bodyCollider.bounds.min.y)
                 <= _maxHeightDifference;

@@ -41,23 +41,24 @@ namespace ProjectRE
 
             var encounter = data.Encounter;
             var idle = states[typeof(DemonSlimeIdleState)];
-            idle.AddTransition(new DemonSlimeTransition<DemonSlimeApproachState>(() => encounter.HasPlayerInArena));
+            idle.AddTransition(new ConditionTransition(typeof(DemonSlimeApproachState), () => encounter.HasPlayerInArena));
 
             var approach = states[typeof(DemonSlimeApproachState)];
-            approach.AddTransition(new DemonSlimeTransition<DemonSlimeIdleState>(() => !encounter.HasPlayerInArena));
-            approach.AddTransition(new DemonSlimeTransition<AttackState>(() => data.Attack.TryPrepareAttack(encounter.PlayerX, Time.time)));
+            approach.AddTransition(new ConditionTransition(typeof(DemonSlimeIdleState), () => !encounter.HasPlayerInArena));
+            approach.AddTransition(new ConditionTransition(typeof(AttackState), () => data.Attack.TryPrepareAttack(encounter.PlayerX, Time.time)));
 
             var attack = states[typeof(AttackState)];
-            attack.AddTransition(new DemonSlimeTransition<DemonSlimeIdleState>(() => !encounter.HasLivingPlayer));
-            attack.AddTransition(new DemonSlimeTransition<DemonSlimeRecoveryState>(() => data.Attack.IsComplete));
+            attack.AddTransition(new ConditionTransition(typeof(DemonSlimeIdleState), () => !encounter.HasLivingPlayer));
+            attack.AddTransition(new ConditionTransition(typeof(DemonSlimeRecoveryState), () => data.Attack.IsComplete));
 
             var recovery = (DemonSlimeRecoveryState)states[typeof(DemonSlimeRecoveryState)];
             recovery.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
-            recovery.AddTransition(new DemonSlimeTransition<DemonSlimeIdleState>(() => !encounter.HasLivingPlayer));
-            recovery.AddTransition(new DemonSlimeTransition<DemonSlimeApproachState>(() => recovery.IsComplete && encounter.HasPlayerInArena));
-            recovery.AddTransition(new DemonSlimeTransition<DemonSlimeIdleState>(() => recovery.IsComplete));
+            recovery.AddTransition(new ConditionTransition(typeof(DemonSlimeIdleState), () => !encounter.HasLivingPlayer));
+            recovery.AddTransition(new ConditionTransition(typeof(DemonSlimeApproachState), () => recovery.IsComplete && encounter.HasPlayerInArena));
+            recovery.AddTransition(new ConditionTransition(typeof(DemonSlimeIdleState), () => recovery.IsComplete));
 
-            states[typeof(HitState)].AddTransition(new GetHitEndTransition(data.AnimationEventSource, typeof(DemonSlimeApproachState)));
+            var hit = states[typeof(HitState)];
+            hit.AddTransition(new GetHitEndTransition(data.AnimationEventSource, typeof(DemonSlimeApproachState)));
         }
     }
 }

@@ -33,17 +33,29 @@ namespace ProjectRE
 
             foreach (Type type in new[] { typeof(GroundedMonsterPatrolState), typeof(GroundedMonsterPatrolWaitState),
                 typeof(GroundedMonsterLostTargetWaitState), typeof(GroundedMonsterReturnState) })
-                states[type].AddTransition(new GroundedMonsterTargetTransition(data.Target, true, typeof(GroundedMonsterChaseState)));
+                states[type].AddTransition(new ConditionTransition(typeof(GroundedMonsterChaseState), () => data.Target.HasValidTarget));
 
-            states[typeof(GroundedMonsterPatrolState)].AddTransition(new GroundedMonsterPatrolEndTransition((GroundedMonsterPatrolState)states[typeof(GroundedMonsterPatrolState)]));
-            states[typeof(GroundedMonsterPatrolWaitState)].AddTransition(new GroundedMonsterPatrolWaitEndTransition((GroundedMonsterPatrolWaitState)states[typeof(GroundedMonsterPatrolWaitState)]));
-            states[typeof(GroundedMonsterLostTargetWaitState)].AddTransition(new GroundedMonsterLostTargetWaitEndTransition((GroundedMonsterLostTargetWaitState)states[typeof(GroundedMonsterLostTargetWaitState)]));
-            states[typeof(GroundedMonsterReturnState)].AddTransition(new GroundedMonsterReturnEndTransition((GroundedMonsterReturnState)states[typeof(GroundedMonsterReturnState)]));
+            var patrol = (GroundedMonsterPatrolState)states[typeof(GroundedMonsterPatrolState)];
+            patrol.AddTransition(new ConditionTransition(typeof(GroundedMonsterPatrolWaitState), () => patrol.HasArrived));
 
-            states[typeof(GroundedMonsterChaseState)].AddTransition(new GroundedMonsterTargetTransition(data.Target, false, typeof(GroundedMonsterLostTargetWaitState)));
-            states[typeof(GroundedMonsterChaseState)].AddTransition(new GroundedMonsterAttackTransition(data.Attack));
-            states[typeof(AttackState)].AddTransition(new GroundedMonsterAttackEndTransition(data.Attack, data.Target));
-            states[typeof(HitState)].AddTransition(new GroundedMonsterHitEndTransition(data.AnimationEventSource, data.Target, data.Attack));
+            var patrolWait = (GroundedMonsterPatrolWaitState)states[typeof(GroundedMonsterPatrolWaitState)];
+            patrolWait.AddTransition(new ConditionTransition(typeof(GroundedMonsterPatrolState), () => patrolWait.HasFinished));
+
+            var lostTargetWait = (GroundedMonsterLostTargetWaitState)states[typeof(GroundedMonsterLostTargetWaitState)];
+            lostTargetWait.AddTransition(new ConditionTransition(typeof(GroundedMonsterReturnState), () => lostTargetWait.HasFinished));
+
+            var returning = (GroundedMonsterReturnState)states[typeof(GroundedMonsterReturnState)];
+            returning.AddTransition(new ConditionTransition(typeof(GroundedMonsterPatrolState), () => returning.HasArrived));
+
+            var chase = states[typeof(GroundedMonsterChaseState)];
+            chase.AddTransition(new ConditionTransition(typeof(GroundedMonsterLostTargetWaitState), () => !data.Target.HasValidTarget));
+            chase.AddTransition(new ConditionTransition(typeof(AttackState), data.Attack.TryPrepareAttack));
+
+            var attack = states[typeof(AttackState)];
+            attack.AddTransition(new GroundedMonsterAttackEndTransition(data.Attack, data.Target));
+
+            var hit = states[typeof(HitState)];
+            hit.AddTransition(new GroundedMonsterHitEndTransition(data.AnimationEventSource, data.Target, data.Attack));
         }
     }
 }

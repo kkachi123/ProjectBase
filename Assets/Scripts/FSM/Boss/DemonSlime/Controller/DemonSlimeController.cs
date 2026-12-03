@@ -107,9 +107,7 @@ namespace ProjectRE
             if (!_started)
                 return;
 
-            var exitingState = _currentState;
-            _currentState = null;
-            exitingState?.Exit();
+            ExitCurrentState();
             _movement.Stop();
             _damageFeedback.enabled = false;
         }

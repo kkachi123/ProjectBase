@@ -577,9 +577,19 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 지상 전용 Controller·Animator·Handler·State·Transition·SO 타입과 스크립트 23개의 접두사를 `GroundedMonster`로 통일했다. 기존 `.meta` GUID를 유지하고 에셋의 타입 표기와 Combat Editor·맵 테스트의 참조를 갱신했다.
 - Unity 컴파일 오류 0건, BasicMonster·Goblin·Skeleton의 Missing Script 0건을 확인했다. 공용 AnimationData와 두 Variant의 기존 행동·공격 SO가 연결됐고, `ObjectiveCandidatesFollowSpawnedContentAndSeed` EditMode 테스트가 통과했다.
 
+### 4.28 Agent Controller 상속과 FSM 실행 수명
+
+- `PlayerController`는 `AgentController`를 직접 상속하고 지상 이동 부품을 연결한다. `GroundedMonsterController`와 `FlyingMonsterController`는 `MonsterController`에서 Player 재연결·대상 갱신·State 종료 순서를 공유한다. 각 Factory의 전이 우선순위, 지상 추적 높이, 비행 넉백 적용 시점을 보존했다.
+- `AgentController.ExitCurrentState()`를 몬스터·데몬 슬라임 비활성화와 파괴에 재사용한다. `PlayerDetector`가 반경 통과 후 시야를 검사한다. 지상 대상·비행·보스 조건식 전이에 `ConditionTransition`을 연결했다.
+- 2026-12-03 Unity 컴파일 오류 0건. Prefab 7개의 Controller GUID·Motor/Behavior/Stat SO·Animation Event가 전후 일치했고, Flying Eye의 Motor Override를 확인했다. Prefab과 InGame 씬의 Missing Script는 0건이었다.
+- `Title → InGameChunk`에서 Player 등록, 가상 키보드 이동·점프·착지·Dash·지상 3단 콤보·공중 공격과 피격 후 복귀를 확인했다. Goblin·Skeleton·Flying Eye의 순찰·추적·공격 진입·대상 상실 대기·복귀를 확인했다. 공격 중 비활성화하면 이동과 공격 Bool이 초기화되고 Player 등록 이벤트 구독이 0개가 됐다. 재활성화하면 최신 Player와 구독 1개로 복귀하고, 실행 SO는 재사용한 뒤 파괴 시 해제됐다.
+- `InGame`에서 Flying Eye의 벽 뒤 감지 차단, 벽 제거 후 재인식, 반경 이탈을 확인했다. 지상 몬스터는 높이 초과 대상을 감지하되 추적하지 않았고, Flying Eye는 후퇴 중 피격 후 넉백이 적용되고 다시 추적했다. 데몬 슬라임은 Jump 도약·착지, Cleave, 회복 중 경직과 복귀, 공격 중 비활성화 정리, 사망 모션 후 제거를 확인했다. 검증 구간 Console 오류는 0건이었다.
+- 후속으로 개별 전이 등록을 출발 State의 지역 변수로 통일했다. 한 Factory에서만 쓰이는 Player·지상 몬스터의 고정 목적지 전이 8개를 `ConditionTransition`으로 바꾸고 전용 규칙 파일 5개를 제거했다. 변경 전후 조건·목적지·등록 순서와 재컴파일된 어셈블리를 대조했다.
+- Player Dash 종료를 `GroundedState`·`FallState`로 향하는 두 `ConditionTransition`으로 분리했다. 피격·완료·접지의 8개 조합에서 목적지를 대조했고 Unity 재컴파일 오류 0건을 확인했다.
+
 ## 5. 검증 상태
 
-아래 완료 기록은 당시 검증 이력이다. 데몬 슬라임의 최신 전투와 Agent 공격 Handler 검증은 4.24~4.26절, 지상·비행 몬스터의 Player 연결 검증은 4.23절에 기록한다. 전체 Monster·Player 회귀는 남아 있다.
+아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.
 
 
 | 항목 | 상태 | 근거 / 남은 확인 |

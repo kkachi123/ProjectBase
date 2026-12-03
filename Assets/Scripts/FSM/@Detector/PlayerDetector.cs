@@ -13,18 +13,13 @@
         [Range(0, 20)]
         [SerializeField] private float viewRadius = 5f;
 
-        /// <summary>현재 탐색 원점에서 대상 몸통 중심까지의 거리 확인.</summary>
-        public bool IsWithinRange(Collider2D target, out Vector2 origin)
+        /// <summary>감지 반경 안의 대상만 시야 검사.</summary>
+        public bool CanDetect(Collider2D target)
         {
-            origin = transform.position + offset;
-            Vector2 delta = (Vector2)target.bounds.center - origin;
-            return delta.sqrMagnitude <= viewRadius * viewRadius;
-        }
-
-        /// <summary>탐색 원점과 후보 중심 사이 장애물 확인.</summary>
-        public bool HasLineOfSight(Vector2 origin, Collider2D candidate)
-        {
-            return !Physics2D.Linecast(origin, candidate.bounds.center, obstacleMask);
+            Vector2 origin = transform.position + offset;
+            Vector2 center = target.bounds.center;
+            return (center - origin).sqrMagnitude <= viewRadius * viewRadius
+                && !Physics2D.Linecast(origin, center, obstacleMask);
         }
 
         /// <summary>탐색 원점과 반경 표시.</summary>

@@ -58,7 +58,8 @@ Exit: 이벤트 Rule Unsubscribe → OnExit
 
 ```csharp
 states.Add(typeof(AttackState), new GroundedMonsterAttackState(data.GroundedMonsterAnimator, data.Attack));
-// GroundedMonsterAttackTransition.NextStateType == typeof(AttackState)
+var chase = states[typeof(GroundedMonsterChaseState)];
+chase.AddTransition(new ConditionTransition(typeof(AttackState), data.Attack.TryPrepareAttack));
 ```
 
 새 독립 행동은 해당 State 타입을 키로 사용한다. 모든 목적지를 등록하고, Grounded/Fall처럼 동적 목적지는 반환 가능한 타입을 모두 확인한다. `AttackState`는 abstract이므로 직접 생성하지 않는다.
@@ -95,7 +96,7 @@ Override Clip의 Event는 자동 승계를 가정하지 말고 직접 확인한�
 
 ## 6. 현재 구현에서 주의할 사례
 
-- **Dash**: `DashTransition → DashState(BeginDash·ExecuteDash·EndDash) → DashEndTransition`. Handler의 거리 도달·벽 감지 완료 후 다음 Rule 평가에서 Grounded/Fall로 전환한다. Animation End로 종료하지 않는다.
+- **Dash**는 `DashTransition`으로 시작하며, `DashState`가 Handler 실행 수명을 관리한다. 거리 도달이나 벽 감지로 Handler가 완료되면 `PlayerStateFactory`의 두 `ConditionTransition`이 접지 여부에 따라 Grounded 또는 Fall로 전환한다.
 - **Dash 의존성**: AgentDashHandler2D는 현재 PlayerMotorData·GroundDetector·WallDetector를 요구한다. Execute에서 사용하는 시간과 물리 갱신 위치를 확인하고 다른 Agent에 그대로 복사하지 않는다. PlayerDashState·MonsterDashState·IDashExecution은 현재 구현이 아니다.
 - **요청 소비**: DashTransition은 평가 시 요청을 소비하고, AttackTransition은 시작 실패 시 요청을 유지하다 Unsubscribe에서 정리한다. 두 Rule의 예약 정책이 같다고 가정하지 않는다.
 - **Player 콤보**: 같은 Attack FSM State 안에서 Animator의 ComboTrigger로 세부 모션을 진행한다. 삭제된 Combo Handler 구조를 재도입하지 않는다.

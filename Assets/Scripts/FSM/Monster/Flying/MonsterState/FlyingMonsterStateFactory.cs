@@ -29,23 +29,33 @@ namespace ProjectRE
             }
             foreach (Type type in new[] { typeof(FlyingPatrolWaitState), typeof(FlyingPatrolState),
                 typeof(FlyingLostTargetWaitState), typeof(FlyingReturnState) })
-                states[type].AddTransition(new FlyingMonsterTransition(typeof(FlyingChaseState), () => data.Target.HasValidTarget));
+                states[type].AddTransition(new ConditionTransition(typeof(FlyingChaseState), () => data.Target.HasValidTarget));
 
             var patrol = (FlyingPatrolState)states[typeof(FlyingPatrolState)];
-            var wait = (FlyingPatrolWaitState)states[typeof(FlyingPatrolWaitState)];
-            var lost = (FlyingLostTargetWaitState)states[typeof(FlyingLostTargetWaitState)];
+            patrol.AddTransition(new ConditionTransition(typeof(FlyingPatrolWaitState), () => patrol.Arrived));
+
+            var patrolWait = (FlyingPatrolWaitState)states[typeof(FlyingPatrolWaitState)];
+            patrolWait.AddTransition(new ConditionTransition(typeof(FlyingPatrolState), () => patrolWait.Finished));
+
+            var lostTargetWait = (FlyingLostTargetWaitState)states[typeof(FlyingLostTargetWaitState)];
+            lostTargetWait.AddTransition(new ConditionTransition(typeof(FlyingReturnState), () => lostTargetWait.Finished));
+
             var returning = (FlyingReturnState)states[typeof(FlyingReturnState)];
-            patrol.AddTransition(new FlyingMonsterTransition(typeof(FlyingPatrolWaitState), () => patrol.Arrived));
-            wait.AddTransition(new FlyingMonsterTransition(typeof(FlyingPatrolState), () => wait.Finished));
-            lost.AddTransition(new FlyingMonsterTransition(typeof(FlyingReturnState), () => lost.Finished));
-            returning.AddTransition(new FlyingMonsterTransition(typeof(FlyingPatrolState), () => returning.Arrived));
-            states[typeof(FlyingChaseState)].AddTransition(new FlyingMonsterTransition(typeof(FlyingLostTargetWaitState), () => !data.Target.HasValidTarget));
-            states[typeof(FlyingChaseState)].AddTransition(new FlyingMonsterTransition(typeof(AttackState), data.Attack.TryPrepareAttack));
+            returning.AddTransition(new ConditionTransition(typeof(FlyingPatrolState), () => returning.Arrived));
+
+            var chase = states[typeof(FlyingChaseState)];
+            chase.AddTransition(new ConditionTransition(typeof(FlyingLostTargetWaitState), () => !data.Target.HasValidTarget));
+            chase.AddTransition(new ConditionTransition(typeof(AttackState), data.Attack.TryPrepareAttack));
+
             var retreat = (FlyingRetreatState)states[typeof(FlyingRetreatState)];
-            retreat.AddTransition(new FlyingMonsterTransition(typeof(FlyingLostTargetWaitState), () => !data.Target.HasValidTarget));
-            retreat.AddTransition(new FlyingMonsterTransition(typeof(FlyingChaseState), () => retreat.Finished));
-            states[typeof(AttackState)].AddTransition(new FlyingMonsterAttackEndTransition(data));
-            states[typeof(HitState)].AddTransition(new FlyingMonsterAnimationEndTransition(data));
+            retreat.AddTransition(new ConditionTransition(typeof(FlyingLostTargetWaitState), () => !data.Target.HasValidTarget));
+            retreat.AddTransition(new ConditionTransition(typeof(FlyingChaseState), () => retreat.Finished));
+
+            var attack = states[typeof(AttackState)];
+            attack.AddTransition(new FlyingMonsterAttackEndTransition(data));
+
+            var hit = states[typeof(HitState)];
+            hit.AddTransition(new FlyingMonsterAnimationEndTransition(data));
         }
     }
 }
