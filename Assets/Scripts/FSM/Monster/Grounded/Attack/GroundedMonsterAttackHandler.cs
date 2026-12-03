@@ -6,13 +6,13 @@ namespace ProjectRE
 
     /// <summary>장착 SO 복제·동일 확률 선택·정상 종료 간격 및 실행 수명 관리.</summary>
     [DisallowMultipleComponent]
-    public class MonsterAttackHandler : MonoBehaviour, IAttackLoadoutSource
+    public class GroundedMonsterAttackHandler : MonoBehaviour, IAttackLoadoutSource
     {
         [Serializable]
         public struct AttackDefinition
         {
             public int AnimatorAttackType;
-            public MonsterAttackSO Attack;
+            public GroundedMonsterAttackSO Attack;
         }
 
         [SerializeField] private AttackDefinition[] _attackDefinitions = Array.Empty<AttackDefinition>();
@@ -25,23 +25,23 @@ namespace ProjectRE
                     yield return (definition.Attack, definition.Attack.name);
         }
 
-        private readonly List<MonsterAttackSO> _strategies = new();
-        private readonly List<MonsterAttackSO> _eligible = new();
-        private MonsterTargetHandler _target;
-        private MonsterAttackSO _pendingAttack;
-        private MonsterAttackSO _activeAttack;
+        private readonly List<GroundedMonsterAttackSO> _strategies = new();
+        private readonly List<GroundedMonsterAttackSO> _eligible = new();
+        private GroundedMonsterTargetHandler _target;
+        private GroundedMonsterAttackSO _pendingAttack;
+        private GroundedMonsterAttackSO _activeAttack;
         private float _nextAttackTime;
-        public MonsterAttackStatus Status => _activeAttack.Status;
+        public GroundedMonsterAttackStatus Status => _activeAttack.Status;
 
         /// <summary>장착 SO를 개체별로 복제·주입. 재활성화 때 재생성하지 않음.</summary>
         public void Initialize(GroundedMotor2D motor, GroundedMovementHandler2D movement,
-            MonsterTargetHandler target, MonsterAnimator animator, AgentMeleeHitHandler2D hitHandler, float arrivalDistance)
+            GroundedMonsterTargetHandler target, GroundedMonsterAnimator animator, AgentMeleeHitHandler2D hitHandler, float arrivalDistance)
         {
             _target = target;
             _strategies.Clear();
             foreach (AttackDefinition definition in _attackDefinitions)
             {
-                MonsterAttackSO strategy = UnityEngine.Object.Instantiate(definition.Attack);
+                GroundedMonsterAttackSO strategy = UnityEngine.Object.Instantiate(definition.Attack);
                 strategy.name = definition.Attack.name + " (Runtime)";
                 strategy.hideFlags = HideFlags.DontSave;
                 strategy.Initialize(motor, movement, target, animator, hitHandler, arrivalDistance, definition.AnimatorAttackType);
@@ -52,7 +52,7 @@ namespace ProjectRE
         /// <summary>Chase에서 사용할 장착 공격 중 하나 이상의 거리 충족 여부.</summary>
         public bool IsInAttackRange(float deltaX)
         {
-            foreach (MonsterAttackSO strategy in _strategies)
+            foreach (GroundedMonsterAttackSO strategy in _strategies)
                 if (Mathf.Abs(deltaX) <= strategy.AttackDistance)
                     return true;
             return false;
@@ -65,7 +65,7 @@ namespace ProjectRE
                 return false;
 
             _eligible.Clear();
-            foreach (MonsterAttackSO strategy in _strategies)
+            foreach (GroundedMonsterAttackSO strategy in _strategies)
                 if (Mathf.Abs(_target.DeltaX) <= strategy.AttackDistance)
                     _eligible.Add(strategy);
             if (_eligible.Count == 0)
@@ -89,10 +89,10 @@ namespace ProjectRE
         /// <summary>실제 정상 종료 한 번에만 다음 공격 가능 시각 기록.</summary>
         public void OnAnimationEnd()
         {
-            if (_activeAttack.Status != MonsterAttackStatus.Attacking)
+            if (_activeAttack.Status != GroundedMonsterAttackStatus.Attacking)
                 return;
             _activeAttack.OnAnimationEnd();
-            if (_activeAttack.Status == MonsterAttackStatus.Completed)
+            if (_activeAttack.Status == GroundedMonsterAttackStatus.Completed)
                 _nextAttackTime = Time.time + _activeAttack.AttackInterval;
         }
 
@@ -106,7 +106,7 @@ namespace ProjectRE
         /// <summary>현재 State Exit 이후 실행 복제본·보관 참조 제거.</summary>
         public void Dispose()
         {
-            foreach (MonsterAttackSO strategy in _strategies)
+            foreach (GroundedMonsterAttackSO strategy in _strategies)
                 UnityEngine.Object.Destroy(strategy);
             _strategies.Clear();
             _eligible.Clear();

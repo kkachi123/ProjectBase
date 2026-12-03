@@ -4,7 +4,7 @@ namespace ProjectRE
 
     /// <summary>대상 배후 접근 후 상위 근접 공격 실행 재사용.</summary>
     [CreateAssetMenu(fileName = "MonsterRearMeleeAttack", menuName = "ProjectRE/Monster/Attack/Rear Melee")]
-    public class MonsterRearMeleeAttackSO : MonsterMeleeAttackSO
+    public class GroundedMonsterRearMeleeAttackSO : GroundedMonsterMeleeAttackSO
     {
         [Tooltip("대상의 배후에 도달하지 못하면 공격 준비를 종료하는 제한 시간(초)입니다.")]
         public float RearApproachTimeout = 1.5f;
@@ -14,7 +14,7 @@ namespace ProjectRE
         private float _endTime;
 
         public override void Initialize(GroundedMotor2D motor, GroundedMovementHandler2D movement,
-            MonsterTargetHandler target, MonsterAnimator animator, AgentMeleeHitHandler2D hitHandler,
+            GroundedMonsterTargetHandler target, GroundedMonsterAnimator animator, AgentMeleeHitHandler2D hitHandler,
             float arrivalDistance, int animatorAttackType)
         {
             base.Initialize(motor, movement, target, animator, hitHandler, arrivalDistance, animatorAttackType);
@@ -28,17 +28,17 @@ namespace ProjectRE
             _targetFacing = Mathf.Sign(Target.Root.localScale.x);
             _endTime = Time.time + RearApproachTimeout;
             Animator.SetGrounded(true);
-            Status = MonsterAttackStatus.Preparing;
+            Status = GroundedMonsterAttackStatus.Preparing;
         }
 
         /// <summary>배후 도착 시 근접 공격 시작. 상실·시간 초과는 전이용 결과 기록.</summary>
         public override void Execute(float deltaTime)
         {
-            if (Status != MonsterAttackStatus.Preparing)
+            if (Status != GroundedMonsterAttackStatus.Preparing)
                 return;
             if (!Target.HasValidTarget)
             {
-                Status = MonsterAttackStatus.TargetLost;
+                Status = GroundedMonsterAttackStatus.TargetLost;
                 _movement.Stop();
                 Animator.SetMoveSpeed(0f);
                 return;
@@ -53,7 +53,7 @@ namespace ProjectRE
             }
             if (Time.time >= _endTime)
             {
-                Status = MonsterAttackStatus.Failed;
+                Status = GroundedMonsterAttackStatus.Failed;
                 _movement.Stop();
                 Animator.SetMoveSpeed(0f);
                 return;

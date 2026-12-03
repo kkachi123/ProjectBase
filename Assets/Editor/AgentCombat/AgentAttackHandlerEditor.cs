@@ -21,9 +21,9 @@ internal abstract class AgentAttackHandlerEditor : Editor
 [CanEditMultipleObjects]
 internal sealed class PlayerAttackHandlerEditor : AgentAttackHandlerEditor { }
 
-[CustomEditor(typeof(MonsterAttackHandler), true)]
+[CustomEditor(typeof(GroundedMonsterAttackHandler), true)]
 [CanEditMultipleObjects]
-internal sealed class MonsterAttackHandlerEditor : AgentAttackHandlerEditor { }
+internal sealed class GroundedMonsterAttackHandlerEditor : AgentAttackHandlerEditor { }
 
 [CustomEditor(typeof(FlyingMonsterAttackHandler), true)]
 [CanEditMultipleObjects]

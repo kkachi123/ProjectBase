@@ -4,16 +4,16 @@ namespace ProjectRE
 
     /// <summary>방향 정렬·수평 정지 후 Animation Event 단발 근접 공격.</summary>
     [CreateAssetMenu(fileName = "MonsterMeleeAttack", menuName = "ProjectRE/Monster/Attack/Melee")]
-    public class MonsterMeleeAttackSO : MonsterAttackSO
+    public class GroundedMonsterMeleeAttackSO : GroundedMonsterAttackSO
     {
-        protected MonsterTargetHandler Target;
-        protected MonsterAnimator Animator;
+        protected GroundedMonsterTargetHandler Target;
+        protected GroundedMonsterAnimator Animator;
         private GroundedMotor2D _motor;
         private AgentMeleeHitHandler2D _hitHandler;
         private int _animatorAttackType;
 
         public override void Initialize(GroundedMotor2D motor, GroundedMovementHandler2D movement,
-            MonsterTargetHandler target, MonsterAnimator animator, AgentMeleeHitHandler2D hitHandler,
+            GroundedMonsterTargetHandler target, GroundedMonsterAnimator animator, AgentMeleeHitHandler2D hitHandler,
             float arrivalDistance, int animatorAttackType)
         {
             _motor = motor;
@@ -32,7 +32,7 @@ namespace ProjectRE
             Animator.SetAttackType(_animatorAttackType);
             Animator.SetAttack(true);
             _hitHandler.SetPreviewData(Data);
-            Status = MonsterAttackStatus.Attacking;
+            Status = GroundedMonsterAttackStatus.Attacking;
         }
 
         public override void Execute(float deltaTime) { }
@@ -40,15 +40,15 @@ namespace ProjectRE
         /// <summary>공격 모션의 타격 Event에서 설정 데이터 적용.</summary>
         public override void OnAttackFrame(int intParameter)
         {
-            if (Status == MonsterAttackStatus.Attacking)
+            if (Status == GroundedMonsterAttackStatus.Attacking)
                 _hitHandler.PerformAttack(Data);
         }
 
         /// <summary>준비 중 Event는 무시하고 실제 공격 모션 종료만 기록.</summary>
         public override void OnAnimationEnd()
         {
-            if (Status == MonsterAttackStatus.Attacking)
-                Status = MonsterAttackStatus.Completed;
+            if (Status == GroundedMonsterAttackStatus.Attacking)
+                Status = GroundedMonsterAttackStatus.Completed;
         }
 
         /// <summary>정상 종료·중단 공통 이동·모션·범위 정리.</summary>

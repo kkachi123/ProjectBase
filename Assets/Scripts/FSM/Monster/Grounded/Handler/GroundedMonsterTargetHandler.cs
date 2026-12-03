@@ -2,7 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
     /// <summary>주입한 단일 Player의 거리·시야·생존·허용 높이 판정.</summary>
-    public class MonsterTargetHandler
+    public class GroundedMonsterTargetHandler
     {
         private readonly PlayerDetector _detector;
         private readonly Collider2D _bodyCollider;
@@ -14,7 +14,7 @@ namespace ProjectRE
         public bool HasValidTarget { get; private set; }
         public float DeltaX => Root.position.x - _bodyCollider.transform.position.x;
 
-        public MonsterTargetHandler(PlayerDetector detector, Collider2D bodyCollider, float maxHeightDifference)
+        public GroundedMonsterTargetHandler(PlayerDetector detector, Collider2D bodyCollider, float maxHeightDifference)
         {
             _detector = detector;
             _bodyCollider = bodyCollider;
