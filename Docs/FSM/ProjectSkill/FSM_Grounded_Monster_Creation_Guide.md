@@ -51,7 +51,7 @@
 6. AnimatorOverride로 Idle·Move·Attack·Hit·Death Clip을 교체한다. 지상 공용 Animator와 파라미터 설정 MonsterAnimationData는 Monster/Grounded/Animations에 둔다. 공용 Animator의 AttackType 1·2는 각각 Monster_Attack·Monster_Attack2 슬롯에 대응한다. 장착한 공격의 AnimatorAttackType과 Override 슬롯을 일치시키고, 그 밖의 모션 분기는 기반 Animator를 확장한다.
 7. 타격 Frame Event는 OnAnimationOnFrame(intParameter), 종료는 OnAnimationEnd. Monster 근접 공격의 기존 인자 0 유지.
 8. 공격 모션 시작 전에는 IsAttack을 켜지 않음. 준비 이동은 Grounded/MoveSpeed 사용.
-9. `MonsterController` Inspector에서 Agent Combat Editor를 연다. 편집기는 같은 루트의 `MonsterAttackHandler`에서 장착 원본 SO를 가져오고 에셋 이름으로 표시한다. 편집 대상은 원본 SO이며 타격·Gizmo·Scene Handle은 같은 범위 계산을 사용한다.
+9. `MonsterAttackHandler` Inspector에서 Agent Combat Editor를 연다. 편집기는 장착 원본 SO를 에셋 이름으로 표시한다. 편집 대상은 원본 SO이며 타격·Gizmo·Scene Handle은 같은 범위 계산을 사용한다.
 
 공격 수치와 로직의 원본은 MonsterAttackSO다. 새 Monster에 StatData.attackDatas를 중복 연결하지 않는다. SO의 AttackDistance는 진입 거리이며 AttackData.size·offset은 실제 타격 범위다. Goblin은 일반·배후 공격 모두 모션값 1을 사용하고, Skeleton은 각각 1·2를 사용한다. 다른 몬스터의 초기값을 복사한 경우 실제 모션과 Collider·타격 범위를 Play에서 확인한다.
 
