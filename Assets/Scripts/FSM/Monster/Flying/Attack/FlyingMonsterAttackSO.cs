@@ -3,7 +3,7 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>개체별 비행 공격 설정·실행.</summary>
-    public abstract class FlyingMonsterAttackSO : ScriptableObject
+    public abstract class FlyingMonsterAttackSO : AgentAttackSO
     {
         public AttackData Data;
         [Tooltip("몬스터와 대상의 위치를 기준으로 이 공격을 선택할 수 있는 최대 2D 거리입니다.")]

@@ -4,9 +4,9 @@ namespace ProjectRE
     using System.Collections.Generic;
     using UnityEngine;
 
-    /// <summary>비행 공격 선택·간격·개체별 실행 수명.</summary>
+    /// <summary>비행 공격 장착·실행과 후퇴에 따른 간격 적용.</summary>
     [DisallowMultipleComponent]
-    public class FlyingMonsterAttackHandler : MonoBehaviour, IAttackLoadoutSource
+    public class FlyingMonsterAttackHandler : MonsterAttackHandler<FlyingMonsterAttackSO>, IAttackLoadoutSource
     {
         [Serializable]
         public struct AttackDefinition
@@ -26,17 +26,12 @@ namespace ProjectRE
         [SerializeField] private LayerMask _obstacleMask;
         [Tooltip("돌진 경로, 사각형 타격 범위, 투사체 조준선을 표시하는 컴포넌트입니다.")]
         [SerializeField] private AttackRangeIndicator2D _indicator;
-        private readonly List<FlyingMonsterAttackSO> _attacks = new();
-        private readonly List<FlyingMonsterAttackSO> _eligible = new();
         private readonly HashSet<FlyingMonsterAttackSO> _retreatAttacks = new();
         private FlyingMonsterAttackContext _context;
         private FlyingMonsterTargetHandler _target;
-        private FlyingMonsterAttackSO _pending;
-        private FlyingMonsterAttackSO _active;
-        private float _nextAttackTime;
         private float _completedInterval;
-        public bool Completed => _active.Completed;
-        public bool RetreatAfterAttack => _retreatAttacks.Contains(_active);
+        public bool Completed => ActiveAttack.Completed;
+        public bool RetreatAfterAttack => _retreatAttacks.Contains(ActiveAttack);
         public float ClosestAttackDistance { get; private set; }
 
         // 장착된 공격 원본 조회.
@@ -56,70 +51,61 @@ namespace ProjectRE
             ClosestAttackDistance = float.PositiveInfinity;
             foreach (var definition in _attackDefinitions)
             {
-                var attack = UnityEngine.Object.Instantiate(definition.Attack);
-                attack.name = definition.Attack.name + " (Runtime)";
-                attack.hideFlags = HideFlags.DontSave;
+                var attack = CreateRuntimeAttack(definition.Attack);
                 attack.Initialize(_context, definition.AnimatorAttackType);
-                _attacks.Add(attack);
+                RegisterAttack(attack);
                 if (definition.RetreatAfterAttack) _retreatAttacks.Add(attack);
                 ClosestAttackDistance = Mathf.Min(ClosestAttackDistance, attack.AttackDistance);
             }
         }
 
-        // 거리·간격에 맞는 전략 중 하나 선택.
-        public bool TryPrepareAttack()
+        protected override bool TryGetTargetDistance(out float distance)
         {
-            if (!_target.HasValidTarget || Time.time < _nextAttackTime) return false;
-            float distance = Vector2.Distance(_context.Owner.position, _target.Root.position);
-            _eligible.Clear();
-            foreach (var attack in _attacks)
-                if (distance <= attack.AttackDistance) _eligible.Add(attack);
-            if (_eligible.Count == 0) return false;
-            _pending = _eligible[UnityEngine.Random.Range(0, _eligible.Count)];
-            return true;
+            bool hasTarget = _target.HasValidTarget;
+            distance = hasTarget ? Vector2.Distance(_context.Owner.position, _target.Root.position) : 0f;
+            return hasTarget;
         }
+
+        protected override float GetAttackDistance(FlyingMonsterAttackSO attack) => attack.AttackDistance;
 
         public void BeginAttack()
         {
-            _active = _pending;
-            _pending = null;
+            ActivatePreparedAttack();
             _context.Target = _target.BodyCollider;
             Vector2 direction = ((Vector2)_target.Root.position - (Vector2)_context.Owner.position).normalized;
             if (direction == Vector2.zero) direction = _context.Owner.localScale.x >= 0 ? Vector2.right : Vector2.left;
-            _active.Begin(direction);
+            ActiveAttack.Begin(direction);
         }
 
-        public void Execute(float deltaTime) => _active.Execute(deltaTime);
-        public void FixedExecute(float deltaTime) => _active.FixedExecute(deltaTime);
-        public void OnFrame(int parameter) => _active.OnFrame(parameter);
+        public void Execute(float deltaTime) => ActiveAttack.Execute(deltaTime);
+        public void FixedExecute(float deltaTime) => ActiveAttack.FixedExecute(deltaTime);
+        public void OnFrame(int parameter) => ActiveAttack.OnFrame(parameter);
 
         // 종료된 공격의 간격을 보관하고 후퇴가 없으면 즉시 적용.
         public void OnAnimationEnd()
         {
-            _active.OnAnimationEnd();
-            if (!_active.Completed) return;
-            _completedInterval = _active.AttackInterval;
+            ActiveAttack.OnAnimationEnd();
+            if (!ActiveAttack.Completed) return;
+            _completedInterval = ActiveAttack.AttackInterval;
             if (!RetreatAfterAttack) StartCooldown();
         }
 
-        public void StartCooldown() => _nextAttackTime = Time.time + _completedInterval;
+        public void StartCooldown() => StartCooldown(_completedInterval);
 
         public float WallDistance(Vector2 direction, float distance) => _context.WallDistance(direction, distance);
 
         public void EndAttack()
         {
-            _active.End();
-            _active = null;
+            ActiveAttack.End();
+            ClearActiveAttack();
         }
 
-        public void Dispose()
+        protected override void ClearRuntimeReferences()
         {
-            foreach (var attack in _attacks) UnityEngine.Object.Destroy(attack);
-            _attacks.Clear();
-            _eligible.Clear();
+            base.ClearRuntimeReferences();
             _retreatAttacks.Clear();
-            _active = null;
-            _pending = null;
+            _context = null;
+            _target = null;
         }
     }
 }

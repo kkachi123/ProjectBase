@@ -5,7 +5,7 @@ namespace ProjectRE
     using UnityEngine;
 
     [DisallowMultipleComponent]
-    public sealed class DemonSlimeAttackHandler : MonoBehaviour, IAttackLoadoutSource
+    public sealed class DemonSlimeAttackHandler : AgentAttackHandler, IAttackLoadoutSource
     {
         [Serializable]
         private struct AttackDefinition
@@ -68,8 +68,7 @@ namespace ProjectRE
             _context = context;
             foreach (var definition in _attackDefinitions)
             {
-                var strategy = UnityEngine.Object.Instantiate(definition.Attack);
-                strategy.hideFlags = HideFlags.DontSave;
+                var strategy = CreateRuntimeAttack(definition.Attack);
                 strategy.Initialize(context);
                 _strategies.Add(new EquippedAttack(definition.AnimatorAttackType, strategy));
             }
@@ -135,12 +134,14 @@ namespace ProjectRE
             return (completed.AnimatorAttackType, completed.Attack.RecoveryDuration);
         }
 
-        internal void Dispose()
+        protected override void ClearRuntimeReferences()
         {
-            foreach (var strategy in _strategies)
-                UnityEngine.Object.Destroy(strategy.Attack);
             _strategies.Clear();
             _eligible.Clear();
+            _prepared = null;
+            _active = null;
+            _completed = null;
+            _context = null;
         }
     }
 }

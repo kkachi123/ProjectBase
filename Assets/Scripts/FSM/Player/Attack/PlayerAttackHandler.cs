@@ -12,7 +12,7 @@ namespace ProjectRE
 
     /// <summary>Player 공격 설정 보관·전략 선택 및 실행 수명 관리.</summary>
     [DisallowMultipleComponent]
-    public class PlayerAttackHandler : MonoBehaviour, IAttackStarter, IAttackLoadoutSource
+    public class PlayerAttackHandler : AgentAttackHandler, IAttackStarter, IAttackLoadoutSource
     {
         [Serializable]
         public struct AttackDefinition
@@ -48,13 +48,10 @@ namespace ProjectRE
             _groundDetector = groundDetector;
             _stamina = stamina;
             _animator = animator;
-            _strategies.Clear();
 
             foreach (AttackDefinition definition in _attackDefinitions)
             {
-                PlayerAttackSO strategy = UnityEngine.Object.Instantiate(definition.Attack);
-                strategy.name = definition.Attack.name + " (Runtime)";
-                strategy.hideFlags = HideFlags.DontSave;
+                PlayerAttackSO strategy = CreateRuntimeAttack(definition.Attack);
                 strategy.Initialize(motor, combatInput, animator, hitHandler);
                 _strategies.Add(definition.Role, (strategy, definition.AnimatorAttackType));
             }
@@ -90,11 +87,8 @@ namespace ProjectRE
             _selectedAttack = default;
         }
 
-        /// <summary>현재 State Exit 이후 실행 복제본·보관 참조 제거.</summary>
-        public void Dispose()
+        protected override void ClearRuntimeReferences()
         {
-            foreach (var attack in _strategies.Values)
-                UnityEngine.Object.Destroy(attack.Strategy);
             _strategies.Clear();
             _selectedAttack = default;
             _groundDetector = null;

@@ -589,6 +589,22 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 공격·피격 종료 전이 4개를 `AnimationEndTransition`으로 통합했다. 종료 이벤트를 한 번 소비한 뒤 Factory가 연결한 목적지를 결정한다. Unity 컴파일 오류 0건을 확인했다.
 - Play에서 Player 지상 콤보 종료 후 Grounded, 공중 공격 종료 후 Fall, 피격 종료 후 Grounded를 확인했다. Goblin은 피격 종료 시 복귀·추적·재공격, Flying Eye는 복귀·추적으로 전이했다. 2026-12-04 `InGame` 직접 실행에서 데몬 슬라임이 회복 중 피격된 뒤 경직 모션을 끝내고 Approach로 복귀했다. 검증 구간 Console에는 기존 직접 실행 문제인 `InGameUI.Awake()`의 Managers 참조 오류 1건이 기록됐다.
 
+### 4.29 공격 SO 수명과 Combat Editor 진입점
+
+- 네 AttackHandler의 `Instantiate`·`Destroy`를 `AgentAttackHandler`로 모았다. 공용 기반이 장착 항목마다 복제본을 한 번 생성해 보관하며, Controller가 현재 State를 종료한 뒤 제거한다. 파생 Handler가 장착 원본과 공격 선택·비용·간격을 관리한다.
+- Handler별 Inspector 클래스 네 개를 상속 대상 공용 Inspector 하나로 교체했다. Combat Editor는 기존 인터페이스에서 장착 원본을 조회해 피해량·오프셋·크기를 편집한다.
+- 2026-12-04 Unity 컴파일 오류 0건. Agent Prefab 8개와 `InGame` 배치 5개의 장착 SO GUID·순서·Animator 타입·후퇴 플래그·Override가 전후 일치했다. 공용 Inspector가 다섯 대상에 연결됐으며 Combat Editor에서 Player 4개, Goblin·Skeleton 각 2개, Flying Eye 1개, 데몬 슬라임 2개의 원본 항목과 Missing Script 0건을 확인했다.
+- `InGame` Play에서 Player 지상 1→2→3타의 비용 0.3이 한 번만 차감되고 공중 공격은 모션 타입 3으로 종료됐다. 피격·사망·공격 중 직접 제거에서 공격 모션값과 콤보 입력 구독이 정리됐다. Goblin·Skeleton의 배후 공격 정상 종료 간격 1초, Flying Eye Attack1·2의 후퇴 종료 기준 1.5초와 Attack3의 공격 종료 기준 1.5초를 확인했다. 데몬 슬라임은 점프 3.5초와 Cleave 1.5초를 각 회복 진입부터 적용했고 회복 중 경직을 확인했다.
+- 같은 장착 원본을 쓰는 Goblin·Flying Eye 두 개체에서 복제본이 독립적이었다. 비활성화·재활성화 시 복제본을 재사용했다. 피격·사망 전이에서 현재 공격을 정리했고, 개체를 제거하면 해당 복제본만 해제됐다. `InGame` 직접 실행에서는 기존 Managers 참조 문제로 `InGameUI.Awake()`와 `PlayerController.OnDeathFinished()` 오류가 재현됐다.
+
+### 4.30 지상·비행 몬스터 공격 선택 공용화
+
+- `MonsterAttackHandler<TAttack>`에 실행 전략 등록, 거리별 균등 후보 선택, 공격 예약과 현재 실행의 분리, 다음 공격 가능 시각 계산을 모았다. 파생 Handler는 거리 계산·실행과 간격 시작 시점을 담당한다. Player와 데몬 슬라임은 기존 선택 흐름을 사용한다.
+- 2026-12-04 Unity 컴파일 오류 0건. Agent Prefab 8개와 InGame 배치 5개의 장착 SO·Animator 타입·후퇴 플래그·Override가 전후 일치했다. 공용 Inspector에서 Goblin·Skeleton 각 2개, Flying Eye 1개의 원본 편집 항목을 확인했다.
+- `InGame` Play에서 가상 키로 Player 이동을 확인했다. 지상 공격은 거리 경계에서 유효한 후보만 예약했고 경계 밖·대상 상실·간격 대기 중에는 선택을 막았다. Goblin·Skeleton의 일반·배후 공격은 정상 종료 후 각각 1초 간격을 적용했다. Goblin 배후 접근 시간 초과 후 Attack → Attack 전이에서 이전 공격을 종료하고 예약된 일반 공격을 실행했다.
+- Flying Eye는 Attack3 이후 간격 대기 중 최단 사거리인 1.8까지 접근했다. Attack1·2는 후퇴 종료, Attack3은 모션 종료부터 1.5초를 적용했다. Attack1 완료 때 대상을 놓치면 상실 대기 진입부터 간격을 적용했다.
+- 지상·비행 몬스터의 공격 중 피격·사망에서 실행 전략이 정리됐다. 같은 SO를 쓰는 두 개체에서 복제본이 독립적이었고, 재활성화 시 재사용했으며 개체 제거 시 해당 복제본만 해제됐다. Console에서는 InGame 직접 실행 시 기존 `InGameUI.Awake()`의 Managers 참조 오류만 재현됐다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.

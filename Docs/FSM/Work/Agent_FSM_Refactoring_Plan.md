@@ -24,10 +24,21 @@ Player·일반 Monster·Boss의 실행 수명을 분리하고, 이동·타격·�
 
 ### 2. 공격 SO 수명과 Combat Editor 진입점
 
-- [ ] `AgentAttackHandler`는 개체별 실행 SO 복제와 해제를 맡는다. 각 Handler가 원본 장착 목록과 공격 선택·비용·간격을 관리한다. State 종료 후 복제본을 제거하고, 비활성화·재활성화 시 기존 복제본을 재사용한다.
-- [ ] 공용 Handler 타입의 Inspector 하나에서 Combat Editor를 연다. `IAttackLoadoutSource`·`IAttackDataSource`를 사용하는 장착 원본 조회와 피해량·오프셋·크기 편집을 유지한다.
+- [x] `AgentAttackHandler`는 개체별 실행 SO 복제와 해제를 맡는다. 각 Handler가 원본 장착 목록과 공격 선택·비용·간격을 관리한다. State 종료 후 복제본을 제거하고, 비활성화·재활성화 시 기존 복제본을 재사용한다.
+- [x] 공용 Handler 타입의 Inspector 하나에서 Combat Editor를 연다. `IAttackLoadoutSource`·`IAttackDataSource`를 사용하는 장착 원본 조회와 피해량·오프셋·크기 편집을 유지한다.
+- [x] 복제 대상은 `AgentAttackSO`로 제한했다. `MonsterAttackHandler<TAttack>`가 지상·비행 공격의 후보 선택·예약·간격 계산을 공유하며 각 Handler가 거리와 실행 시점을 결정한다.
 
 **완료 기준** — Player의 콤보·Stamina, 지상 몬스터의 정상 공격 종료 간격, 비행 몬스터의 후퇴 종료 간격, 데몬 슬라임의 공격별 회복 진입 쿨타임이 유지된다. Combat Editor 항목 수는 Player 4, Goblin·Skeleton 각 2, Flying Eye 1, 데몬 슬라임 2다.
+
+**검증** — Unity 재컴파일, Prefab·씬 장착 설정 대조, 공용 Inspector와 Combat Editor 목록, 공격·중단·복제본 수명 Play 검증을 완료했다. [공격 SO 수명 검증](../Refactoring_Log/FSM_Refactoring_Source_Log.md#429-공격-so-수명과-combat-editor-진입점) · [지상·비행 공격 선택 검증](../Refactoring_Log/FSM_Refactoring_Source_Log.md#430-지상비행-몬스터-공격-선택-공용화)
+
+### 2-1. 일반 몬스터 공통 흐름 정리
+
+- [ ] 지상·비행 대상 Handler의 Player 참조 연결·해제와 생존·활성·거리·시야 판정을 공유한다. 지상은 감지된 대상의 높이 조건과 `DeltaX`, 비행은 공격용 몸통 Collider를 제공한다.
+- [ ] 순찰 대기와 상실 대기의 이동 정지·타이머를 공유한다. 각 대기의 State 키, 무작위·고정 시간, 지상 Animator 진입·종료를 보존한다. 대기 State 정리 후 두 Factory에 남은 사망·피격 전이 등록 중복을 점검한다.
+- [ ] `MonsterController`에서 공격 종료 Animation Event를 현재 공격 State로 전달한다. 각 공격의 완료 판정, 간격 적용 시점, Hit·Death 이벤트 경로를 보존한다.
+
+**완료 기준** — Player 등록·해제와 재인식, 지상 높이 초과 시 감지·추적 결과, 순찰·상실 대기 중 재인식 우선순위, 지상 공격 재진입과 비행 후퇴 간격을 확인한다. Unity 컴파일과 Play 검증 결과를 로그에 기록한다.
 
 ### 3. 보스 실행과 전투 구성 분리
 
