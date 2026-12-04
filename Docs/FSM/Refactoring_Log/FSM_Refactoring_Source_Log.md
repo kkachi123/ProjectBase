@@ -586,6 +586,8 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - `InGame`에서 Flying Eye의 벽 뒤 감지 차단, 벽 제거 후 재인식, 반경 이탈을 확인했다. 지상 몬스터는 높이 초과 대상을 감지하되 추적하지 않았고, Flying Eye는 후퇴 중 피격 후 넉백이 적용되고 다시 추적했다. 데몬 슬라임은 Jump 도약·착지, Cleave, 회복 중 경직과 복귀, 공격 중 비활성화 정리, 사망 모션 후 제거를 확인했다. 검증 구간 Console 오류는 0건이었다.
 - 후속으로 개별 전이 등록을 출발 State의 지역 변수로 통일했다. 한 Factory에서만 쓰이는 Player·지상 몬스터의 고정 목적지 전이 8개를 `ConditionTransition`으로 바꾸고 전용 규칙 파일 5개를 제거했다. 변경 전후 조건·목적지·등록 순서와 재컴파일된 어셈블리를 대조했다.
 - Player Dash 종료를 `GroundedState`·`FallState`로 향하는 두 `ConditionTransition`으로 분리했다. 피격·완료·접지의 8개 조합에서 목적지를 대조했고 Unity 재컴파일 오류 0건을 확인했다.
+- 공격·피격 종료 전이 4개를 `AnimationEndTransition`으로 통합했다. 종료 이벤트를 한 번 소비한 뒤 Factory가 연결한 목적지를 결정한다. Unity 컴파일 오류 0건을 확인했다.
+- Play에서 Player 지상 콤보 종료 후 Grounded, 공중 공격 종료 후 Fall, 피격 종료 후 Grounded를 확인했다. Goblin은 피격 종료 시 복귀·추적·재공격, Flying Eye는 복귀·추적으로 전이했다. 2026-12-04 `InGame` 직접 실행에서 데몬 슬라임이 회복 중 피격된 뒤 경직 모션을 끝내고 Approach로 복귀했다. 검증 구간 Console에는 기존 직접 실행 문제인 `InGameUI.Awake()`의 Managers 참조 오류 1건이 기록됐다.
 
 ## 5. 검증 상태
 

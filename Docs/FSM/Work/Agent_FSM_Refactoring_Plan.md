@@ -14,13 +14,13 @@ Player·일반 Monster·Boss의 실행 수명을 분리하고, 이동·타격·�
 
 ### 1. Agent 실행 수명과 Controller 상속
 
-- [ ] Player·Goblin·Skeleton·Flying Eye·데몬 슬라임의 Prefab·씬 참조, 초기 State와 Animation Event, 공격 중단 순서를 기준으로 기록한다.
-- [ ] `AgentController`의 현재 State 종료 절차를 비활성화와 파괴에서 재사용한다. State 참조를 비운 뒤 `Exit()`를 한 번 실행하고, 전이 등록 순서와 이벤트 구독 수명을 유지한다.
-- [ ] `PlayerController`를 `AgentController` 직접 상속으로 변경한다. 기존 Motor·이동 Handler·GroundDetector 연결과 접지 갱신을 옮기고 Player Factory를 유지한다.
-- [ ] 추상 `MonsterController`에서 `MonsterPlayerConnection`의 연결·해제, 대상 갱신, FSM 실행·정리 순서를 공유한다. `GroundedMonsterController`와 `FlyingMonsterController`는 시작·재개 State와 전용 의존성을 전달한다. 참조가 없어진 이동 기반 Controller는 정리한다.
-- [ ] 동일한 거리·시야 검사와 조건식 전이만 공용화한다. 지상 대상의 감지 결과와 높이에 따른 추적 유효성을 보존한다. 비행 피격은 이전 State의 이동 정리가 끝난 뒤 넉백을 적용한다.
+- [x] Player·Goblin·Skeleton·Flying Eye·데몬 슬라임의 Prefab·씬 참조, 초기 State와 Animation Event, 공격 중단 순서를 기준으로 기록했다.
+- [x] `AgentController`의 State 종료를 비활성화와 파괴에서 재사용한다. State 참조를 비운 뒤 `Exit()`를 한 번 실행하며, 전이 등록 순서와 이벤트 구독 수명을 유지한다.
+- [x] `PlayerController`는 `AgentController`를 직접 상속한다. 기존 Motor·이동 Handler·GroundDetector 연결과 접지 갱신을 옮기고 Player Factory를 유지했다.
+- [x] `MonsterController`에서 Player 연결·해제, 대상 갱신, FSM 실행·정리를 공유한다. 지상·비행 Controller는 시작·재개 State와 전용 의존성을 전달한다. 참조가 없어진 이동 기반 Controller를 정리했다.
+- [x] 거리·시야 검사, 조건식 전이, 애니메이션 종료 전이를 공용화했다. 지상 추적의 높이 조건과 이전 State 정리 후 비행 넉백 적용 순서를 보존했다.
 
-**완료 기준** — Player의 점프·착지·Dash·공격과 일반 몬스터의 순찰·추적·공격·복귀가 유지된다. Player 재등록·몬스터 재활성화·피격 중단에서 상태와 구독이 중복되지 않는다.
+**검증** — Player의 점프·착지·Dash·공격, 일반 몬스터의 순찰·추적·공격·복귀, Player 재등록과 몬스터 재활성화 때 상태·구독 정리를 확인했다. Player·지상 몬스터·비행 몬스터·데몬 슬라임의 애니메이션 종료 전이도 확인했다. [검증 기록](../Refactoring_Log/FSM_Refactoring_Source_Log.md#428-agent-controller-상속과-fsm-실행-수명)
 
 ### 2. 공격 SO 수명과 Combat Editor 진입점
 
@@ -42,5 +42,11 @@ Player·일반 Monster·Boss의 실행 수명을 분리하고, 이동·타격·�
 
 - [ ] 공용화가 끝난 타입과 파일명을 함께 변경한다. `Agent`에는 공용 실행·전투 코드, `GroundedAgent`·`FlyingAgent`에는 이동 부품, `Player`·`Monster`·`Boss`에는 개별 전투 구성을 둔다. 같은 역할의 하위 폴더명을 맞춘다.
 - [ ] 에셋 연결은 Unity Editor API로 이전하고 `.meta` GUID, 직렬화 설정, 장착 순서, Prefab·씬 Override와 Animator·Animation Event 참조를 대조한다. 미저장 씬을 보존한다.
-- [ ] Unity 컴파일·Missing Script·Console을 확인하고, 앞 단계의 회귀를 통합 확인한다. 동일 행동의 새 종을 Variant로 구성할 수 있고 새 공격이나 페이즈를 공용 Controller 수정 없이 연결할 수 있는지 점검한다.
-- [ ] 제작 가이드와 FSM 진행 현황을 실제 구현으로 갱신하고 검증 결과를 로그에 남긴다. 전체 완료 후 이 계획서를 삭제하고 보스전 확장 계획을 갱신한다. [FSM 진행 현황](FSM_Progress.md) · [리팩토링 로그](Refactoring_Log/FSM_Refactoring_Source_Log.md)
+- [ ] Unity 컴파일·Missing Script·Console을 확인하고 앞 단계의 회귀 검증을 통합 수행한다.
+- [ ] 제작 가이드와 [FSM 진행 현황](../FSM_Progress.md)을 실제 구현에 맞춰 갱신하고 검증 결과를 [리팩토링 로그](../Refactoring_Log/FSM_Refactoring_Source_Log.md)에 남긴다.
+
+### 5. 목표 구조 대조와 결과 정리
+
+- [ ] [Agent_Refactoring_Target_Architecture](Agent_Refactoring_Target_Architecture.md)의 클래스 관계와 책임을 실제 코드·Prefab 연결과 대조한다. Controller 상속과 의존성 방향, 공용 State 종료와 공격 SO 수명, 보스 FSM 구성, Combat Editor 연결을 항목별로 확인한다.
+- [ ] 같은 행동의 새 종을 Variant로 구성하고, 새 공격·페이즈를 공용 Controller 수정 없이 연결할 수 있는지 확인한다. 목표와 다른 부분은 누락을 보완하고 합의된 설계 변경은 이유와 검증 근거를 남긴다.
+- [ ] 통합 검증을 마치면 `Result/Agent_FSM_Refactoring_Result.md`에 작업 의도, 리팩토링 전·후 구조, 개선점, 목표와의 대조 결과 및 검증 근거를 정리한다. FSM 진행 현황에서 결과 문서를 연결하고 보스전 확장 계획을 최종 구조에 맞게 갱신한다. 기록을 옮긴 뒤 이 계획서와 목표 구조 문서를 삭제한다.

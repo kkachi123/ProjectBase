@@ -20,7 +20,7 @@ Agent FSM 리팩토링을 마친 뒤 최종 구조에 맞게 이 문서를 갱�
 - [x] 준비된 공격이 모두 사거리 밖이면 `Approach`에서 Player 쪽으로 이동한다. 접근 중에도 공격 발동 조건을 평가한다. 발동 거리는 Cleave 6, JumpAttack 12다.
 - [x] 보스 선택 시 전투 구역 Gizmo와 함께 공격별 `MaxDistance`를 이름·값과 높이가 다른 좌우 가로선으로 표시한다. 발동 거리는 공격 SO Inspector에서 조정한다.
 
-**검증** — 전 공격 쿨타임 중 정지와 행동 재개, 근거리 무작위 선택, 중거리 즉시 점프 및 접근 중 공격 발동을 확인했다. Cleave의 타격 판정과 Gizmo가 조회하는 거리값도 확인했다. [검증 기록](Refactoring_Log/FSM_Refactoring_Source_Log.md#421-데몬-슬라임-controller-책임-분리)
+**검증** — 전 공격 쿨타임 중 정지와 행동 재개, 근거리 무작위 선택, 중거리 즉시 점프 및 접근 중 공격 발동을 확인했다. Cleave의 타격 판정과 Gizmo가 조회하는 거리값도 확인했다. [검증 기록](../Refactoring_Log/FSM_Refactoring_Source_Log.md#421-데몬-슬라임-controller-책임-분리)
 
 ### 2. Player 피격 무적
 
@@ -49,4 +49,5 @@ Agent FSM 리팩토링을 마친 뒤 최종 구조에 맞게 이 문서를 갱�
 ## 완료와 문서 정리
 
 - 단계별로 Unity 컴파일·에셋 연결을 확인하고, `InGame` Play에서 해당 검증을 수행한다. 마지막 단계에서 네 패턴의 선택, 회복 중 경직, 사망 후 공격 중단을 함께 확인한다.
-- 각 단계의 변경과 검증 결과를 [FSM 리팩토링 로그](Refactoring_Log/FSM_Refactoring_Source_Log.md)에 남긴다. 마지막 단계의 통합 검증을 마치면 [FSM 진행 현황](FSM_Progress.md)을 갱신하고 **이 계획 문서를 삭제**한다.
+- 각 단계의 변경과 검증 결과를 [FSM 리팩토링 로그](../Refactoring_Log/FSM_Refactoring_Source_Log.md)에 남긴다.
+- 통합 검증이 끝나면 `Result/Demon_Slime_Combat_Expansion_Result.md`에 작업 의도, 확장 전·후의 전투 구조와 패턴, 개선점과 검증 근거를 정리한다. [FSM 진행 현황](../FSM_Progress.md)에서 결과 문서를 연결한 뒤 이 계획서를 삭제한다.
