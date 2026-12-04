@@ -3,7 +3,7 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>전투 구역 설정과 Player 진입·이동 경계 판정.</summary>
-    public sealed class DemonSlimeEncounter : MonoBehaviour
+    public sealed class BossEncounter : MonoBehaviour
     {
         [Header("전투 구역")]
         [SerializeField, Tooltip("보스의 초기 위치에서 전투 구역 중심까지의 XY 오프셋입니다.")]
@@ -18,7 +18,7 @@ namespace ProjectRE
         internal Rect Arena => _arena ?? GetArena();
         internal bool HasLivingPlayer => _player != null && _player.isActiveAndEnabled && !_player.Health.IsDead.Value;
         internal bool HasPlayerInArena => HasLivingPlayer && Arena.Contains(_player.transform.position);
-        internal float PlayerX => _player.transform.position.x;
+        internal Vector2 PlayerPosition => _player.transform.position;
 
         // 최초 Start 위치에 전투 구역 고정.
         internal void Initialize(Collider2D body)

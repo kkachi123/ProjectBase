@@ -5,9 +5,9 @@ namespace ProjectRE
     [CreateAssetMenu(menuName = "Boss/Demon Slime/Cleave")]
     public sealed class DemonSlimeCleaveSO : DemonSlimeAttackSO
     {
-        internal override void OnFrame(DemonSlimeAnimationCue cue)
+        internal override void OnFrame(int cue)
         {
-            if (cue == DemonSlimeAnimationCue.CleaveHit)
+            if (cue == (int)DemonSlimeAnimationCue.CleaveHit)
                 Finish(true);
         }
     }

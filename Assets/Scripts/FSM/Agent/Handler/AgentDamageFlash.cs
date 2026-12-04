@@ -5,7 +5,7 @@ namespace ProjectRE
     using UnityEngine;
 
     [RequireComponent(typeof(SpriteRenderer))]
-    public sealed class DemonSlimeDamageFeedback : MonoBehaviour
+    public sealed class AgentDamageFlash : MonoBehaviour
     {
         private const float FlashDuration = 0.12f;
         private static readonly Color DamageTint = new(1f, 0.48f, 0.48f);
@@ -16,10 +16,10 @@ namespace ProjectRE
         private IDisposable _subscription;
         private float _flashUntil;
 
-        internal void Initialize(Health health)
+        private void Awake()
         {
             _sprite = GetComponent<SpriteRenderer>();
-            _health = health;
+            _health = GetComponentInParent<Health>();
             _originalColor = _sprite.color;
         }
 

@@ -2,60 +2,52 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    public abstract class DemonSlimeAttackSO : AgentAttackSO, IAttackDataSource
+    public abstract class DemonSlimeAttackSO : BossAttackSO, IAttackDataSource
     {
-        [Header("공격 발동과 회복")]
-        [Tooltip("이 공격을 선택할 수 있는 최대 수평 거리입니다. 점프 착지 목표는 도약 시 별도로 정합니다.")]
-        [SerializeField, Min(0f)] private float _maxDistance;
-        [Tooltip("공격 완료 후 경직될 수 있는 회복 상태의 지속 시간(초)입니다.")]
-        [SerializeField, Min(0f)] private float _recoveryDuration;
-        [Tooltip("회복 상태에 들어간 순간부터 이 공격을 다시 선택하기까지의 시간(초)입니다.")]
-        [SerializeField, Min(0f)] private float _cooldown;
         [Header("타격 판정")]
         [SerializeField] private AttackData _hit;
 
         string IAttackDataSource.AttackDataFieldName => nameof(_hit);
         AttackBoxOffsetMode IAttackDataSource.BoxOffsetMode => AttackBoxOffsetMode.MirrorHorizontal;
 
-        protected AttackData Hit => _hit;
         private protected DemonSlimeAttackContext Context { get; private set; }
-        internal float MaxDistance => _maxDistance;
-        internal float RecoveryDuration => _recoveryDuration;
-        internal float Cooldown => _cooldown;
-        internal bool IsComplete { get; private set; }
 
         internal void Initialize(DemonSlimeAttackContext context) => Context = context;
 
-        internal void Begin(float direction)
+        protected sealed override void OnBegin(float direction)
         {
-            IsComplete = false;
             Context.Motor.Move(Vector2.right * direction, 0f);
-            Context.HitHandler.SetPreviewData(Hit);
-            OnBegin();
+            Context.HitHandler.SetPreviewData(_hit);
+            OnPrepare();
         }
 
-        protected virtual void OnBegin() { }
-        internal abstract void OnFrame(DemonSlimeAnimationCue cue);
-        internal virtual void FixedExecute(float deltaTime) { }
+        protected virtual void OnPrepare() { }
 
         /// <summary>한 번만 타격을 실행하고 회복 가능한 상태로 전환.</summary>
         protected void Finish(bool applyDamage)
         {
-            if (IsComplete)
+            if (!TryComplete())
                 return;
 
-            IsComplete = true;
             Context.Motor.StopHorizontal();
             if (applyDamage)
-                Context.HitHandler.PerformAttack(Hit);
+                Context.HitHandler.PerformAttack(_hit);
         }
 
-        internal void End()
+        internal override void End()
         {
             Context.Motor.StopHorizontal();
             Context.HitHandler.ClearPreview();
             Context.Animator.SetJumpAirborne(false);
         }
+    }
+
+    internal enum DemonSlimeAnimationCue
+    {
+        CleaveHit = 1,
+        JumpLaunch = 2,
+        StaggerEnd = 3,
+        DeathEnd = 4
     }
 
     internal sealed class DemonSlimeAttackContext
@@ -66,11 +58,11 @@ namespace ProjectRE
         public GroundDetector Ground { get; }
         public AgentMeleeHitHandler2D HitHandler { get; }
         public DemonSlimeAnimator Animator { get; }
-        public DemonSlimeEncounter Encounter { get; }
+        public BossEncounter Encounter { get; }
 
         public DemonSlimeAttackContext(Transform owner, Collider2D body, GroundedMotor2D motor,
             GroundDetector ground, AgentMeleeHitHandler2D hitHandler, DemonSlimeAnimator animator,
-            DemonSlimeEncounter encounter)
+            BossEncounter encounter)
         {
             Owner = owner;
             Body = body;

@@ -2,17 +2,17 @@
 
 Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 다음 작업을 정리한다. 작업 방법은 Guide를, 상세 변경·검증 이력은 [리팩토링 로그](Refactoring_Log/FSM_Refactoring_Source_Log.md)를 기준으로 한다.
 
-> 2026-12-04 Agent FSM 리팩토링 2-1 일반 몬스터 공통 흐름의 구현·회귀 검증을 반영했다.
+> 2026-12-04 Agent FSM 리팩토링 3단계 보스 실행과 전투 구성 분리의 구현·회귀 검증을 반영했다.
 
 ## 현재 상태
 
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
-| Agent FSM 리팩토링 | 진행 중 | Controller 실행 수명, 공격 SO·편집기 진입점, 일반 몬스터의 공격 선택·대상 감지·대기·공격 종료 전달을 공용화했다. 다음은 3단계 보스 실행과 전투 구성 분리다. [다음 작업](Work/Agent_FSM_Refactoring_Plan.md#3-보스-실행과-전투-구성-분리) |
+| Agent FSM 리팩토링 | 진행 중 | Agent 실행 수명, 일반 몬스터 공통 행동, 보스 실행·전투 구성 분리를 완료했다. 다음은 4단계 에셋·폴더 정리와 통합 검증이다. [다음 작업](Work/Agent_FSM_Refactoring_Plan.md#4-에셋폴더-정리와-통합-검증) |
 | Player | 구현 완료/검증 필요 | Grounded·Jump·Fall·Dash·Attack·Hit·Death 구성. 이동·공격·중단·복귀를 현재 에셋 기준으로 회귀 검증한다. |
 | 지상 Monster | 구현 완료/검증 필요 | 공용 판단 FSM과 Goblin·Skeleton Variant가 있음. 두 몬스터의 전체 행동·범위·밸런스를 확인한다. |
 | Flying Monster | 구현 완료/검증 필요 | Flying Eye의 행동 FSM과 세 공격을 구현하고 핵심 충돌·중단을 확인했다. 추가 경계 조건과 전체 Agent 회귀가 남았다. |
-| Boss 1종 | 완료 | InGame에서 데몬 슬라임의 거리별 공격, 회복 중 경직, 사망 및 공격 정리를 검증했다. |
+| Boss 1종 | 완료 | 데몬 슬라임을 공용 보스 실행 구조에 연결했다. 거리별 공격·회복 중 경직·사망 모션과 실행 정리를 확인했다. [검증 기록](Refactoring_Log/FSM_Refactoring_Source_Log.md#432-보스-실행과-전투-구성-분리) |
 | 데몬 슬라임 전투 확장 | 보류 | 1단계 쿨타임·접근·거리 Gizmo를 완료했다. Agent 리팩토링을 마치고 계획을 갱신한 뒤 2단계 Player 피격 무적부터 이어간다. [확장 계획](Work/Demon_Slime_Combat_Expansion_Plan.md) |
 | 통합 마무리 | 미시작 | 공용 코드 영향, Agent 간 회귀와 문서·설정 연결을 확인한다. |
 

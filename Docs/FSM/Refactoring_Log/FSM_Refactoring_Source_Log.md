@@ -614,6 +614,15 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - Goblin은 실행 복제본의 간격을 0으로 두고 정상 모션 종료 시 Attack → Attack 예약 소비를 확인했다. Skeleton은 정상 종료부터 1초를 적용했다. Flying Eye의 1.5초 간격은 Attack1·2의 후퇴 종료, Attack3의 모션 종료, 후퇴 예정 공격의 대상 상실 대기 진입에서 각각 시작됐다.
 - `Title → InGameChunk`에서 가상 키 이동과 입력 해제, Goblin·Flying Eye의 Player 등록·해제·교체와 재활성화 연결을 확인했다. Console 오류는 `InGame` 직접 실행의 기존 Managers 참조 문제인 `InGameUI.Awake()`와 `PlayerController.OnDeathFinished()` 2건이었다.
 
+### 4.32 보스 실행과 전투 구성 분리
+
+- `BossController`가 Prefab의 전투 구성에서 FSM과 실행 의존성을 받는다. `DemonSlimeCombatSetup`이 지상 이동·접지·Animator·공격 전략과 Factory를 연결한다. 전투 구역은 `BossEncounter`, 비치명 피해의 색상 연출은 `AgentDamageFlash`가 맡는다.
+- `BossAttackHandler`가 공격 추첨과 공격별 쿨타임을 관리한다. 데몬 슬라임의 SO 타입과 장착 경로는 유지하고, 공격·회복 State는 공용화했다.
+- 2026-12-04 Unity 컴파일 오류 0건. Prefab·InGame 배치의 Missing Script는 0건이다. 이동 SO를 구성 컴포넌트에 이전하면서 스크립트 GUID, Stat·Proxy·Animator 참조, 장착 SO 순서·타입, 씬 Override를 보존했다. Combat Editor에는 Cleave·Jump 2개가 표시되고 거리 Gizmo 조회값은 6·12였다.
+- `InGame`에서 전투 구역 38 × 18과 Y 오프셋 5, 사거리 밖 접근, 모든 공격 쿨타임 중 정지와 재개를 확인했다. Cleave 피해 2 및 Jump 착지 피해 3이 각각 한 번 적용됐다. Jump는 벽 앞에서 수평 이동을 멈췄고 구역 끝의 목표는 몸통 폭을 반영해 제한했다. 회복 진입 쿨타임은 각각 1.5초·3.5초였다.
+- 회복 중 경직, 약 0.12초 색상 복원, 공격 중 비활성화 시 State·범위 표시·체력 구독 정리, 재활성화 시 복제본 재사용과 파괴 시 해제를 확인했다. 무구분 종료 신호에서는 Hit 약 0.472초에 치명타를 받으면 사망 모션 전에 제거됐다. 구분 Cue를 복원하고 State를 검사한 뒤 0.416·0.456·0.472초의 치명타에서 모두 Death 약 2.18초 후 제거됐고, 정상 Hit 종료 신호는 한 번 전달됐다.
+- `Title → InGameChunk`의 임시 보스 배치에서 가상 키 입력으로 구역에 들어가 접근·공격하는 흐름과 입력 해제를 확인했다. Console 오류는 `InGame` 직접 실행에서 재현된 기존 `InGameUI.Awake()`·`PlayerController.OnDeathFinished()`의 Managers 참조 문제였다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.
