@@ -63,16 +63,5 @@ namespace ProjectRE
             _attackHandler.Dispose();
         }
 
-        /// <summary>공격 종료는 전략에 전달. Hit·Death는 공용 Event 흐름 유지.</summary>
-        public override void OnAnimationEvent(AnimEventType type, int intParameter = 0)
-        {
-            if (type == AnimEventType.End && _currentState is GroundedMonsterAttackState attackState)
-            {
-                attackState.OnAnimationEnd();
-                return;
-            }
-            base.OnAnimationEvent(type, intParameter);
-        }
-
     }
 }

@@ -605,6 +605,15 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - Flying Eye는 Attack3 이후 간격 대기 중 최단 사거리인 1.8까지 접근했다. Attack1·2는 후퇴 종료, Attack3은 모션 종료부터 1.5초를 적용했다. Attack1 완료 때 대상을 놓치면 상실 대기 진입부터 간격을 적용했다.
 - 지상·비행 몬스터의 공격 중 피격·사망에서 실행 전략이 정리됐다. 같은 SO를 쓰는 두 개체에서 복제본이 독립적이었고, 재활성화 시 재사용했으며 개체 제거 시 해당 복제본만 해제됐다. Console에서는 InGame 직접 실행 시 기존 `InGameUI.Awake()`의 Managers 참조 오류만 재현됐다.
 
+### 4.31 일반 몬스터 대상·대기·공격 종료 공용화
+
+- `MonsterTargetHandler`가 Player 참조와 생존·활성·거리·시야 감지를 공유한다. 지상의 높이·수평 거리와 비행의 공격용 Collider는 각 Handler가 제공한다. `MonsterWaitState`는 이동 정지와 타이머를 맡고, Factory는 기존 State 키와 지상 Animator 콜백을 연결한다.
+- `MonsterController`가 공격 종료 신호를 현재 공격 State에 전달한다. 공격별 전이와 간격은 각 Handler·TransitionRule에 둔다. 각 State의 사망·피격 규칙은 기존 Factory가 등록한다.
+- 2026-12-04 Unity 컴파일 오류 0건. Goblin·Skeleton·Flying Eye의 Prefab, Detector와 공격·피격·사망 Clip의 종료 이벤트를 확인했다. Missing Script 0건.
+- `InGame`에서 씬 Player 연결, 사망·비활성화·거리·벽에 따른 감지 해제와 지상 높이 초과 시 감지 유지·추적 제외를 확인했다. 세 몬스터의 순찰 대기 범위와 상실 대기 1.5초, 만료 후 복귀, 재활성화 시 대상 연결을 확인했다. 대기 만료와 재인식이 겹치면 Chase로 전환했고, 피격·사망이 재인식보다 우선했다. 지상 대기 포즈와 피격 시 해제, Hit 종료와 Death 후 제거도 확인했다.
+- Goblin은 실행 복제본의 간격을 0으로 두고 정상 모션 종료 시 Attack → Attack 예약 소비를 확인했다. Skeleton은 정상 종료부터 1초를 적용했다. Flying Eye의 1.5초 간격은 Attack1·2의 후퇴 종료, Attack3의 모션 종료, 후퇴 예정 공격의 대상 상실 대기 진입에서 각각 시작됐다.
+- `Title → InGameChunk`에서 가상 키 이동과 입력 해제, Goblin·Flying Eye의 Player 등록·해제·교체와 재활성화 연결을 확인했다. Console 오류는 `InGame` 직접 실행의 기존 Managers 참조 문제인 `InGameUI.Awake()`와 `PlayerController.OnDeathFinished()` 2건이었다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.

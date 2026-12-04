@@ -8,11 +8,11 @@ namespace ProjectRE
     {
         protected override void AddAgentStates(FlyingMonsterStateData data, Dictionary<Type, AgentStateBase> states)
         {
-            states.Add(typeof(FlyingPatrolWaitState), new FlyingPatrolWaitState(data));
+            states.Add(typeof(FlyingPatrolWaitState), new FlyingPatrolWaitState(data.MovementHandler, data.Behavior));
             states.Add(typeof(FlyingPatrolState), new FlyingPatrolState(data));
             states.Add(typeof(FlyingChaseState), new FlyingChaseState(data));
             states.Add(typeof(FlyingRetreatState), new FlyingRetreatState(data));
-            states.Add(typeof(FlyingLostTargetWaitState), new FlyingLostTargetWaitState(data));
+            states.Add(typeof(FlyingLostTargetWaitState), new FlyingLostTargetWaitState(data.MovementHandler, data.Behavior));
             states.Add(typeof(FlyingReturnState), new FlyingReturnState(data));
             states.Add(typeof(AttackState), new FlyingMonsterAttackState(data));
             states[typeof(HitState)] = new FlyingMonsterHitState(data.FlyingAnimator, data.MovementHandler);
@@ -35,10 +35,10 @@ namespace ProjectRE
             patrol.AddTransition(new ConditionTransition(typeof(FlyingPatrolWaitState), () => patrol.Arrived));
 
             var patrolWait = (FlyingPatrolWaitState)states[typeof(FlyingPatrolWaitState)];
-            patrolWait.AddTransition(new ConditionTransition(typeof(FlyingPatrolState), () => patrolWait.Finished));
+            patrolWait.AddTransition(new ConditionTransition(typeof(FlyingPatrolState), () => patrolWait.HasFinished));
 
             var lostTargetWait = (FlyingLostTargetWaitState)states[typeof(FlyingLostTargetWaitState)];
-            lostTargetWait.AddTransition(new ConditionTransition(typeof(FlyingReturnState), () => lostTargetWait.Finished));
+            lostTargetWait.AddTransition(new ConditionTransition(typeof(FlyingReturnState), () => lostTargetWait.HasFinished));
 
             var returning = (FlyingReturnState)states[typeof(FlyingReturnState)];
             returning.AddTransition(new ConditionTransition(typeof(FlyingPatrolState), () => returning.Arrived));

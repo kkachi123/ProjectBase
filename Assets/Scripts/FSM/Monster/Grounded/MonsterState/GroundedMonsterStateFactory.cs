@@ -8,11 +8,21 @@ namespace ProjectRE
     {
         protected override void AddAgentStates(GroundedMonsterStateFactoryData data, Dictionary<Type, AgentStateBase> states)
         {
+            IGroundedAnimation animator = data.GroundedMonsterAnimator;
+            Action enterWaitPose = () =>
+            {
+                animator.SetMoveSpeed(0f);
+                animator.SetGrounded(true);
+            };
+            Action exitWaitPose = () => animator.SetGrounded(false);
+
             states.Add(typeof(GroundedMonsterPatrolState), new GroundedMonsterPatrolState(data.Owner, data.MovementHandler,
                 data.GroundedMonsterAnimator, data.BehaviorData, data.HomeX));
-            states.Add(typeof(GroundedMonsterPatrolWaitState), new GroundedMonsterPatrolWaitState(data.MovementHandler, data.GroundedMonsterAnimator, data.BehaviorData));
+            states.Add(typeof(GroundedMonsterPatrolWaitState), new GroundedMonsterPatrolWaitState(data.MovementHandler,
+                data.BehaviorData, enterWaitPose, exitWaitPose));
             states.Add(typeof(GroundedMonsterChaseState), new GroundedMonsterChaseState(data.MovementHandler, data.GroundedMonsterAnimator, data.Target, data.Attack));
-            states.Add(typeof(GroundedMonsterLostTargetWaitState), new GroundedMonsterLostTargetWaitState(data.MovementHandler, data.GroundedMonsterAnimator, data.BehaviorData));
+            states.Add(typeof(GroundedMonsterLostTargetWaitState), new GroundedMonsterLostTargetWaitState(data.MovementHandler,
+                data.BehaviorData, enterWaitPose, exitWaitPose));
             states.Add(typeof(GroundedMonsterReturnState), new GroundedMonsterReturnState(data.Owner, data.MovementHandler,
                 data.GroundedMonsterAnimator, data.HomeX, data.BehaviorData.ArrivalDistance));
             states.Add(typeof(AttackState), new GroundedMonsterAttackState(data.GroundedMonsterAnimator, data.Attack));

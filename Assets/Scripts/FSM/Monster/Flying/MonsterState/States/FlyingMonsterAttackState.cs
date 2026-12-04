@@ -1,7 +1,7 @@
 namespace ProjectRE
 {
     /// <summary>선택한 비행 공격의 실행·이벤트 전달.</summary>
-    public class FlyingMonsterAttackState : AttackState
+    public class FlyingMonsterAttackState : AttackState, IMonsterAttackAnimationEnd
     {
         private readonly FlyingMonsterStateData _data;
         public FlyingMonsterAttackState(FlyingMonsterStateData data) : base(data.FlyingAnimator) => _data = data;

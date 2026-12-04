@@ -2,13 +2,13 @@
 
 Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 다음 작업을 정리한다. 작업 방법은 Guide를, 상세 변경·검증 이력은 [리팩토링 로그](Refactoring_Log/FSM_Refactoring_Source_Log.md)를 기준으로 한다.
 
-> 2026-12-04 Agent FSM 리팩토링 2단계의 구현·회귀 검증을 반영했다.
+> 2026-12-04 Agent FSM 리팩토링 2-1 일반 몬스터 공통 흐름의 구현·회귀 검증을 반영했다.
 
 ## 현재 상태
 
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
-| Agent FSM 리팩토링 | 진행 중 | Controller 실행 수명, 공격 SO 수명·Combat Editor 진입점, 지상·비행 공격 선택 공용화를 완료했다. 다음은 대상 Handler → 대기 State → 공격 종료 이벤트 공용화다. 이후 3단계 보스 실행과 전투 구성 분리를 진행한다. [다음 작업](Work/Agent_FSM_Refactoring_Plan.md#2-1-일반-몬스터-공통-흐름-정리) |
+| Agent FSM 리팩토링 | 진행 중 | Controller 실행 수명, 공격 SO·편집기 진입점, 일반 몬스터의 공격 선택·대상 감지·대기·공격 종료 전달을 공용화했다. 다음은 3단계 보스 실행과 전투 구성 분리다. [다음 작업](Work/Agent_FSM_Refactoring_Plan.md#3-보스-실행과-전투-구성-분리) |
 | Player | 구현 완료/검증 필요 | Grounded·Jump·Fall·Dash·Attack·Hit·Death 구성. 이동·공격·중단·복귀를 현재 에셋 기준으로 회귀 검증한다. |
 | 지상 Monster | 구현 완료/검증 필요 | 공용 판단 FSM과 Goblin·Skeleton Variant가 있음. 두 몬스터의 전체 행동·범위·밸런스를 확인한다. |
 | Flying Monster | 구현 완료/검증 필요 | Flying Eye의 행동 FSM과 세 공격을 구현하고 핵심 충돌·중단을 확인했다. 추가 경계 조건과 전체 Agent 회귀가 남았다. |

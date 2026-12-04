@@ -1,7 +1,7 @@
 namespace ProjectRE
 {
     /// <summary>선택 전략의 준비·실행 및 Animation Event 전달.</summary>
-    public class GroundedMonsterAttackState : AttackState
+    public class GroundedMonsterAttackState : AttackState, IMonsterAttackAnimationEnd
     {
         private readonly GroundedMonsterAttackHandler _handler;
         public GroundedMonsterAttackState(ICombatAnimation animator, GroundedMonsterAttackHandler handler) : base(animator) => _handler = handler;
