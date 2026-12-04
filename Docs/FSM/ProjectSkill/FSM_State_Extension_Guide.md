@@ -18,11 +18,11 @@
 
 | 확인 대상 | 경로 |
 | --- | --- |
-| 실행·전환·구독 수명 | `Agent/@Hub/AgentController.cs`, `Agent/StateControl/AgentStateBase.cs` |
+| 실행·전환·구독 수명 | `Agent/Controller/AgentController.cs`, `Agent/StateControl/AgentStateBase.cs` |
 | 공통 Factory·DI | `Agent/StateControl/AgentStateFactory.cs`(StateFactoryData 포함) |
-| 대상 Factory | `Player/PlayerState/PlayerStateFactory.cs` 또는 `Monster/Grounded/MonsterState/` |
+| 대상 Factory | `Player/StateControl/`, `Monster/Grounded/StateControl/`, `Monster/Flying/StateControl/`, `Boss/DemonSlime/StateControl/` |
 | 입력·Rule 계약 | `Agent/Input/IAgentInput.cs`, `Agent/StateControl/TransitionRules/ITransitionRule.cs` |
-| Animator·Event 계약 | `Agent/@Hub/AgentAnimator.cs`, `IAgentAnimator.cs`(같은 폴더), `Agent/Handler/AgentAnimationEventProxy.cs` |
+| Animator·Event 계약 | `Agent/Controller/AgentAnimator.cs`, `IAgentAnimator.cs`(같은 폴더), `Agent/Handler/AgentAnimationEventProxy.cs` |
 | 유사 행동·실제 연결 | 관련 공용/전용 State·Handler, 대상 Animator·AnimationDataSO·Prefab·Controller·Override·Clip |
 
 이름이 공용이어도 데이터·Detector 의존성까지 공용이라고 가정하지 않는다. 과거 계획·가상 클래스·삭제된 구조를 현재 구현으로 취급하지 않는다.
@@ -47,7 +47,7 @@ Exit: 이벤트 Rule Unsubscribe → OnExit
 ```
 
 - **AddTransition 순서가 우선순위다.** 허용한 출발 State에만 Rule을 붙이고, 기존 순서는 요구가 있을 때만 바꾼다.
-- 공격·피격 애니메이션 종료는 `AnimationEndTransition`을 사용한다. Factory는 고정 목적지 타입이나 종료 신호를 소비한 뒤 목적지를 결정할 함수를 전달한다.
+- Player의 공격 종료와 Agent의 피격 종료에는 `AnimationEndTransition`을 사용한다. Monster 공격은 전략 완료 결과에 따라 전이한다. Factory는 고정 목적지나 종료 후 목적지를 정하는 함수를 연결한다.
 - 이벤트 Rule 구독을 Controller의 ChangeState에서 다시 관리하지 않는다. State 자체 행동 이벤트는 OnEnter·OnExit에서 대칭으로 관리한다.
 - 지속적인 Detector·Handler 구독은 초기화·종료 수명에 맞춰 따로 해제한다.
 - 공통 Update가 Execute를 호출한다. Handler·Update·FixedUpdate에 같은 행동의 실행 루프를 중복 추가하지 않는다.
@@ -79,7 +79,7 @@ chase.AddTransition(new ConditionTransition(typeof(AttackState), data.Attack.Try
 
 ## 5. Animator·Animation Event 계약
 
-- Animator 인터페이스는 `Agent/@Hub/IAgentAnimator.cs`에 모은다. 기존 capability를 재사용하며 별도 IPlayerAnimator 파일을 만들지 않는다.
+- Animator 인터페이스는 `Agent/Controller/IAgentAnimator.cs`에 모은다. 기존 capability를 재사용하며 별도 IPlayerAnimator 파일을 만들지 않는다.
 - AgentAnimator의 공통 기능은 Hit·Death다. 전용 Animator가 필요한 parameter·API를 보유하고, Register·SetBool·SetFloat·SetInteger·Trigger·ResetTrigger는 공통 제네릭 함수를 재사용한다. State는 주입받은 capability API로 Animator 값을 변경한다.
 - parameter 이름·Bool/Float/Int/Trigger 타입·기본값을 AnimationDataSO와 실제 Animator에서 일치시킨다. 상태 Bool은 Enter에서 설정하고 Exit에서 해제한다.
 - Override는 Clip 교체만 한다. 새 State·parameter·분기는 기반 Controller에 추가한다. Transition 하나의 조건은 AND이며, OR는 별도 Transition으로 표현한다.
@@ -90,8 +90,9 @@ chase.AddTransition(new ConditionTransition(typeof(AttackState), data.Attack.Try
 | --- | --- |
 | 공격 타격 | `OnAnimationOnFrame(intParameter)` → 현재 AttackState 계열의 전략 타격 |
 | Player Attack·Hit 등 Event로 종료하는 행동 | `OnAnimationEnd()` → OnAnimationEnded → 해당 End Rule |
-| Monster Attack | `OnAnimationEnd()` → 전략 완료·간격 기록 → GroundedMonsterAttackEndTransition |
+| Monster Attack | `OnAnimationEnd()` → 현재 공격 State → 전략 완료·간격 기록 → 전용 종료 Rule |
 | Death 종료 | `OnAnimationEnd()` → OnDeathFinished |
+| 데몬 슬라임 경직·사망 종료 | `OnAnimationOnFrame(3)` / `OnAnimationOnFrame(4)` → 현재 State 검증 → 공용 종료 경로 |
 
 Override Clip의 Event는 자동 승계를 가정하지 말고 직접 확인한다. Has Exit Time·Duration·Interruption 때문에 End 전에 빠져나가거나, 중단된 Clip의 늦은 Event가 현재 행동에 영향을 주는지 검증한다. Handler 완료로 종료하는 행동에는 종료용 Event를 강제하지 않는다.
 

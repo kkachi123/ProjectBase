@@ -15,11 +15,12 @@
 
 | 확인 대상 | 경로 |
 | --- | --- |
-| 초기화·전환·수명 | `Agent/@Hub/AgentController.cs` |
+| 초기화·전환·수명 | `Agent/Controller/AgentController.cs` |
 | State·Factory·DI | `Agent/StateControl/AgentStateBase.cs`, `AgentStateFactory.cs`(같은 폴더) |
-| 입력·공격 시작 | `Agent/Input/IAgentInput.cs`, `Agent/@Hub/IAgentController.cs` |
-| Animator·Clip Event·피해 | `Agent/@Hub/AgentAnimator.cs`, `IAgentAnimator.cs`(같은 폴더), `Agent/Handler/AgentAnimationEventProxy.cs`, `AgentMeleeHitHandler2D.cs`(같은 폴더) |
-| 기본 Monster 재사용 사례 | `Monster/Grounded/@Hub/`, `MonsterState/`, `Attack/`, `Handler/`, `SOData/` |
+| 입력·공격 시작 | `Agent/Input/IAgentInput.cs`, `Agent/Controller/IAgentController.cs` |
+| Animator·Clip Event·피해 | `Agent/Controller/AgentAnimator.cs`, `IAgentAnimator.cs`(같은 폴더), `Agent/Handler/AgentAnimationEventProxy.cs`, `AgentMeleeHitHandler2D.cs`(같은 폴더) |
+| 기본 Monster 재사용 사례 | `Monster/Grounded/Controller/`, `StateControl/`, `Attack/`, `Handler/`, `SOData/` |
+| 보스 실행·전투 구성 | `Boss/Controller/`, `Boss/DemonSlime/Controller/`, `Boss/DemonSlime/StateControl/` |
 | 추가 행동이 있을 때 | `GroundedAgent/`, `Player/`의 해당 State·Factory·Handler |
 
 Agent 에셋은 `Assets/Prefabs/Agent/` 아래 `Player/`, `Monster/`, `Boss/`로 분류한다. 지상 에셋은 `Assets/Prefabs/Agent/Monster/Grounded/`의 `BasicMonster.prefab`, `Goblin/Goblin.prefab`, `Animations/BasicMonster_Anim.controller`를 확인한다. 지상 일반 Monster는 [현재 제작 가이드](FSM_Grounded_Monster_Creation_Guide.md)를 따른다. 과거 계획·가상 설계를 구현된 기능으로 취급하지 않는다.
@@ -33,7 +34,7 @@ Agent 에셋은 `Assets/Prefabs/Agent/` 아래 `Player/`, `Monster/`, `Boss/`로
 | 독립적인 새 행동·전이 필요 | State·Rule·Handler·Animator 기능을 필요한 만큼 추가 |
 | 초기화·시작·사망·실행 정책 자체가 다름 | Controller·FactoryData·Factory 확장 검토 |
 
-`AgentController`는 FSM 실행·Health·Animation Event를 관리하며 Input·Motor·근접 타격을 강제하지 않는다. `GroundedMonsterController : AgentController`는 지상 Motor·Handler·GroundDetector를 직접 구성하고, Player는 GroundedAgentController를 사용한다. 상속과 실행 도구 재사용은 구분한다. 비행·Boss·완전한 풀링은 별도 요구를 확인한다.
+`AgentController`는 FSM 실행·Health·Animation Event를 관리한다. `PlayerController`, `MonsterController`, `BossController`가 이를 상속한다. 지상·비행 Monster는 `MonsterController`의 Player 연결과 실행 수명을 공유하고 각각의 이동 도구와 Factory를 사용한다. Boss는 Prefab에 장착한 `BossCombatSetup`에서 State와 실행 의존성을 받는다.
 
 ### 기본 Monster 계약
 
@@ -55,7 +56,7 @@ Agent 에셋은 `Assets/Prefabs/Agent/` 아래 `Player/`, `Monster/`, `Boss/`로
 ## 4. 코드 제작 순서
 
 1. **필수 참조 확인**: StatData·MotorData·Proxy 등 공통 Awake에서 사용할 데이터를 먼저 확인한다. `RequireComponent`는 SO·Animator·직렬화 참조를 연결하지 않는다.
-2. **초기화**: 공통 Awake 후 자기 Component·Animator를 초기화한다. Player는 Input·공격 Handler를, Monster는 최초 Start에서 대상·전략·HomeX를 준비한 뒤 전용 FactoryData를 구성한다. Input·AttackStarter는 필요한 Player 경로에서만 주입한다.
+2. **초기화**: 공통 Awake 후 자기 Component·Animator를 초기화한다. Player는 Input·공격 Handler를, Monster는 최초 Start에서 대상·전략·HomeX를 준비한 뒤 전용 FactoryData를 구성한다. Boss는 `BossCombatSetup.Build()`에서 이동 부품·Animator·공격·Factory를 연결한다. Input·AttackStarter는 Player 경로에 주입한다.
 3. **Factory 구성**: `AddCommonStates → AddAgentStates → ConfigureTransitions`. 기본 공통 State는 Hit·Death다. State 추가·교체를 끝낸 뒤 최종 객체에 Rule을 등록한다. Type 키·전이 수명은 State 가이드를 따른다.
 4. **시작·실행 연결**: State 구성을 마친 뒤 base.Start가 전환 이벤트를 연결한다. 시작 State는 각 Controller에서 선택한다. Monster는 대상 갱신 후 base.Update를 한 번 호출한다. 직접 상속한 Controller는 FixedUpdate를 구현하고 필요한 접지 갱신을 보존한다.
 5. **종료 정책 연결**: 기본 `OnDeathFinished()`는 빈 함수다. 요구한 삭제·비활성화·유지 정책을 구현한다. `OnDestroy()`를 재정의하면 공통 State Exit를 먼저 수행한 뒤 공격 Handler.Dispose로 실행 SO 복제본을 제거한다. 풀링은 비활성화·재활성화 시 구독·Health·State·Animator·속도 초기화를 별도 설계한다.
@@ -81,6 +82,7 @@ Player: 입력 → AttackTransition → PlayerAttackHandler.TryStartAttack
 | 지상 완성 Variant | `Assets/Prefabs/Agent/Monster/Grounded/{AgentName}/{AgentName}.prefab` |
 | 지상 종별 Clip·Override·Stat·Motor·작업용 Sprite | `Assets/Prefabs/Agent/Monster/Grounded/{AgentName}/` 아래 `Animations/`, `ScriptableObjects/`, `Sprites/` |
 | 공중 Monster 에셋 | `Assets/Prefabs/Agent/Monster/Flying/{AgentName}/` 아래 종별 분류 |
+| 보스 전투 구성 예시 | `Assets/Prefabs/Agent/Boss/DemonSlime/DemonSlime.prefab`의 `BossController`, `DemonSlimeCombatSetup`, `BossEncounter`, `DemonSlimeAttackHandler` |
 
 - `BasicMonster.prefab`은 Stat·Motor 데이터가 비어 있는 템플릿이다. `Goblin.prefab`을 연결 사례로 삼고 Variant에 종별 참조를 채운다.
 - Root에는 Controller·Animator 어댑터·Motor·Rigidbody2D·Collider2D·Health·근접 타격·GroundDetector·PlayerDetector를 둔다. Monster에는 Input·BT를 추가하지 않는다. Visual에는 SpriteRenderer·실제 Unity Animator·Proxy를 둔다.
@@ -97,6 +99,7 @@ Player: 입력 → AttackTransition → PlayerAttackHandler.TryStartAttack
 | 공격 유효 타격 | `OnAnimationOnFrame(intParameter)` | 현재 AttackState 계열에서 전략 타격. Monster 준비 중은 무시 |
 | Attack·Hit 종료 | `OnAnimationEnd()` | Monster 공격은 전략 완료·간격 기록, Hit·Player 공격은 기존 종료 Event/Rule |
 | Death 종료 | `OnAnimationEnd()` | `OnDeathFinished()` |
+| 데몬 슬라임 경직·사망 종료 | `OnAnimationOnFrame(3)` / `OnAnimationOnFrame(4)` | 현재 State와 일치할 때 공용 종료 경로로 전달 |
 
 ## 6. 완료 확인과 보고
 

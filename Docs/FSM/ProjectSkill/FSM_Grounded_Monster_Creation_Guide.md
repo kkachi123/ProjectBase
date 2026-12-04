@@ -8,11 +8,11 @@
 - 종 이름, Sprite·Idle/Move/Attack/Hit/Death 모션, Stat·Motor·행동·공격 수치, 장착 전략, 검증 씬을 확인한다.
 - GroundedMonsterController·GroundedMonsterStateFactory·GroundedMonsterTargetHandler·MonsterAttackHandler와 GroundedMonsterAttackSO·파생 SO를 읽는다.
 - 연결 예시는 BasicMonster.prefab과 Goblin·Skeleton Variant. 변경 전후 구조·검증 이력은 [리팩토링 로그](../Refactoring_Log/FSM_Refactoring_Source_Log.md) 4.10~4.12절 참고.
-- 현재 기준으로 컴파일·연결 확인까지 완료됐으며 새 FSM의 실제 Play 회귀는 수동 확인 대상이다.
+- 스크립트는 `Assets/Scripts/FSM/Monster/Grounded/`의 `Controller/`, `StateControl/`, `Attack/`, `Handler/`, `SOData/`에서 확인한다. 공용 `PlayerDetector`는 `Monster/Detector/`에 있다.
 
 ## 2. 재사용 경계
 
-- MonsterController는 AgentController 직접 상속. GroundedMotor2D·GroundedMovementHandler2D·GroundDetector 재사용.
+- `GroundedMonsterController`는 `MonsterController`의 Player 연결과 실행 수명을 사용한다. 지상 이동은 `GroundedAgent`의 `GroundedMotor2D`·`GroundedMovementHandler2D`·`GroundDetector`를 재사용한다.
 - 공통 흐름이 같으면 Controller·State를 복제하지 않고 BasicMonster의 Variant로 제작.
 - State: PatrolWait·Patrol·Chase·LostTargetWait·Return·Attack·Hit·Death. 시작 PatrolWait.
 - Factory 순서: 공통 State → 전용 State → Death/Hit/행동 Rule. 실제 전이는 ITransitionRule만 결정.
@@ -30,7 +30,7 @@
 | GroundedMonsterRearMeleeAttackSO : GroundedMonsterMeleeAttackSO | 시작 방향 기준 배후 접근 후 상위 근접 공격 실행 |
 
 - 조건 충족 전략 중 동일 확률 선택. 선택과 실행은 TryPrepareAttack / BeginAttack으로 분리.
-- 수치만 다르면 같은 SO 클래스의 에셋을 생성한다. 새 실제 동작은 MonsterAttackSO를 상속하고 에셋을 장착한다. Handler의 enum·생성 분기를 수정하지 않는다.
+- 수치만 다르면 같은 SO 클래스의 에셋을 생성한다. 새 동작은 `Attack/AttackStrategy/`에 `GroundedMonsterAttackSO` 파생 클래스와 대응 에셋을 추가해 장착한다. Handler의 enum·생성 분기를 수정하지 않는다.
 - 공통 설정: AttackData Data·AttackDistance·AttackInterval. RearApproachTimeout은 배후 SO에만 둔다.
 - 계약: Initialize·Status·Begin·Execute(float)·OnAttackFrame(int)·OnAnimationEnd·End.
 - 전략은 State를 전환하지 않고 Preparing/Attacking/Completed/Failed/TargetLost 결과만 기록.
@@ -45,7 +45,7 @@
 
 1. 지상 공용 BasicMonster.prefab의 종별 Variant를 `Assets/Prefabs/Agent/Monster/Grounded/{종}/{종}.prefab`에 생성.
 2. 종별 Animations·ScriptableObjects·Sprites는 `Assets/Prefabs/Agent/Monster/Grounded/{종}/` 아래 배치.
-3. Stat·GroundedMotor·MonsterBehaviorDataSO와 장착 MonsterAttackSO를 할당한다. Basic 템플릿의 Stat·Motor·Behavior·공격 목록은 비어 있으므로 종별 Variant에서 채운다.
+3. Stat·GroundedMotor·MonsterBehaviorDataSO와 장착 `GroundedMonsterAttackSO`를 할당한다. Basic 템플릿의 Stat·Motor·Behavior·공격 목록은 비어 있으므로 종별 Variant에서 채운다.
 4. PlayerDetector의 반경·offset·obstacleMask와 Collider 설정. Root의 Detector는 하나만 유지.
 5. Visual의 실제 Animator·SpriteRenderer·Proxy 하나를 MonsterAnimator와 Controller에 연결.
 6. AnimatorOverride로 Idle·Move·Attack·Hit·Death Clip을 교체한다. 지상 공용 Animator와 파라미터 설정 MonsterAnimationData는 Monster/Grounded/Animations에 둔다. 공용 Animator의 AttackType 1·2는 각각 Monster_Attack·Monster_Attack2 슬롯에 대응한다. 장착한 공격의 AnimatorAttackType과 Override 슬롯을 일치시키고, 그 밖의 모션 분기는 기반 Animator를 확장한다.
@@ -53,14 +53,14 @@
 8. 공격 모션 시작 전에는 IsAttack을 켜지 않음. 준비 이동은 Grounded/MoveSpeed 사용.
 9. `GroundedMonsterAttackHandler` Inspector에서 Agent Combat Editor를 연다. 편집기는 장착 원본 SO를 에셋 이름으로 표시한다. 편집 대상은 원본 SO이며 타격·Gizmo·Scene Handle은 같은 범위 계산을 사용한다.
 
-공격 수치와 로직의 원본은 MonsterAttackSO다. 새 Monster에 StatData.attackDatas를 중복 연결하지 않는다. SO의 AttackDistance는 진입 거리이며 AttackData.size·offset은 실제 타격 범위다. Goblin은 일반·배후 공격 모두 모션값 1을 사용하고, Skeleton은 각각 1·2를 사용한다. 다른 몬스터의 초기값을 복사한 경우 실제 모션과 Collider·타격 범위를 Play에서 확인한다.
+공격 수치와 로직의 원본은 `GroundedMonsterAttackSO` 에셋이다. 새 Monster에 StatData.attackDatas를 중복 연결하지 않는다. SO의 AttackDistance는 진입 거리이며 AttackData.size·offset은 실제 타격 범위다. Goblin은 일반·배후 공격 모두 모션값 1을 사용하고, Skeleton은 각각 1·2를 사용한다. 다른 몬스터의 초기값을 복사한 경우 실제 모션과 Collider·타격 범위를 Play에서 확인한다.
 
 ## 5. 검증·완료 보고
 
 - Unity 컴파일·Missing Script·필수 참조·SO·목적지 Type 등록·Rule 순서·Event 확인.
-- 사용자에게 조작 상황과 기대 결과를 먼저 안내하고 Play 중 State·Animator·Console 관찰.
+- 검증 상황과 기대 결과를 안내한 뒤 Unity CLI `eval`과 가상 입력으로 State·Animator·Console을 확인한다.
 - 순찰·인식·거리·일반/배후 공격·상실 대기·복귀·재인식·피격·사망·반복 진입 확인.
 - Player 회귀와 이동·Preview·이벤트 구독 잔류 확인.
 - 같은 SO를 사용하는 두 개체의 상태·참조·타이머 독립과 개체 파괴 후 실행 SO 제거 확인.
-- 미저장 씬 자동 저장·재로드, 임시 Migration·Verification 스크립트, 자동 조작 금지.
-- 실제 확인한 것과 수동 확인 대기를 구분해서 보고. 커밋·PDF 재생성은 별도 요청 범위.
+- 미저장 씬을 보존하고, 검증 후 가상 입력·기기와 Play 중 임시 배치를 정리한다.
+- 실제 확인한 결과와 미검증 항목을 구분해서 보고한다. 커밋·PDF 재생성은 별도 요청 범위.

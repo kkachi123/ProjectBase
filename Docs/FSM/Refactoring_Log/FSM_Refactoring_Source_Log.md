@@ -623,6 +623,14 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 회복 중 경직, 약 0.12초 색상 복원, 공격 중 비활성화 시 State·범위 표시·체력 구독 정리, 재활성화 시 복제본 재사용과 파괴 시 해제를 확인했다. 무구분 종료 신호에서는 Hit 약 0.472초에 치명타를 받으면 사망 모션 전에 제거됐다. 구분 Cue를 복원하고 State를 검사한 뒤 0.416·0.456·0.472초의 치명타에서 모두 Death 약 2.18초 후 제거됐고, 정상 Hit 종료 신호는 한 번 전달됐다.
 - `Title → InGameChunk`의 임시 보스 배치에서 가상 키 입력으로 구역에 들어가 접근·공격하는 흐름과 입력 해제를 확인했다. Console 오류는 `InGame` 직접 실행에서 재현된 기존 `InGameUI.Awake()`·`PlayerController.OnDeathFinished()`의 Managers 참조 문제였다.
 
+### 4.33 FSM 폴더 정리와 통합 검증
+
+- Unity Editor API로 FSM 스크립트 62개를 이동해 `Controller`·`StateControl`·`Attack`과 감지·Handler·SO 경로를 정리했다. C# 스크립트·메타 127개의 내용과 GUID, Agent Prefab 10개와 InGame·InGameChunk 씬의 파일과 의존 에셋 326개가 이동 전후 일치했다.
+- 2026-12-04 Unity 컴파일 오류와 검사 대상 Prefab·씬의 Missing Script는 0건이었다. Preview Scene 검사 후 원래 씬의 편집 상태를 보존했다. 공용 Inspector가 연결됐고 Combat Editor의 Player 4, Goblin·Skeleton 각 2, Flying Eye 1, 데몬 슬라임 2개 항목을 확인했다.
+- `Title → InGameChunk`에서 Player Variant 등록과 가상 키 이동·점프·착지·벽 Dash를 검증했다. 지상 1→2→3타 및 종료 모션, 모션 타입 3 공중 공격, 피격 후 복귀와 사망 시 조작·공격 상태 및 구독 정리, Run 실패 처리를 확인했다.
+- `InGame`에서 Goblin·Skeleton과 Flying Eye의 순찰·시야 감지·추적·상실 대기·복귀·재인식·피격·사망을 검증했다. 지상 일반·배후 공격과 Goblin 재진입, Flying Eye 세 공격의 간격과 넉백을 확인했다. Flying Eye 투사체는 소유자의 Death 진입 후에도 이동했고 대상 충돌 시 피해 2, 벽 충돌 시 피해 0으로 소멸했다. 복제본 독립·재활성화 재사용·개체 파괴 후 해제도 확인했다.
+- 데몬 슬라임은 38 × 18 구역과 Y 오프셋 5, 전 공격 쿨타임 중 정지·재개, Cleave 피해 2와 Jump 착지 피해 3, 구역·벽 경계, 두 공격의 회복 진입 쿨타임 및 경직을 재검증했다. Hit 모션 약 0.472초에 치명타를 받으면 Death 모션 약 2.18초 후 제거됐다. Console 오류 3건은 `InGame` 직접 실행에서 알려진 `InGameUI.Awake()` 2건과 `PlayerController.OnDeathFinished()` 1건이었다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.

@@ -19,12 +19,12 @@
 | 확인 대상 | 파일 |
 | --- | --- |
 | 설정·전략 생성·선택 | `Player/Attack/PlayerAttackHandler.cs` |
-| 실행 계약·기존 전략 | `Player/SOData/PlayerAttackSO.cs`, `Player/Attack/AttackStrategy/PlayerGroundComboAttackSO.cs`, `PlayerAirAttackSO.cs`(같은 폴더) |
+| 실행 계약·기존 전략 | `Player/Attack/PlayerAttackSO.cs`, `Player/Attack/AttackStrategy/PlayerGroundComboAttackSO.cs`, `PlayerAirAttackSO.cs`(같은 폴더) |
 | 공격 설정 | 위 공격 SO의 `AttackData[]`. 데이터 전용 SO는 사용하지 않음 |
-| 초기화·State 연결 | `Player/@Hub/PlayerController.cs`, `Player/PlayerState/PlayerStateFactory.cs`, `Player/PlayerState/States/PlayerAttackState.cs` |
+| 초기화·State 연결 | `Player/Controller/PlayerController.cs`, `Player/StateControl/PlayerStateFactory.cs`, `Player/StateControl/States/PlayerAttackState.cs` |
 | 공용 State·전이 수명 | `Agent/StateControl/AgentStateBase.cs`, `Agent/StateControl/States/AttackState.cs`, `Agent/StateControl/TransitionRules/Attack/AttackTransition.cs`, `Agent/StateControl/TransitionRules/AnimationEndTransition.cs` |
-| Event·타격·Animator 계약 | `Agent/Handler/AgentAnimationEventProxy.cs`, `AgentMeleeHitHandler2D.cs`, `Agent/@Hub/IAgentAnimator.cs` |
-| Parameter 연결 | `Player/@Hub/PlayerAnimator.cs`, `Player/SOData/PlayerAnimationDataSO.cs` |
+| Event·타격·Animator 계약 | `Agent/Handler/AgentAnimationEventProxy.cs`, `AgentMeleeHitHandler2D.cs`, `Agent/Controller/IAgentAnimator.cs` |
+| Parameter 연결 | `Player/Controller/PlayerAnimator.cs`, `Player/SOData/PlayerAnimationDataSO.cs` |
 | 입력·선택 정책 | `Player/Input/PlayerInput.cs`, `PlayerInputCommands.inputactions`, `Player/Attack/PlayerAttackHandler.cs` |
 | 범위 편집 | `Assets/Editor/AgentCombat/`의 `AgentCombatEditor.cs`, `AgentAttackHandlerEditor.cs` |
 
@@ -39,7 +39,7 @@ Animator·Clip은 `Assets/Prefabs/Agent/Player/Animations/`의 `Hero_Anim.contro
 | 3. 선택 경로 연결 | 기존 역할은 SO 교체만 수행. 새 발동 조건·역할이 필요할 때만 TryStartAttack의 선택 정책 확장 |
 | 4. Animator 연결 | Attack 내부의 진입점·모션·콤보/종료 분기·공통 출구 연결 |
 | 5. Event·Prefab 연결 | 타격·종료 Event와 실제 Animator·Proxy·Handler·SO 참조 연결 |
-| 6. 검증 | 컴파일·설정 확인 후 사용자 조작으로 진입·타격·종료·중단 확인 |
+| 6. 검증 | 컴파일·설정 확인 후 CLI `eval`과 가상 입력으로 진입·타격·종료·중단 확인 |
 
 기존 공유 Clip의 Event를 바꾸면 다른 공격도 영향을 받는다. 기존 동작과 다른 Event가 필요하면 Player용 Clip을 분리하고 새 경로에만 연결한다. 공격에 불필요한 Transform·Collider 곡선이 포함되지 않았는지 확인한다.
 
@@ -54,7 +54,7 @@ Animator·Clip은 `Assets/Prefabs/Agent/Player/Animations/`의 `Hero_Anim.contro
 | AgentMeleeHitHandler2D | 전달받은 AttackData로 수평 사각형 피해·넉백 적용, 공용 범위 계산·Gizmo 표시 |
 | Animator | 모션 선택, 콤보 입력 수락·순서 및 종료 모션 분기 |
 
-전략은 `PlayerAttackSO : ScriptableObject`를 상속한다. 계약은 `Initialize(...)`, `StartData`, `Begin()`, `OnAttackFrame(int attackStep)`, `End()`다. `StartData`는 첫 단계의 AttackData다. 각 장착 원본을 Handler.Initialize에서 한 번 Instantiate하고 참조를 주입한다. SO Unity 생명주기 콜백에서 구독·공격을 시작하지 않는다.
+전략은 `AgentAttackSO` 기반의 `PlayerAttackSO`를 상속한다. 계약은 `Initialize(...)`, `StartData`, `Begin()`, `OnAttackFrame(int attackStep)`, `End()`다. `StartData`는 첫 단계의 AttackData다. 각 장착 원본을 Handler.Initialize에서 한 번 Instantiate하고 참조를 주입한다. SO Unity 생명주기 콜백에서 구독·공격을 시작하지 않는다.
 
 ```text
 PlayerInput.OnAttackRequested
@@ -198,7 +198,7 @@ Base Layer
 - [ ] 같은 원본을 사용하는 개체의 실행 참조가 독립적이고, 원본은 변경되지 않으며 파괴 후 실행 SO 복제본이 남지 않음.
 - [ ] Gizmo·Combat Editor·실제 타격 범위 및 Player 이동·Jump·Dash·Goblin 회귀 확인.
 
-Play 검증 전 사용자 조작과 기대 결과를 먼저 안내하고 State·Animator·Stamina·Console을 읽어 확인한다. 강제 입력·피해·상태 전환 코드는 만들지 않는다. 컴파일 성공과 실제 동작 확인을 구분해 보고한다.
+Play 검증 상황과 기대 결과를 안내한 뒤 Unity CLI `eval`과 Input System 가상 입력으로 State·Animator·Stamina·Console을 확인한다. 검증 후 입력을 해제하고 가상 기기를 제거한다. 컴파일 성공과 실제 동작 확인을 구분해 보고한다.
 
 완료 보고에는 역할·발동 입력, 지정 모션과 연결한 Animator 경로·모션값, SO·Event 정수/시점, 변경 파일, 검증 결과와 필요한 수동 설정만 남긴다. Editor 연결이 안 되면 미완료 연결 위치·조건·값을 구체적으로 안내하고 완료로 표시하지 않는다.
 
