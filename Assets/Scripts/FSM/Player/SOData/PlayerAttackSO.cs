@@ -5,7 +5,7 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>Player 공격 수치·실행 계약. 원본은 설정, 복제본은 개체별 실행에 사용.</summary>
-    public abstract class PlayerAttackSO : ScriptableObject, IAttackDataSource
+    public abstract class PlayerAttackSO : AgentAttackSO, IAttackDataSource
     {
         [Tooltip("지상 콤보는 Clip Event의 단계 1부터 배열 순서대로 읽습니다. 공중 공격은 첫 항목을 사용합니다.")]
         [SerializeField] private AttackData[] _attacks = Array.Empty<AttackData>();

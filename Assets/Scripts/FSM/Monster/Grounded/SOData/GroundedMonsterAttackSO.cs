@@ -5,7 +5,7 @@ namespace ProjectRE
     public enum GroundedMonsterAttackStatus { Preparing, Attacking, Completed, Failed, TargetLost }
 
     /// <summary>Monster 공격 설정·실행 계약. 진행 상태는 개체별 복제본에만 보관.</summary>
-    public abstract class GroundedMonsterAttackSO : ScriptableObject, IAttackDataSource
+    public abstract class GroundedMonsterAttackSO : AgentAttackSO, IAttackDataSource
     {
         public AttackData Data;
         [Tooltip("추적을 멈추고 이 공격을 선택할 수 있는 최대 수평 거리입니다.")]

@@ -2,7 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    public abstract class DemonSlimeAttackSO : ScriptableObject, IAttackDataSource
+    public abstract class DemonSlimeAttackSO : AgentAttackSO, IAttackDataSource
     {
         [Header("공격 발동과 회복")]
         [Tooltip("이 공격을 선택할 수 있는 최대 수평 거리입니다. 점프 착지 목표는 도약 시 별도로 정합니다.")]
