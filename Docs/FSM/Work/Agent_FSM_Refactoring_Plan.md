@@ -51,10 +51,10 @@ Player·일반 Monster·Boss의 실행 수명을 분리하고, 이동·타격·�
 
 ### 4. 에셋·폴더 정리와 통합 검증
 
-- [ ] 공용화가 끝난 타입과 파일명을 함께 변경한다. `Agent`에는 공용 실행·전투 코드, `GroundedAgent`·`FlyingAgent`에는 이동 부품, `Player`·`Monster`·`Boss`에는 개별 전투 구성을 둔다. 같은 역할의 하위 폴더명을 맞춘다.
-- [ ] 에셋 연결은 Unity Editor API로 이전하고 `.meta` GUID, 직렬화 설정, 장착 순서, Prefab·씬 Override와 Animator·Animation Event 참조를 대조한다. 미저장 씬을 보존한다.
-- [ ] Unity 컴파일·Missing Script·Console을 확인하고 앞 단계의 회귀 검증을 통합 수행한다.
-- [ ] 제작 가이드와 [FSM 진행 현황](../FSM_Progress.md)을 실제 구현에 맞춰 갱신하고 검증 결과를 [리팩토링 로그](../Refactoring_Log/FSM_Refactoring_Source_Log.md)에 남긴다.
+- [x] `Controller/`, `StateControl/`, `Attack/`과 감지·Handler·SO 경로를 실제 역할에 맞췄다. 스크립트 62개를 이동하고 기존 타입·GUID를 보존했다.
+- [x] Unity Editor API로 경로를 변경하고 Prefab 10개·씬 2개의 직렬화 내용과 의존 참조를 전후 대조했다. 씬 검사는 Preview Scene으로 수행했다.
+- [x] Unity 컴파일·Missing Script·Combat Editor를 확인하고 Player·일반 몬스터·데몬 슬라임의 Play 회귀를 검증했다.
+- [x] 제작 가이드와 [FSM 진행 현황](../FSM_Progress.md)에 실제 경로와 연결을 반영하고 [통합 검증 결과](../Refactoring_Log/FSM_Refactoring_Source_Log.md#433-fsm-폴더-정리와-통합-검증)를 기록했다.
 
 ### 5. 목표 구조 대조와 결과 정리
 
