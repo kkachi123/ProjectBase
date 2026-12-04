@@ -66,16 +66,6 @@ namespace ProjectRE
             else if (_currentState is FlyingRetreatState retreat) retreat.FixedExecute(Time.fixedDeltaTime);
         }
 
-        public override void OnAnimationEvent(AnimEventType type, int intParameter = 0)
-        {
-            if (type == AnimEventType.End && _currentState is FlyingMonsterAttackState attack)
-            {
-                attack.OnAnimationEnd();
-                return;
-            }
-            base.OnAnimationEvent(type, intParameter);
-        }
-
         protected override void OnDisable()
         {
             base.OnDisable();

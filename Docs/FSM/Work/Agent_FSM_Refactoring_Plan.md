@@ -34,11 +34,11 @@ Player·일반 Monster·Boss의 실행 수명을 분리하고, 이동·타격·�
 
 ### 2-1. 일반 몬스터 공통 흐름 정리
 
-- [ ] 지상·비행 대상 Handler의 Player 참조 연결·해제와 생존·활성·거리·시야 판정을 공유한다. 지상은 감지된 대상의 높이 조건과 `DeltaX`, 비행은 공격용 몸통 Collider를 제공한다.
-- [ ] 순찰 대기와 상실 대기의 이동 정지·타이머를 공유한다. 각 대기의 State 키, 무작위·고정 시간, 지상 Animator 진입·종료를 보존한다. 대기 State 정리 후 두 Factory에 남은 사망·피격 전이 등록 중복을 점검한다.
-- [ ] `MonsterController`에서 공격 종료 Animation Event를 현재 공격 State로 전달한다. 각 공격의 완료 판정, 간격 적용 시점, Hit·Death 이벤트 경로를 보존한다.
+- [x] 지상·비행 대상 Handler의 Player 참조 연결·해제와 생존·활성·거리·시야 판정을 공유한다. 지상은 감지된 대상의 높이 조건과 `DeltaX`, 비행은 공격용 몸통 Collider를 제공한다.
+- [x] 순찰 대기와 상실 대기의 이동 정지·타이머를 공유한다. 기존 State 키와 대기 시간, 지상 Animator 동작을 유지한다. 두 Factory에서 State별 사망·피격 규칙과 대기 전이 등록 순서를 확인했다.
+- [x] `MonsterController`에서 공격 종료 Animation Event를 현재 공격 State로 전달한다. 각 공격의 완료 판정, 간격 적용 시점, Hit·Death 이벤트 경로를 보존한다.
 
-**완료 기준** — Player 등록·해제와 재인식, 지상 높이 초과 시 감지·추적 결과, 순찰·상실 대기 중 재인식 우선순위, 지상 공격 재진입과 비행 후퇴 간격을 확인한다. Unity 컴파일과 Play 검증 결과를 로그에 기록한다.
+**검증** — Unity 컴파일, Prefab·Animator 참조, Player 연결과 감지 조건, 대기 전이 우선순위, 지상 공격 재진입과 비행 공격 간격을 확인했다. [검증 기록](../Refactoring_Log/FSM_Refactoring_Source_Log.md#431-일반-몬스터-대상대기공격-종료-공용화)
 
 ### 3. 보스 실행과 전투 구성 분리
 

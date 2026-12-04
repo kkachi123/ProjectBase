@@ -68,6 +68,17 @@ namespace ProjectRE
             _monsterTarget.BindPlayer(player.Health, player.GetComponent<Collider2D>());
         }
 
+        public override void OnAnimationEvent(AnimEventType type, int intParameter = 0)
+        {
+            if (type == AnimEventType.End && _currentState is IMonsterAttackAnimationEnd attackState)
+            {
+                attackState.OnAnimationEnd();
+                return;
+            }
+
+            base.OnAnimationEvent(type, intParameter);
+        }
+
         public override void OnDeathFinished() => Destroy(gameObject);
     }
 }
