@@ -24,7 +24,7 @@ namespace ProjectRE
         private bool _leftGround;
         private bool _wallBlocked;
 
-        protected override void OnBegin()
+        protected override void OnPrepare()
         {
             _terrainFilter = new ContactFilter2D { useLayerMask = true, layerMask = _terrainLayers };
             _elapsed = 0f;
@@ -33,13 +33,13 @@ namespace ProjectRE
             _wallBlocked = false;
         }
 
-        internal override void OnFrame(DemonSlimeAnimationCue cue)
+        internal override void OnFrame(int cue)
         {
-            if (cue != DemonSlimeAnimationCue.JumpLaunch || _launched || IsComplete)
+            if (cue != (int)DemonSlimeAnimationCue.JumpLaunch || _launched || IsComplete)
                 return;
 
             Rigidbody2D body = Context.Body.attachedRigidbody;
-            _goalX = Context.Encounter.ClampX(Context.Encounter.PlayerX);
+            _goalX = Context.Encounter.ClampX(Context.Encounter.PlayerPosition.x);
             float deltaX = _goalX - body.position.x;
             _direction = Mathf.Sign(deltaX == 0f ? Context.Owner.localScale.x : deltaX);
             _horizontalSpeed = Mathf.Abs(deltaX) / GetTravelTime(body);

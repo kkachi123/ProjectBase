@@ -42,12 +42,12 @@ Player·일반 Monster·Boss의 실행 수명을 분리하고, 이동·타격·�
 
 ### 3. 보스 실행과 전투 구성 분리
 
-- [ ] 공용 `BossController`가 Prefab에 연결된 전투 구성에서 State 목록과 시작 State를 받아 실행한다. `DemonSlimeStateFactory`는 기존 구역 진입·상실, 공격 후 회복, 회복 중 경직과 전이 우선순위를 구성한다. 일반 Monster와 Boss는 각각의 실행 수명을 사용한다.
-- [ ] `DemonSlimeEncounter`와 `DemonSlimeDamageFeedback`에서 구역 판정과 색상 연출을 각각 `BossEncounter`, `AgentDamageFlash`로 이전한다. 데몬 슬라임의 구역 크기·오프셋과 Visual의 피격 구독·색상 복원 설정을 보존한다.
-- [ ] `BossAttackHandler`와 `BossAttackSO`는 장착 공격 선택과 공통 실행 계약을 제공한다. 접지·거리 조건은 해당 공격 사용 규칙에서 판단하고, Animation Cue와 수평 정지·점프 착지·단발 타격은 데몬 슬라임 전략에 둔다. `BossAttackState`는 실행을 전달하고 `BossRecoveryState`는 시간·모션을 처리한다. 후속 패턴을 연결할 수 있도록 실제 착지, 회복 진입·이탈, 공격 중단의 호출 순서를 확인한다.
-- [ ] 경직·사망 Clip의 종료가 같은 시점에 기존 `OnAnimationEnd`를 한 번 호출할 수 있는지 확인한다. 해당 조건을 충족하면 공용 종료 경로를 사용한다. 타격·도약 Cue는 각 전략으로 전달한다.
+- [x] 공용 `BossController`가 Prefab에 장착한 `DemonSlimeCombatSetup`에서 State·시작 타입·실행 의존성을 받는다. 전투 규칙과 우선순위는 기존 `DemonSlimeStateFactory`에서 구성한다.
+- [x] `BossEncounter`와 `AgentDamageFlash`가 전투 구역과 색상 연출을 담당한다. 전투 구역 Override와 비활성화 시 구독 해제·색상 복원을 확인했다.
+- [x] `BossAttackHandler`와 `BossAttackSO`로 공격 선택과 실행 계약을 공유하고 `BossAttackState`와 `BossRecoveryState`를 연결했다. 데몬 슬라임의 접지·수평 거리 판정과 점프 착지·타격은 전용 코드에 둔다.
+- [x] Hit 종료 직전 치명타에서 무구분 종료 이벤트가 사망 모션을 일찍 끝내는 것을 확인했다. 기존 Hit·Death Cue를 복원하고, 전투 구성이 지정한 State와 일치할 때 공용 종료 경로로 전달한다.
 
-**완료 기준** — `InGame`의 38 × 18 구역, Cleave·Jump의 발동 거리 6·12와 쿨타임 1.5·3.5초, 전 공격 쿨타임 중 정지, 실제 착지 단발 피해, 회복 중 경직, 사망 후 제거와 거리 Gizmo를 기존 동작과 비교한다.
+**검증** — 컴파일, Prefab·InGame Override, Combat Editor, Cleave·Jump 타격과 쿨타임, 구역 경계, 회복·경직·사망과 공격 복제본 수명을 확인했다. [검증 기록](../Refactoring_Log/FSM_Refactoring_Source_Log.md#432-보스-실행과-전투-구성-분리)
 
 ### 4. 에셋·폴더 정리와 통합 검증
 
