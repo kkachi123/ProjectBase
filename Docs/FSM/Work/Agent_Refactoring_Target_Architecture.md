@@ -60,7 +60,7 @@ Player는 `AgentController`를 직접 상속하고 기존 `GroundedMotor2D`·`Gr
 | `DemonSlimeAttackState`·`DemonSlimeRecoveryState` | `BossAttackState`·`BossRecoveryState` | 공격 상태는 시작·물리 갱신·Event·종료를 Handler에 전달한다. 회복 상태는 전달받은 회복 시간과 모션을 처리한다. 경직 허용 여부와 회복 후 전이는 Factory가 연결한다. |
 | `DemonSlimeTransition<TState>`·`FlyingMonsterTransition` | `ConditionTransition` | 목적 State와 조건 평가를 공용으로 구현한다. 조건과 평가 순서는 각 Factory에 둔다. |
 
-`DemonSlimeStateFactory`는 회복 중 경직 허용, 대상 상실 시 전이, 경직 후 복귀를 연결하는 데몬 슬라임의 전투 구성으로 둔다. `DemonSlimeApproachState`는 접지·공격 준비 조건을 적용해 X축으로 접근한다. 같은 접근 규칙을 쓰는 두 번째 지상 보스가 있으면 이 State를 `GroundedBossApproachState`로 공유한다. `DemonSlimeAnimator`와 Animation Cue, Cleave·JumpAttack SO에는 데몬 슬라임의 모션과 패턴 규칙을 둔다. [분리 전 구조](Demon_Slime_Refactoring/Demon_Slime_Pre_Refactoring_Architecture.md) · [현재 책임 분리](Demon_Slime_Refactoring/Demon_Slime_Refactoring_Architecture.md)
+`DemonSlimeStateFactory`는 회복 중 경직 허용, 대상 상실 시 전이, 경직 후 복귀를 연결하는 데몬 슬라임의 전투 구성으로 둔다. `DemonSlimeApproachState`는 접지·공격 준비 조건을 적용해 X축으로 접근한다. 같은 접근 규칙을 쓰는 두 번째 지상 보스가 있으면 이 State를 `GroundedBossApproachState`로 공유한다. `DemonSlimeAnimator`와 Animation Cue, Cleave·JumpAttack SO에는 데몬 슬라임의 모션과 패턴 규칙을 둔다. [분리 전 구조](../Demon_Slime_Refactoring/Demon_Slime_Pre_Refactoring_Architecture.md) · [현재 책임 분리](../Demon_Slime_Refactoring/Demon_Slime_Refactoring_Architecture.md)
 
 ### SOLID·OCP·DRY 적용 기준
 
@@ -97,4 +97,4 @@ Player는 `AgentController`를 직접 상속하고 기존 `GroundedMotor2D`·`Gr
 - 피격·사망·비활성화에서 State가 한 번 종료되고, 입력·이벤트 구독과 이동이 정리되는지 확인한다. 오브젝트 제거 시 해당 개체의 공격 SO 복제본이 해제되는지 확인한다.
 - 기존 흐름의 새 종은 Variant만으로 구성하고, 새 공격이나 페이즈는 해당 확장 지점에 연결한다. 공용 Controller의 변경 없이 두 경우가 성립하는지 확인한다.
 
-[FSM 진행 현황](FSM_Progress.md) · [Agent 제작 가이드](ProjectSkill/FSM_Agent_Creation_Guide.md) · [리팩토링 로그](Refactoring_Log/FSM_Refactoring_Source_Log.md)
+[FSM 진행 현황](../FSM_Progress.md) · [Agent 제작 가이드](../ProjectSkill/FSM_Agent_Creation_Guide.md) · [리팩토링 로그](../Refactoring_Log/FSM_Refactoring_Source_Log.md)

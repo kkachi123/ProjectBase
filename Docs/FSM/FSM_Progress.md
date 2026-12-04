@@ -8,11 +8,12 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
-| Agent FSM 리팩토링 | 진행 중 | 1단계 Controller 상속과 실행 수명 정리를 완료했다. 다음 단계는 공격 SO 수명과 Combat Editor 진입점 공용화다. [전체 계획](Agent_FSM_Refactoring_Plan.md) |
+| Agent FSM 리팩토링 | 진행 중 | 1단계 Controller 상속과 실행 수명 정리를 완료했다. 다음 단계는 공격 SO 수명과 Combat Editor 진입점 공용화다. [전체 계획](Work/Agent_FSM_Refactoring_Plan.md) |
 | Player | 구현 완료/검증 필요 | Grounded·Jump·Fall·Dash·Attack·Hit·Death 구성. 이동·공격·중단·복귀를 현재 에셋 기준으로 회귀 검증한다. |
 | 지상 Monster | 구현 완료/검증 필요 | 공용 판단 FSM과 Goblin·Skeleton Variant가 있음. 두 몬스터의 전체 행동·범위·밸런스를 확인한다. |
 | Flying Monster | 구현 완료/검증 필요 | Flying Eye의 행동 FSM과 세 공격을 구현하고 핵심 충돌·중단을 확인했다. 추가 경계 조건과 전체 Agent 회귀가 남았다. |
 | Boss 1종 | 완료 | InGame에서 데몬 슬라임의 거리별 공격, 회복 중 경직, 사망 및 공격 정리를 검증했다. |
+| 데몬 슬라임 전투 확장 | 보류 | 1단계 쿨타임·접근·거리 Gizmo를 완료했다. Agent 리팩토링을 마치고 계획을 갱신한 뒤 2단계 Player 피격 무적부터 이어간다. [확장 계획](Work/Demon_Slime_Combat_Expansion_Plan.md) |
 | 통합 마무리 | 미시작 | 공용 코드 영향, Agent 간 회귀와 문서·설정 연결을 확인한다. |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분하며, 필요한 검증이 남아 있으면 완료로 표시하지 않는다.
@@ -114,3 +115,5 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 - [FSM 리팩토링 로그와 공격 SO 전환 이력](Refactoring_Log/FSM_Refactoring_Source_Log.md) · [Boss FSM 조사 기록](Hollow_Knight_Boss_Research/Research_Notes.md)
 
 각 작업을 마치면 이 문서의 상태·체크리스트·다음 작업을 갱신한다. 상세 변경과 관찰 근거는 로그에 남기고, 반복 작업 절차가 바뀌면 해당 Guide를 갱신한다. 확인하지 않은 결과는 미검증으로 유지한다.
+
+진행 중인 FSM 계획과 검증에 필요한 목표 구조는 [Work](Work/)에 모은다. 구현과 검증을 마치면 [Result](Work/Result/)에 작업 의도, 작업 전·후 구조, 개선점, 검증 근거를 한 문서로 정리한다. 진행 현황의 링크를 결과 문서로 교체하고, 해당 계획서와 검증용 목표 구조를 작업 완료 처리의 일부로 삭제한다.
