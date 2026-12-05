@@ -1,5 +1,6 @@
 ﻿namespace ProjectRE
 {
+/// <summary>낙하 자세와 공중 수평 이동을 처리한다. 착지와 공중 행동 전이는 Factory가 연결한다.</summary>
 public class FallState : AgentStateBase
 {
     private readonly IGroundedAnimation _groundedAnimation;

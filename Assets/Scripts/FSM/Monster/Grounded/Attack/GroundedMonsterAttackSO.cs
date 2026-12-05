@@ -2,6 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
+    /// <summary>지상 공격 종료 전이가 읽는 실행 상태. 배후 준비 실패와 대상 상실을 구분한다.</summary>
     public enum GroundedMonsterAttackStatus { Preparing, Attacking, Completed, Failed, TargetLost }
 
     /// <summary>Monster 공격 설정·실행 계약. 진행 상태는 개체별 복제본에만 보관.</summary>

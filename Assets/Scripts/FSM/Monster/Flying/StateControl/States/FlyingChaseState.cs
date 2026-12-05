@@ -2,6 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
+    /// <summary>Player 방향으로 비행하며 장착 공격의 최단 사거리를 접근 목표로 삼는다.</summary>
     public class FlyingChaseState : AgentStateBase
     {
         private readonly FlyingMonsterStateData _data;

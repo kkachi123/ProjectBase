@@ -22,7 +22,7 @@
         public PlayerAttackHandler AttackHandler { get; set; }
     }
 
-    /// <summary>공통 Hit·Death 기반 Player 행동 State 및 전이 순서 구성.</summary>
+    /// <summary>Player 전용 State를 생성하고 입력 이벤트·접지·모션 종료에 따른 전이를 구성한다.</summary>
     public class PlayerStateFactory : AgentStateFactory<PlayerStateFactoryData>
     {
         protected override void AddAgentStates(PlayerStateFactoryData data, Dictionary<Type, AgentStateBase> states)
@@ -36,6 +36,7 @@
 
         protected override void ConfigureTransitions(PlayerStateFactoryData data, Dictionary<Type, AgentStateBase> states)
         {
+            // 각 State에서는 먼저 등록한 규칙부터 평가한다. 지상에서는 피격을 행동 입력보다 우선한다.
             var grounded = states[typeof(GroundedState)];
             grounded.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
             grounded.AddTransition(new DashTransition(data.DashInput, data.DashHandler));
@@ -60,6 +61,7 @@
 
             var attack = states[typeof(AttackState)];
             attack.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
+            // 공격 시작 위치와 상관없이 종료 신호를 소비하는 순간의 접지 상태로 복귀한다.
             attack.AddTransition(new AnimationEndTransition(data.AnimationEventSource,
                 () => data.GroundDetector.IsGrounded ? typeof(GroundedState) : typeof(FallState)));
 

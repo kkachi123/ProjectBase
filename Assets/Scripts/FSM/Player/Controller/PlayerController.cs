@@ -7,7 +7,7 @@
     [RequireComponent(typeof(AgentDashHandler2D), typeof(WallDetector))]
     [RequireComponent(typeof(GroundDetector), typeof(GroundedMotor2D))]
     /// <summary>
-    /// Player 전용 컴포넌트·공격 Handler·FSM 초기화.
+    /// 지상 이동·Player 입력·공격 Handler를 연결한다. 행동 전이는 PlayerStateFactory에서 구성한다.
     /// </summary>
     [RequireComponent(typeof(PlayerAttackHandler))]
     public class PlayerController : AgentController
@@ -69,6 +69,7 @@
 
         protected override void Start()
         {
+            // 전환 콜백을 연결하고 첫 지상 상태에 진입한 뒤 스폰 준비 상태를 공개한다.
             base.Start();
             ChangeState(typeof(GroundedState));
             IsReady = _currentState is GroundedState;

@@ -20,6 +20,8 @@ namespace ProjectRE
             GroundedMonsterAttackStatus status = _attack.Status;
             if (status == GroundedMonsterAttackStatus.Preparing || status == GroundedMonsterAttackStatus.Attacking)
                 return false;
+
+            // 배후 접근 중 상실이면 재인식을 기다린다. 일반 타격 종료 후 상실이면 아래에서 바로 복귀한다.
             if (status == GroundedMonsterAttackStatus.TargetLost && !_target.HasValidTarget)
             {
                 NextStateType = typeof(GroundedMonsterLostTargetWaitState);

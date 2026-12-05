@@ -1,5 +1,6 @@
 ﻿namespace ProjectRE
 {
+/// <summary>진입할 때 한 번 도약하고 상승 중 이동을 처리한다. 정점 이후 낙하 전이는 Factory가 판단한다.</summary>
 public class JumpState : AgentStateBase
 {
     private readonly IGroundedAnimation _groundedAnimation;

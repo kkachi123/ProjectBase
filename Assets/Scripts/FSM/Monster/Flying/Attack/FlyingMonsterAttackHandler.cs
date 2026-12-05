@@ -29,9 +29,11 @@ namespace ProjectRE
         private readonly HashSet<FlyingMonsterAttackSO> _retreatAttacks = new();
         private FlyingMonsterAttackContext _context;
         private FlyingMonsterTargetHandler _target;
+        // 후퇴 중에는 ActiveAttack이 정리된 상태이므로 직전 공격의 간격을 따로 보관한다.
         private float _completedInterval;
         public bool Completed => ActiveAttack.Completed;
         public bool RetreatAfterAttack => _retreatAttacks.Contains(ActiveAttack);
+        /// <summary>공격을 대기하는 Chase가 접근할 장착 공격의 최단 사거리.</summary>
         public float ClosestAttackDistance { get; private set; }
 
         // 장착된 공격 원본 조회.
@@ -68,6 +70,7 @@ namespace ProjectRE
 
         protected override float GetAttackDistance(FlyingMonsterAttackSO attack) => attack.AttackDistance;
 
+        /// <summary>예약을 실행으로 옮기고 시작 시점의 대상 Collider와 XY 방향을 전략에 넘긴다.</summary>
         public void BeginAttack()
         {
             ActivatePreparedAttack();

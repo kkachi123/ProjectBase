@@ -4,6 +4,7 @@ namespace ProjectRE
     using UniRx;
     using UnityEngine;
 
+    /// <summary>부모 Agent의 비치명 체력 감소를 감지해 Visual 색상만 잠깐 바꾼다.</summary>
     [RequireComponent(typeof(SpriteRenderer))]
     public sealed class AgentDamageFlash : MonoBehaviour
     {
@@ -44,6 +45,7 @@ namespace ProjectRE
         {
             _subscription.Dispose();
             _subscription = null;
+            // 연출 중 비활성화되어도 다음 활성화에서 원래 색으로 시작한다.
             ResetColor();
         }
 

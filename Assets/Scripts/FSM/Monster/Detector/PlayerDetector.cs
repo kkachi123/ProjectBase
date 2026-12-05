@@ -2,6 +2,7 @@
 {
     using UnityEngine;
 
+    /// <summary>지상·비행 몬스터가 공유하는 Player 감지 반경과 장애물 시야 검사.</summary>
     public class PlayerDetector : MonoBehaviour
     {
         [Header("플레이어 감지")]

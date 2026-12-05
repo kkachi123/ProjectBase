@@ -2,6 +2,7 @@
 {
 using System;
 
+/// <summary>활성 State의 점프 요청을 한 번 소비하며 평가 시점의 접지를 확인한다.</summary>
 public class JumpTransition : IEventTransitionRule
 {
     public Type NextStateType => typeof(JumpState);

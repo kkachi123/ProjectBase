@@ -2,6 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
+    /// <summary>진입할 때 최초 복귀 지점 주변에서 XY 순찰 목적지를 하나 고른다.</summary>
     public class FlyingPatrolState : AgentStateBase
     {
         private readonly FlyingMonsterStateData _data;

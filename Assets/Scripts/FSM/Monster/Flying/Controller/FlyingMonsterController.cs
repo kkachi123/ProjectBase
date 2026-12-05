@@ -2,7 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    /// <summary>비행 Monster 대상 갱신과 FSM 초기화.</summary>
+    /// <summary>비행 부품과 전용 FSM을 초기화하고 공격·후퇴의 물리 갱신과 넉백 적용 순서를 관리한다.</summary>
     [RequireComponent(typeof(FlyingMonsterAnimator), typeof(PlayerDetector), typeof(FlyingMonsterImpactHandler))]
     [RequireComponent(typeof(FlyingMonsterAttackHandler))]
     [RequireComponent(typeof(FlyingMotor2D))]
@@ -50,7 +50,7 @@ namespace ProjectRE
             StartMonster(_target, _movementHandler, typeof(FlyingPatrolWaitState), typeof(FlyingChaseState));
         }
 
-        // 전이·이동 정리 후 대기 중인 넉백 적용.
+        // 먼저 이전 State를 종료한다. 이후 넉백을 적용해야 이동 정지가 넉백 속도를 덮어쓰지 않는다.
         protected override void Update()
         {
             base.Update();
@@ -61,6 +61,7 @@ namespace ProjectRE
         // 공격·후퇴 상태의 고정 물리 갱신.
         protected override void FixedUpdate()
         {
+            // 피격 전이 대기 중에는 기존 공격이나 후퇴의 이동을 건너뛴다.
             if (Health.IsDead.Value || _impact.HasPending) return;
             if (_currentState is FlyingMonsterAttackState attack) attack.FixedExecute(Time.fixedDeltaTime);
             else if (_currentState is FlyingRetreatState retreat) retreat.FixedExecute(Time.fixedDeltaTime);

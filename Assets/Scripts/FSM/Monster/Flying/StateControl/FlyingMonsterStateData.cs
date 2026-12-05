@@ -2,7 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    /// <summary>개체별 비행 행동 참조와 공격 간격.</summary>
+    /// <summary>비행 State가 사용하는 개체별 복귀 지점, 행동 설정과 Handler 참조.</summary>
     public class FlyingMonsterStateData : FlyingStateFactoryData
     {
         public Transform Owner { get; set; }

@@ -14,6 +14,7 @@ namespace ProjectRE
 
         /// <summary>공격 단계별 데이터 조회.</summary>
         public IReadOnlyList<AttackData> Attacks => _attacks;
+        /// <summary>State 진입 비용에 쓰는 첫 공격 단계. 후속 콤보 타격은 해당 단계의 데이터를 읽는다.</summary>
         public AttackData StartData => _attacks[0];
 
         /// <summary>복제본에 실행 의존성 주입. 사용하는 참조만 구현별 보관.</summary>

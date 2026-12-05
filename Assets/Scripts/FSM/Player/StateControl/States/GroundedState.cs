@@ -2,6 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
+    /// <summary>지상 이동 입력과 이동 자세를 갱신한다. 점프·Dash·낙하 전이는 Factory가 연결한다.</summary>
     public class GroundedState : AgentStateBase
     {
         private readonly IGroundedAnimation _animator;
