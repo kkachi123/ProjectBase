@@ -631,6 +631,13 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - `InGame`에서 Goblin·Skeleton과 Flying Eye의 순찰·시야 감지·추적·상실 대기·복귀·재인식·피격·사망을 검증했다. 지상 일반·배후 공격과 Goblin 재진입, Flying Eye 세 공격의 간격과 넉백을 확인했다. Flying Eye 투사체는 소유자의 Death 진입 후에도 이동했고 대상 충돌 시 피해 2, 벽 충돌 시 피해 0으로 소멸했다. 복제본 독립·재활성화 재사용·개체 파괴 후 해제도 확인했다.
 - 데몬 슬라임은 38 × 18 구역과 Y 오프셋 5, 전 공격 쿨타임 중 정지·재개, Cleave 피해 2와 Jump 착지 피해 3, 구역·벽 경계, 두 공격의 회복 진입 쿨타임 및 경직을 재검증했다. Hit 모션 약 0.472초에 치명타를 받으면 Death 모션 약 2.18초 후 제거됐다. Console 오류 3건은 `InGame` 직접 실행에서 알려진 `InGameUI.Awake()` 2건과 `PlayerController.OnDeathFinished()` 1건이었다.
 
+### 4.34 Agent FSM 목표 구조 대조와 확장 검증
+
+- 2026-12-05 Controller 상속·의존성, State 종료와 공격 복제본 수명, 보스 전투 구성·팩토리, Combat Editor 연결을 실제 코드·Prefab과 대조했다. Unity 컴파일과 Prefab 10개·씬 2개의 Missing Script를 확인했다. 오류와 누락은 0건이었다. Combat Editor 목록은 Player 4, Goblin·Skeleton 각 2, Flying Eye 1, 데몬 슬라임 2개였다.
+- 임시 Skeleton Variant에서 가상 키 이동·입력 해제와 대기 → 추적 → 공격 → 복귀, Variant SO의 피해 4를 확인했다. 메모리에서 장착한 새 지상 공격 전략은 실제 Cue에서 피해 3을 한 번 적용했다. 각 실행 복제본은 개체 제거 후 해제됐다.
+- 데몬 슬라임의 Factory가 만든 상태 목록과 접근 전이 규칙에 체력 조건 페이즈를 Play 중 추가했다. 한 번 진입·종료한 뒤 기존 공격과 회복으로 이어졌고, 별도 장착한 임시 Cleave SO가 피해 1을 적용했다. 사망 모션 종료 후 보스와 복제본이 제거됐다.
+- 검증용 에셋·가상 입력을 정리했다. `InGame` 직접 실행의 기존 Managers 참조 오류가 재현됐다. 전후 구조와 확장 검증 결과를 보존하고, 다음 작업인 데몬 슬라임 전투 확장 계획에 전략 Cue와 회복 동작 연결 지점을 반영했다. [리팩토링 결과](../Work/Result/Agent_FSM_Refactoring_Result.md)
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.
