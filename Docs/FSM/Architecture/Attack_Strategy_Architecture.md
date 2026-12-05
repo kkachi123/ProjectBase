@@ -24,6 +24,28 @@ classDiagram
 ## 구현 내용
 
 ```mermaid
+---
+config:
+    layout: grid
+    class:
+        hideEmptyMembersBox: true
+    grid:
+        columnGap: 76
+        rowGap: 56
+        placements:
+            MonoBehaviour: { row: 1, column: 2 }
+            AgentAttackHandler: { row: 2, column: 2 }
+            AgentAttackSO: { row: 2, column: 4 }
+            AttackData: { row: 2, column: 5 }
+            PlayerAttackHandler: { row: 3, column: 3 }
+            PlayerAttackSO: { row: 3, column: 4 }
+            EnemyAttackHandler: { row: 4, column: 2 }
+            EnemyAttackSO: { row: 4, column: 5 }
+            BossAttackHandler: { row: 5, column: 1 }
+            GroundedMonsterAttackHandler: { row: 5, column: 2 }
+            FlyingMonsterAttackHandler: { row: 5, column: 3 }
+            DemonSlimeAttackHandler: { row: 6, column: 1 }
+---
 classDiagram
     direction TB
     MonoBehaviour <|-- AgentAttackHandler
@@ -33,7 +55,7 @@ classDiagram
     EnemyAttackHandler <|-- GroundedMonsterAttackHandler
     EnemyAttackHandler <|-- FlyingMonsterAttackHandler
     BossAttackHandler <|-- DemonSlimeAttackHandler
-    AgentAttackHandler --> AgentAttackSO : 개체별 복제와 해제
+    AgentAttackHandler --> AgentAttackSO : 복제·해제
     PlayerAttackHandler --> PlayerAttackSO : 역할 선택과 실행
     AgentAttackSO <|-- PlayerAttackSO
     AgentAttackSO <|-- EnemyAttackSO
@@ -46,11 +68,7 @@ classDiagram
 - **타격 수치와 시작 비용** — `AgentAttackSO`의 `AttackData`에 순서대로 `AttackHitData`를 보관한다. 한 항목에 피해량·오프셋·크기가 들어간다. 지상 콤보는 Animation Event 단계에 해당하는 항목을 읽고, 기존 단일 공격은 첫 항목을 읽는다. Player의 공격 시작 비용은 `PlayerAttackSO.UsedStamina`로 설정한다.
 - **공격 간격과 회복** — 일반 몬스터는 개체 내 장착 공격의 재사용 시각을 공유하고, 보스는 장착 항목마다 시각을 관리한다. `BossAttackHandler`는 직전 완료 공격을 회복 State에 전달해 회복 모션·시간·쿨타임을 적용한다.
 
-### 후속 공격 리팩토링 전후
-
-직전 버전 `d1ff759e`에는 SO 수명 공용화까지 적용돼 있었다. 후속 변경은 공격 실행과 타격 데이터에 집중했다.
-
-| 항목 | 변경 전 | 변경 후 |
+| 항목 | 변경 전 (`d1ff759e`) | 현재 구현 |
 | --- | --- | --- |
 | 공격 실행 | `MonsterAttackHandler<TAttack>`와 `BossAttackHandler`가 후보 선택·예약을 각각 구현했다. 갱신과 Animation Event도 각 Handler가 전략에 전달했다. | `EnemyAttackHandler<TAttack>`에 선택·예약·실행 전달·종료를 모았다. 공격 시작에 필요한 방향, 공격 간격, 보스 회복은 각 Handler가 처리한다. |
 | 타격 데이터 | Player는 SO에서 단계별 배열을, 지상·비행 몬스터와 데몬 슬라임은 각 SO의 단일 값을 읽었다. `usedStamina`는 공통 타격 값에 포함됐다. | `AgentAttackSO`가 공통 타격 배열을 저장한다. 실행 전략은 필요한 항목 하나를 읽고, `PlayerAttackSO.UsedStamina`는 공격 진입 비용을 따로 보관한다. |

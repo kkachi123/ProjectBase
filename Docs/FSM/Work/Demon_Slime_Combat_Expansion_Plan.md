@@ -4,7 +4,14 @@
 
 ## 목표
 
-`InGame`에 설정된 2-Chunk 전투 구역(38 × 18)에서 Cleave·JumpAttack·BigAttack·Howling을 거리와 공격별 쿨타임에 따라 실행한다. 기존 Attack·Recovery·Hit·Death 흐름을 사용하고, 보스는 회복 중 피해를 받았을 때 경직된다.
+`InGame`의 2-Chunk 전투 구역(38 × 18)에서 Cleave·JumpAttack·BigAttack·Howling을 거리와 공격별 쿨타임에 따라 실행한다. 기존 Attack·Recovery·Hit·Death 흐름과 회복 중 경직을 유지하고, 다른 지상 보스도 Cleave와 JumpAttack을 장착할 수 있도록 공격 구성을 공용화한다.
+
+## 기본 이동과 공격 구성
+
+- `BossController`는 FSM 실행을 맡는다. 평소 걷기·지상 접근과 공중 이동·접근은 각 보스의 `BossCombatSetup`이 연결한 Motor와 State에서 구분한다. 데몬 슬라임은 기존 지상 이동을 사용한다.
+- 공격 장착은 `BossAttackSO`를 기준으로 구성한다. 지상·비행 보스에서 함께 쓸 수 있는 전략에는 필요한 부품만 주입한다. `JumpAttack`처럼 실제 착지를 확인하는 전략은 지상 Motor·접지 센서·몸통 Collider를 사용하는 보스에 장착한다.
+- 패턴 중 특정 좌표를 유지하거나 일시적으로 공중에 머무는 동작은 해당 전략이 담당한다. 공격이 끝나거나 중단되면 패턴이 바꾼 이동·중력 설정을 복원한다.
+- 탄환·레이저·낙하물 패턴은 보스 본체의 발사점 또는 전투 구역의 발사 지점을 사용한다. 전략은 예고·발사·중단 시점을, 생성된 공격 오브젝트는 이동·판정·소멸을 담당한다.
 
 ## 진행 방식
 
@@ -29,16 +36,24 @@
 
 **검증** — 같은 프레임에 두 타격이 겹치면 첫 타격의 피해와 넉백만 적용된다. 무적이 끝난 뒤에는 다음 타격이 정상 적용된다.
 
-### 3. BigAttack·Howling 추가
+### 3. 보스 공격 장착과 기존 전략 공용화
 
-- [ ] BigAttack·Howling을 `DemonSlimeAttackSO` 전략으로 구현하고 `DemonSlimeAttackHandler`의 장착 목록과 Animator의 `Attack` 서브 상태 머신에 연결한다. 타격·활성 구간·완료 Cue는 `OnAnimationOnFrame(int)`으로 받아 각 전략에서 처리한다. 타격과 실행 완료를 별도 시점에 처리하고, 완료 후 기존 `BossRecoveryState`에 진입한다.
+- [ ] `DemonSlimeAttackHandler`의 장착 목록을 공용 보스 Handler로 옮겨 `BossAttackSO`와 `AnimatorAttackType`을 받는다. `BossCombatSetup`에서 공격 실행 부품을 주입하고 기존 공격 SO 복제·예약·실행·회복 진입 쿨타임을 재사용한다.
+- [ ] Cleave는 방향 정렬·수평 정지·지정 Cue의 사각형 타격을 수행하는 공용 근접 전략으로 옮긴다. JumpAttack은 목표 X 고정, 전투 구역 경계, 벽 검사, 실제 착지 타격을 수행하는 지상 보스 전략으로 옮긴다. `SetJumpAirborne` 연결과 정상·중단 시 복원은 JumpAttack에서 처리한다.
+- [ ] 기존 SO 참조·장착 순서·Animator 타입과 타격·도약 Cue `1`·`2`를 보존한다. 경직·사망 종료 Cue는 각 보스의 `CombatSetup`에서 해석한다. 발동 거리 Gizmo와 Combat Editor의 피해량·오프셋·크기 편집 연결을 확인한다.
+
+**검증** — 데몬 슬라임의 두 공격이 기존 타이밍에 한 번 타격하고, JumpAttack은 실제 착지에서만 피해를 준다. 회복 시간·쿨타임·경직과 중단 정리가 유지된다. 별도의 지상 보스 테스트 구성에 같은 전략을 장착해 자신의 Motor·Animator·타격 설정으로 실행되는지 확인한다.
+
+### 4. BigAttack·Howling 추가
+
+- [ ] BigAttack·Howling을 `BossAttackSO` 전략으로 구현하고, 공용 장착 Handler와 데몬 슬라임 Animator의 `Attack` 서브 상태 머신에 연결한다. 타격·활성 구간·완료 Cue는 `OnAnimationOnFrame(int)`으로 받아 각 전략에서 처리한다. 타격과 실행 완료를 별도 시점에 처리하고, 완료 후 기존 `BossRecoveryState`에 진입한다.
 - [ ] **BigAttack**은 검을 양손으로 내려찍는 프레임에 사각형 피해를 한 번 적용하고 공격 방향으로 검기 한 발을 발사한다. 검기의 이동·충돌·소멸은 기존 직선 투사체 구조를 사용한다. 검기 피해와 투사체 수치는 개별 설정에서 관리한다.
 - [ ] **Howling**은 시작·종료 Event 사이에서 일정 간격으로 같은 사각형을 검사한다. 첫 피해 전 예고 구간을 두고, 피해 간격은 Howling SO에서 설정한다.
 - [ ] Combat Editor는 **BigAttack 내려찍기와 Howling 한 틱의 피해량·오프셋·크기**를 편집한다. 장착 공격과 편집용 데이터 조회는 기존 계약을 사용한다.
 
 **검증** — BigAttack 지정 프레임에서 내려찍기와 검기 생성이 한 번씩 동작하고, 겹친 타격은 Player 피격 무적을 따른다. Howling의 활성 구간 및 피해 간격이 SO와 일치하고, 범위 밖으로 나가면 다음 피해를 피할 수 있다. 두 사각형의 Combat Editor 표시와 실제 판정을 비교한다.
 
-### 4. JumpAttack 착지 후 어깨 탄환
+### 5. JumpAttack 착지 후 어깨 탄환
 
 - [ ] 실제 착지 시 기존 찍기 피해를 적용하고 착지 Sprite의 양쪽 어깨 위치에 탄환을 하나씩 생성한다. 착지 직후 기존 회복 상태에 들어간다.
 - [ ] `BossRecoveryState`와 `BossAttackHandler`에 회복 진입·갱신·종료를 전략에 전달하는 계약을 연결한다. Jump SO는 짧은 준비 시간 뒤 일정 간격으로 한 발씩 발사한다. 발사할 때마다 Player의 현재 XY를 읽어 방향을 정하고, 발사한 탄환은 해당 방향으로 직진한다. 발사 순서와 간격은 Jump SO에서 관리한다.
