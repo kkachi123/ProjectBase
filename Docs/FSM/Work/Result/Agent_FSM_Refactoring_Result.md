@@ -4,60 +4,17 @@
 
 ## 작업 의도와 변경 전후
 
-캐릭터가 추가될 때 반복되던 Controller 코드와 공격 SO 관리 코드를 줄였다. 행동과 전이 순서를 클래스별로 찾을 수 있게 역할별 폴더도 통일했다.
+기준 커밋 `9cfebe21`에서는 일반 몬스터의 연결·종료 처리와 공격 SO 관리가 여러 클래스에 반복됐다. 보스는 전투 부품 조립과 FSM 실행이 한 Controller에 묶여 있었다. 공통 실행 수명을 모으고, 종별 행동과 공격 정책을 각각의 확장 지점에서 구성하는 것이 목표였다.
 
-| 영역 | 리팩토링 전 (`9cfebe21`) | 리팩토링 후 |
-| --- | --- | --- |
-| Controller와 이동 | Player는 `GroundedAgentController`, Flying Eye는 `FlyingAgentController`를 상속했다. 지상 몬스터와 데몬 슬라임은 각자 `AgentController`를 직접 상속했다. | Player와 보스는 `AgentController`를 직접 상속한다. 지상·비행 몬스터는 `MonsterController`에서 Player 연결과 FSM 수명을 공유한다. 이동 방식은 Motor·Movement Handler를 연결해 정한다. |
-| 일반 몬스터 판단 | 지상·비행 코드가 대상 갱신, 대기, 공격 선택과 종료 전달을 각각 구현했다. | 일반 몬스터가 대상 감지·대기 타이머·공격 예약을 공유한다. 지상 높이 검사, 비행 후퇴, 상태별 전이 순서는 각 Handler와 Factory에 둔다. |
-| 공격과 편집 | 각 AttackHandler가 실행 SO를 직접 복제·해제하고 개별 Inspector에서 Combat Editor를 열었다. | `AgentAttackHandler`가 개체별 복제본의 수명을 맡고 공용 Inspector가 Combat Editor를 연다. 각 Handler는 장착 목록과 공격별 정책을 관리한다. |
-| 보스 전투 | `DemonSlimeController`가 전용 Factory와 이동·공격 컴포넌트를 연결하고 실행했다. | `BossController`가 장착된 `BossCombatSetup`의 FSM을 실행한다. 전투 구역은 `BossEncounter`, 피격 색상은 `AgentDamageFlash`, 공격 선택·회복은 보스 공용 Handler와 State가 맡는다. |
-| 코드·에셋 경로 | Agent마다 Controller·State 폴더의 명명과 배치가 달랐다. | 스크립트 62개를 역할별 폴더로 이동했다. 기존 코드와 스크립트 GUID, Prefab·씬의 에셋 참조를 보존했다. |
+## 핵심 구현
 
-### 리팩토링 전 (`9cfebe21`)
-
-```mermaid
-classDiagram
-    direction TB
-    AgentController <|-- GroundedAgentController
-    GroundedAgentController <|-- PlayerController
-    AgentController <|-- GroundedMonsterController
-    AgentController <|-- FlyingAgentController
-    FlyingAgentController <|-- FlyingMonsterController
-    AgentController <|-- DemonSlimeController
-    AgentController --> AgentStateBase : 현재 상태 실행
-    AgentStateBase --> ITransitionRule : 등록 순서로 평가
-    DemonSlimeController --> DemonSlimeStateFactory : 상태와 규칙 조립
-```
-
-### 리팩토링 후
-
-```mermaid
-classDiagram
-    direction TB
-    AgentController <|-- PlayerController
-    AgentController <|-- MonsterController
-    AgentController <|-- BossController
-    MonsterController <|-- GroundedMonsterController
-    MonsterController <|-- FlyingMonsterController
-    AgentController --> AgentStateBase : 실행과 종료
-    AgentStateBase --> ITransitionRule : 등록 순서로 평가
-    MonsterController --> MonsterPlayerConnection : 대상 연결
-    BossController --> BossCombatSetup : 전투 구성
-    BossCombatSetup <|-- DemonSlimeCombatSetup
-    DemonSlimeCombatSetup --> DemonSlimeStateFactory : 상태와 규칙 조립
-```
-
-## 목표 구조 대조
-
-| 확인 항목 | 현재 구성과 확장 기준 |
+| 기술 | 개선 효과와 검증 근거 |
 | --- | --- |
-| 상속과 의존성 | 공용 Controller에서 State를 실행하고, 구체 Controller와 전투 구성이 이동·센서·애니메이션 의존성을 연결한다. 지상과 비행 몬스터는 각각 Factory를 사용한다. |
-| State 종료와 SO 수명 | Controller가 현재 State와 전이 구독을 정리한 뒤 Handler가 SO 복제본을 해제한다. 비활성화·재활성화에서는 기존 복제본을 재사용한다. 개체별 입력·쿨타임·공격 중단 검증은 로그에 기록했다. |
-| 보스 구성 | `DemonSlimeCombatSetup`이 지상 부품과 Factory를 연결한다. `BossAttackHandler`는 공격별 쿨타임을 관리하고, `DemonSlimeAttackHandler`는 타입이 지정된 장착 목록과 전략 초기화를 담당한다. Hit·Death 종료는 현재 State와 일치하는 Cue에서만 전달한다. |
-| Combat Editor | 장착 원본은 Handler의 `IAttackLoadoutSource`, 사각형 데이터는 SO의 `IAttackDataSource`에서 읽는다. 편집 대상은 피해량·오프셋·크기다. |
+| **Agent FSM** | 같은 행동의 새 지상 몬스터는 Variant로 추가하고, 보스 전이는 공용 실행부를 재사용한 채 State와 전투 구성에서 확장할 수 있다. 임시 Skeleton Variant와 체력 조건 페이즈로 두 확장 경로를 검증했다. [FSM 개선 효과](../../Architecture/Agent_FSM_Architecture.md#개선-효과와-검증-근거) |
+| **공격 전략과 SO** | 복제·해제의 변경 지점이 네 Handler에서 공용 기반 한 곳으로 줄었다. 같은 원본을 장착한 개체끼리 실행 상태가 독립적이고 제거 시 해당 복제본만 해제되는 것을 확인했다. [공격 구조 개선 효과](../../Architecture/Attack_Strategy_Architecture.md#개선-효과와-검증-근거) |
+| **Combat Editor** | Inspector 등록이 **4개에서 1개**로 줄어 새 파생 Handler가 기존 편집 버튼을 재사용한다. 다섯 캐릭터의 항목 수가 유지됐고 새 Variant에서도 장착한 원본 SO가 편집 목록에 표시됐다. [편집 도구 개선 효과](../../Architecture/Combat_Editor_Architecture.md#개선-효과와-검증-근거) |
 
-구체적인 피격·사망과 재활성화 검증, 에셋 이동 전후 비교는 리팩토링 로그에 남겼다. [FSM 리팩토링 로그](../../Refactoring_Log/FSM_Refactoring_Source_Log.md#428-agent-controller-상속과-fsm-실행-수명)
+FSM 스크립트 62개는 역할별 폴더로 이동했다. 코드와 스크립트 GUID, 검사한 Prefab 10개·씬 2개의 연결을 유지했고, Player·몬스터·보스의 주요 Play 동작을 회귀 검증했다. [통합 검증 기록](../../Refactoring_Log/FSM_Refactoring_Source_Log.md#433-fsm-폴더-정리와-통합-검증)
 
 ## 신규 확장 검증
 
@@ -68,7 +25,7 @@ classDiagram
 | **보스 공격 장착** | 임시 Cleave SO를 기존 보스의 장착 목록에 넣었다. `BossAttackState`가 지정 Cue에서 피해 1을 적용한 뒤 회복으로 전환했고, 사망 모션 종료 후 복제본이 제거됐다. 새 보스 모션과 독립 공격 패턴은 보스전 확장 범위다. |
 | **체력 조건 보스 페이즈** | Factory가 구성한 State 목록과 `Approach`의 전이 규칙에 Play 중 임시 State를 등록했다. 체력 17/30에서 페이즈가 한 번 진입·종료한 뒤 `Approach → Attack → Recovery`로 이어졌다. 검증한 범위는 체력 조건과 타이머 기반 전이다. 전용 Animation Cue를 사용하는 페이즈는 별도 동작 연결이 필요하다. |
 
-네 사례는 공용 Controller 소스 수정 없이 동작했다. Variant·SO와 가상 입력은 검증 후 제거했다. Prefab 10개와 `InGame`·`InGameChunk`의 Missing Script는 0건이며 Unity 컴파일 오류도 0건이다. Combat Editor 항목 수는 Player 4, Goblin·Skeleton 각 2, Flying Eye 1, 데몬 슬라임 2개다. `InGame` 직접 실행에서 알려진 Managers 참조 오류가 재현됐다.
+네 사례는 공용 Controller 소스 수정 없이 동작했다. Variant·SO와 가상 입력은 검증 후 제거했다. Prefab 10개와 `InGame`·`InGameChunk`의 Missing Script는 0건이며 Unity 컴파일 오류도 0건이다. `InGame` 직접 실행에서 알려진 Managers 참조 오류가 재현됐다.
 
 ## 후속 작업
 

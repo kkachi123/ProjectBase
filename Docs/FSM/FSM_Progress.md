@@ -111,10 +111,13 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 
 ## 관련 문서와 갱신
 
+- **기술 구조** — [Agent FSM 실행과 행동](Architecture/Agent_FSM_Architecture.md) · [공격 전략과 SO](Architecture/Attack_Strategy_Architecture.md) · [Combat Editor](Architecture/Combat_Editor_Architecture.md)
 - [AI 협업 개발 절차](../AI_Assisted_Development_Workflow.md) · [Plan 작성 기준](../Skill/Plan_Guide.md)
 - [FSM Agent 제작](ProjectSkill/FSM_Agent_Creation_Guide.md) · [State 확장](ProjectSkill/FSM_State_Extension_Guide.md) · [지상 Monster 제작](ProjectSkill/FSM_Grounded_Monster_Creation_Guide.md) · [Player 공격 확장](ProjectSkill/Player_Attack_Extension_Guide.md)
 - [FSM 리팩토링 로그와 공격 SO 전환 이력](Refactoring_Log/FSM_Refactoring_Source_Log.md) · [Boss FSM 조사 기록](Hollow_Knight_Boss_Research/Research_Notes.md)
 
 각 작업을 마치면 이 문서의 상태·체크리스트·다음 작업을 갱신한다. 상세 변경과 관찰 근거는 로그에 남기고, 반복 작업 절차가 바뀌면 해당 Guide를 갱신한다. 확인하지 않은 결과는 미검증으로 유지한다.
+
+기술 구조는 `Architecture/`의 해당 문서에서 갱신한다. 리팩토링 의도와 검증 결과에는 기준 커밋이나 로그를 연결해 당시 변경 이유를 확인할 수 있게 한다.
 
 진행 중인 FSM 계획과 검증에 필요한 목표 구조는 [Work](Work/)에 모은다. 구현과 검증을 마치면 [Result](Work/Result/)에 작업 의도, 작업 전·후 구조, 개선점, 검증 근거를 한 문서로 정리한다. 진행 현황의 링크를 결과 문서로 교체하고, 해당 계획서와 검증용 목표 구조를 작업 완료 처리의 일부로 삭제한다.
