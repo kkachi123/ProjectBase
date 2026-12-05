@@ -70,7 +70,7 @@ Player: 입력 → AttackTransition → PlayerAttackHandler.TryStartAttack
 → GroundedMonsterAttackState → 일반/배후 전략 → 실제 종료 결과 → 다음 행동
 ```
 
-모션 선택값은 Handler의 장착 설정에 둔다. Player는 역할별 PlayerAttackSO 하나와 내부 단계별 AttackData 배열, Monster는 장착 GroundedMonsterAttackSO 목록을 사용한다. 원본 설정은 초기화 때 실행 SO로 복제하고 런타임 상태는 개체별로 보관한다. 공용 AgentMeleeHitHandler2D에는 선택된 AttackData를 전달하며 타격·Gizmo·Editor가 같은 범위를 계산한다.
+모션 선택값은 Handler의 장착 설정에 둔다. `AgentAttackSO`의 타격 배열에는 피해량·오프셋·크기를 항목별로 입력한다. Player 지상 콤보는 단계에 해당하는 항목을, 기존 단일 공격은 첫 항목을 사용한다. Player 시작 비용은 `PlayerAttackSO.UsedStamina`에서 읽는다. 원본 설정은 초기화 때 실행 SO로 복제하고 런타임 상태는 개체별로 보관한다. 공용 `AgentMeleeHitHandler2D`에는 선택된 `AttackHitData`를 전달하며 타격·Gizmo·Editor가 같은 범위를 계산한다.
 
 ## 5. 에셋·Prefab 연결
 

@@ -7,10 +7,10 @@ public class AgentMeleeHitHandler2D : MonoBehaviour
 {
     [Tooltip("타격 사각형 안에서 피해·넉백 대상으로 조회할 Collider2D 레이어입니다.")]
     [SerializeField] private LayerMask _targetLayer;
-    private AttackData? _previewData;
+    private AttackHitData? _previewData;
 
     /// <summary>시선 방향을 반영한 실제 타격·Editor 공용 범위 계산.</summary>
-    public void GetHitBox(AttackData data, out Vector2 center, out Vector2 size)
+    public void GetHitBox(AttackHitData data, out Vector2 center, out Vector2 size)
     {
         Vector2 facing = new Vector2(transform.localScale.x, 0f);
         center = AttackBoxGeometry2D.GetPose(transform.position, data.offset, facing,
@@ -19,8 +19,10 @@ public class AgentMeleeHitHandler2D : MonoBehaviour
     }
 
     /// <summary>호출 시 전달된 데이터로 피해·넉백 적용.</summary>
-    public void PerformAttack(AttackData data)
+    public void PerformAttack(AttackHitData? hit)
     {
+        if (hit is not AttackHitData data) return;
+
         GetHitBox(data, out Vector2 center, out Vector2 size);
         Collider2D[] hitTargets = Physics2D.OverlapBoxAll(center, size, 0f, _targetLayer);
         foreach (Collider2D target in hitTargets)
@@ -29,7 +31,7 @@ public class AgentMeleeHitHandler2D : MonoBehaviour
         }
     }
     /// <summary>실행 선택과 무관한 Gizmo 표시 데이터 설정.</summary>
-    public void SetPreviewData(AttackData data) => _previewData = data;
+    public void SetPreviewData(AttackHitData? data) => _previewData = data;
 
     /// <summary>공격 종료·중단 시 범위 표시 해제.</summary>
     public void ClearPreview() => _previewData = null;

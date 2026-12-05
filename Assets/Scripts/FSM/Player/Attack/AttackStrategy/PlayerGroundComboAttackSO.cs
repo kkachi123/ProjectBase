@@ -30,11 +30,11 @@ namespace ProjectRE
         /// <summary>Animation Event의 유효한 1부터 시작하는 단계로 타격.</summary>
         public override void OnAttackFrame(int attackStep)
         {
-            if (attackStep <= 0 || attackStep > Attacks.Count)
+            if (attackStep <= 0 || attackStep > Hits.Count)
                 return;
-            AttackData data = Attacks[attackStep - 1];
-            _hitHandler.SetPreviewData(data);
-            _hitHandler.PerformAttack(data);
+            AttackHitData hit = Hits[attackStep - 1];
+            _hitHandler.SetPreviewData(hit);
+            _hitHandler.PerformAttack(hit);
         }
 
         /// <summary>콤보 입력·미소비 Trigger·범위 표시 정리.</summary>

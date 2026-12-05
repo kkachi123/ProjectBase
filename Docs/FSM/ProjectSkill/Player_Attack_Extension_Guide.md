@@ -20,7 +20,7 @@
 | --- | --- |
 | 설정·전략 생성·선택 | `Player/Attack/PlayerAttackHandler.cs` |
 | 실행 계약·기존 전략 | `Player/Attack/PlayerAttackSO.cs`, `Player/Attack/AttackStrategy/PlayerGroundComboAttackSO.cs`, `PlayerAirAttackSO.cs`(같은 폴더) |
-| 공격 설정 | 위 공격 SO의 `AttackData[]`. 데이터 전용 SO는 사용하지 않음 |
+| 공격 설정 | 공격 SO의 `AttackHitData` 배열과 Player 전용 `Used Stamina` 필드 |
 | 초기화·State 연결 | `Player/Controller/PlayerController.cs`, `Player/StateControl/PlayerStateFactory.cs`, `Player/StateControl/States/PlayerAttackState.cs` |
 | 공용 State·전이 수명 | `Agent/StateControl/AgentStateBase.cs`, `Agent/StateControl/States/AttackState.cs`, `Agent/StateControl/TransitionRules/Attack/AttackTransition.cs`, `Agent/StateControl/TransitionRules/AnimationEndTransition.cs` |
 | Event·타격·Animator 계약 | `Agent/Handler/AgentAnimationEventProxy.cs`, `AgentMeleeHitHandler2D.cs`, `Agent/Controller/IAgentAnimator.cs` |
@@ -51,10 +51,10 @@ Animator·Clip은 `Assets/Prefabs/Agent/Player/Animations/`의 `Hero_Anim.contro
 | PlayerAttackHandler | Inspector 역할/모션 선택값/SO 목록, 개체별 SO 복제·주입·제거, 선택·시작 가능 판정, 모션 타입 적용·비용 소비 |
 | PlayerAttackState | 공통 Attack Bool과 Handler의 진입·타격·종료 연결 |
 | PlayerAttackSO 파생 클래스 | 단계별 수치와 공격별 실행·타격·입력 구독·Trigger·Preview 정리 |
-| AgentMeleeHitHandler2D | 전달받은 AttackData로 수평 사각형 피해·넉백 적용, 공용 범위 계산·Gizmo 표시 |
+| AgentMeleeHitHandler2D | 전달받은 `AttackHitData`로 수평 사각형 피해·넉백 적용, 공용 범위 계산·Gizmo 표시 |
 | Animator | 모션 선택, 콤보 입력 수락·순서 및 종료 모션 분기 |
 
-전략은 `AgentAttackSO` 기반의 `PlayerAttackSO`를 상속한다. 계약은 `Initialize(...)`, `StartData`, `Begin()`, `OnAttackFrame(int attackStep)`, `End()`다. `StartData`는 첫 단계의 AttackData다. 각 장착 원본을 Handler.Initialize에서 한 번 Instantiate하고 참조를 주입한다. SO Unity 생명주기 콜백에서 구독·공격을 시작하지 않는다.
+전략은 `AgentAttackSO` 기반의 `PlayerAttackSO`를 상속한다. 실행 계약은 `Initialize(...)`, `Begin()`, `OnAttackFrame(int attackStep)`, `End()`다. 공통 `Hits` 배열에서 단계별 타격을 읽고, Handler는 `UsedStamina`를 시작 비용으로 읽는다. 각 장착 원본을 Handler.Initialize에서 한 번 Instantiate하고 참조를 주입한다. SO Unity 생명주기 콜백에서 구독·공격을 시작하지 않는다.
 
 ```text
 PlayerInput.OnAttackRequested
@@ -74,18 +74,18 @@ Clip End → OnAnimationEnded → AnimationEndTransition → State.Exit → 전�
 - 전략은 State를 직접 전환하지 않는다. 정상 종료·피격·사망·파괴는 기존 Exit 경로로 정리한다. 비활성화·풀링 재사용 수명은 별도 요구가 있을 때 설계한다.
 - Handler는 타격 Handler를 보관하지 않고 복제본 초기화 시 전달한다. 입력 구독·ComboTrigger·Gizmo Preview의 정리는 사용하는 전략의 End에서 수행한다.
 - Player 루트의 `PlayerAttackHandler` 컴포넌트에 역할·Animator 타입·공격 SO를 장착한다. 같은 컴포넌트의 **Open Agent Combat Editor**로 장착 원본을 연다.
-- 원본 SO에는 단계별 수치만 직렬화한다. 실행 참조·구독은 복제본에만 보관하며 원본 변경을 실행 중 자동 동기화하지 않는다.
+- 원본 SO에는 단계별 타격 수치와 시작 비용을 직렬화한다. 실행 참조·구독은 복제본에만 보관하며 원본 변경을 실행 중 자동 동기화하지 않는다.
 - Controller.OnDestroy는 기존 State Exit 후 Handler.Dispose를 호출하여 실행 복제본을 제거한다. 공격마다 복제·제거하거나 재활성화 때 재생성하지 않는다.
 
 ## 4. 기존 역할·데이터 규칙
 
 | 역할 | 설정 | 실행 |
 | --- | --- | --- |
-| GroundCombo | PlayerGroundComboAttackSO 하나의 AttackData 3개, 모션 선택값 1 | 진입 시 수평 정지, 공격 중 입력으로 ComboTrigger 설정, 단계별 타격 |
-| AirAttack | PlayerAirAttackSO 하나의 AttackData 1개, 모션 선택값 3 | 이동·중력 유지, 각 타격 Event에서 같은 데이터 적용, 콤보 입력 구독 없음 |
+| GroundCombo | PlayerGroundComboAttackSO의 타격 배열 3개, 모션 선택값 1 | 진입 시 수평 정지, 공격 중 입력으로 ComboTrigger 설정, 단계별 타격 |
+| AirAttack | PlayerAirAttackSO의 타격 배열 1개, 모션 선택값 3 | 이동·중력 유지, 각 타격 Event에서 같은 데이터 적용, 콤보 입력 구독 없음 |
 
-- 역할 목록 순서는 선택에 영향을 주지 않는다. **지상 SO 내부의 AttackData 배열 순서는 콤보 단계와 대응**하므로 임의로 바꾸지 않는다.
-- PlayerAttackSO는 피해·범위·비용 배열과 실행 계약을 보유한다. 모션 선택값은 `AttackDefinition.AnimatorAttackType`에 역할별로 설정한다.
+- 역할 목록 순서는 선택에 영향을 주지 않는다. **지상 SO 내부의 타격 배열 순서는 콤보 단계와 대응**하므로 임의로 바꾸지 않는다.
+- 공통 타격 배열에는 피해량·오프셋·크기를, `PlayerAttackSO`의 `Used Stamina`에는 공격 시작 비용을 입력한다. 모션 선택값은 `AttackDefinition.AnimatorAttackType`에 역할별로 설정한다.
 - 공격 SO는 `Assets/Prefabs/Agent/Player/ScriptableObjects/Attacks/`에 배치한다. 현재 PlayerGroundComboAttack.asset과 PlayerAirAttack.asset 두 개다.
 - Player Stats의 공격 목록은 사용하지 않는다. 새 Player 공격을 기존 `AgentStatData.attackDatas`에 중복 등록하지 않는다. 지상 Monster도 전용 MonsterAttackSO를 사용한다.
 - 모션 선택값은 콤보 단계 번호가 아니다. 현재 지상 콤보 중 AttackType은 1을 유지한다.
@@ -94,15 +94,15 @@ Clip End → OnAnimationEnded → AnimationEndTransition → State.Exit → 전�
 
 ### 기존 공격의 수치·범위 변경
 
-1. 해당 역할의 공격 SO 내부 AttackData를 수정한다. 공유 에셋인지 확인하여 다음 초기화부터 영향을 받는 개체를 구분한다.
+1. 해당 역할의 공격 SO 내부 타격 배열에서 값을 수정한다. 시작 비용은 같은 SO의 `Used Stamina`에서 조정한다. 공유 에셋인지 확인하여 다음 초기화부터 영향을 받는 개체를 구분한다.
 2. `PlayerAttackHandler` Inspector에서 Combat Editor를 열고 역할·단계를 선택한다. Undo·Scene Handle·Animation Preview를 이용할 수 있다. Play 중 편집 대상도 원본 SO다.
 3. `GetHitBox()`와 실제 타격이 같은 계산을 사용하는지 확인한다. 수치 변경만으로 Controller·State·Transition을 수정하지 않는다.
 
 ### 지상 콤보 단계 추가
 
-1. GroundCombo에 장착한 SO의 Attacks 배열에 새 단계 AttackData를 추가한다. 별도 단계 SO는 생성하지 않는다.
+1. GroundCombo에 장착한 SO의 타격 배열에 새 단계 `AttackHitData`를 추가한다. 별도 단계 SO는 생성하지 않는다.
 2. 해당 Clip·콤보 전이·실패 시 End 모션을 Animator에 연결하고, 타격 Event에 새 단계 번호를 넣는다.
-3. 지상 전략은 `1..Attacks.Count`만 처리한다. **0·음수·범위 초과는 무시**하며 인자 0을 첫 공격으로 해석하지 않는다.
+3. 지상 전략은 `1..Hits.Count`만 처리한다. **0·음수·범위 초과는 무시**하며 인자 0을 첫 공격으로 해석하지 않는다.
 4. 같은 단계에서 여러 타격 Event가 필요하면 모두 같은 단계 번호를 사용한다. 단계별 Stamina 추가 소비는 현재 정책에 포함되지 않는다.
 
 ### 새로운 공격 전략 추가
@@ -110,7 +110,7 @@ Clip End → OnAnimationEnded → AnimationEndTransition → State.Exit → 전�
 1. `Player/Attack/AttackStrategy/`에 PlayerAttackSO 파생 클래스를 추가한다. Initialize는 기존 의존성을 전달받고 실제 사용하는 참조만 저장한다. 새 Component·Factory·Resolver·Wrapper는 요구가 없으면 만들지 않는다.
 2. CreateAssetMenu로 원본 SO를 생성하고 단계별 수치를 입력한다. 기존 역할의 실행 방식 교체라면 AttackDefinition.Attack 참조만 바꾼다. Handler.Initialize에 종류별 생성 분기를 추가하지 않는다.
 3. 별도 발동 조건이 필요한 새 역할이면 PlayerAttackRole과 TryStartAttack의 선택 정책을 갱신한다. 전략 클래스 Type·설정 목록 인덱스로 선택하지 않는다.
-4. AttackDefinition의 AnimatorAttackType을 Animator의 해당 공격 진입 조건과 맞추고, StartData.usedStamina는 시작 비용으로 사용한다. 입력 구독은 복제본의 Begin에서 등록하고 End에서 해제한다.
+4. AttackDefinition의 AnimatorAttackType을 Animator의 해당 공격 진입 조건과 맞추고, 시작 비용은 SO의 `Used Stamina`에서 설정한다. 입력 구독은 복제본의 Begin에서 등록하고 End에서 해제한다.
 5. 타격은 OnAttackFrame에서 처리한다. 근접 공격이면 PerformAttack(data)와 공용 GetHitBox를 사용한다. Preview가 필요하면 전략에서 설정하고 End에서 해제한다.
 6. Factory의 `typeof(AttackState)` 키와 기존 PlayerAttackState·AttackTransition·AnimationEndTransition을 우선 재사용한다. 별도 State나 지속 실행 계약은 실제 요구가 있을 때만 확장한다.
 

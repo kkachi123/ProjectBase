@@ -6,7 +6,7 @@ namespace ProjectRE
 
     /// <summary>비행 공격 장착·실행과 후퇴에 따른 간격 적용.</summary>
     [DisallowMultipleComponent]
-    public class FlyingMonsterAttackHandler : MonsterAttackHandler<FlyingMonsterAttackSO>, IAttackLoadoutSource
+    public class FlyingMonsterAttackHandler : EnemyAttackHandler<FlyingMonsterAttackSO>, IAttackLoadoutSource
     {
         [Serializable]
         public struct AttackDefinition
@@ -27,6 +27,7 @@ namespace ProjectRE
         [Tooltip("돌진 경로, 사각형 타격 범위, 투사체 조준선을 표시하는 컴포넌트입니다.")]
         [SerializeField] private AttackRangeIndicator2D _indicator;
         private readonly HashSet<FlyingMonsterAttackSO> _retreatAttacks = new();
+        private readonly AttackCooldown _cooldown = new();
         private FlyingMonsterAttackContext _context;
         private FlyingMonsterTargetHandler _target;
         // 후퇴 중에는 ActiveAttack이 정리된 상태이므로 직전 공격의 간격을 따로 보관한다.
@@ -37,7 +38,7 @@ namespace ProjectRE
         public float ClosestAttackDistance { get; private set; }
 
         // 장착된 공격 원본 조회.
-        IEnumerable<(ScriptableObject Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
+        IEnumerable<(AgentAttackSO Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
         {
             foreach (AttackDefinition definition in _attackDefinitions)
                 if (definition.Attack != null)
@@ -53,55 +54,37 @@ namespace ProjectRE
             ClosestAttackDistance = float.PositiveInfinity;
             foreach (var definition in _attackDefinitions)
             {
-                var attack = CreateRuntimeAttack(definition.Attack);
+                var attack = RegisterAttack(definition.Attack, definition.AnimatorAttackType, _cooldown);
                 attack.Initialize(_context, definition.AnimatorAttackType);
-                RegisterAttack(attack);
                 if (definition.RetreatAfterAttack) _retreatAttacks.Add(attack);
-                ClosestAttackDistance = Mathf.Min(ClosestAttackDistance, attack.AttackDistance);
+                ClosestAttackDistance = Mathf.Min(ClosestAttackDistance, attack.MaxAttackDistance);
             }
         }
 
-        protected override bool TryGetTargetDistance(out float distance)
-        {
-            bool hasTarget = _target.HasValidTarget;
-            distance = hasTarget ? Vector2.Distance(_context.Owner.position, _target.Root.position) : 0f;
-            return hasTarget;
-        }
+        public bool TryPrepareAttack() => _target.HasValidTarget &&
+            TryPrepareAttack(Vector2.Distance(_context.Owner.position, _target.Root.position), Time.time);
 
-        protected override float GetAttackDistance(FlyingMonsterAttackSO attack) => attack.AttackDistance;
-
-        /// <summary>예약을 실행으로 옮기고 시작 시점의 대상 Collider와 XY 방향을 전략에 넘긴다.</summary>
-        public void BeginAttack()
+        /// <summary>시작 시점의 대상 Collider와 XY 방향을 전략에 넘긴다.</summary>
+        protected override void OnBeginAttack(EquippedAttack attack)
         {
-            ActivatePreparedAttack();
             _context.Target = _target.BodyCollider;
             Vector2 direction = ((Vector2)_target.Root.position - (Vector2)_context.Owner.position).normalized;
             if (direction == Vector2.zero) direction = _context.Owner.localScale.x >= 0 ? Vector2.right : Vector2.left;
-            ActiveAttack.Begin(direction);
+            attack.Attack.Begin(direction);
         }
 
-        public void Execute(float deltaTime) => ActiveAttack.Execute(deltaTime);
-        public void FixedExecute(float deltaTime) => ActiveAttack.FixedExecute(deltaTime);
-        public void OnFrame(int parameter) => ActiveAttack.OnFrame(parameter);
-
         // 종료된 공격의 간격을 보관하고 후퇴가 없으면 즉시 적용.
-        public void OnAnimationEnd()
+        public override void OnAnimationEnd()
         {
-            ActiveAttack.OnAnimationEnd();
+            base.OnAnimationEnd();
             if (!ActiveAttack.Completed) return;
             _completedInterval = ActiveAttack.AttackInterval;
             if (!RetreatAfterAttack) StartCooldown();
         }
 
-        public void StartCooldown() => StartCooldown(_completedInterval);
+        public void StartCooldown() => StartCooldown(_cooldown, _completedInterval, Time.time);
 
         public float WallDistance(Vector2 direction, float distance) => _context.WallDistance(direction, distance);
-
-        public void EndAttack()
-        {
-            ActiveAttack.End();
-            ClearActiveAttack();
-        }
 
         protected override void ClearRuntimeReferences()
         {

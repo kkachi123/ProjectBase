@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 575fbf6f6eec5f64a943fcc8648ed5d9, type: 3}
   m_Name: PlayerAirAttack
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.PlayerAirAttackSO
-  _attacks:
-  - damage: 1
-    offset: {x: 1.2567072, y: 0.2380588}
-    size: {x: 2.2514706, y: 2.4134107}
-    usedStamina: 1
+  _data:
+    _hits:
+    - damage: 1
+      offset: {x: 1.2567072, y: 0.2380588}
+      size: {x: 2.2514706, y: 2.4134107}
+  _usedStamina: 1

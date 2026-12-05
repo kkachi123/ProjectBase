@@ -31,7 +31,7 @@
 
 - 조건 충족 전략 중 동일 확률 선택. 선택과 실행은 TryPrepareAttack / BeginAttack으로 분리.
 - 수치만 다르면 같은 SO 클래스의 에셋을 생성한다. 새 동작은 `Attack/AttackStrategy/`에 `GroundedMonsterAttackSO` 파생 클래스와 대응 에셋을 추가해 장착한다. Handler의 enum·생성 분기를 수정하지 않는다.
-- 공통 설정: AttackData Data·AttackDistance·AttackInterval. RearApproachTimeout은 배후 SO에만 둔다.
+- 타격 배열의 첫 항목에 피해량·오프셋·크기를 입력하고 `AttackDistance`·`AttackInterval`을 설정한다. `RearApproachTimeout`은 배후 SO에만 둔다.
 - 계약: Initialize·Status·Begin·Execute(float)·OnAttackFrame(int)·OnAnimationEnd·End.
 - 전략은 State를 전환하지 않고 Preparing/Attacking/Completed/Failed/TargetLost 결과만 기록.
 - 지속 처리는 GroundedMonsterAttackState.OnExecute에서 호출. 전략 자체 Update·Coroutine 없음.
@@ -53,7 +53,7 @@
 8. 공격 모션 시작 전에는 IsAttack을 켜지 않음. 준비 이동은 Grounded/MoveSpeed 사용.
 9. `GroundedMonsterAttackHandler` Inspector에서 Agent Combat Editor를 연다. 편집기는 장착 원본 SO를 에셋 이름으로 표시한다. 편집 대상은 원본 SO이며 타격·Gizmo·Scene Handle은 같은 범위 계산을 사용한다.
 
-공격 수치와 로직의 원본은 `GroundedMonsterAttackSO` 에셋이다. 새 Monster에 StatData.attackDatas를 중복 연결하지 않는다. SO의 AttackDistance는 진입 거리이며 AttackData.size·offset은 실제 타격 범위다. Goblin은 일반·배후 공격 모두 모션값 1을 사용하고, Skeleton은 각각 1·2를 사용한다. 다른 몬스터의 초기값을 복사한 경우 실제 모션과 Collider·타격 범위를 Play에서 확인한다.
+공격 수치와 로직의 원본은 `GroundedMonsterAttackSO` 에셋이다. SO의 `AttackDistance`는 진입 거리이며 첫 타격의 `size`·`offset`은 실제 타격 범위다. Goblin은 일반·배후 공격 모두 모션값 1을 사용하고, Skeleton은 각각 1·2를 사용한다. 다른 몬스터의 초기값을 복사한 경우 실제 모션과 Collider·타격 범위를 Play에서 확인한다.
 
 ## 5. 검증·완료 보고
 

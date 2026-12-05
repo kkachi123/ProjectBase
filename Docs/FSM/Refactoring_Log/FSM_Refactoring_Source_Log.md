@@ -638,6 +638,21 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 데몬 슬라임의 Factory가 만든 상태 목록과 접근 전이 규칙에 체력 조건 페이즈를 Play 중 추가했다. 한 번 진입·종료한 뒤 기존 공격과 회복으로 이어졌고, 별도 장착한 임시 Cleave SO가 피해 1을 적용했다. 사망 모션 종료 후 보스와 복제본이 제거됐다.
 - 검증용 에셋·가상 입력을 정리했다. `InGame` 직접 실행의 기존 Managers 참조 오류가 재현됐다. 전후 구조와 확장 검증 결과를 보존하고, 다음 작업인 데몬 슬라임 전투 확장 계획에 전략 Cue와 회복 동작 연결 지점을 반영했다. [리팩토링 결과](../Work/Result/Agent_FSM_Refactoring_Result.md)
 
+### 4.35 일반 몬스터·보스 공격 Handler 공용화
+
+- `EnemyAttackHandler<TAttack>`가 장착 전략 등록, 사거리·쿨타임 후보 선택, 예약·실행·종료를 맡는다. `EnemyAttackSO`에 갱신과 Animation Event 전달을 모았다. 지상·비행은 개체별로 쿨타임을 공유하고, 보스는 회복에 진입할 때 완료한 장착 공격의 쿨타임을 적용한다. [공격 전략 구조](../Architecture/Attack_Strategy_Architecture.md)
+- 2026-12-05 Unity 컴파일 오류는 0건이었다. Agent Prefab 10개와 `InGame`의 Missing Script는 0건이다. 장착 순서·Animator 타입·후퇴 Override를 확인했다. Combat Editor 항목은 Player 4, Goblin·Skeleton 각 2, Flying Eye 1, 데몬 슬라임 2개였다. 보스 거리 Gizmo는 원본 6·12를 읽었고, Play 중 Cleave 복제본을 7로 설정하자 원본 6을 유지하며 7을 표시했다.
+- `InGame`에서 가상 키 이동·해제와 Player 지상·공중 공격을 확인했다. Goblin·Skeleton의 일반·배후 공격은 각각 피해 2와 모션 종료 기준 1초 간격을 적용했다. Goblin은 배후 실패에서 이전 공격을 정리한 뒤 예약한 일반 공격으로 바로 진입했고, 배후 준비 중 대상을 잃으면 상실 대기로 전환했다.
+- Flying Eye의 돌진·사각형 타격·투사체 피해는 각각 2·3·2였다. Attack1·2는 후퇴 종료, Attack3은 모션 종료, 후퇴형 공격의 대상 상실은 상실 대기 전환부터 1.5초 간격을 적용했다. 피격·비활성화 시 실행을 정리하고 재활성화 때 복제본을 재사용했다. 사망 후 해당 개체의 복제본만 해제됐다.
+- 데몬 슬라임은 Cleave 피해 2와 Jump 착지 피해 3을 각각 한 번 적용했다. 두 공격의 회복 시간은 0.6·0.5초, 회복 진입 기준 쿨타임은 1.5·3.5초였다. 사거리 경계, 한 후보 선택, 두 후보 1,000회 추첨에서 각 500회, 전 공격 쿨타임 중 정지와 재개, 회복 중 경직·사망, 비활성화·재활성화 시 복제본 수명을 확인했다.
+- 가상 키와 Play 검증용 오브젝트를 정리했다. Console에는 `InGame` 직접 실행의 기존 Managers 참조 오류인 `InGameUI.Awake()`와 `PlayerController.OnDeathFinished()`가 각각 1건 기록됐다.
+
+### 4.36 공격 타격 배열과 Player 비용 분리
+
+- `AgentAttackSO`에 공통 `AttackData`를 두고 피해량·오프셋·크기를 `AttackHitData` 배열로 저장한다. Combat Editor는 같은 배열 경로로 항목을 읽으며, `IAttackBoxSource`에서 사각형 편집 지원과 오프셋 기준을 확인한다.
+- Unity Editor API로 공격 SO 11개와 타격 항목 13개를 이전했다. 이전 값·순서·GUID와 Prefab·씬의 장착 참조를 대조했다. Player 전용 비용은 지상 0.3, 공중 1이다. Combat Editor에서 기존 항목 수와 피해량을 확인했고, 메모리 복제본의 콤보 2타 편집을 저장해 선택 항목만 바뀌는 것을 확인했다.
+- 2026-12-05 `InGame`에서 가상 키로 Player 지상 콤보의 1·2타 피해 1·2와 3타의 피해 1씩 네 번을 확인했다. 공중 공격과 각각의 진입당 비용, 비용 부족 시 진입 차단을 확인했다. Goblin 일반, Skeleton 배후, Flying Eye 세 공격, 데몬 슬라임 Cleave·Jump의 피해도 유지됐다. Unity 컴파일 오류는 0건이며 Play Console에는 기존 `InGameUI.Awake()` 참조 오류 1건이 기록됐다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.

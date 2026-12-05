@@ -4,13 +4,13 @@ namespace ProjectRE
 
     /// <summary>비행 전략이 공유하는 공격 방향 고정, Animator 진입, 충돌·표시 정리.</summary>
     /// <remarks>돌진·타격·발사 시점은 각 전략의 물리 갱신과 Animation Event에서 처리한다.</remarks>
-    public abstract class FlyingMonsterAttackSO : AgentAttackSO
+    public abstract class FlyingMonsterAttackSO : EnemyAttackSO
     {
-        public AttackData Data;
         [Tooltip("몬스터와 대상의 위치를 기준으로 이 공격을 선택할 수 있는 최대 2D 거리입니다.")]
         public float AttackDistance = 2f;
         [Tooltip("이 공격 이후 다음 공격까지 기다리는 시간(초)입니다. 후퇴에 진입하면 후퇴 상태 종료부터 계산합니다.")]
         public float AttackInterval = 1.5f;
+        public override float MaxAttackDistance => AttackDistance;
         protected FlyingMonsterAttackContext Context;
         protected int AnimatorType;
         protected Vector2 Direction;
@@ -34,13 +34,11 @@ namespace ProjectRE
             Context.Animator.SetAttack(true);
         }
 
-        public virtual void Execute(float deltaTime) { }
-        public virtual void FixedExecute(float deltaTime) { }
-        public virtual void OnFrame(int parameter) { }
-        public virtual void OnAnimationEnd() => Completed = true;
+        public override void OnFrame(int parameter) { }
+        public override void OnAnimationEnd() => Completed = true;
 
         // 정상 종료·중단 시 공통 표현 정리.
-        public virtual void End()
+        public override void End()
         {
             Context.Movement.Stop();
             Context.RestoreTargetCollision();
