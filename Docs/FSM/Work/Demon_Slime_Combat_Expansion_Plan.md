@@ -1,6 +1,6 @@
 # 데몬 슬라임 보스전 확장 계획
 
-Agent FSM 리팩토링을 마친 뒤 최종 구조에 맞게 이 문서를 갱신하고 2단계부터 이어간다.
+다음 작업은 2단계 Player 피격 무적이다. 보스 전투는 `BossController`가 실행하고, `DemonSlimeCombatSetup`과 `DemonSlimeStateFactory`가 상태·전이를 연결한다. [Agent FSM 리팩토링 결과](Result/Agent_FSM_Refactoring_Result.md)
 
 ## 목표
 
@@ -31,7 +31,7 @@ Agent FSM 리팩토링을 마친 뒤 최종 구조에 맞게 이 문서를 갱�
 
 ### 3. BigAttack·Howling 추가
 
-- [ ] 기존 Animator의 `Attack` 서브 상태 머신에 BigAttack과 Howling을 연결한다. Animation Event로 타격 구간을 실행하고 모션 종료 후 기존 회복 상태로 들어간다.
+- [ ] BigAttack·Howling을 `DemonSlimeAttackSO` 전략으로 구현하고 `DemonSlimeAttackHandler`의 장착 목록과 Animator의 `Attack` 서브 상태 머신에 연결한다. 타격·활성 구간·완료 Cue는 `OnAnimationOnFrame(int)`으로 받아 각 전략에서 처리한다. 타격과 실행 완료를 별도 시점에 처리하고, 완료 후 기존 `BossRecoveryState`에 진입한다.
 - [ ] **BigAttack**은 검을 양손으로 내려찍는 프레임에 사각형 피해를 한 번 적용하고 공격 방향으로 검기 한 발을 발사한다. 검기의 이동·충돌·소멸은 기존 직선 투사체 구조를 사용한다. 검기 피해와 투사체 수치는 개별 설정에서 관리한다.
 - [ ] **Howling**은 시작·종료 Event 사이에서 일정 간격으로 같은 사각형을 검사한다. 첫 피해 전 예고 구간을 두고, 피해 간격은 Howling SO에서 설정한다.
 - [ ] Combat Editor는 **BigAttack 내려찍기와 Howling 한 틱의 피해량·오프셋·크기**를 편집한다. 장착 공격과 편집용 데이터 조회는 기존 계약을 사용한다.
@@ -41,7 +41,7 @@ Agent FSM 리팩토링을 마친 뒤 최종 구조에 맞게 이 문서를 갱�
 ### 4. JumpAttack 착지 후 어깨 탄환
 
 - [ ] 실제 착지 시 기존 찍기 피해를 적용하고 착지 Sprite의 양쪽 어깨 위치에 탄환을 하나씩 생성한다. 착지 직후 기존 회복 상태에 들어간다.
-- [ ] 짧은 준비 시간 뒤 회복 중 일정 간격으로 한 발씩 발사한다. 발사할 때마다 Player의 현재 XY를 읽어 방향을 정하고, 발사한 탄환은 해당 방향으로 직진한다. 발사 순서와 간격은 Jump SO에서 관리한다.
+- [ ] `BossRecoveryState`와 `BossAttackHandler`에 회복 진입·갱신·종료를 전략에 전달하는 계약을 연결한다. Jump SO는 짧은 준비 시간 뒤 일정 간격으로 한 발씩 발사한다. 발사할 때마다 Player의 현재 XY를 읽어 방향을 정하고, 발사한 탄환은 해당 방향으로 직진한다. 발사 순서와 간격은 Jump SO에서 관리한다.
 - [ ] 회복 종료·경직·사망·비활성화 때 발사 대기 중인 탄환을 정리한다. 발사된 탄환은 기존 직선 투사체 수명으로 관리한다.
 
 **검증** — 실제 착지 후 어깨에서 두 탄환이 순차 발사된다. 첫 발 이후 Player가 이동하면 둘째 발의 조준 방향이 달라진다. 착지하지 못했을 때는 찍기·탄환이 발생하지 않는다. 회복 중 경직과 사망 시 대기탄이 정리된다.

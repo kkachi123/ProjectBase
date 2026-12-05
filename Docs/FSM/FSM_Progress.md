@@ -2,19 +2,19 @@
 
 Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 다음 작업을 정리한다. 작업 방법은 Guide를, 상세 변경·검증 이력은 [리팩토링 로그](Refactoring_Log/FSM_Refactoring_Source_Log.md)를 기준으로 한다.
 
-> 2026-12-04 Agent FSM 리팩토링 4단계 폴더 정리와 통합 검증 결과를 반영했다.
+> 2026-12-05 Agent FSM 리팩토링을 완료했다. 목표 구조와 신규 확장 경로를 검증했다.
 
 ## 현재 상태
 
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
-| Agent FSM 리팩토링 | 진행 중 | Agent 공용화, 역할별 폴더 정리와 통합 검증을 완료했다. 다음은 5단계 목표 구조 대조와 결과 정리다. [다음 작업](Work/Agent_FSM_Refactoring_Plan.md#5-목표-구조-대조와-결과-정리) |
+| Agent FSM 리팩토링 | 완료 | 목표 구조를 실제 코드·Prefab과 대조하고 Variant·새 공격·보스 페이즈 확장을 검증했다. [리팩토링 결과](Work/Result/Agent_FSM_Refactoring_Result.md) |
 | Player | 구현 완료/검증 필요 | Title에서 진입한 Variant의 이동·벽 Dash·콤보·공중 공격·피격·사망을 확인했다. 세부 입력 경계·공격 범위 비교가 남았다. |
 | 지상 Monster | 구현 완료/검증 필요 | Goblin·Skeleton의 순찰·추적·일반/배후 공격·상실 대기·복귀·피격·사망을 확인했다. 종별 공격 범위와 밸런스 확인이 남았다. |
 | Flying Monster | 구현 완료/검증 필요 | Flying Eye의 세 공격·후퇴 간격·넉백·투사체 수명을 확인했다. 공격별 범위와 추가 경계 조건 확인이 남았다. |
 | Boss 1종 | 완료 | 데몬 슬라임을 공용 보스 실행 구조에 연결했다. 거리별 공격·회복 중 경직·사망 모션과 실행 정리를 확인했다. [검증 기록](Refactoring_Log/FSM_Refactoring_Source_Log.md#432-보스-실행과-전투-구성-분리) |
-| 데몬 슬라임 전투 확장 | 보류 | 1단계 쿨타임·접근·거리 Gizmo를 완료했다. Agent 리팩토링을 마치고 계획을 갱신한 뒤 2단계 Player 피격 무적부터 이어간다. [확장 계획](Work/Demon_Slime_Combat_Expansion_Plan.md) |
-| 통합 마무리 | 진행 중 | 폴더 이동 전후 참조와 Agent 간 회귀를 확인했다. 목표 구조와 신규 확장 경로를 대조한다. |
+| 데몬 슬라임 전투 확장 | 진행 중 | 1단계 쿨타임·접근·거리 Gizmo를 완료했다. 다음은 2단계 Player 피격 무적이다. [확장 계획](Work/Demon_Slime_Combat_Expansion_Plan.md) |
+| 통합 마무리 | 완료 | 폴더 이동 전후 참조, Agent 간 회귀, 목표 구조와 확장 경로를 확인했다. 대상별 남은 검증은 각 단계에 기록했다. |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분하며, 필요한 검증이 남아 있으면 완료로 표시하지 않는다.
 
@@ -92,14 +92,14 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 
 1차 전투의 검증 범위는 InGame 구역 진입부터 보스 사망 및 제거까지다. [검증 기록](Refactoring_Log/FSM_Refactoring_Source_Log.md#416-데몬-슬라임-1차-전투-fsm)을 참고한다.
 
-### 6. 통합 마무리 — 진행 중
+### 6. 통합 마무리 — 완료
 
 목표: 완성한 Agent들이 함께 동작하고 후속 작업을 위한 문서가 현재 구조를 반영한다.
 
 - [x] Player·Goblin·Skeleton·Flying Eye·데몬 슬라임의 행동과 종료·중단 흐름을 회귀 검증했다.
 - [x] Prefab·SO·Animation Event·필수 참조, Combat Editor 목록과 Console을 확인했다.
 - [x] 제작 가이드의 경로와 연결 예시를 갱신하고 [통합 검증 결과](Refactoring_Log/FSM_Refactoring_Source_Log.md#433-fsm-폴더-정리와-통합-검증)를 기록했다.
-- [ ] 목표 구조·신규 Variant 및 새 공격·페이즈 확장 경로를 대조하고 결과 문서를 정리한다.
+- [x] 목표 구조를 대조하고 임시 Variant·신규 공격 SO·보스 페이즈의 Play 동작을 확인했다. [리팩토링 결과](Work/Result/Agent_FSM_Refactoring_Result.md#신규-확장-검증)
 
 완료 기준: 각 대상의 필수 검증과 공용 변경 회귀가 끝나고 미해결 사항이 정리된다.
 
