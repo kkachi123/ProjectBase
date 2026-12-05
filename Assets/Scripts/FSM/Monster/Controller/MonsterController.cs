@@ -3,7 +3,7 @@ namespace ProjectRE
     using System;
     using UnityEngine;
 
-    /// <summary>일반 몬스터의 Player 연결과 FSM 실행 수명.</summary>
+    /// <summary>지상·비행 몬스터가 공유하는 Player 연결, 대상 갱신, State 종료 흐름.</summary>
     public abstract class MonsterController : AgentController
     {
         private IMonsterTarget _monsterTarget;
@@ -12,6 +12,7 @@ namespace ProjectRE
         private Type _chaseState;
         private MonsterPlayerConnection _playerConnection;
 
+        /// <summary>전용 Factory가 구성한 상태 목록에 전이를 연결하고 최초 순찰 대기를 시작한다.</summary>
         private protected void StartMonster(IMonsterTarget target, IAgentMovementStop movementStop,
             Type patrolWaitState, Type chaseState)
         {
@@ -28,6 +29,7 @@ namespace ProjectRE
 
         protected virtual void OnEnable()
         {
+            // 최초 활성화는 StartMonster가 맡고, 이후에는 최신 Player를 기준으로 행동을 다시 고른다.
             if (_playerConnection == null)
                 return;
 
@@ -38,6 +40,7 @@ namespace ProjectRE
 
         protected override void Update()
         {
+            // State의 추적·상실 판단에 이번 프레임의 감지 결과를 사용한다.
             if (Health.IsDead.Value)
                 _monsterTarget.Clear();
             else
@@ -70,6 +73,7 @@ namespace ProjectRE
 
         public override void OnAnimationEvent(AnimEventType type, int intParameter = 0)
         {
+            // 공격 모션 종료는 전략에 전달한다. 피격·사망 종료는 AgentController에서 처리한다.
             if (type == AnimEventType.End && _currentState is IMonsterAttackAnimationEnd attackState)
             {
                 attackState.OnAnimationEnd();

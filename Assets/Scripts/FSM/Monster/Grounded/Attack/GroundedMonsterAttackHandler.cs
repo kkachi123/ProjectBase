@@ -16,8 +16,7 @@ namespace ProjectRE
         }
 
         [SerializeField] private AttackDefinition[] _attackDefinitions = Array.Empty<AttackDefinition>();
-        /// <summary>Combat Editor의 장착 공격 원본 SO 조회.</summary>
-        // 장착된 공격 원본 조회.
+        /// <summary>Combat Editor에 Inspector에서 장착한 원본 SO를 제공한다.</summary>
         IEnumerable<(ScriptableObject Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
         {
             foreach (AttackDefinition definition in _attackDefinitions)
@@ -41,7 +40,7 @@ namespace ProjectRE
             }
         }
 
-        /// <summary>Chase에서 사용할 장착 공격 중 하나 이상의 거리 충족 여부.</summary>
+        /// <summary>Chase의 정지 거리 판정에 사용한다. 실제 공격 예약은 간격을 별도로 확인한다.</summary>
         public bool IsInAttackRange(float deltaX) => HasAttackInRange(Mathf.Abs(deltaX));
 
         protected override bool TryGetTargetDistance(out float distance)

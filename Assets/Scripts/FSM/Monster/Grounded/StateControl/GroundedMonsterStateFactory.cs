@@ -8,6 +8,7 @@ namespace ProjectRE
     {
         protected override void AddAgentStates(GroundedMonsterStateFactoryData data, Dictionary<Type, AgentStateBase> states)
         {
+            // 공용 대기 State에 지상 Animator의 정지 자세를 주입한다.
             IGroundedAnimation animator = data.GroundedMonsterAnimator;
             Action enterWaitPose = () =>
             {
@@ -41,6 +42,7 @@ namespace ProjectRE
                     pair.Value.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
             }
 
+            // 재인식을 시간 만료·목적지 도착보다 먼저 등록해 즉시 추적으로 전환한다.
             foreach (Type type in new[] { typeof(GroundedMonsterPatrolState), typeof(GroundedMonsterPatrolWaitState),
                 typeof(GroundedMonsterLostTargetWaitState), typeof(GroundedMonsterReturnState) })
                 states[type].AddTransition(new ConditionTransition(typeof(GroundedMonsterChaseState), () => data.Target.HasValidTarget));
@@ -68,6 +70,7 @@ namespace ProjectRE
             hit.AddTransition(new AnimationEndTransition(data.AnimationEventSource, () => ResolveHitEndState(data)));
         }
 
+        /// <summary>피격 모션 종료 시 대상과 공격 가능 여부로 복귀·추적·재공격을 고른다.</summary>
         private static Type ResolveHitEndState(GroundedMonsterStateFactoryData data)
         {
             if (!data.Target.HasValidTarget)

@@ -3,7 +3,7 @@ namespace ProjectRE
     using System.Collections.Generic;
     using UnityEngine;
 
-    /// <summary>장착 공격의 후보 선택과 공격별 회복·쿨타임 관리.</summary>
+    /// <summary>보스 공격을 예약·실행·완료 단계로 관리하고 회복 진입 시 슬롯별 쿨타임을 시작한다.</summary>
     public abstract class BossAttackHandler : AgentAttackHandler
     {
         private sealed class EquippedAttack
@@ -42,6 +42,7 @@ namespace ProjectRE
         protected BossAttackSO GetRuntimeAttack(int index) => index < _attacks.Count ? _attacks[index].Attack : null;
 #endif
 
+        /// <summary>사거리와 무관하게 쿨타임이 끝난 공격이 있는지 접근 State에서 확인한다.</summary>
         internal bool HasReadyAttack(float now)
         {
             foreach (var attack in _attacks)
@@ -51,6 +52,7 @@ namespace ProjectRE
             return false;
         }
 
+        /// <summary>사거리와 슬롯별 쿨타임을 충족한 공격 중 하나를 전이 시점에 예약한다.</summary>
         internal bool TryPrepareAttack(float distance, float direction, float now)
         {
             _eligible.Clear();
@@ -81,11 +83,13 @@ namespace ProjectRE
 
         internal void EndAttack()
         {
+            // 정상 완료 정보는 Attack.Exit 이후 Recovery.Enter에 전달한다.
             _completed = _active.Attack.IsComplete ? _active : null;
             _active.Attack.End();
             _active = null;
         }
 
+        /// <summary>직전 완료 공격의 회복 모션·시간을 반환하고 해당 슬롯의 쿨타임을 설정한다.</summary>
         internal (int AttackType, float Duration) BeginRecovery(float now)
         {
             var completed = _completed;

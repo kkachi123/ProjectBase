@@ -3,6 +3,7 @@ namespace ProjectRE
     using System;
     using UnityEngine;
 
+    /// <summary>완료된 공격의 회복 모션과 지속 시간을 적용한다. 경직과 다음 전이는 Factory가 구성한다.</summary>
     internal sealed class BossRecoveryState : AgentStateBase
     {
         private readonly BossAttackHandler _attack;

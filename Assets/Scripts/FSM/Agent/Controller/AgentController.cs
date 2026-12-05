@@ -7,8 +7,9 @@ using UnityEngine;
 [RequireComponent(typeof(Health))]
 
 /// <summary>
-/// Agent 공통 컴포넌트 초기화 및 Type 기반 FSM 상태 전환 관리.
+/// Agent 공통 초기화, 현재 State 실행·전환·종료, Animation Event 전달을 담당한다.
 /// </summary>
+/// <remarks>하위 Controller가 Factory의 상태 목록을 등록하고 시작 상태를 선택한다.</remarks>
 public abstract class AgentController : MonoBehaviour, IAgentAnimationListener , IAnimationEventSource
 {
     [Header("Data Assets")]
@@ -25,14 +26,13 @@ public abstract class AgentController : MonoBehaviour, IAgentAnimationListener ,
 
     protected virtual void Awake()
     {
-        // Core Component Initialization
         Health = GetComponent<Health>();
         Health?.Initialize(_statData.maxHealth);
 
-        // Handler Initialization
         _animationEventProxy?.Initialize(this);
     }
 
+    /// <summary>상태 목록을 채운 뒤 첫 State에 진입하기 전에 전환 콜백을 연결한다.</summary>
     protected virtual void Start()
     {
         foreach (AgentStateBase state in _states.Values)
@@ -60,6 +60,7 @@ public abstract class AgentController : MonoBehaviour, IAgentAnimationListener ,
         }
     }
 
+    /// <summary>현재 State를 비운 뒤 종료해 비활성화 후 파괴될 때 Exit가 중복되지 않게 한다.</summary>
     protected void ExitCurrentState()
     {
         AgentStateBase exitingState = _currentState;
@@ -97,7 +98,7 @@ public abstract class AgentController : MonoBehaviour, IAgentAnimationListener ,
             return;
         }
 
-        // Animation End 수신 시 공용 종료 이벤트 발행.
+        // 일반 모션의 종료 신호는 현재 State에 등록된 전이 규칙에서 소비한다.
         OnAnimationEnded?.Invoke();
     }
     public virtual void OnDeathFinished() { }

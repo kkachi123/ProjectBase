@@ -2,7 +2,8 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    /// <summary>개체별 비행 공격 설정·실행.</summary>
+    /// <summary>비행 전략이 공유하는 공격 방향 고정, Animator 진입, 충돌·표시 정리.</summary>
+    /// <remarks>돌진·타격·발사 시점은 각 전략의 물리 갱신과 Animation Event에서 처리한다.</remarks>
     public abstract class FlyingMonsterAttackSO : AgentAttackSO
     {
         public AttackData Data;

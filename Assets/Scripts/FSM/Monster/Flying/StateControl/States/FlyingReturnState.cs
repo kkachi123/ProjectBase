@@ -2,6 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
+    /// <summary>최초 XY 위치로 복귀한다. 대상을 다시 감지하면 Factory의 전이로 추적을 재개한다.</summary>
     public class FlyingReturnState : AgentStateBase
     {
         private readonly FlyingMonsterStateData _data;

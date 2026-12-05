@@ -4,6 +4,7 @@ namespace ProjectRE
     using System.Collections.Generic;
     using UnityEngine;
 
+    /// <summary>데몬 슬라임의 장착 SO·모션 타입을 보관하고 복제본에 전용 부품을 주입한다.</summary>
     [DisallowMultipleComponent]
     public sealed class DemonSlimeAttackHandler : BossAttackHandler, IAttackLoadoutSource
     {
@@ -24,6 +25,7 @@ namespace ProjectRE
         }
 
 #if UNITY_EDITOR
+        /// <summary>거리 Gizmo는 실행 중 복제본의 거리, 편집 중 원본의 거리를 표시한다.</summary>
         public IEnumerable<(string Label, float MaxDistance)> GetAttackRanges()
         {
             for (int i = 0; i < _attackDefinitions.Length; i++)

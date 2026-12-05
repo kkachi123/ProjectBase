@@ -16,6 +16,7 @@ namespace ProjectRE
         private Rect? _arena;
 
         internal Rect Arena => _arena ?? GetArena();
+        // 생존 여부는 진행 중 공격에, 구역 진입 여부는 교전 시작과 접근 전이에 사용한다.
         internal bool HasLivingPlayer => _player != null && _player.isActiveAndEnabled && !_player.Health.IsDead.Value;
         internal bool HasPlayerInArena => HasLivingPlayer && Arena.Contains(_player.transform.position);
         internal Vector2 PlayerPosition => _player.transform.position;
@@ -29,6 +30,7 @@ namespace ProjectRE
 
         internal void BindPlayer(PlayerController player) => _player = player;
 
+        /// <summary>보스 몸통이 전투 구역 안에 남도록 접근·도약의 X 목표를 제한한다.</summary>
         internal float ClampX(float x)
         {
             Rect arena = Arena;

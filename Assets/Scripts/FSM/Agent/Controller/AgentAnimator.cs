@@ -3,6 +3,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>SO의 Animator 파라미터 이름을 해시로 등록하고 공통 피격·사망 모션 값을 전달한다.</summary>
 public class AgentAnimator : MonoBehaviour, IHitAnimation, IDeathAnimation
 {
     protected enum AgentAnimationBoolType

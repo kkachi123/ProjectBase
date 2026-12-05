@@ -2,12 +2,14 @@ namespace ProjectRE
 {
     using System;
 
+    /// <summary>State 종료 전이가 구체 Controller 대신 구독하는 모션 종료 이벤트 계약.</summary>
     public interface IAnimationEventSource
     {
         event Action OnAnimationEnded;
     }
 
-    /// <summary>애니메이션 종료 신호를 소비하고 다음 상태를 결정.</summary>
+    /// <summary>현재 State에서 받은 모션 종료 신호를 전이 평가 시 한 번 소비한다.</summary>
+    /// <remarks>목적 State는 고정 타입이나 평가 시점의 접지·대상 상태에 따라 결정할 수 있다.</remarks>
     public sealed class AnimationEndTransition : IEventTransitionRule
     {
         private readonly IAnimationEventSource _eventSource;
@@ -45,6 +47,7 @@ namespace ProjectRE
                 _isSubscribed = false;
             }
 
+            // 피격 등으로 먼저 전이한 경우 보류된 신호가 다음 진입에 남지 않게 한다.
             _animationEnded = false;
         }
 

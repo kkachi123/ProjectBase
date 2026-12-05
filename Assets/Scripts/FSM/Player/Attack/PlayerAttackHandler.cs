@@ -24,8 +24,7 @@ namespace ProjectRE
         }
 
         [SerializeField] private AttackDefinition[] _attackDefinitions = Array.Empty<AttackDefinition>();
-        /// <summary>Combat Editor의 역할별 공격 SO 목록 조회용 접근자.</summary>
-        // 역할별 장착 원본 조회.
+        /// <summary>Combat Editor에 지상·공중 역할별 장착 원본 SO를 제공한다.</summary>
         IEnumerable<(ScriptableObject Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
         {
             foreach (AttackDefinition definition in _attackDefinitions)
@@ -57,7 +56,7 @@ namespace ProjectRE
             }
         }
 
-        /// <summary>지면·시작 비용 확인 후 이번 State의 전략·모션 선택.</summary>
+        /// <summary>전이 평가에서 접지·Stamina를 확인하고 전략만 선택한다. 비용은 State 진입 때 사용한다.</summary>
         public bool TryStartAttack()
         {
             PlayerAttackRole role = _groundDetector.IsGrounded ? PlayerAttackRole.GroundCombo : PlayerAttackRole.AirAttack;

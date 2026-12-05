@@ -10,6 +10,7 @@ namespace ProjectRE
         private bool _meetsTrackingConditions;
 
         protected Collider2D PlayerCollider { get; private set; }
+        /// <summary>거리·시야 검사에서 감지한 대상. 지상 추적의 높이 조건은 HasValidTarget에 반영한다.</summary>
         public Transform Root { get; private set; }
         public bool HasValidTarget => Root != null && _meetsTrackingConditions;
 
@@ -30,6 +31,7 @@ namespace ProjectRE
             _meetsTrackingConditions = detected && CanTrackDetectedTarget();
         }
 
+        /// <summary>공통 감지를 통과한 대상에 적용하는 몬스터별 추가 추적 조건.</summary>
         protected virtual bool CanTrackDetectedTarget() => true;
 
         public void Clear()

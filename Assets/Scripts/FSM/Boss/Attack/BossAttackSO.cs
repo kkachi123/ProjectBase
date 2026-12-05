@@ -2,6 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
+    /// <summary>보스 공격 후보·회복 설정과 개체별 전략의 실행 계약.</summary>
     public abstract class BossAttackSO : AgentAttackSO
     {
         [Header("공격 발동과 회복")]
@@ -28,6 +29,7 @@ namespace ProjectRE
         internal virtual void FixedExecute(float deltaTime) { }
         internal abstract void End();
 
+        /// <summary>실행당 한 번만 완료로 표시한다. 완료된 전략은 회복 전이의 대상이 된다.</summary>
         protected bool TryComplete()
         {
             if (IsComplete)

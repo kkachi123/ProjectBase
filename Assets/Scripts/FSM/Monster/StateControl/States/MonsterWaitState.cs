@@ -3,7 +3,8 @@ namespace ProjectRE
     using System;
     using UnityEngine;
 
-    /// <summary>이동을 멈추고 진입 시 정한 시간까지 대기.</summary>
+    /// <summary>순찰·상실 대기가 공유하는 이동 정지와 타이머.</summary>
+    /// <remarks>진입마다 대기 시간을 구한다. 지상 대기 자세와 전이 조건은 Factory에서 연결한다.</remarks>
     public abstract class MonsterWaitState : AgentStateBase
     {
         private readonly IAgentMovementStop _movement;

@@ -2,7 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    /// <summary>장착된 전투 구성의 FSM 실행과 종료 수명.</summary>
+    /// <summary>Prefab의 전투 구성에서 상태를 받아 보스 FSM과 이벤트 전달을 실행한다.</summary>
     public sealed class BossController : AgentController
     {
         [SerializeField] private BossCombatSetup _combatSetup;
@@ -18,6 +18,7 @@ namespace ProjectRE
 
         protected override void Start()
         {
+            // 최초 한 번 조립한 상태와 실행 SO를 재활성화 시에도 사용한다.
             _combat = _combatSetup.Build(Health, this);
             _states = _combat.States;
             base.Start();
@@ -42,6 +43,7 @@ namespace ProjectRE
 
         protected override void FixedUpdate()
         {
+            // 점프처럼 접지 상태에 의존하는 전략을 갱신하기 전에 센서를 읽는다.
             _combat?.RefreshSensors?.Invoke();
             if (!Health.IsDead.Value && _currentState is BossAttackState attack)
                 attack.FixedExecute(Time.fixedDeltaTime);
@@ -58,7 +60,7 @@ namespace ProjectRE
             if (type != AnimEventType.OnFrame || _currentState == null)
                 return;
 
-            // 중단된 모션의 늦은 종료 신호는 시작 State가 일치할 때만 소비한다.
+            // Hit 종료 Cue가 늦게 도착해 현재 Death State를 끝내는 일을 막는다.
             var endState = _combatSetup.ResolveEndCue(intParameter);
             if (endState != null)
             {

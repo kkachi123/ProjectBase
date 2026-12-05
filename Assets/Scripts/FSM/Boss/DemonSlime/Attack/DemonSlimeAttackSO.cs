@@ -2,6 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
+    /// <summary>데몬 슬라임 공격이 공유하는 방향 정렬·사각형 타격·중단 정리.</summary>
     public abstract class DemonSlimeAttackSO : BossAttackSO, IAttackDataSource
     {
         [Header("타격 판정")]
@@ -42,6 +43,7 @@ namespace ProjectRE
         }
     }
 
+    /// <summary>데몬 슬라임 Animation Clip의 OnAnimationOnFrame 정수 인자와 일치하는 값.</summary>
     internal enum DemonSlimeAnimationCue
     {
         CleaveHit = 1,
@@ -50,6 +52,7 @@ namespace ProjectRE
         DeathEnd = 4
     }
 
+    /// <summary>전략의 실행 복제본에만 주입하는 데몬 슬라임 개체의 부품 참조.</summary>
     internal sealed class DemonSlimeAttackContext
     {
         public Transform Owner { get; }

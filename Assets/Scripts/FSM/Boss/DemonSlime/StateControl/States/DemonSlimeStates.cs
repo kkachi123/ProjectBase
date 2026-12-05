@@ -2,12 +2,14 @@ namespace ProjectRE
 {
     using UnityEngine;
 
+    /// <summary>전투 구역에 살아 있는 Player가 진입할 때까지 대기한다.</summary>
     internal sealed class DemonSlimeIdleState : AgentStateBase
     {
         protected override void OnEnter() { }
         protected override void OnExecute(float deltaTime) { }
     }
 
+    /// <summary>공격 전이가 성립하지 않은 프레임의 접근 이동과 정지 자세를 처리한다.</summary>
     internal sealed class DemonSlimeApproachState : AgentStateBase
     {
         private readonly DemonSlimeStateData _data;
@@ -18,6 +20,7 @@ namespace ProjectRE
 
         protected override void OnExecute(float deltaTime)
         {
+            // 모든 슬롯이 쿨타임이면 접근 상태에서 정지한 채 공격 조건을 재평가한다.
             if (!_data.Ground.IsGrounded || !_data.Attack.HasReadyAttack(Time.time))
             {
                 StopMoving();

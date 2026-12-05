@@ -22,6 +22,7 @@ namespace ProjectRE
         }
     }
 
+    /// <summary>데몬 슬라임의 구역 진입·접근·회복 중 경직 규칙을 보스 공용 State에 연결한다.</summary>
     internal sealed class DemonSlimeStateFactory : AgentStateFactory<DemonSlimeStateData>
     {
         protected override void AddAgentStates(DemonSlimeStateData data, Dictionary<Type, AgentStateBase> states)
@@ -48,6 +49,7 @@ namespace ProjectRE
             approach.AddTransition(new ConditionTransition(typeof(AttackState), () => TryPrepareAttack(data)));
 
             var attack = states[typeof(AttackState)];
+            // 이미 시작한 공격은 상대가 구역 밖으로 이동해도 생존한 대상이 있으면 계속된다.
             attack.AddTransition(new ConditionTransition(typeof(DemonSlimeIdleState), () => !encounter.HasLivingPlayer));
             attack.AddTransition(new ConditionTransition(typeof(BossRecoveryState), () => data.Attack.IsComplete));
 
@@ -61,6 +63,7 @@ namespace ProjectRE
             hit.AddTransition(new AnimationEndTransition(data.AnimationEventSource, typeof(DemonSlimeApproachState)));
         }
 
+        /// <summary>접지와 수평 거리로 후보를 확인한다. 공격이 예약되면 접근 이동보다 전이가 먼저 실행된다.</summary>
         private static bool TryPrepareAttack(DemonSlimeStateData data)
         {
             if (!data.Ground.IsGrounded)

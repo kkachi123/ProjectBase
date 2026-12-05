@@ -2,6 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
+    /// <summary>도약 시 고정한 X 목표까지 이동하고 실제 바닥 접촉에서 착지 타격을 적용한다.</summary>
     [CreateAssetMenu(menuName = "Boss/Demon Slime/Jump Attack")]
     public sealed class DemonSlimeJumpAttackSO : DemonSlimeAttackSO
     {
@@ -39,6 +40,7 @@ namespace ProjectRE
                 return;
 
             Rigidbody2D body = Context.Body.attachedRigidbody;
+            // 준비 모션이 끝나는 도약 Cue 시점의 Player 위치로 목표를 고정한다.
             _goalX = Context.Encounter.ClampX(Context.Encounter.PlayerPosition.x);
             float deltaX = _goalX - body.position.x;
             _direction = Mathf.Sign(deltaX == 0f ? Context.Owner.localScale.x : deltaX);

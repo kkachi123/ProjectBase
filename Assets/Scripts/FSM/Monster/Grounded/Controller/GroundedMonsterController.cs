@@ -4,7 +4,7 @@ namespace ProjectRE
 
     [RequireComponent(typeof(GroundedMonsterAnimator), typeof(AgentMeleeHitHandler2D), typeof(GroundedMonsterAttackHandler))]
     [RequireComponent(typeof(GroundDetector), typeof(GroundedMotor2D), typeof(PlayerDetector))]
-    /// <summary>지상 몬스터의 이동·공격과 FSM 구성.</summary>
+    /// <summary>지상 부품을 초기화하고 전용 Factory로 FSM을 구성한다. Player 연결 수명은 MonsterController가 관리한다.</summary>
     public class GroundedMonsterController : MonsterController
     {
         [SerializeField] private GroundedMotorData _motorData;

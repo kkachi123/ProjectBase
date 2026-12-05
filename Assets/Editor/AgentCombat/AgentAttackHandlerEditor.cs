@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEditor;
 using ProjectRE;
 
+/// <summary>모든 파생 공격 Handler에 공통 Inspector와 Combat Editor 진입 버튼을 제공한다.</summary>
 [CustomEditor(typeof(AgentAttackHandler), true)]
 [CanEditMultipleObjects]
 internal sealed class AgentAttackHandlerEditor : Editor
