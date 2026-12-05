@@ -6,7 +6,7 @@ namespace ProjectRE
 
     /// <summary>지상 공격 장착·실행과 정상 종료 간격 적용.</summary>
     [DisallowMultipleComponent]
-    public class GroundedMonsterAttackHandler : MonsterAttackHandler<GroundedMonsterAttackSO>, IAttackLoadoutSource
+    public class GroundedMonsterAttackHandler : EnemyAttackHandler<GroundedMonsterAttackSO>, IAttackLoadoutSource
     {
         [Serializable]
         public struct AttackDefinition
@@ -17,13 +17,14 @@ namespace ProjectRE
 
         [SerializeField] private AttackDefinition[] _attackDefinitions = Array.Empty<AttackDefinition>();
         /// <summary>Combat Editor에 Inspector에서 장착한 원본 SO를 제공한다.</summary>
-        IEnumerable<(ScriptableObject Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
+        IEnumerable<(AgentAttackSO Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
         {
             foreach (AttackDefinition definition in _attackDefinitions)
                 if (definition.Attack != null)
                     yield return (definition.Attack, definition.Attack.name);
         }
 
+        private readonly AttackCooldown _cooldown = new();
         private GroundedMonsterTargetHandler _target;
         public GroundedMonsterAttackStatus Status => ActiveAttack.Status;
 
@@ -34,49 +35,27 @@ namespace ProjectRE
             _target = target;
             foreach (AttackDefinition definition in _attackDefinitions)
             {
-                GroundedMonsterAttackSO strategy = CreateRuntimeAttack(definition.Attack);
+                var strategy = RegisterAttack(definition.Attack, definition.AnimatorAttackType, _cooldown);
                 strategy.Initialize(motor, movement, target, animator, hitHandler, arrivalDistance, definition.AnimatorAttackType);
-                RegisterAttack(strategy);
             }
         }
 
         /// <summary>Chase의 정지 거리 판정에 사용한다. 실제 공격 예약은 간격을 별도로 확인한다.</summary>
         public bool IsInAttackRange(float deltaX) => HasAttackInRange(Mathf.Abs(deltaX));
 
-        protected override bool TryGetTargetDistance(out float distance)
-        {
-            bool hasTarget = _target.HasValidTarget;
-            distance = hasTarget ? Mathf.Abs(_target.DeltaX) : 0f;
-            return hasTarget;
-        }
+        public bool TryPrepareAttack() =>
+            _target.HasValidTarget && TryPrepareAttack(Mathf.Abs(_target.DeltaX), Time.time);
 
-        protected override float GetAttackDistance(GroundedMonsterAttackSO attack) => attack.AttackDistance;
-
-        /// <summary>이전 공격 Exit 후 예약된 전략을 현재 실행으로 승격.</summary>
-        public void BeginAttack()
-        {
-            ActivatePreparedAttack();
-            ActiveAttack.Begin();
-        }
-
-        public void Execute(float deltaTime) => ActiveAttack.Execute(deltaTime);
-        public void OnAttackFrame(int intParameter) => ActiveAttack.OnAttackFrame(intParameter);
+        protected override void OnBeginAttack(EquippedAttack attack) => attack.Attack.Begin();
 
         /// <summary>실제 정상 종료 한 번에만 다음 공격 가능 시각 기록.</summary>
-        public void OnAnimationEnd()
+        public override void OnAnimationEnd()
         {
             if (ActiveAttack.Status != GroundedMonsterAttackStatus.Attacking)
                 return;
-            ActiveAttack.OnAnimationEnd();
+            base.OnAnimationEnd();
             if (ActiveAttack.Status == GroundedMonsterAttackStatus.Completed)
-                StartCooldown(ActiveAttack.AttackInterval);
-        }
-
-        /// <summary>현재 실행만 정리. 재진입용 다음 선택은 유지.</summary>
-        public void EndAttack()
-        {
-            ActiveAttack.End();
-            ClearActiveAttack();
+                StartCooldown(_cooldown, ActiveAttack.AttackInterval, Time.time);
         }
 
         protected override void ClearRuntimeReferences()

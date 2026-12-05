@@ -17,7 +17,7 @@ namespace ProjectRE
 
         [SerializeField] private AttackDefinition[] _attackDefinitions = Array.Empty<AttackDefinition>();
 
-        IEnumerable<(ScriptableObject Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
+        IEnumerable<(AgentAttackSO Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
         {
             foreach (AttackDefinition definition in _attackDefinitions)
                 if (definition.Attack != null)
@@ -35,7 +35,7 @@ namespace ProjectRE
                     continue;
 
                 var attack = Application.isPlaying ? GetRuntimeAttack(i) ?? asset : asset;
-                yield return (asset.name, attack.MaxDistance);
+                yield return (asset.name, attack.MaxAttackDistance);
             }
         }
 #endif

@@ -16,8 +16,9 @@ namespace ProjectRE
         /// <summary>단계 인자와 무관하게 첫 데이터로 모든 공중 타격 처리.</summary>
         public override void OnAttackFrame(int attackStep)
         {
-            _hitHandler.SetPreviewData(StartData);
-            _hitHandler.PerformAttack(StartData);
+            var hit = FirstHit;
+            _hitHandler.SetPreviewData(hit);
+            _hitHandler.PerformAttack(hit);
         }
 
         /// <summary>공격 종료·중단 시 범위 표시 정리.</summary>

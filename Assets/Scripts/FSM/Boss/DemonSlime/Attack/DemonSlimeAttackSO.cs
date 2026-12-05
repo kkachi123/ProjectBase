@@ -3,13 +3,9 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>데몬 슬라임 공격이 공유하는 방향 정렬·사각형 타격·중단 정리.</summary>
-    public abstract class DemonSlimeAttackSO : BossAttackSO, IAttackDataSource
+    public abstract class DemonSlimeAttackSO : BossAttackSO, IAttackBoxSource
     {
-        [Header("타격 판정")]
-        [SerializeField] private AttackData _hit;
-
-        string IAttackDataSource.AttackDataFieldName => nameof(_hit);
-        AttackBoxOffsetMode IAttackDataSource.BoxOffsetMode => AttackBoxOffsetMode.MirrorHorizontal;
+        AttackBoxOffsetMode IAttackBoxSource.BoxOffsetMode => AttackBoxOffsetMode.MirrorHorizontal;
 
         private protected DemonSlimeAttackContext Context { get; private set; }
 
@@ -18,7 +14,7 @@ namespace ProjectRE
         protected sealed override void OnBegin(float direction)
         {
             Context.Motor.Move(Vector2.right * direction, 0f);
-            Context.HitHandler.SetPreviewData(_hit);
+            Context.HitHandler.SetPreviewData(FirstHit);
             OnPrepare();
         }
 
@@ -32,10 +28,10 @@ namespace ProjectRE
 
             Context.Motor.StopHorizontal();
             if (applyDamage)
-                Context.HitHandler.PerformAttack(_hit);
+                Context.HitHandler.PerformAttack(FirstHit);
         }
 
-        internal override void End()
+        public override void End()
         {
             Context.Motor.StopHorizontal();
             Context.HitHandler.ClearPreview();

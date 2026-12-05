@@ -8,16 +8,16 @@ public class AgentCombatEditor : EditorWindow
     private readonly struct AttackEditorEntry
     {
         public readonly string Label;
-        public readonly ScriptableObject Asset;
-        public readonly string DataPath;
+        public readonly AgentAttackSO Asset;
+        public readonly int HitIndex;
         public readonly AttackBoxOffsetMode BoxOffsetMode;
 
-        public AttackEditorEntry(string label, ScriptableObject asset, string dataPath,
+        public AttackEditorEntry(string label, AgentAttackSO asset, int hitIndex,
             AttackBoxOffsetMode boxOffsetMode)
         {
             Label = label;
             Asset = asset;
-            DataPath = dataPath;
+            HitIndex = hitIndex;
             BoxOffsetMode = boxOffsetMode;
         }
     }
@@ -102,7 +102,7 @@ public class AgentCombatEditor : EditorWindow
 
         AttackEditorEntry entry = _attacks[_selectedIndex];
         using (new EditorGUI.DisabledScope(true))
-            EditorGUILayout.ObjectField("Attack Strategy Asset", entry.Asset, typeof(ScriptableObject), false);
+            EditorGUILayout.ObjectField("Attack Strategy Asset", entry.Asset, typeof(AgentAttackSO), false);
 
         if (EditorApplication.isPlaying)
             EditorGUILayout.HelpBox("Editing source settings. Running attack copies update on the next Play session.", MessageType.Info);
@@ -121,7 +121,7 @@ public class AgentCombatEditor : EditorWindow
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Editing Values", EditorStyles.boldLabel);
-        EditorGUILayout.PropertyField(_attackData.FindPropertyRelative(nameof(AttackData.damage)), new GUIContent("Damage"));
+        EditorGUILayout.PropertyField(_attackData.FindPropertyRelative(nameof(AttackHitData.damage)), new GUIContent("Damage"));
         BoxAttackRangeEditor.DrawFields(_attackData);
         _isSceneHandleEnabled = EditorGUILayout.Toggle("Show Scene Handles", _isSceneHandleEnabled);
     }
@@ -185,22 +185,13 @@ public class AgentCombatEditor : EditorWindow
     {
         foreach (var (asset, label) in loadout.GetEquippedAttacks())
         {
-            if (asset == null || asset is not IAttackDataSource dataSource) continue;
+            if (asset == null || asset is not IAttackBoxSource boxSource) continue;
 
-            using var serializedAsset = new SerializedObject(asset);
-            SerializedProperty data = serializedAsset.FindProperty(dataSource.AttackDataFieldName);
-            if (data == null) continue;
-
-            if (!data.isArray)
+            int count = asset.Hits.Count;
+            for (int i = 0; i < count; i++)
             {
-                _attacks.Add(new AttackEditorEntry(label, asset, data.propertyPath, dataSource.BoxOffsetMode));
-                continue;
-            }
-
-            for (int i = 0; i < data.arraySize; i++)
-            {
-                string path = data.GetArrayElementAtIndex(i).propertyPath;
-                _attacks.Add(new AttackEditorEntry($"{label} / {i + 1}", asset, path, dataSource.BoxOffsetMode));
+                string entryLabel = count == 1 ? label : $"{label} / {i + 1}";
+                _attacks.Add(new AttackEditorEntry(entryLabel, asset, i, boxSource.BoxOffsetMode));
             }
         }
     }
@@ -222,7 +213,10 @@ public class AgentCombatEditor : EditorWindow
         if (_draft != null && _draft.targetObject != null)
         {
             _draft.Update();
-            _attackData = _draft.FindProperty(_attacks[_selectedIndex].DataPath);
+            var hits = _draft.FindProperty(AgentAttackSO.HitsPropertyPath);
+            int index = _attacks[_selectedIndex].HitIndex;
+            if (index < hits.arraySize)
+                _attackData = hits.GetArrayElementAtIndex(index);
         }
 
         Repaint();

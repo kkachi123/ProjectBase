@@ -25,7 +25,7 @@ namespace ProjectRE
 
         [SerializeField] private AttackDefinition[] _attackDefinitions = Array.Empty<AttackDefinition>();
         /// <summary>Combat Editor에 지상·공중 역할별 장착 원본 SO를 제공한다.</summary>
-        IEnumerable<(ScriptableObject Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
+        IEnumerable<(AgentAttackSO Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
         {
             foreach (AttackDefinition definition in _attackDefinitions)
                 if (definition.Attack != null)
@@ -61,7 +61,7 @@ namespace ProjectRE
         {
             PlayerAttackRole role = _groundDetector.IsGrounded ? PlayerAttackRole.GroundCombo : PlayerAttackRole.AirAttack;
             var attack = _strategies[role];
-            if (!_stamina.CanUse(attack.Strategy.StartData.usedStamina))
+            if (!_stamina.CanUse(attack.Strategy.UsedStamina))
                 return false;
 
             _selectedAttack = attack;
@@ -73,7 +73,7 @@ namespace ProjectRE
         {
             _animator.SetAttackType(_selectedAttack.AnimatorAttackType);
             _selectedAttack.Strategy.Begin();
-            _stamina.Use(_selectedAttack.Strategy.StartData.usedStamina);
+            _stamina.Use(_selectedAttack.Strategy.UsedStamina);
         }
 
         /// <summary>현재 전략에 타격 단계 전달.</summary>

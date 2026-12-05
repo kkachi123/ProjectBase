@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02470fd88f0ed204ea3d4afc862ec96d, type: 3}
   m_Name: FlyingEyeAttack1
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.FlyingContinuousRushAttackSO
-  Data:
-    damage: 2
-    offset: {x: 0, y: 0}
-    size: {x: 0, y: 0}
-    usedStamina: 0
+  _data:
+    _hits:
+    - damage: 2
+      offset: {x: 0, y: 0}
+      size: {x: 0, y: 0}
   AttackDistance: 3
   AttackInterval: 1.5
   Speed: 8

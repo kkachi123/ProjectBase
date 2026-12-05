@@ -11,8 +11,8 @@
 | 기술 | 개선 효과와 검증 근거 |
 | --- | --- |
 | **Agent FSM** | 같은 행동의 새 지상 몬스터는 Variant로 추가하고, 보스 전이는 공용 실행부를 재사용한 채 State와 전투 구성에서 확장할 수 있다. 임시 Skeleton Variant와 체력 조건 페이즈로 두 확장 경로를 검증했다. [FSM 개선 효과](../../Architecture/Agent_FSM_Architecture.md#개선-효과와-검증-근거) |
-| **공격 전략과 SO** | 복제·해제의 변경 지점이 네 Handler에서 공용 기반 한 곳으로 줄었다. 같은 원본을 장착한 개체끼리 실행 상태가 독립적이고 제거 시 해당 복제본만 해제되는 것을 확인했다. [공격 구조 개선 효과](../../Architecture/Attack_Strategy_Architecture.md#개선-효과와-검증-근거) |
-| **Combat Editor** | Inspector 등록이 **4개에서 1개**로 줄어 새 파생 Handler가 기존 편집 버튼을 재사용한다. 다섯 캐릭터의 항목 수가 유지됐고 새 Variant에서도 장착한 원본 SO가 편집 목록에 표시됐다. [편집 도구 개선 효과](../../Architecture/Combat_Editor_Architecture.md#개선-효과와-검증-근거) |
+| **공격 전략과 SO** | 복제·해제의 변경 지점이 네 Handler에서 공용 기반 한 곳으로 줄었다. 같은 원본을 장착한 개체끼리 실행 상태가 독립적이고 제거 시 해당 복제본만 해제되는 것을 확인했다. 후속 작업에서 일반 몬스터·보스의 공격 실행을 공용화하고, 타격 데이터와 Player의 스태미나 비용을 분리했다. [공격 구조 개선 효과](../../Architecture/Attack_Strategy_Architecture.md#개선-효과와-검증-근거) |
+| **Combat Editor** | Inspector 등록이 **4개에서 1개**로 줄어 새 파생 Handler가 기존 편집 버튼을 재사용한다. 다섯 캐릭터의 항목 수가 유지됐고 새 Variant에서도 장착한 원본 SO가 편집 목록에 표시됐다. 후속 작업에서 창이 공통 타격 배열을 읽고 저장하도록 통일했다. [편집 도구 개선 효과](../../Architecture/Combat_Editor_Architecture.md#개선-효과와-검증-근거) |
 
 FSM 스크립트 62개는 역할별 폴더로 이동했다. 코드와 스크립트 GUID, 검사한 Prefab 10개·씬 2개의 연결을 유지했고, Player·몬스터·보스의 주요 Play 동작을 회귀 검증했다. [통합 검증 기록](../../Refactoring_Log/FSM_Refactoring_Source_Log.md#433-fsm-폴더-정리와-통합-검증)
 

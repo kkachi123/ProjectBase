@@ -34,7 +34,7 @@ namespace ProjectRE
             _wallBlocked = false;
         }
 
-        internal override void OnFrame(int cue)
+        public override void OnFrame(int cue)
         {
             if (cue != (int)DemonSlimeAnimationCue.JumpLaunch || _launched || IsComplete)
                 return;
@@ -60,7 +60,7 @@ namespace ProjectRE
         }
 
         /// <summary>실제 접지 이탈과 하강 후 착지를 기준으로 타격.</summary>
-        internal override void FixedExecute(float deltaTime)
+        public override void FixedExecute(float deltaTime)
         {
             if (!_launched || IsComplete)
                 return;

@@ -6,14 +6,14 @@ internal static class BoxAttackRangeEditor
 {
     public static void DrawFields(SerializedProperty attackData)
     {
-        EditorGUILayout.PropertyField(attackData.FindPropertyRelative(nameof(AttackData.offset)), new GUIContent("Offset"));
-        EditorGUILayout.PropertyField(attackData.FindPropertyRelative(nameof(AttackData.size)), new GUIContent("Size"));
+        EditorGUILayout.PropertyField(attackData.FindPropertyRelative(nameof(AttackHitData.offset)), new GUIContent("Offset"));
+        EditorGUILayout.PropertyField(attackData.FindPropertyRelative(nameof(AttackHitData.size)), new GUIContent("Size"));
     }
 
     public static bool DrawSceneHandles(Transform origin, AttackBoxOffsetMode mode, SerializedProperty attackData)
     {
-        SerializedProperty offset = attackData.FindPropertyRelative(nameof(AttackData.offset));
-        SerializedProperty size = attackData.FindPropertyRelative(nameof(AttackData.size));
+        SerializedProperty offset = attackData.FindPropertyRelative(nameof(AttackHitData.offset));
+        SerializedProperty size = attackData.FindPropertyRelative(nameof(AttackHitData.size));
         Vector2 facing = new Vector2(origin.localScale.x, 0f);
         var pose = AttackBoxGeometry2D.GetPose(origin.position, offset.vector2Value, facing, mode);
         Vector2 boxSize = size.vector2Value;

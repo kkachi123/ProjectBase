@@ -5,7 +5,7 @@ namespace ProjectRE
 
     /// <summary>모션 중 돌진과 Event 단발 사각형 타격.</summary>
     [CreateAssetMenu(fileName = "FlyingFrameRushAttack", menuName = "ProjectRE/Monster/Flying Frame Rush")]
-    public class FlyingFrameRushAttackSO : FlyingMonsterAttackSO, IAttackDataSource
+    public class FlyingFrameRushAttackSO : FlyingMonsterAttackSO, IAttackBoxSource
     {
         private const AttackBoxOffsetMode OffsetMode = AttackBoxOffsetMode.RotateWithAttackDirection;
 
@@ -15,8 +15,7 @@ namespace ProjectRE
         private bool _hitConsumed;
         private readonly HashSet<IDamageable> _hitTargets = new();
 
-        string IAttackDataSource.AttackDataFieldName => nameof(Data);
-        AttackBoxOffsetMode IAttackDataSource.BoxOffsetMode => OffsetMode;
+        AttackBoxOffsetMode IAttackBoxSource.BoxOffsetMode => OffsetMode;
 
         public override void Begin(Vector2 direction)
         {
@@ -43,13 +42,15 @@ namespace ProjectRE
             }
             if (parameter != 2 || _hitConsumed) return;
             _hitConsumed = true;
+            if (FirstHit is not AttackHitData hit) return;
+
             _hitTargets.Clear();
-            GetRange(out Vector2 center, out float angle);
-            foreach (var target in Physics2D.OverlapBoxAll(center, Data.size, angle, Context.TargetMask))
+            GetRange(hit, out Vector2 center, out float angle);
+            foreach (var target in Physics2D.OverlapBoxAll(center, hit.size, angle, Context.TargetMask))
             {
                 if (!target.transform.IsChildOf(Context.Owner)
                     && target.TryGetComponent<IDamageable>(out var damageable) && _hitTargets.Add(damageable))
-                    AgentAttackHitUtility2D.Apply(target, Data.damage, Context.Owner.position);
+                    AgentAttackHitUtility2D.Apply(target, hit.damage, Context.Owner.position);
             }
             Context.Indicator.Hide();
         }
@@ -67,17 +68,19 @@ namespace ProjectRE
             }
         }
 
-        private void GetRange(out Vector2 center, out float angle)
+        private void GetRange(AttackHitData hit, out Vector2 center, out float angle)
         {
-            var pose = AttackBoxGeometry2D.GetPose(Context.Owner.position, Data.offset, Direction, OffsetMode);
+            var pose = AttackBoxGeometry2D.GetPose(Context.Owner.position, hit.offset, Direction, OffsetMode);
             center = pose.Center;
             angle = pose.Angle;
         }
 
         private void ShowRange()
         {
-            GetRange(out Vector2 center, out float angle);
-            Context.Indicator.ShowBox(center, Data.size, angle);
+            if (FirstHit is not AttackHitData hit) return;
+
+            GetRange(hit, out Vector2 center, out float angle);
+            Context.Indicator.ShowBox(center, hit.size, angle);
         }
 
         public override void End()

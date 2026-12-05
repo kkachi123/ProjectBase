@@ -31,17 +31,15 @@ namespace ProjectRE
             Animator.SetMoveSpeed(0f);
             Animator.SetAttackType(_animatorAttackType);
             Animator.SetAttack(true);
-            _hitHandler.SetPreviewData(Data);
+            _hitHandler.SetPreviewData(FirstHit);
             Status = GroundedMonsterAttackStatus.Attacking;
         }
 
-        public override void Execute(float deltaTime) { }
-
         /// <summary>공격 모션의 타격 Event에서 설정 데이터 적용.</summary>
-        public override void OnAttackFrame(int intParameter)
+        public override void OnFrame(int intParameter)
         {
             if (Status == GroundedMonsterAttackStatus.Attacking)
-                _hitHandler.PerformAttack(Data);
+                _hitHandler.PerformAttack(FirstHit);
         }
 
         /// <summary>준비 중 Event는 무시하고 실제 공격 모션 종료만 기록.</summary>
