@@ -18,6 +18,12 @@ namespace ProjectRE
         internal float Cooldown => _cooldown;
         internal bool IsComplete { get; private set; }
 
+        /// <summary>복제 전에 보스의 실행 구성과 호환되는지 확인한다.</summary>
+        internal virtual bool CanEquip(BossAttackContext context) => true;
+
+        /// <summary>장착 원본에서 만든 개체별 실행 SO에 참조를 연결한다.</summary>
+        internal virtual void Initialize(BossAttackContext context) { }
+
         internal void Begin(float direction)
         {
             IsComplete = false;

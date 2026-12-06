@@ -40,10 +40,6 @@ namespace ProjectRE
             return attack;
         }
 
-#if UNITY_EDITOR
-        protected TAttack GetRuntimeAttack(int index) => index < _attacks.Count ? _attacks[index].Attack : null;
-#endif
-
         protected bool HasAttackInRange(float distance)
         {
             foreach (var attack in _attacks)

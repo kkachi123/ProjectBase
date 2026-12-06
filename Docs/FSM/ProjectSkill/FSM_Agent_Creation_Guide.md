@@ -83,7 +83,7 @@ Player: 입력 → AttackTransition → PlayerAttackHandler.TryStartAttack
 | 지상 완성 Variant | `Assets/Prefabs/Agent/Monster/Grounded/{AgentName}/{AgentName}.prefab` |
 | 지상 종별 Clip·Override·Stat·Motor·작업용 Sprite | `Assets/Prefabs/Agent/Monster/Grounded/{AgentName}/` 아래 `Animations/`, `ScriptableObjects/`, `Sprites/` |
 | 공중 Monster 에셋 | `Assets/Prefabs/Agent/Monster/Flying/{AgentName}/` 아래 종별 분류 |
-| 보스 전투 구성 예시 | `Assets/Prefabs/Agent/Boss/DemonSlime/DemonSlime.prefab`의 `BossController`, `DemonSlimeCombatSetup`, `BossEncounter`, `DemonSlimeAttackHandler` |
+| 보스 전투 구성 예시 | `Assets/Prefabs/Agent/Boss/DemonSlime/DemonSlime.prefab`의 `BossController`, `DemonSlimeCombatSetup`, `BossEncounter`, `BossAttackHandler` |
 
 - `BasicMonster.prefab`은 Stat·Motor 데이터가 비어 있는 템플릿이다. `Goblin.prefab`을 연결 사례로 삼고 Variant에 종별 참조를 채운다.
 - Root에는 Controller·Animator 어댑터·Motor·Rigidbody2D·Collider2D·Health·근접 타격·GroundDetector·PlayerDetector를 둔다. Monster에는 Input·BT를 추가하지 않는다. Visual에는 SpriteRenderer·실제 Unity Animator·Proxy를 둔다.

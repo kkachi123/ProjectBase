@@ -1,18 +1,72 @@
 namespace ProjectRE
 {
-    /// <summary>완료된 보스 공격을 회복 State에 전달하고 회복 진입 시 해당 공격의 쿨타임을 시작한다.</summary>
-    public abstract class BossAttackHandler : EnemyAttackHandler<BossAttackSO>
+    using System;
+    using System.Collections.Generic;
+    using UnityEngine;
+
+    /// <summary>보스 공격을 장착하고 회복 진입 시 완료된 공격의 쿨타임을 시작한다.</summary>
+    [DisallowMultipleComponent]
+    public sealed class BossAttackHandler : EnemyAttackHandler<BossAttackSO>, IAttackLoadoutSource
     {
+        [Serializable]
+        private struct AttackDefinition
+        {
+            public int AnimatorAttackType;
+            public BossAttackSO Attack;
+        }
+
+        [SerializeField] private AttackDefinition[] _attackDefinitions = Array.Empty<AttackDefinition>();
+
+#if UNITY_EDITOR
+        private readonly List<(string Label, BossAttackSO Attack)> _runtimeAttacksForGizmo = new();
+#endif
+
         private ICombatAnimation _animation;
         private EquippedAttack _completed;
         private float _direction;
 
         internal bool IsComplete => ActiveAttack.IsComplete;
 
-        protected void Initialize(ICombatAnimation animation) => _animation = animation;
+        internal void Initialize(ICombatAnimation animation, BossAttackContext context)
+        {
+            _animation = animation;
+            foreach (var definition in _attackDefinitions)
+            {
+                var source = definition.Attack;
+                if (source == null || !source.CanEquip(context))
+                    continue;
 
-        protected T EquipAttack<T>(T source, int animationType) where T : BossAttackSO =>
-            RegisterAttack(source, animationType, new AttackCooldown());
+                var runtime = RegisterAttack(source, definition.AnimatorAttackType, new AttackCooldown());
+                runtime.Initialize(context);
+#if UNITY_EDITOR
+                _runtimeAttacksForGizmo.Add((source.name, runtime));
+#endif
+            }
+        }
+
+        IEnumerable<(AgentAttackSO Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
+        {
+            foreach (var definition in _attackDefinitions)
+                if (definition.Attack != null)
+                    yield return (definition.Attack, definition.Attack.name);
+        }
+
+#if UNITY_EDITOR
+        /// <summary>편집 중에는 원본, Play 중에는 실제 등록된 각 슬롯의 실행 SO를 조회한다.</summary>
+        public IEnumerable<(string Label, float MaxDistance)> GetAttackRanges()
+        {
+            if (Application.isPlaying)
+            {
+                foreach (var (label, attack) in _runtimeAttacksForGizmo)
+                    yield return (label, attack.MaxAttackDistance);
+                yield break;
+            }
+
+            foreach (var definition in _attackDefinitions)
+                if (definition.Attack != null)
+                    yield return (definition.Attack.name, definition.Attack.MaxAttackDistance);
+        }
+#endif
 
         /// <summary>공격이 예약된 시점의 좌우 방향을 실행에 전달한다.</summary>
         internal bool TryPrepareAttack(float distance, float direction, float now)
@@ -49,6 +103,9 @@ namespace ProjectRE
             base.ClearRuntimeReferences();
             _completed = null;
             _animation = null;
+#if UNITY_EDITOR
+            _runtimeAttacksForGizmo.Clear();
+#endif
         }
     }
 }

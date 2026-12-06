@@ -2,10 +2,10 @@ using ProjectRE;
 using UnityEditor;
 using UnityEngine;
 
-internal static class DemonSlimeAttackRangeGizmo
+internal static class BossAttackRangeGizmo
 {
     [DrawGizmo(GizmoType.Selected)]
-    private static void Draw(DemonSlimeAttackHandler attack, GizmoType _)
+    private static void Draw(BossAttackHandler attack, GizmoType _)
     {
         if (!attack.TryGetComponent<Collider2D>(out var body)) return;
 

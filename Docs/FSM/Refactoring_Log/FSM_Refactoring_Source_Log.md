@@ -660,6 +660,13 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 이동 스크립트 10개의 GUID와 Agent Prefab 10개의 스크립트 참조가 이동 전후 일치했다. 가상 입력으로 Player 이동·5유닛 대시를 확인했고 Goblin·Skeleton 순찰과 Flying Eye XY 비행을 확인했다. 데몬 슬라임 JumpAttack은 도약 후 실제 착지에서 피해 3, Cleave는 피해 2를 적용했다. 공격 중 피해와 회복 중 경직을 확인했다.
 - 이동 전후 Unity 컴파일 오류와 Prefab Missing Script는 0건이다. `InGame` 직접 실행에서는 기존 Managers 연결 오류인 `InGameUI.Awake()`와 `PlayerController.OnDeathFinished()`가 재현됐다.
 
+### 4.38 보스 공격 장착과 지상 전략 공용화
+
+- 공용 `BossAttackHandler`가 `BossAttackSO`와 Animator 타입을 장착한다. 지상 Cleave·JumpAttack은 개체별 이동·타격 설정으로 실행되며, Jump만 공중 모션 콜백을 사용한다.
+- 데몬 슬라임 Prefab의 장착 컴포넌트와 두 공격의 스크립트·SO GUID, Animator 연결, 타격 배열, `InGame` 구역 38 × 18 및 Y 오프셋 5를 대조했다. 거리 Gizmo 등록과 조회값 6·12, Combat Editor의 사각형 타격 2개를 확인했다. Scene 뷰 캡처에서는 청록색 거리선과 라벨을 확인하지 못했다. 컴파일 오류와 데몬 슬라임 Prefab·씬 인스턴스의 Missing Script는 0건이다.
+- 2026-12-06 `InGame`에서 가상 이동 입력으로 Jump 착지 피해 3, Cleave 피해 2, 회복 진입 쿨타임 3.5·1.5초와 회복 중 경직을 확인했다. 치명타 뒤 늦은 경직 Cue를 전달해도 사망 모션 종료에 맞춰 제거됐다.
+- Play 중 별도 지상 Motor·Animator·타격 Handler에 같은 SO 두 개를 장착했다. 빈 슬롯과 호환되지 않는 이동 구성을 제외하고, 복제본·쿨타임과 Play Gizmo 슬롯이 개체별로 독립적임을 확인했다. 도약 시 고정한 X로 착지, 벽 앞 수평 정지, 착지 타임아웃의 피해 차단, 중단 시 공중 모션·표시·속도 정리를 확인했다. Console에는 `InGame` 직접 실행의 기존 `InGameUI.Awake()` 참조 오류가 세션마다 1건씩 기록됐다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.
