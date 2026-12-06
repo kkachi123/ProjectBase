@@ -12,7 +12,7 @@
 
 ## 2. 재사용 경계
 
-- `GroundedMonsterController`는 `MonsterController`의 Player 연결과 실행 수명을 사용한다. 지상 이동은 `GroundedAgent`의 `GroundedMotor2D`·`GroundedMovementHandler2D`·`GroundDetector`를 재사용한다.
+- `GroundedMonsterController`는 `MonsterController`의 Player 연결과 실행 수명을 사용한다. 지상 이동은 `Agent/Move/2D/Grounded/`의 `GroundedMotor2D`·`GroundedMovementHandler2D`·`GroundDetector`를 재사용한다.
 - 공통 흐름이 같으면 Controller·State를 복제하지 않고 BasicMonster의 Variant로 제작.
 - State: PatrolWait·Patrol·Chase·LostTargetWait·Return·Attack·Hit·Death. 시작 PatrolWait.
 - Factory 순서: 공통 State → 전용 State → Death/Hit/행동 Rule. 실제 전이는 ITransitionRule만 결정.

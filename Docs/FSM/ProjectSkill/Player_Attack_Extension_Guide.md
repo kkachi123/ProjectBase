@@ -87,7 +87,7 @@ Clip End → OnAnimationEnded → AnimationEndTransition → State.Exit → 전�
 - 역할 목록 순서는 선택에 영향을 주지 않는다. **지상 SO 내부의 타격 배열 순서는 콤보 단계와 대응**하므로 임의로 바꾸지 않는다.
 - 공통 타격 배열에는 피해량·오프셋·크기를, `PlayerAttackSO`의 `Used Stamina`에는 공격 시작 비용을 입력한다. 모션 선택값은 `AttackDefinition.AnimatorAttackType`에 역할별로 설정한다.
 - 공격 SO는 `Assets/Prefabs/Agent/Player/ScriptableObjects/Attacks/`에 배치한다. 현재 PlayerGroundComboAttack.asset과 PlayerAirAttack.asset 두 개다.
-- Player Stats의 공격 목록은 사용하지 않는다. 새 Player 공격을 기존 `AgentStatData.attackDatas`에 중복 등록하지 않는다. 지상 Monster도 전용 MonsterAttackSO를 사용한다.
+- 최대 체력·스태미나·회복률·피격 무적 시간은 `PlayerStatData`에서, 타격과 공격 시작 비용은 각 `PlayerAttackSO`에서 설정한다.
 - 모션 선택값은 콤보 단계 번호가 아니다. 현재 지상 콤보 중 AttackType은 1을 유지한다.
 
 ## 5. 추가 방식별 작업

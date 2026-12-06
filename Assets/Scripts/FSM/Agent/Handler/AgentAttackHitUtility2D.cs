@@ -7,8 +7,9 @@ namespace ProjectRE
     {
         public static void Apply(Collider2D target, float damage, Vector3 origin)
         {
-            if (target.TryGetComponent(out IDamageable damageable))
-                damageable.TakeDamage(damage);
+            if (!target.TryGetComponent(out IDamageable damageable) || !damageable.TakeDamage(damage))
+                return;
+
             if (target.TryGetComponent(out IKnockbackListener knockbackListener))
                 knockbackListener.HandleKnockback((target.transform.position - origin).normalized);
         }

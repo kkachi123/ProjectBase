@@ -653,6 +653,13 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - Unity Editor API로 공격 SO 11개와 타격 항목 13개를 이전했다. 이전 값·순서·GUID와 Prefab·씬의 장착 참조를 대조했다. Player 전용 비용은 지상 0.3, 공중 1이다. Combat Editor에서 기존 항목 수와 피해량을 확인했고, 메모리 복제본의 콤보 2타 편집을 저장해 선택 항목만 바뀌는 것을 확인했다.
 - 2026-12-05 `InGame`에서 가상 키로 Player 지상 콤보의 1·2타 피해 1·2와 3타의 피해 1씩 네 번을 확인했다. 공중 공격과 각각의 진입당 비용, 비용 부족 시 진입 차단을 확인했다. Goblin 일반, Skeleton 배후, Flying Eye 세 공격, 데몬 슬라임 Cleave·Jump의 피해도 유지됐다. Unity 컴파일 오류는 0건이며 Play Console에는 기존 `InGameUI.Awake()` 참조 오류 1건이 기록됐다.
 
+### 4.37 Player 능력치 분리·피격 무적·공용 이동 정리
+
+- `AgentStatData`에는 최대 체력을 둔다. Player 기본 Prefab과 Variant에 새 `PlayerStatData`를 연결하고 기존 체력 10·스태미나 10·초당 회복률 1과 무적 0.5초를 확인했다. 몬스터·보스 SO 4개의 GUID·체력과 Prefab 참조를 보존했다.
+- 2026-12-06 `InGame`에서 같은 프레임의 두 타격과 체력 알림 중 재호출을 검증했다. 2 피해와 첫 넉백만 적용됐다. 무적 중 함정 접촉·투사체 충돌과 일시정지, 무적 만료 직후 재피격과 0초 설정의 연속 피해, 치명타의 `DeathState` 전이를 확인했다.
+- 이동 스크립트 10개의 GUID와 Agent Prefab 10개의 스크립트 참조가 이동 전후 일치했다. 가상 입력으로 Player 이동·5유닛 대시를 확인했고 Goblin·Skeleton 순찰과 Flying Eye XY 비행을 확인했다. 데몬 슬라임 JumpAttack은 도약 후 실제 착지에서 피해 3, Cleave는 피해 2를 적용했다. 공격 중 피해와 회복 중 경직을 확인했다.
+- 이동 전후 Unity 컴파일 오류와 Prefab Missing Script는 0건이다. `InGame` 직접 실행에서는 기존 Managers 연결 오류인 `InGameUI.Awake()`와 `PlayerController.OnDeathFinished()`가 재현됐다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.

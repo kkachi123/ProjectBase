@@ -21,7 +21,8 @@
 | Animator·Clip Event·피해 | `Agent/Controller/AgentAnimator.cs`, `IAgentAnimator.cs`(같은 폴더), `Agent/Handler/AgentAnimationEventProxy.cs`, `AgentMeleeHitHandler2D.cs`(같은 폴더) |
 | 기본 Monster 재사용 사례 | `Monster/Grounded/Controller/`, `StateControl/`, `Attack/`, `Handler/`, `SOData/` |
 | 보스 실행·전투 구성 | `Boss/Controller/`, `Boss/DemonSlime/Controller/`, `Boss/DemonSlime/StateControl/` |
-| 추가 행동이 있을 때 | `GroundedAgent/`, `Player/`의 해당 State·Factory·Handler |
+| 공용 이동과 센서 | `Agent/Move/2D/Grounded/`, `Agent/Move/2D/Flying/`. 이동 유형별 FactoryData는 `Agent/StateControl/` |
+| 능력치 | 공용 최대 체력은 `Agent/SOData/AgentStatData.cs`. Player 스태미나와 피격 무적 설정은 `Player/SOData/PlayerStatData.cs` |
 
 Agent 에셋은 `Assets/Prefabs/Agent/` 아래 `Player/`, `Monster/`, `Boss/`로 분류한다. 지상 에셋은 `Assets/Prefabs/Agent/Monster/Grounded/`의 `BasicMonster.prefab`, `Goblin/Goblin.prefab`, `Animations/BasicMonster_Anim.controller`를 확인한다. 지상 일반 Monster는 [현재 제작 가이드](FSM_Grounded_Monster_Creation_Guide.md)를 따른다. 과거 계획·가상 설계를 구현된 기능으로 취급하지 않는다.
 

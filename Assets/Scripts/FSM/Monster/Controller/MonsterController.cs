@@ -6,6 +6,10 @@ namespace ProjectRE
     /// <summary>지상·비행 몬스터가 공유하는 Player 연결, 대상 갱신, State 종료 흐름.</summary>
     public abstract class MonsterController : AgentController
     {
+        [Header("Data Assets")]
+        [SerializeField] private AgentStatData _statData;
+        protected override AgentStatData StatData => _statData;
+
         private IMonsterTarget _monsterTarget;
         private IAgentMovementStop _movementStop;
         private Type _patrolWaitState;

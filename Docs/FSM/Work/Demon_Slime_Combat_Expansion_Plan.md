@@ -1,6 +1,6 @@
 # 데몬 슬라임 보스전 확장 계획
 
-다음 작업은 2단계 Player 피격 무적이다. 보스 전투는 `BossController`가 실행하고, `DemonSlimeCombatSetup`과 `DemonSlimeStateFactory`가 상태·전이를 연결한다. [Agent FSM 리팩토링 결과](Result/Agent_FSM_Refactoring_Result.md)
+다음 작업은 3단계 보스 공격 장착과 기존 전략 공용화다. 보스 전투는 `BossController`가 실행하고, `DemonSlimeCombatSetup`과 `DemonSlimeStateFactory`가 상태·전이를 연결한다. [Agent FSM 리팩토링 결과](Result/Agent_FSM_Refactoring_Result.md)
 
 ## 목표
 
@@ -29,12 +29,13 @@
 
 **검증** — 전 공격 쿨타임 중 정지와 행동 재개, 근거리 무작위 선택, 중거리 즉시 점프 및 접근 중 공격 발동을 확인했다. Cleave의 타격 판정과 Gizmo가 조회하는 거리값도 확인했다. [검증 기록](../Refactoring_Log/FSM_Refactoring_Source_Log.md#421-데몬-슬라임-controller-책임-분리)
 
-### 2. Player 피격 무적
+### 2. Player 능력치 분리·피격 무적·공용 이동 정리
 
-- [ ] Player의 첫 피해가 수락된 즉시 짧은 무적을 시작한다. 체력 변화 알림 전에 무적을 설정해 같은 프레임의 후속 타격을 차단한다.
-- [ ] 피해 수락 결과를 공용 피해 전달 경로에 연결한다. 피해가 수락된 경우에만 넉백을 적용한다. 무적 시간은 Player 설정에서 조정하고, 기존 Monster·Boss의 피해 규칙은 유지한다.
+- [x] 공용 `AgentStatData`는 최대 체력을, `PlayerStatData`는 스태미나와 피격 무적 시간을 추가로 설정한다. Player 기본 Prefab·Variant의 기존 수치와 몬스터·보스의 연결을 확인했다.
+- [x] 피해가 수락되면 체력 알림 전에 무적 종료 시각을 기록한다. 수락된 피해에만 넉백을 적용한다. Player의 초기 무적 시간은 게임 시간 0.5초다.
+- [x] 지상·비행 이동 코드와 센서를 `Agent/Move/2D/`에, 두 `StateFactoryData`를 `Agent/StateControl/`에 배치한다. 스크립트 GUID와 Prefab 참조를 대조했다.
 
-**검증** — 같은 프레임에 두 타격이 겹치면 첫 타격의 피해와 넉백만 적용된다. 무적이 끝난 뒤에는 다음 타격이 정상 적용된다.
+**검증** — 같은 프레임의 중첩 피해·넉백, 함정·투사체 충돌, 일시정지, 무적 만료·비활성화, Player 사망 전이를 확인했다. 이동 후 Player 이동·대시, Goblin·Skeleton 순찰, Flying Eye XY 비행, 데몬 슬라임 착지 타격·회복 중 경직을 확인했다. [검증 기록](../Refactoring_Log/FSM_Refactoring_Source_Log.md#437-player-능력치-분리피격-무적공용-이동-정리)
 
 ### 3. 보스 공격 장착과 기존 전략 공용화
 
