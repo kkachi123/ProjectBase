@@ -30,8 +30,10 @@ classDiagram
     AgentController <|-- PlayerController
     AgentController <|-- MonsterController
     AgentController <|-- BossController
-    MonsterController <|-- GroundedMonsterController
-    MonsterController <|-- FlyingMonsterController
+    PlayerController --> PlayerSetup : 입력과 이동 부품 조립
+    MonsterController --> MonsterSetup : 몬스터 전투 구성
+    MonsterSetup <|-- GroundedMonsterSetup
+    MonsterSetup <|-- FlyingMonsterSetup
     AgentController --> AgentStateBase : 실행과 종료
     AgentStateBase --> ITransitionRule : 등록 순서로 평가
     MonsterController --> MonsterPlayerConnection : 대상 연결
@@ -43,8 +45,8 @@ classDiagram
 | 책임 | 구현 |
 | --- | --- |
 | 공통 실행 | `AgentController`가 현재 State를 실행하고 교체한다. `AgentStateBase`는 등록 순서대로 전이를 평가하며 진입·종료 때 이벤트형 전이를 구독·해제한다. |
-| Player | `PlayerController`가 지상 Motor와 이동 Handler를 연결한다. `PlayerStateFactory`가 접지·공중·Dash·공격 전이를 구성한다. 공격이 끝나면 접지 상태에 따라 `GroundedState` 또는 `FallState`로 전환한다. |
-| 일반 몬스터 | `MonsterController`가 Player 연결과 공격 종료 신호를 처리한다. `MonsterTargetHandler`는 대상 참조와 생존·거리·시야 검사를, `MonsterWaitState`는 이동 정지와 대기 타이머를 공유한다. |
+| Player | `PlayerSetup`이 입력·이동·공격을 초기화해 `PlayerStateFactory`에 전달한다. `PlayerController`는 첫 지상 상태 진입 후 스폰 준비를 공개하고 사망 모션 종료 후 Run 실패를 알린다. |
+| 일반 몬스터 | 지상·비행 Setup이 이동 부품과 Factory를 연결한다. 하나의 `MonsterController`가 Player 연결·State 실행·공격 종료 신호와 실행 SO 해제를 담당한다. `MonsterTargetHandler`와 `MonsterWaitState`는 공통 감지와 대기 규칙을 제공한다. |
 | 보스 | `BossController`가 Prefab의 `BossCombatSetup`에서 상태 목록·시작 상태·실행 의존성을 받는다. `DemonSlimeCombatSetup`이 이동·센서·공격 전략을 연결하고 전투 규칙은 `DemonSlimeStateFactory`가 구성한다. |
 
 ### 일반 몬스터 행동
@@ -106,6 +108,7 @@ stateDiagram-v2
 
 - **공통 행동의 수정 범위가 줄었다.** Player 연결 수명은 공용 `MonsterController`, 대기 타이머는 공용 `MonsterWaitState`에서 수정한다. 지상·비행 전용 전이와 이동 규칙은 각 Factory와 State에서 조정할 수 있다.
 - **공용화 후에도 같은 행동의 새 지상 몬스터는 에셋으로 추가할 수 있다.** 기존 Controller와 Factory를 재사용하고, 종별 외형·수치·장착 공격은 Prefab Variant와 SO, Animator Override에서 설정한다.
+- **조립 위치와 공통 전이 규칙이 일정하다.** Player·일반 몬스터·보스의 부품 연결은 Setup에서 찾을 수 있다. 일반 몬스터가 공유하는 사망·피격 우선순위와 대상 재인식 등록은 `MonsterTransitionRules`에서 관리한다. [Controller 비교](Agent_Controller_Comparison.md)
 - **보스 전투 규칙을 실행부와 독립적으로 확장할 수 있다.** 체력에 따른 페이즈 같은 규칙을 추가하는 작업은 State와 전투 구성에 집중되고, 공용 Controller의 시작·갱신·종료 처리를 재사용한다.
 
 ### 검증 근거

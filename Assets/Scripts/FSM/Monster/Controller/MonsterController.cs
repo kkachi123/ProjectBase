@@ -3,42 +3,42 @@ namespace ProjectRE
     using System;
     using UnityEngine;
 
-    /// <summary>지상·비행 몬스터가 공유하는 Player 연결, 대상 갱신, State 종료 흐름.</summary>
-    public abstract class MonsterController : AgentController
+    /// <summary>Setup이 조립한 몬스터 FSM의 대상 연결, 실행과 종료를 관리한다.</summary>
+    [DisallowMultipleComponent]
+    public sealed class MonsterController : AgentController
     {
         [Header("Data Assets")]
         [SerializeField] private AgentStatData _statData;
+        [SerializeField] private MonsterSetup _setup;
         protected override AgentStatData StatData => _statData;
 
-        private IMonsterTarget _monsterTarget;
-        private IAgentMovementStop _movementStop;
-        private Type _patrolWaitState;
-        private Type _chaseState;
+        private MonsterRuntime _runtime;
         private MonsterPlayerConnection _playerConnection;
 
-        /// <summary>전용 Factory가 구성한 상태 목록에 전이를 연결하고 최초 순찰 대기를 시작한다.</summary>
-        private protected void StartMonster(IMonsterTarget target, IAgentMovementStop movementStop,
-            Type patrolWaitState, Type chaseState)
+        protected override void Awake()
         {
-            _monsterTarget = target;
-            _movementStop = movementStop;
-            _patrolWaitState = patrolWaitState;
-            _chaseState = chaseState;
+            base.Awake();
+            _setup.Prepare();
+        }
 
+        protected override void Start()
+        {
+            _runtime = _setup.Build(Health, this);
+            _states = _runtime.States;
             base.Start();
             _playerConnection = new MonsterPlayerConnection(BindPlayer);
             _playerConnection.Connect();
-            ChangeState(Health.IsDead.Value ? typeof(DeathState) : _patrolWaitState);
+            ChangeState(Health.IsDead.Value ? typeof(DeathState) : _runtime.PatrolWaitState);
         }
 
-        protected virtual void OnEnable()
+        private void OnEnable()
         {
-            // 최초 활성화는 StartMonster가 맡고, 이후에는 최신 Player를 기준으로 행동을 다시 고른다.
+            // 최초 시작 이후에는 최신 Player를 기준으로 행동을 다시 고른다.
             if (_playerConnection == null)
                 return;
 
             _playerConnection.Connect();
-            Type aliveState = _monsterTarget.HasValidTarget ? _chaseState : _patrolWaitState;
+            Type aliveState = _runtime.Target.HasValidTarget ? _runtime.ChaseState : _runtime.PatrolWaitState;
             ChangeState(Health.IsDead.Value ? typeof(DeathState) : aliveState);
         }
 
@@ -46,33 +46,43 @@ namespace ProjectRE
         {
             // State의 추적·상실 판단에 이번 프레임의 감지 결과를 사용한다.
             if (Health.IsDead.Value)
-                _monsterTarget.Clear();
+                _runtime.Target.Clear();
             else
-                _monsterTarget.Refresh();
+                _runtime.Target.Refresh();
 
             base.Update();
+            _setup.AfterStateUpdate(_currentState, Health.IsDead.Value);
         }
 
-        protected virtual void OnDisable()
-        {
-            if (_playerConnection == null)
-                return;
+        protected override void FixedUpdate() => _setup.FixedTick(_currentState, Health.IsDead.Value);
 
-            _playerConnection.Disconnect();
-            ExitCurrentState();
-            _movementStop.Stop();
-            _monsterTarget.Clear();
+        private void OnDisable()
+        {
+            if (_playerConnection != null)
+            {
+                _playerConnection.Disconnect();
+                ExitCurrentState();
+                _runtime.Movement.Stop();
+                _runtime.Target.Clear();
+            }
+            _setup.ClearPendingMotion();
+        }
+
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
+            _runtime?.Attack.Dispose();
         }
 
         private void BindPlayer(PlayerController player)
         {
             if (player == null)
             {
-                _monsterTarget.Clear();
+                _runtime.Target.Clear();
                 return;
             }
 
-            _monsterTarget.BindPlayer(player.Health, player.GetComponent<Collider2D>());
+            _runtime.Target.BindPlayer(player.Health, player.GetComponent<Collider2D>());
         }
 
         public override void OnAnimationEvent(AnimEventType type, int intParameter = 0)

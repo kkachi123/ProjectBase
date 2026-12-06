@@ -22,6 +22,7 @@ GameObject:
   - component: {fileID: 396939088099968938}
   - component: {fileID: 7307054896481694828}
   - component: {fileID: 4642858764327218376}
+  - component: {fileID: 1600941926975400784}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -57,9 +58,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b555bc994db8f194fba2a9c5d0b2f364, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _statData: {fileID: 11400000, guid: 9bdfe049f75f5264da0df95bdabb0c07, type: 2}
   _animationEventProxy: {fileID: 8638326237852265103}
-  _motorData: {fileID: 11400000, guid: b052bdbf92f96df4ca1699d02055e658, type: 2}
+  _statData: {fileID: 11400000, guid: 9bdfe049f75f5264da0df95bdabb0c07, type: 2}
+  _setup: {fileID: 1600941926975400784}
 --- !u!114 &6786316900135613947
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -267,6 +268,19 @@ MonoBehaviour:
   - Role: 1
     AnimatorAttackType: 3
     Attack: {fileID: 11400000, guid: 45c708618f835ba4a97b135105466b48, type: 2}
+--- !u!114 &1600941926975400784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6748850014222937685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c821f919cc53d948a38748014f5bae7, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.PlayerSetup
+  _motorData: {fileID: 0}
 --- !u!1 &8998790350646415857
 GameObject:
   m_ObjectHideFlags: 0
@@ -348,7 +362,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -482516885
-  m_SortingLayer: 7
+  m_SortingLayer: 9
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 3447589828770737623, guid: c4ad0a0de0e5c7e44aec7cc7d1b688bb, type: 3}

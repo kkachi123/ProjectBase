@@ -35,7 +35,7 @@ Agent 에셋은 `Assets/Prefabs/Agent/` 아래 `Player/`, `Monster/`, `Boss/`로
 | 독립적인 새 행동·전이 필요 | State·Rule·Handler·Animator 기능을 필요한 만큼 추가 |
 | 초기화·시작·사망·실행 정책 자체가 다름 | Controller·FactoryData·Factory 확장 검토 |
 
-`AgentController`는 FSM 실행·Health·Animation Event를 관리한다. `PlayerController`, `MonsterController`, `BossController`가 이를 상속한다. 지상·비행 Monster는 `MonsterController`의 Player 연결과 실행 수명을 공유하고 각각의 이동 도구와 Factory를 사용한다. Boss는 Prefab에 장착한 `BossCombatSetup`에서 State와 실행 의존성을 받는다.
+`AgentController`는 FSM 실행·Health·Animation Event를 관리한다. `PlayerController`, `MonsterController`, `BossController`가 이를 상속한다. Player는 `PlayerSetup`, 지상·비행 Monster는 `GroundedMonsterSetup`·`FlyingMonsterSetup`, Boss는 보스별 `BossCombatSetup`을 사용한다. Setup은 Prefab 루트의 Controller에 연결하고, State와 전이는 해당 Factory에서 구성한다.
 
 ### 기본 Monster 계약
 
@@ -57,9 +57,9 @@ Agent 에셋은 `Assets/Prefabs/Agent/` 아래 `Player/`, `Monster/`, `Boss/`로
 ## 4. 코드 제작 순서
 
 1. **필수 참조 확인**: StatData·MotorData·Proxy 등 공통 Awake에서 사용할 데이터를 먼저 확인한다. `RequireComponent`는 SO·Animator·직렬화 참조를 연결하지 않는다.
-2. **초기화**: 공통 Awake 후 자기 Component·Animator를 초기화한다. Player는 Input·공격 Handler를, Monster는 최초 Start에서 대상·전략·HomeX를 준비한 뒤 전용 FactoryData를 구성한다. Boss는 `BossCombatSetup.Build()`에서 이동 부품·Animator·공격·Factory를 연결한다. Input·AttackStarter는 Player 경로에 주입한다.
+2. **초기화**: `PlayerSetup`은 Controller의 `Awake`에서 호출해 Input·이동·공격 부품을 구성한다. `MonsterSetup`은 `Awake`의 `Prepare()`로 부품을 확보하고 `Start`의 `Build()`에서 최초 위치·대상·공격 전략으로 Factory를 구성한다. Boss는 첫 `Start`에서 `BossCombatSetup.Build()`를 호출한다.
 3. **Factory 구성**: `AddCommonStates → AddAgentStates → ConfigureTransitions`. 기본 공통 State는 Hit·Death다. State 추가·교체를 끝낸 뒤 최종 객체에 Rule을 등록한다. Type 키·전이 수명은 State 가이드를 따른다.
-4. **시작·실행 연결**: State 구성을 마친 뒤 base.Start가 전환 이벤트를 연결한다. 시작 State는 각 Controller에서 선택한다. Monster는 대상 갱신 후 base.Update를 한 번 호출한다. 직접 상속한 Controller는 FixedUpdate를 구현하고 필요한 접지 갱신을 보존한다.
+4. **시작·실행 연결**: State 구성을 마친 뒤 `base.Start()`가 전환 이벤트를 연결한다. 일반 몬스터는 대상 갱신 후 `base.Update()`를 한 번 호출하며 물리 주기 실행을 Setup에 전달한다. 비행에서 피격 전환이 끝난 후 넉백을 적용하는 순서를 지킨다.
 5. **종료 정책 연결**: 기본 `OnDeathFinished()`는 빈 함수다. 요구한 삭제·비활성화·유지 정책을 구현한다. `OnDestroy()`를 재정의하면 공통 State Exit를 먼저 수행한 뒤 공격 Handler.Dispose로 실행 SO 복제본을 제거한다. 풀링은 비활성화·재활성화 시 구독·Health·State·Animator·속도 초기화를 별도 설계한다.
 
 ### 공격 흐름
@@ -86,7 +86,7 @@ Player: 입력 → AttackTransition → PlayerAttackHandler.TryStartAttack
 | 보스 전투 구성 예시 | `Assets/Prefabs/Agent/Boss/DemonSlime/DemonSlime.prefab`의 `BossController`, `DemonSlimeCombatSetup`, `BossEncounter`, `BossAttackHandler` |
 
 - `BasicMonster.prefab`은 Stat·Motor 데이터가 비어 있는 템플릿이다. `Goblin.prefab`을 연결 사례로 삼고 Variant에 종별 참조를 채운다.
-- Root에는 Controller·Animator 어댑터·Motor·Rigidbody2D·Collider2D·Health·근접 타격·GroundDetector·PlayerDetector를 둔다. Monster에는 Input·BT를 추가하지 않는다. Visual에는 SpriteRenderer·실제 Unity Animator·Proxy를 둔다.
+- Root에는 Controller·Setup·Animator 어댑터·Motor·Rigidbody2D·Collider2D·Health와 대상에 필요한 타격·감지 부품을 둔다. 일반 몬스터의 행동은 Factory·State·전이 규칙으로 구성한다. Visual에는 SpriteRenderer·실제 Unity Animator·Proxy를 둔다.
 - 같은 행동이면 Override로 Idle·Move·Attack·Hit·Death Clip을 교체한다. 새 State·parameter·분기는 기반 Animator Controller를 확장해야 한다.
 - Collider의 피해 수신 컴포넌트와 CombatHandler의 `TryGetComponent` 판정, 대상 LayerMask·공격 범위·방향을 확인한다. PPU·pivot·Visual scale·Collider를 함께 조정한다. 현재 Motor는 Root scale을 x=±1, y=z=1로 설정하므로 외형 크기는 Visual에서 조절한다.
 - 원본 에셋·기존 GUID를 보존한다. Scene·Prefab·Animator·Clip·SO 편집은 연결된 Unity Editor의 CLI/MCP·Editor API로 수행하고 YAML 참조를 직접 수정하지 않는다. 사용자 Scene의 dirty·Play 상태와 기존 배치를 보존한다.

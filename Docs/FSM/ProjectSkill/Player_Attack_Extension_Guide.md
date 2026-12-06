@@ -21,7 +21,7 @@
 | 설정·전략 생성·선택 | `Player/Attack/PlayerAttackHandler.cs` |
 | 실행 계약·기존 전략 | `Player/Attack/PlayerAttackSO.cs`, `Player/Attack/AttackStrategy/PlayerGroundComboAttackSO.cs`, `PlayerAirAttackSO.cs`(같은 폴더) |
 | 공격 설정 | 공격 SO의 `AttackHitData` 배열과 Player 전용 `Used Stamina` 필드 |
-| 초기화·State 연결 | `Player/Controller/PlayerController.cs`, `Player/StateControl/PlayerStateFactory.cs`, `Player/StateControl/States/PlayerAttackState.cs` |
+| 초기화·State 연결 | `Player/Controller/PlayerSetup.cs`, `Player/StateControl/PlayerStateFactory.cs`, `Player/StateControl/States/PlayerAttackState.cs` |
 | 공용 State·전이 수명 | `Agent/StateControl/AgentStateBase.cs`, `Agent/StateControl/States/AttackState.cs`, `Agent/StateControl/TransitionRules/Attack/AttackTransition.cs`, `Agent/StateControl/TransitionRules/AnimationEndTransition.cs` |
 | Event·타격·Animator 계약 | `Agent/Handler/AgentAnimationEventProxy.cs`, `AgentMeleeHitHandler2D.cs`, `Agent/Controller/IAgentAnimator.cs` |
 | Parameter 연결 | `Player/Controller/PlayerAnimator.cs`, `Player/SOData/PlayerAnimationDataSO.cs` |
@@ -47,7 +47,7 @@ Animator·Clip은 `Assets/Prefabs/Agent/Player/Animations/`의 `Hero_Anim.contro
 
 | 구성 | 책임 |
 | --- | --- |
-| PlayerController | Component 확보·의존성 주입·Factory 구성 |
+| PlayerSetup | Component 확보·의존성 주입·Factory 호출 |
 | PlayerAttackHandler | Inspector 역할/모션 선택값/SO 목록, 개체별 SO 복제·주입·제거, 선택·시작 가능 판정, 모션 타입 적용·비용 소비 |
 | PlayerAttackState | 공통 Attack Bool과 Handler의 진입·타격·종료 연결 |
 | PlayerAttackSO 파생 클래스 | 단계별 수치와 공격별 실행·타격·입력 구독·Trigger·Preview 정리 |
@@ -181,7 +181,7 @@ Base Layer
 - End Event는 FSM 전이 요청이다. AnimationEndTransition → State.Exit → IsAttack false·AttackType 0 → Animator Exit의 순서를 유지한다. Animator의 Exit만 연결해 FSM 종료 Event를 생략하지 않는다.
 - Proxy·Controller의 `intParameter`는 일반 정수 전달용이며, 공격 경로에서만 `attackStep`으로 해석한다. 현재 OnFrame 처리 대상은 AttackState 계열이다.
 - 실제 Unity Animator와 Proxy는 같은 GameObject에 연결한다. 기존 함수 이름·Event 시점을 임의로 바꾸지 않는다.
-- 타격 Handler의 `_targetLayer`, 기존 SO 값·GUID·Prefab Override를 보존한다. 역할별 Attack과 AnimatorAttackType은 PlayerController의 `_attackHandler._attackDefinitions`에 설정한다.
+- 타격 Handler의 `_targetLayer`, 기존 SO 값·GUID·Prefab Override를 보존한다. 역할별 Attack과 AnimatorAttackType은 Player 루트의 `PlayerAttackHandler`에 설정한다.
 - 지정·신규 Clip과 End Clip은 `Assets/Prefabs/Agent/Player/Animations/`, 공격 SO는 `Assets/Prefabs/Agent/Player/ScriptableObjects/Attacks/`, 전용 SO 전략 클래스는 `Assets/Scripts/FSM/Player/Attack/AttackStrategy/`에 배치한다. 기존 사용자 경로·공유 에셋은 필요 없이 이동하지 않는다.
 - Scene·Prefab·Animator·Clip·SO는 Unity Editor API로 변경한다. CLI는 샌드박스 밖에서 실행한다. 미저장 Scene을 자동 저장·재로드하지 않으며, 연결 불가 시 수동 설정 위치·값을 안내한다.
 - 코드 주석은 짧은 단답형으로 작성한다. 과도한 throw 검증·중복 null 체크·임시 Migration·Verification 스크립트를 추가하지 않는다.
