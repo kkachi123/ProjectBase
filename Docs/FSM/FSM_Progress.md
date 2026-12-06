@@ -9,6 +9,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
 | Agent FSM 리팩토링 | 완료 | 목표 구조를 실제 코드·Prefab과 대조하고 Variant·새 공격·보스 페이즈 확장을 검증했다. [리팩토링 결과](Work/Result/Agent_FSM_Refactoring_Result.md) |
+| Agent Setup 구조 통일 | 완료 | Player·몬스터 조립을 Setup에 두고 일반 몬스터는 Controller와 공통 전이 등록을 공유한다. Play 회귀, Prefab·씬 참조와 맵 미리보기 테스트를 확인했다. [Setup 구조 통일 결과](Work/Result/Agent_Setup_Refactoring_Result.md) |
 | Player | 구현 완료/검증 필요 | Title에서 진입한 Variant의 이동·벽 Dash·콤보·공중 공격·피격·사망을 확인했다. 세부 입력 경계·공격 범위 비교가 남았다. |
 | 지상 Monster | 구현 완료/검증 필요 | Goblin·Skeleton의 순찰·추적·일반/배후 공격·상실 대기·복귀·피격·사망을 확인했다. 종별 공격 범위와 밸런스 확인이 남았다. |
 | Flying Monster | 구현 완료/검증 필요 | Flying Eye의 세 공격·후퇴 간격·넉백·투사체 수명을 확인했다. 공격별 범위와 추가 경계 조건 확인이 남았다. |

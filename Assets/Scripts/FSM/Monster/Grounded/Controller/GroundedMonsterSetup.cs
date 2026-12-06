@@ -4,8 +4,8 @@ namespace ProjectRE
 
     [RequireComponent(typeof(GroundedMonsterAnimator), typeof(AgentMeleeHitHandler2D), typeof(GroundedMonsterAttackHandler))]
     [RequireComponent(typeof(GroundDetector), typeof(GroundedMotor2D), typeof(PlayerDetector))]
-    /// <summary>지상 부품을 초기화하고 전용 Factory로 FSM을 구성한다. Player 연결 수명은 MonsterController가 관리한다.</summary>
-    public class GroundedMonsterController : MonsterController
+    /// <summary>지상 부품과 Factory를 연결하고 접지 상태를 갱신한다.</summary>
+    public sealed class GroundedMonsterSetup : MonsterSetup
     {
         [SerializeField] private GroundedMotorData _motorData;
         [SerializeField] private GroundedMonsterBehaviorDataSO _behaviorData;
@@ -19,9 +19,8 @@ namespace ProjectRE
         private PlayerDetector _detector;
         private Collider2D _bodyCollider;
 
-        protected override void Awake()
+        internal override void Prepare()
         {
-            base.Awake();
             _attackHandler = GetComponent<GroundedMonsterAttackHandler>();
             _monsterAnimator = GetComponent<GroundedMonsterAnimator>();
             _monsterAnimator.Initialize();
@@ -34,11 +33,11 @@ namespace ProjectRE
         }
 
         /// <summary>대상 유무와 무관하게 최초 위치·전략·FSM 구성 후 Player 연결.</summary>
-        protected override void Start()
+        internal override MonsterRuntime Build(Health health, IAnimationEventSource animationEvents)
         {
             var target = new GroundedMonsterTargetHandler(_detector, _bodyCollider, _behaviorData.MaxTargetHeightDifference);
             _attackHandler.Initialize(_motor, _movement, target, _monsterAnimator, _combatHandler, _behaviorData.ArrivalDistance);
-            _states = new GroundedMonsterStateFactory().CreateStates(new GroundedMonsterStateFactoryData
+            var states = new GroundedMonsterStateFactory().CreateStates(new GroundedMonsterStateFactoryData
             {
                 Owner = transform,
                 HomeX = transform.position.x,
@@ -48,20 +47,20 @@ namespace ProjectRE
                 BehaviorData = _behaviorData,
                 Target = target,
                 Attack = _attackHandler,
-                Health = Health,
-                AnimationEventSource = this
+                Health = health,
+                AnimationEventSource = animationEvents
             });
-            StartMonster(target, _movement, typeof(GroundedMonsterPatrolWaitState), typeof(GroundedMonsterChaseState));
+            return new MonsterRuntime
+            {
+                States = states,
+                Target = target,
+                Movement = _movement,
+                Attack = _attackHandler,
+                PatrolWaitState = typeof(GroundedMonsterPatrolWaitState),
+                ChaseState = typeof(GroundedMonsterChaseState)
+            };
         }
 
-        protected override void FixedUpdate() => _groundDetector.UpdateGroundedStatus();
-
-        /// <summary>현재 State 종료 후 개체별 공격 SO 복제본 제거.</summary>
-        protected override void OnDestroy()
-        {
-            base.OnDestroy();
-            _attackHandler.Dispose();
-        }
-
+        internal override void FixedTick(AgentStateBase state, bool isDead) => _groundDetector.UpdateGroundedStatus();
     }
 }

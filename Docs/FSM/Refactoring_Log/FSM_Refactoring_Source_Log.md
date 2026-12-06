@@ -667,6 +667,12 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 2026-12-06 `InGame`에서 가상 이동 입력으로 Jump 착지 피해 3, Cleave 피해 2, 회복 진입 쿨타임 3.5·1.5초와 회복 중 경직을 확인했다. 치명타 뒤 늦은 경직 Cue를 전달해도 사망 모션 종료에 맞춰 제거됐다.
 - Play 중 별도 지상 Motor·Animator·타격 Handler에 같은 SO 두 개를 장착했다. 빈 슬롯과 호환되지 않는 이동 구성을 제외하고, 복제본·쿨타임과 Play Gizmo 슬롯이 개체별로 독립적임을 확인했다. 도약 시 고정한 X로 착지, 벽 앞 수평 정지, 착지 타임아웃의 피해 차단, 중단 시 공중 모션·표시·속도 정리를 확인했다. Console에는 `InGame` 직접 실행의 기존 `InGameUI.Awake()` 참조 오류가 세션마다 1건씩 기록됐다.
 
+### 4.39 Agent Setup 구조 통일과 일반 몬스터 실행 공용화
+
+- `PlayerSetup`과 지상·비행 `MonsterSetup`이 부품과 Factory를 연결한다. 두 일반 몬스터는 같은 `MonsterController`에서 Player 연결·상태 실행·공격 종료와 실행 SO 해제를 처리한다. 사망·피격 우선순위와 대상 재인식 등록은 `MonsterTransitionRules`에 모았다.
+- 2026-12-06 `Title → InGameChunk`에서 Player 초기 상태·HUD·이동·점프·벽 Dash·지상 콤보·공중 공격·피격 무적·Run 실패를 검증했다. `InGame`에서 지상 일반·배후 공격, 비행 세 공격과 후퇴·피격 넉백, 데몬 슬라임 Cleave·Jump 착지·회복 및 사망을 확인했다.
+- Prefab 10개·씬 4개의 Missing Script와 컴파일 오류는 0건이다. Player 지연 등록·교체·해제와 몬스터 재연결, 실행 SO 재사용·파괴, 기존 Override와 EditMode 테스트 1건을 확인했다. `InGame` 직접 실행의 기존 UI 참조 오류는 재현됐다. [작업 전후와 검증 결과](../Work/Result/Agent_Setup_Refactoring_Result.md)
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.

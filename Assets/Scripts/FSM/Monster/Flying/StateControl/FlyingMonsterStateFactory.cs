@@ -20,19 +20,10 @@ namespace ProjectRE
 
         protected override void ConfigureTransitions(FlyingMonsterStateData data, Dictionary<Type, AgentStateBase> states)
         {
-            // State마다 피격 이벤트를 따로 구독하고, 사망·피격을 일반 행동보다 먼저 평가한다.
-            foreach (var pair in states)
-            {
-                if (pair.Key == typeof(DeathState)) continue;
-                pair.Value.AddTransition(new DeathTransition(data.Health.IsDead));
-                if (pair.Key != typeof(HitState))
-                    pair.Value.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
-            }
-
-            // 재인식은 대기 만료나 복귀 완료보다 우선한다.
-            foreach (Type type in new[] { typeof(FlyingPatrolWaitState), typeof(FlyingPatrolState),
-                typeof(FlyingLostTargetWaitState), typeof(FlyingReturnState) })
-                states[type].AddTransition(new ConditionTransition(typeof(FlyingChaseState), () => data.Target.HasValidTarget));
+            MonsterTransitionRules.AddDamagePriority(states, data.Health);
+            MonsterTransitionRules.AddTargetReacquired(states, data.Target, typeof(FlyingChaseState),
+                typeof(FlyingPatrolState), typeof(FlyingPatrolWaitState),
+                typeof(FlyingLostTargetWaitState), typeof(FlyingReturnState));
 
             var patrol = (FlyingPatrolState)states[typeof(FlyingPatrolState)];
             patrol.AddTransition(new ConditionTransition(typeof(FlyingPatrolWaitState), () => patrol.Arrived));

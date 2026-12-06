@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 8653674729123717503}
   - component: {fileID: 5210232932357125474}
   - component: {fileID: 4349228672596391420}
+  - component: {fileID: 553015134675079010}
   m_Layer: 9
   m_Name: BasicMonster
   m_TagString: Untagged
@@ -224,6 +225,21 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundedMonsterAttackHandler
   _attackDefinitions: []
+--- !u!114 &553015134675079010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2968562680067613100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 721ec5b1db3b1c043b2dd4a8eed482f9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.MonsterController
+  _animationEventProxy: {fileID: 1449512428884320504}
+  _statData: {fileID: 0}
+  _setup: {fileID: 1348327245228352073}
 --- !u!1 &6212682088628437652
 GameObject:
   m_ObjectHideFlags: 0

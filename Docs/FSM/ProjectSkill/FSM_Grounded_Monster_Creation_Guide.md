@@ -6,13 +6,13 @@
 
 - [AGENTS.md](../../Skill/AGENTS.md)와 [Plan_Guide.md](../../Skill/Plan_Guide.md)를 읽고 사용자 변경을 보존한다.
 - 종 이름, Sprite·Idle/Move/Attack/Hit/Death 모션, Stat·Motor·행동·공격 수치, 장착 전략, 검증 씬을 확인한다.
-- GroundedMonsterController·GroundedMonsterStateFactory·GroundedMonsterTargetHandler·MonsterAttackHandler와 GroundedMonsterAttackSO·파생 SO를 읽는다.
+- `MonsterController`·`GroundedMonsterSetup`·`GroundedMonsterStateFactory`·`GroundedMonsterTargetHandler`·`GroundedMonsterAttackHandler`와 `GroundedMonsterAttackSO`의 파생 SO를 읽는다.
 - 연결 예시는 BasicMonster.prefab과 Goblin·Skeleton Variant. 변경 전후 구조·검증 이력은 [리팩토링 로그](../Refactoring_Log/FSM_Refactoring_Source_Log.md) 4.10~4.12절 참고.
 - 스크립트는 `Assets/Scripts/FSM/Monster/Grounded/`의 `Controller/`, `StateControl/`, `Attack/`, `Handler/`, `SOData/`에서 확인한다. 공용 `PlayerDetector`는 `Monster/Detector/`에 있다.
 
 ## 2. 재사용 경계
 
-- `GroundedMonsterController`는 `MonsterController`의 Player 연결과 실행 수명을 사용한다. 지상 이동은 `Agent/Move/2D/Grounded/`의 `GroundedMotor2D`·`GroundedMovementHandler2D`·`GroundDetector`를 재사용한다.
+- `MonsterController`가 Player 연결과 실행 수명을 맡는다. `GroundedMonsterSetup`은 `Agent/Move/2D/Grounded/`의 `GroundedMotor2D`·`GroundedMovementHandler2D`·`GroundDetector`와 지상용 Factory를 연결한다.
 - 공통 흐름이 같으면 Controller·State를 복제하지 않고 BasicMonster의 Variant로 제작.
 - State: PatrolWait·Patrol·Chase·LostTargetWait·Return·Attack·Hit·Death. 시작 PatrolWait.
 - Factory 순서: 공통 State → 전용 State → Death/Hit/행동 Rule. 실제 전이는 ITransitionRule만 결정.
@@ -45,7 +45,7 @@
 
 1. 지상 공용 BasicMonster.prefab의 종별 Variant를 `Assets/Prefabs/Agent/Monster/Grounded/{종}/{종}.prefab`에 생성.
 2. 종별 Animations·ScriptableObjects·Sprites는 `Assets/Prefabs/Agent/Monster/Grounded/{종}/` 아래 배치.
-3. Stat·GroundedMotor·MonsterBehaviorDataSO와 장착 `GroundedMonsterAttackSO`를 할당한다. Basic 템플릿의 Stat·Motor·Behavior·공격 목록은 비어 있으므로 종별 Variant에서 채운다.
+3. 종별 Variant에서 `MonsterController`의 Stat, `GroundedMonsterSetup`의 Motor·행동 SO, `GroundedMonsterAttackHandler`의 공격 SO 목록을 할당한다. 기본 템플릿의 Controller와 Setup 연결을 상속한다.
 4. PlayerDetector의 반경·offset·obstacleMask와 Collider 설정. Root의 Detector는 하나만 유지.
 5. Visual의 실제 Animator·SpriteRenderer·Proxy 하나를 MonsterAnimator와 Controller에 연결.
 6. AnimatorOverride로 Idle·Move·Attack·Hit·Death Clip을 교체한다. 지상 공용 Animator와 파라미터 설정 MonsterAnimationData는 Monster/Grounded/Animations에 둔다. 공용 Animator의 AttackType 1·2는 각각 Monster_Attack·Monster_Attack2 슬롯에 대응한다. 장착한 공격의 AnimatorAttackType과 Override 슬롯을 일치시키고, 그 밖의 모션 분기는 기반 Animator를 확장한다.
