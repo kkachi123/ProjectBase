@@ -44,7 +44,7 @@ namespace ProjectRE
 
             Vector2 origin = Motor.transform.position;
             Vector2 start = origin + new Vector2(_spawnOffset.x * _direction.x, _spawnOffset.y);
-            Quaternion rotation = Quaternion.Euler(0f, 0f, _direction.x < 0f ? 180f : 0f);
+            Quaternion rotation = Quaternion.Euler(0f, _direction.x < 0f ? 180f : 0f, 0f);
             var wave = Instantiate(_projectile.Prefab, start, rotation);
             wave.Initialize(_projectile, _direction, _projectileDamage, _projectileTargets, origin);
         }

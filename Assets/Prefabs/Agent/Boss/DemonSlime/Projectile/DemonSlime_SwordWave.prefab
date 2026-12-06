@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 2594283558223468433}
   - component: {fileID: 1984012513330007713}
   - component: {fileID: 6894861316329571565}
-  - component: {fileID: 8194545326065734942}
   - component: {fileID: 1389806820132500504}
+  - component: {fileID: 796941269394260742}
   m_Layer: 0
   m_Name: DemonSlime_SwordWave
   m_TagString: Untagged
@@ -82,17 +82,17 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 728234859
   m_SortingLayer: 8
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 1535033418, guid: 00b3d21fa267e0c4bb2d68ffb22b6699, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1.7777778, y: 1.2222222}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!95 &6894861316329571565
@@ -117,8 +117,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!58 &8194545326065734942
-CircleCollider2D:
+--- !u!114 &1389806820132500504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1266782850152628153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3066cf29381023743a737f4f7f5c5517, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.AgentProjectile2D
+--- !u!61 &796941269394260742
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -151,17 +163,15 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.45
---- !u!114 &1389806820132500504
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1266782850152628153}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3066cf29381023743a737f4f7f5c5517, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.AgentProjectile2D
+  m_Offset: {x: 0.5, y: -0.1}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.546875, y: 0.5}
+    oldSize: {x: 1.7777778, y: 1.2222222}
+    newSize: {x: 1.7777778, y: 1.2222222}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 2.9, y: 7.8}
+  m_EdgeRadius: 0

@@ -3,7 +3,7 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>직선 투사체 이동·충돌·소멸.</summary>
-    [RequireComponent(typeof(Animator), typeof(CircleCollider2D))]
+    [RequireComponent(typeof(Animator))]
     public class AgentProjectile2D : MonoBehaviour
     {
         private ProjectileDataSO _data;
@@ -14,6 +14,7 @@ namespace ProjectRE
         private float _remaining;
         private bool _active;
         private Animator _animator;
+        private Collider2D _hitCollider;
 
         // 발사 설정과 소유자 없는 독립 수명 초기화.
         public void Initialize(ProjectileDataSO data, Vector2 direction, float damage, LayerMask targetMask, Vector2 origin)
@@ -24,7 +25,9 @@ namespace ProjectRE
             _targetMask = targetMask;
             _origin = origin;
             _remaining = data.Lifetime;
-            GetComponent<CircleCollider2D>().radius = data.Radius;
+            _hitCollider = GetComponent<Collider2D>();
+            if (_hitCollider is CircleCollider2D circle)
+                circle.radius = data.Radius;
             _animator = GetComponent<Animator>();
             _active = true;
         }
@@ -34,7 +37,7 @@ namespace ProjectRE
             if (!_active) return;
             float distance = _data.Speed * Mathf.Min(Time.fixedDeltaTime, _remaining);
             Vector2 start = transform.position;
-            var hits = Physics2D.CircleCastAll(start, _data.Radius, _direction, distance, _targetMask | _data.ObstacleMask);
+            var hits = CastHits(start, distance);
             RaycastHit2D nearest = default;
             float nearestDistance = float.PositiveInfinity;
             foreach (var hit in hits)
@@ -57,10 +60,24 @@ namespace ProjectRE
             if (_remaining <= 0f) BeginDeath();
         }
 
+        private RaycastHit2D[] CastHits(Vector2 start, float distance)
+        {
+            int layers = _targetMask | _data.ObstacleMask;
+            if (_hitCollider is BoxCollider2D box)
+            {
+                Vector2 scale = transform.lossyScale;
+                Vector2 size = Vector2.Scale(box.size, new Vector2(Mathf.Abs(scale.x), Mathf.Abs(scale.y)));
+                float angle = Vector2.SignedAngle(Vector2.right, transform.right);
+                return Physics2D.BoxCastAll(transform.TransformPoint(box.offset), size, angle, _direction, distance, layers);
+            }
+
+            return Physics2D.CircleCastAll(start, _data.Radius, _direction, distance, layers);
+        }
+
         private void BeginDeath()
         {
             _active = false;
-            GetComponent<CircleCollider2D>().enabled = false;
+            _hitCollider.enabled = false;
             _animator.SetBool("IsDissolving", true);
         }
 
