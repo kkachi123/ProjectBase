@@ -5,7 +5,10 @@ namespace ProjectRE
     /// <summary>Prefab의 전투 구성에서 상태를 받아 보스 FSM과 이벤트 전달을 실행한다.</summary>
     public sealed class BossController : AgentController
     {
+        [Header("Data Assets")]
+        [SerializeField] private AgentStatData _statData;
         [SerializeField] private BossCombatSetup _combatSetup;
+        protected override AgentStatData StatData => _statData;
 
         private BossCombatRuntime _combat;
         private AgentDamageFlash _damageFlash;

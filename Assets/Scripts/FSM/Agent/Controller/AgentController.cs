@@ -12,11 +12,9 @@ using UnityEngine;
 /// <remarks>하위 Controller가 Factory의 상태 목록을 등록하고 시작 상태를 선택한다.</remarks>
 public abstract class AgentController : MonoBehaviour, IAgentAnimationListener , IAnimationEventSource
 {
-    [Header("Data Assets")]
-    [SerializeField] protected AgentStatData _statData;
-
     [Header("Core Components")]
     [SerializeField] protected AgentAnimationEventProxy _animationEventProxy;
+    protected abstract AgentStatData StatData { get; }
     public Health Health { get; private set; }
     public event Action OnAnimationEnded;
 
@@ -27,7 +25,7 @@ public abstract class AgentController : MonoBehaviour, IAgentAnimationListener ,
     protected virtual void Awake()
     {
         Health = GetComponent<Health>();
-        Health?.Initialize(_statData.maxHealth);
+        Health?.Initialize(StatData.maxHealth);
 
         _animationEventProxy?.Initialize(this);
     }

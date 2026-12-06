@@ -13,7 +13,10 @@
     public class PlayerController : AgentController
     {
 
+        [Header("Data Assets")]
+        [SerializeField] private PlayerStatData _statData;
         [SerializeField] private PlayerMotorData _motorData;
+        protected override AgentStatData StatData => _statData;
         private PlayerAttackHandler _attackHandler;
 
         public Stamina Stamina { get; private set; }
@@ -27,6 +30,7 @@
         protected override void Awake()
         {
             base.Awake();
+            Health.ConfigureHitInvulnerability(_statData.hitInvulnerabilityDuration);
             _groundDetector = GetComponent<GroundDetector>();
             var motor = GetComponent<GroundedMotor2D>();
             var movement = new GroundedMovementHandler2D(motor, _motorData);
