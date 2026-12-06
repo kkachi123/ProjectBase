@@ -91,7 +91,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -105,7 +105,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -131,7 +131,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -156,419 +156,287 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: sprite-sheet_0
+      name: debuff-arrow_000
       rect:
         serializedVersion: 2
-        x: 12
-        y: 101
-        width: 21
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 60
+        width: 44
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a776f671eda5fdb60800000000000000
-      internalID: 7773031391787181946
+      spriteID: 4b686969e78f9f045b47dc7695170b8b
+      internalID: -634053342
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_1
+      name: debuff-arrow_001
       rect:
         serializedVersion: 2
-        x: 12
-        y: 94
-        width: 21
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 44
+        y: 60
+        width: 44
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 75863d130a5033ce0800000000000000
-      internalID: -1426790471357470633
+      spriteID: b2f34a836fb6ce34a8040bc6bbbcc576
+      internalID: 408528504
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_2
+      name: debuff-arrow_002
       rect:
         serializedVersion: 2
-        x: 56
-        y: 96
-        width: 21
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 88
+        y: 60
+        width: 44
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3187c11e476283dd0800000000000000
-      internalID: -2506210909196879853
+      spriteID: 9b7d94b9ccff3b74ab9f35cfc791fffc
+      internalID: -1981078113
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_3
+      name: debuff-arrow_003
       rect:
         serializedVersion: 2
-        x: 56
-        y: 89
-        width: 21
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 132
+        y: 60
+        width: 44
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cc098d84c8ce36480800000000000000
-      internalID: -8907015550746980148
+      spriteID: e71f9ce9553783e47b63fe161caeeb72
+      internalID: 93463265
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_4
+      name: debuff-arrow_004
       rect:
         serializedVersion: 2
-        x: 100
-        y: 88
-        width: 21
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 176
+        y: 60
+        width: 44
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2d840a2d2452e25d0800000000000000
-      internalID: -3085487725770422062
+      spriteID: 86e0790695a1e4940bf5904b8d712c47
+      internalID: 1815055441
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_5
+      name: debuff-arrow_005
       rect:
         serializedVersion: 2
-        x: 100
-        y: 81
-        width: 21
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 220
+        y: 60
+        width: 44
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7700d249342c4b990800000000000000
-      internalID: -7371053094594084745
+      spriteID: 700a18f86b4e53348891fe147544e9aa
+      internalID: 2093175386
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_6
+      name: debuff-arrow_006
       rect:
         serializedVersion: 2
-        x: 140
-        y: 74
-        width: 29
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 264
+        y: 60
+        width: 44
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c5377c8784a3f75d0800000000000000
-      internalID: -3062665138650254500
+      spriteID: 5b964136c5b64a241a7ed322f4662f6a
+      internalID: -845072825
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_7
+      name: debuff-arrow_007
       rect:
         serializedVersion: 2
-        x: 143
-        y: 81
-        width: 23
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 308
+        y: 60
+        width: 44
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2f6224db30a7a45e0800000000000000
-      internalID: -1924591734268745998
+      spriteID: 5b86b1a2b7dee1649ad5a0582227fef0
+      internalID: 1741876557
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_8
+      name: debuff-arrow_008
       rect:
         serializedVersion: 2
-        x: 182
-        y: 73
-        width: 33
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 44
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 108f6aeb552bec820800000000000000
-      internalID: 2940483688060090369
+      spriteID: 03bb27074d1e56243a486ef0c6e3eb6d
+      internalID: -1102141593
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_9
+      name: debuff-arrow_009
       rect:
         serializedVersion: 2
-        x: 188
-        y: 81
-        width: 21
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 44
+        y: 0
+        width: 44
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 147542117b6893930800000000000000
-      internalID: 4123475054659131201
+      spriteID: 6f6b37a7ff2df38408b4012d4cec1c50
+      internalID: -1501989267
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_10
+      name: debuff-arrow_010
       rect:
         serializedVersion: 2
-        x: 224
-        y: 72
-        width: 37
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 88
+        y: 0
+        width: 44
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c6cd8aa4528ad4a90800000000000000
-      internalID: -7328016140542092180
+      spriteID: e800e74b4fad93c4d89ac18e2f0f8827
+      internalID: -90419943
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_11
+      name: debuff-arrow_011
       rect:
         serializedVersion: 2
-        x: 232
-        y: 81
-        width: 21
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 132
+        y: 0
+        width: 44
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 38c64a6e1bd44f700800000000000000
-      internalID: 573168479056981123
+      spriteID: be6a94d6c8a65d345834edc22d70ed59
+      internalID: -879343800
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_12
+      name: debuff-arrow_012
       rect:
         serializedVersion: 2
-        x: 276
-        y: 81
-        width: 21
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 176
+        y: 0
+        width: 44
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 256ace7f17a5283e0800000000000000
-      internalID: -2052979034590239150
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_13
-      rect:
-        serializedVersion: 2
-        x: 276
-        y: 74
-        width: 21
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d5c9369bf3e3da7f0800000000000000
-      internalID: -599754731956233123
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_14
-      rect:
-        serializedVersion: 2
-        x: 320
-        y: 72
-        width: 21
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1d62f194a6be51470800000000000000
-      internalID: 8364850724636403409
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_15
-      rect:
-        serializedVersion: 2
-        x: 12
-        y: 9
-        width: 21
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 51606bf2f2506b3a0800000000000000
-      internalID: -6650122099543898603
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_16
-      rect:
-        serializedVersion: 2
-        x: 56
-        y: 21
-        width: 21
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0f2cb83338e444bb0800000000000000
-      internalID: -4952747364788223248
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_17
-      rect:
-        serializedVersion: 2
-        x: 56
-        y: 7
-        width: 21
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 25bc142e085dcb0c0800000000000000
-      internalID: -4558533973277291694
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_18
-      rect:
-        serializedVersion: 2
-        x: 100
-        y: 4
-        width: 56
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: aa1e344295cbba200800000000000000
-      internalID: 192454500139917738
+      spriteID: b59ff34063a1dd6438ea859178af7b53
+      internalID: -409924199
       vertices: []
       indices: 
       edges: []
@@ -577,7 +445,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 6a24e315fd14f134caa8df5d60c2cb9d
     internalID: 0
     vertices: []
     indices: 
@@ -587,25 +455,19 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      sprite-sheet_0: 7773031391787181946
-      sprite-sheet_1: -1426790471357470633
-      sprite-sheet_10: -7328016140542092180
-      sprite-sheet_11: 573168479056981123
-      sprite-sheet_12: -2052979034590239150
-      sprite-sheet_13: -599754731956233123
-      sprite-sheet_14: 8364850724636403409
-      sprite-sheet_15: -6650122099543898603
-      sprite-sheet_16: -4952747364788223248
-      sprite-sheet_17: -4558533973277291694
-      sprite-sheet_18: 192454500139917738
-      sprite-sheet_2: -2506210909196879853
-      sprite-sheet_3: -8907015550746980148
-      sprite-sheet_4: -3085487725770422062
-      sprite-sheet_5: -7371053094594084745
-      sprite-sheet_6: -3062665138650254500
-      sprite-sheet_7: -1924591734268745998
-      sprite-sheet_8: 2940483688060090369
-      sprite-sheet_9: 4123475054659131201
+      debuff-arrow_000: -634053342
+      debuff-arrow_001: 408528504
+      debuff-arrow_002: -1981078113
+      debuff-arrow_003: 93463265
+      debuff-arrow_004: 1815055441
+      debuff-arrow_005: 2093175386
+      debuff-arrow_006: -845072825
+      debuff-arrow_007: 1741876557
+      debuff-arrow_008: -1102141593
+      debuff-arrow_009: -1501989267
+      debuff-arrow_010: -90419943
+      debuff-arrow_011: -879343800
+      debuff-arrow_012: -409924199
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -151,7 +151,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -165,7 +165,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -191,7 +191,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -216,859 +216,485 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: sprite-sheet_0
+      name: boulder-toss_000
       rect:
         serializedVersion: 2
         x: 0
-        y: 136
-        width: 14
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        y: 112
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a776f671eda5fdb60800000000000000
-      internalID: 7773031391787181946
+      spriteID: ed085dfe2a60d5646bb1a886d1a0b2d1
+      internalID: 848874151
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_1
+      name: boulder-toss_001
       rect:
         serializedVersion: 2
-        x: 82
-        y: 119
-        width: 21
-        height: 37
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 80
+        y: 112
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 75863d130a5033ce0800000000000000
-      internalID: -1426790471357470633
+      spriteID: 4601c41fe1b399742bff802a4dfcc5da
+      internalID: 1255630244
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_2
+      name: boulder-toss_002
       rect:
         serializedVersion: 2
-        x: 164
-        y: 119
-        width: 26
-        height: 35
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 160
+        y: 112
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3187c11e476283dd0800000000000000
-      internalID: -2506210909196879853
+      spriteID: a2658ce5adf7c9741ba5a7bf3b1ca089
+      internalID: -1704103898
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_3
+      name: boulder-toss_003
       rect:
         serializedVersion: 2
-        x: 249
-        y: 119
-        width: 28
-        height: 34
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 240
+        y: 112
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cc098d84c8ce36480800000000000000
-      internalID: -8907015550746980148
+      spriteID: b8ec44a384fa02046a097f2d178cbb43
+      internalID: -1411429144
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_4
+      name: boulder-toss_004
       rect:
         serializedVersion: 2
-        x: 336
-        y: 119
-        width: 27
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 112
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2d840a2d2452e25d0800000000000000
-      internalID: -3085487725770422062
+      spriteID: 6de1aabc6c7318a4884799b97da633e8
+      internalID: 884891943
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_5
+      name: boulder-toss_005
       rect:
         serializedVersion: 2
-        x: 423
-        y: 118
-        width: 28
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 400
+        y: 112
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7700d249342c4b990800000000000000
-      internalID: -7371053094594084745
+      spriteID: 683ff9e2f79cc364fac0943c221d4298
+      internalID: -1145472120
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_6
+      name: boulder-toss_006
       rect:
         serializedVersion: 2
-        x: 503
-        y: 117
-        width: 54
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 480
+        y: 112
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c5377c8784a3f75d0800000000000000
-      internalID: -3062665138650254500
+      spriteID: 3ec041397e44e904e9743b625e6e2eab
+      internalID: 2130250499
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_7
+      name: boulder-toss_007
       rect:
         serializedVersion: 2
-        x: 594
-        y: 117
-        width: 40
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 560
+        y: 112
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2f6224db30a7a45e0800000000000000
-      internalID: -1924591734268745998
+      spriteID: d4a0747484e62a64bbed3d59bd0f36b5
+      internalID: -1304979387
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_8
+      name: boulder-toss_008
       rect:
         serializedVersion: 2
-        x: 30
-        y: 59
-        width: 44
-        height: 31
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 56
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 108f6aeb552bec820800000000000000
-      internalID: 2940483688060090369
+      spriteID: ac6b314348f401a48993cd5616d649f4
+      internalID: 1144004607
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_9
+      name: boulder-toss_009
       rect:
         serializedVersion: 2
-        x: 105
-        y: 58
-        width: 51
-        height: 35
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 80
+        y: 56
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 147542117b6893930800000000000000
-      internalID: 4123475054659131201
+      spriteID: 11e747a648486174b82d8f68fe9f77ec
+      internalID: -1683584423
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_10
+      name: boulder-toss_010
       rect:
         serializedVersion: 2
-        x: 184
-        y: 58
-        width: 52
-        height: 37
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 160
+        y: 56
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c6cd8aa4528ad4a90800000000000000
-      internalID: -7328016140542092180
+      spriteID: 3adc0071874f0ae42a91522369c0181d
+      internalID: -1851277237
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_11
+      name: boulder-toss_011
       rect:
         serializedVersion: 2
-        x: 265
-        y: 58
-        width: 54
-        height: 38
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 240
+        y: 56
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 38c64a6e1bd44f700800000000000000
-      internalID: 573168479056981123
+      spriteID: 47411390afcc39241ace77f67d950308
+      internalID: -548433748
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_12
+      name: boulder-toss_012
       rect:
         serializedVersion: 2
-        x: 292
-        y: 5
-        width: 108
-        height: 91
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 56
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 256ace7f17a5283e0800000000000000
-      internalID: -2052979034590239150
+      spriteID: bb250e535f8e1624881b9d5070cd5bc6
+      internalID: 1503270533
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_13
+      name: boulder-toss_013
       rect:
         serializedVersion: 2
-        x: 423
-        y: 62
-        width: 56
-        height: 31
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 400
+        y: 56
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d5c9369bf3e3da7f0800000000000000
-      internalID: -599754731956233123
+      spriteID: 42721b6bd0d0e724dafddab79cc19877
+      internalID: -1058343231
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_14
+      name: boulder-toss_014
       rect:
         serializedVersion: 2
-        x: 513
-        y: 60
-        width: 42
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 480
+        y: 56
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1d62f194a6be51470800000000000000
-      internalID: 8364850724636403409
+      spriteID: c9aa6f528428ee443baf321f61a397de
+      internalID: -868079315
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_15
+      name: boulder-toss_015
       rect:
         serializedVersion: 2
-        x: 601
-        y: 68
-        width: 15
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 560
+        y: 56
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 51606bf2f2506b3a0800000000000000
-      internalID: -6650122099543898603
+      spriteID: 8c8c51e7103c98b468180d2560db061e
+      internalID: -246923407
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_16
+      name: boulder-toss_016
       rect:
         serializedVersion: 2
-        x: 614
-        y: 85
-        width: 8
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0f2cb83338e444bb0800000000000000
-      internalID: -4952747364788223248
+      spriteID: 4c858b4ee3aa8384692eddd936c68eae
+      internalID: -603282265
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_17
+      name: boulder-toss_017
       rect:
         serializedVersion: 2
-        x: 620
-        y: 64
-        width: 15
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 80
+        y: 0
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 25bc142e085dcb0c0800000000000000
-      internalID: -4558533973277291694
+      spriteID: 0f920c7480b7af64a98be7d2a9e73f66
+      internalID: 215048384
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_18
+      name: boulder-toss_018
       rect:
         serializedVersion: 2
-        x: 229
-        y: 65
-        width: 9
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 160
+        y: 0
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: aa1e344295cbba200800000000000000
-      internalID: 192454500139917738
+      spriteID: d9d5a7e80d5cf5a48b11a4785dc4208e
+      internalID: -1763868004
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_19
+      name: boulder-toss_019
       rect:
         serializedVersion: 2
-        x: 503
-        y: 67
-        width: 18
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 240
+        y: 0
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 040ca476312b5a8c0800000000000000
-      internalID: -3988586098559631296
+      spriteID: 232e3b795940e64499b7abef41d7d885
+      internalID: 1781837590
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_20
+      name: boulder-toss_020
       rect:
         serializedVersion: 2
-        x: 587
-        y: 65
-        width: 13
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 0
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 50d901b775af3af30800000000000000
-      internalID: 4585784099227081989
+      spriteID: ea8a1b1e1273f54428fdc06bb4ad5c29
+      internalID: 1782700094
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_21
+      name: boulder-toss_021
       rect:
         serializedVersion: 2
-        x: 602
-        y: 62
-        width: 22
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 400
+        y: 0
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.625, y: 0.17857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 87ec3badaa1b6cd60800000000000000
-      internalID: 7910205142894628472
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_22
-      rect:
-        serializedVersion: 2
-        x: 41
-        y: 13
-        width: 10
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: becaea156d51054b0800000000000000
-      internalID: -5453835138508083989
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_23
-      rect:
-        serializedVersion: 2
-        x: 49
-        y: 25
-        width: 12
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: da39a3520f2758210800000000000000
-      internalID: 1334599240327533485
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_24
-      rect:
-        serializedVersion: 2
-        x: 63
-        y: 20
-        width: 13
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c1f6c04d7b71504a0800000000000000
-      internalID: -6627865198301778148
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_25
-      rect:
-        serializedVersion: 2
-        x: 121
-        y: 14
-        width: 9
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b7541f9e15ce06cf0800000000000000
-      internalID: -260948941826079365
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_26
-      rect:
-        serializedVersion: 2
-        x: 130
-        y: 26
-        width: 10
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5e496406a4e77d660800000000000000
-      internalID: 7410530569769358565
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_27
-      rect:
-        serializedVersion: 2
-        x: 144
-        y: 21
-        width: 11
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7d21fa2be3b8ef7f0800000000000000
-      internalID: -576870600854793513
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_28
-      rect:
-        serializedVersion: 2
-        x: 189
-        y: 10
-        width: 20
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 24ca86f30cc012db0800000000000000
-      internalID: -4818556106472641470
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_29
-      rect:
-        serializedVersion: 2
-        x: 210
-        y: 27
-        width: 9
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 023b9e93dee753cd0800000000000000
-      internalID: -2579015654255774944
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_30
-      rect:
-        serializedVersion: 2
-        x: 226
-        y: 22
-        width: 9
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d3f7504d323f3dea0800000000000000
-      internalID: -5849064155817607363
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_31
-      rect:
-        serializedVersion: 2
-        x: 28
-        y: 11
-        width: 11
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2407a574072a3cc90800000000000000
-      internalID: -7150693180217069502
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_32
-      rect:
-        serializedVersion: 2
-        x: 60
-        y: 12
-        width: 6
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6822a03b2864a2770800000000000000
-      internalID: 8586753166698750598
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_33
-      rect:
-        serializedVersion: 2
-        x: 63
-        y: 8
-        width: 13
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b1bdc16e4f615e5e0800000000000000
-      internalID: -1881072028268831973
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_34
-      rect:
-        serializedVersion: 2
-        x: 109
-        y: 11
-        width: 9
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 42b1c1af2d28f1e20800000000000000
-      internalID: 3323518892673604388
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_35
-      rect:
-        serializedVersion: 2
-        x: 130
-        y: 5
-        width: 26
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a9f7931904f1d7c30800000000000000
-      internalID: 4358674376539340698
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_36
-      rect:
-        serializedVersion: 2
-        x: 210
-        y: 5
-        width: 68
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ec19071d18bb8d4b0800000000000000
-      internalID: -5415372385674030642
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_37
-      rect:
-        serializedVersion: 2
-        x: 220
-        y: 14
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0662e4b45befcbb80800000000000000
-      internalID: -8377541152210016672
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_38
-      rect:
-        serializedVersion: 2
-        x: 44
-        y: 6
-        width: 15
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1b39042dd6a9d4280800000000000000
-      internalID: -9057413479102639183
+      spriteID: 14f83e7b4938da446a893fc30302c446
+      internalID: -2089637129
       vertices: []
       indices: 
       edges: []
@@ -1077,7 +703,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: f0e64a15f43173b43b2002192b2b4623
     internalID: 0
     vertices: []
     indices: 
@@ -1087,45 +713,28 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      sprite-sheet_0: 7773031391787181946
-      sprite-sheet_1: -1426790471357470633
-      sprite-sheet_10: -7328016140542092180
-      sprite-sheet_11: 573168479056981123
-      sprite-sheet_12: -2052979034590239150
-      sprite-sheet_13: -599754731956233123
-      sprite-sheet_14: 8364850724636403409
-      sprite-sheet_15: -6650122099543898603
-      sprite-sheet_16: -4952747364788223248
-      sprite-sheet_17: -4558533973277291694
-      sprite-sheet_18: 192454500139917738
-      sprite-sheet_19: -3988586098559631296
-      sprite-sheet_2: -2506210909196879853
-      sprite-sheet_20: 4585784099227081989
-      sprite-sheet_21: 7910205142894628472
-      sprite-sheet_22: -5453835138508083989
-      sprite-sheet_23: 1334599240327533485
-      sprite-sheet_24: -6627865198301778148
-      sprite-sheet_25: -260948941826079365
-      sprite-sheet_26: 7410530569769358565
-      sprite-sheet_27: -576870600854793513
-      sprite-sheet_28: -4818556106472641470
-      sprite-sheet_29: -2579015654255774944
-      sprite-sheet_3: -8907015550746980148
-      sprite-sheet_30: -5849064155817607363
-      sprite-sheet_31: -7150693180217069502
-      sprite-sheet_32: 8586753166698750598
-      sprite-sheet_33: -1881072028268831973
-      sprite-sheet_34: 3323518892673604388
-      sprite-sheet_35: 4358674376539340698
-      sprite-sheet_36: -5415372385674030642
-      sprite-sheet_37: -8377541152210016672
-      sprite-sheet_38: -9057413479102639183
-      sprite-sheet_4: -3085487725770422062
-      sprite-sheet_5: -7371053094594084745
-      sprite-sheet_6: -3062665138650254500
-      sprite-sheet_7: -1924591734268745998
-      sprite-sheet_8: 2940483688060090369
-      sprite-sheet_9: 4123475054659131201
+      boulder-toss_000: 848874151
+      boulder-toss_001: 1255630244
+      boulder-toss_002: -1704103898
+      boulder-toss_003: -1411429144
+      boulder-toss_004: 884891943
+      boulder-toss_005: -1145472120
+      boulder-toss_006: 2130250499
+      boulder-toss_007: -1304979387
+      boulder-toss_008: 1144004607
+      boulder-toss_009: -1683584423
+      boulder-toss_010: -1851277237
+      boulder-toss_011: -548433748
+      boulder-toss_012: 1503270533
+      boulder-toss_013: -1058343231
+      boulder-toss_014: -868079315
+      boulder-toss_015: -246923407
+      boulder-toss_016: -603282265
+      boulder-toss_017: 215048384
+      boulder-toss_018: -1763868004
+      boulder-toss_019: 1781837590
+      boulder-toss_020: 1782700094
+      boulder-toss_021: -2089637129
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

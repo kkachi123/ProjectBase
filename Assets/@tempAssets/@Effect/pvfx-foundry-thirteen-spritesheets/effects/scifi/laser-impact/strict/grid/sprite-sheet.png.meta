@@ -103,7 +103,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -117,7 +117,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -143,7 +143,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -168,507 +168,397 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: sprite-sheet_0
+      name: laser-impact_000
       rect:
         serializedVersion: 2
-        x: 47
-        y: 134
-        width: 20
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 112
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.8, y: 0.4642857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a776f671eda5fdb60800000000000000
-      internalID: 7773031391787181946
+      spriteID: ec19ecde9329b4d499732f53bfa331c1
+      internalID: 695056809
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_1
+      name: laser-impact_001
       rect:
         serializedVersion: 2
-        x: 127
-        y: 116
-        width: 24
-        height: 44
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 80
+        y: 112
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.8, y: 0.4642857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 75863d130a5033ce0800000000000000
-      internalID: -1426790471357470633
+      spriteID: 7b1f2598f2964314486d7ef076eb66ee
+      internalID: -2133180745
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_2
+      name: laser-impact_002
       rect:
         serializedVersion: 2
-        x: 207
-        y: 128
-        width: 22
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 160
+        y: 112
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.8, y: 0.4642857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3187c11e476283dd0800000000000000
-      internalID: -2506210909196879853
+      spriteID: fca4fbdec2fab3f40a66d7b500d71c50
+      internalID: -128246553
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_3
+      name: laser-impact_003
       rect:
         serializedVersion: 2
-        x: 287
-        y: 126
-        width: 22
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 240
+        y: 112
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.8, y: 0.4642857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cc098d84c8ce36480800000000000000
-      internalID: -8907015550746980148
+      spriteID: 92af2ccfd6d69844abea965750680fd2
+      internalID: 109283519
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_4
+      name: laser-impact_004
       rect:
         serializedVersion: 2
-        x: 364
-        y: 125
-        width: 25
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 112
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.8, y: 0.4642857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2d840a2d2452e25d0800000000000000
-      internalID: -3085487725770422062
+      spriteID: 2dc93b67c8bd66f4783bd1adcb1c0533
+      internalID: 823313513
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_5
+      name: laser-impact_005
       rect:
         serializedVersion: 2
-        x: 440
-        y: 124
-        width: 27
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 400
+        y: 112
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.8, y: 0.4642857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7700d249342c4b990800000000000000
-      internalID: -7371053094594084745
+      spriteID: d46db647bb5fc3b4b941e358f9ba68c8
+      internalID: -317250718
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_6
+      name: laser-impact_006
       rect:
         serializedVersion: 2
-        x: 516
-        y: 124
-        width: 31
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 480
+        y: 112
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.8, y: 0.4642857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c5377c8784a3f75d0800000000000000
-      internalID: -3062665138650254500
+      spriteID: b6ffea654f5d5f840b098d7fd6067680
+      internalID: 438314574
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_7
+      name: laser-impact_007
       rect:
         serializedVersion: 2
-        x: 593
-        y: 134
-        width: 21
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 560
+        y: 112
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.8, y: 0.4642857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2f6224db30a7a45e0800000000000000
-      internalID: -1924591734268745998
+      spriteID: 00e23e95532f15448adada23b285424d
+      internalID: 1270457454
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_8
+      name: laser-impact_008
       rect:
         serializedVersion: 2
-        x: 600
-        y: 119
-        width: 27
-        height: 34
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 56
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.8, y: 0.4642857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 108f6aeb552bec820800000000000000
-      internalID: 2940483688060090369
+      spriteID: b029dbf627f696d409717510635f5bf1
+      internalID: -1942360573
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_9
+      name: laser-impact_009
       rect:
         serializedVersion: 2
-        x: 277
-        y: 65
-        width: 29
-        height: 44
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 80
+        y: 56
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.8, y: 0.4642857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 147542117b6893930800000000000000
-      internalID: 4123475054659131201
+      spriteID: 03e6046f169b20a44abf40037d48969c
+      internalID: 1219007218
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_10
+      name: laser-impact_010
       rect:
         serializedVersion: 2
-        x: 362
-        y: 65
-        width: 24
-        height: 48
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 160
+        y: 56
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.8, y: 0.4642857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c6cd8aa4528ad4a90800000000000000
-      internalID: -7328016140542092180
+      spriteID: 62c371366e43c964fb61386b9af58d60
+      internalID: -1490136382
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_11
+      name: laser-impact_011
       rect:
         serializedVersion: 2
-        x: 441
-        y: 105
-        width: 9
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 240
+        y: 56
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.8, y: 0.4642857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 38c64a6e1bd44f700800000000000000
-      internalID: 573168479056981123
+      spriteID: 45469321631ff9e478a5e8fc04d339e0
+      internalID: -956937943
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_12
+      name: laser-impact_012
       rect:
         serializedVersion: 2
-        x: 444
-        y: 65
-        width: 22
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 56
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.8, y: 0.4642857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 256ace7f17a5283e0800000000000000
-      internalID: -2052979034590239150
+      spriteID: 904b178891416d647b842c2282b68d72
+      internalID: -868865689
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_13
+      name: laser-impact_013
       rect:
         serializedVersion: 2
-        x: 521
-        y: 107
-        width: 8
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 400
+        y: 56
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.8, y: 0.4642857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d5c9369bf3e3da7f0800000000000000
-      internalID: -599754731956233123
+      spriteID: 5d7c50d705be0ab42b6380e7844d9065
+      internalID: -1836139781
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_14
+      name: laser-impact_014
       rect:
         serializedVersion: 2
-        x: 523
-        y: 101
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 480
+        y: 56
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.8, y: 0.4642857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1d62f194a6be51470800000000000000
-      internalID: 8364850724636403409
+      spriteID: 1cab1c2f8eb2235498a11d35b783e162
+      internalID: 893723699
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_15
+      name: laser-impact_015
       rect:
         serializedVersion: 2
-        x: 602
-        y: 102
-        width: 7
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 560
+        y: 56
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.8, y: 0.4642857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 51606bf2f2506b3a0800000000000000
-      internalID: -6650122099543898603
+      spriteID: db084408dea7f0b4e863390454f477b4
+      internalID: 88827559
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_16
+      name: laser-impact_016
       rect:
         serializedVersion: 2
-        x: 43
-        y: 68
-        width: 23
-        height: 31
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.8, y: 0.4642857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0f2cb83338e444bb0800000000000000
-      internalID: -4952747364788223248
+      spriteID: 81f7823e18c09ad46b5493b99c60349a
+      internalID: 1703558526
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_17
+      name: laser-impact_017
       rect:
         serializedVersion: 2
-        x: 121
-        y: 55
-        width: 25
-        height: 49
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 80
+        y: 0
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.8, y: 0.4642857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 25bc142e085dcb0c0800000000000000
-      internalID: -4558533973277291694
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_18
-      rect:
-        serializedVersion: 2
-        x: 199
-        y: 67
-        width: 27
-        height: 39
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: aa1e344295cbba200800000000000000
-      internalID: 192454500139917738
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_19
-      rect:
-        serializedVersion: 2
-        x: 526
-        y: 92
-        width: 8
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 040ca476312b5a8c0800000000000000
-      internalID: -3988586098559631296
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_20
-      rect:
-        serializedVersion: 2
-        x: 603
-        y: 93
-        width: 10
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 50d901b775af3af30800000000000000
-      internalID: 4585784099227081989
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_21
-      rect:
-        serializedVersion: 2
-        x: 41
-        y: 43
-        width: 11
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 87ec3badaa1b6cd60800000000000000
-      internalID: 7910205142894628472
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_22
-      rect:
-        serializedVersion: 2
-        x: 45
-        y: 38
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: becaea156d51054b0800000000000000
-      internalID: -5453835138508083989
+      spriteID: 7a1be694782eeb140b53aa5d425ab088
+      internalID: 240027624
       vertices: []
       indices: 
       edges: []
@@ -677,7 +567,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 06f614557e46ee246ae0b26299a127d3
     internalID: 0
     vertices: []
     indices: 
@@ -687,29 +577,24 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      sprite-sheet_0: 7773031391787181946
-      sprite-sheet_1: -1426790471357470633
-      sprite-sheet_10: -7328016140542092180
-      sprite-sheet_11: 573168479056981123
-      sprite-sheet_12: -2052979034590239150
-      sprite-sheet_13: -599754731956233123
-      sprite-sheet_14: 8364850724636403409
-      sprite-sheet_15: -6650122099543898603
-      sprite-sheet_16: -4952747364788223248
-      sprite-sheet_17: -4558533973277291694
-      sprite-sheet_18: 192454500139917738
-      sprite-sheet_19: -3988586098559631296
-      sprite-sheet_2: -2506210909196879853
-      sprite-sheet_20: 4585784099227081989
-      sprite-sheet_21: 7910205142894628472
-      sprite-sheet_22: -5453835138508083989
-      sprite-sheet_3: -8907015550746980148
-      sprite-sheet_4: -3085487725770422062
-      sprite-sheet_5: -7371053094594084745
-      sprite-sheet_6: -3062665138650254500
-      sprite-sheet_7: -1924591734268745998
-      sprite-sheet_8: 2940483688060090369
-      sprite-sheet_9: 4123475054659131201
+      laser-impact_000: 695056809
+      laser-impact_001: -2133180745
+      laser-impact_002: -128246553
+      laser-impact_003: 109283519
+      laser-impact_004: 823313513
+      laser-impact_005: -317250718
+      laser-impact_006: 438314574
+      laser-impact_007: 1270457454
+      laser-impact_008: -1942360573
+      laser-impact_009: 1219007218
+      laser-impact_010: -1490136382
+      laser-impact_011: -956937943
+      laser-impact_012: -868865689
+      laser-impact_013: -1836139781
+      laser-impact_014: 893723699
+      laser-impact_015: 88827559
+      laser-impact_016: 1703558526
+      laser-impact_017: 240027624
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

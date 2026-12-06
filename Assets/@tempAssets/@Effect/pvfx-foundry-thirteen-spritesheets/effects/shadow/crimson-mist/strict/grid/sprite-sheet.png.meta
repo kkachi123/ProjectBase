@@ -76,7 +76,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -90,7 +90,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -116,7 +116,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -141,309 +141,793 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: sprite-sheet_0
+      name: crimson-mist_000
       rect:
         serializedVersion: 2
         x: 0
         y: 208
-        width: 1024
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a776f671eda5fdb60800000000000000
-      internalID: 7773031391787181946
+      spriteID: d6d7ace480c50e74f850315ee0b0479d
+      internalID: 716002836
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_1
+      name: crimson-mist_001
       rect:
         serializedVersion: 2
-        x: 767
-        y: 228
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 208
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 75863d130a5033ce0800000000000000
-      internalID: -1426790471357470633
+      spriteID: 47dddc36bfcd02146bc5f0ff2fa22291
+      internalID: -729456365
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_2
+      name: crimson-mist_002
       rect:
         serializedVersion: 2
-        x: 895
-        y: 228
-        width: 6
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 208
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3187c11e476283dd0800000000000000
-      internalID: -2506210909196879853
+      spriteID: 63368d654ec61ad43b0bc6a5076f807e
+      internalID: -983486883
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_3
+      name: crimson-mist_003
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 208
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd081e40f1ed8214981d58131e5d746b
+      internalID: 481390055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_004
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 208
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02be2ba5f90f0824a9ec058c73ca8567
+      internalID: 278060706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_005
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 208
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7fd587f4c8b4f243b21a648dc9b96bf
+      internalID: -1829168299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_006
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 208
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e8849bd577aaf64f812871c154176e0
+      internalID: -1927128405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_007
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 208
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64351fa97e908884a8cc8ba2bf548694
+      internalID: -305152344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_008
       rect:
         serializedVersion: 2
         x: 0
         y: 156
-        width: 1024
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cc098d84c8ce36480800000000000000
-      internalID: -8907015550746980148
+      spriteID: 5d41a3f508cb6b448a2e2dea04011265
+      internalID: -1223719695
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_4
+      name: crimson-mist_009
       rect:
         serializedVersion: 2
-        x: 3
-        y: 173
-        width: 9
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 156
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2d840a2d2452e25d0800000000000000
-      internalID: -3085487725770422062
+      spriteID: 2db66997451cee647b54deb86e191aad
+      internalID: -1869700741
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_5
+      name: crimson-mist_010
       rect:
         serializedVersion: 2
-        x: 259
-        y: 175
-        width: 8
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 156
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7700d249342c4b990800000000000000
-      internalID: -7371053094594084745
+      spriteID: 7d66dcfa04ac2af4f90a45a633408729
+      internalID: -1922541245
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_6
+      name: crimson-mist_011
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 156
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d93061d1ca4f41241bfe657494c415d7
+      internalID: -1939221975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_012
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 156
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37cd294f33a707a409cef1b2c0f79638
+      internalID: -303952712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_013
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 156
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 606dc8a7457cb48468783321ef67c8fe
+      internalID: -607273670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_014
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 156
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e881e81ccca2f10488326c8b0df69aed
+      internalID: -1062915038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_015
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 156
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d3e96d4602f2e943bd1aca28639675f
+      internalID: -1470133827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_016
       rect:
         serializedVersion: 2
         x: 0
         y: 104
-        width: 1024
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c5377c8784a3f75d0800000000000000
-      internalID: -3062665138650254500
+      spriteID: b5f8e90528a5e954d8accaf37e99a97e
+      internalID: -1415236477
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_7
+      name: crimson-mist_017
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 104
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32a1963bd589e28428438c1793fadae1
+      internalID: -583716439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_018
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 104
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e17697d991dcdca41a54bd0f7d691994
+      internalID: 1263371869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_019
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 104
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb1a89190bd430b4bbd94ebac1413b20
+      internalID: 889496829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_020
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 104
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f298df817e5a8e3499c0100e1c8f89ba
+      internalID: 433155720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_021
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 104
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b817dce2e4c37c041a0aebaf537872c2
+      internalID: -222043191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_022
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 104
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2bbeb7b9733a764f911d77c9c7f7167
+      internalID: -762937137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_023
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 104
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b1772791d1529f42b0e3ca03508cafe
+      internalID: -622196871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_024
       rect:
         serializedVersion: 2
         x: 0
         y: 52
-        width: 1024
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2f6224db30a7a45e0800000000000000
-      internalID: -1924591734268745998
+      spriteID: 5a0b0cc5e2bd8c34a82328b655bc4865
+      internalID: -883493856
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_8
+      name: crimson-mist_025
       rect:
         serializedVersion: 2
-        x: 647
-        y: 69
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 52
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 108f6aeb552bec820800000000000000
-      internalID: 2940483688060090369
+      spriteID: f852e7a6db6ef1241aabe2e98596f3e7
+      internalID: 1115793603
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_9
+      name: crimson-mist_026
       rect:
         serializedVersion: 2
-        x: 739
-        y: 66
-        width: 8
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 52
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 147542117b6893930800000000000000
-      internalID: 4123475054659131201
+      spriteID: 2cc58c09e7109bf4c90b385ad83838fd
+      internalID: 2106052261
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_10
+      name: crimson-mist_027
       rect:
         serializedVersion: 2
-        x: 775
-        y: 69
-        width: 9
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 52
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c6cd8aa4528ad4a90800000000000000
-      internalID: -7328016140542092180
+      spriteID: 63ba5ba2bd9332f4bb0b37177d1db825
+      internalID: -1261631867
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_11
+      name: crimson-mist_028
       rect:
         serializedVersion: 2
-        x: 868
-        y: 66
-        width: 7
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 512
+        y: 52
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 38c64a6e1bd44f700800000000000000
-      internalID: 573168479056981123
+      spriteID: 7e580e43be7aa074e847b41d355d017a
+      internalID: 670579157
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_12
+      name: crimson-mist_029
       rect:
         serializedVersion: 2
-        x: 903
-        y: 69
-        width: 8
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 640
+        y: 52
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 256ace7f17a5283e0800000000000000
-      internalID: -2052979034590239150
+      spriteID: 9d0aede164b7793409c7cc919e75a798
+      internalID: 1404967906
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_13
+      name: crimson-mist_030
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 52
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23dcf8a9636dca94a9e076993b66118c
+      internalID: -240800339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_031
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 52
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91a5b6bdd1fd9124787d5f53c0795ba6
+      internalID: -223896065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_032
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 513
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d5c9369bf3e3da7f0800000000000000
-      internalID: -599754731956233123
+      spriteID: b1dea6780bd87f14b9795b228eb3ea7e
+      internalID: 1643544240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_033
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10e12786928f4664d891caa0428e6b3c
+      internalID: 1540681889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_034
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 385a0091d8aa52445a8eb70e557000ec
+      internalID: -17488754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crimson-mist_035
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae959cb27fc665440a097d0565642c01
+      internalID: 1908043947
       vertices: []
       indices: 
       edges: []
@@ -452,7 +936,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: dd2975504610f4544b9c7e01b65d1d78
     internalID: 0
     vertices: []
     indices: 
@@ -462,20 +946,42 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      sprite-sheet_0: 7773031391787181946
-      sprite-sheet_1: -1426790471357470633
-      sprite-sheet_10: -7328016140542092180
-      sprite-sheet_11: 573168479056981123
-      sprite-sheet_12: -2052979034590239150
-      sprite-sheet_13: -599754731956233123
-      sprite-sheet_2: -2506210909196879853
-      sprite-sheet_3: -8907015550746980148
-      sprite-sheet_4: -3085487725770422062
-      sprite-sheet_5: -7371053094594084745
-      sprite-sheet_6: -3062665138650254500
-      sprite-sheet_7: -1924591734268745998
-      sprite-sheet_8: 2940483688060090369
-      sprite-sheet_9: 4123475054659131201
+      crimson-mist_000: 716002836
+      crimson-mist_001: -729456365
+      crimson-mist_002: -983486883
+      crimson-mist_003: 481390055
+      crimson-mist_004: 278060706
+      crimson-mist_005: -1829168299
+      crimson-mist_006: -1927128405
+      crimson-mist_007: -305152344
+      crimson-mist_008: -1223719695
+      crimson-mist_009: -1869700741
+      crimson-mist_010: -1922541245
+      crimson-mist_011: -1939221975
+      crimson-mist_012: -303952712
+      crimson-mist_013: -607273670
+      crimson-mist_014: -1062915038
+      crimson-mist_015: -1470133827
+      crimson-mist_016: -1415236477
+      crimson-mist_017: -583716439
+      crimson-mist_018: 1263371869
+      crimson-mist_019: 889496829
+      crimson-mist_020: 433155720
+      crimson-mist_021: -222043191
+      crimson-mist_022: -762937137
+      crimson-mist_023: -622196871
+      crimson-mist_024: -883493856
+      crimson-mist_025: 1115793603
+      crimson-mist_026: 2106052261
+      crimson-mist_027: -1261631867
+      crimson-mist_028: 670579157
+      crimson-mist_029: 1404967906
+      crimson-mist_030: -240800339
+      crimson-mist_031: -223896065
+      crimson-mist_032: 1643544240
+      crimson-mist_033: 1540681889
+      crimson-mist_034: -17488754
+      crimson-mist_035: 1908043947
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
