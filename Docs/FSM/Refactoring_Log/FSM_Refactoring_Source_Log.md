@@ -673,6 +673,12 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 2026-12-06 `Title → InGameChunk`에서 Player 초기 상태·HUD·이동·점프·벽 Dash·지상 콤보·공중 공격·피격 무적·Run 실패를 검증했다. `InGame`에서 지상 일반·배후 공격, 비행 세 공격과 후퇴·피격 넉백, 데몬 슬라임 Cleave·Jump 착지·회복 및 사망을 확인했다.
 - Prefab 10개·씬 4개의 Missing Script와 컴파일 오류는 0건이다. Player 지연 등록·교체·해제와 몬스터 재연결, 실행 SO 재사용·파괴, 기존 Override와 EditMode 테스트 1건을 확인했다. `InGame` 직접 실행의 기존 UI 참조 오류는 재현됐다. [작업 전후와 검증 결과](../Work/Result/Agent_Setup_Refactoring_Result.md)
 
+### 4.40 데몬 슬라임 BigAttack·Howling 추가
+
+- `GroundedBossBoxAttackSO`에서 사각형 타격 호출과 전략 완료를 분리했다. BigAttack은 내려찍기 피해 3과 빈 Sprite 검기 피해 2를 적용하며, Howling은 활성 구간에 틱당 피해 1을 적용한다. Animator 타입 3·4와 공격·회복 Clip은 기존 `BossAttackHandler`와 회복 State를 사용한다.
+- 2026-12-06 `InGame` Play에서 가상 이동 입력과 실제 Animation Event를 사용했다. 검기가 좌우로 발사되고 대상·벽·수명 조건에서 소멸했다. 검기가 무적 구간에서 내려찍기 피해나 넉백을 중복 적용하지 않았으며, 보스가 비활성화된 뒤에도 발사된 검기는 수명을 마쳤다. Howling은 첫 타격을 모션 약 0.32초에 적용하고 약 0.57초 간격으로 재타격했다. 범위 이탈·비활성화·사망 뒤에는 피해가 이어지지 않았다.
+- Cleave 피해 2, Jump 착지 피해 3, 두 신규 모션의 회복·쿨타임, 회복 중 경직과 사망 제거를 확인했다. Combat Editor 사각형은 4개이며 거리 Gizmo가 조회하는 값은 6·12·9·4다. 보스·검기 Prefab과 InGame 보스 인스턴스의 Missing Script 및 컴파일 오류는 0건이다. `InGame` 직접 실행의 기존 `InGameUI.Awake()`·`PlayerController.OnDeathFinished()` 참조 오류가 재현됐다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.

@@ -31,6 +31,8 @@ namespace ProjectRE
 
         protected virtual void OnPrepare() { }
 
+        protected void ApplyHit() => _hitHandler.PerformAttack(FirstHit);
+
         /// <summary>한 번만 타격을 실행하고 회복 가능한 상태로 전환.</summary>
         protected void Finish(bool applyDamage)
         {
@@ -39,7 +41,7 @@ namespace ProjectRE
 
             Motor.StopHorizontal();
             if (applyDamage)
-                _hitHandler.PerformAttack(FirstHit);
+                ApplyHit();
         }
 
         public override void End()

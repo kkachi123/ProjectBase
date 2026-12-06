@@ -1,0 +1,52 @@
+namespace ProjectRE
+{
+    using UnityEngine;
+
+    /// <summary>내려찍기 Cue에서 사각형 타격 후 고정 방향으로 검기를 발사한다.</summary>
+    [CreateAssetMenu(menuName = "Boss/Grounded/Sword Wave")]
+    public sealed class GroundedBossSwordWaveSO : GroundedBossBoxAttackSO
+    {
+        [SerializeField, Tooltip("내려찍기와 검기 발사를 실행하는 Animation Event의 정수 인자입니다.")]
+        private int _hitCue = 5;
+        [SerializeField, Tooltip("회복으로 넘어가는 Animation Event의 정수 인자입니다.")]
+        private int _completeCue = 6;
+        [SerializeField] private ProjectileDataSO _projectile;
+        [SerializeField, Min(0f)] private float _projectileDamage = 2f;
+        [SerializeField, Tooltip("보스 원점에서 바라보는 쪽과 위쪽을 기준으로 한 발사 위치입니다.")]
+        private Vector2 _spawnOffset = new(1.2f, 1.2f);
+        [SerializeField] private LayerMask _projectileTargets;
+
+        private Vector2 _direction;
+        private bool _hasStruck;
+
+        protected override void OnPrepare()
+        {
+            _direction = Motor.transform.localScale.x < 0f ? Vector2.left : Vector2.right;
+            _hasStruck = false;
+        }
+
+        public override void OnFrame(int cue)
+        {
+            if (IsComplete)
+                return;
+
+            if (cue == _completeCue)
+            {
+                TryComplete();
+                return;
+            }
+
+            if (cue != _hitCue || _hasStruck)
+                return;
+
+            _hasStruck = true;
+            ApplyHit();
+
+            Vector2 origin = Motor.transform.position;
+            Vector2 start = origin + new Vector2(_spawnOffset.x * _direction.x, _spawnOffset.y);
+            Quaternion rotation = Quaternion.Euler(0f, 0f, _direction.x < 0f ? 180f : 0f);
+            var wave = Instantiate(_projectile.Prefab, start, rotation);
+            wave.Initialize(_projectile, _direction, _projectileDamage, _projectileTargets, origin);
+        }
+    }
+}
