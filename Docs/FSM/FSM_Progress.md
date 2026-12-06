@@ -13,7 +13,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 | 지상 Monster | 구현 완료/검증 필요 | Goblin·Skeleton의 순찰·추적·일반/배후 공격·상실 대기·복귀·피격·사망을 확인했다. 종별 공격 범위와 밸런스 확인이 남았다. |
 | Flying Monster | 구현 완료/검증 필요 | Flying Eye의 세 공격·후퇴 간격·넉백·투사체 수명을 확인했다. 공격별 범위와 추가 경계 조건 확인이 남았다. |
 | Boss 1종 | 완료 | 데몬 슬라임을 공용 보스 실행 구조에 연결했다. 거리별 공격·회복 중 경직·사망 모션과 실행 정리를 확인했다. [검증 기록](Refactoring_Log/FSM_Refactoring_Source_Log.md#432-보스-실행과-전투-구성-분리) |
-| 데몬 슬라임 전투 확장 | 진행 중 | 2단계 Player 능력치 분리·피격 무적과 공용 이동 경로 정리를 완료했다. 다음은 3단계 보스 공격 장착과 기존 전략 공용화다. [확장 계획](Work/Demon_Slime_Combat_Expansion_Plan.md) |
+| 데몬 슬라임 전투 확장 | 진행 중 | 3단계 보스 공격 장착과 Cleave·JumpAttack 공용화를 완료했다. 다음은 4단계 BigAttack·Howling 추가다. [확장 계획](Work/Demon_Slime_Combat_Expansion_Plan.md) |
 | 통합 마무리 | 완료 | 폴더 이동 전후 참조, Agent 간 회귀, 목표 구조와 확장 경로를 확인했다. 대상별 남은 검증은 각 단계에 기록했다. |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분하며, 필요한 검증이 남아 있으면 완료로 표시하지 않는다.

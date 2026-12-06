@@ -3,10 +3,12 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>도약 시 고정한 X 목표까지 이동하고 실제 바닥 접촉에서 착지 타격을 적용한다.</summary>
-    [CreateAssetMenu(menuName = "Boss/Demon Slime/Jump Attack")]
-    public sealed class DemonSlimeJumpAttackSO : DemonSlimeAttackSO
+    [CreateAssetMenu(menuName = "Boss/Grounded/Jump Attack")]
+    public sealed class GroundedBossJumpAttackSO : GroundedBossBoxAttackSO
     {
         [Header("점프 공격")]
+        [SerializeField, Tooltip("도약을 실행하는 Animation Event의 정수 인자입니다.")]
+        private int _launchCue = 2;
         [Tooltip("도약 시 위로 가하는 충격량입니다. 예상 체공 시간 계산에도 사용합니다.")]
         [SerializeField, Min(0f)] private float _jumpImpulse = 4f;
         [Tooltip("도약 후 이 시간(초) 안에 착지를 감지하지 못하면 피해 없이 공격을 끝냅니다.")]
@@ -16,6 +18,7 @@ namespace ProjectRE
 
         private readonly RaycastHit2D[] _terrainHits = new RaycastHit2D[8];
         private readonly ContactPoint2D[] _terrainContacts = new ContactPoint2D[8];
+        private GroundedBossAttackContext _context;
         private ContactFilter2D _terrainFilter;
         private float _goalX;
         private float _direction;
@@ -24,6 +27,8 @@ namespace ProjectRE
         private bool _launched;
         private bool _leftGround;
         private bool _wallBlocked;
+
+        private protected override void InitializeGrounded(GroundedBossAttackContext context) => _context = context;
 
         protected override void OnPrepare()
         {
@@ -36,18 +41,18 @@ namespace ProjectRE
 
         public override void OnFrame(int cue)
         {
-            if (cue != (int)DemonSlimeAnimationCue.JumpLaunch || _launched || IsComplete)
+            if (cue != _launchCue || _launched || IsComplete)
                 return;
 
-            Rigidbody2D body = Context.Body.attachedRigidbody;
+            Rigidbody2D body = _context.Body.attachedRigidbody;
             // 준비 모션이 끝나는 도약 Cue 시점의 Player 위치로 목표를 고정한다.
-            _goalX = Context.Encounter.ClampX(Context.Encounter.PlayerPosition.x);
+            _goalX = _context.Encounter.ClampX(_context.Encounter.PlayerPosition.x);
             float deltaX = _goalX - body.position.x;
-            _direction = Mathf.Sign(deltaX == 0f ? Context.Owner.localScale.x : deltaX);
+            _direction = Mathf.Sign(deltaX == 0f ? _context.Owner.localScale.x : deltaX);
             _horizontalSpeed = Mathf.Abs(deltaX) / GetTravelTime(body);
             _launched = true;
-            Context.Motor.Jump(_jumpImpulse);
-            Context.Animator.SetJumpAirborne(true);
+            Motor.Jump(_jumpImpulse);
+            _context.SetJumpAirborne?.Invoke(true);
         }
 
         private float GetTravelTime(Rigidbody2D body)
@@ -66,8 +71,8 @@ namespace ProjectRE
                 return;
 
             _elapsed += deltaTime;
-            _leftGround |= !Context.Ground.IsGrounded;
-            if (_leftGround && Context.Motor.VerticalVelocity <= 0f && HasFloorContact())
+            _leftGround |= !_context.Ground.IsGrounded;
+            if (_leftGround && Motor.VerticalVelocity <= 0f && HasFloorContact())
             {
                 Finish(true);
                 return;
@@ -82,9 +87,15 @@ namespace ProjectRE
             MoveTowardsGoal(deltaTime);
         }
 
+        public override void End()
+        {
+            base.End();
+            _context.SetJumpAirborne?.Invoke(false);
+        }
+
         private bool HasFloorContact()
         {
-            int count = Context.Body.GetContacts(_terrainFilter, _terrainContacts);
+            int count = _context.Body.GetContacts(_terrainFilter, _terrainContacts);
             for (int i = 0; i < count; i++)
                 if (_terrainContacts[i].normal.y > 0.5f)
                     return true;
@@ -95,20 +106,20 @@ namespace ProjectRE
         private void MoveTowardsGoal(float deltaTime)
         {
             Vector2 forward = Vector2.right * _direction;
-            float currentX = Context.Body.attachedRigidbody.position.x;
+            float currentX = _context.Body.attachedRigidbody.position.x;
             float remaining = Mathf.Max(0f, (_goalX - currentX) * _direction);
             float stepDistance = Mathf.Min(remaining, _horizontalSpeed * deltaTime);
             if (!_wallBlocked && stepDistance > 0f)
                 _wallBlocked = HasWallAhead(forward, stepDistance);
 
             float speed = _wallBlocked ? 0f : stepDistance / deltaTime;
-            Context.Motor.Move(forward, speed);
+            Motor.Move(forward, speed);
         }
 
         /// <summary>몸통 경로에서 진행 방향에 맞서는 벽면 확인.</summary>
         private bool HasWallAhead(Vector2 forward, float distance)
         {
-            int count = Context.Body.Cast(forward, _terrainFilter, _terrainHits, distance);
+            int count = _context.Body.Cast(forward, _terrainFilter, _terrainHits, distance);
             for (int i = 0; i < count; i++)
             {
                 if (Vector2.Dot(_terrainHits[i].normal, forward) < -0.5f)

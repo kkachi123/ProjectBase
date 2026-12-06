@@ -44,7 +44,6 @@ config:
             BossAttackHandler: { row: 5, column: 1 }
             GroundedMonsterAttackHandler: { row: 5, column: 2 }
             FlyingMonsterAttackHandler: { row: 5, column: 3 }
-            DemonSlimeAttackHandler: { row: 6, column: 1 }
 ---
 classDiagram
     direction TB
@@ -54,7 +53,6 @@ classDiagram
     EnemyAttackHandler <|-- BossAttackHandler
     EnemyAttackHandler <|-- GroundedMonsterAttackHandler
     EnemyAttackHandler <|-- FlyingMonsterAttackHandler
-    BossAttackHandler <|-- DemonSlimeAttackHandler
     AgentAttackHandler --> AgentAttackSO : 복제·해제
     PlayerAttackHandler --> PlayerAttackSO : 역할 선택과 실행
     AgentAttackSO <|-- PlayerAttackSO
@@ -67,6 +65,7 @@ classDiagram
 - **공격 선택과 실행** — `EnemyAttackHandler<TAttack>`가 사거리와 재사용 시각을 충족한 후보를 균등하게 선택한다. 예약과 현재 공격을 별도로 보관하고 `EnemyAttackSO` 계약으로 갱신·Animation Event·종료를 전달한다.
 - **타격 수치와 시작 비용** — `AgentAttackSO`의 `AttackData`에 순서대로 `AttackHitData`를 보관한다. 한 항목에 피해량·오프셋·크기가 들어간다. 지상 콤보는 Animation Event 단계에 해당하는 항목을 읽고, 기존 단일 공격은 첫 항목을 읽는다. Player의 공격 시작 비용은 `PlayerAttackSO.UsedStamina`로 설정한다.
 - **공격 간격과 회복** — 일반 몬스터는 개체 내 장착 공격의 재사용 시각을 공유하고, 보스는 장착 항목마다 시각을 관리한다. `BossAttackHandler`는 직전 완료 공격을 회복 State에 전달해 회복 모션·시간·쿨타임을 적용한다.
+- **보스 공격 장착** — 보스 루트의 `BossAttackHandler`에 `BossAttackSO`와 Animator 타입을 설정한다. `BossCombatSetup`이 실행 복제본에 이동·타격 참조를 전달한다. 지상 Cleave·JumpAttack은 방향 정렬·정지·타격 표시를 공유하고, JumpAttack은 보스가 제공한 콜백으로 공중 모션을 전환한다.
 
 | 항목 | 변경 전 (`d1ff759e`) | 현재 구현 |
 | --- | --- | --- |
@@ -95,6 +94,7 @@ Player의 `AttackTransition`은 입력을 받아 `IAttackStarter`를 호출한�
 - **SO 수명 관리의 변경 지점이 네 곳에서 한 곳으로 줄었다.** `AgentAttackHandler`에서 복제본을 추적하고 해제하므로 새 Handler도 같은 생성·해제 규칙을 재사용한다. 실행 상태는 각 개체의 복제본에 보관한다.
 - **후보 선택·예약 규칙의 수정 지점이 두 곳에서 한 곳으로 줄었다.** 지상·비행 몬스터와 보스는 공용 Handler로 사거리 경계, 추첨, 현재 전략 실행을 처리한다. 새 공격은 기존 State·Handler를 재사용하며, 타격·이동·이벤트 처리는 전략 SO에서 구현한다.
 - **타격과 시작 비용을 독립적으로 편집할 수 있다.** 공통 배열에서 콤보의 지정 항목만 변경해도 Player의 시작 비용과 다른 타격 값을 유지한다. 실행 시에는 이미 선택된 SO 복제본의 배열에서 필요한 항목 하나를 직접 읽는다. [공통 타격 데이터](../../../Assets/Scripts/FSM/Agent/Combat/AgentAttackSO.cs) · [콤보 타격 조회](../../../Assets/Scripts/FSM/Player/Attack/AttackStrategy/PlayerGroundComboAttackSO.cs)
+- **지상 보스가 기존 공격 SO를 장착해 재사용할 수 있다.** Cleave·JumpAttack의 이동·타격 규칙을 수정하는 위치가 전략 SO에 모이고, 각 보스에서 자기 Motor·Animator·타격 설정을 연결할 수 있다. [보스 전략 재사용 검증](../Refactoring_Log/FSM_Refactoring_Source_Log.md#438-보스-공격-장착과-지상-전략-공용화)
 
 ### 검증 근거
 

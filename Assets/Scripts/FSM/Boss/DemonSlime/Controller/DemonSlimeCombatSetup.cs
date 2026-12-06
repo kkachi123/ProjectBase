@@ -6,18 +6,21 @@ namespace ProjectRE
     /// <summary>데몬 슬라임의 지상 부품·전략·Factory를 공용 보스 실행에 연결한다.</summary>
     [RequireComponent(typeof(DemonSlimeAnimator), typeof(GroundedMotor2D), typeof(GroundDetector))]
     [RequireComponent(typeof(AgentMeleeHitHandler2D), typeof(Collider2D), typeof(BossEncounter))]
-    [RequireComponent(typeof(DemonSlimeAttackHandler))]
+    [RequireComponent(typeof(BossAttackHandler))]
     public sealed class DemonSlimeCombatSetup : BossCombatSetup
     {
+        private const int StaggerEndCue = 3;
+        private const int DeathEndCue = 4;
+
         [Header("이동")]
         [SerializeField, Tooltip("플레이어에게 걸어서 접근할 때 사용하는 이동 설정입니다.")]
         private GroundedMotorData _motorData;
 
         // Animation Clip의 종료 Cue 번호를 Controller가 검사할 State 타입으로 변환한다.
-        internal override Type ResolveEndCue(int cue) => (DemonSlimeAnimationCue)cue switch
+        internal override Type ResolveEndCue(int cue) => cue switch
         {
-            DemonSlimeAnimationCue.StaggerEnd => typeof(HitState),
-            DemonSlimeAnimationCue.DeathEnd => typeof(DeathState),
+            StaggerEndCue => typeof(HitState),
+            DeathEndCue => typeof(DeathState),
             _ => null
         };
 
@@ -28,13 +31,13 @@ namespace ProjectRE
             var ground = GetComponent<GroundDetector>();
             var body = GetComponent<Collider2D>();
             var encounter = GetComponent<BossEncounter>();
-            var attack = GetComponent<DemonSlimeAttackHandler>();
+            var attack = GetComponent<BossAttackHandler>();
             var movement = new GroundedMovementHandler2D(motor, _motorData);
 
             animator.Initialize();
             encounter.Initialize(body);
-            attack.Initialize(new DemonSlimeAttackContext(transform, body, motor, ground,
-                GetComponent<AgentMeleeHitHandler2D>(), animator, encounter));
+            attack.Initialize(animator, new GroundedBossAttackContext(transform, encounter, motor, ground, body,
+                GetComponent<AgentMeleeHitHandler2D>(), animator.SetJumpAirborne));
 
             var states = new DemonSlimeStateFactory().CreateStates(new DemonSlimeStateData(animator)
             {
