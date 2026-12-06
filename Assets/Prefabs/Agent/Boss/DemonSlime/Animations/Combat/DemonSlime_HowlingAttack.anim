@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: DemonSlime_Howling
+  m_Name: DemonSlime_HowlingAttack
   serializedVersion: 8
   m_Legacy: 0
   m_Compressed: 0
@@ -22,40 +22,32 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: 9149739988757895394, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - time: 0.10000038
+    - time: 0.1
       value: {fileID: -147955829402002828, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - time: 0.19999981
+    - time: 0.2
       value: {fileID: -8437292321969182814, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - time: 0.3000002
+    - time: 0.3
       value: {fileID: -6119194417486013611, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - time: 0.40000057
+    - time: 0.4
       value: {fileID: 3735270824329890955, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
     - time: 0.5
       value: {fileID: -7302418640096933852, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - time: 0.6000004
+    - time: 0.6
       value: {fileID: -6398815177195465210, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - time: 0.6999998
+    - time: 0.7
       value: {fileID: -655844284291102261, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - time: 0.8000002
+    - time: 0.8
       value: {fileID: -7164428556793651814, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - time: 0.9000006
+    - time: 0.9
       value: {fileID: 8279693716782708826, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
     - time: 1
       value: {fileID: 8483821539364608188, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - time: 1.1000004
+    - time: 1.1
       value: {fileID: -8036833838344244748, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - time: 1.1999998
-      value: {fileID: -3556308226554747578, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - time: 1.3000002
-      value: {fileID: 4064744339149322914, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - time: 1.4000006
-      value: {fileID: -2910394586377760965, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - time: 1.5
-      value: {fileID: 6188964325595319585, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - time: 1.59
-      value: {fileID: 6188964325595319585, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
+    - time: 1.19
+      value: {fileID: -8036833838344244748, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
     attribute: m_Sprite
-    path: 
+    path:
     classID: 212
     script: {fileID: 0}
     flags: 2
@@ -89,17 +81,13 @@ AnimationClip:
     - {fileID: 8279693716782708826, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
     - {fileID: 8483821539364608188, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
     - {fileID: -8036833838344244748, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - {fileID: -3556308226554747578, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - {fileID: 4064744339149322914, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - {fileID: -2910394586377760965, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - {fileID: 6188964325595319585, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - {fileID: 6188964325595319585, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
+    - {fileID: -8036833838344244748, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 1.6
+    m_StopTime: 1.2
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -110,7 +98,7 @@ AnimationClip:
     m_LoopBlendPositionY: 0
     m_LoopBlendPositionXZ: 0
     m_KeepOriginalOrientation: 0
-    m_KeepOriginalPositionY: 0
+    m_KeepOriginalPositionY: 1
     m_KeepOriginalPositionXZ: 0
     m_HeightFromFeet: 0
     m_Mirror: 0
@@ -118,4 +106,25 @@ AnimationClip:
   m_EulerEditorCurves: []
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
-  m_Events: []
+  m_Events:
+  - time: 0.31
+    functionName: OnAnimationOnFrame
+    data:
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 7
+    messageOptions: 0
+  - time: 0.91
+    functionName: OnAnimationOnFrame
+    data:
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 8
+    messageOptions: 0
+  - time: 1.19
+    functionName: OnAnimationOnFrame
+    data:
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 9
+    messageOptions: 0
