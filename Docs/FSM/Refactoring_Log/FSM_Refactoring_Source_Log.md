@@ -678,6 +678,8 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - `GroundedBossBoxAttackSO`에서 사각형 타격 호출과 전략 완료를 분리했다. BigAttack은 내려찍기 피해 3과 빈 Sprite 검기 피해 2를 적용하며, Howling은 활성 구간에 틱당 피해 1을 적용한다. Animator 타입 3·4와 공격·회복 Clip은 기존 `BossAttackHandler`와 회복 State를 사용한다.
 - 2026-12-06 `InGame` Play에서 가상 이동 입력과 실제 Animation Event를 사용했다. 검기가 좌우로 발사되고 대상·벽·수명 조건에서 소멸했다. 검기가 무적 구간에서 내려찍기 피해나 넉백을 중복 적용하지 않았으며, 보스가 비활성화된 뒤에도 발사된 검기는 수명을 마쳤다. Howling은 첫 타격을 모션 약 0.32초에 적용하고 약 0.57초 간격으로 재타격했다. 범위 이탈·비활성화·사망 뒤에는 피해가 이어지지 않았다.
 - Cleave 피해 2, Jump 착지 피해 3, 두 신규 모션의 회복·쿨타임, 회복 중 경직과 사망 제거를 확인했다. Combat Editor 사각형은 4개이며 거리 Gizmo가 조회하는 값은 6·12·9·4다. 보스·검기 Prefab과 InGame 보스 인스턴스의 Missing Script 및 컴파일 오류는 0건이다. `InGame` 직접 실행의 기존 `InGameUI.Awake()`·`PlayerController.OnDeathFinished()` 참조 오류가 재현됐다.
+- 검기 Prefab에 데몬 슬라임 색으로 맞춘 `Wind Blade`를 연결했다. `InGame`의 실제 BigAttack Cue에서 비행 프레임 전환과 좌우 반전, 대상 충돌 후 소멸을 확인했다. 검기 피해 2와 내려찍기·검기 중첩 방지도 확인했다.
+- 검기 높이를 보스 대기 모션의 약 1.5배로 키우고, 발사점을 조정해 바닥 위에서 `2.9 × 7.8` 사각형으로 전진하게 했다. `InGame`에서 Player를 정면 점프 정점 높이와 배후에 각각 배치해 피해 2와 피해 없음을 확인했다. 좌우 발사, 벽 충돌과 소멸, Flying Eye 원형 투사체의 벽 충돌도 확인했다. 가상 점프 입력은 실행되지 않아 점프 동작 자체는 미검증이다.
 
 ## 5. 검증 상태
 

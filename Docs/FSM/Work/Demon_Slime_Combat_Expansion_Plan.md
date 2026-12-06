@@ -47,7 +47,7 @@
 
 ### 4. BigAttack·Howling 추가
 
-- [x] 빈 Sprite 검기 Prefab에 `AgentProjectile2D`와 0.1초 소멸 Clip을 연결했다. 속도·수명·충돌 반경은 `ProjectileDataSO`에서 설정한다.
+- [x] 검기 Prefab은 `AgentProjectile2D`와 `Wind Blade` 기반 비행·소멸 Clip을 사용한다. 보스의 약 1.5배 높이로 보이는 검기에 `2.9 × 7.8` 사각형 판정을 적용한다. 속도와 수명은 `ProjectileDataSO`에서 설정한다.
 - [x] BigAttack은 Cue `5`에서 사각형 타격 후 고정 방향으로 검기를 한 발 발사한다. Howling은 Cue `7`·`8` 사이에서 설정 간격으로 사각형을 검사한다. 두 전략은 타격 처리를 공유하고 각각 Cue `6`·`9`에서 회복으로 넘어간다.
 - [x] `BossAttackHandler`에 타입 `3`·`4`를 장착하고 `DemonSlime_Anim`에 1.2초 공격과 0.4초 회복 Clip을 연결했다. Combat Editor는 네 사각형을 편집하고, 거리 Gizmo는 SO의 발동 거리를 표시한다.
 
@@ -55,7 +55,7 @@
 
 ### 5. JumpAttack 착지 후 어깨 탄환
 
-- [ ] 어깨 탄환 Prefab도 Sprite를 비워 둔다. 검기와 같은 투사체 실행·소멸 구성을 쓰고, 어깨 탄환의 `ProjectileDataSO`와 양쪽 어깨 발사점을 연결한다.
+- [ ] 어깨 탄환에 [Fireball Flight · lit](../../../Assets/@tempAssets/@Effect/pvfx-foundry-thirteen-spritesheets/effects/projectiles/fireball-flight/lit/grid/sprite-sheet.png)를 사용한다. 검기와 같은 투사체 실행·소멸 구성을 쓰고, 어깨 탄환의 `ProjectileDataSO`와 양쪽 어깨 발사점을 연결한다.
 - [ ] 공용 `GroundedBossJumpAttackSO`의 실제 착지 지점에 알림을 연결한다. 데몬 슬라임의 탄환 동작은 착지 피해와 같은 시점에 양쪽 어깨 발사점에 준비탄을 하나씩 생성한다. 준비탄은 발사할 때부터 비행과 충돌 판정을 시작한다.
 - [ ] `DemonSlimeCombatSetup`에서 탄환 동작을 연결하고, `BossRecoveryState`의 진입·갱신·종료에 맞춰 준비 시간을 센다. 준비 시간과 발사 간격은 Jump 회복 시간 **0.5초** 안에 두 발이 발사되도록 설정한다. 각 탄환은 발사 순간 Player의 현재 XY로 조준해 직진한다. `BossAttackHandler`의 회복 진입 시 쿨타임 적용은 유지한다.
 - [ ] 착지 뒤 대상 상실·사망·비활성화로 회복에 들어가지 못하거나, 회복이 종료·중단되면 남은 준비탄을 정리한다. 이미 발사된 탄환은 기존 직선 투사체 수명으로 관리한다.
