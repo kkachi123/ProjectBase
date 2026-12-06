@@ -79,7 +79,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -93,7 +93,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -119,7 +119,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -144,331 +144,287 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: sprite-sheet_0
+      name: bullet-impact_000
       rect:
         serializedVersion: 2
-        x: 74
-        y: 56
-        width: 27
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 48
+        width: 56
+        height: 48
+      alignment: 9
+      pivot: {x: 0.75, y: 0.45833334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a776f671eda5fdb60800000000000000
-      internalID: 7773031391787181946
+      spriteID: 62562f964d18cc645a02fd72e123c03b
+      internalID: -183932939
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_1
+      name: bullet-impact_001
       rect:
         serializedVersion: 2
-        x: 135
-        y: 60
-        width: 21
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 56
+        y: 48
+        width: 56
+        height: 48
+      alignment: 9
+      pivot: {x: 0.75, y: 0.45833334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 75863d130a5033ce0800000000000000
-      internalID: -1426790471357470633
+      spriteID: 88f6a17004895894cb46d78166e58b40
+      internalID: 1612676034
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_2
+      name: bullet-impact_002
       rect:
         serializedVersion: 2
-        x: 190
-        y: 77
-        width: 7
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 112
+        y: 48
+        width: 56
+        height: 48
+      alignment: 9
+      pivot: {x: 0.75, y: 0.45833334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3187c11e476283dd0800000000000000
-      internalID: -2506210909196879853
+      spriteID: 8249680fefa18d04da96553c14eea57c
+      internalID: -1076601482
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_3
+      name: bullet-impact_003
       rect:
         serializedVersion: 2
-        x: 190
-        y: 55
-        width: 22
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 168
+        y: 48
+        width: 56
+        height: 48
+      alignment: 9
+      pivot: {x: 0.75, y: 0.45833334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cc098d84c8ce36480800000000000000
-      internalID: -8907015550746980148
+      spriteID: b99cc9ff0f3e9d44abe7a25301a5d3d0
+      internalID: -144700011
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_4
+      name: bullet-impact_004
       rect:
         serializedVersion: 2
-        x: 241
-        y: 50
-        width: 24
-        height: 36
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 224
+        y: 48
+        width: 56
+        height: 48
+      alignment: 9
+      pivot: {x: 0.75, y: 0.45833334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2d840a2d2452e25d0800000000000000
-      internalID: -3085487725770422062
+      spriteID: 2125804f93ac7d5489113b6392299bac
+      internalID: -2108720054
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_5
+      name: bullet-impact_005
       rect:
         serializedVersion: 2
-        x: 294
-        y: 47
-        width: 27
-        height: 41
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 280
+        y: 48
+        width: 56
+        height: 48
+      alignment: 9
+      pivot: {x: 0.75, y: 0.45833334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7700d249342c4b990800000000000000
-      internalID: -7371053094594084745
+      spriteID: 7a8825d2324a53f43a04b55448984264
+      internalID: -2146482021
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_6
+      name: bullet-impact_006
       rect:
         serializedVersion: 2
-        x: 347
-        y: 47
-        width: 30
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 336
+        y: 48
+        width: 56
+        height: 48
+      alignment: 9
+      pivot: {x: 0.75, y: 0.45833334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c5377c8784a3f75d0800000000000000
-      internalID: -3062665138650254500
+      spriteID: dafefe73fcd2b574997f75150fe3525e
+      internalID: -1943227877
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_7
+      name: bullet-impact_007
       rect:
         serializedVersion: 2
-        x: 401
-        y: 49
-        width: 31
-        height: 39
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 392
+        y: 48
+        width: 56
+        height: 48
+      alignment: 9
+      pivot: {x: 0.75, y: 0.45833334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2f6224db30a7a45e0800000000000000
-      internalID: -1924591734268745998
+      spriteID: e384017a7a874f5489b95be42dfc0e88
+      internalID: -604298813
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_8
+      name: bullet-impact_008
       rect:
         serializedVersion: 2
-        x: 37
-        y: 63
-        width: 7
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 56
+        height: 48
+      alignment: 9
+      pivot: {x: 0.75, y: 0.45833334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 108f6aeb552bec820800000000000000
-      internalID: 2940483688060090369
+      spriteID: b9a86ab1203d3894c8593571f0a14ed4
+      internalID: 1868315326
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_9
+      name: bullet-impact_009
       rect:
         serializedVersion: 2
-        x: 254
-        y: 57
-        width: 7
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 56
+        y: 0
+        width: 56
+        height: 48
+      alignment: 9
+      pivot: {x: 0.75, y: 0.45833334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 147542117b6893930800000000000000
-      internalID: 4123475054659131201
+      spriteID: e70ff19c4a1c67041b2f918a823720af
+      internalID: 39217863
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_10
+      name: bullet-impact_010
       rect:
         serializedVersion: 2
-        x: 8
-        y: 7
-        width: 32
-        height: 33
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 112
+        y: 0
+        width: 56
+        height: 48
+      alignment: 9
+      pivot: {x: 0.75, y: 0.45833334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c6cd8aa4528ad4a90800000000000000
-      internalID: -7328016140542092180
+      spriteID: 37c03bc352bd70941a36cd77f61e8eaa
+      internalID: -2111881600
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_11
+      name: bullet-impact_011
       rect:
         serializedVersion: 2
-        x: 67
-        y: 20
-        width: 29
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 168
+        y: 0
+        width: 56
+        height: 48
+      alignment: 9
+      pivot: {x: 0.75, y: 0.45833334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 38c64a6e1bd44f700800000000000000
-      internalID: 573168479056981123
+      spriteID: d18b2ee902cfd1241941ebbcc84c17a2
+      internalID: -48844920
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_12
+      name: bullet-impact_012
       rect:
         serializedVersion: 2
-        x: 71
-        y: 3
-        width: 15
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 224
+        y: 0
+        width: 56
+        height: 48
+      alignment: 9
+      pivot: {x: 0.75, y: 0.45833334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 256ace7f17a5283e0800000000000000
-      internalID: -2052979034590239150
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_13
-      rect:
-        serializedVersion: 2
-        x: 134
-        y: 18
-        width: 17
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d5c9369bf3e3da7f0800000000000000
-      internalID: -599754731956233123
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprite-sheet_14
-      rect:
-        serializedVersion: 2
-        x: 191
-        y: 22
-        width: 14
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1d62f194a6be51470800000000000000
-      internalID: 8364850724636403409
+      spriteID: 0ef428f14d19f02418d0c98a496cff5a
+      internalID: 1350036597
       vertices: []
       indices: 
       edges: []
@@ -477,7 +433,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: c95fd349a12e409488c98e53141bff03
     internalID: 0
     vertices: []
     indices: 
@@ -487,21 +443,19 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      sprite-sheet_0: 7773031391787181946
-      sprite-sheet_1: -1426790471357470633
-      sprite-sheet_10: -7328016140542092180
-      sprite-sheet_11: 573168479056981123
-      sprite-sheet_12: -2052979034590239150
-      sprite-sheet_13: -599754731956233123
-      sprite-sheet_14: 8364850724636403409
-      sprite-sheet_2: -2506210909196879853
-      sprite-sheet_3: -8907015550746980148
-      sprite-sheet_4: -3085487725770422062
-      sprite-sheet_5: -7371053094594084745
-      sprite-sheet_6: -3062665138650254500
-      sprite-sheet_7: -1924591734268745998
-      sprite-sheet_8: 2940483688060090369
-      sprite-sheet_9: 4123475054659131201
+      bullet-impact_000: -183932939
+      bullet-impact_001: 1612676034
+      bullet-impact_002: -1076601482
+      bullet-impact_003: -144700011
+      bullet-impact_004: -2108720054
+      bullet-impact_005: -2146482021
+      bullet-impact_006: -1943227877
+      bullet-impact_007: -604298813
+      bullet-impact_008: 1868315326
+      bullet-impact_009: 39217863
+      bullet-impact_010: -2111881600
+      bullet-impact_011: -48844920
+      bullet-impact_012: 1350036597
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

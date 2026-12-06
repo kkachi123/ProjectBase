@@ -64,7 +64,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -78,7 +78,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -104,7 +104,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -129,221 +129,353 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: sprite-sheet_0
+      name: fire-wall_000
       rect:
         serializedVersion: 2
         x: 0
-        y: 80
-        width: 1024
-        height: 69
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        y: 76
+        width: 128
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a776f671eda5fdb60800000000000000
-      internalID: 7773031391787181946
+      spriteID: 057278cee939bd349b76361cc41aaeed
+      internalID: -167401073
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_1
+      name: fire-wall_001
       rect:
         serializedVersion: 2
-        x: 346
-        y: 130
-        width: 9
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 76
+        width: 128
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 75863d130a5033ce0800000000000000
-      internalID: -1426790471357470633
+      spriteID: 5c3f9e5e3096a5c45b4c44f165f71cc5
+      internalID: -1263342155
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_2
+      name: fire-wall_002
       rect:
         serializedVersion: 2
-        x: 474
-        y: 133
-        width: 8
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 76
+        width: 128
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3187c11e476283dd0800000000000000
-      internalID: -2506210909196879853
+      spriteID: 45cf70c669256914d91f8cbe91d57b34
+      internalID: 1064093778
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_3
+      name: fire-wall_003
       rect:
         serializedVersion: 2
-        x: 601
-        y: 136
-        width: 7
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 76
+        width: 128
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cc098d84c8ce36480800000000000000
-      internalID: -8907015550746980148
+      spriteID: 984574f390df69843815145c36d9cce7
+      internalID: 752397408
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_4
+      name: fire-wall_004
       rect:
         serializedVersion: 2
-        x: 727
-        y: 139
-        width: 7
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 512
+        y: 76
+        width: 128
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2d840a2d2452e25d0800000000000000
-      internalID: -3085487725770422062
+      spriteID: bf7e3a60836eb6d4eb8c076eec0f5bc0
+      internalID: -164627345
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_5
+      name: fire-wall_005
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 76
+        width: 128
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b5ea5d94881a8c4fa05e2fb5664b936
+      internalID: -1968831129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire-wall_006
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 76
+        width: 128
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8903aa1a13b1804cab9cb033e50d1cc
+      internalID: -873781130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire-wall_007
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 76
+        width: 128
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e9fe34e5309ade428d47f24338487ae
+      internalID: 1824312009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire-wall_008
       rect:
         serializedVersion: 2
         x: 0
-        y: 4
-        width: 1024
-        height: 66
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        y: 0
+        width: 128
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7700d249342c4b990800000000000000
-      internalID: -7371053094594084745
+      spriteID: 0e8c42ebcf90cce44a09686e962a1a0e
+      internalID: 50681025
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_6
+      name: fire-wall_009
       rect:
         serializedVersion: 2
-        x: 294
-        y: 50
-        width: 9
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 0
+        width: 128
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c5377c8784a3f75d0800000000000000
-      internalID: -3062665138650254500
+      spriteID: 444f1bd7c95ba2f4eab6e73b114eea04
+      internalID: 403654207
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_7
+      name: fire-wall_010
       rect:
         serializedVersion: 2
-        x: 422
-        y: 53
-        width: 9
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 0
+        width: 128
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2f6224db30a7a45e0800000000000000
-      internalID: -1924591734268745998
+      spriteID: 6551c8b9348a57e4281e55cdd7944d59
+      internalID: 1870306498
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_8
+      name: fire-wall_011
       rect:
         serializedVersion: 2
-        x: 550
-        y: 56
-        width: 7
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 0
+        width: 128
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 108f6aeb552bec820800000000000000
-      internalID: 2940483688060090369
+      spriteID: 7f5c602790ed76e468fadd3ccfccfca7
+      internalID: -288664816
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_9
+      name: fire-wall_012
       rect:
         serializedVersion: 2
-        x: 676
-        y: 59
-        width: 7
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 512
+        y: 0
+        width: 128
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 147542117b6893930800000000000000
-      internalID: 4123475054659131201
+      spriteID: 3c704cda2bc56c743bbdd799e7f2b753
+      internalID: 121254148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire-wall_013
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb8598abd0a3fc548a8d2ea464a06ac8
+      internalID: 1887941744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire-wall_014
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 128
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ec871a2368139c429547f8fac4a2171
+      internalID: 108561185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire-wall_015
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 128
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a86912db369b9de42a93c296c1048162
+      internalID: 258903839
       vertices: []
       indices: 
       edges: []
@@ -352,7 +484,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 0f4b6ad556c92e741847ef84a3cb06ee
     internalID: 0
     vertices: []
     indices: 
@@ -362,16 +494,22 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      sprite-sheet_0: 7773031391787181946
-      sprite-sheet_1: -1426790471357470633
-      sprite-sheet_2: -2506210909196879853
-      sprite-sheet_3: -8907015550746980148
-      sprite-sheet_4: -3085487725770422062
-      sprite-sheet_5: -7371053094594084745
-      sprite-sheet_6: -3062665138650254500
-      sprite-sheet_7: -1924591734268745998
-      sprite-sheet_8: 2940483688060090369
-      sprite-sheet_9: 4123475054659131201
+      fire-wall_000: -167401073
+      fire-wall_001: -1263342155
+      fire-wall_002: 1064093778
+      fire-wall_003: 752397408
+      fire-wall_004: -164627345
+      fire-wall_005: -1968831129
+      fire-wall_006: -873781130
+      fire-wall_007: 1824312009
+      fire-wall_008: 50681025
+      fire-wall_009: 403654207
+      fire-wall_010: 1870306498
+      fire-wall_011: -288664816
+      fire-wall_012: 121254148
+      fire-wall_013: 1887941744
+      fire-wall_014: 108561185
+      fire-wall_015: 258903839
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

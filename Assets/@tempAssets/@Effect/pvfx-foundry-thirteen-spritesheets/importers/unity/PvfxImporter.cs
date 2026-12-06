@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.U2D.Sprites;
 using UnityEngine;
 
 namespace PvfxFoundry
@@ -118,7 +119,23 @@ namespace PvfxFoundry
                 ? "pvfx_effect"
                 : manifest.program.Split('/').Last();
 
-            var metas = new List<SpriteMetaData>(manifest.frames.Length);
+            var factory = new SpriteDataProviderFactories();
+            factory.Init();
+            var provider = factory.GetSpriteEditorDataProviderFromObject(importer);
+            if (provider == null)
+                throw new InvalidOperationException($"PVFX: Sprite data provider unavailable for {sheetAssetPath}.");
+            provider.InitSpriteEditorDataProvider();
+            var capability = provider.GetDataProvider<ISpriteFrameEditCapability>();
+            if (capability == null || !capability.GetEditCapability().HasCapability(EEditCapability.CreateAndDeleteSprite)
+                || !capability.GetEditCapability().HasCapability(EEditCapability.EditSpriteName)
+                || !capability.GetEditCapability().HasCapability(EEditCapability.EditSpriteRect)
+                || !capability.GetEditCapability().HasCapability(EEditCapability.EditPivot))
+                throw new InvalidOperationException($"PVFX: Sprite editing is not supported for {sheetAssetPath}.");
+            var nameProvider = provider.GetDataProvider<ISpriteNameFileIdDataProvider>();
+            if (nameProvider == null)
+                throw new InvalidOperationException($"PVFX: Sprite name/ID provider unavailable for {sheetAssetPath}.");
+            var existingRects = provider.GetSpriteRects().ToDictionary(r => r.name, r => r.spriteID);
+            var metas = new List<SpriteRect>(manifest.frames.Length);
             bool isPacked = manifest.profile != null && manifest.profile.Contains("packed");
 
             foreach (var f in manifest.frames)
@@ -146,15 +163,20 @@ namespace PvfxFoundry
                     py = 0.5f;
                 }
 
-                metas.Add(new SpriteMetaData
+                string spriteName = $"{effectName}_{f.frame:D3}";
+                metas.Add(new SpriteRect
                 {
-                    name = $"{effectName}_{f.frame:D3}",
+                    name = spriteName,
+                    spriteID = existingRects.TryGetValue(spriteName, out var existingId) ? existingId : UnityEngine.GUID.Generate(),
                     rect = new Rect(f.sheet.x, unityY, sw, sh),
-                    alignment = (int)SpriteAlignment.Custom,
+                    alignment = SpriteAlignment.Custom,
                     pivot = new Vector2(px, py)
                 });
             }
 
+            provider.SetSpriteRects(metas.ToArray());
+            nameProvider.SetNameFileIdPairs(metas.Select(r => new SpriteNameFileIdPair(r.name, r.spriteID)).ToArray());
+            provider.Apply();
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Multiple;
             importer.filterMode = FilterMode.Point;
@@ -162,10 +184,7 @@ namespace PvfxFoundry
             importer.npotScale = TextureImporterNPOTScale.None;
             importer.mipmapEnabled = false;
             importer.alphaIsTransparency = true;
-            importer.spritePixelsPerUnit = 16f;
-#pragma warning disable 618
-            importer.spritesheet = metas.ToArray();
-#pragma warning restore 618
+            importer.spritePixelsPerUnit = 20f;
             importer.SaveAndReimport();
 
             var sprites = AssetDatabase.LoadAllAssetsAtPath(sheetAssetPath)
@@ -185,20 +204,11 @@ namespace PvfxFoundry
             foreach (var f in manifest.frames)
             {
                 string spriteName = $"{effectName}_{f.frame:D3}";
-                sprites.TryGetValue(spriteName, out Sprite sprite);
+                if (!sprites.TryGetValue(spriteName, out Sprite sprite))
+                    throw new InvalidOperationException($"PVFX: Missing sprite {spriteName} in {sheetAssetPath}.");
                 keyframes.Add(new ObjectReferenceKeyframe { time = time, value = sprite });
                 float durMs = f.duration.numerator_ms / Math.Max(1f, f.duration.denominator);
                 time += durMs / 1000f;
-            }
-
-            // Hold the last frame for its full duration.
-            if (keyframes.Count > 0)
-            {
-                keyframes.Add(new ObjectReferenceKeyframe
-                {
-                    time = Mathf.Max(0f, time - (1f / clip.frameRate) * 0.01f),
-                    value = keyframes[keyframes.Count - 1].value
-                });
             }
 
             var binding = new EditorCurveBinding
@@ -210,9 +220,15 @@ namespace PvfxFoundry
             AnimationUtility.SetObjectReferenceCurve(clip, binding, keyframes.ToArray());
 
             string clipPath = $"{dir}/{effectName}.anim";
-            if (AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath) != null)
-                AssetDatabase.DeleteAsset(clipPath);
-            AssetDatabase.CreateAsset(clip, clipPath);
+            var existingClip = AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath);
+            if (existingClip != null)
+            {
+                EditorUtility.CopySerialized(clip, existingClip);
+                EditorUtility.SetDirty(existingClip);
+                UnityEngine.Object.DestroyImmediate(clip);
+            }
+            else
+                AssetDatabase.CreateAsset(clip, clipPath);
             return true;
         }
 

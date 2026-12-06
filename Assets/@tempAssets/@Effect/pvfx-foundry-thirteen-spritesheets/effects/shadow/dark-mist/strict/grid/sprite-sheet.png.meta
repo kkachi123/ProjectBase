@@ -55,7 +55,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -69,7 +69,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -95,7 +95,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -120,155 +120,793 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: sprite-sheet_0
+      name: dark-mist_000
       rect:
         serializedVersion: 2
         x: 0
         y: 208
-        width: 1024
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a776f671eda5fdb60800000000000000
-      internalID: 7773031391787181946
+      spriteID: 733dd2b8cf0fa7640972750f49d8c25c
+      internalID: -1335148405
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_1
+      name: dark-mist_001
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 208
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aaf672d974ffd634b981b684838f25b6
+      internalID: -1512823734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_002
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 208
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1f687ac5ab539f4f80b579b44d483a5
+      internalID: -474328995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_003
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 208
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1eab682ae39bd204baa6cb05c5dc57a2
+      internalID: 1467253936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_004
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 208
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8186757313fd7c46a650efa934667ea
+      internalID: -729511518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_005
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 208
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb1e029cf48343a4b8bcea18deab7926
+      internalID: -2134756234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_006
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 208
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bda6bc396c70d724dbc2c6bbd2d1d486
+      internalID: -1175295883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_007
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 208
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc85b6d07b1772a429b312955e38be74
+      internalID: 1595648999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_008
       rect:
         serializedVersion: 2
         x: 0
         y: 156
-        width: 1024
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 75863d130a5033ce0800000000000000
-      internalID: -1426790471357470633
+      spriteID: 81c535dba406c744dab1f7626ae92241
+      internalID: -468860131
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_2
+      name: dark-mist_009
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 156
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 685a681031f08624f8ce4dfb48907768
+      internalID: -1930101446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_010
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 156
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9b6a6e8ac949a1409d5657a06908120
+      internalID: 1549024572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_011
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 156
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ca81a7dcc0048946b9b0786a78a1e01
+      internalID: -1298782996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_012
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 156
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b093f764ac0899343b409e04823b349f
+      internalID: -300560478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_013
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 156
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 786d5d1e398045d4380b6c1eef565dab
+      internalID: -680954927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_014
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 156
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dbd35f9167630d4881141edb1416069
+      internalID: -315872050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_015
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 156
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1990364c6cc1644f9ca9d7f043422de
+      internalID: -531047562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_016
       rect:
         serializedVersion: 2
         x: 0
         y: 104
-        width: 1024
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3187c11e476283dd0800000000000000
-      internalID: -2506210909196879853
+      spriteID: b888fc5ad88e3224cbc55cc99ea1b053
+      internalID: -535555705
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_3
+      name: dark-mist_017
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 104
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2496a89a5f6e29843a5687a15d9c4373
+      internalID: 422296341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_018
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 104
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2c22c53bfc55944bbb0701e316c63fe
+      internalID: -1182068640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_019
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 104
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 417a24aaa7303c142bb59c9700254fd9
+      internalID: 1797795268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_020
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 104
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 206cba8ea6890ab4dadec88ddd901b84
+      internalID: -1858525660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_021
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 104
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45f21cda53d42364baf9b29d785fac91
+      internalID: -1511455463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_022
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 104
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd017d33ed56cf14b85bcd0fbaa47585
+      internalID: -466700655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_023
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 104
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2a5ba5a04c0132408f2ce6ff30f6ee0
+      internalID: -1463136755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_024
       rect:
         serializedVersion: 2
         x: 0
         y: 52
-        width: 1024
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cc098d84c8ce36480800000000000000
-      internalID: -8907015550746980148
+      spriteID: 68d8d6ac205ce774ba22201136574bf2
+      internalID: -640123032
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_4
+      name: dark-mist_025
       rect:
         serializedVersion: 2
-        x: 947
-        y: 66
-        width: 6
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 52
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2d840a2d2452e25d0800000000000000
-      internalID: -3085487725770422062
+      spriteID: 56699f499c3c8ec4c9ce5b454a74f3c8
+      internalID: 935079264
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_5
+      name: dark-mist_026
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 52
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80deb476d1243d3479ccd0a200c675fa
+      internalID: -1823077202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_027
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 52
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d71b46824d6a3bd4bb8ad07a7500df2a
+      internalID: 644412989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_028
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 52
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cbeb5b423285184aaa61177417b2327
+      internalID: 1220777332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_029
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 52
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85751992692dfd649bfbbcb95b087446
+      internalID: 632306902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_030
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 52
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f056c65026815545b3fad24a41782d4
+      internalID: -2050331368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_031
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 52
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de98b0e29c8e00a458cbbe467ea94d99
+      internalID: -200899994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_032
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 513
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7700d249342c4b990800000000000000
-      internalID: -7371053094594084745
+      spriteID: 263e02b911df15d4dad5e71eea51c581
+      internalID: 2048399220
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprite-sheet_6
+      name: dark-mist_033
       rect:
         serializedVersion: 2
-        x: 52
-        y: 15
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 0
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c5377c8784a3f75d0800000000000000
-      internalID: -3062665138650254500
+      spriteID: 679221923606d3b43a74532e7985d7af
+      internalID: 1518218117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_034
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb87b79c14e61e34a8a21ff79325dac3
+      internalID: -1428909819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-mist_035
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 52
+      alignment: 9
+      pivot: {x: 0, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9dd7a82bb0533044c96db04f438761d3
+      internalID: -1629129322
       vertices: []
       indices: 
       edges: []
@@ -277,7 +915,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 19db60abefc08b14cab9b792fffbfc3a
     internalID: 0
     vertices: []
     indices: 
@@ -287,13 +925,42 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      sprite-sheet_0: 7773031391787181946
-      sprite-sheet_1: -1426790471357470633
-      sprite-sheet_2: -2506210909196879853
-      sprite-sheet_3: -8907015550746980148
-      sprite-sheet_4: -3085487725770422062
-      sprite-sheet_5: -7371053094594084745
-      sprite-sheet_6: -3062665138650254500
+      dark-mist_000: -1335148405
+      dark-mist_001: -1512823734
+      dark-mist_002: -474328995
+      dark-mist_003: 1467253936
+      dark-mist_004: -729511518
+      dark-mist_005: -2134756234
+      dark-mist_006: -1175295883
+      dark-mist_007: 1595648999
+      dark-mist_008: -468860131
+      dark-mist_009: -1930101446
+      dark-mist_010: 1549024572
+      dark-mist_011: -1298782996
+      dark-mist_012: -300560478
+      dark-mist_013: -680954927
+      dark-mist_014: -315872050
+      dark-mist_015: -531047562
+      dark-mist_016: -535555705
+      dark-mist_017: 422296341
+      dark-mist_018: -1182068640
+      dark-mist_019: 1797795268
+      dark-mist_020: -1858525660
+      dark-mist_021: -1511455463
+      dark-mist_022: -466700655
+      dark-mist_023: -1463136755
+      dark-mist_024: -640123032
+      dark-mist_025: 935079264
+      dark-mist_026: -1823077202
+      dark-mist_027: 644412989
+      dark-mist_028: 1220777332
+      dark-mist_029: 632306902
+      dark-mist_030: -2050331368
+      dark-mist_031: -200899994
+      dark-mist_032: 2048399220
+      dark-mist_033: 1518218117
+      dark-mist_034: -1428909819
+      dark-mist_035: -1629129322
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
