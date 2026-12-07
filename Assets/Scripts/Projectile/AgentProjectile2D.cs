@@ -65,13 +65,22 @@ namespace ProjectRE
             int layers = _targetMask | _data.ObstacleMask;
             if (_hitCollider is BoxCollider2D box)
             {
-                Vector2 scale = transform.lossyScale;
-                Vector2 size = Vector2.Scale(box.size, new Vector2(Mathf.Abs(scale.x), Mathf.Abs(scale.y)));
-                float angle = Vector2.SignedAngle(Vector2.right, transform.right);
-                return Physics2D.BoxCastAll(transform.TransformPoint(box.offset), size, angle, _direction, distance, layers);
+                var (center, size, angle) = GetBoxCastPose(box, transform.localToWorldMatrix);
+                return Physics2D.BoxCastAll(center, size, angle, _direction, distance, layers);
             }
 
             return Physics2D.CircleCastAll(start, _data.Radius, _direction, distance, layers);
+        }
+
+        // 장착 Prefab의 발사 자세와 비행 중 실제 자세에 같은 Collider 변환을 적용한다.
+        internal static (Vector2 Center, Vector2 Size, float Angle) GetBoxCastPose(
+            BoxCollider2D box, Matrix4x4 localToWorld)
+        {
+            Vector2 right = localToWorld.MultiplyVector(Vector3.right);
+            Vector2 up = localToWorld.MultiplyVector(Vector3.up);
+            Vector2 size = Vector2.Scale(box.size, new Vector2(right.magnitude, up.magnitude));
+            float angle = Vector2.SignedAngle(Vector2.right, right);
+            return (localToWorld.MultiplyPoint3x4(box.offset), size, angle);
         }
 
         private void BeginDeath()

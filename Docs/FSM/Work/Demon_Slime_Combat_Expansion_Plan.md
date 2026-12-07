@@ -52,6 +52,7 @@
 - [x] `BossAttackHandler`에 타입 `3`·`4`를 장착했다. BigAttack 공격 Clip은 1.2초, Howling 공격 Clip은 1.8초이며 각각 0.4초 회복 Clip으로 이어진다. Combat Editor는 네 사각형을 편집하고, 거리 Gizmo는 SO의 발동 거리를 표시한다.
 - [x] Howling은 첫 타격을 0.91초까지 늦추고 준비 중 타격 범위를 표시한다. 틱당 피해 1과 검사 간격 0.55초를 사용하며, 맞은 대상은 기본 넉백의 2.5배 힘으로 보스 바깥쪽으로 밀린다. [회피·넉백 검증](../Refactoring_Log/FSM_Refactoring_Source_Log.md#441-데몬-슬라임-howling-전조와-넉백)
 - [x] Howling과 BigAttack 내려찍기는 실제 타격 사각형의 윤곽을 먼저 표시한다. 빨간색 반투명 채움은 중앙에서 커지며 클립의 타격 Cue에 맞춰 경계에 도달한다. [전조 진행 검증](../Refactoring_Log/FSM_Refactoring_Source_Log.md#442-데몬-슬라임-타격-전조-진행-표시)
+- [x] BigAttack 검기는 이동할 사각형 구간을 주황색 띠로 예고한다. 검기의 충돌 상자와 수명 기준 이동 거리로 범위를 계산하고, 가장 가까운 지형 앞에서 띠를 끝낸다. [검기 경로 전조 검증](../Refactoring_Log/FSM_Refactoring_Source_Log.md#443-데몬-슬라임-bigattack-검기-경로-전조)
 
 **검증** — InGame Play에서 좌우 발사, 검기의 대상·벽 충돌과 수명 종료, 무적 중 추가 피해·넉백 차단을 확인했다. Howling은 약 0.57초 간격으로 두 번 타격했고 범위 이탈·비활성화·사망 후 추가 피해가 없었다. 네 공격의 회복·쿨타임과 회복 중 경직, Combat Editor 4개 항목, 컴파일·Prefab 참조를 확인했다. [검증 기록](../Refactoring_Log/FSM_Refactoring_Source_Log.md#440-데몬-슬라임-bigattackhowling-추가)
 

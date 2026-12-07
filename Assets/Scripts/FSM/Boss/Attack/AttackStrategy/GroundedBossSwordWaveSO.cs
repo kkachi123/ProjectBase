@@ -18,12 +18,53 @@ namespace ProjectRE
 
         private Vector2 _direction;
         private bool _hasStruck;
+        private AttackRangeIndicator2D _pathIndicator;
+        private BoxCollider2D _projectileBox;
+        private Vector2 _warningOrigin;
+
+        private protected override void InitializeGrounded(GroundedBossAttackContext context)
+        {
+            _pathIndicator = context.ProjectilePathIndicator;
+            _projectileBox = _projectile.Prefab.GetComponent<BoxCollider2D>();
+        }
 
         protected override void OnPrepare()
         {
             _direction = Motor.transform.localScale.x < 0f ? Vector2.left : Vector2.right;
             _hasStruck = false;
+            RefreshWarnings();
+        }
+
+        public override void FixedExecute(float deltaTime)
+        {
+            if (!_hasStruck && !IsComplete && (Vector2)Motor.transform.position != _warningOrigin)
+                RefreshWarnings();
+        }
+
+        private void RefreshWarnings()
+        {
+            _warningOrigin = Motor.transform.position;
             ShowHitWarning();
+            if (_pathIndicator == null || _projectileBox == null)
+                return;
+
+            var (position, rotation) = GetLaunchPose();
+            var toWorld = Matrix4x4.TRS(position, rotation, _projectile.Prefab.transform.localScale);
+            var (center, size, angle) = AgentProjectile2D.GetBoxCastPose(_projectileBox, toWorld);
+            float distance = _projectile.Speed * _projectile.Lifetime;
+            RaycastHit2D obstacle = Physics2D.BoxCast(center, size, angle, _direction, distance, _projectile.ObstacleMask);
+            if (obstacle.collider != null)
+                distance = obstacle.distance;
+
+            if (distance <= 0f)
+            {
+                _pathIndicator.Hide();
+                return;
+            }
+
+            center += _direction * (distance * 0.5f);
+            size.x += distance;
+            _pathIndicator.ShowFilledBox(center, size);
         }
 
         public override void OnFrame(int cue)
@@ -42,13 +83,33 @@ namespace ProjectRE
 
             _hasStruck = true;
             HideHitWarning();
+            HidePathWarning();
             ApplyHit();
 
             Vector2 origin = Motor.transform.position;
-            Vector2 start = origin + new Vector2(_spawnOffset.x * _direction.x, _spawnOffset.y);
-            Quaternion rotation = Quaternion.Euler(0f, _direction.x < 0f ? 180f : 0f, 0f);
+            var (start, rotation) = GetLaunchPose();
             var wave = Instantiate(_projectile.Prefab, start, rotation);
             wave.Initialize(_projectile, _direction, _projectileDamage, _projectileTargets, origin);
+        }
+
+        private (Vector2 Position, Quaternion Rotation) GetLaunchPose()
+        {
+            Vector2 origin = Motor.transform.position;
+            Vector2 position = origin + new Vector2(_spawnOffset.x * _direction.x, _spawnOffset.y);
+            Quaternion rotation = Quaternion.Euler(0f, _direction.x < 0f ? 180f : 0f, 0f);
+            return (position, rotation);
+        }
+
+        private void HidePathWarning()
+        {
+            if (_pathIndicator != null)
+                _pathIndicator.Hide();
+        }
+
+        public override void End()
+        {
+            HidePathWarning();
+            base.End();
         }
     }
 }
