@@ -49,7 +49,9 @@
 
 - [x] 검기 Prefab은 `AgentProjectile2D`와 `Wind Blade` 기반 비행·소멸 Clip을 사용한다. 보스의 약 1.5배 높이로 보이는 검기에 `2.9 × 7.8` 사각형 판정을 적용한다. 속도와 수명은 `ProjectileDataSO`에서 설정한다.
 - [x] BigAttack은 Cue `5`에서 사각형 타격 후 고정 방향으로 검기를 한 발 발사한다. Howling은 Cue `7`·`8` 사이에서 설정 간격으로 사각형을 검사한다. 두 전략은 타격 처리를 공유하고 각각 Cue `6`·`9`에서 회복으로 넘어간다.
-- [x] `BossAttackHandler`에 타입 `3`·`4`를 장착하고 `DemonSlime_Anim`에 1.2초 공격과 0.4초 회복 Clip을 연결했다. Combat Editor는 네 사각형을 편집하고, 거리 Gizmo는 SO의 발동 거리를 표시한다.
+- [x] `BossAttackHandler`에 타입 `3`·`4`를 장착했다. BigAttack 공격 Clip은 1.2초, Howling 공격 Clip은 1.8초이며 각각 0.4초 회복 Clip으로 이어진다. Combat Editor는 네 사각형을 편집하고, 거리 Gizmo는 SO의 발동 거리를 표시한다.
+- [x] Howling은 첫 타격을 0.91초까지 늦추고 준비 중 타격 범위를 표시한다. 틱당 피해 1과 검사 간격 0.55초를 사용하며, 맞은 대상은 기본 넉백의 2.5배 힘으로 보스 바깥쪽으로 밀린다. [회피·넉백 검증](../Refactoring_Log/FSM_Refactoring_Source_Log.md#441-데몬-슬라임-howling-전조와-넉백)
+- [x] Howling과 BigAttack 내려찍기는 실제 타격 사각형의 윤곽을 먼저 표시한다. 빨간색 반투명 채움은 중앙에서 커지며 클립의 타격 Cue에 맞춰 경계에 도달한다. [전조 진행 검증](../Refactoring_Log/FSM_Refactoring_Source_Log.md#442-데몬-슬라임-타격-전조-진행-표시)
 
 **검증** — InGame Play에서 좌우 발사, 검기의 대상·벽 충돌과 수명 종료, 무적 중 추가 피해·넉백 차단을 확인했다. Howling은 약 0.57초 간격으로 두 번 타격했고 범위 이탈·비활성화·사망 후 추가 피해가 없었다. 네 공격의 회복·쿨타임과 회복 중 경직, Combat Editor 4개 항목, 컴파일·Prefab 참조를 확인했다. [검증 기록](../Refactoring_Log/FSM_Refactoring_Source_Log.md#440-데몬-슬라임-bigattackhowling-추가)
 

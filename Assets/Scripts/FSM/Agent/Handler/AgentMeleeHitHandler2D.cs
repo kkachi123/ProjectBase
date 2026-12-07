@@ -19,7 +19,7 @@ public class AgentMeleeHitHandler2D : MonoBehaviour
     }
 
     /// <summary>호출 시 전달된 데이터로 피해·넉백 적용.</summary>
-    public void PerformAttack(AttackHitData? hit)
+    public void PerformAttack(AttackHitData? hit, float knockbackMultiplier = 1f, bool pushHorizontally = false)
     {
         if (hit is not AttackHitData data) return;
 
@@ -27,7 +27,14 @@ public class AgentMeleeHitHandler2D : MonoBehaviour
         Collider2D[] hitTargets = Physics2D.OverlapBoxAll(center, size, 0f, _targetLayer);
         foreach (Collider2D target in hitTargets)
         {
-            AgentAttackHitUtility2D.Apply(target, data.damage, transform.position);
+            if (pushHorizontally)
+            {
+                float offsetX = target.bounds.center.x - transform.position.x;
+                float side = Mathf.Sign(offsetX == 0f ? transform.localScale.x : offsetX);
+                AgentAttackHitUtility2D.ApplyWithKnockback(target, data.damage, Vector2.right * side, knockbackMultiplier);
+            }
+            else
+                AgentAttackHitUtility2D.Apply(target, data.damage, transform.position, knockbackMultiplier);
         }
     }
     /// <summary>실행 선택과 무관한 Gizmo 표시 데이터 설정.</summary>

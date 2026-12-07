@@ -23,6 +23,7 @@ namespace ProjectRE
         {
             _direction = Motor.transform.localScale.x < 0f ? Vector2.left : Vector2.right;
             _hasStruck = false;
+            ShowHitWarning();
         }
 
         public override void OnFrame(int cue)
@@ -40,6 +41,7 @@ namespace ProjectRE
                 return;
 
             _hasStruck = true;
+            HideHitWarning();
             ApplyHit();
 
             Vector2 origin = Motor.transform.position;

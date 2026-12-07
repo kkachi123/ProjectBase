@@ -3,7 +3,7 @@
 using UnityEngine;
 public interface IKnockbackListener
 {
-    void HandleKnockback(Vector2 knockbackDir);
+    void HandleKnockback(Vector2 direction, float multiplier = 1f);
 }
 
 public class AgentImpactHandler : MonoBehaviour, IKnockbackListener
@@ -17,10 +17,10 @@ public class AgentImpactHandler : MonoBehaviour, IKnockbackListener
         _knockbackForce = knockbackForce;
     }
 
-    public void HandleKnockback(Vector2 direction)
+    public void HandleKnockback(Vector2 direction, float multiplier = 1f)
     {
          Vector2 finalForce = (direction + Vector2.up * 0.5f).normalized;
-        _motor.Knockback(finalForce, _knockbackForce);
+        _motor.Knockback(finalForce, _knockbackForce * multiplier);
     }
 }
 }
