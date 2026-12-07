@@ -23,12 +23,6 @@ namespace ProjectRE
             _moving = false;
             _started = false;
             _hitConsumed = false;
-            ShowRange();
-        }
-
-        public override void Execute(float deltaTime)
-        {
-            if (!_hitConsumed) ShowRange();
         }
 
         // 첫 Event 이동 시작, 두 번째 Event 타격.
@@ -52,7 +46,6 @@ namespace ProjectRE
                     && target.TryGetComponent<IDamageable>(out var damageable) && _hitTargets.Add(damageable))
                     AgentAttackHitUtility2D.Apply(target, hit.damage, Context.Owner.position);
             }
-            Context.Indicator.Hide();
         }
 
         public override void FixedExecute(float deltaTime)
@@ -73,14 +66,6 @@ namespace ProjectRE
             var pose = AttackBoxGeometry2D.GetPose(Context.Owner.position, hit.offset, Direction, OffsetMode);
             center = pose.Center;
             angle = pose.Angle;
-        }
-
-        private void ShowRange()
-        {
-            if (FirstHit is not AttackHitData hit) return;
-
-            GetRange(hit, out Vector2 center, out float angle);
-            Context.Indicator.ShowBox(center, hit.size, angle);
         }
 
         public override void End()

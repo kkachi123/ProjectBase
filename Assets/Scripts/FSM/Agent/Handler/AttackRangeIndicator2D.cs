@@ -1,5 +1,6 @@
 namespace ProjectRE
 {
+    using DG.Tweening;
     using UnityEngine;
 
     /// <summary>공격 경로·범위와 전조 진행 표시.</summary>
@@ -7,13 +8,10 @@ namespace ProjectRE
     public class AttackRangeIndicator2D : MonoBehaviour
     {
         [SerializeField] private LineRenderer _fill;
-        [SerializeField, Range(0f, 1f)] private float _fillProgress;
 
         private LineRenderer _line;
         private readonly Vector3[] _points = new Vector3[5];
-        private Vector2 _fillCenter;
-        private Vector2 _fillSize;
-        private bool _showFill;
+        private Tween _fillTween;
 
         // 외곽선 렌더러를 월드 좌표 모드로 초기화하고 표시를 숨긴다.
         private void Awake()
@@ -23,65 +21,32 @@ namespace ProjectRE
             Hide();
         }
 
-        // 공격 클립의 진행도에 맞춰 채움 크기를 갱신한다.
-        private void LateUpdate()
+        // 표시가 비활성화되면 외곽선과 트윈을 정리한다.
+        private void OnDisable() => Hide();
+
+        // 사각형 외곽선을 표시하고 지정된 시간 동안 중앙부터 채운다.
+        public void ShowProgressBox(Vector2 center, Vector2 size, float duration)
         {
-            if (!_showFill)
+            HideFill();
+            DrawBox(center, size);
+            if (_fill == null)
                 return;
 
-            float progress = Mathf.Clamp01(_fillProgress);
-            _fill.enabled = progress > 0f;
-            UpdateFill(_fillCenter, _fillSize * progress);
-        }
-
-        // 시작점과 끝점 사이에 돌진 반경을 반영한 경로를 표시한다.
-        public void ShowCorridor(Vector2 start, Vector2 end, float radius)
-        {
-            Vector2 direction = (end - start).normalized;
-            Vector2 side = new Vector2(-direction.y, direction.x) * radius;
-            ShowQuad(start + side, end + side, end - side, start - side);
-        }
-
-        // 전달받은 각도만큼 회전한 사각형 외곽선을 표시한다.
-        public void ShowBox(Vector2 center, Vector2 size, float angle)
-        {
-            Quaternion rotation = Quaternion.Euler(0f, 0f, angle);
-            Vector2 x = rotation * new Vector2(size.x * 0.5f, 0f);
-            Vector2 y = rotation * new Vector2(0f, size.y * 0.5f);
-            ShowQuad(center - x - y, center + x - y, center + x + y, center - x + y);
-        }
-
-        // 사각형 외곽선을 표시하고 공격 클립에서 제어하는 채움을 준비한다.
-        public void ShowProgressBox(Vector2 center, Vector2 size)
-        {
-            bool wasShowingFill = _showFill;
-            ShowBox(center, size, 0f);
-            _fillCenter = center;
-            _fillSize = size;
-            if (!wasShowingFill)
-                _fillProgress = 0f;
-            _showFill = _fill != null;
+            _fillTween = DOTween.To(progress => ApplyFillProgress(center, size, progress), 0f, 1f, duration)
+                .SetEase(Ease.Linear)
+                .OnKill(() => _fillTween = null);
         }
 
         // 사각형 외곽선과 내부 전체를 즉시 표시한다.
         public void ShowFilledBox(Vector2 center, Vector2 size)
         {
-            ShowBox(center, size, 0f);
+            HideFill();
+            DrawBox(center, size);
             if (_fill == null)
                 return;
 
             UpdateFill(center, size);
             _fill.enabled = true;
-        }
-
-        // 시작점에서 끝점까지 조준선을 표시한다.
-        public void ShowAimLine(Vector2 start, Vector2 end)
-        {
-            HideFill();
-            _line.enabled = true;
-            _line.positionCount = 2;
-            _line.SetPosition(0, start);
-            _line.SetPosition(1, end);
         }
 
         // 외곽선과 채움을 모두 숨긴다.
@@ -91,14 +56,26 @@ namespace ProjectRE
             HideFill();
         }
 
-        // 네 꼭짓점을 닫힌 외곽선으로 연결한다.
-        private void ShowQuad(Vector2 a, Vector2 b, Vector2 c, Vector2 d)
+        // 중심과 크기로 닫힌 사각형 외곽선을 그린다.
+        private void DrawBox(Vector2 center, Vector2 size)
         {
-            HideFill();
-            _points[0] = a; _points[1] = b; _points[2] = c; _points[3] = d; _points[4] = a;
+            Vector2 min = center - size * 0.5f;
+            Vector2 max = center + size * 0.5f;
+            _points[0] = min;
+            _points[1] = new Vector2(max.x, min.y);
+            _points[2] = max;
+            _points[3] = new Vector2(min.x, max.y);
+            _points[4] = min;
             _line.enabled = true;
             _line.positionCount = _points.Length;
             _line.SetPositions(_points);
+        }
+
+        // 진행률에 맞춰 채움의 길이와 두께를 중심 기준으로 늘린다.
+        private void ApplyFillProgress(Vector2 center, Vector2 size, float progress)
+        {
+            _fill.enabled = progress > 0f;
+            UpdateFill(center, size * progress);
         }
 
         // 채움 렌더러의 길이와 두께를 지정된 사각형 크기에 맞춘다.
@@ -113,7 +90,7 @@ namespace ProjectRE
         // 채움을 숨기고 진행도 갱신을 종료한다.
         private void HideFill()
         {
-            _showFill = false;
+            _fillTween?.Kill();
             if (_fill != null)
                 _fill.enabled = false;
         }

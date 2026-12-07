@@ -23,9 +23,6 @@ namespace ProjectRE
             _rushing = false;
             _started = false;
             _finished = false;
-            Vector2 start = Context.Collider.bounds.center;
-            float shown = Context.WallDistance(direction, Distance);
-            Context.Indicator.ShowCorridor(start, start + direction * shown, HitRadius);
         }
 
         // 준비 Clip Event에서 돌진 시작.
@@ -36,7 +33,6 @@ namespace ProjectRE
             Context.IgnoreTargetCollision(Context.Target);
             _rushing = true;
             Context.Animator.SetAttackPhase(1);
-            Context.Indicator.Hide();
         }
 
         public override void FixedExecute(float deltaTime)

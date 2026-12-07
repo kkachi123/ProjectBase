@@ -35,13 +35,13 @@ namespace ProjectRE
 
         protected void ApplyHit() => HitHandler.PerformAttack(FirstHit);
 
-        protected void ShowHitWarning()
+        protected void ShowHitWarning(float duration)
         {
             if (_rangeIndicator == null || FirstHit is not AttackHitData hit)
                 return;
 
             HitHandler.GetHitBox(hit, out Vector2 center, out Vector2 size);
-            _rangeIndicator.ShowProgressBox(center, size);
+            _rangeIndicator.ShowProgressBox(center, size, duration);
         }
 
         protected void HideHitWarning()
