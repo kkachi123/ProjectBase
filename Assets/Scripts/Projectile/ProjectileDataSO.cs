@@ -9,7 +9,6 @@ namespace ProjectRE
         public AgentProjectile2D Prefab;
         public float Speed = 6f;
         public float Lifetime = 3f;
-        public float Radius = 0.08f;
         public LayerMask ObstacleMask;
     }
 }

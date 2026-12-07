@@ -44,7 +44,11 @@ namespace ProjectRE
 
             var (position, rotation) = GetLaunchPose();
             var toWorld = Matrix4x4.TRS(position, rotation, _projectile.Prefab.transform.localScale);
-            var (center, size, angle) = AgentProjectile2D.GetBoxCastPose(_projectileBox, toWorld);
+            Vector2 center = toWorld.MultiplyPoint3x4(_projectileBox.offset);
+            Vector2 right = toWorld.MultiplyVector(Vector3.right);
+            Vector2 up = toWorld.MultiplyVector(Vector3.up);
+            Vector2 size = Vector2.Scale(_projectileBox.size, new Vector2(right.magnitude, up.magnitude));
+            float angle = Vector2.SignedAngle(Vector2.right, right);
             float distance = _projectile.Speed * _projectile.Lifetime;
             RaycastHit2D obstacle = Physics2D.BoxCast(center, size, angle, _direction, distance, _projectile.ObstacleMask);
             if (obstacle.collider != null)
