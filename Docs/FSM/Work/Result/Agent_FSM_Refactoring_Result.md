@@ -27,7 +27,7 @@ FSM 스크립트 62개는 역할별 폴더로 이동했다. 코드와 스크립�
 
 네 사례는 공용 Controller 소스 수정 없이 동작했다. Variant·SO와 가상 입력은 검증 후 제거했다. Prefab 10개와 `InGame`·`InGameChunk`의 Missing Script는 0건이며 Unity 컴파일 오류도 0건이다. `InGame` 직접 실행에서 알려진 Managers 참조 오류가 재현됐다.
 
-## 후속 작업
+## 후속 진행
 
-- **보스전 확장** — Player 피격 무적부터 진행한다. BigAttack·Howling은 데몬 슬라임 전략과 Animator에, Jump 어깨 탄환은 회복 갱신·중단 계약에 연결한다. [보스전 확장 계획](../Demon_Slime_Combat_Expansion_Plan.md)
+- **보스전 확장** — Player 피격 무적과 BigAttack·Howling을 추가하고, Jump 어깨 탄환을 회복 갱신·중단에 연결했다. [보스전 확장 결과](Demon_Slime_Combat_Expansion_Result.md)
 - **통합 이후 확인** — Player 입력 경계, 종별 공격 범위·밸런스, Flying Eye 공격 중단 경계, Title에서 이어지는 보스방 통합은 해당 진행 항목에서 확인한다. [FSM 진행 현황](../../FSM_Progress.md)

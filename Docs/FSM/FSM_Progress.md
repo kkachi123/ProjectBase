@@ -14,7 +14,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 | 지상 Monster | 구현 완료/검증 필요 | Goblin·Skeleton의 순찰·추적·일반/배후 공격·상실 대기·복귀·피격·사망을 확인했다. 종별 공격 범위와 밸런스 확인이 남았다. |
 | Flying Monster | 구현 완료/검증 필요 | Flying Eye의 세 공격·후퇴 간격·넉백·투사체 수명을 확인했다. 공격별 범위와 추가 경계 조건 확인이 남았다. |
 | Boss 1종 | 완료 | 데몬 슬라임을 공용 보스 실행 구조에 연결했다. 거리별 공격·회복 중 경직·사망 모션과 실행 정리를 확인했다. [검증 기록](Refactoring_Log/FSM_Refactoring_Source_Log.md#432-보스-실행과-전투-구성-분리) |
-| 데몬 슬라임 전투 확장 | 진행 중 | 4단계 BigAttack·Howling 구현과 Play 검증을 완료했다. 다음은 5단계 JumpAttack 착지 후 어깨 탄환이다. [확장 계획](Work/Demon_Slime_Combat_Expansion_Plan.md) |
+| 데몬 슬라임 전투 확장 | 완료 | `InGame`에서 BigAttack·Howling과 JumpAttack의 체력별 어깨 탄환, 회복 중단과 풀 반환을 확인했다. Title 이후 보스방 연결은 별도 작업이다. [확장 결과](Work/Result/Demon_Slime_Combat_Expansion_Result.md) |
 | 통합 마무리 | 완료 | 폴더 이동 전후 참조, Agent 간 회귀, 목표 구조와 확장 경로를 확인했다. 대상별 남은 검증은 각 단계에 기록했다. |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분하며, 필요한 검증이 남아 있으면 완료로 표시하지 않는다.
@@ -112,7 +112,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 
 ## 관련 문서와 갱신
 
-- **기술 구조** — [Agent FSM 실행과 행동](Architecture/Agent_FSM_Architecture.md) · [공격 전략과 SO](Architecture/Attack_Strategy_Architecture.md) · [Combat Editor](Architecture/Combat_Editor_Architecture.md)
+- **기술 구조** — [Agent FSM 실행과 행동](Architecture/Agent_FSM_Architecture.md) · [공격 전략과 SO](Architecture/Attack_Strategy_Architecture.md) · [Combat Editor](Architecture/Combat_Editor_Architecture.md) · [투사체 ObjectPool](Architecture/Projectile_Pooling_Architecture.md)
 - [AI 협업 개발 절차](../AI_Assisted_Development_Workflow.md) · [Plan 작성 기준](../Skill/Plan_Guide.md)
 - [FSM Agent 제작](ProjectSkill/FSM_Agent_Creation_Guide.md) · [State 확장](ProjectSkill/FSM_State_Extension_Guide.md) · [지상 Monster 제작](ProjectSkill/FSM_Grounded_Monster_Creation_Guide.md) · [Player 공격 확장](ProjectSkill/Player_Attack_Extension_Guide.md)
 - [FSM 리팩토링 로그와 공격 SO 전환 이력](Refactoring_Log/FSM_Refactoring_Source_Log.md) · [Boss FSM 조사 기록](Hollow_Knight_Boss_Research/Research_Notes.md)

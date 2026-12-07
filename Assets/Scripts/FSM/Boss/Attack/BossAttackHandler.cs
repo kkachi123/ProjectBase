@@ -90,12 +90,12 @@ namespace ProjectRE
             _completed = attack.Attack.IsComplete ? attack : null;
 
         /// <summary>직전 완료 공격의 회복 모션·시간을 반환하고 해당 슬롯의 쿨타임을 설정한다.</summary>
-        internal (int AttackType, float Duration) BeginRecovery(float now)
+        internal (int AttackType, float Duration, BossAttackSO Attack) BeginRecovery(float now)
         {
             var completed = _completed;
             _completed = null;
             StartCooldown(completed.Cooldown, completed.Attack.Cooldown, now);
-            return (completed.AnimatorAttackType, completed.Attack.RecoveryDuration);
+            return (completed.AnimatorAttackType, completed.Attack.RecoveryDuration, completed.Attack);
         }
 
         protected override void ClearRuntimeReferences()

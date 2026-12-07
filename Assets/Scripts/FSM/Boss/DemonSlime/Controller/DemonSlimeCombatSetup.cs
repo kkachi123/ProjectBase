@@ -37,12 +37,15 @@ namespace ProjectRE
             var body = GetComponent<Collider2D>();
             var encounter = GetComponent<BossEncounter>();
             var attack = GetComponent<BossAttackHandler>();
+            var shoulderVolley = GetComponent<DemonSlimeShoulderVolley>();
             var movement = new GroundedMovementHandler2D(motor, _motorData);
 
             animator.Initialize();
             encounter.Initialize(body);
+            shoulderVolley?.Initialize(health, encounter);
             attack.Initialize(animator, new GroundedBossAttackContext(transform, encounter, motor, ground, body,
-                GetComponent<AgentMeleeHitHandler2D>(), animator.SetJumpAirborne, _attackRangeIndicator, _projectilePathIndicator));
+                GetComponent<AgentMeleeHitHandler2D>(), animator.SetJumpAirborne, _attackRangeIndicator,
+                _projectilePathIndicator, shoulderVolley != null ? shoulderVolley.RecordLanding : null));
 
             var states = new DemonSlimeStateFactory().CreateStates(new DemonSlimeStateData(animator)
             {
@@ -52,6 +55,7 @@ namespace ProjectRE
                 Encounter = encounter,
                 Movement = movement,
                 Attack = attack,
+                RecoveryAction = shoulderVolley,
                 Health = health,
                 AnimationEventSource = animationEvents
             });

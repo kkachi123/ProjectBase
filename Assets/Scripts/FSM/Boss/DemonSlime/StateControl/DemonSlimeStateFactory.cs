@@ -13,6 +13,7 @@ namespace ProjectRE
         public DemonSlimeAnimator BossAnimator { get; }
         public GroundedMovementHandler2D Movement { get; set; }
         public BossAttackHandler Attack { get; set; }
+        public IBossRecoveryAction RecoveryAction { get; set; }
         public override IAgentMovementStop MovementStop => Movement;
 
         public DemonSlimeStateData(DemonSlimeAnimator animator)
@@ -30,7 +31,8 @@ namespace ProjectRE
             states.Add(typeof(DemonSlimeIdleState), new DemonSlimeIdleState());
             states.Add(typeof(DemonSlimeApproachState), new DemonSlimeApproachState(data));
             states.Add(typeof(AttackState), new BossAttackState(data.BossAnimator, data.Attack, () => data.Encounter.HasLivingPlayer));
-            states.Add(typeof(BossRecoveryState), new BossRecoveryState(data.Attack, data.BossAnimator.SetRecovery));
+            states.Add(typeof(BossRecoveryState), new BossRecoveryState(data.Attack, data.BossAnimator.SetRecovery,
+                data.RecoveryAction));
         }
 
         /// <summary>사망을 먼저 평가하고 회복 상태에만 경직 전이 등록.</summary>

@@ -28,6 +28,8 @@ namespace ProjectRE
         private bool _leftGround;
         private bool _wallBlocked;
 
+        internal bool Landed { get; private set; }
+
         private protected override void InitializeGrounded(GroundedBossAttackContext context) => _context = context;
 
         protected override void OnPrepare()
@@ -37,6 +39,7 @@ namespace ProjectRE
             _launched = false;
             _leftGround = false;
             _wallBlocked = false;
+            Landed = false;
         }
 
         public override void OnFrame(int cue)
@@ -75,6 +78,8 @@ namespace ProjectRE
             if (_leftGround && Motor.VerticalVelocity <= 0f && HasFloorContact())
             {
                 Finish(true);
+                Landed = true;
+                _context.OnJumpLanded?.Invoke();
                 return;
             }
 
