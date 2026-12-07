@@ -15,17 +15,12 @@ namespace ProjectRE
         {
             base.Begin(direction);
             _fired = false;
-            Vector2 start = (Vector2)Context.Owner.position + direction * SpawnOffset;
-            float maxDistance = Projectile.Speed * Projectile.Lifetime;
-            var wall = Physics2D.Raycast(start, direction, maxDistance, Projectile.ObstacleMask);
-            Context.Indicator.ShowAimLine(start, start + direction * (wall.collider != null ? wall.distance : maxDistance));
         }
 
         public override void OnFrame(int parameter)
         {
             if (parameter != 1 || _fired) return;
             _fired = true;
-            Context.Indicator.Hide();
             if (FirstHit is not AttackHitData hit) return;
 
             Vector2 origin = Context.Owner.position;

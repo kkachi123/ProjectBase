@@ -12,7 +12,6 @@ namespace ProjectRE
         public readonly FlyingMotor2D Motor;
         public readonly FlyingMovementHandler2D Movement;
         public readonly FlyingMonsterAnimator Animator;
-        public readonly AttackRangeIndicator2D Indicator;
         public readonly LayerMask TargetMask;
         public Collider2D Target { get; set; }
         private readonly ContactFilter2D _wallFilter;
@@ -21,7 +20,7 @@ namespace ProjectRE
         private bool _previousIgnore;
 
         public FlyingMonsterAttackContext(Transform owner, FlyingMotor2D motor, FlyingMovementHandler2D movement,
-            FlyingMonsterAnimator animator, AttackRangeIndicator2D indicator, LayerMask targetMask, LayerMask obstacleMask)
+            FlyingMonsterAnimator animator, LayerMask targetMask, LayerMask obstacleMask)
         {
             Owner = owner;
             Body = owner.GetComponent<Rigidbody2D>();
@@ -29,7 +28,6 @@ namespace ProjectRE
             Motor = motor;
             Movement = movement;
             Animator = animator;
-            Indicator = indicator;
             TargetMask = targetMask;
             _wallFilter = new ContactFilter2D();
             _wallFilter.SetLayerMask(obstacleMask);

@@ -10,6 +10,8 @@ namespace ProjectRE
         private int _hitCue = 5;
         [SerializeField, Tooltip("회복으로 넘어가는 Animation Event의 정수 인자입니다.")]
         private int _completeCue = 6;
+        [SerializeField, Min(0f), Tooltip("준비 모션 시작부터 내려찍기 Cue까지의 재생 시간입니다.")]
+        private float _warningDuration = 0.91f;
         [SerializeField] private ProjectileDataSO _projectile;
         [SerializeField, Min(0f)] private float _projectileDamage = 2f;
         [SerializeField, Tooltip("보스 원점에서 바라보는 쪽과 위쪽을 기준으로 한 발사 위치입니다.")]
@@ -20,7 +22,6 @@ namespace ProjectRE
         private bool _hasStruck;
         private AttackRangeIndicator2D _pathIndicator;
         private BoxCollider2D _projectileBox;
-        private Vector2 _warningOrigin;
 
         private protected override void InitializeGrounded(GroundedBossAttackContext context)
         {
@@ -32,19 +33,12 @@ namespace ProjectRE
         {
             _direction = Motor.transform.localScale.x < 0f ? Vector2.left : Vector2.right;
             _hasStruck = false;
-            RefreshWarnings();
+            ShowHitWarning(_warningDuration);
+            ShowPathWarning();
         }
 
-        public override void FixedExecute(float deltaTime)
+        private void ShowPathWarning()
         {
-            if (!_hasStruck && !IsComplete && (Vector2)Motor.transform.position != _warningOrigin)
-                RefreshWarnings();
-        }
-
-        private void RefreshWarnings()
-        {
-            _warningOrigin = Motor.transform.position;
-            ShowHitWarning();
             if (_pathIndicator == null || _projectileBox == null)
                 return;
 

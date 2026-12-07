@@ -19,13 +19,12 @@ namespace ProjectRE
 
         [Header("장착 공격")]
         [SerializeField] private AttackDefinition[] _attackDefinitions = Array.Empty<AttackDefinition>();
-        [Header("공격 판정과 표시")]
+        [Header("공격 판정")]
         [Tooltip("돌진·사각형 타격·투사체에서 피해 대상을 찾을 레이어입니다.")]
         [SerializeField] private LayerMask _targetMask;
         [Tooltip("돌진과 후퇴 중 몸통 이동을 막는 지형 레이어입니다.")]
         [SerializeField] private LayerMask _obstacleMask;
-        [Tooltip("돌진 경로, 사각형 타격 범위, 투사체 조준선을 표시하는 컴포넌트입니다.")]
-        [SerializeField] private AttackRangeIndicator2D _indicator;
+
         private readonly HashSet<FlyingMonsterAttackSO> _retreatAttacks = new();
         private readonly AttackCooldown _cooldown = new();
         private FlyingMonsterAttackContext _context;
@@ -50,7 +49,7 @@ namespace ProjectRE
             FlyingMonsterAnimator animator, FlyingMonsterTargetHandler target)
         {
             _target = target;
-            _context = new FlyingMonsterAttackContext(owner, motor, movement, animator, _indicator, _targetMask, _obstacleMask);
+            _context = new FlyingMonsterAttackContext(owner, motor, movement, animator, _targetMask, _obstacleMask);
             ClosestAttackDistance = float.PositiveInfinity;
             foreach (var definition in _attackDefinitions)
             {

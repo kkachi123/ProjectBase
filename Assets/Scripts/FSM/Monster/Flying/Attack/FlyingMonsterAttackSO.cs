@@ -2,7 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    /// <summary>비행 전략이 공유하는 공격 방향 고정, Animator 진입, 충돌·표시 정리.</summary>
+    /// <summary>비행 전략이 공유하는 공격 방향 고정, Animator 진입, 몸통 충돌 복원.</summary>
     /// <remarks>돌진·타격·발사 시점은 각 전략의 물리 갱신과 Animation Event에서 처리한다.</remarks>
     public abstract class FlyingMonsterAttackSO : EnemyAttackSO
     {
@@ -37,12 +37,11 @@ namespace ProjectRE
         public override void OnFrame(int parameter) { }
         public override void OnAnimationEnd() => Completed = true;
 
-        // 정상 종료·중단 시 공통 표현 정리.
+        // 정상 종료·중단 시 이동을 멈추고 몸통 충돌과 모션을 복원한다.
         public override void End()
         {
             Context.Movement.Stop();
             Context.RestoreTargetCollision();
-            Context.Indicator.Hide();
             Context.Animator.SetAttack(false);
             Context.Animator.SetAttackType(0);
             Context.Animator.SetAttackPhase(0);

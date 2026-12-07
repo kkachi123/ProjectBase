@@ -12,6 +12,8 @@ namespace ProjectRE
         private int _stopCue = 8;
         [SerializeField, Tooltip("회복으로 넘어가는 Animation Event의 정수 인자입니다.")]
         private int _completeCue = 9;
+        [SerializeField, Min(0f), Tooltip("준비 모션 시작부터 포효 타격 시작 Cue까지의 재생 시간입니다.")]
+        private float _warningDuration = 0.91f;
         [SerializeField, Min(0.01f), Tooltip("포효 중 사각형 타격을 다시 검사하기까지의 시간입니다.")]
         private float _hitInterval = 0.55f;
         [SerializeField, Min(0f), Tooltip("포효가 적중했을 때 피격 대상의 기본 넉백에 곱하는 값입니다.")]
@@ -25,7 +27,7 @@ namespace ProjectRE
         protected override void OnPrepare()
         {
             _window = DamageWindow.Waiting;
-            ShowHitWarning();
+            ShowHitWarning(_warningDuration);
         }
 
         public override void OnFrame(int cue)
