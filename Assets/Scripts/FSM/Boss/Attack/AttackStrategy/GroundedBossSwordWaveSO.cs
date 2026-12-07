@@ -37,32 +37,43 @@ namespace ProjectRE
             ShowPathWarning();
         }
 
+        // 검기 발사 전, 출발 위치부터 검기가 지나갈 구간을 띠로 표시한다.
         private void ShowPathWarning()
         {
             if (_pathIndicator == null || _projectileBox == null)
                 return;
 
+            if (TryGetSwordWavePath(out Vector2 center, out Vector2 size))
+                _pathIndicator.ShowFilledBox(center, size);
+            else
+                _pathIndicator.Hide();
+        }
+
+        // 검기의 출발 상자부터 도달 가능한 끝까지 덮는 사각형을 구한다.
+        private bool TryGetSwordWavePath(out Vector2 center, out Vector2 size)
+        {
+            // 발사 위치·회전·스케일을 적용해 프리팹의 Collider 중심을 월드 좌표로 변환한다.
             var (position, rotation) = GetLaunchPose();
             var toWorld = Matrix4x4.TRS(position, rotation, _projectile.Prefab.transform.localScale);
-            Vector2 center = toWorld.MultiplyPoint3x4(_projectileBox.offset);
+            center = toWorld.MultiplyPoint3x4(_projectileBox.offset);
+            // 가로·세로 축의 길이와 방향으로 월드 공간의 상자 크기와 각도를 구한다.
             Vector2 right = toWorld.MultiplyVector(Vector3.right);
             Vector2 up = toWorld.MultiplyVector(Vector3.up);
-            Vector2 size = Vector2.Scale(_projectileBox.size, new Vector2(right.magnitude, up.magnitude));
+            size = Vector2.Scale(_projectileBox.size, new Vector2(right.magnitude, up.magnitude));
             float angle = Vector2.SignedAngle(Vector2.right, right);
+            // 속도 × 시간(수명) = 이동 거리공식으로 검기 상자를 밀어 첫 지형 충돌에서 전조를 자른다.
             float distance = _projectile.Speed * _projectile.Lifetime;
             RaycastHit2D obstacle = Physics2D.BoxCast(center, size, angle, _direction, distance, _projectile.ObstacleMask);
             if (obstacle.collider != null)
                 distance = obstacle.distance;
 
             if (distance <= 0f)
-            {
-                _pathIndicator.Hide();
-                return;
-            }
+                return false;
 
+            // 출발 상자부터 도착 상자까지 덮도록 중심은 절반만큼 옮기고 폭은 이동 거리만큼 늘린다.
             center += _direction * (distance * 0.5f);
             size.x += distance;
-            _pathIndicator.ShowFilledBox(center, size);
+            return true;
         }
 
         public override void OnFrame(int cue)
