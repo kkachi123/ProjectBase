@@ -16,6 +16,9 @@ namespace ProjectRE
         [SerializeField, Tooltip("플레이어에게 걸어서 접근할 때 사용하는 이동 설정입니다.")]
         private GroundedMotorData _motorData;
 
+        [SerializeField, Tooltip("공격 준비 중 실제 타격 범위와 타격까지의 진행을 표시합니다.")]
+        private AttackRangeIndicator2D _attackRangeIndicator;
+
         // Animation Clip의 종료 Cue 번호를 Controller가 검사할 State 타입으로 변환한다.
         internal override Type ResolveEndCue(int cue) => cue switch
         {
@@ -37,7 +40,7 @@ namespace ProjectRE
             animator.Initialize();
             encounter.Initialize(body);
             attack.Initialize(animator, new GroundedBossAttackContext(transform, encounter, motor, ground, body,
-                GetComponent<AgentMeleeHitHandler2D>(), animator.SetJumpAirborne));
+                GetComponent<AgentMeleeHitHandler2D>(), animator.SetJumpAirborne, _attackRangeIndicator));
 
             var states = new DemonSlimeStateFactory().CreateStates(new DemonSlimeStateData(animator)
             {

@@ -7,8 +7,9 @@ namespace ProjectRE
     {
         AttackBoxOffsetMode IAttackBoxSource.BoxOffsetMode => AttackBoxOffsetMode.MirrorHorizontal;
 
-        private AgentMeleeHitHandler2D _hitHandler;
+        protected AgentMeleeHitHandler2D HitHandler { get; private set; }
         protected GroundedMotor2D Motor { get; private set; }
+        private AttackRangeIndicator2D _rangeIndicator;
 
         internal sealed override bool CanEquip(BossAttackContext context) => context is GroundedBossAttackContext;
 
@@ -16,7 +17,8 @@ namespace ProjectRE
         {
             var grounded = (GroundedBossAttackContext)context;
             Motor = grounded.Motor;
-            _hitHandler = grounded.HitHandler;
+            HitHandler = grounded.HitHandler;
+            _rangeIndicator = grounded.RangeIndicator;
             InitializeGrounded(grounded);
         }
 
@@ -25,13 +27,28 @@ namespace ProjectRE
         protected sealed override void OnBegin(float direction)
         {
             Motor.Move(Vector2.right * direction, 0f);
-            _hitHandler.SetPreviewData(FirstHit);
+            HitHandler.SetPreviewData(FirstHit);
             OnPrepare();
         }
 
         protected virtual void OnPrepare() { }
 
-        protected void ApplyHit() => _hitHandler.PerformAttack(FirstHit);
+        protected void ApplyHit() => HitHandler.PerformAttack(FirstHit);
+
+        protected void ShowHitWarning()
+        {
+            if (_rangeIndicator == null || FirstHit is not AttackHitData hit)
+                return;
+
+            HitHandler.GetHitBox(hit, out Vector2 center, out Vector2 size);
+            _rangeIndicator.ShowProgressBox(center, size);
+        }
+
+        protected void HideHitWarning()
+        {
+            if (_rangeIndicator != null)
+                _rangeIndicator.Hide();
+        }
 
         /// <summary>한 번만 타격을 실행하고 회복 가능한 상태로 전환.</summary>
         protected void Finish(bool applyDamage)
@@ -47,7 +64,8 @@ namespace ProjectRE
         public override void End()
         {
             Motor.StopHorizontal();
-            _hitHandler.ClearPreview();
+            HitHandler.ClearPreview();
+            HideHitWarning();
         }
     }
 }

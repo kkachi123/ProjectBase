@@ -14,13 +14,19 @@ namespace ProjectRE
         private int _completeCue = 9;
         [SerializeField, Min(0.01f), Tooltip("포효 중 사각형 타격을 다시 검사하기까지의 시간입니다.")]
         private float _hitInterval = 0.55f;
+        [SerializeField, Min(0f), Tooltip("포효가 적중했을 때 피격 대상의 기본 넉백에 곱하는 값입니다.")]
+        private float _knockbackMultiplier = 1f;
 
         private enum DamageWindow { Waiting, Active, Closed }
 
         private DamageWindow _window;
         private float _nextHitAt;
 
-        protected override void OnPrepare() => _window = DamageWindow.Waiting;
+        protected override void OnPrepare()
+        {
+            _window = DamageWindow.Waiting;
+            ShowHitWarning();
+        }
 
         public override void OnFrame(int cue)
         {
@@ -31,6 +37,7 @@ namespace ProjectRE
             {
                 _window = DamageWindow.Active;
                 _nextHitAt = Time.fixedTime;
+                HideHitWarning();
             }
             else if (cue == _stopCue)
                 _window = DamageWindow.Closed;
@@ -44,7 +51,7 @@ namespace ProjectRE
                 return;
 
             _nextHitAt = Time.fixedTime + _hitInterval;
-            ApplyHit();
+            HitHandler.PerformAttack(FirstHit, _knockbackMultiplier, pushHorizontally: true);
         }
 
         public override void End()

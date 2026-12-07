@@ -8,6 +8,7 @@ namespace ProjectRE
         private FlyingMotor2D _motor;
         private float _force;
         private Vector2 _direction;
+        private float _pendingForce;
         private bool _pending;
         public bool HasPending => _pending;
 
@@ -17,9 +18,10 @@ namespace ProjectRE
             _force = force;
         }
 
-        public void HandleKnockback(Vector2 direction)
+        public void HandleKnockback(Vector2 direction, float multiplier = 1f)
         {
             _direction = (direction + Vector2.up * 0.5f).normalized;
+            _pendingForce = _force * multiplier;
             _pending = true;
         }
 
@@ -28,7 +30,7 @@ namespace ProjectRE
         {
             if (!_pending) return;
             _pending = false;
-            _motor.Knockback(_direction, _force);
+            _motor.Knockback(_direction, _pendingForce);
         }
 
         public void Clear() => _pending = false;
