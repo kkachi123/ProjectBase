@@ -15,6 +15,13 @@ namespace ProjectRE
         private bool _active;
         private Animator _animator;
         private Rigidbody2D _body;
+        private bool _dissolving;
+
+        private void Awake()
+        {
+            _body = GetComponent<Rigidbody2D>();
+            _animator = GetComponent<Animator>();
+        }
 
         // 발사 설정과 소유자 없는 독립 수명 초기화.
         public void Initialize(ProjectileDataSO data, Vector2 direction, float damage, LayerMask targetMask, Vector2 origin)
@@ -25,8 +32,7 @@ namespace ProjectRE
             _targetMask = targetMask;
             _origin = origin;
             _remaining = data.Lifetime;
-            _body = GetComponent<Rigidbody2D>();
-            _animator = GetComponent<Animator>();
+            _body.simulated = true;
             _active = true;
         }
 
@@ -66,11 +72,21 @@ namespace ProjectRE
         private void BeginDeath()
         {
             _active = false;
+            _dissolving = true;
             _body.simulated = false;
             _animator.SetBool("IsDissolving", true);
         }
 
         // 소멸 Clip 종료 Event.
-        public void OnProjectileDeathFinished() => Destroy(gameObject);
+        public void OnProjectileDeathFinished()
+        {
+            if (!_dissolving)
+                return;
+
+            _dissolving = false;
+            FinishProjectile();
+        }
+
+        protected virtual void FinishProjectile() => Destroy(gameObject);
     }
 }

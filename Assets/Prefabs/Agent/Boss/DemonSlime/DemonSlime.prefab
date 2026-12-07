@@ -151,6 +151,37 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!1 &2444711010854921584
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5942664156798255898}
+  m_Layer: 0
+  m_Name: FireballShoulderFirst
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5942664156798255898
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2444711010854921584}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.45, y: 4.05, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6516148162128414932}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6060173867240851116
 GameObject:
   m_ObjectHideFlags: 0
@@ -322,6 +353,7 @@ GameObject:
   - component: {fileID: 1468069388218046285}
   - component: {fileID: 5161389832663422358}
   - component: {fileID: 7206606881585521485}
+  - component: {fileID: 8652503922591570734}
   m_Layer: 9
   m_Name: DemonSlime
   m_TagString: Untagged
@@ -555,6 +587,36 @@ MonoBehaviour:
   _motorData: {fileID: 11400000, guid: c220f82d884dc12489bc00249fb7f2db, type: 2}
   _attackRangeIndicator: {fileID: 5455061683608957048}
   _projectilePathIndicator: {fileID: 6804182817108846951}
+--- !u!114 &8652503922591570734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6486683030540761018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d36d7dac35b9b04b9b800962d75bb55, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.DemonSlimeShoulderVolley
+  _projectile: {fileID: 11400000, guid: 3084560600583a744ae198dc0937e519, type: 2}
+  _targetMask:
+    serializedVersion: 2
+    m_Bits: 256
+  _damage: 1
+  _firstShoulder: {fileID: 5942664156798255898}
+  _lastShoulder: {fileID: 4558668705278853417}
+  _arcHeight: 0.9
+  _spreadDuration: 0.2
+  _shotInterval: 0.12
+  _volleyInterval: 0.2
+  _healthBands:
+  - MaxHealthPercent: 100
+    ProjectileCount: 5
+    Repetitions: 1
+  - MaxHealthPercent: 50
+    ProjectileCount: 5
+    Repetitions: 2
 --- !u!1 &7698145765853487755
 GameObject:
   m_ObjectHideFlags: 0
@@ -892,6 +954,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.AttackRangeIndicator2D
   _fill: {fileID: 360068391427671070}
   _fillProgress: 0
+--- !u!1 &7931908674820334013
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4558668705278853417}
+  m_Layer: 0
+  m_Name: FireballShoulderLast
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4558668705278853417
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7931908674820334013}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.45, y: 4.05, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6516148162128414932}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8684973751456314009
 GameObject:
   m_ObjectHideFlags: 0
@@ -927,6 +1020,8 @@ Transform:
   m_Children:
   - {fileID: 6202108797711525635}
   - {fileID: 440318591716505549}
+  - {fileID: 5942664156798255898}
+  - {fileID: 4558668705278853417}
   m_Father: {fileID: 7298775182392067276}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8822567056609335763

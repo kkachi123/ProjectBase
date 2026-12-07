@@ -103,4 +103,4 @@ Player의 `AttackTransition`은 입력을 받아 `IAttackStarter`를 호출한�
 - 공용 Handler 전환 후 지상의 재공격 예약, Flying Eye의 후퇴·상실 대기 간격, 보스의 회복 진입 쿨타임과 다른 공격의 선택을 확인했다. Combat Editor의 항목과 장착 SO도 대조했다. [일반 몬스터·보스 회귀 검증](../Refactoring_Log/FSM_Refactoring_Source_Log.md#435-일반-몬스터보스-공격-handler-공용화)
 - SO 11개·타격 항목 13개의 값과 GUID를 보존했다. Player 지상 콤보의 단계별 피해와 공중 타격을 확인했고 스태미나는 지상 0.3, 공중 1을 Attack State 진입 때 한 번 사용했다. 잔량이 부족하면 진입을 막았고 기존 적 공격의 피해도 유지됐다. [타격 배열·스태미나 검증](../Refactoring_Log/FSM_Refactoring_Source_Log.md#436-공격-타격-배열과-player-비용-분리)
 
-[AgentAttackHandler](../../../Assets/Scripts/FSM/Agent/Combat/AgentAttackHandler.cs) · [EnemyAttackHandler](../../../Assets/Scripts/FSM/Agent/Combat/EnemyAttackHandler.cs) · [Player 공격 확장 가이드](../ProjectSkill/Player_Attack_Extension_Guide.md) · [Combat Editor](Combat_Editor_Architecture.md)
+[AgentAttackHandler](../../../Assets/Scripts/FSM/Agent/Combat/AgentAttackHandler.cs) · [EnemyAttackHandler](../../../Assets/Scripts/FSM/Agent/Combat/EnemyAttackHandler.cs) · [Player 공격 확장 가이드](../ProjectSkill/Player_Attack_Extension_Guide.md) · [Combat Editor](Combat_Editor_Architecture.md) · [투사체 ObjectPool](Projectile_Pooling_Architecture.md)
