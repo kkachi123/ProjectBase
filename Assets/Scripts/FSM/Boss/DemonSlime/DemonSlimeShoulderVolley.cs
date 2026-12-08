@@ -4,9 +4,9 @@ namespace ProjectRE
     using System.Collections.Generic;
     using UnityEngine;
 
-    /// <summary>착지 때 선택한 체력 구간으로 준비탄 배치와 회복 중 순차 발사를 실행한다.</summary>
+    /// <summary>착지 때 선택한 체력 구간으로 준비탄 배치와 순차 발사를 실행한다.</summary>
     [DisallowMultipleComponent]
-    public sealed class DemonSlimeShoulderVolley : MonoBehaviour, IBossRecoveryAction
+    public sealed class DemonSlimeShoulderVolley : MonoBehaviour
     {
         [Serializable]
         private struct HealthBand
@@ -62,8 +62,6 @@ namespace ProjectRE
         private int _nextShot;
         private int _remainingVolleys;
 
-        bool IBossRecoveryAction.IsComplete => _remainingVolleys == 0;
-
         internal void Initialize(Health health, BossEncounter encounter)
         {
             _health = health;
@@ -75,6 +73,9 @@ namespace ProjectRE
 
         internal void RecordLanding()
         {
+            if (!isActiveAndEnabled || _remainingVolleys > 0)
+                return;
+
             double scaledHealth = _health.CurrentHealth.Value * 100d;
             float closestLimit = float.PositiveInfinity;
             _selected = default;
@@ -86,11 +87,8 @@ namespace ProjectRE
                 _selected = band;
                 closestLimit = band.MaxHealthPercent;
             }
-        }
 
-        void IBossRecoveryAction.Begin(BossAttackSO completedAttack)
-        {
-            if (completedAttack is not GroundedBossJumpAttackSO { Landed: true } || _selected.Repetitions <= 0)
+            if (_selected.Repetitions <= 0)
                 return;
 
             _pool = SceneProjectilePool.GetOrCreate(gameObject.scene, _prefab);
@@ -98,11 +96,18 @@ namespace ProjectRE
             PrepareVolley(Time.time);
         }
 
-        void IBossRecoveryAction.Tick(float now)
+        private void Update()
         {
             if (_remainingVolleys == 0)
                 return;
 
+            if (!_encounter.HasLivingPlayer)
+            {
+                CancelPrepared();
+                return;
+            }
+
+            float now = Time.time;
             if (_prepared.Count == 0)
             {
                 if (now >= _nextActionAt)
@@ -126,8 +131,6 @@ namespace ProjectRE
             _remainingVolleys--;
             _nextActionAt = now + _volleyInterval;
         }
-
-        void IBossRecoveryAction.End() => CancelPrepared();
 
         private void OnDisable() => CancelPrepared();
 

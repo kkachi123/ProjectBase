@@ -9,6 +9,8 @@ namespace ProjectRE
         [Header("점프 공격")]
         [SerializeField, Tooltip("도약을 실행하는 Animation Event의 정수 인자입니다.")]
         private int _launchCue = 2;
+        [SerializeField, Tooltip("착지 모션을 완료하는 Animation Event의 정수 인자입니다.")]
+        private int _completeCue = 11;
         [Tooltip("도약 시 위로 가하는 충격량입니다. 예상 체공 시간 계산에도 사용합니다.")]
         [SerializeField, Min(0f)] private float _jumpImpulse = 4f;
         [Tooltip("도약 후 이 시간(초) 안에 착지를 감지하지 못하면 피해 없이 공격을 끝냅니다.")]
@@ -25,10 +27,9 @@ namespace ProjectRE
         private float _horizontalSpeed;
         private float _elapsed;
         private bool _launched;
+        private bool _landed;
         private bool _leftGround;
         private bool _wallBlocked;
-
-        internal bool Landed { get; private set; }
 
         private protected override void InitializeGrounded(GroundedBossAttackContext context) => _context = context;
 
@@ -37,13 +38,19 @@ namespace ProjectRE
             _terrainFilter = new ContactFilter2D { useLayerMask = true, layerMask = _terrainLayers };
             _elapsed = 0f;
             _launched = false;
+            _landed = false;
             _leftGround = false;
             _wallBlocked = false;
-            Landed = false;
         }
 
         public override void OnFrame(int cue)
         {
+            if (cue == _completeCue && _landed)
+            {
+                Finish(false);
+                return;
+            }
+
             if (cue != _launchCue || _launched || IsComplete)
                 return;
 
@@ -70,15 +77,17 @@ namespace ProjectRE
         /// <summary>실제 접지 이탈과 하강 후 착지를 기준으로 타격.</summary>
         public override void FixedExecute(float deltaTime)
         {
-            if (!_launched || IsComplete)
+            if (!_launched || _landed || IsComplete)
                 return;
 
             _elapsed += deltaTime;
             _leftGround |= !_context.Ground.IsGrounded;
             if (_leftGround && Motor.VerticalVelocity <= 0f && HasFloorContact())
             {
-                Finish(true);
-                Landed = true;
+                _landed = true;
+                Motor.StopHorizontal();
+                ApplyHit();
+                _context.SetJumpAirborne?.Invoke(false);
                 _context.OnJumpLanded?.Invoke();
                 return;
             }

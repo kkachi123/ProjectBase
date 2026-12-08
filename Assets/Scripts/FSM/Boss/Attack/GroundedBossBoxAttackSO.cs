@@ -50,7 +50,7 @@ namespace ProjectRE
                 _rangeIndicator.Hide();
         }
 
-        /// <summary>한 번만 타격을 실행하고 회복 가능한 상태로 전환.</summary>
+        /// <summary>공격을 한 번 완료하고 필요한 경우 타격한다.</summary>
         protected void Finish(bool applyDamage)
         {
             if (!TryComplete())

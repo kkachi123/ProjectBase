@@ -92,15 +92,13 @@ stateDiagram-v2
     Idle --> Approach : Player가 전투 구역에 진입
     Approach --> Idle : 구역 이탈 또는 대상 무효
     Approach --> Attack : 접지·거리·쿨타임 충족
-    Attack --> Recovery : 공격 완료
+    Attack --> Approach : 공격 완료·Player가 구역 안
     Attack --> Idle : 대상 무효
-    Recovery --> Approach : 회복 완료·Player가 구역 안
-    Recovery --> Idle : 대상 무효 또는 회복 후 구역 밖
-    Recovery --> Hit : 비치명 피해
+    Attack --> Idle : 공격 완료·Player가 구역 밖
     Hit --> Approach : 경직 모션 종료
 ```
 
-회복 중에만 비치명 피해로 경직되고, 모든 생존 State에서 사망 전이를 먼저 평가한다. Hit·Death 종료 Cue는 대응하는 State에서 처리한다. `AgentDamageFlash`는 비치명 피해의 색상 연출을 담당한다.
+모든 생존 State에서 사망 전이를 먼저 평가한다. 비치명 피해에는 `AgentDamageFlash`의 색상 연출을 적용한다. 새 경직 조건은 별도로 정의하며 Hit·Death 종료 Cue는 대응하는 State에서 처리한다.
 
 ## 개선 효과와 검증 근거
 

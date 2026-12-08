@@ -13,7 +13,6 @@ namespace ProjectRE
         public DemonSlimeAnimator BossAnimator { get; }
         public GroundedMovementHandler2D Movement { get; set; }
         public BossAttackHandler Attack { get; set; }
-        public IBossRecoveryAction RecoveryAction { get; set; }
         public override IAgentMovementStop MovementStop => Movement;
 
         public DemonSlimeStateData(DemonSlimeAnimator animator)
@@ -23,7 +22,7 @@ namespace ProjectRE
         }
     }
 
-    /// <summary>데몬 슬라임의 구역 진입·접근·회복 중 경직 규칙을 보스 공용 State에 연결한다.</summary>
+    /// <summary>데몬 슬라임의 구역 진입·접근·공격 전이를 보스 공용 State에 연결한다.</summary>
     internal sealed class DemonSlimeStateFactory : AgentStateFactory<DemonSlimeStateData>
     {
         protected override void AddAgentStates(DemonSlimeStateData data, Dictionary<Type, AgentStateBase> states)
@@ -31,11 +30,9 @@ namespace ProjectRE
             states.Add(typeof(DemonSlimeIdleState), new DemonSlimeIdleState());
             states.Add(typeof(DemonSlimeApproachState), new DemonSlimeApproachState(data));
             states.Add(typeof(AttackState), new BossAttackState(data.BossAnimator, data.Attack, () => data.Encounter.HasLivingPlayer));
-            states.Add(typeof(BossRecoveryState), new BossRecoveryState(data.Attack, data.BossAnimator.SetRecovery,
-                data.RecoveryAction));
         }
 
-        /// <summary>사망을 먼저 평가하고 회복 상태에만 경직 전이 등록.</summary>
+        /// <summary>사망을 우선 평가하고 공격 완료 후 전투 구역을 다시 확인한다.</summary>
         protected override void ConfigureTransitions(DemonSlimeStateData data, Dictionary<Type, AgentStateBase> states)
         {
             foreach (var entry in states)
@@ -53,13 +50,8 @@ namespace ProjectRE
             var attack = states[typeof(AttackState)];
             // 이미 시작한 공격은 상대가 구역 밖으로 이동해도 생존한 대상이 있으면 계속된다.
             attack.AddTransition(new ConditionTransition(typeof(DemonSlimeIdleState), () => !encounter.HasLivingPlayer));
-            attack.AddTransition(new ConditionTransition(typeof(BossRecoveryState), () => data.Attack.IsComplete));
-
-            var recovery = (BossRecoveryState)states[typeof(BossRecoveryState)];
-            recovery.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
-            recovery.AddTransition(new ConditionTransition(typeof(DemonSlimeIdleState), () => !encounter.HasLivingPlayer));
-            recovery.AddTransition(new ConditionTransition(typeof(DemonSlimeApproachState), () => recovery.IsComplete && encounter.HasPlayerInArena));
-            recovery.AddTransition(new ConditionTransition(typeof(DemonSlimeIdleState), () => recovery.IsComplete));
+            attack.AddTransition(new ConditionTransition(typeof(DemonSlimeApproachState), () => data.Attack.IsComplete && encounter.HasPlayerInArena));
+            attack.AddTransition(new ConditionTransition(typeof(DemonSlimeIdleState), () => data.Attack.IsComplete));
 
             var hit = states[typeof(HitState)];
             hit.AddTransition(new AnimationEndTransition(data.AnimationEventSource, typeof(DemonSlimeApproachState)));

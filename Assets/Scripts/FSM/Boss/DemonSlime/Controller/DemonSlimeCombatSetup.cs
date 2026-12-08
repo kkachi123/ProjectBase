@@ -55,7 +55,6 @@ namespace ProjectRE
                 Encounter = encounter,
                 Movement = movement,
                 Attack = attack,
-                RecoveryAction = shoulderVolley,
                 Health = health,
                 AnimationEventSource = animationEvents
             });
