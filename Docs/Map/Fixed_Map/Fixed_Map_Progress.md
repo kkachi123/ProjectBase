@@ -1,0 +1,85 @@
+# 고정 맵 개발 진행 현황
+
+손으로 배치한 맵 Scene을 Play 씬 위에 Additive로 로드하는 횡스크롤 탐험 구성의 개발·검증 상태와 다음 작업을 정리한다. 진행 중인 계획은 [고정 맵 Additive 구성 계획](Work/Fixed_Map_Additive_Plan.md), 상세 변경·검증 이력은 [고정 맵 로그](Refactoring_Log/Fixed_Map_Refactoring_Log.md)를 기준으로 한다.
+
+## 현재 상태
+
+| 대상 | 상태 | 현재 구성·다음 작업 |
+| --- | --- | --- |
+| Play 씬과 최소 경로 | 완료 | Title → Play + `Map_Start` Additive → Goal → Title, 재시작과 실패 복귀를 확인했다. [씬 로드 구조](Architecture/Fixed_Map_Scene_Loading_Architecture.md) |
+| 맵 이동 | 미시작 | `MapDoor`와 맵 교체 순서를 구현하고 맵 Scene 2개를 왕복한다. Global Light 소속을 먼저 정한다. |
+| 카메라 | 미시작 | 맵별 경계 제한과 패럴랙스를 연결한다. |
+| 체크포인트·리스폰 | 미시작 | 마지막 체크포인트를 기록하고 사망 시 해당 맵·위치로 복귀한다. 유지 범위를 먼저 정한다. |
+| 에디터 실행 보조 | 미시작 | 맵 Scene만 연 상태에서 Play하면 Play 씬과 함께 실행되도록 한다. |
+
+상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분하며, 필요한 검증이 남아 있으면 완료로 표시하지 않는다.
+
+## 단계별 작업
+
+### 1. Play 씬과 최소 경로 — 완료
+
+목표: Title에서 시작한 Run이 고정 맵 Scene 하나를 Additive로 로드하고 Goal 도달 후 Title로 돌아간다.
+
+- [x] `InGameChunk` 구성을 복사한 `Play.unity`를 만들고 Title의 `SceneFlowManager._gameScene`을 `Play`로 바꿨다.
+- [x] `MapRoot`·`MapEntryPoint`·`MapSceneLoader`를 추가하고 `AdventureRunManager.StartRun`이 시작 맵 로드 후 입장 위치에 Player를 생성하도록 바꿨다.
+- [x] 시작 맵 `Map_Start`(지면, `Start` 입장 위치, Goal)를 만들고 Build Settings에 등록했다.
+- [x] `MapManager`를 `Managers`와 Title 씬에서 분리했다. 클래스와 랜덤 맵 코드·데이터는 보존한다.
+- [x] Play에서 입장·Goal 도달·클리어 메시지·Title 복귀, 재시작, 없는 맵 이름의 실패 복귀를 확인했다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#1-play-씬과-최소-경로)
+
+완료 기준: Title → 시작 맵 → Goal → Title과 재시작·실패 복귀가 Console 오류 없이 동작한다.
+
+### 2. 맵 이동 — 미시작
+
+목표: 문 상호작용으로 페이드 중 맵 Scene을 교체하고 Player가 대상 입장 위치에 선다.
+
+- [ ] Global Light를 Play 씬 공통으로 둘지 맵 Scene별로 둘지 정한다.
+- [ ] `MapDoor`와 Run의 맵 진입 공통 처리(`StartRun`·문 이동 공용)를 구현한다.
+- [ ] 두 번째 맵 Scene을 만들고 두 맵을 여러 번 왕복한다.
+
+완료 기준: 왕복 중 로드된 맵 Scene이 항상 하나이고, Player·카메라·UI가 같은 인스턴스로 유지되며 Missing Reference 오류가 없다.
+
+### 3. 카메라 — 미시작
+
+목표: 카메라가 맵 경계 밖을 비추지 않고, 맵 교체 시 미끄러지지 않는다.
+
+- [ ] `MapRoot`가 카메라 경계를 제공하고 `CameraFollow2D`·`CameraManager`가 경계 안으로 제한한다.
+- [ ] 맵 교체 직후 `ResetCameraPosition`으로 즉시 이동한다.
+- [ ] 패럴랙스 배경을 연결한다.
+
+완료 기준: 각 맵의 경계 끝에서 카메라가 멈추고 맵 교체 후 첫 프레임부터 대상 위치를 비춘다.
+
+### 4. 체크포인트·리스폰 — 미시작
+
+목표: 사망 시 마지막 체크포인트의 맵·위치로 복귀한다.
+
+- [ ] 몬스터 재생성, 열린 문·획득 아이템의 유지 범위를 정한다.
+- [ ] 체크포인트 기록과 사망 후 복귀를 구현한다.
+
+완료 기준: 다른 맵에서 사망해도 체크포인트 맵·위치로 복귀하고 정한 유지 범위가 적용된다.
+
+### 5. 에디터 실행 보조 — 미시작
+
+목표: 맵 Scene 작업 중 바로 Play해 확인할 수 있다.
+
+- [ ] 맵 Scene만 연 상태에서 Play하면 Title·Play 씬 흐름을 거쳐 해당 맵으로 진입한다.
+
+완료 기준: 열린 맵 Scene에서 Play해도 Managers·Player·UI가 정상 초기화된다.
+
+## 보류·의존성
+
+- **랜덤 맵:** `MapManager`, `RoomMapFactory`, `MapGenerator`, RoomTemplate 카탈로그, `RoomMapGeneratorWindow`, EditMode 테스트는 보존하고 Run에서 분리했다. 재개 시 생성 흐름을 호출하는 맵 Scene으로 연결한다. 상태는 [맵 작업 진행 현황](../Map_Progress.md)을 따른다.
+- **Title 복귀 메뉴:** `AdventureRunManager`가 `Playing` 상태면 `StartRun`을 건너뛰므로, Run 종료 경로 밖에서 Title로 돌아가는 기능은 `ClearRun`을 먼저 호출해야 한다.
+- **조명 생성 위치:** `LightingManager`는 Global Light가 없으면 Active Scene(맵 Scene)에 생성하므로 맵 교체 시 함께 사라진다. 2단계 전에 소속을 정한다.
+
+## 관련 문서와 갱신
+
+- **기술 구조** — [고정 맵 Scene 로드 구조](Architecture/Fixed_Map_Scene_Loading_Architecture.md)
+- **제작 가이드** — [고정 맵 Scene 제작](ProjectSkill/Fixed_Map_Scene_Creation_Guide.md)
+- [고정 맵 Additive 구성 계획](Work/Fixed_Map_Additive_Plan.md) · [고정 맵 로그](Refactoring_Log/Fixed_Map_Refactoring_Log.md)
+- [맵 작업 진행 현황](../Map_Progress.md) · [AI 협업 개발 절차](../../AI_Assisted_Development_Workflow.md) · [Plan 작성 기준](../../Skill/Plan_Guide.md)
+
+각 작업을 마치면 이 문서의 상태·체크리스트·다음 작업을 갱신한다. 상세 변경과 관찰 근거는 로그에 남기고, 맵 Scene 구성 규칙이 바뀌면 제작 가이드를 갱신한다. 확인하지 않은 결과는 미검증으로 유지한다.
+
+기술 구조는 `Architecture/`의 해당 문서에서 현재 구현에 맞춰 갱신한다. 도입 의도와 검증 근거에는 기준 커밋이나 로그를 연결한다.
+
+진행 중인 계획과 검증용 목표 구조는 [Work](Work/)에 둔다. 계획의 구현과 검증을 마치면 [Result](Work/Result/)에 작업 의도, 작업 전·후 구조, 개선 효과, 검증 결과를 한 문서로 정리한다. 진행 현황의 링크를 결과 문서로 교체하고, 해당 계획서를 작업 완료 처리의 일부로 삭제한다.

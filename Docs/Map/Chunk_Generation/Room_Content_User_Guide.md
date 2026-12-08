@@ -4,13 +4,13 @@
 
 ## 게임 시작 시 적용 방식
 
-Title에서 게임을 시작하면 설정된 카탈로그에서 방을 고르고, 각 방에 미리 설정된 패턴·확률 셀·콘텐츠·함정의 선택 결과를 자동으로 적용한다. 위치, 후보 프리팹, 타일과 확률은 방을 만들 때 직접 설정한다. 등록되지 않은 몬스터나 함정이 자동으로 추가되지는 않는다.
+현재 Run은 [고정 맵](../Fixed_Map/Fixed_Map_Progress.md)을 사용하므로 랜덤 맵은 에디터의 `Map/Room Map Generator`로 생성해 확인한다. 랜덤 맵을 생성하면 설정된 카탈로그에서 방을 고르고, 각 방에 미리 설정된 패턴·확률 셀·콘텐츠·함정의 선택 결과를 자동으로 적용한다. 위치, 후보 프리팹, 타일과 확률은 방을 만들 때 직접 설정한다. 등록되지 않은 몬스터나 함정이 자동으로 추가되지는 않는다.
 
 방별 목표·출구 잠금은 현재 `Down_ForestStep`과 `Junction_Down` Variant에 설정돼 있다. 주 경로의 중간 방으로 선택되면 실제 생성된 콘텐츠와 목표 후보를 바탕으로 규칙 하나를 정한다. 검증 상태는 [진행 현황](Chunk_Generation_Progress.md)을 참고한다.
 
 낙하 발판은 [맵 플랫폼](../../../Assets/Prefabs/Map/Platforms/FallingPlatform/)에, 함정은 [Trap](../../../Assets/Prefabs/Trap/)에 둔다. 몬스터 프리팹은 각 종류의 `Monster` 하위 폴더에서 확인한다.
 
-현재 Title 씬의 `MapManager`는 [MapPlanningSettings](../../../Assets/Prefabs/@Data/Map/MapPlanningSettings.asset)와 연결돼 있고, 이 설정의 [RoomTemplateCatalog](../../../Assets/Prefabs/@Data/Map/RoomTemplateCatalog.asset)에 실제 사용할 방 Variant가 등록돼 있다. 기본 맵 크기는 4×4다. `MapManager`의 **Use Random Seed**가 켜져 있어 새 Run의 seed를 자동으로 정한다. 끄면 **Seed**에 지정한 값을 사용한다. 같은 설정·카탈로그·코드와 seed의 결과는 재현되지만, 입력 설정이나 템플릿 ID가 바뀌면 달라질 수 있다.
+랜덤 맵 설정은 [MapPlanningSettings](../../../Assets/Prefabs/@Data/Map/MapPlanningSettings.asset)이고, 이 설정의 [RoomTemplateCatalog](../../../Assets/Prefabs/@Data/Map/RoomTemplateCatalog.asset)에 실제 사용할 방 Variant가 등록돼 있다. 기본 맵 크기는 4×4다. `MapManager`는 현재 Title 씬에 연결돼 있지 않다. Run에 다시 연결할 때는 **Planning Settings**에 이 설정, **Goal Prefab**에 [EndLight-EndTrigger](../../../Assets/Prefabs/Map/Goals/GoalTrigger/EndLight-EndTrigger.prefab)를 지정한다. **Use Random Seed**를 켜면 새 Run의 seed를 자동으로 정하고, 끄면 **Seed**에 지정한 값을 사용한다. 같은 설정·카탈로그·코드와 seed의 결과는 재현되지만, 입력 설정이나 템플릿 ID가 바뀌면 달라질 수 있다.
 
 ## 방 설정 열기
 

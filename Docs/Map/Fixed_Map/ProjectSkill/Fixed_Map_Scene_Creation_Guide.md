@@ -1,0 +1,40 @@
+# 고정 맵 Scene 제작 가이드
+
+새 고정 맵 Scene을 만들거나 수정할 때 사용하는 작업 지침이다. **맵 Scene에는 맵 데이터만 두고, Player·카메라·UI·상주 시스템은 Play 씬에 둔다.** 로드 흐름은 [고정 맵 Scene 로드 구조](../Architecture/Fixed_Map_Scene_Loading_Architecture.md)를 참고한다. 예시는 `Assets/Scenes/Build/Maps/Map_Start.unity`다.
+
+## 1. Scene 생성과 등록
+
+- `Assets/Scenes/Build/Maps/`에 `Map_{이름}.unity`로 만든다.
+- Build Settings에 등록한다. 등록되지 않은 Scene은 로더가 `not in Build Settings` 오류로 실패시킨다.
+- 카메라, Global Light, EventSystem, Player, `Managers`를 넣지 않는다. 새 Scene 기본 템플릿에 포함된 카메라·조명은 삭제한다.
+
+## 2. 필수 구성
+
+| 오브젝트 | 구성 |
+| --- | --- |
+| `MapRoot` | Scene 루트에 하나만 둔다. `MapRoot` 컴포넌트의 `_entryPoints`에 Scene의 `MapEntryPoint`를 모두 할당한다. |
+| `EntryPoint_{id}` | `MapEntryPoint` 컴포넌트와 고유 `_id`. 위치는 발이 닿는 지면 바로 위로 둔다. 시작 맵은 Run 설정 `_startEntryId`(기본 `Start`)와 같은 id가 있어야 한다. |
+| `Grid/Ground` | 충돌 지형 Tilemap. 아래 규칙을 따른다. |
+| Goal | Run을 끝내는 맵에만 `Assets/Prefabs/Map/Goals/GoalTrigger/EndLight-EndTrigger.prefab`을 배치한다. |
+
+맵 오브젝트끼리의 참조는 Inspector로 할당하고, Player는 `Managers.Instance.Player.CurrentPlayer`로 참조한다. `Find`·`GetComponentsInChildren` 같은 런타임 탐색은 쓰지 않는다. 상주 객체의 이벤트를 구독하면 `OnDisable`에서 해제한다.
+
+## 3. 충돌 지형 Tilemap
+
+- 레이어: `Ground`
+- 컴포넌트: Static `Rigidbody2D`, `TilemapCollider2D`(Composite Operation `Merge`), `CompositeCollider2D`
+- 충돌 타일: Grid 충돌 타일 `SampleSolid`를 칠한다.
+- `GridTileGround` RuleTile은 충돌 형식이 Sprite라 충돌 형상이 생기지 않는다. 그래픽용 Tilemap에만 사용한다.
+- 맵 가장자리는 벽 타일로 막아 Player가 맵 밖으로 나가지 않게 한다.
+
+## 4. 시작 맵 지정
+
+Title 씬 `Managers`의 `AdventureRunManager`에서 `_startMapScene`에 Scene 이름, `_startEntryId`에 입장 id를 설정한다.
+
+## 5. 검증
+
+1. Title 씬을 열고 Play한다. 맵 Scene만 열고 Play하면 `Managers`가 없어 Run이 시작되지 않는다.
+2. 시작 버튼 후 Hierarchy에 Play 씬과 맵 Scene이 함께 로드되고 맵 Scene이 Active인지 확인한다.
+3. Player가 입장 위치에 낙하 없이 서고 좌우 이동·점프가 되는지 확인한다.
+4. Goal이 있으면 도달 후 클리어 메시지와 Title 복귀를 확인한다.
+5. Console에 새 오류가 없는지 확인한다.
