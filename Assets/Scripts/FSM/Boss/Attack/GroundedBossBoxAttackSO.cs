@@ -50,17 +50,6 @@ namespace ProjectRE
                 _rangeIndicator.Hide();
         }
 
-        /// <summary>공격을 한 번 완료하고 필요한 경우 타격한다.</summary>
-        protected void Finish(bool applyDamage)
-        {
-            if (!TryComplete())
-                return;
-
-            Motor.StopHorizontal();
-            if (applyDamage)
-                ApplyHit();
-        }
-
         public override void End()
         {
             Motor.StopHorizontal();
