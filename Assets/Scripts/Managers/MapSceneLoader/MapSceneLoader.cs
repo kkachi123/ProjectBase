@@ -25,15 +25,16 @@ public class MapSceneLoader : MonoBehaviour
     public IEnumerator Load(string sceneName)
     {
         Error = null;
-        if (CurrentMap != null)
-            yield return SceneManager.UnloadSceneAsync(CurrentMap.gameObject.scene);
-        Clear();
-
+        // 잘못된 이름이면 현재 맵을 유지한 채 실패한다.
         if (!Application.CanStreamedLevelBeLoaded(sceneName))
         {
             Error = $"Map scene '{sceneName}' is not in Build Settings.";
             yield break;
         }
+
+        if (CurrentMap != null)
+            yield return SceneManager.UnloadSceneAsync(CurrentMap.gameObject.scene);
+        Clear();
 
         yield return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
         MapRoot map = _registeredMap;

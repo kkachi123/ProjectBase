@@ -51,3 +51,35 @@
 ### 검증
 
 - 컴파일 후 Title → `Map_Start` 진입을 다시 확인했고 새 Console 오류는 없었다.
+
+## 3. 맵 이동
+
+기준 커밋 `982f9f10d`. 2026-12-08.
+
+### 결정
+
+- Global Light는 Play 씬 공통으로 둔다. 맵마다 조명을 두면 맵 교체 때 Global Light가 사라지거나 중복되므로, `StartRun`이 맵 로드 전(Play 씬이 Active)에 조명을 준비한다.
+- 이동 중 정지는 `GameManager.Pause`(timeScale 0)를 사용한다. Player 입력·물리와 몬스터가 함께 멈추고, 기존 `TryInteract`의 `Playing` 검사로 이동 중 재상호작용도 막힌다.
+- 시작과 문 이동이 같은 맵 진입 처리(`EnterMap`)를 쓴다. `TravelTo`는 `Playing`이고 이동 중이 아닐 때만 실행한다.
+- 로더는 Build Settings 확인을 현재 맵 Unload 전에 한다. 잘못된 Scene 이름은 현재 맵에서 계속 진행하고, 맵 교체 후 `MapRoot`·입장 위치가 없으면 Run을 끝낸다.
+- 순간 이동은 위치와 함께 속도를 초기화해야 한다. 공중·대시 중 문을 사용하면 도착 후 이전 속도가 남기 때문이다. 이 기능 하나로 FSM 조립 코드와 Controller API를 넓히지 않도록, Player를 생성·배치하는 `PlayerSpawnManager`가 생성 시 `Rigidbody2D`를 한 번 받아 직접 처리한다. FSM 코드는 수정하지 않았다.
+- 맵과 문·Goal은 기본 2D 오브젝트로 만든다. 처음 문 외형에 사용한 `CastIronArch_0 Variant`와 기존 Goal 프리팹 대신 기본 Square 스프라이트 프리팹을 만들었다.
+
+### 변경
+
+- 추가: `MapDoor`, `Assets/Prefabs/Map/FixedMap/MapDoor.prefab`(Interact 레이어 Trigger 1.5×2.5), `MapGoal.prefab`(`GoalTrigger` Touch, Trigger 1×2), `Maps/Map_Second.unity`.
+- `AdventureRunManager`: `TravelTo`, `IsTraveling`, `EnterMap`, `_travelFadeTime`(0.3초). 조명 준비를 맵 로드 전으로 옮겼고 `ClearRunObjects`가 진행 중인 이동을 중단한다.
+- `MapSceneLoader`: Build Settings 확인을 Unload 앞으로 옮겼다.
+- `PlayerSpawnManager`: 생성 시 `Rigidbody2D`를 받아 두고 `MoveCurrentPlayer`가 Rigidbody 위치·Transform 이동과 속도 0을 함께 처리한다.
+- `Map_Start`: Goal 제거, 오른쪽 문(x 29.5)과 `FromSecond` 입장 위치(x 27) 추가. `Map_Second`: 왼쪽 문(x −10), `FromStart` 입장 위치(x −8), 발판 3개, Goal(x 25).
+- Build Settings: `Maps/Map_Second` 등록.
+
+### 검증
+
+- Title → `Map_Start`에서 가상 키보드로 오른쪽 이동 후 `E`로 `Map_Second`에 진입했다. Global Light는 Play 씬에 생성됐다.
+- 이후 문 `Interact()`를 직접 호출해 10회 이상 왕복했다. 매번 로드된 맵은 하나, Active Scene은 대상 맵이었고 Player·카메라·InGameUI·Global Light의 EntityId가 같았다. Player는 입장 위치 지면(y 0.86), 카메라는 입장 위치에 있었고 timeScale 1, `GameManager.Playing`, 체력 10이었다.
+- 잠긴 문은 이동하지 않았다. `Map_Missing`은 오류 후 현재 맵에서 계속 진행했다. 없는 입장 id `Nope`은 오류 후 Run `Failed` → Title로 돌아갔고, 재시작이 정상이었다.
+- `Map_Second`의 `MapGoal`에 닿아 Run `Completed` → 클리어 대화 종료 → Title 복귀를 확인했다.
+- 게임 Console의 새 오류는 의도한 실패 검증 2건뿐이었다. 검증 중 Unity 창 포커스가 없어 가상 키보드 입력이 게임에 전달되지 않았고, 입력 설정을 메모리에서만 바꿨다가 복원했다. 가상 키보드를 제거했다.
+- 순간 이동 방식 변경 후 왕복 3회를 다시 확인했다. 이동 직전 속도를 (6, −12)로 준 경우에도 도착 후 속도가 0이었고, Goal 도달 후 Title 복귀와 새 Console 오류 없음을 확인했다.
+- 문 외형·Goal 교체 후 화면 표시는 확인하지 않았다. 랜덤 맵 EditMode 테스트는 실행하지 않았다.

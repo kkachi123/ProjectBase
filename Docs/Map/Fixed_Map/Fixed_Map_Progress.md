@@ -7,7 +7,7 @@
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
 | Play 씬과 최소 경로 | 완료 | Title → Play + `Map_Start` Additive → Goal → Title, 재시작과 실패 복귀를 확인했다. [씬 로드 구조](Architecture/Fixed_Map_Scene_Loading_Architecture.md) |
-| 맵 이동 | 미시작 | `MapDoor`와 맵 교체 순서를 구현하고 맵 Scene 2개를 왕복한다. Global Light 소속을 먼저 정한다. |
+| 맵 이동 | 완료 | 문 상호작용으로 `Map_Start`↔`Map_Second`를 왕복한다. Player·카메라·UI·Global Light가 같은 인스턴스로 유지된다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#3-맵-이동) |
 | 카메라 | 미시작 | 맵별 경계 제한과 패럴랙스를 연결한다. |
 | 체크포인트·리스폰 | 미시작 | 마지막 체크포인트를 기록하고 사망 시 해당 맵·위치로 복귀한다. 유지 범위를 먼저 정한다. |
 | 에디터 실행 보조 | 미시작 | 맵 Scene만 연 상태에서 Play하면 Play 씬과 함께 실행되도록 한다. |
@@ -28,13 +28,14 @@
 
 완료 기준: Title → 시작 맵 → Goal → Title과 재시작·실패 복귀가 Console 오류 없이 동작한다.
 
-### 2. 맵 이동 — 미시작
+### 2. 맵 이동 — 완료
 
 목표: 문 상호작용으로 페이드 중 맵 Scene을 교체하고 Player가 대상 입장 위치에 선다.
 
-- [ ] Global Light를 Play 씬 공통으로 둘지 맵 Scene별로 둘지 정한다.
-- [ ] `MapDoor`와 Run의 맵 진입 공통 처리(`StartRun`·문 이동 공용)를 구현한다.
-- [ ] 두 번째 맵 Scene을 만들고 두 맵을 여러 번 왕복한다.
+- [x] Global Light는 Play 씬 공통으로 둔다. `StartRun`이 맵 로드 전에 조명을 준비해 Play 씬에 생성된다.
+- [x] `MapDoor`와 `AdventureRunManager.TravelTo`, 시작·이동 공용 `EnterMap`을 구현했다. Player 순간 이동은 `PlayerSpawnManager.MoveCurrentPlayer`가 Rigidbody 위치와 속도를 함께 초기화한다.
+- [x] 두 번째 맵 `Map_Second`를 만들고 Goal을 옮겼다. 문·Goal은 기본 2D 사각형 프리팹(`MapDoor`, `MapGoal`)으로 만들었다.
+- [x] 왕복 10회 이상, 잠긴 문, 없는 Scene 이름, 없는 입장 id, Goal 종료와 재시작을 확인했다.
 
 완료 기준: 왕복 중 로드된 맵 Scene이 항상 하나이고, Player·카메라·UI가 같은 인스턴스로 유지되며 Missing Reference 오류가 없다.
 
@@ -69,7 +70,8 @@
 
 - **랜덤 맵:** `MapManager`, `RoomMapFactory`, `MapGenerator`, RoomTemplate 카탈로그, `RoomMapGeneratorWindow`, EditMode 테스트는 보존하고 Run에서 분리했다. 재개 시 생성 흐름을 호출하는 맵 Scene으로 연결한다. 상태는 [맵 작업 진행 현황](../Map_Progress.md)을 따른다.
 - **Title 복귀 메뉴:** `AdventureRunManager`가 `Playing` 상태면 `StartRun`을 건너뛰므로, Run 종료 경로 밖에서 Title로 돌아가는 기능은 `ClearRun`을 먼저 호출해야 한다.
-- **조명 생성 위치:** `LightingManager`는 Global Light가 없으면 Active Scene(맵 Scene)에 생성하므로 맵 교체 시 함께 사라진다. 2단계 전에 소속을 정한다.
+- **조명 탐색:** `AdventureRunManager.PrepareLighting`과 `LightingManager`는 Run 시작 시 한 번 `FindFirstObjectByType`·`FindObjectsByType`로 기존 객체를 찾는다. 기존 코드이며 직접 할당 방식으로의 정리는 별도 작업이다.
+- **맵 그래픽:** 맵과 문·Goal은 기본 2D 오브젝트로 구성한다. 기존 환경 프리팹을 사용한 그래픽 작업은 이후 별도로 진행한다.
 
 ## 관련 문서와 갱신
 

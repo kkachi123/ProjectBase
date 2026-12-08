@@ -11,6 +11,7 @@ public class AdventureRunManager : MonoBehaviour
     [SerializeField] private NotifyDialogue _notifyDialogue;
     [SerializeField] private string _startMapScene = "Map_Start";
     [SerializeField] private string _startEntryId = "Start";
+    [SerializeField] private float _travelFadeTime = 0.3f;
 
     public enum RunState
     {
@@ -22,6 +23,10 @@ public class AdventureRunManager : MonoBehaviour
     }
 
     public RunState State { get; private set; } = RunState.None;
+    public bool IsTraveling { get; private set; }
+
+    private string _mapError;
+    private Vector3 _entryPosition;
 
     // 시작 맵 Scene 로드·Player 생성 후 최초 상태 진입을 확인하고 플레이 시작.
     public IEnumerator StartRun()
@@ -30,25 +35,14 @@ public class AdventureRunManager : MonoBehaviour
 
         State = RunState.Starting;
 
-        MapSceneLoader loader = Managers.Instance.MapScene;
-        if (loader == null)
-        {
-            FailStartRun("MapSceneLoader is missing.");
-            yield break;
-        }
-
-        // 맵 로드 후 Active Scene이 맵으로 바뀌므로 Player가 남을 Play 씬을 먼저 기록.
+        // Global Light가 맵과 함께 Unload되지 않도록 Play 씬이 Active인 동안 준비한다.
+        PrepareLighting();
         Scene playScene = SceneManager.GetActiveScene();
-        yield return loader.Load(_startMapScene);
-        if (loader.CurrentMap == null)
-        {
-            FailStartRun(loader.Error);
-            yield break;
-        }
 
-        if (!loader.CurrentMap.TryGetEntry(_startEntryId, out Vector3 spawnPosition))
+        yield return EnterMap(_startMapScene, _startEntryId);
+        if (_mapError != null)
         {
-            FailStartRun($"Entry point '{_startEntryId}' is missing in '{_startMapScene}'.");
+            FailStartRun(_mapError);
             yield break;
         }
 
@@ -58,7 +52,7 @@ public class AdventureRunManager : MonoBehaviour
             yield break;
         }
 
-        PlayerController player = _playerSpawnManager.Spawn(spawnPosition);
+        PlayerController player = _playerSpawnManager.Spawn(_entryPosition);
         if (player == null)
         {
             FailStartRun("Failed to spawn Player.");
@@ -80,10 +74,78 @@ public class AdventureRunManager : MonoBehaviour
         _playerSpawnManager.RegisterCurrentPlayer();
         _notifyDialogue?.RegisterDialogue(Managers.Instance.UI.InGameUI?.Dialogue);
         Managers.Instance.Camera?.BindTarget(player.transform);
-        PrepareLighting();
 
         Managers.Instance.Game.Reset();
         State = RunState.Playing;
+    }
+
+    // 플레이 중 다른 맵 Scene의 입장 위치로 이동한다. 이동 중이거나 플레이 중이 아니면 무시한다.
+    public bool TravelTo(string sceneName, string entryId)
+    {
+        if (State != RunState.Playing || IsTraveling) return false;
+
+        StartCoroutine(TravelRoutine(sceneName, entryId));
+        return true;
+    }
+
+    // 페이드 → 정지 → 맵 교체 → Player 배치·카메라 이동 → 재개 → 페이드 해제.
+    private IEnumerator TravelRoutine(string sceneName, string entryId)
+    {
+        IsTraveling = true;
+        GameManager game = Managers.Instance.Game;
+        UIOverlayController overlay = Managers.Instance.UI.Overlay;
+
+        game.Pause();
+        overlay.FadeIn(_travelFadeTime);
+        yield return new WaitForSecondsRealtime(_travelFadeTime);
+
+        MapRoot previousMap = Managers.Instance.MapScene.CurrentMap;
+        yield return EnterMap(sceneName, entryId);
+        if (_mapError != null)
+        {
+            IsTraveling = false;
+            Debug.LogError($"[AdventureRunManager] {_mapError}");
+            // 맵이 바뀌지 않았으면(잘못된 Scene 이름) 계속 진행하고, 맵이 교체·해제됐으면 Run을 끝낸다.
+            if (previousMap != null && Managers.Instance.MapScene.CurrentMap == previousMap)
+            {
+                game.Resume();
+                overlay.FadeOut(_travelFadeTime);
+                yield break;
+            }
+
+            State = RunState.Failed;
+            ReturnToTitleAfterRun();
+            yield break;
+        }
+
+        _playerSpawnManager.MoveCurrentPlayer(_entryPosition);
+        Managers.Instance.Camera?.ResetCameraPosition(_entryPosition);
+
+        game.Resume();
+        overlay.FadeOut(_travelFadeTime);
+        IsTraveling = false;
+    }
+
+    // 맵 Scene을 교체하고 입장 위치를 _entryPosition에 둔다. 실패하면 _mapError에 사유를 남긴다.
+    private IEnumerator EnterMap(string sceneName, string entryId)
+    {
+        _mapError = null;
+        MapSceneLoader loader = Managers.Instance.MapScene;
+        if (loader == null)
+        {
+            _mapError = "MapSceneLoader is missing.";
+            yield break;
+        }
+
+        yield return loader.Load(sceneName);
+        if (loader.Error != null)
+        {
+            _mapError = loader.Error;
+            yield break;
+        }
+
+        if (!loader.CurrentMap.TryGetEntry(entryId, out _entryPosition))
+            _mapError = $"Entry point '{entryId}' is missing in '{sceneName}'.";
     }
 
     // 시작 실패 시 부분 생성물 정리. Title 복귀는 현재 씬 전환에서 처리.
@@ -141,6 +203,8 @@ public class AdventureRunManager : MonoBehaviour
 
     private void ClearRunObjects()
     {
+        StopAllCoroutines();
+        IsTraveling = false;
         _notifyDialogue?.UnregisterDialogue();
         _playerSpawnManager?.ClearCurrentPlayer();
         Managers.Instance.MapScene?.Clear();
