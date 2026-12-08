@@ -11,7 +11,7 @@ public class Managers : MonoBehaviour
     [SerializeField] private GameManager _game;
     [FormerlySerializedAs("_flow")]
     [SerializeField] private SceneFlowManager _sceneFlow;
-    [SerializeField] private MapManager _map;
+    [SerializeField] private MapSceneLoader _mapScene;
     [SerializeField] private CameraManager _camera;
     [SerializeField] private LightingManager _lighting;
     [SerializeField] private AdventureRunManager _adventureRun;
@@ -19,7 +19,7 @@ public class Managers : MonoBehaviour
     public UIManager UI => _ui;
     public GameManager Game => _game;
     public SceneFlowManager SceneFlow => _sceneFlow;
-    public MapManager Map => _map;
+    public MapSceneLoader MapScene => _mapScene;
     public CameraManager Camera => _camera;
     public LightingManager Lighting => _lighting;
     public AdventureRunManager AdventureRun => _adventureRun;
