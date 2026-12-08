@@ -7,7 +7,7 @@
 손으로 배치한 맵 Scene을 Play 씬 위에 Additive로 로드하는 횡스크롤 탐험 구성을 진행한다. 아래 Map Assembly와 Chunk Generation은 코드·데이터를 유지한 채 보류하며, 이후 랜덤 맵은 맵 Scene 하나로 연결한다. 고정 맵 문서는 [Fixed_Map](Fixed_Map/) 폴더에서 진행 현황·Work·Result·Architecture·Guide·Log로 나눠 관리하며, 단계별 상태는 [고정 맵 진행 현황](Fixed_Map/Fixed_Map_Progress.md)을 기준으로 한다.
 
 - [x] **최소 경로:** Title → 시작 맵 → Goal → Title과 재시작·실패 복귀를 확인했다.
-- [ ] **맵 이동:** 문으로 맵 Scene을 교체하는 기능은 아직 구현하지 않았다.
+- [x] **맵 이동:** 문으로 맵 Scene을 교체해 두 맵을 왕복하는 것을 확인했다.
 
 ## Map Assembly — 맵 조합
 

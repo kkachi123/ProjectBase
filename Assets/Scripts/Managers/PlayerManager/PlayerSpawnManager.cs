@@ -9,6 +9,9 @@ public class PlayerSpawnManager : MonoBehaviour
 
     public PlayerController CurrentPlayer { get; private set; }
 
+    // 맵 이동 시 위치와 속도를 함께 초기화하기 위해 생성 시 한 번 받아 둔다.
+    private Rigidbody2D _currentBody;
+
     public PlayerController Spawn(Vector3 position)
     {
         ClearCurrentPlayer();
@@ -20,6 +23,7 @@ public class PlayerSpawnManager : MonoBehaviour
         }
 
         CurrentPlayer = Instantiate(_playerPrefab, position, Quaternion.identity, _playerParent);
+        _currentBody = CurrentPlayer.GetComponent<Rigidbody2D>();
         return CurrentPlayer;
     }
 
@@ -29,6 +33,13 @@ public class PlayerSpawnManager : MonoBehaviour
     public void MoveCurrentPlayer(Vector3 position)
     {
         if (CurrentPlayer == null) return;
+
+        // 낙하·대시 중 이동해도 도착 후 이전 속도가 남지 않게 한다.
+        if (_currentBody != null)
+        {
+            _currentBody.position = position;
+            _currentBody.linearVelocity = Vector2.zero;
+        }
         CurrentPlayer.transform.position = position;
     }
 
@@ -39,6 +50,7 @@ public class PlayerSpawnManager : MonoBehaviour
         Managers.Instance.Player.UnregisterPlayer(CurrentPlayer);
         Destroy(CurrentPlayer.gameObject);
         CurrentPlayer = null;
+        _currentBody = null;
     }
 }
 }
