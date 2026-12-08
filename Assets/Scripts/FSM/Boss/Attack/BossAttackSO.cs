@@ -10,9 +10,12 @@ namespace ProjectRE
         [SerializeField, Min(0f)] private float _maxDistance;
         [Tooltip("공격 완료 후 이 공격을 다시 선택하기까지의 시간(초)입니다.")]
         [SerializeField, Min(0f)] private float _cooldown;
+        [SerializeField, Tooltip("공격 모션이 정상적으로 끝나면 실행할 후속 공격입니다.")]
+        private BossFollowUpAttackSO _followUpAttack;
 
         public override float MaxAttackDistance => _maxDistance;
         internal float Cooldown => _cooldown;
+        internal BossFollowUpAttackSO FollowUpAttack => _followUpAttack;
         internal bool IsComplete { get; private set; }
 
         /// <summary>복제 전에 보스의 실행 구성과 호환되는지 확인한다.</summary>

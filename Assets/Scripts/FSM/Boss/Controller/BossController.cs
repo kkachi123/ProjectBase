@@ -57,6 +57,7 @@ namespace ProjectRE
             if (_combat == null)
                 return;
 
+            _combat.Attack.CancelFollowUp();
             ExitCurrentState();
             _combat.MovementStop.Stop();
             if (_damageFlash != null)

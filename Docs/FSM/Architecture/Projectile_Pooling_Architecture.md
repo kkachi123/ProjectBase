@@ -34,7 +34,7 @@ classDiagram
     direction TB
 
     class BossBulletAttackSO {
-        ~Execute(owner, encounter)
+        ~Execute(context, attackDirection)
     }
 
     class PooledBulletEmitter2D {
@@ -75,7 +75,7 @@ classDiagram
 
 | 구성 | 책임 |
 | --- | --- |
-| `BossBulletAttackSO` | 점프 공격에서 호출되면 보스 루트의 체력과 발사기를 조회하고 현재 체력 구간의 발사 수와 반복 수를 전달한다. |
+| `BossBulletAttackSO` | 주 공격의 정상 종료 후 보스 루트의 체력과 발사기를 조회하고 현재 체력 구간의 발사 수와 반복 수를 전달한다. |
 | `PooledBulletEmitter2D` | 요청받은 탄환을 두 기준점 사이의 반원으로 펼치고, 발사 순간 대상 위치를 조준한다. |
 | `SceneProjectilePool` | `(Scene, PooledProjectile2D Prefab)` 키로 풀을 조회한다. `ObjectPool<PooledProjectile2D>`를 통해 인스턴스를 생성·대여·회수한다. |
 | `AgentProjectile2D` | 발사 후 이동, 수명, 충돌과 피해를 처리한다. 소멸 모션이 끝나면 `FinishProjectile()`을 호출하며 기본 구현은 오브젝트를 파괴한다. |
@@ -85,13 +85,13 @@ classDiagram
 
 ```mermaid
 sequenceDiagram
-    participant J as GroundedBossJumpAttackSO
+    participant H as BossAttackHandler
     participant S as BossBulletAttackSO
     participant V as PooledBulletEmitter2D
     participant P as SceneProjectilePool
     participant F as PooledProjectile2D
 
-    J->>S: 착지 타격 직후 Execute(owner, encounter)
+    H->>S: 착지 모션 완료 후 Execute(context, attackDirection)
     S->>V: Begin(체력 구간별 발사 설정)
     V->>P: GetOrCreate(scene, prefab)
     V->>P: Rent()
@@ -115,12 +115,12 @@ sequenceDiagram
 
 1. **탄환 Prefab을 연결한다.** Rigidbody2D와 트리거 Collider2D를 가진 Prefab에 `PooledProjectile2D`를 붙이고 `ProjectileDataSO.Prefab`에 연결한다. 속도·비행 수명·장애물 레이어는 `ProjectileDataSO`에 설정한다. [Fireball Prefab](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_Fireball.prefab) · [Fireball 설정 SO](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_FireballData.asset)
 2. **Animator 종료 이벤트를 연결한다.** 어깨 탄환이 준비될 때 표시할 `Flight` State를 둔다. `IsDissolving`이 켜지면 소멸 모션으로 전환하고, 마지막 부분의 Animation Event에서 `OnProjectileDeathFinished()`를 호출한다. [Fireball Animator](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_Fireball.controller) · [소멸 Clip](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_FireballImpact.anim)
-3. **후속 공격과 발사 위치를 연결한다.** `BossBulletAttackSO`에 Fireball SO와 발사 설정을 넣고 점프 공격의 후속 슬롯에 할당한다. 보스 Prefab의 루트에 `PooledBulletEmitter2D`를 두고 두 발사 기준점을 연결한다. 점프 공격이 착지 후 탄환 전략을 호출하면 발사기가 씬 풀에서 준비탄을 대여한다. [데몬 슬라임 Prefab](../../../Assets/Prefabs/Agent/Boss/DemonSlime/DemonSlime.prefab) · [후속 전략 SO](../../../Assets/Prefabs/Agent/Boss/DemonSlime/ScriptableObjects/Attacks/DemonSlimeBulletAttack.asset)
+3. **후속 공격과 발사 위치를 연결한다.** `BossBulletAttackSO`에 Fireball SO와 발사 설정을 넣고 주 공격 SO의 후속 슬롯에 할당한다. 보스 Prefab의 루트에 `PooledBulletEmitter2D`를 두고 두 발사 기준점을 연결한다. 주 공격이 정상 완료되면 Handler가 탄환 전략을 실행하고, 발사기가 씬 풀에서 준비탄을 대여한다. [데몬 슬라임 Prefab](../../../Assets/Prefabs/Agent/Boss/DemonSlime/DemonSlime.prefab) · [후속 전략 SO](../../../Assets/Prefabs/Agent/Boss/DemonSlime/ScriptableObjects/FollowUpAttacks/DemonSlimeBulletAttack.asset)
 
 ## 개선 효과와 검증 근거
 
 - **같은 탄환 인스턴스를 재사용한다.** `InGame`에서 한 차례 발사한 5발을 회수한 뒤 다음 JumpAttack에서 같은 5개를 재대여했다. 체력 50%에서는 5발씩 두 차례 발사했다.
-- **다음 행동 판단과 발사가 독립적으로 실행된다.** 연사는 실제 착지에서 시작되며, 착지 모션 완료 후 다음 행동으로 넘어가도 발사기에서 계속된다. 발사기는 미발사 탄환을, 각 발사탄은 소멸 모션 후 자신을 반환한다. [후속 전략 분리 검증](../Refactoring_Log/FSM_Refactoring_Source_Log.md#450-보스-점프와-후속-탄환-전략-분리)
+- **다음 행동 판단과 발사가 독립적으로 실행된다.** 연사는 착지 모션 완료로 Attack State를 나갈 때 시작되며, 다음 행동 중에도 발사기에서 계속된다. 발사기는 미발사 탄환을, 각 발사탄은 소멸 모션 후 자신을 반환한다.
 - **일반 탄환이 공용 실행 경로를 재사용한다.** 검기와 Flying Eye 탄환은 벽 충돌 후 소멸 모션 종료에서 파괴되는 것을 회귀 확인했다. [보스전 확장 결과](../Work/Result/Demon_Slime_Combat_Expansion_Result.md) · [풀링 회귀 검증](../Refactoring_Log/FSM_Refactoring_Source_Log.md#449-어깨-탄환과-공용-투사체의-종료-책임-분리)
 
 [공용 투사체 소스](../../../Assets/Scripts/Projectile/AgentProjectile2D.cs) · [풀 반환 소스](../../../Assets/Scripts/Projectile/PooledProjectile2D.cs) · [공격 전략과 SO](Attack_Strategy_Architecture.md)

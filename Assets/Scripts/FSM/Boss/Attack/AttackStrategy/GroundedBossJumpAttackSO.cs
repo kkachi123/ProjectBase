@@ -13,8 +13,6 @@ namespace ProjectRE
         [SerializeField, Min(0f)] private float _landingTimeout = 1.2f;
         [Tooltip("점프 공격 중 착지 타격을 일으키는 바닥과 수평 이동을 막는 벽의 레이어입니다.")]
         [SerializeField] private LayerMask _terrainLayers;
-        [SerializeField, Tooltip("실제 착지 타격 직후에 실행할 후속 탄환 공격입니다.")]
-        private BossBulletAttackSO _landingFollowUp;
 
         private readonly RaycastHit2D[] _terrainHits = new RaycastHit2D[8];
         private readonly ContactPoint2D[] _terrainContacts = new ContactPoint2D[8];
@@ -86,7 +84,6 @@ namespace ProjectRE
                 Motor.StopHorizontal();
                 ApplyHit();
                 _context.SetJumpAirborne?.Invoke(false);
-                _landingFollowUp?.Execute(_context.Owner, _context.Encounter);
                 return;
             }
 

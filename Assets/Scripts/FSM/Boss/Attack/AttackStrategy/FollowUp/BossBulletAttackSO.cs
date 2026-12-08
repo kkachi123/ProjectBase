@@ -5,7 +5,7 @@ namespace ProjectRE
 
     /// <summary>후속 탄환 공격의 설정을 보관하고 시작 시 보스 체력에 맞는 발사 횟수를 선택한다.</summary>
     [CreateAssetMenu(menuName = "Boss/Follow-Up/Bullet Attack")]
-    public sealed class BossBulletAttackSO : ScriptableObject
+    public sealed class BossBulletAttackSO : BossFollowUpAttackSO
     {
         [Serializable]
         private struct HealthBand
@@ -31,14 +31,13 @@ namespace ProjectRE
         };
 
         /// <summary>보스의 현재 체력 구간에 맞는 발사 수와 반복 횟수를 선택해 후속 탄환 공격을 시작한다.</summary>
-        /// <param name="owner">체력과 탄환 발사기를 조회할 보스 루트.</param>
-        /// <param name="encounter">연사 중 Player의 생존 여부와 최신 위치를 조회할 전투 구역 정보.</param>
-        internal void Execute(Transform owner, BossEncounter encounter)
+        internal override void Execute(BossAttackContext context, float attackDirection)
         {
-            if (!owner.TryGetComponent<PooledBulletEmitter2D>(out var emitter))
+            var encounter = context.Encounter;
+            if (!encounter.HasLivingPlayer || !context.Owner.TryGetComponent<PooledBulletEmitter2D>(out var emitter))
                 return;
 
-            var health = owner.GetComponent<Health>();
+            var health = context.Owner.GetComponent<Health>();
             double scaledHealth = health.CurrentHealth.Value * 100d;
             float closestLimit = float.PositiveInfinity;
             HealthBand selected = default;
