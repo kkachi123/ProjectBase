@@ -3,11 +3,14 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class AdventureRunManager : MonoBehaviour
 {
     [SerializeField] private PlayerSpawnManager _playerSpawnManager;
     [SerializeField] private NotifyDialogue _notifyDialogue;
+    [SerializeField] private string _startMapScene = "Map_Start";
+    [SerializeField] private string _startEntryId = "Start";
 
     public enum RunState
     {
@@ -19,26 +22,33 @@ public class AdventureRunManager : MonoBehaviour
     }
 
     public RunState State { get; private set; } = RunState.None;
-    public GeneratedMapInfo CurrentMapInfo { get; private set; }
 
-    // 맵·Player 생성 후 최초 상태 진입을 확인하고 플레이 시작.
+    // 시작 맵 Scene 로드·Player 생성 후 최초 상태 진입을 확인하고 플레이 시작.
     public IEnumerator StartRun()
     {
         if (State == RunState.Starting || State == RunState.Playing) yield break;
 
         State = RunState.Starting;
 
-        if (Managers.Instance.Map == null)
+        MapSceneLoader loader = Managers.Instance.MapScene;
+        if (loader == null)
         {
-            FailStartRun("MapManager is missing.");
+            FailStartRun("MapSceneLoader is missing.");
             yield break;
         }
-        // Map, Player 생성. 
-        CurrentMapInfo = Managers.Instance.Map.GenerateMap();
 
-        if (CurrentMapInfo == null)
+        // 맵 로드 후 Active Scene이 맵으로 바뀌므로 Player가 남을 Play 씬을 먼저 기록.
+        Scene playScene = SceneManager.GetActiveScene();
+        yield return loader.Load(_startMapScene);
+        if (loader.CurrentMap == null)
         {
-            FailStartRun("Failed to generate map.", clearMap: false);
+            FailStartRun(loader.Error);
+            yield break;
+        }
+
+        if (!loader.CurrentMap.TryGetEntry(_startEntryId, out Vector3 spawnPosition))
+        {
+            FailStartRun($"Entry point '{_startEntryId}' is missing in '{_startMapScene}'.");
             yield break;
         }
 
@@ -48,12 +58,16 @@ public class AdventureRunManager : MonoBehaviour
             yield break;
         }
 
-        PlayerController player = _playerSpawnManager.Spawn(CurrentMapInfo.playerSpawnPosition);
+        PlayerController player = _playerSpawnManager.Spawn(spawnPosition);
         if (player == null)
         {
             FailStartRun("Failed to spawn Player.");
             yield break;
         }
+
+        // 맵 교체 시 함께 Unload되지 않도록 Player를 Play 씬에 둔다.
+        if (player.transform.parent == null)
+            SceneManager.MoveGameObjectToScene(player.gameObject, playScene);
 
         // 생성 프레임의 Awake 이후 다음 프레임에서 Start 완료 확인.
         yield return null;
@@ -73,10 +87,10 @@ public class AdventureRunManager : MonoBehaviour
     }
 
     // 시작 실패 시 부분 생성물 정리. Title 복귀는 현재 씬 전환에서 처리.
-    private void FailStartRun(string message, bool clearMap = true)
+    private void FailStartRun(string message)
     {
         Debug.LogError($"[AdventureRunManager] {message}");
-        if (clearMap) ClearRunObjects();
+        ClearRunObjects();
         State = RunState.Failed;
     }
 
@@ -129,8 +143,7 @@ public class AdventureRunManager : MonoBehaviour
     {
         _notifyDialogue?.UnregisterDialogue();
         _playerSpawnManager?.ClearCurrentPlayer();
-        Managers.Instance.Map?.ClearMap();
-        CurrentMapInfo = null;
+        Managers.Instance.MapScene?.Clear();
     }
 
     private void ReturnToTitleAfterRun()

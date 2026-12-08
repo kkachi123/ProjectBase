@@ -1072,6 +1072,7 @@ GameObject:
   m_Component:
   - component: {fileID: 718685768}
   - component: {fileID: 718685767}
+  - component: {fileID: 718685769}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -1094,7 +1095,7 @@ MonoBehaviour:
   _ui: {fileID: 697175215}
   _game: {fileID: 1897680845}
   _sceneFlow: {fileID: 1135761944}
-  _map: {fileID: 1597629570}
+  _mapScene: {fileID: 718685769}
   _camera: {fileID: 1993116006}
   _lighting: {fileID: 2138193811}
   _adventureRun: {fileID: 1818831842}
@@ -1114,12 +1115,23 @@ Transform:
   - {fileID: 697175216}
   - {fileID: 1897680846}
   - {fileID: 1135761945}
-  - {fileID: 1597629569}
   - {fileID: 1993116005}
   - {fileID: 2138193812}
   - {fileID: 1818831841}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &718685769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 718685766}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e64df4bbda8b33348b461eda4767bf39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.MapSceneLoader
 --- !u!1 &891106977
 GameObject:
   m_ObjectHideFlags: 0
@@ -1358,9 +1370,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 679109601}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 50, y: -69}
   m_SizeDelta: {x: 386, y: 138}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &917830413
@@ -1490,9 +1502,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 679109601}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 50, y: -421.22}
   m_SizeDelta: {x: 386, y: 138}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &992262162
@@ -1607,7 +1619,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _titleScene: Title
-  _gameScene: InGameChunk
+  _gameScene: Play
   _fadeTime: 0.5
 --- !u!4 &1135761945
 Transform:
@@ -1986,55 +1998,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1596942939}
   m_CullTransparentMesh: 1
---- !u!1 &1597629568
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1597629569}
-  - component: {fileID: 1597629570}
-  m_Layer: 0
-  m_Name: MapManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1597629569
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1597629568}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 718685768}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1597629570
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1597629568}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e902de807d12c8c47bd63177e186c74b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _planningSettings: {fileID: 11400000, guid: 9e1eeaecd3455b943bd49094f7a2f5a7, type: 2}
-  _goalPrefab: {fileID: 687906260858188891, guid: 38816fcc9fa5f1d4a81dbfdd0e8662fe, type: 3}
-  _generateOnStart: 0
-  _useRandomSeed: 1
-  _seed: 0
 --- !u!1 &1782603996
 GameObject:
   m_ObjectHideFlags: 0
@@ -2068,9 +2031,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 679109601}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 50, y: -245.11}
   m_SizeDelta: {x: 386, y: 138}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1782603998
@@ -2203,6 +2166,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _playerSpawnManager: {fileID: 1906726619}
   _notifyDialogue: {fileID: 1232720707}
+  _startMapScene: Map_Start
+  _startEntryId: Start
 --- !u!1 &1897680844
 GameObject:
   m_ObjectHideFlags: 0
