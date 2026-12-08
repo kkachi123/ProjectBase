@@ -64,19 +64,19 @@ classDiagram
 - **SO 수명** — 초기화 때 `AgentAttackHandler`가 장착 항목별 실행 복제본을 한 번 만들고 추적한다. 재활성화 시 복제본을 재사용하고, 개체 제거 시 Controller가 State를 종료한 뒤 Handler가 복제본을 해제한다.
 - **공격 선택과 실행** — `EnemyAttackHandler<TAttack>`가 사거리와 재사용 시각을 충족한 후보를 균등하게 선택한다. 예약과 현재 공격을 별도로 보관하고 `EnemyAttackSO` 계약으로 갱신·Animation Event·종료를 전달한다.
 - **타격 수치와 시작 비용** — `AgentAttackSO`의 `AttackData`에 순서대로 `AttackHitData`를 보관한다. 한 항목에 피해량·오프셋·크기가 들어간다. 지상 콤보는 Animation Event 단계에 해당하는 항목을 읽고, 기존 단일 공격은 첫 항목을 읽는다. Player의 공격 시작 비용은 `PlayerAttackSO.UsedStamina`로 설정한다.
-- **공격 간격과 회복** — 일반 몬스터는 개체 내 장착 공격의 재사용 시각을 공유하고, 보스는 장착 항목마다 시각을 관리한다. `BossAttackHandler`는 직전 완료 공격을 회복 State에 전달해 회복 모션·시간·쿨타임을 적용한다.
+- **공격 간격** — 일반 몬스터는 개체 내 장착 공격의 재사용 시각을 공유한다. 보스는 슬롯별로 시각을 관리하며, `BossAttackHandler`가 완료된 공격을 종료할 때 쿨타임을 시작한다.
 - **보스 공격 장착** — 보스 루트의 `BossAttackHandler`에 `BossAttackSO`와 Animator 타입을 설정한다. `BossCombatSetup`이 실행 복제본에 이동·타격 참조를 전달한다. 지상 Cleave·JumpAttack은 방향 정렬·정지·타격 표시를 공유하고, JumpAttack은 보스가 제공한 콜백으로 공중 모션을 전환한다.
 
 | 항목 | 변경 전 (`d1ff759e`) | 현재 구현 |
 | --- | --- | --- |
-| 공격 실행 | `MonsterAttackHandler<TAttack>`와 `BossAttackHandler`가 후보 선택·예약을 각각 구현했다. 갱신과 Animation Event도 각 Handler가 전략에 전달했다. | `EnemyAttackHandler<TAttack>`에 선택·예약·실행 전달·종료를 모았다. 공격 시작에 필요한 방향, 공격 간격, 보스 회복은 각 Handler가 처리한다. |
+| 공격 실행 | `MonsterAttackHandler<TAttack>`와 `BossAttackHandler`가 후보 선택·예약을 각각 구현했다. 갱신과 Animation Event도 각 Handler가 전략에 전달했다. | `EnemyAttackHandler<TAttack>`에 선택·예약·실행 전달·종료를 모았다. 공격 시작에 필요한 방향, 공격 간격은 각 Handler가 처리한다. |
 | 타격 데이터 | Player는 SO에서 단계별 배열을, 지상·비행 몬스터와 데몬 슬라임은 각 SO의 단일 값을 읽었다. `usedStamina`는 공통 타격 값에 포함됐다. | `AgentAttackSO`가 공통 타격 배열을 저장한다. 실행 전략은 필요한 항목 하나를 읽고, `PlayerAttackSO.UsedStamina`는 공격 진입 비용을 따로 보관한다. |
 
 ### Player와 몬스터를 분리한 이유
 
 Player의 `AttackTransition`은 입력을 받아 `IAttackStarter`를 호출한다. `PlayerAttackHandler`는 접지 상태로 공격 역할 하나를 고르고 스태미나를 검사한다. State 진입 시 비용을 한 번 소비하고, 지상 콤보는 Animation Event에 지정된 단계로 타격한다. [입력 전이](../../../Assets/Scripts/FSM/Agent/StateControl/TransitionRules/Attack/AttackTransition.cs) · [Player Handler](../../../Assets/Scripts/FSM/Player/Attack/PlayerAttackHandler.cs)
 
-일반 몬스터와 보스는 전이 조건에서 대상의 거리와 쿨타임을 평가한다. `EnemyAttackHandler<TAttack>`는 조건을 충족한 후보 중 하나를 예약하고 State 진입 시 실행한다. 보스는 정상 완료한 공격을 회복 State에 넘긴다. 두 흐름을 한 Handler에서 처리하면 입력·스태미나와 대상·쿨타임으로 내부 분기가 필요하다. 각자의 선택·실행 정책을 두고 `AgentAttackHandler`의 SO 수명과 `AgentAttackSO`의 타격 배열을 공유하면, Player의 역할·비용과 AI 후보 규칙을 독립적으로 수정할 수 있다. [적 Handler](../../../Assets/Scripts/FSM/Agent/Combat/EnemyAttackHandler.cs) · [보스 회복 연결](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackHandler.cs)
+일반 몬스터와 보스는 전이 조건에서 대상의 거리와 쿨타임을 평가한다. `EnemyAttackHandler<TAttack>`는 조건을 충족한 후보 중 하나를 예약하고 State 진입 시 실행한다. 보스는 정상 완료 후 다음 행동을 고른다. 두 흐름을 한 Handler에서 처리하면 입력·스태미나와 대상·쿨타임으로 내부 분기가 필요하다. 각자의 선택·실행 정책을 두고 `AgentAttackHandler`의 SO 수명과 `AgentAttackSO`의 타격 배열을 공유하면, Player의 역할·비용과 AI 후보 규칙을 독립적으로 수정할 수 있다. [적 Handler](../../../Assets/Scripts/FSM/Agent/Combat/EnemyAttackHandler.cs) · [보스 공격 종료](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackHandler.cs)
 
 ### 캐릭터별 공격 정책
 
@@ -85,7 +85,7 @@ Player의 `AttackTransition`은 입력을 받아 `IAttackStarter`를 호출한�
 | Player | 접지 상태에 따라 지상 3단 콤보 또는 공중 공격을 선택하고 Stamina를 확인한다. State는 Animation Event의 타격 단계를 전략에 보낸다. | 공격 State 진입 시 Stamina 한 번 차감 |
 | Goblin·Skeleton | 수평 거리로 후보를 고른다. 배후 공격은 배후 도착 후 일반 근접 타격을 재사용한다. | 정상 공격 모션 종료 시 사용한 공격의 간격 적용 |
 | Flying Eye | XY 거리로 후보를 고른다. Attack1은 몸통 돌진, Attack2는 돌진 중 사각형 타격, Attack3은 투사체다. | Attack1·2는 후퇴 State 종료, Attack3은 모션 종료 시 간격 적용. 후퇴 예정 공격 완료 시 대상이 없으면 상실 대기 전환에서 적용 |
-| 데몬 슬라임 | Factory에서 접지·수평 거리를 전달하고 Handler가 공격별 쿨타임을 확인한다. Cleave는 Animation Cue, Jump는 실제 착지에서 타격한다. | 회복 State 진입 시 사용한 공격의 쿨타임 적용 |
+| 데몬 슬라임 | Factory에서 접지·수평 거리를 전달하고 Handler가 공격별 쿨타임을 확인한다. Cleave는 Animation Cue, Jump는 실제 착지에서 타격한다. | 통합 클립의 완료 Cue 또는 점프 실행 완료 후 슬롯별 쿨타임 적용 |
 
 ## 개선 효과와 검증 근거
 

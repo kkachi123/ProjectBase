@@ -4,7 +4,7 @@ namespace ProjectRE
     using System.Collections.Generic;
     using UnityEngine;
 
-    /// <summary>보스 공격을 장착하고 회복 진입 시 완료된 공격의 쿨타임을 시작한다.</summary>
+    /// <summary>보스 공격을 장착하고 완료된 공격의 쿨타임을 시작한다.</summary>
     [DisallowMultipleComponent]
     public sealed class BossAttackHandler : EnemyAttackHandler<BossAttackSO>, IAttackLoadoutSource
     {
@@ -22,7 +22,6 @@ namespace ProjectRE
 #endif
 
         private ICombatAnimation _animation;
-        private EquippedAttack _completed;
         private float _direction;
 
         internal bool IsComplete => ActiveAttack.IsComplete;
@@ -80,28 +79,19 @@ namespace ProjectRE
 
         protected override void OnBeginAttack(EquippedAttack attack)
         {
-            _completed = null;
             _animation.SetAttackType(attack.AnimatorAttackType);
             attack.Attack.Begin(_direction);
         }
 
-        // 정상 완료 정보는 Attack.Exit 이후 Recovery.Enter에 전달한다.
-        protected override void OnEndAttack(EquippedAttack attack) =>
-            _completed = attack.Attack.IsComplete ? attack : null;
-
-        /// <summary>직전 완료 공격의 회복 모션·시간을 반환하고 해당 슬롯의 쿨타임을 설정한다.</summary>
-        internal (int AttackType, float Duration, BossAttackSO Attack) BeginRecovery(float now)
+        protected override void OnEndAttack(EquippedAttack attack)
         {
-            var completed = _completed;
-            _completed = null;
-            StartCooldown(completed.Cooldown, completed.Attack.Cooldown, now);
-            return (completed.AnimatorAttackType, completed.Attack.RecoveryDuration, completed.Attack);
+            if (attack.Attack.IsComplete)
+                StartCooldown(attack.Cooldown, attack.Attack.Cooldown, Time.time);
         }
 
         protected override void ClearRuntimeReferences()
         {
             base.ClearRuntimeReferences();
-            _completed = null;
             _animation = null;
 #if UNITY_EDITOR
             _runtimeAttacksForGizmo.Clear();

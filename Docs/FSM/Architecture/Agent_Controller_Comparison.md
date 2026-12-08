@@ -128,9 +128,9 @@ classDiagram
     DemonSlimeCombatSetup --> BossEncounter : 전투 구역 초기화
     DemonSlimeCombatSetup --> GroundedBossAttackContext : 지상 공격 부품 주입
     DemonSlimeStateFactory --> BossAttackState : 공격 실행 상태
-    DemonSlimeStateFactory --> BossRecoveryState : 회복 상태
+
     BossAttackState --> BossAttackHandler : 물리 실행과 Cue 전달
-    BossRecoveryState --> BossAttackHandler : 회복 진입 시 쿨타임 시작
+
     BossAttackHandler --> BossAttackSO : 공격 장착과 실행
 ```
 
@@ -139,8 +139,8 @@ classDiagram
 | `BossController` · `BossCombatRuntime` | 최초 한 번 조립한 상태 목록, 시작 State, 접지 갱신과 이동·공격 참조로 FSM을 실행한다. 상태에 맞는 애니메이션 종료 신호를 전달하고, 비활성화 시 State·이동·피격 연출을 정리한다. |
 | `BossCombatSetup` · `DemonSlimeCombatSetup` · `GroundedBossAttackContext` | Setup 계약을 통해 보스별 부품을 조립한다. 데몬 슬라임 Setup은 지상 Motor·접지·Collider·Animator·공격을 연결하고 Cue `3`·`4`를 경직·사망 종료로 해석한다. 공격 Context는 재사용 지상 전략에 이동·타격 부품과 공중 모션 콜백을 준다. |
 | `BossEncounter` · `AgentDamageFlash` | 전투 구역은 최초 위치에 고정한다. `BossEncounter`가 Player의 생존·구역 진입과 접근·도약 목표의 가로 경계를 판정한다. `AgentDamageFlash`는 비치명 피해의 색상 연출을 담당한다. |
-| `DemonSlimeStateFactory` · `BossAttackState` · `BossRecoveryState` | 구역 진입 후 접근하고, 접지·수평 사거리·쿨타임을 만족하면 공격한다. 모두 쿨타임이면 `Approach`에서 정지한다. 사망을 우선하고 비치명 경직은 회복 State에만 연결한다. Attack State는 물리 실행과 Cue를 전달하고 Recovery State는 회복 모션과 시간을 적용한다. |
-| `BossAttackHandler` · `BossAttackSO` | 장착 SO와 이동 구성의 호환성을 검사한 뒤 실행본을 생성한다. 공격 후보 선택을 공유하되 쿨타임은 슬롯별로 두고 회복 진입에서 시작한다. Cleave의 단발 타격과 Jump의 벽 검사·착지 판정은 각각의 지상 전략에 있다. |
+| `DemonSlimeStateFactory` · `BossAttackState` | 구역 진입 후 접근하고, 접지·수평 사거리·쿨타임을 만족하면 공격한다. 모두 쿨타임이면 `Approach`에서 정지한다. 사망을 우선하고, 공격 완료 후 전투 구역에 따라 접근하거나 대기한다. Attack State는 물리 실행과 Cue를 전달한다. |
+| `BossAttackHandler` · `BossAttackSO` | 장착 SO와 이동 구성의 호환성을 검사한 뒤 실행본을 생성한다. 공격 후보 선택을 공유하되 쿨타임은 슬롯별로 두고 공격 완료에서 시작한다. Cleave의 단발 타격과 Jump의 벽 검사·착지 판정은 각각의 지상 전략에 있다. |
 
 보스의 동작은 `BossController`를 실행기로 재사용하고 Setup·Factory·공격 SO를 연결해 바꾼다. 현재 Player 참조는 Controller 활성화 시 `ScenePlayerManager`에서 가져온다. [BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [DemonSlimeCombatSetup](../../../Assets/Scripts/FSM/Boss/DemonSlime/Controller/DemonSlimeCombatSetup.cs) · [데몬 슬라임 Factory](../../../Assets/Scripts/FSM/Boss/DemonSlime/StateControl/DemonSlimeStateFactory.cs) · [BossAttackHandler](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackHandler.cs)
 
@@ -150,8 +150,8 @@ classDiagram
 | --- | --- | --- | --- | --- |
 | 부품 조립 | `Awake`에서 `PlayerSetup.Build` | `Awake`의 `Prepare`와 `Start`의 `Build` | `Awake`의 `Prepare`와 `Start`의 `Build` | `Start`에서 `BossCombatSetup.Build` |
 | 전투 진입 기준 | 입력·접지·스태미나 | 거리·시야·허용 높이 | 거리·시야 | 살아 있는 Player의 전투 구역 진입 |
-| 공격 선택과 간격 | 접지 기준 전략 선택, 진입 시 비용 소비 | 수평 거리, 정상 공격 종료 기준 공유 간격 | XY 거리, 공격 또는 후퇴 종료 기준 공유 간격 | 접지와 수평 거리, 회복 진입 기준 슬롯별 쿨타임 |
-| 물리 갱신과 종료 | 접지 갱신, 사망 모션 후 Run 실패 | 접지 갱신, 사망 모션 후 개체 제거 | 공격·후퇴 물리 갱신, 전환 후 넉백, 사망 모션 후 개체 제거 | 센서 갱신 후 공격 물리 실행, 회복 중 경직, 사망 모션 후 개체 제거 |
+| 공격 선택과 간격 | 접지 기준 전략 선택, 진입 시 비용 소비 | 수평 거리, 정상 공격 종료 기준 공유 간격 | XY 거리, 공격 또는 후퇴 종료 기준 공유 간격 | 접지와 수평 거리, 공격 완료 기준 슬롯별 쿨타임 |
+| 물리 갱신과 종료 | 접지 갱신, 사망 모션 후 Run 실패 | 접지 갱신, 사망 모션 후 개체 제거 | 공격·후퇴 물리 갱신, 전환 후 넉백, 사망 모션 후 개체 제거 | 센서 갱신 후 공격 물리 실행, 비치명 피해 색상 연출, 사망 모션 후 개체 제거 |
 
 공격 SO 복제·해제는 `AgentAttackHandler`에서 이미 공유한다. 일반 몬스터와 보스는 `EnemyAttackHandler<TAttack>`로 등록·사거리 및 쿨타임 후보 검사·예약·실행 전달도 공유한다. 지상·비행 몬스터는 여기에 Player 연결, 대상 감지의 기반 검사, 대기 타이머를 함께 사용한다. [AgentAttackHandler](../../../Assets/Scripts/FSM/Agent/Combat/AgentAttackHandler.cs) · [EnemyAttackHandler](../../../Assets/Scripts/FSM/Agent/Combat/EnemyAttackHandler.cs) · [MonsterWaitState](../../../Assets/Scripts/FSM/Monster/StateControl/States/MonsterWaitState.cs)
 
