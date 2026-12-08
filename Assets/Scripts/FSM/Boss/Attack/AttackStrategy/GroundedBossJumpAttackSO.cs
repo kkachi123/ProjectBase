@@ -7,16 +7,14 @@ namespace ProjectRE
     public sealed class GroundedBossJumpAttackSO : GroundedBossBoxAttackSO
     {
         [Header("점프 공격")]
-        [SerializeField, Tooltip("도약을 실행하는 Animation Event의 정수 인자입니다.")]
-        private int _launchCue = 2;
-        [SerializeField, Tooltip("착지 모션을 완료하는 Animation Event의 정수 인자입니다.")]
-        private int _completeCue = 11;
         [Tooltip("도약 시 위로 가하는 충격량입니다. 예상 체공 시간 계산에도 사용합니다.")]
         [SerializeField, Min(0f)] private float _jumpImpulse = 4f;
         [Tooltip("도약 후 이 시간(초) 안에 착지를 감지하지 못하면 피해 없이 공격을 끝냅니다.")]
         [SerializeField, Min(0f)] private float _landingTimeout = 1.2f;
         [Tooltip("점프 공격 중 착지 타격을 일으키는 바닥과 수평 이동을 막는 벽의 레이어입니다.")]
         [SerializeField] private LayerMask _terrainLayers;
+        [SerializeField, Tooltip("실제 착지 타격 직후에 실행할 후속 탄환 공격입니다.")]
+        private BossBulletAttackSO _landingFollowUp;
 
         private readonly RaycastHit2D[] _terrainHits = new RaycastHit2D[8];
         private readonly ContactPoint2D[] _terrainContacts = new ContactPoint2D[8];
@@ -43,19 +41,19 @@ namespace ProjectRE
             _wallBlocked = false;
         }
 
-        public override void OnFrame(int cue)
+        public override void OnAnimationEnd()
         {
-            if (cue == _completeCue && _landed)
-            {
+            if (_landed)
                 Finish(false);
-                return;
-            }
+        }
 
-            if (cue != _launchCue || _launched || IsComplete)
+        public override void OnFrame(int parameter)
+        {
+            if (_launched || IsComplete)
                 return;
 
             Rigidbody2D body = _context.Body.attachedRigidbody;
-            // 준비 모션이 끝나는 도약 Cue 시점의 Player 위치로 목표를 고정한다.
+            // 준비 모션의 도약 이벤트 시점에 Player 위치로 목표를 고정한다.
             _goalX = _context.Encounter.ClampX(_context.Encounter.PlayerPosition.x);
             float deltaX = _goalX - body.position.x;
             _direction = Mathf.Sign(deltaX == 0f ? _context.Owner.localScale.x : deltaX);
@@ -88,7 +86,7 @@ namespace ProjectRE
                 Motor.StopHorizontal();
                 ApplyHit();
                 _context.SetJumpAirborne?.Invoke(false);
-                _context.OnJumpLanded?.Invoke();
+                _landingFollowUp?.Execute(_context.Owner, _context.Encounter);
                 return;
             }
 

@@ -44,8 +44,6 @@ AnimationClip:
       value: {fileID: 6697112942415429753, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
     - time: 1.1
       value: {fileID: -5001638080569673921, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - time: 1.19
-      value: {fileID: -5001638080569673921, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
     - time: 1.2
       value: {fileID: -7797665679418980404, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
     - time: 1.3
@@ -57,7 +55,7 @@ AnimationClip:
     - time: 1.59
       value: {fileID: -991162054962261780, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
     attribute: m_Sprite
-    path:
+    path: 
     classID: 212
     script: {fileID: 0}
     flags: 2
@@ -91,7 +89,6 @@ AnimationClip:
     - {fileID: 5919834395798559903, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
     - {fileID: 6697112942415429753, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
     - {fileID: -5001638080569673921, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
-    - {fileID: -5001638080569673921, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
     - {fileID: -7797665679418980404, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
     - {fileID: -3617562603391551311, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
     - {fileID: -3189854571305837619, guid: c6e128ea8b771ba408e7f0beeff65dc2, type: 3}
@@ -124,15 +121,15 @@ AnimationClip:
   m_Events:
   - time: 0.91
     functionName: OnAnimationOnFrame
-    data:
+    data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
-    intParameter: 5
+    intParameter: 0
     messageOptions: 0
   - time: 1.59
-    functionName: OnAnimationOnFrame
-    data:
+    functionName: OnAnimationEnd
+    data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
-    intParameter: 6
+    intParameter: 0
     messageOptions: 0

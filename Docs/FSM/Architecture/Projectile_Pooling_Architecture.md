@@ -13,21 +13,70 @@
 ### 클래스 관계
 
 ```mermaid
+---
+config:
+    layout: grid
+    look: classic
+    class:
+        hideEmptyMembersBox: false
+    grid:
+        columnGap: 110
+        rowGap: 72
+        placements:
+            BossBulletAttackSO: { row: 1, column: 1 }
+            PooledBulletEmitter2D: { row: 2, column: 1 }
+            SceneProjectilePool: { row: 3, column: 1 }
+            ObjectPool: { row: 4, column: 1 }
+            AgentProjectile2D: { row: 2, column: 2 }
+            PooledProjectile2D: { row: 3, column: 2 }
+---
 classDiagram
-    direction LR
+    direction TB
 
-    class ObjectPool~PooledProjectile2D~
+    class BossBulletAttackSO {
+        ~Execute(owner, encounter)
+    }
 
-    DemonSlimeShoulderVolley --> SceneProjectilePool : 조회·대여·준비 취소
+    class PooledBulletEmitter2D {
+        -SceneProjectilePool _pool
+        ~Begin(settings, count, repetitions, target)
+        -CancelPrepared()
+    }
+
+    class SceneProjectilePool {
+        ~GetOrCreate(scene, prefab)$
+        ~Rent()
+        ~Return(projectile)
+    }
+
+    class ObjectPool~PooledProjectile2D~ {
+        +Get()
+        +Release(projectile)
+        +Dispose()
+    }
+
+    class AgentProjectile2D {
+        +OnProjectileDeathFinished()
+        #FinishProjectile()
+    }
+
+    class PooledProjectile2D {
+        -SceneProjectilePool _pool
+        #FinishProjectile()
+    }
+
+    BossBulletAttackSO --> PooledBulletEmitter2D : 발사 요청
+    PooledBulletEmitter2D --> SceneProjectilePool : 조회·대여·취소
     SceneProjectilePool *-- ObjectPool : 관리
-    ObjectPool o-- PooledProjectile2D : 반환된 탄환 보관
-    PooledProjectile2D --> SceneProjectilePool : 소멸 후 반환
     AgentProjectile2D <|-- PooledProjectile2D
+    PooledProjectile2D --> SceneProjectilePool : 소멸 후 반환
+    ObjectPool o-- PooledProjectile2D : 탄환 보관
 ```
 
 | 구성 | 책임 |
 | --- | --- |
-| `DemonSlimeShoulderVolley` | 데몬 슬라임의 체력 구간과 발사 순서를 결정한다. 준비탄을 반원으로 배치하고, 발사 순간 대상 위치를 조준한다. |
+| `BossBulletAttackSO` | 점프 공격에서 호출되면 보스 루트의 체력과 발사기를 조회하고 현재 체력 구간의 발사 수와 반복 수를 전달한다. |
+| `PooledBulletEmitter2D` | 요청받은 탄환을 두 기준점 사이의 반원으로 펼치고, 발사 순간 대상 위치를 조준한다. |
 | `SceneProjectilePool` | `(Scene, PooledProjectile2D Prefab)` 키로 풀을 조회한다. `ObjectPool<PooledProjectile2D>`를 통해 인스턴스를 생성·대여·회수한다. |
 | `AgentProjectile2D` | 발사 후 이동, 수명, 충돌과 피해를 처리한다. 소멸 모션이 끝나면 `FinishProjectile()`을 호출하며 기본 구현은 오브젝트를 파괴한다. |
 | `PooledProjectile2D` | `FinishProjectile()`을 재정의해 자신을 대여한 풀에 반환한다. |
@@ -36,15 +85,19 @@ classDiagram
 
 ```mermaid
 sequenceDiagram
-    participant V as DemonSlimeShoulderVolley
+    participant J as GroundedBossJumpAttackSO
+    participant S as BossBulletAttackSO
+    participant V as PooledBulletEmitter2D
     participant P as SceneProjectilePool
     participant F as PooledProjectile2D
 
+    J->>S: 착지 타격 직후 Execute(owner, encounter)
+    S->>V: Begin(체력 구간별 발사 설정)
     V->>P: GetOrCreate(scene, prefab)
     V->>P: Rent()
     P-->>V: 물리가 꺼진 준비탄
     V->>F: Visual 아래에 배치하고 준비 모션 표시
-    alt 준비 중 공격이 중단됨
+    alt 발사기 비활성화 또는 조준 대상 없음
         V->>P: Return(미발사 탄환)
     else 발사
         V->>F: 풀 아래로 이동 후 Initialize()
@@ -55,19 +108,19 @@ sequenceDiagram
 ```
 
 - **씬과 Prefab 단위로 공유한다.** `GetOrCreate()`는 발사자의 `gameObject.scene`과 탄환 Prefab으로 정적 딕셔너리를 조회한다. 첫 사용 때만 같은 씬의 루트에 `DemonSlime_Fireball Pool`을 만든다. [풀 조회와 생성](../../../Assets/Scripts/Projectile/SceneProjectilePool.cs#L15)
-- **보스와 발사탄의 수명을 분리한다.** 준비탄은 보스 `Visual` 아래에서 움직인다. 발사 즉시 씬 풀 아래로 옮기므로, 보스 사망이나 비활성화 시에도 발사를 마친 탄환은 자기 수명에 따라 소멸한다. [준비 및 발사](../../../Assets/Scripts/FSM/Boss/DemonSlime/DemonSlimeShoulderVolley.cs#L146)
+- **보스와 발사탄의 수명을 분리한다.** 준비탄은 두 발사 기준점이 달린 보스 `Visual` 아래에서 움직인다. 발사 즉시 씬 풀 아래로 옮기므로, 보스 사망이나 비활성화 시에도 발사를 마친 탄환은 자기 수명에 따라 소멸한다. [준비 및 발사](../../../Assets/Scripts/Projectile/PooledBulletEmitter2D.cs)
 - **씬이 언로드되면 정리한다.** 풀의 `OnDestroy()`가 딕셔너리에서 키를 제거하고 `Dispose()`를 호출해 보관 중인 인스턴스를 정리한다. 풀 아래에서 비행하거나 소멸 중인 탄환은 씬 오브젝트로 함께 제거된다. Additive 로딩에서 활성 씬만 바꾸면 소유 씬의 풀은 유지된다. [풀 종료 처리](../../../Assets/Scripts/Projectile/SceneProjectilePool.cs#L63)
 
 ## 사용법
 
 1. **탄환 Prefab을 연결한다.** Rigidbody2D와 트리거 Collider2D를 가진 Prefab에 `PooledProjectile2D`를 붙이고 `ProjectileDataSO.Prefab`에 연결한다. 속도·비행 수명·장애물 레이어는 `ProjectileDataSO`에 설정한다. [Fireball Prefab](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_Fireball.prefab) · [Fireball 설정 SO](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_FireballData.asset)
 2. **Animator 종료 이벤트를 연결한다.** 어깨 탄환이 준비될 때 표시할 `Flight` State를 둔다. `IsDissolving`이 켜지면 소멸 모션으로 전환하고, 마지막 부분의 Animation Event에서 `OnProjectileDeathFinished()`를 호출한다. [Fireball Animator](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_Fireball.controller) · [소멸 Clip](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_FireballImpact.anim)
-3. **발사 컴포넌트에서 대여한다.** 데몬 슬라임 Prefab의 `DemonSlimeShoulderVolley`에 Fireball SO를 할당한다. 회복 진입에서 `GetOrCreate()`와 `Rent()`로 준비탄을 확보하고, 발사 시점에 `Initialize()`로 방향·피해·대상 레이어·발사 위치를 전달한다. 준비 단계가 취소되면 미발사 탄환을 `Return()`한다. 씬 풀 컴포넌트는 런타임에 생성된다. [데몬 슬라임 Prefab](../../../Assets/Prefabs/Agent/Boss/DemonSlime/DemonSlime.prefab)
+3. **후속 공격과 발사 위치를 연결한다.** `BossBulletAttackSO`에 Fireball SO와 발사 설정을 넣고 점프 공격의 후속 슬롯에 할당한다. 보스 Prefab의 루트에 `PooledBulletEmitter2D`를 두고 두 발사 기준점을 연결한다. 점프 공격이 착지 후 탄환 전략을 호출하면 발사기가 씬 풀에서 준비탄을 대여한다. [데몬 슬라임 Prefab](../../../Assets/Prefabs/Agent/Boss/DemonSlime/DemonSlime.prefab) · [후속 전략 SO](../../../Assets/Prefabs/Agent/Boss/DemonSlime/ScriptableObjects/Attacks/DemonSlimeBulletAttack.asset)
 
 ## 개선 효과와 검증 근거
 
 - **같은 탄환 인스턴스를 재사용한다.** `InGame`에서 한 차례 발사한 5발을 회수한 뒤 다음 JumpAttack에서 같은 5개를 재대여했다. 체력 50%에서는 5발씩 두 차례 발사했다.
-- **공격 중단과 투사체 종료가 각자의 시점에 처리된다.** 경직·비활성화·사망에서 미발사 준비탄이 회수됐고, 이미 발사된 탄환은 소멸 뒤 반환됐다. 벽 충돌, Player 피해 1, 수명 만료도 확인했다.
+- **다음 행동 판단과 발사가 독립적으로 실행된다.** 연사는 실제 착지에서 시작되며, 착지 모션 완료 후 다음 행동으로 넘어가도 발사기에서 계속된다. 발사기는 미발사 탄환을, 각 발사탄은 소멸 모션 후 자신을 반환한다. [후속 전략 분리 검증](../Refactoring_Log/FSM_Refactoring_Source_Log.md#450-보스-점프와-후속-탄환-전략-분리)
 - **일반 탄환이 공용 실행 경로를 재사용한다.** 검기와 Flying Eye 탄환은 벽 충돌 후 소멸 모션 종료에서 파괴되는 것을 회귀 확인했다. [보스전 확장 결과](../Work/Result/Demon_Slime_Combat_Expansion_Result.md) · [풀링 회귀 검증](../Refactoring_Log/FSM_Refactoring_Source_Log.md#449-어깨-탄환과-공용-투사체의-종료-책임-분리)
 
 [공용 투사체 소스](../../../Assets/Scripts/Projectile/AgentProjectile2D.cs) · [풀 반환 소스](../../../Assets/Scripts/Projectile/PooledProjectile2D.cs) · [공격 전략과 SO](Attack_Strategy_Architecture.md)

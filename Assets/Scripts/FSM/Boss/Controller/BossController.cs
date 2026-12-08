@@ -56,30 +56,15 @@ namespace ProjectRE
         {
             if (type == AnimEventType.End)
             {
-                DispatchAnimationEnd();
+                if (!Health.IsDead.Value && _currentState is BossAttackState attack)
+                    attack.OnAnimationEnd();
+                else if (_currentState is DeathState || (_currentState is HitState && !Health.IsDead.Value))
+                    base.OnAnimationEvent(type, intParameter);
                 return;
             }
 
-            if (type != AnimEventType.OnFrame || _currentState == null)
-                return;
-
-            // Hit 종료 Cue가 늦게 도착해 현재 Death State를 끝내는 일을 막는다.
-            var endState = _combatSetup.ResolveEndCue(intParameter);
-            if (endState != null)
-            {
-                if (endState.IsInstanceOfType(_currentState))
-                    DispatchAnimationEnd();
-                return;
-            }
-
-            if (!Health.IsDead.Value && _currentState is BossAttackState)
+            if (type == AnimEventType.OnFrame && !Health.IsDead.Value && _currentState is BossAttackState)
                 base.OnAnimationEvent(type, intParameter);
-        }
-
-        private void DispatchAnimationEnd()
-        {
-            if (_currentState is DeathState || (_currentState is HitState && !Health.IsDead.Value))
-                base.OnAnimationEvent(AnimEventType.End);
         }
 
         public override void OnDeathFinished() => Destroy(gameObject);

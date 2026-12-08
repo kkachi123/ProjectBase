@@ -24,14 +24,12 @@ namespace ProjectRE
         public Collider2D Body { get; }
         public AgentMeleeHitHandler2D HitHandler { get; }
         public Action<bool> SetJumpAirborne { get; }
-        public Action OnJumpLanded { get; }
         public AttackRangeIndicator2D RangeIndicator { get; }
         public AttackRangeIndicator2D ProjectilePathIndicator { get; }
 
         public GroundedBossAttackContext(Transform owner, BossEncounter encounter, GroundedMotor2D motor,
             GroundDetector ground, Collider2D body, AgentMeleeHitHandler2D hitHandler, Action<bool> setJumpAirborne,
-            AttackRangeIndicator2D rangeIndicator = null, AttackRangeIndicator2D projectilePathIndicator = null,
-            Action onJumpLanded = null)
+            AttackRangeIndicator2D rangeIndicator = null, AttackRangeIndicator2D projectilePathIndicator = null)
             : base(owner, encounter)
         {
             Motor = motor;
@@ -39,7 +37,6 @@ namespace ProjectRE
             Body = body;
             HitHandler = hitHandler;
             SetJumpAirborne = setJumpAirborne;
-            OnJumpLanded = onJumpLanded;
             RangeIndicator = rangeIndicator;
             ProjectilePathIndicator = projectilePathIndicator;
         }

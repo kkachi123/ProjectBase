@@ -3,19 +3,24 @@ namespace ProjectRE
     using System;
     using System.Collections.Generic;
     using UnityEngine;
+    using UnityEngine.Serialization;
 
-    /// <summary>착지 때 선택한 체력 구간으로 준비탄 배치와 순차 발사를 실행한다.</summary>
-    [DisallowMultipleComponent]
-    public sealed class DemonSlimeShoulderVolley : MonoBehaviour
+    [Serializable]
+    internal struct BulletVolleySettings
     {
-        [Serializable]
-        private struct HealthBand
-        {
-            [Range(0f, 100f)] public float MaxHealthPercent;
-            [Min(1)] public int ProjectileCount;
-            [Min(1)] public int Repetitions;
-        }
+        public ProjectileDataSO Projectile;
+        public LayerMask TargetMask;
+        [Min(0f)] public float Damage;
+        [Min(0f)] public float ArcHeight;
+        [Min(0.01f)] public float SpreadDuration;
+        [Min(0f)] public float ShotInterval;
+        [Min(0f)] public float VolleyInterval;
+    }
 
+    /// <summary>씬 풀에서 탄환을 대여해 반원으로 배치하고 지정된 간격으로 발사한다.</summary>
+    [DisallowMultipleComponent]
+    public sealed class PooledBulletEmitter2D : MonoBehaviour
+    {
         private readonly struct PreparedShot
         {
             public readonly PooledProjectile2D Projectile;
@@ -30,69 +35,36 @@ namespace ProjectRE
             }
         }
 
-        [Header("어깨 탄환")]
-        [SerializeField] private ProjectileDataSO _projectile;
-        [SerializeField] private LayerMask _targetMask;
-        [SerializeField, Min(0f)] private float _damage = 1f;
-        [SerializeField] private Transform _firstShoulder;
-        [SerializeField] private Transform _lastShoulder;
-        [SerializeField, Min(0f)] private float _arcHeight = 0.9f;
-
-        [Header("발사 시간 · 초")]
-        [SerializeField, Min(0.01f)] private float _spreadDuration = 0.2f;
-        [SerializeField, Min(0f)] private float _shotInterval = 0.12f;
-        [SerializeField, Min(0f)] private float _volleyInterval = 0.2f;
-        [Tooltip("목록 크기가 전체 구간 수입니다. 체력 100% 구간을 포함합니다.")]
-        [SerializeField] private HealthBand[] _healthBands =
-        {
-            new() { MaxHealthPercent = 100f, ProjectileCount = 5, Repetitions = 1 },
-            new() { MaxHealthPercent = 50f, ProjectileCount = 5, Repetitions = 2 }
-        };
+        [Header("탄환 배치 기준점")]
+        [FormerlySerializedAs("_firstShoulder"), SerializeField] private Transform _firstSpawnPoint;
+        [FormerlySerializedAs("_lastShoulder"), SerializeField] private Transform _lastSpawnPoint;
 
         private readonly List<PreparedShot> _prepared = new();
-        private Health _health;
-        private BossEncounter _encounter;
         private Transform _formation;
-        private PooledProjectile2D _prefab;
         private SceneProjectilePool _pool;
-        private HealthBand _selected;
+        private BulletVolleySettings _settings;
+        private Func<Vector2?> _getTargetPosition;
         private float _projectileRadius;
         private float _spreadStartedAt;
         private float _nextActionAt;
+        private int _projectileCount;
         private int _nextShot;
         private int _remainingVolleys;
 
-        internal void Initialize(Health health, BossEncounter encounter)
-        {
-            _health = health;
-            _encounter = encounter;
-            _formation = _firstShoulder.parent;
-            _prefab = _projectile.Prefab.GetComponent<PooledProjectile2D>();
-            _projectileRadius = _prefab.GetComponent<CircleCollider2D>().radius;
-        }
-
-        internal void RecordLanding()
+        internal void Begin(BulletVolleySettings settings, int projectileCount, int repetitions,
+            Func<Vector2?> getTargetPosition)
         {
             if (!isActiveAndEnabled || _remainingVolleys > 0)
                 return;
 
-            double scaledHealth = _health.CurrentHealth.Value * 100d;
-            float closestLimit = float.PositiveInfinity;
-            _selected = default;
-            foreach (var band in _healthBands)
-            {
-                if (scaledHealth > _health.MaxHealth * (double)band.MaxHealthPercent || band.MaxHealthPercent >= closestLimit)
-                    continue;
-
-                _selected = band;
-                closestLimit = band.MaxHealthPercent;
-            }
-
-            if (_selected.Repetitions <= 0)
-                return;
-
-            _pool = SceneProjectilePool.GetOrCreate(gameObject.scene, _prefab);
-            _remainingVolleys = _selected.Repetitions;
+            var prefab = settings.Projectile.Prefab.GetComponent<PooledProjectile2D>();
+            _pool = SceneProjectilePool.GetOrCreate(gameObject.scene, prefab);
+            _formation = _firstSpawnPoint.parent;
+            _projectileRadius = prefab.GetComponent<CircleCollider2D>().radius;
+            _settings = settings;
+            _getTargetPosition = getTargetPosition;
+            _projectileCount = projectileCount;
+            _remainingVolleys = repetitions;
             PrepareVolley(Time.time);
         }
 
@@ -101,7 +73,7 @@ namespace ProjectRE
             if (_remainingVolleys == 0)
                 return;
 
-            if (!_encounter.HasLivingPlayer)
+            if (_getTargetPosition() is not Vector2 targetPosition)
             {
                 CancelPrepared();
                 return;
@@ -120,16 +92,18 @@ namespace ProjectRE
             if (now < _nextActionAt)
                 return;
 
-            Launch(_prepared[_nextShot++].Projectile);
+            Launch(_prepared[_nextShot++].Projectile, targetPosition);
             if (_nextShot < _prepared.Count)
             {
-                _nextActionAt = now + _shotInterval;
+                _nextActionAt = now + _settings.ShotInterval;
                 return;
             }
 
             _prepared.Clear();
             _remainingVolleys--;
-            _nextActionAt = now + _volleyInterval;
+            _nextActionAt = now + _settings.VolleyInterval;
+            if (_remainingVolleys == 0)
+                _getTargetPosition = null;
         }
 
         private void OnDisable() => CancelPrepared();
@@ -144,22 +118,23 @@ namespace ProjectRE
 
             _prepared.Clear();
             _remainingVolleys = 0;
+            _getTargetPosition = null;
         }
 
         private void PrepareVolley(float now)
         {
             _nextShot = 0;
             _spreadStartedAt = now;
-            _nextActionAt = now + _spreadDuration;
-            Vector3 first = _firstShoulder.localPosition;
-            Vector3 last = _lastShoulder.localPosition;
+            _nextActionAt = now + _settings.SpreadDuration;
+            Vector3 first = _firstSpawnPoint.localPosition;
+            Vector3 last = _formation.InverseTransformPoint(_lastSpawnPoint.position);
 
-            for (int i = 0; i < _selected.ProjectileCount; i++)
+            for (int i = 0; i < _projectileCount; i++)
             {
-                float step = _selected.ProjectileCount == 1 ? 0.5f : (float)i / (_selected.ProjectileCount - 1);
+                float step = _projectileCount == 1 ? 0.5f : (float)i / (_projectileCount - 1);
                 float angle = Mathf.PI * step;
                 float across = (1f - Mathf.Cos(angle)) * 0.5f;
-                Vector3 end = Vector3.Lerp(first, last, across) + Vector3.up * (Mathf.Sin(angle) * _arcHeight);
+                Vector3 end = Vector3.Lerp(first, last, across) + Vector3.up * (Mathf.Sin(angle) * _settings.ArcHeight);
                 Vector3 start = KeepInsideWall(step <= 0.5f ? first : last);
                 end = KeepInsideWall(end);
 
@@ -183,7 +158,7 @@ namespace ProjectRE
             float deltaX = worldPoint.x - centerX;
             Vector2 direction = Vector2.right * Mathf.Sign(deltaX);
             var hit = Physics2D.CircleCast(new Vector2(centerX, worldPoint.y), _projectileRadius,
-                direction, Mathf.Abs(deltaX), _projectile.ObstacleMask);
+                direction, Mathf.Abs(deltaX), _settings.Projectile.ObstacleMask);
             if (hit.collider != null)
                 worldPoint.x = centerX + direction.x * Mathf.Max(0f, hit.distance - 0.01f);
             return _formation.InverseTransformPoint(worldPoint);
@@ -191,22 +166,22 @@ namespace ProjectRE
 
         private void SpreadPrepared(float now)
         {
-            float progress = Mathf.Clamp01((now - _spreadStartedAt) / _spreadDuration);
+            float progress = Mathf.Clamp01((now - _spreadStartedAt) / _settings.SpreadDuration);
             foreach (var shot in _prepared)
                 shot.Projectile.transform.localPosition = Vector3.Lerp(shot.Start, shot.End, progress);
         }
 
-        private void Launch(PooledProjectile2D projectile)
+        private void Launch(PooledProjectile2D projectile, Vector2 targetPosition)
         {
             Vector3 start = projectile.transform.position;
-            Vector2 direction = _encounter.PlayerPosition - (Vector2)start;
+            Vector2 direction = targetPosition - (Vector2)start;
             if (direction == Vector2.zero)
                 direction = _formation.TransformVector(Vector3.right);
             direction.Normalize();
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             projectile.transform.SetParent(_pool.transform, false);
             projectile.transform.SetPositionAndRotation(start, Quaternion.Euler(0f, 0f, angle));
-            projectile.Initialize(_projectile, direction, _damage, _targetMask, start);
+            projectile.Initialize(_settings.Projectile, direction, _settings.Damage, _settings.TargetMask, start);
         }
     }
 }
