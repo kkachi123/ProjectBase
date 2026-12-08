@@ -770,6 +770,14 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 2026-12-08 `InGame`에서 대기 중과 Cleave 1.4775초에 치명타를 각각 적용했다. 두 경우 모두 Death 애니메이션을 재생하고 약 2.19~2.20초 뒤 제거됐다. 네 공격의 정상 완료와 쿨타임 1.5·3.5·4.5·5초도 확인했다.
 - Unity 컴파일, Hit·Death의 이벤트 시점과 기존 클립 GUID, 데몬 슬라임 Prefab의 Missing Script 0건을 확인했다.
 
+### 4.57 Agent 애니메이션 이벤트 전달 공용화
+
+- `AgentController`가 공격 프레임·공격 모션 완료·사망 모션 완료를 공통으로 전달한다. 지상·비행·보스의 공격 State는 `OnAttackAnimationEnd()`에서 기존 Handler를 호출하며, Player는 `OnAnimationEnded` 전이를 사용한다. Controller 두 곳의 중복 분기와 `IMonsterAttackAnimationEnd`를 제거했다.
+- 2026-12-08 `InGame`에서 Player 콤보 1·2·3타 후 지상 복귀, 공중 4회 타격 후 낙하·착지, 피격 복귀를 확인했다. `Title → InGameChunk`에서는 Player 사망 모션 뒤 Run이 `Failed`가 됐다.
+- Goblin 일반 공격과 Skeleton 배후 공격의 타격·정상 종료·1초 간격, 런타임 간격을 0으로 둔 Goblin의 재공격 예약·재진입, Flying Eye Attack2 종료 후 후퇴·1.5초 간격, Goblin 사망 모션 후 제거를 확인했다.
+- 데몬 슬라임 네 공격의 타격·완료·기존 쿨타임, Jump 실착지 피해 3과 후속 탄환 2발을 확인했다. Cleave 1.4748초 치명타에 공격이 중단되고 약 2.19초 사망 모션 뒤 제거됐다.
+- Unity 컴파일을 통과했다. `InGame` 직접 실행에서는 기존 `InGameUI.Awake()`와 `PlayerController.OnDeathFinished()`의 Managers 참조 오류가 재현됐다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.

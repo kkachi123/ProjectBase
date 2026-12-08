@@ -33,7 +33,7 @@ namespace ProjectRE
                 _attack.OnFrame(cue);
         }
 
-        public void OnAnimationEnd()
+        public override void OnAttackAnimationEnd()
         {
             if (_canExecute())
                 _attack.OnAnimationEnd();

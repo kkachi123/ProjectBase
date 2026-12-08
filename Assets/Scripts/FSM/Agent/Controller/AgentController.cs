@@ -96,9 +96,12 @@ public abstract class AgentController : MonoBehaviour, IAgentAnimationListener ,
             return;
         }
 
+        if (_currentState is AttackState endingAttack)
+            endingAttack.OnAttackAnimationEnd();
+
         // 일반 모션의 종료 신호는 현재 State에 등록된 전이 규칙에서 소비한다.
         OnAnimationEnded?.Invoke();
     }
-    public virtual void OnDeathFinished() { }
+    public virtual void OnDeathFinished() => Destroy(gameObject);
 }
 }
