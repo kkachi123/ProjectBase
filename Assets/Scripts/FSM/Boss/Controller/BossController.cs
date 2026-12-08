@@ -52,23 +52,6 @@ namespace ProjectRE
                 attack.FixedExecute(Time.fixedDeltaTime);
         }
 
-        public override void OnAnimationEvent(AnimEventType type, int intParameter = 0)
-        {
-            if (type == AnimEventType.End)
-            {
-                if (!Health.IsDead.Value && _currentState is BossAttackState attack)
-                    attack.OnAnimationEnd();
-                else if (_currentState is DeathState || (_currentState is HitState && !Health.IsDead.Value))
-                    base.OnAnimationEvent(type, intParameter);
-                return;
-            }
-
-            if (type == AnimEventType.OnFrame && !Health.IsDead.Value && _currentState is BossAttackState)
-                base.OnAnimationEvent(type, intParameter);
-        }
-
-        public override void OnDeathFinished() => Destroy(gameObject);
-
         private void OnDisable()
         {
             if (_combat == null)

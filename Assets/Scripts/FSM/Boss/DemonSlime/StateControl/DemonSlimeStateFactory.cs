@@ -29,7 +29,8 @@ namespace ProjectRE
         {
             states.Add(typeof(DemonSlimeIdleState), new DemonSlimeIdleState());
             states.Add(typeof(DemonSlimeApproachState), new DemonSlimeApproachState(data));
-            states.Add(typeof(AttackState), new BossAttackState(data.BossAnimator, data.Attack, () => data.Encounter.HasLivingPlayer));
+            states.Add(typeof(AttackState), new BossAttackState(data.BossAnimator, data.Attack,
+                () => !data.Health.IsDead.Value && data.Encounter.HasLivingPlayer));
         }
 
         /// <summary>사망을 우선 평가하고 공격 완료 후 전투 구역을 다시 확인한다.</summary>

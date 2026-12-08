@@ -44,10 +44,12 @@ classDiagram
 
 | 책임 | 구현 |
 | --- | --- |
-| 공통 실행 | `AgentController`가 현재 State를 실행하고 교체한다. `AgentStateBase`는 등록 순서대로 전이를 평가하며 진입·종료 때 이벤트형 전이를 구독·해제한다. |
+| 공통 실행 | `AgentController`가 현재 State를 실행하고 교체하며, 공격 프레임·공격 모션 완료·사망 모션 완료를 전달한다. `AgentStateBase`는 등록 순서대로 전이를 평가하며 진입·종료 때 이벤트형 전이를 구독·해제한다. |
 | Player | `PlayerSetup`이 입력·이동·공격을 초기화해 `PlayerStateFactory`에 전달한다. `PlayerController`는 첫 지상 상태 진입 후 스폰 준비를 공개하고 사망 모션 종료 후 Run 실패를 알린다. |
-| 일반 몬스터 | 지상·비행 Setup이 이동 부품과 Factory를 연결한다. 하나의 `MonsterController`가 Player 연결·State 실행·공격 종료 신호와 실행 SO 해제를 담당한다. `MonsterTargetHandler`와 `MonsterWaitState`는 공통 감지와 대기 규칙을 제공한다. |
+| 일반 몬스터 | 지상·비행 Setup이 이동 부품과 Factory를 연결한다. 하나의 `MonsterController`가 Player 연결·State 실행과 실행 SO 해제를 담당한다. `MonsterTargetHandler`와 `MonsterWaitState`는 공통 감지와 대기 규칙을 제공한다. |
 | 보스 | `BossController`가 Prefab의 `BossCombatSetup`에서 상태 목록·시작 상태·실행 의존성을 받는다. `DemonSlimeCombatSetup`이 이동·센서·공격 전략을 연결하고 전투 규칙은 `DemonSlimeStateFactory`가 구성한다. |
+
+`AgentController`는 `OnFrame`을 현재 공격 State의 `OnAttackFrame()`으로 전달한다. 공격 `End`에서는 `OnAttackAnimationEnd()`를 먼저 호출하고 `OnAnimationEnded`를 발행한다. 몬스터와 보스 공격 State는 완료를 Handler에 전달하고, Player는 이벤트 전이에서 접지 여부를 평가한다. 사망 상태의 `End`는 `OnDeathFinished()`를 호출해 기본적으로 오브젝트를 제거한다. Player는 여기서 Run 실패를 알린다.
 
 ### 일반 몬스터 행동
 

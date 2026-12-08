@@ -85,18 +85,5 @@ namespace ProjectRE
             _runtime.Target.BindPlayer(player.Health, player.GetComponent<Collider2D>());
         }
 
-        public override void OnAnimationEvent(AnimEventType type, int intParameter = 0)
-        {
-            // 공격 모션 종료는 전략에 전달한다. 피격·사망 종료는 AgentController에서 처리한다.
-            if (type == AnimEventType.End && _currentState is IMonsterAttackAnimationEnd attackState)
-            {
-                attackState.OnAnimationEnd();
-                return;
-            }
-
-            base.OnAnimationEvent(type, intParameter);
-        }
-
-        public override void OnDeathFinished() => Destroy(gameObject);
     }
 }
