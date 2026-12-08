@@ -98,7 +98,9 @@ stateDiagram-v2
     Hit --> Approach : 경직 모션 종료
 ```
 
-모든 생존 State에서 사망 전이를 먼저 평가한다. 비치명 피해에는 `AgentDamageFlash`의 색상 연출을 적용한다. 새 경직 조건은 별도로 정의하며 Hit·Death 종료 Cue는 대응하는 State에서 처리한다.
+모든 생존 State에서 사망 전이를 먼저 평가한다. 비치명 피해에는 `AgentDamageFlash`의 색상 연출을 적용한다. 현재 전투에서 Hit 진입은 별도 경직 조건이 정의될 때 연결한다. Hit·Death 클립의 `OnAnimationEnd()`는 `AgentController`의 공용 경로로 전달하며, 사망 모션 완료 시 보스를 제거한다.
+
+공격 클립의 `OnFrame`은 타격·검기 발사·도약을 실행하고, `End`는 활성 공격 전략에 모션 완료를 전달한다. Howling은 단발 타격 후에도 전조를 유지하다 Attack State 종료 시 정리한다. Jump는 물리 착지에서 피해와 후속 탄환을 실행하고 착지 모션이 끝나면 완료한다.
 
 ## 개선 효과와 검증 근거
 

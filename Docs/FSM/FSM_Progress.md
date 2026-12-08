@@ -14,7 +14,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 | 지상 Monster | 구현 완료/검증 필요 | Goblin·Skeleton의 순찰·추적·일반/배후 공격·상실 대기·복귀·피격·사망을 확인했다. 종별 공격 범위와 밸런스 확인이 남았다. |
 | Flying Monster | 구현 완료/검증 필요 | Flying Eye의 세 공격·후퇴 간격·넉백·투사체 수명을 확인했다. 공격별 범위와 추가 경계 조건 확인이 남았다. |
 | Boss 1종 | 완료 | 데몬 슬라임의 네 공격과 사망 처리를 확인했다. 통합 공격 클립이 끝나면 바로 다음 행동을 판단한다. 조건부 경직 규칙은 별도로 정의한다. [검증 기록](Refactoring_Log/FSM_Refactoring_Source_Log.md#451-데몬-슬라임-공격-클립-통합과-회복-상태-제거) |
-| 데몬 슬라임 전투 확장 | 완료 | `InGame`에서 BigAttack·Howling과 JumpAttack의 체력별 어깨 탄환과 풀 반환을 확인했다. Title 이후 보스방 연결은 별도 작업이다. [확장 결과](Work/Result/Demon_Slime_Combat_Expansion_Result.md) |
+| 데몬 슬라임 전투 확장 | 완료 | `InGame`에서 BigAttack·Howling과 JumpAttack의 체력별 어깨 탄환을 확인했다. 어깨 탄환은 착지 후속 전략으로 실행되며, 다음 행동을 판단하는 동안에도 연사가 이어진다. Title 이후 보스방 연결은 별도 작업이다. [확장 결과](Work/Result/Demon_Slime_Combat_Expansion_Result.md) |
 | 통합 마무리 | 완료 | 폴더 이동 전후 참조, Agent 간 회귀, 목표 구조와 확장 경로를 확인했다. 대상별 남은 검증은 각 단계에 기록했다. |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분하며, 필요한 검증이 남아 있으면 완료로 표시하지 않는다.

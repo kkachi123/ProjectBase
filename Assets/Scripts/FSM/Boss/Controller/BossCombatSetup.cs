@@ -9,8 +9,6 @@ namespace ProjectRE
     {
         /// <summary>최초 시작 시 State 목록·시작 타입·전투 의존성을 구성한다.</summary>
         internal abstract BossCombatRuntime Build(Health health, IAnimationEventSource animationEvents);
-        /// <summary>보스별 피격·사망 종료 Cue를 해당 State 타입으로 해석한다.</summary>
-        internal virtual Type ResolveEndCue(int cue) => null;
     }
 
     /// <summary>Controller가 시작·물리 갱신·정리에 재사용하는 개체별 전투 구성.</summary>

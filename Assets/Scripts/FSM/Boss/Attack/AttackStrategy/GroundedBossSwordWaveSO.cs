@@ -6,11 +6,7 @@ namespace ProjectRE
     [CreateAssetMenu(menuName = "Boss/Grounded/Sword Wave")]
     public sealed class GroundedBossSwordWaveSO : GroundedBossBoxAttackSO
     {
-        [SerializeField, Tooltip("내려찍기와 검기 발사를 실행하는 Animation Event의 정수 인자입니다.")]
-        private int _hitCue = 5;
-        [SerializeField, Tooltip("회복으로 넘어가는 Animation Event의 정수 인자입니다.")]
-        private int _completeCue = 6;
-        [SerializeField, Min(0f), Tooltip("준비 모션 시작부터 내려찍기 Cue까지의 재생 시간입니다.")]
+        [SerializeField, Min(0f), Tooltip("준비 모션 시작부터 내려찍기 타격까지의 재생 시간입니다.")]
         private float _warningDuration = 0.91f;
         [SerializeField] private ProjectileDataSO _projectile;
         [SerializeField, Min(0f)] private float _projectileDamage = 2f;
@@ -76,18 +72,11 @@ namespace ProjectRE
             return true;
         }
 
-        public override void OnFrame(int cue)
+        public override void OnAnimationEnd() => TryComplete();
+
+        public override void OnFrame(int parameter)
         {
-            if (IsComplete)
-                return;
-
-            if (cue == _completeCue)
-            {
-                TryComplete();
-                return;
-            }
-
-            if (cue != _hitCue || _hasStruck)
+            if (IsComplete || _hasStruck)
                 return;
 
             _hasStruck = true;

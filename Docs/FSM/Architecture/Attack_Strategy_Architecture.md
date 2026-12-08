@@ -66,6 +66,8 @@ classDiagram
 - **타격 수치와 시작 비용** — `AgentAttackSO`의 `AttackData`에 순서대로 `AttackHitData`를 보관한다. 한 항목에 피해량·오프셋·크기가 들어간다. 지상 콤보는 Animation Event 단계에 해당하는 항목을 읽고, 기존 단일 공격은 첫 항목을 읽는다. Player의 공격 시작 비용은 `PlayerAttackSO.UsedStamina`로 설정한다.
 - **공격 간격** — 일반 몬스터는 개체 내 장착 공격의 재사용 시각을 공유한다. 보스는 슬롯별로 시각을 관리하며, `BossAttackHandler`가 완료된 공격을 종료할 때 쿨타임을 시작한다.
 - **보스 공격 장착** — 보스 루트의 `BossAttackHandler`에 `BossAttackSO`와 Animator 타입을 설정한다. `BossCombatSetup`이 실행 복제본에 이동·타격 참조를 전달한다. 지상 Cleave·JumpAttack은 방향 정렬·정지·타격 표시를 공유하고, JumpAttack은 보스가 제공한 콜백으로 공중 모션을 전환한다.
+- **보스 후속 공격** — `GroundedBossJumpAttackSO`는 실제 착지 타격 직후 장착된 `BossBulletAttackSO`를 직접 호출한다. 탄환 전략은 보스 루트의 체력과 발사기를 조회하고, 체력 구간에 맞는 발사 수와 반복 횟수를 전달한다. `PooledBulletEmitter2D`가 탄환 배치와 연사를 실행한다. [투사체 ObjectPool](Projectile_Pooling_Architecture.md)
+- **보스 공격 이벤트** — 네 공격은 `OnFrame`으로 타격·검기 발사·도약을 실행하고, `End`에서 현재 전략을 완료한다. Howling은 한 번 타격하고 Attack State를 나갈 때 전조를 정리한다. Jump의 완료 이벤트는 착지 클립에 둔다.
 
 | 항목 | 변경 전 (`d1ff759e`) | 현재 구현 |
 | --- | --- | --- |
