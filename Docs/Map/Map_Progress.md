@@ -1,6 +1,13 @@
 # 맵 작업 진행 현황
 
-전체 상태를 요약한다. 세부 단계의 완료 여부와 검증 범위는 각 영역의 진행 현황을 기준으로 갱신한다. 작업 목표와 구조는 [맵 재설계 계획](Spelunky_Chunk_Map_Plan.md), 작업 이력은 [맵 제작·리팩토링 로그](Map_Refactoring_Log.md)를 참고한다.
+전체 상태를 요약한다. 세부 단계의 완료 여부와 검증 범위는 각 영역의 진행 현황을 기준으로 갱신한다. 현재 진행 중인 고정 맵은 [고정 맵 진행 현황](Fixed_Map/Fixed_Map_Progress.md), 랜덤 맵의 목표와 구조는 [맵 재설계 계획](Spelunky_Chunk_Map_Plan.md), 작업 이력은 [맵 제작·리팩토링 로그](Map_Refactoring_Log.md)를 참고한다.
+
+## Fixed Map — 고정 맵 Additive 구성
+
+손으로 배치한 맵 Scene을 Play 씬 위에 Additive로 로드하는 횡스크롤 탐험 구성을 진행한다. 아래 Map Assembly와 Chunk Generation은 코드·데이터를 유지한 채 보류하며, 이후 랜덤 맵은 맵 Scene 하나로 연결한다. 고정 맵 문서는 [Fixed_Map](Fixed_Map/) 폴더에서 진행 현황·Work·Result·Architecture·Guide·Log로 나눠 관리하며, 단계별 상태는 [고정 맵 진행 현황](Fixed_Map/Fixed_Map_Progress.md)을 기준으로 한다.
+
+- [x] **최소 경로:** Title → 시작 맵 → Goal → Title과 재시작·실패 복귀를 확인했다.
+- [ ] **맵 이동:** 문으로 맵 Scene을 교체하는 기능은 아직 구현하지 않았다.
 
 ## Map Assembly — 맵 조합
 

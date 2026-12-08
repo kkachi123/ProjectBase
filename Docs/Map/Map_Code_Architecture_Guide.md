@@ -25,9 +25,10 @@ Chunk 원본·카탈로그 → 맵 경로와 Chunk 선택 → Chunk 내부 선�
 | `MapPlan`, `MapRoomPlan`, `MapPlanValidator` | 맵과 방별 선택 결과를 저장하고 연결 조건을 검사한다. |
 | `MapGenerator`, `MapBuilder`, `MapBuildContext` | 계획과 씬 생성을 조율하고 선택된 방을 배치한다. |
 | `MapVisualBuilder` | 확정된 지형을 공통 그래픽 Tilemap에 표시한다. |
-| `RoomMapFactory`, `GeneratedMapInfo`, `MapManager` | 생성 결과를 Run에서 사용할 맵 정보로 연결하고 현재 맵을 관리한다. |
+| `RoomMapFactory`, `GeneratedMapInfo`, `MapManager` | 생성 결과를 맵 정보로 연결하고 현재 맵을 관리한다. `MapManager`는 현재 `Managers`와 Title 씬에 연결돼 있지 않다. |
 | `RoomMapGeneratorWindow` | 같은 생성 흐름으로 에디터 미리보기를 만든다. |
-| `AdventureRunManager`, `PlayerSpawnManager`, `GoalTrigger` | 생성된 맵의 Player 시작과 Run 종료를 연결한다. |
+
+현재 Run은 고정 맵 Scene을 사용한다. 연결 구조는 [고정 맵 Scene 로드 구조](Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md)를 따른다.
 
 ## Chunk 내부 조합에 사용하는 주요 클래스
 
