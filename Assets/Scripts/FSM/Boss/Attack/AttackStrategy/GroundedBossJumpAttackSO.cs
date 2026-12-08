@@ -27,8 +27,10 @@ namespace ProjectRE
         private bool _leftGround;
         private bool _wallBlocked;
 
+        /// <summary>도약과 착지 판정에 필요한 전투 참조를 보관한다.</summary>
         private protected override void InitializeGrounded(GroundedBossAttackContext context) => _context = context;
 
+        /// <summary>공격 시작 시 지형 필터를 만들고 점프 상태를 초기화한다.</summary>
         protected override void OnPrepare()
         {
             _terrainFilter = new ContactFilter2D { useLayerMask = true, layerMask = _terrainLayers };
@@ -39,19 +41,20 @@ namespace ProjectRE
             _wallBlocked = false;
         }
 
+        /// <summary>실제 착지 후 착지 모션의 종료 이벤트에서 공격을 완료한다.</summary>
         public override void OnAnimationEnd()
         {
             if (_landed)
-                Finish(false);
+                TryComplete();
         }
 
+        /// <summary>도약 이벤트에서 Player의 X를 목표로 고정하고 점프한다.</summary>
         public override void OnFrame(int parameter)
         {
             if (_launched || IsComplete)
                 return;
 
             Rigidbody2D body = _context.Body.attachedRigidbody;
-            // 준비 모션의 도약 이벤트 시점에 Player 위치로 목표를 고정한다.
             _goalX = _context.Encounter.ClampX(_context.Encounter.PlayerPosition.x);
             float deltaX = _goalX - body.position.x;
             _direction = Mathf.Sign(deltaX == 0f ? _context.Owner.localScale.x : deltaX);
@@ -61,16 +64,16 @@ namespace ProjectRE
             _context.SetJumpAirborne?.Invoke(true);
         }
 
+        /// <summary>착지 전에 목표 X에 도달하도록 예상 체공 시간에서 물리 스텝 한 번을 뺀다.</summary>
         private float GetTravelTime(Rigidbody2D body)
         {
             float gravity = -Physics2D.gravity.y * body.gravityScale;
             float launchSpeed = _jumpImpulse / body.mass;
             float flightTime = gravity > 0f ? 2f * launchSpeed / gravity : _landingTimeout;
-            // 출발 높이로 돌아오는 물리 스텝 전에 수평 이동을 마친다.
             return Mathf.Max(Time.fixedDeltaTime, flightTime - Time.fixedDeltaTime);
         }
 
-        /// <summary>실제 접지 이탈과 하강 후 착지를 기준으로 타격.</summary>
+        /// <summary>도약 후 수평 이동과 착지를 처리하고, 시간 초과 시 타격 없이 완료한다.</summary>
         public override void FixedExecute(float deltaTime)
         {
             if (!_launched || _landed || IsComplete)
@@ -89,19 +92,22 @@ namespace ProjectRE
 
             if (_elapsed >= _landingTimeout)
             {
-                Finish(false);
+                Motor.StopHorizontal();
+                TryComplete();
                 return;
             }
 
             MoveTowardsGoal(deltaTime);
         }
 
+        /// <summary>공격 종료 또는 중단 시 공통 정리를 실행하고 공중 모션을 해제한다.</summary>
         public override void End()
         {
             base.End();
             _context.SetJumpAirborne?.Invoke(false);
         }
 
+        /// <summary>몸통의 지형 접촉 중 위쪽을 향하는 접촉면을 바닥으로 판정한다.</summary>
         private bool HasFloorContact()
         {
             int count = _context.Body.GetContacts(_terrainFilter, _terrainContacts);
@@ -112,6 +118,7 @@ namespace ProjectRE
             return false;
         }
 
+        /// <summary>목표 X를 넘지 않도록 이동하고 벽이 감지되면 수평 이동을 멈춘다.</summary>
         private void MoveTowardsGoal(float deltaTime)
         {
             Vector2 forward = Vector2.right * _direction;
@@ -125,7 +132,7 @@ namespace ProjectRE
             Motor.Move(forward, speed);
         }
 
-        /// <summary>몸통 경로에서 진행 방향에 맞서는 벽면 확인.</summary>
+        /// <summary>이번 물리 스텝의 몸통 이동을 검사해 진행 방향을 막는 벽을 찾는다.</summary>
         private bool HasWallAhead(Vector2 forward, float distance)
         {
             int count = _context.Body.Cast(forward, _terrainFilter, _terrainHits, distance);

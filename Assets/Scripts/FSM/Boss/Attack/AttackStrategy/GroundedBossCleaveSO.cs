@@ -19,6 +19,6 @@ namespace ProjectRE
             }
         }
 
-        public override void OnAnimationEnd() => Finish(false);
+        public override void OnAnimationEnd() => TryComplete();
     }
 }
