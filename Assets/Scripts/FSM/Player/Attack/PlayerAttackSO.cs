@@ -12,8 +12,7 @@ namespace ProjectRE
         AttackBoxOffsetMode IAttackBoxSource.BoxOffsetMode => AttackBoxOffsetMode.MirrorHorizontal;
 
         /// <summary>복제본에 실행 의존성 주입. 사용하는 참조만 구현별 보관.</summary>
-        public abstract void Initialize(GroundedMotor2D motor, IAgentCombatInput combatInput,
-            IComboAnimation animator, AgentMeleeHitHandler2D hitHandler);
+        public abstract void Initialize(PlayerAttackContext context);
         public abstract void Begin();
         public abstract void OnAttackFrame(int attackStep);
         public abstract void End();

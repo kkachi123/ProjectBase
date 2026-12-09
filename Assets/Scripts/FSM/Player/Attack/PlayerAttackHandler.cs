@@ -48,10 +48,11 @@ namespace ProjectRE
             _stamina = stamina;
             _animator = animator;
 
+            var context = new PlayerAttackContext(motor, combatInput, animator, hitHandler);
             foreach (AttackDefinition definition in _attackDefinitions)
             {
                 PlayerAttackSO strategy = CreateRuntimeAttack(definition.Attack);
-                strategy.Initialize(motor, combatInput, animator, hitHandler);
+                strategy.Initialize(context);
                 _strategies.Add(definition.Role, (strategy, definition.AnimatorAttackType));
             }
         }

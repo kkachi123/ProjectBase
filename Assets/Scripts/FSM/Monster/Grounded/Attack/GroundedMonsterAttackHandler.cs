@@ -33,10 +33,11 @@ namespace ProjectRE
             GroundedMonsterTargetHandler target, GroundedMonsterAnimator animator, AgentMeleeHitHandler2D hitHandler, float arrivalDistance)
         {
             _target = target;
+            var context = new GroundedMonsterAttackContext(motor, movement, target, animator, hitHandler, arrivalDistance);
             foreach (AttackDefinition definition in _attackDefinitions)
             {
                 var strategy = RegisterAttack(definition.Attack, definition.AnimatorAttackType, _cooldown);
-                strategy.Initialize(motor, movement, target, animator, hitHandler, arrivalDistance, definition.AnimatorAttackType);
+                strategy.Initialize(context, definition.AnimatorAttackType);
             }
         }
 

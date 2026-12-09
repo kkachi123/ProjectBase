@@ -12,14 +12,12 @@ namespace ProjectRE
         private AgentMeleeHitHandler2D _hitHandler;
         private int _animatorAttackType;
 
-        public override void Initialize(GroundedMotor2D motor, GroundedMovementHandler2D movement,
-            GroundedMonsterTargetHandler target, GroundedMonsterAnimator animator, AgentMeleeHitHandler2D hitHandler,
-            float arrivalDistance, int animatorAttackType)
+        public override void Initialize(GroundedMonsterAttackContext context, int animatorAttackType)
         {
-            _motor = motor;
-            Target = target;
-            Animator = animator;
-            _hitHandler = hitHandler;
+            _motor = context.Motor;
+            Target = context.Target;
+            Animator = context.Animator;
+            _hitHandler = context.HitHandler;
             _animatorAttackType = animatorAttackType;
         }
 

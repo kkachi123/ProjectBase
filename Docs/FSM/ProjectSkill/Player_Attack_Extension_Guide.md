@@ -54,7 +54,7 @@ Animator·Clip은 `Assets/Prefabs/Agent/Player/Animations/`의 `Hero_Anim.contro
 | AgentMeleeHitHandler2D | 전달받은 `AttackHitData`로 수평 사각형 피해·넉백 적용, 공용 범위 계산·Gizmo 표시 |
 | Animator | 모션 선택, 콤보 입력 수락·순서 및 종료 모션 분기 |
 
-전략은 `AgentAttackSO` 기반의 `PlayerAttackSO`를 상속한다. 실행 계약은 `Initialize(...)`, `Begin()`, `OnAttackFrame(int attackStep)`, `End()`다. 공통 `Hits` 배열에서 단계별 타격을 읽고, Handler는 `UsedStamina`를 시작 비용으로 읽는다. 각 장착 원본을 Handler.Initialize에서 한 번 Instantiate하고 참조를 주입한다. SO Unity 생명주기 콜백에서 구독·공격을 시작하지 않는다.
+전략은 `AgentAttackSO` 기반의 `PlayerAttackSO`를 상속한다. 실행 계약은 `Initialize(PlayerAttackContext)`, `Begin()`, `OnAttackFrame(int attackStep)`, `End()`다. 공통 `Hits` 배열에서 단계별 타격을 읽고, Handler는 `UsedStamina`를 시작 비용으로 읽는다. 각 장착 원본을 Handler.Initialize에서 한 번 Instantiate하고, 한 번 만든 `PlayerAttackContext`(Motor·공격 입력·콤보 Animator·타격 Handler)를 모든 복제본에 전달한다. 각 전략은 사용하는 참조만 꺼내 보관한다. SO Unity 생명주기 콜백에서 구독·공격을 시작하지 않는다.
 
 ```text
 PlayerInput.OnAttackRequested

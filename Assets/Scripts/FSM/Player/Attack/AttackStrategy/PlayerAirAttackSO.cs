@@ -8,8 +8,7 @@ namespace ProjectRE
     {
         private AgentMeleeHitHandler2D _hitHandler;
 
-        public override void Initialize(GroundedMotor2D motor, IAgentCombatInput combatInput,
-            IComboAnimation animator, AgentMeleeHitHandler2D hitHandler) => _hitHandler = hitHandler;
+        public override void Initialize(PlayerAttackContext context) => _hitHandler = context.HitHandler;
 
         public override void Begin() { }
 

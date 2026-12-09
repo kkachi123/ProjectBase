@@ -79,9 +79,11 @@ FSM과 보스 탄환 코드를 작업 지침의 코드 구조 원칙에 맞춘�
     - Dash·Jump: 요청을 1회 소비한다.
   - `GroundedBossBoxAttackSO`에 `TryApplyHitOnce`를 추가해 Cleave·Howling·SwordWave의 `_hitApplied` 중복을 없앤다. Howling의 넉백 배율과 수평 밀기는 인자로 넘긴다.
   - 검증: 스태미나 0에서 공격 요청 후 추가 입력 없이 0.34초 뒤 회복 시점에 공격이 시작됐다. 공중에서 받은 점프·Dash 요청은 착지·횟수 복구 뒤 전이를 일으키지 않았고, 새 요청은 전이를 허용했다. 데몬 슬라임 Cleave·BigAttack(SwordWave)·Howling은 타격 프레임을 세 번 호출해도 피해가 한 번만 들어갔다. Console 오류는 0건이었다.
-- [ ] **6. 공격 초기화 context 통일**
+- [x] **6. 공격 초기화 context 통일**
   - `PlayerAttackSO.Initialize(PlayerAttackContext)`와 `GroundedMonsterAttackSO.Initialize(GroundedMonsterAttackContext)`로 바꾼다. 각 전략은 필요한 참조만 꺼내 쓴다.
   - Handler는 context를 한 번 만들어 모든 복제본에 전달한다.
+  - 지상 몬스터의 `animatorAttackType`은 장착 항목마다 달라 context에 넣지 않고 `Initialize`의 두 번째 인자로 유지했다.
+  - 검증: Player 콤보·공중 공격과 Skeleton 일반·배후 공격 복제본이 같은 개체의 Motor·입력·Animator·타격 Handler를 받았고 모션값은 1·2, 도착 범위는 0.15였다. 지상 콤보는 세 단계 피해(1·1·3)를 줬고 공중 공격은 범위 안에서 1 피해를 줬다. Skeleton은 일반·배후 공격으로 약 1.6초 간격 2 피해를 줬다. Console 오류는 0건이었다.
   - [Player 공격 확장](../ProjectSkill/Player_Attack_Extension_Guide.md)과 [지상 Monster 제작](../ProjectSkill/FSM_Grounded_Monster_Creation_Guide.md) Guide의 예시를 갱신한다.
 - [ ] **7. 표기 정리**
   - 수정한 파일만 대상으로 한다.

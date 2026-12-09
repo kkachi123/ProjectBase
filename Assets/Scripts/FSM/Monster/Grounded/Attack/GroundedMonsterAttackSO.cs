@@ -17,10 +17,8 @@ namespace ProjectRE
 
         AttackBoxOffsetMode IAttackBoxSource.BoxOffsetMode => AttackBoxOffsetMode.MirrorHorizontal;
 
-        /// <summary>복제본에 실행 참조·모션 진입값 주입.</summary>
-        public abstract void Initialize(GroundedMotor2D motor, GroundedMovementHandler2D movement,
-            GroundedMonsterTargetHandler target, GroundedMonsterAnimator animator, AgentMeleeHitHandler2D hitHandler,
-            float arrivalDistance, int animatorAttackType);
+        /// <summary>복제본에 공용 실행 참조와 이 공격 정의의 모션 진입값 주입.</summary>
+        public abstract void Initialize(GroundedMonsterAttackContext context, int animatorAttackType);
         public abstract void Begin();
         public abstract override void OnAnimationEnd();
     }
