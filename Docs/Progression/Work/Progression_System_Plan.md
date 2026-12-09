@@ -95,7 +95,11 @@
   - `CheckpointIndicator`는 `World.Changed`를 구독해 다른 체크포인트가 켜지면 원래 색으로 돌아간다. `MapCheckpoint.prefab` 루트에 추가했고 Scene은 바꾸지 않았다.
   - 4단계 전까지는 월드 상태가 Title 복귀 후에도 남아, 같은 Play 안의 두 번째 Run이 이전 체크포인트로 리스폰한다.
   - 검증: 체크포인트 없이 사망하면 `Map_Start`에서 리스폰했다. `Map_Second` 체크포인트에 닿으면 체력 7→10, 체크포인트 등록, 저장 파일 갱신, 표시 색 전환이 일어났다. 사망 후 같은 체크포인트 위치(오차 0)에서 리스폰했고, 다시 로드된 맵에서도 활성 색이었다. 컴파일·Console 오류 0건, 검증 후 저장 파일은 삭제했다.
-- [ ] 4. 새 게임·이어하기: `GameStartService`, Title 버튼·확인창, 체크포인트 기준 Run 시작을 연결한다. 결과: 이어하기가 저장된 체크포인트에서 시작한다.
+- [x] 4. 새 게임·이어하기: `GameStartService`, Title 버튼·확인창, 체크포인트 기준 Run 시작을 연결한다. 결과: 이어하기가 저장된 체크포인트에서 시작한다.
+  - `GameStartService`는 `Managers.GameStart`로 공개한다. 확인창은 재사용 가능한 `ConfirmPopup`(확인 시 받은 동작 실행)으로 만들었다. Run 시작과 리스폰은 `AdventureRunManager.ResolveStartPoint`로 같은 위치 규칙을 쓴다.
+  - Title: 이어하기(Resume 이미지)를 `Buttons` 맨 위에 두고 저장이 없으면 숨긴다. 기존 버튼이 Sprite Swap이라 비활성 모양이 없기 때문이다. 4개 버튼이 화면에 들어오도록 간격 20, `Buttons` y 60으로 바꿨다. 확인창 `NewGameConfirm`은 반투명 배경·기본 패널·NotoSansKR 문구·Accept/Deny 버튼이다. 새 게임 버튼은 기존 `OnClickStartButton` 연결을 유지한다.
+  - 새 게임은 저장을 빈 상태로 덮어쓰므로 시작 직후부터 이어하기가 보인다. 3단계의 이전 Run 체크포인트 리스폰 문제도 새 게임 초기화로 해결됐다.
+  - 검증: 저장이 없으면 이어하기가 숨겨지고 새 게임이 확인창 없이 `Map_Start`에서 시작했다. 체크포인트·Dash 기록 후 이어하기는 `Map_Second` 체크포인트 위치(오차 0)에서 Dash 해금 상태로 시작했다. 저장이 있을 때 새 게임은 확인창을 띄우고, Deny는 창만 닫고 Accept는 상태와 저장을 비운 채 `Map_Start`에서 시작했으며 이후 사망도 `Map_Start`로 리스폰했다. 버전 0 저장이면 이어하기가 숨겨졌다. 버튼은 Canvas 안(y -502..110)에 들어오고 로고(아래 끝 132)와 겹치지 않는다. 컴파일·Console 오류 0건, 검증 후 저장 파일은 삭제했다.
 - [ ] 5. Dash 해금: 능력 관련 클래스와 Dash 에셋·획득 지점을 만든다. 결과: 획득 전 Dash 입력은 무시되고 획득 후 동작한다.
 - [ ] 6. 문서: `Work/Result/`에 결과를 정리하고 `Architecture/`에 월드 상태·저장·능력 해금 구조 문서를 추가한 뒤 이 계획을 삭제한다. 진행 현황·마일스톤·고정 맵·FSM 문서를 갱신한다.
 

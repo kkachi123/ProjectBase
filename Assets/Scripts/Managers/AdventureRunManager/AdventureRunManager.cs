@@ -51,7 +51,7 @@ public class AdventureRunManager : MonoBehaviour
         _startEntryId = entryId;
     }
 
-    // 시작 맵 Scene 로드·Player 생성 후 최초 상태 진입을 확인하고 플레이 시작.
+    // 체크포인트(없으면 시작 맵) Scene 로드·Player 생성 후 최초 상태 진입을 확인하고 플레이 시작.
     public IEnumerator StartRun()
     {
         if (State == RunState.Starting || State == RunState.Playing) yield break;
@@ -62,7 +62,8 @@ public class AdventureRunManager : MonoBehaviour
         PrepareLighting();
         _playScene = SceneManager.GetActiveScene();
 
-        yield return _mapEntry.Enter(_startMapScene, _startEntryId);
+        (string sceneName, string entryId) = ResolveStartPoint();
+        yield return _mapEntry.Enter(sceneName, entryId);
         yield return _playerSpawner.Spawn(_mapEntry.EntryPosition, _playScene);
 
         _notifyDialogue.RegisterDialogue(Managers.Instance.UI.InGameUI.Dialogue);
@@ -106,16 +107,21 @@ public class AdventureRunManager : MonoBehaviour
         FinishRun(RunState.Failed, Managers.Instance.Game.TriggerGameOver, _notifyDialogue.PlayGameOver);
     }
 
-    // 월드 상태의 체크포인트에서 다시 시작한다. 체크포인트가 없으면 시작 맵 입장 위치를 쓴다.
     private IEnumerator RespawnRoutine()
     {
         IsTraveling = true;
-        WorldState world = Managers.Instance.World;
-        bool hasCheckpoint = !string.IsNullOrEmpty(world.CheckpointScene);
-        string sceneName = hasCheckpoint ? world.CheckpointScene : _startMapScene;
-        string entryId = hasCheckpoint ? world.CheckpointEntryId : _startEntryId;
+        (string sceneName, string entryId) = ResolveStartPoint();
         yield return _respawnFlow.Respawn(sceneName, entryId, _playScene);
         IsTraveling = false;
+    }
+
+    // Run 시작·리스폰 위치. 월드 상태의 체크포인트, 없으면 시작 맵 입장 위치를 쓴다.
+    private (string SceneName, string EntryId) ResolveStartPoint()
+    {
+        WorldState world = Managers.Instance.World;
+        return string.IsNullOrEmpty(world.CheckpointScene)
+            ? (_startMapScene, _startEntryId)
+            : (world.CheckpointScene, world.CheckpointEntryId);
     }
 
     private void FinishRun(RunState resultState, Action beforeMessage, Func<Action, bool> playMessage)

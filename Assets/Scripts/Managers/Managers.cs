@@ -27,6 +27,7 @@ public class Managers : MonoBehaviour
     public TestPlayerManager Player { get; private set; }
     public WorldState World { get; private set; }
     public SaveService Save { get; private set; }
+    public GameStartService GameStart { get; private set; }
 
     private const string SaveFileName = "save.json";
 
@@ -39,6 +40,7 @@ public class Managers : MonoBehaviour
         Player = new TestPlayerManager();
         World = new WorldState();
         Save = new SaveService(World, new JsonFileSaveStorage(Path.Combine(Application.persistentDataPath, SaveFileName)));
+        GameStart = new GameStartService(World, Save, _sceneFlow);
     }
 }
 }
