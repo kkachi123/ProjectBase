@@ -1,6 +1,5 @@
 namespace ProjectRE
 {
-    using System.Collections.Generic;
     using UnityEngine;
 
     /// <summary>비행 공격 실행 참조와 돌진 경로 검사.</summary>
@@ -14,8 +13,9 @@ namespace ProjectRE
         public readonly FlyingMonsterAnimator Animator;
         public readonly LayerMask TargetMask;
         public Collider2D Target { get; set; }
-        private readonly ContactFilter2D _wallFilter;
-        private readonly List<RaycastHit2D> _wallHits = new();
+        private const float WallFacingDot = -0.01f;
+
+        private readonly BodyTerrainProbe2D _terrain;
         private Collider2D _ignoredTarget;
         private bool _previousIgnore;
 
@@ -29,24 +29,11 @@ namespace ProjectRE
             Movement = movement;
             Animator = animator;
             TargetMask = targetMask;
-            _wallFilter = new ContactFilter2D();
-            _wallFilter.SetLayerMask(obstacleMask);
-            _wallFilter.useTriggers = false;
+            _terrain = new BodyTerrainProbe2D(Collider, obstacleMask, WallFacingDot);
         }
 
         // 몸통 이동 경로의 첫 벽까지 거리.
-        public float WallDistance(Vector2 direction, float distance)
-        {
-            int count = Collider.Cast(direction, _wallFilter, _wallHits, distance);
-            float result = distance;
-            for (int i = 0; i < count; i++)
-            {
-                RaycastHit2D hit = _wallHits[i];
-                if (Vector2.Dot(hit.normal, direction) < -0.01f)
-                    result = Mathf.Min(result, hit.distance);
-            }
-            return result;
-        }
+        public float WallDistance(Vector2 direction, float distance) => _terrain.WallDistance(direction, distance);
 
         // 돌진 피해 범위의 첫 유효 대상.
         public RaycastHit2D FindTarget(Vector2 direction, float distance, float radius)

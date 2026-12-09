@@ -49,7 +49,7 @@ FSM과 보스 탄환 코드를 작업 지침의 코드 구조 원칙에 맞춘�
     - `FormerlySerializedAs`
   - 결과: 연사 중 보스가 죽으면 남은 탄이 발사되지 않는다.
   - 검증: 고정 맵 Run에서 체력 100%는 2발, 40%는 5발을 준비했다. 100%는 2발을 모두 발사했고, 준비 중 보스·Player가 사망하면 준비탄이 풀로 돌아가고 발사되지 않았다. Console 오류는 0건이었다. 벽 근처 배치는 계산식 변경이 없어 따로 확인하지 않았다.
-- [ ] **3. 지형 검사 통합과 점프 공격 정리**
+- [x] **3. 지형 검사 통합과 점프 공격 정리**
   - `BodyTerrainProbe2D`를 추가한다. 몸통 Collider, 지형 `ContactFilter2D`, 버퍼를 보관하며 바닥 접촉 여부와 벽까지 거리를 반환한다.
   - 점프 공격은 다음과 같이 바꾼다.
     - 바닥 접촉과 벽 감지를 Probe에 맡긴다.
@@ -58,6 +58,8 @@ FSM과 보스 탄환 코드를 작업 지침의 코드 구조 원칙에 맞춘�
     - `SetJumpAirborne?.`와 중력 0 분기를 제거한다.
   - `FlyingMonsterAttackContext.WallDistance`도 Probe를 사용한다.
   - `WallDetector`는 측면 법선 조건과 접촉 판정이 달라 현재 구현을 유지한다.
+  - 벽 판정 법선 기준은 사용처마다 다르다. 점프 공격은 -0.5, Flying Eye는 -0.01이며 Probe 생성자로 받는다.
+  - 검증: 고정 맵 Run에서 점프 공격의 목표 고정, 임시 벽 앞 정지, 착지 1회 피해, 시간 초과 시 피해 없는 종료를 확인했다. Flying Eye는 Player 바로 뒤에 임시 벽을 두고 확인했다. 돌진은 Player를 지나 벽 면(접촉 오차 0.01)에서 멈췄고, 벽에 붙은 상태의 후퇴는 벽 쪽으로 이동하지 않고 바로 끝났다. Console 오류는 0건이었다.
 - [ ] **4. 방어 코드 제거와 입력 등록 이동**
   - 제거 대상:
     - `AgentController`: `Health?.`, `_animationEventProxy?.`, 대입 직후의 `_currentState?.Enter()`, `OnDestroy`의 try/finally
