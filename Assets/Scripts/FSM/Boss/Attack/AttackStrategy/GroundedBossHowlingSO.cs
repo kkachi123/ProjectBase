@@ -11,22 +11,9 @@ namespace ProjectRE
         [SerializeField, Min(0f), Tooltip("포효가 적중했을 때 피격 대상의 기본 넉백에 곱하는 값입니다.")]
         private float _knockbackMultiplier = 1f;
 
-        private bool _hitApplied;
+        protected override void OnPrepare() => ShowHitWarning(_warningDuration);
 
-        protected override void OnPrepare()
-        {
-            _hitApplied = false;
-            ShowHitWarning(_warningDuration);
-        }
-
-        public override void OnFrame(int parameter)
-        {
-            if (_hitApplied || IsComplete)
-                return;
-
-            _hitApplied = true;
-            HitHandler.PerformAttack(FirstHit, _knockbackMultiplier, pushHorizontally: true);
-        }
+        public override void OnFrame(int parameter) => TryApplyHitOnce(_knockbackMultiplier, pushHorizontally: true);
 
         public override void OnAnimationEnd() => TryComplete();
     }

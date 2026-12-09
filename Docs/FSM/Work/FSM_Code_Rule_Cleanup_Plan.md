@@ -73,11 +73,12 @@ FSM과 보스 탄환 코드를 작업 지침의 코드 구조 원칙에 맞춘�
   - 결과: 대화 중 입력 차단과 리스폰 후 입력 교체가 그대로 동작한다.
   - Prefab 정리: `AgentDashHandler2D`·`WallDetector`가 Variant에만 있어 `RequireComponent`가 기본 Prefab에 같은 컴포넌트를 메모리상으로 추가했고, 초기화되지 않은 Dash 핸들러가 파괴 시 예외를 냈다. 두 컴포넌트와 Variant의 나머지 설정(Motor Data, 발 위치, Collider 크기·오프셋, 연속 충돌 감지)을 기본 `Player.prefab`에 적용하고 `ProjectRE_Player Variant`는 삭제했다. `Title`·`InGame`·`RoomTemplateMovementSample` Scene의 참조는 기본 Prefab으로 바꿨고 각 인스턴스의 Override는 유지했다.
   - 검증: 고정 맵 Run에서 이동·점프 공격·Dash·연속 공격·피격, 대화 중 입력 차단과 해제, 사망 리스폰 후 새 입력 등록과 차단·해제를 확인했다. 임시 생성한 Skeleton·Flying Eye·데몬 슬라임이 추적·공격했고 Play 종료까지 Console 오류는 0건이었다. 연속 공격의 콤보 단계 전환은 입력 간격 조절이 필요해 따로 확인하지 않았다.
-- [ ] **5. 중복 정리**
+- [x] **5. 중복 정리**
   - `InputRequestTransition`을 추가한다. 구독·해제·플래그 초기화는 기반 클래스가, 요청 후 시작 조건은 파생 클래스의 `CanStart()`가 판단한다.
     - Attack: 조건이 충족될 때까지 요청을 유지한다.
     - Dash·Jump: 요청을 1회 소비한다.
   - `GroundedBossBoxAttackSO`에 `TryApplyHitOnce`를 추가해 Cleave·Howling·SwordWave의 `_hitApplied` 중복을 없앤다. Howling의 넉백 배율과 수평 밀기는 인자로 넘긴다.
+  - 검증: 스태미나 0에서 공격 요청 후 추가 입력 없이 0.34초 뒤 회복 시점에 공격이 시작됐다. 공중에서 받은 점프·Dash 요청은 착지·횟수 복구 뒤 전이를 일으키지 않았고, 새 요청은 전이를 허용했다. 데몬 슬라임 Cleave·BigAttack(SwordWave)·Howling은 타격 프레임을 세 번 호출해도 피해가 한 번만 들어갔다. Console 오류는 0건이었다.
 - [ ] **6. 공격 초기화 context 통일**
   - `PlayerAttackSO.Initialize(PlayerAttackContext)`와 `GroundedMonsterAttackSO.Initialize(GroundedMonsterAttackContext)`로 바꾼다. 각 전략은 필요한 참조만 꺼내 쓴다.
   - Handler는 context를 한 번 만들어 모든 복제본에 전달한다.

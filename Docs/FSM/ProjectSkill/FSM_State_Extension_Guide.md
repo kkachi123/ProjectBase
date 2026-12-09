@@ -68,7 +68,7 @@ chase.AddTransition(new ConditionTransition(typeof(AttackState), data.Attack.Try
 ## 4. 구현 순서
 
 1. **구현 형태 선택**: 설정·실행 정책 차이는 기존 Handler·데이터 주입으로 해결 가능한지 먼저 확인한다. 진입·종료 규칙이 다르면 파생 State, 독립 수명이면 새 State를 만든다. 실제 필요가 없는 클래스·인터페이스는 추가하지 않는다.
-2. **입력·Rule 연결**: 기존 입력 계약을 재사용한다. 이벤트 수신은 `IEventTransitionRule`, 시간·Detector·Handler 완료 검사만 필요하면 `ITransitionRule`을 사용한다. Subscribe는 중복을 막고 Unsubscribe는 자신의 구독·예약 플래그를 정리한다. UniRx는 자신의 IDisposable만 해제한다. 시작 실패 시 요청 소비 정책은 기존 Rule과 요구사항을 확인한다.
+2. **입력·Rule 연결**: 기존 입력 계약을 재사용한다. 입력 요청으로 시작하는 전이는 `InputRequestTransition`을 상속해 이벤트 연결과 `CanStart()`만 구현한다. 그 밖의 이벤트 수신은 `IEventTransitionRule`, 시간·Detector·Handler 완료 검사만 필요하면 `ITransitionRule`을 사용한다. Subscribe는 중복을 막고 Unsubscribe는 자신의 구독·예약 플래그를 정리한다. UniRx는 자신의 IDisposable만 해제한다. 시작 실패 시 요청 소비 정책은 기존 Rule과 요구사항을 확인한다.
 3. **State 구현**: OnEnter에서 Handler 시작·초기 방향/속도·Animator 값을 설정하고, OnExecute에서 해당 행동만 실행한다. OnExit는 정상 종료와 중단 모두에서 Handler·속도·중력·Bool·Trigger·예약 값을 정리한다. 파생 override는 필요한 base 동작을 보존한다.
 4. **DI·Factory 연결**: 기존 대상 Controller에서 필요한 컴포넌트·Handler를 초기화한 뒤 대상 FactoryData에 전달한다. `AddCommonStates → AddAgentStates → ConfigureTransitions` 순서를 유지한다. State 추가·교체를 완료한 뒤 최종 객체에 Rule을 연결한다. 전용 Animator 접근자는 공통 Animator 참조를 사용하고 이중 참조를 만들지 않는다.
 5. **Animator·에셋 연결**: 아래 계약에 따라 parameter·AnimationDataSO·Clip·Event를 함께 맞추고 실제 Prefab 참조를 확인한다.
@@ -100,7 +100,7 @@ Override Clip의 Event는 자동 승계를 가정하지 말고 직접 확인한�
 
 - **Dash**는 `DashTransition`으로 시작하며, `DashState`가 Handler 실행 수명을 관리한다. 거리 도달이나 벽 감지로 Handler가 완료되면 `PlayerStateFactory`의 두 `ConditionTransition`이 접지 여부에 따라 Grounded 또는 Fall로 전환한다.
 - **Dash 의존성**: AgentDashHandler2D는 현재 PlayerMotorData·GroundDetector·WallDetector를 요구한다. Execute에서 사용하는 시간과 물리 갱신 위치를 확인하고 다른 Agent에 그대로 복사하지 않는다. PlayerDashState·MonsterDashState·IDashExecution은 현재 구현이 아니다.
-- **요청 소비**: DashTransition은 평가 시 요청을 소비하고, AttackTransition은 시작 실패 시 요청을 유지하다 Unsubscribe에서 정리한다. 두 Rule의 예약 정책이 같다고 가정하지 않는다.
+- **요청 소비**: `InputRequestTransition` 생성자 인자로 정한다. Dash·Jump는 평가 시 요청을 소비하고, Attack은 시작 조건이 충족될 때까지 요청을 유지하다 Unsubscribe에서 정리한다. 두 정책이 같다고 가정하지 않는다.
 - **Player 콤보**: 같은 Attack FSM State 안에서 Animator의 ComboTrigger로 세부 모션을 진행한다. 삭제된 Combo Handler 구조를 재도입하지 않는다.
 - **Monster 전략 준비**: 배후 접근은 GroundedMonsterAttackState 내부 단계이며 별도 HFSM이 아니다. 준비 중에는 공용 AttackState.OnEnter로 공격 Bool을 먼저 켜지 않는다. 이동은 전략 Execute, 전환은 Rule에서만 처리한다.
 

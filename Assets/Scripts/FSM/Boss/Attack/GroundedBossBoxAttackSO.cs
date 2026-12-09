@@ -10,6 +10,7 @@ namespace ProjectRE
         protected AgentMeleeHitHandler2D HitHandler { get; private set; }
         protected GroundedMotor2D Motor { get; private set; }
         private AttackRangeIndicator2D _rangeIndicator;
+        private bool _hitApplied;
 
         internal sealed override bool CanEquip(BossAttackContext context) => context is GroundedBossAttackContext;
 
@@ -28,12 +29,25 @@ namespace ProjectRE
         {
             Motor.Move(Vector2.right * direction, 0f);
             HitHandler.SetPreviewData(FirstHit);
+            _hitApplied = false;
             OnPrepare();
         }
 
         protected virtual void OnPrepare() { }
 
         protected void ApplyHit() => HitHandler.PerformAttack(FirstHit);
+
+        /// <summary>이번 공격에서 아직 타격하지 않았고 완료 전이면 사각형 타격을 한 번 적용한다.</summary>
+        /// <returns>이번 호출에서 타격을 적용했으면 true.</returns>
+        protected bool TryApplyHitOnce(float knockbackMultiplier = 1f, bool pushHorizontally = false)
+        {
+            if (_hitApplied || IsComplete)
+                return false;
+
+            _hitApplied = true;
+            HitHandler.PerformAttack(FirstHit, knockbackMultiplier, pushHorizontally);
+            return true;
+        }
 
         protected void ShowHitWarning(float duration)
         {
