@@ -10,6 +10,7 @@
 - [x] **맵 이동:** 문으로 맵 Scene을 교체해 두 맵을 왕복하는 것을 확인했다.
 - [x] **카메라:** 맵별 경계 안으로 카메라를 제한하고 패럴랙스 배경을 연결했다.
 - [x] **체크포인트·리스폰:** 사망 시 마지막 체크포인트 맵을 다시 로드해 새 Player로 시작한다.
+- [x] **에디터 실행 보조:** 맵 Scene을 연 상태에서 Play하면 그 맵에서 Run을 시작한다. 고정 맵 Additive 계획을 완료했다. [결과](Fixed_Map/Work/Result/Fixed_Map_Additive_Result.md)
 
 ## Map Assembly — 맵 조합
 

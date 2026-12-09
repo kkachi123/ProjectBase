@@ -139,3 +139,27 @@
 - 리스폰 후 Goal 도달 → Title 복귀, 재시작 시 체크포인트가 `Map_Start/Start`로 초기화됐다.
 - `_respawnOnDeath`를 Play 중 메모리에서 끄고 사망 → 기존 게임 오버(`Failed`, timeScale 0) → 대화 종료 후 Title 복귀를 확인하고 값을 되돌렸다.
 - 사망은 `Health.TakeDamage(999)`로 발생시켰다. 몬스터·함정 피격에 의한 사망과 아이템 재획득은 고정 맵에 해당 배치가 없어 확인하지 않았다. 새 Console 오류는 없었다.
+
+## 6. 에디터 실행 보조
+
+기준 커밋 `efe4e0d28`. 2026-12-09.
+
+### 결정
+
+- 맵 Scene만으로는 `Managers`·Play 씬이 없으므로, 맵 Scene에 임시 부트스트랩을 넣지 않고 Editor 스크립트가 Play 시작 Scene을 Title로 바꾼 뒤 정상 시작 흐름(`StartGame`)을 호출한다. 맵 확인이 실제 Run과 같은 초기화를 거친다.
+- 열린 맵의 판단은 Active Scene 루트의 `MapRoot` 유무로 한다. Build Settings에 없거나 입장 위치가 없으면 경고 후 열린 Scene을 그대로 Play한다.
+- 시작 맵 변경은 런타임 `AdventureRunManager.SetStartMap`으로 한다. Play 중 값이라 Title 씬 설정은 바뀌지 않는다.
+- 맵은 디스크에서 로드되므로 저장하지 않은 맵 Scene은 저장 여부를 묻고, 취소하면 Play를 취소한다.
+
+### 변경
+
+- 추가: `Assets/Scripts/Editor/FixedMap/FixedMapPlayModeStarter.cs`, 메뉴 `Tools > Fixed Map > Play From Open Map`(EditorPrefs, 기본 켜짐).
+- `AdventureRunManager`: `SetStartMap(sceneName, entryId)`.
+
+### 검증
+
+- `Map_Second`를 열고 `Checkpoint_Mid`를 선택한 뒤 Play → Title → Play 씬 + `Map_Second`, Player (1, 0.86) 체력 10, 입력·HUD·조명 연결, 카메라 (1, 2), 체크포인트 기록 `Map_Second/Checkpoint_Mid`.
+- 선택 없이 Play → `FromStart`(−8, 0.86)에서 시작. 진입 후 `Map_Start`로 문 이동 정상.
+- Play 종료 후 `playModeStartScene`이 해제되고 열린 Scene은 `Map_Second`로 유지됐다. 기능을 끄면 `Map_Second`만 로드되고 `Managers`가 없었다(기존 동작). Title을 열고 Play하면 자동 시작 없이 Title 상태였다.
+- 새 Console 오류는 없었다. 저장하지 않은 맵 Scene의 저장 확인 창은 대화 상자가 CLI 검증을 막으므로 확인하지 않았다.
+- 랜덤 맵은 프로젝트 범위 밖이므로 랜덤 맵 EditMode 테스트 98건(`Assets/Tests/EditMode/MapGeneration`)과 테스트에 내부 접근을 열던 `Assets/Scripts/Map/RoomTemplates/AssemblyInfo.cs`를 삭제했다. 삭제 후 컴파일 오류는 없었다.
