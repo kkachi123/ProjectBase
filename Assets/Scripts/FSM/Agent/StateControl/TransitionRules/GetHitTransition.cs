@@ -1,45 +1,45 @@
-﻿namespace ProjectRE
+namespace ProjectRE
 {
-using System;
-using UniRx;
-public class GetHitTransition : IEventTransitionRule
-{
-    public Type NextStateType => typeof(HitState);
-    private readonly IReadOnlyReactiveProperty<float> CurrentHealth;
-    private IDisposable _subscription;
-    private bool m_shouldTransition = false;
-
-    public GetHitTransition(IReadOnlyReactiveProperty<float> currentHealth)
+    using System;
+    using UniRx;
+    public class GetHitTransition : IEventTransitionRule
     {
-        CurrentHealth = currentHealth;
-    }
+        public Type NextStateType => typeof(HitState);
+        private readonly IReadOnlyReactiveProperty<float> _currentHealth;
+        private IDisposable _subscription;
+        private bool _shouldTransition;
 
-    public void Subscribe()
-    {
-        if (_subscription != null)
-            return;
+        public GetHitTransition(IReadOnlyReactiveProperty<float> currentHealth)
+        {
+            _currentHealth = currentHealth;
+        }
 
-        _subscription = CurrentHealth
-            .Pairwise()
-            .Where(pair => pair.Current < pair.Previous)
-            .Subscribe(_ => TriggerTransition());
-    }
+        public void Subscribe()
+        {
+            if (_subscription != null)
+                return;
 
-    public void Unsubscribe()
-    {
-        _subscription?.Dispose();
-        _subscription = null;
-        m_shouldTransition = false;
-    }
+            _subscription = _currentHealth
+                .Pairwise()
+                .Where(pair => pair.Current < pair.Previous)
+                .Subscribe(_ => TriggerTransition());
+        }
 
-    private void TriggerTransition()
-    {
-        m_shouldTransition = true;
-    }
+        public void Unsubscribe()
+        {
+            _subscription?.Dispose();
+            _subscription = null;
+            _shouldTransition = false;
+        }
 
-    public bool ShouldTransition(float deltatime)
-    {
-        return m_shouldTransition;
+        private void TriggerTransition()
+        {
+            _shouldTransition = true;
+        }
+
+        public bool ShouldTransition(float deltaTime)
+        {
+            return _shouldTransition;
+        }
     }
-}
 }

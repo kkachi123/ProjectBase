@@ -53,7 +53,7 @@ classDiagram
 | --- | --- |
 | `PlayerController` · `PlayerSetup` | Controller는 `Awake`에서 Setup을 호출한다. Setup은 무적 시간·스태미나·이동·입력·공격 부품을 초기화하고 Factory를 호출한다. Controller는 `Start`에서 첫 지상 상태에 진입한다. 접지 갱신과 사망 후 Run 실패 통지도 맡는다. |
 | `PlayerInput` · `PlayerStateFactory` | 입력이 이동값과 공격·점프·Dash 요청을 제공한다. Factory는 이를 접지·수직 속도·모션 종료 조건과 함께 전이에 연결한다. 공격 종료 순간의 접지 여부로 지상 또는 낙하 상태를 고른다. |
-| `GroundedMovementHandler2D` · `GroundedMotor2D` · `AgentDashHandler2D` | 공용 지상 이동과 실제 물리 이동을 분담한다. Dash의 이동과 종료 판정은 Dash Handler가 담당한다. |
+| `GroundedMovementHandler2D` · `GroundedMotor2D` · `PlayerDashHandler2D` | 공용 지상 이동과 실제 물리 이동을 분담한다. Dash의 이동과 종료 판정은 Dash Handler가 담당한다. |
 | `PlayerAttackState` · `PlayerAttackHandler` · `Stamina` | State는 공격을 시작하고 타격 프레임과 종료를 전달한다. Handler는 접지 상태로 지상 콤보와 공중 공격을 선택하고, 공격 진입 시 스태미나를 한 번 소비한다. `Stamina`는 잔량과 회복을 관리한다. |
 | `PlayerAttackSO` · `PlayerAnimator` | 공격 전략은 콤보 진행과 타격처럼 공격별 동작을 담당한다. Animator 어댑터는 이동·공격·콤보·Dash 파라미터를 전달한다. |
 

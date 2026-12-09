@@ -33,7 +33,7 @@
 
 ## 4. 능력 추가 검토
 
-현재 Player 전이는 `PlayerStateFactory.ConfigureTransitions`에서 구성하며, Dash는 `DashTransition`이 입력과 `AgentDashHandler2D`로 판단한다.
+현재 Player 전이는 `PlayerStateFactory.ConfigureTransitions`에서 구성하며, Dash는 `DashTransition`이 입력과 `PlayerDashHandler2D`로 판단한다.
 
 | 능력 | 탐험 용도 | 전투 용도 | 구현 방법과 규모 |
 | --- | --- | --- | --- |

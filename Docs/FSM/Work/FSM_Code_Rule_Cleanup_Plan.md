@@ -85,13 +85,15 @@ FSM과 보스 탄환 코드를 작업 지침의 코드 구조 원칙에 맞춘�
   - 지상 몬스터의 `animatorAttackType`은 장착 항목마다 달라 context에 넣지 않고 `Initialize`의 두 번째 인자로 유지했다.
   - 검증: Player 콤보·공중 공격과 Skeleton 일반·배후 공격 복제본이 같은 개체의 Motor·입력·Animator·타격 Handler를 받았고 모션값은 1·2, 도착 범위는 0.15였다. 지상 콤보는 세 단계 피해(1·1·3)를 줬고 공중 공격은 범위 안에서 1 피해를 줬다. Skeleton은 일반·배후 공격으로 약 1.6초 간격 2 피해를 줬다. Console 오류는 0건이었다.
   - [Player 공격 확장](../ProjectSkill/Player_Attack_Extension_Guide.md)과 [지상 Monster 제작](../ProjectSkill/FSM_Grounded_Monster_Creation_Guide.md) Guide의 예시를 갱신한다.
-- [ ] **7. 표기 정리**
+- [x] **7. 표기 정리**
   - 수정한 파일만 대상으로 한다.
     - 파일 상단: BOM과 namespace 들여쓰기를 현재 다수 방식으로 맞춘다.
     - 이름: `m_` 접두사와 `deltatime` 매개변수명을 통일한다.
     - 필드: State 의존성 필드를 `readonly`로 바꾼다.
   - `AgentStateBase`의 `_transitionRules`와 `OnTransition`은 외부에서 대입하지 못하게 바꾼다(전환 이벤트는 `event`로).
   - `AgentDashHandler2D`를 `PlayerDashHandler2D`로 이름을 바꾼다.
+  - 결과: 수정한 파일 14개의 BOM을 없애고 namespace 안 들여쓰기로 통일했다. `GetHitTransition`의 `m_`·대문자 private 필드와 `deltatime` 매개변수명을 정리했고, Death·Hit·Fall·Jump State의 의존성 필드를 `readonly`로 바꿨다. `AgentStateBase`의 규칙 목록은 private, 전환 콜백은 `event`가 됐다. Dash 핸들러는 `.meta`와 함께 이름을 바꿔 GUID를 유지했다.
+  - 검증: 컴파일 오류 0건, `Assets/Prefabs`의 Missing Script 0건이었다. 고정 맵 Run에서 이동·점프 공격·Dash·연속 공격·피격·대화 입력 차단·사망 리스폰과 몬스터·보스 State 전환이 이전과 같았고 Console 오류는 0건이었다.
 - [ ] **8. 결과 정리**
   - [공격 전략](../Architecture/Attack_Strategy_Architecture.md), [Agent FSM](../Architecture/Agent_FSM_Architecture.md), [투사체 Pool](../Architecture/Projectile_Pooling_Architecture.md) 구조 문서를 갱신한다.
   - `Work/Result/`에 결과 문서를 작성하고 이 계획서를 삭제한다.

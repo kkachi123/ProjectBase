@@ -7,9 +7,9 @@ namespace ProjectRE
     public class DashState : AgentStateBase
     {
         private readonly IDashAnimation _animator;
-        private readonly AgentDashHandler2D _dashHandler;
+        private readonly PlayerDashHandler2D _dashHandler;
 
-        public DashState(IDashAnimation animator, AgentDashHandler2D dashHandler)
+        public DashState(IDashAnimation animator, PlayerDashHandler2D dashHandler)
         {
             _animator = animator;
             _dashHandler = dashHandler;

@@ -7,7 +7,7 @@ namespace ProjectRE
     /// 이동 거리 도달·전방 벽 감지 결과 제공. 상태 전이는 Transition에서 처리.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
-    public class AgentDashHandler2D : MonoBehaviour
+    public class PlayerDashHandler2D : MonoBehaviour
     {
         private Rigidbody2D _rigidbody;
         private PlayerMotorData _motorData;
