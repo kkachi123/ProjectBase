@@ -38,20 +38,7 @@ public class SceneFlowManager : MonoBehaviour
         overlay.Loading.SetProgress(1f);
         Time.timeScale = 1f;
         if (nextState == SceneFlowState.InGame)
-        {
-            AdventureRunManager run = Managers.Instance.AdventureRun;
-            if (run != null)
-                yield return run.StartRun();
-
-            if (run == null || run.State != AdventureRunManager.RunState.Playing)
-            {
-                if (run == null)
-                    Debug.LogError("[SceneFlowManager] AdventureRunManager is missing.");
-                // Loading 재진입 없이 현재 전환에서 실패 복귀 완료.
-                yield return SceneManager.LoadSceneAsync(_titleScene);
-                nextState = SceneFlowState.Title;
-            }
-        }
+            yield return Managers.Instance.AdventureRun.StartRun();
         State = nextState;
         overlay.ShowLoading(false);
         overlay.FadeOut(_fadeTime);

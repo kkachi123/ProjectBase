@@ -12,7 +12,6 @@
         protected override AgentStatData StatData => _statData;
 
         public Stamina Stamina => _runtime?.Stamina;
-        public bool IsReady { get; private set; }
 
         private PlayerRuntime _runtime;
 
@@ -25,10 +24,9 @@
 
         protected override void Start()
         {
-            // 전환 콜백을 연결하고 첫 지상 상태에 진입한 뒤 스폰 준비 상태를 공개한다.
+            // 전환 콜백을 연결하고 첫 지상 상태에 진입한다.
             base.Start();
             ChangeState(_runtime.InitialState);
-            IsReady = _currentState is GroundedState;
         }
 
         protected override void FixedUpdate() => _runtime.Ground.UpdateGroundedStatus();
