@@ -13,7 +13,7 @@ namespace ProjectRE
         protected override AgentStatData StatData => _statData;
 
         private MonsterRuntime _runtime;
-        private MonsterPlayerConnection _playerConnection;
+        private AgentPlayerConnection _playerConnection;
 
         protected override void Awake()
         {
@@ -26,7 +26,7 @@ namespace ProjectRE
             _runtime = _setup.Build(Health, this);
             _states = _runtime.States;
             base.Start();
-            _playerConnection = new MonsterPlayerConnection(BindPlayer);
+            _playerConnection = new AgentPlayerConnection(BindPlayer);
             _playerConnection.Connect();
             ChangeState(Health.IsDead.Value ? typeof(DeathState) : _runtime.PatrolWaitState);
         }

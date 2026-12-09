@@ -11,6 +11,7 @@ namespace ProjectRE
         protected override AgentStatData StatData => _statData;
 
         private BossCombatRuntime _combat;
+        private AgentPlayerConnection _playerConnection;
         private AgentDamageFlash _damageFlash;
 
         protected override void Awake()
@@ -24,6 +25,7 @@ namespace ProjectRE
             // 최초 한 번 조립한 상태와 실행 SO를 재활성화 시에도 사용한다.
             _combat = _combatSetup.Build(Health, this);
             _states = _combat.States;
+            _playerConnection = new AgentPlayerConnection(_combat.Encounter.BindPlayer);
             base.Start();
             Activate();
         }
@@ -36,7 +38,7 @@ namespace ProjectRE
 
         private void Activate()
         {
-            _combat.Encounter.BindPlayer(ScenePlayerManager.Instance?.Player);
+            _playerConnection.Connect();
             if (_damageFlash != null)
                 _damageFlash.enabled = true;
 
@@ -57,6 +59,7 @@ namespace ProjectRE
             if (_combat == null)
                 return;
 
+            _playerConnection.Disconnect();
             _combat.Attack.CancelFollowUp();
             ExitCurrentState();
             _combat.MovementStop.Stop();
