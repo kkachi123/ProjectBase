@@ -28,13 +28,22 @@ public class CameraManager : MonoBehaviour
         follow.SetTarget(target);
     }
 
+    // 대상 위치를 경계 안에서 즉시 비춘다.
     public void ResetCameraPosition(Vector3 position)
     {
         Camera camera = GetOrCreateCamera();
         if (camera == null) return;
 
-        CameraFollow2D follow = GetOrCreateFollow(camera);
-        camera.transform.position = position + follow.Offset;
+        GetOrCreateFollow(camera).SnapTo(position);
+    }
+
+    // 현재 맵의 카메라 이동 영역을 지정한다.
+    public void SetBounds(Rect bounds)
+    {
+        Camera camera = GetOrCreateCamera();
+        if (camera == null) return;
+
+        GetOrCreateFollow(camera).SetBounds(bounds);
     }
 
     private Camera GetOrCreateCamera()

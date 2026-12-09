@@ -24,20 +24,21 @@ Title (Managers: DontDestroyOnLoad)
 ## 변경 범위
 
 - `Assets/Scenes/Build/Play.unity`: `EventSystem`·`UIRoot`·`Main Camera`로 구성한 Play 씬이며 Build Settings에 등록돼 있다. Title 씬 `SceneFlowManager._gameScene`을 `Play`로 바꿔 진입한다. `InGameChunk`는 랜덤 맵용 씬으로 유지한다.
-- `MapRoot` (추가): 맵 Scene 루트. Inspector의 `_entryPoints`에 할당한 `MapEntryPoint`에서 id로 입장 위치를 찾고, 카메라 단계에서 CameraBounds를 제공한다. `Awake`에서 `MapSceneLoader`에 자신을 등록한다.
+- `MapRoot` (추가): 맵 Scene 루트. Inspector의 `_entryPoints`에 할당한 `MapEntryPoint`에서 id로 입장 위치를 찾고, `_cameraBounds`로 카메라 이동 영역을 제공한다. `Awake`에서 `MapSceneLoader`에 자신을 등록한다.
 - `MapEntryPoint` (추가): 맵 입장 위치와 id. 지면 위에 두고 `MapRoot._entryPoints`에 할당한다.
 - `MapSceneLoader` (추가, Title 씬 `Managers` 오브젝트에 부착): 이전 맵 Unload 후 새 맵을 Additive로 로드하고, 로드 중 등록된 `MapRoot`의 Scene을 Active Scene으로 지정한다. Build Settings에 없거나 `MapRoot`가 등록되지 않으면 `Error`에 사유를 남긴다.
 - `MapDoor` (추가, `IInteractable`): `_targetScene`, `_targetEntryId`, `_isLocked`. 상호작용 시 `AdventureRunManager.TravelTo`로 맵을 교체한다.
 - `AdventureRunManager`: `StartRun`에서 `Map.GenerateMap()` 대신 시작 맵(`_startMapScene`, `_startEntryId`) 로드를 기다린 뒤 EntryPoint 위치에 Player를 생성한다. 실패 처리는 기존 `FailStartRun`을 따른다.
-- `CameraFollow2D`, `CameraManager`: 맵별 카메라 경계 설정과 경계 안 제한을 추가한다. 순간 이동은 기존 `ResetCameraPosition`을 사용한다.
-- 맵 Scene: 구성 규칙은 [고정 맵 Scene 제작 가이드](../ProjectSkill/Fixed_Map_Scene_Creation_Guide.md)를 따른다. 단계에서 추가되는 맵 구성 요소(Door, CameraBounds, 체크포인트)는 구현 시 가이드에 반영한다.
+- `CameraFollow2D`, `CameraManager`: 맵별 카메라 경계 설정(`SetBounds`)과 경계 안 제한을 추가한다. 순간 이동은 `ResetCameraPosition`이 경계를 적용해 처리한다.
+- `MapParallaxLayer` (추가): 맵 배경 레이어를 카메라 위치에 비례해 배치한다. 카메라는 `Managers.Instance.Camera.CurrentCamera`로 참조한다.
+- 맵 Scene: 구성 규칙은 [고정 맵 Scene 제작 가이드](../ProjectSkill/Fixed_Map_Scene_Creation_Guide.md)를 따른다. 단계에서 추가되는 맵 구성 요소(Door, 카메라 경계, 배경, 체크포인트)는 구현 시 가이드에 반영한다.
 
 ## 핵심 단계
 
 - [x] **Play 씬:** `InGameChunk` 구성을 복사한 `Play.unity`를 만들고 Build Settings에 등록했다.
 - [x] **최소 경로:** `MapRoot`·`MapEntryPoint`·`MapSceneLoader`와 시작 맵 `Map_Start`(지면, `Start` 입장 위치, Goal)를 만들고 `StartRun` 교체와 `_gameScene` 전환을 적용했다. Play에서 Title → `Map_Start` 입장 → 가상 입력으로 Goal 도달 → 클리어 메시지 → Title 복귀, 재시작, 없는 맵 이름의 실패 복귀를 확인했다. Title → 시작 맵 → Goal → Title이 동작한다.
 - [x] **맵 이동:** `MapDoor`·`TravelTo`와 교체 순서를 구현하고 `Map_Start`↔`Map_Second` 왕복, 잠긴 문, 잘못된 대상의 실패 처리를 확인했다.
-- [ ] **카메라:** 맵별 경계 제한과 패럴랙스를 연결한다.
+- [x] **카메라:** `MapRoot._cameraBounds` 경계 제한, 맵 진입 시 경계 안 즉시 이동, `MapParallaxLayer` 원경·중경을 연결했다.
 - [ ] **체크포인트·리스폰:** 마지막 체크포인트를 기록하고 사망 시 해당 맵·위치로 복귀한다.
 - [ ] **에디터 실행 보조:** 맵 Scene만 연 상태에서 Play하면 Play 씬과 함께 실행되도록 한다.
 

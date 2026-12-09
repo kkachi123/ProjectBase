@@ -13,10 +13,11 @@
 
 | 오브젝트 | 구성 |
 | --- | --- |
-| `MapRoot` | Scene 루트에 하나만 둔다. `MapRoot` 컴포넌트의 `_entryPoints`에 Scene의 `MapEntryPoint`를 모두 할당한다. |
+| `MapRoot` | Scene 루트에 하나만 둔다. `_entryPoints`에 Scene의 `MapEntryPoint`를 모두 할당하고, `_cameraBounds`를 지형 바깥 테두리(벽·바닥 타일 외곽)에 맞춘다. Scene 뷰의 노란 사각형으로 확인한다. |
 | `EntryPoint_{id}` | `MapEntryPoint` 컴포넌트와 고유 `_id`. 위치는 발이 닿는 지면 바로 위로 둔다. 시작 맵은 Run 설정 `_startEntryId`(기본 `Start`)와 같은 id가 있어야 한다. 문으로 들어오는 위치는 `From{출발 맵}`처럼 이름 짓는다. |
 | `Grid/Ground` | 충돌 지형 Tilemap. 아래 규칙을 따른다. |
 | `Door_To_{대상 맵}` | `Assets/Prefabs/Map/FixedMap/MapDoor.prefab`. 바닥(지면 윗면)에 두고 `_targetScene`·`_targetEntryId`를 설정한다. 대상 맵에는 돌아오는 문과 입장 위치를 함께 둔다. |
+| `Background` | 선택. 하위에 레이어 오브젝트를 두고 `MapParallaxLayer`의 `_factor`를 원경일수록 크게(예: 원경 0.7, 중경 0.4) 설정한다. 레이어 위치는 맵 가로 중앙에 두고, 카메라가 경계 끝에 있어도 화면이 비지 않도록 맵 폭보다 넓게 채운다. Sorting Layer는 `BG_Far`·`BG_Mid`를 쓴다. |
 | `MapGoal` | Run을 끝내는 맵에만 `Assets/Prefabs/Map/FixedMap/MapGoal.prefab`을 바닥에 둔다. Player가 닿으면 Run이 완료된다. |
 
 `MapRoot` 외의 맵 오브젝트는 모두 `MapRoot` 하위에 둔다. 입장 위치는 문 Trigger와 겹치지 않게 1~2칸 떨어뜨린다.
@@ -40,6 +41,7 @@ Title 씬 `Managers`의 `AdventureRunManager`에서 `_startMapScene`에 Scene �
 1. Title 씬을 열고 Play한다. 맵 Scene만 열고 Play하면 `Managers`가 없어 Run이 시작되지 않는다.
 2. 시작 버튼 후 Hierarchy에 Play 씬과 맵 Scene이 함께 로드되고 맵 Scene이 Active인지 확인한다.
 3. Player가 입장 위치에 낙하 없이 서고 좌우 이동·점프가 되는지 확인한다.
-4. 문 앞에서 `E`로 상호작용해 대상 맵의 입장 위치에 서는지, 돌아오는 문으로 복귀하는지 확인한다.
-5. Goal이 있으면 도달 후 클리어 메시지와 Title 복귀를 확인한다.
-6. Console에 새 오류가 없는지 확인한다.
+4. 맵 양 끝으로 이동해 카메라가 경계 밖(빈 공간)을 비추지 않는지 확인한다.
+5. 문 앞에서 `E`로 상호작용해 대상 맵의 입장 위치에 서는지, 돌아오는 문으로 복귀하는지 확인한다.
+6. Goal이 있으면 도달 후 클리어 메시지와 Title 복귀를 확인한다.
+7. Console에 새 오류가 없는지 확인한다.
