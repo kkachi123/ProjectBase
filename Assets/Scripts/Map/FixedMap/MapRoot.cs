@@ -6,6 +6,10 @@ using UnityEngine;
 public class MapRoot : MonoBehaviour
 {
     [SerializeField] private MapEntryPoint[] _entryPoints = new MapEntryPoint[0];
+    [Tooltip("카메라 화면이 벗어나지 않을 월드 영역. 지형 바깥 테두리에 맞춘다.")]
+    [SerializeField] private Rect _cameraBounds = new Rect(-10f, -5f, 20f, 10f);
+
+    public Rect CameraBounds => _cameraBounds;
 
     // Scene 간 참조는 직렬화할 수 없으므로 로드된 맵이 상주 로더에 자신을 등록한다.
     private void Awake()
@@ -31,6 +35,12 @@ public class MapRoot : MonoBehaviour
 
         position = default;
         return false;
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireCube(_cameraBounds.center, _cameraBounds.size);
     }
 }
 }

@@ -83,3 +83,31 @@
 - 게임 Console의 새 오류는 의도한 실패 검증 2건뿐이었다. 검증 중 Unity 창 포커스가 없어 가상 키보드 입력이 게임에 전달되지 않았고, 입력 설정을 메모리에서만 바꿨다가 복원했다. 가상 키보드를 제거했다.
 - 순간 이동 방식 변경 후 왕복 3회를 다시 확인했다. 이동 직전 속도를 (6, −12)로 준 경우에도 도착 후 속도가 0이었고, Goal 도달 후 Title 복귀와 새 Console 오류 없음을 확인했다.
 - 문 외형·Goal 교체 후 화면 표시는 확인하지 않았다. 랜덤 맵 EditMode 테스트는 실행하지 않았다.
+
+## 4. 카메라 경계와 패럴랙스
+
+기준 커밋 `5ed1eb28b`. 2026-12-09.
+
+### 결정
+
+- 경계는 맵 Scene이 가진 값이므로 `MapRoot`의 Inspector 값(`_cameraBounds`)으로 두고, 맵 진입 공용 처리(`EnterMap`)에서 카메라에 전달한다. 시작과 문 이동이 같은 경로로 경계를 받는다.
+- 경계 제한은 추적과 순간 이동이 같은 결과를 내도록 `CameraFollow2D` 한 곳에서 처리한다. 경계가 화면보다 좁으면 중앙에 고정한다.
+- 기존 `ParallaxLayer`는 사용처가 없고 `Camera.main`·이동량 누적 방식이라, 맵 진입 순간 이동 시 배경이 밀린다. 고정 맵용 `MapParallaxLayer`를 새로 만들어 카메라 위치로부터 매 프레임 위치를 계산하고, 카메라는 `Managers.Instance.Camera.CurrentCamera`로 참조한다. 기존 클래스는 수정하지 않았다.
+- 배경은 기본 2D 오브젝트 규칙에 따라 기본 Square 기둥으로 구성했다.
+
+### 변경
+
+- `CameraFollow2D`: `SetBounds`, `ClearBounds`, `SnapTo` 추가, 추적 위치 경계 제한. `RequireComponent(Camera)`.
+- `CameraManager`: `SetBounds` 추가, `ResetCameraPosition`이 `SnapTo`로 경계를 적용.
+- `MapRoot`: `_cameraBounds`, `CameraBounds`, 경계 Gizmo.
+- `AdventureRunManager.EnterMap`: 입장 위치 확인 후 카메라 경계 지정.
+- 추가: `MapParallaxLayer`.
+- `Map_Start`·`Map_Second`: 경계를 지형 범위(x −12~33, y −3~9)로 설정하고 `Background/Far`(factor 0.7, `BG_Far`)·`Background/Mid`(factor 0.4, `BG_Mid`) 레이어 배치.
+
+### 검증
+
+- 컴파일 오류 없음. Title → `Map_Start` 시작 시 카메라는 (0, 2)로 경계 아래쪽에 맞춰졌다(화면 비율 1.778, 화면 절반 폭 8.89).
+- Player를 x −10, 31로 옮기면 카메라가 x −3.11, 24.11에서 멈췄다. 물리를 멈춘 Player를 y 8에 두면 카메라 y가 4에서 멈췄다.
+- `Map_Start` 오른쪽 문 → `Map_Second` 이동 직후 카메라는 (−3.11, 2), 원경·중경 레이어 x는 0.97·5.06으로 계산값과 같았다.
+- 게임 화면 캡처 두 장에서 왼쪽 벽 바깥이 보이지 않고 원경·중경이 서로 다른 위치로 이동한 것을 확인했다. 지형은 `SampleSolid` 타일 색상인 흰색으로 표시된다.
+- 새 Console 오류는 없었고 경고는 관련 없는 Account API 경고 1건이었다. 실제 키 입력으로 이동하며 화면 떨림을 보는 확인은 하지 않았다.

@@ -145,7 +145,12 @@ public class AdventureRunManager : MonoBehaviour
         }
 
         if (!loader.CurrentMap.TryGetEntry(entryId, out _entryPosition))
+        {
             _mapError = $"Entry point '{entryId}' is missing in '{sceneName}'.";
+            yield break;
+        }
+
+        Managers.Instance.Camera?.SetBounds(loader.CurrentMap.CameraBounds);
     }
 
     // 시작 실패 시 부분 생성물 정리. Title 복귀는 현재 씬 전환에서 처리.

@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Play 씬과 최소 경로 | 완료 | Title → Play + `Map_Start` Additive → Goal → Title, 재시작과 실패 복귀를 확인했다. [씬 로드 구조](Architecture/Fixed_Map_Scene_Loading_Architecture.md) |
 | 맵 이동 | 완료 | 문 상호작용으로 `Map_Start`↔`Map_Second`를 왕복한다. Player·카메라·UI·Global Light가 같은 인스턴스로 유지된다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#3-맵-이동) |
-| 카메라 | 미시작 | 맵별 경계 제한과 패럴랙스를 연결한다. |
+| 카메라 | 완료 | 맵별 `MapRoot._cameraBounds` 안으로 카메라를 제한하고, 맵 진입 시 경계 안 위치로 즉시 맞춘다. 배경은 `MapParallaxLayer`로 원경·중경을 다르게 움직인다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#4-카메라-경계와-패럴랙스) |
 | 체크포인트·리스폰 | 미시작 | 마지막 체크포인트를 기록하고 사망 시 해당 맵·위치로 복귀한다. 유지 범위를 먼저 정한다. |
 | 에디터 실행 보조 | 미시작 | 맵 Scene만 연 상태에서 Play하면 Play 씬과 함께 실행되도록 한다. |
 
@@ -39,13 +39,14 @@
 
 완료 기준: 왕복 중 로드된 맵 Scene이 항상 하나이고, Player·카메라·UI가 같은 인스턴스로 유지되며 Missing Reference 오류가 없다.
 
-### 3. 카메라 — 미시작
+### 3. 카메라 — 완료
 
 목표: 카메라가 맵 경계 밖을 비추지 않고, 맵 교체 시 미끄러지지 않는다.
 
-- [ ] `MapRoot`가 카메라 경계를 제공하고 `CameraFollow2D`·`CameraManager`가 경계 안으로 제한한다.
-- [ ] 맵 교체 직후 `ResetCameraPosition`으로 즉시 이동한다.
-- [ ] 패럴랙스 배경을 연결한다.
+- [x] `MapRoot._cameraBounds`가 카메라 경계를 제공하고, 맵 진입(`EnterMap`) 때 `CameraManager.SetBounds`로 전달한다. `CameraFollow2D`가 추적·순간 이동 모두 경계 안으로 제한한다.
+- [x] 맵 교체 직후 `ResetCameraPosition`이 경계 안 위치로 즉시 맞춘다.
+- [x] 맵 배경 레이어 `MapParallaxLayer`를 추가하고 두 맵에 기본 사각형 원경(0.7)·중경(0.4) 레이어를 배치했다.
+- [x] 경계 양끝·위쪽에서 카메라가 멈추고, 문 이동 직후 카메라·배경이 계산 위치에 있는 것을 수치와 화면 캡처로 확인했다.
 
 완료 기준: 각 맵의 경계 끝에서 카메라가 멈추고 맵 교체 후 첫 프레임부터 대상 위치를 비춘다.
 
@@ -71,6 +72,7 @@
 - **랜덤 맵:** `MapManager`, `RoomMapFactory`, `MapGenerator`, RoomTemplate 카탈로그, `RoomMapGeneratorWindow`, EditMode 테스트는 보존하고 Run에서 분리했다. 재개 시 생성 흐름을 호출하는 맵 Scene으로 연결한다. 상태는 [맵 작업 진행 현황](../Map_Progress.md)을 따른다.
 - **Title 복귀 메뉴:** `AdventureRunManager`가 `Playing` 상태면 `StartRun`을 건너뛰므로, Run 종료 경로 밖에서 Title로 돌아가는 기능은 `ClearRun`을 먼저 호출해야 한다.
 - **조명 탐색:** `AdventureRunManager.PrepareLighting`과 `LightingManager`는 Run 시작 시 한 번 `FindFirstObjectByType`·`FindObjectsByType`로 기존 객체를 찾는다. 기존 코드이며 직접 할당 방식으로의 정리는 별도 작업이다.
+- **기존 패럴랙스:** `Assets/Scripts/Map/ParallaxLayer.cs`(`MapSystem`)는 어떤 Scene·프리팹에서도 사용하지 않는다. `Camera.main`과 이동량 누적 방식이라 맵 진입 시 카메라 순간 이동에 배경이 밀리므로 고정 맵에는 쓰지 않는다. 삭제 여부는 별도로 정한다.
 - **맵 그래픽:** 맵과 문·Goal은 기본 2D 오브젝트로 구성한다. 기존 환경 프리팹을 사용한 그래픽 작업은 이후 별도로 진행한다.
 
 ## 관련 문서와 갱신

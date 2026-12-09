@@ -1,6 +1,6 @@
 # 고정 맵 Scene 로드 구조
 
-Run은 상주하는 Play 씬 위에 고정 맵 Scene 하나를 Additive로 로드한다. Player·카메라·UI는 Play 씬에, 지형·입장 위치·Goal은 맵 Scene에 둔다. 이 문서는 현재 구현된 시작 맵 로드, 문을 통한 맵 이동과 Player 배치를 설명한다. 카메라 경계 등 계획 중인 기능은 [고정 맵 Additive 구성 계획](../Work/Fixed_Map_Additive_Plan.md)을 따른다.
+Run은 상주하는 Play 씬 위에 고정 맵 Scene 하나를 Additive로 로드한다. Player·카메라·UI는 Play 씬에, 지형·입장 위치·Goal은 맵 Scene에 둔다. 이 문서는 현재 구현된 시작 맵 로드, 문을 통한 맵 이동, Player 배치와 카메라 경계·패럴랙스를 설명한다. 체크포인트 등 계획 중인 기능은 [고정 맵 Additive 구성 계획](../Work/Fixed_Map_Additive_Plan.md)을 따른다.
 
 ## 도입 의도
 
@@ -29,6 +29,8 @@ Title (Managers: DontDestroyOnLoad — SceneFlowManager, MapSceneLoader, Adventu
 | `MapSceneLoader` | Title `Managers` | 맵 Scene 하나의 Unload·Additive 로드와 Active Scene 지정. 실패 사유를 `Error`에 남긴다. |
 | `MapRoot` | 맵 Scene 루트 | `Awake`에서 로더에 자신을 등록한다. Inspector의 `_entryPoints`에서 id로 입장 위치를 반환한다. |
 | `MapEntryPoint` | 맵 Scene | 입장 id와 위치. |
+| `CameraFollow2D`·`CameraManager` | Play 씬 카메라·Title `Managers` | 대상 추적과 순간 이동. 현재 맵의 경계(`SetBounds`) 안으로 카메라 위치를 제한한다. |
+| `MapParallaxLayer` | 맵 Scene 배경 | 카메라 위치에 비례해 배경 레이어를 배치한다. |
 | `MapDoor` | 맵 Scene | `IInteractable`. 상호작용 시 `_targetScene`·`_targetEntryId`로 `TravelTo`를 호출한다. `_isLocked`면 무시한다. |
 | `PlayerSpawnManager` | Run 하위 | Player 생성·등록·제거. 생성된 Player는 Play 씬으로 옮긴다. |
 
@@ -92,7 +94,7 @@ Scene 간 참조는 직렬화할 수 없으므로 맵 Scene의 `MapRoot`가 상�
 
 1. `SceneFlowManager`가 Play를 Single로 로드하고 `StartRun`을 기다린다.
 2. `StartRun`이 Play 씬이 Active인 동안 Global Light를 준비하고 Play 씬을 기록한다.
-3. 공용 `EnterMap`이 `MapSceneLoader.Load(_startMapScene)`를 호출하고 `MapRoot.TryGetEntry(_startEntryId)`로 입장 위치를 얻는다.
+3. 공용 `EnterMap`이 `MapSceneLoader.Load(_startMapScene)`를 호출하고 `MapRoot.TryGetEntry(_startEntryId)`로 입장 위치를 얻은 뒤 `MapRoot.CameraBounds`를 카메라 경계로 지정한다.
 4. 로더는 Build Settings 등록을 먼저 확인하고, 이전 맵을 Unload한 뒤 새 맵을 Additive로 로드한다. 로드 중 등록된 `MapRoot`의 Scene 이름이 일치하면 Active Scene으로 지정하고 `CurrentMap`에 둔다. 아니면 `Error`를 남기고 Scene을 Unload한다.
 5. 입장 위치에 Player를 생성하고, 부모가 없으면 기록한 Play 씬으로 옮긴다.
 6. 한 프레임 뒤 `IsReady`를 확인하고 Player 등록, 대화 UI·카메라 연결, `GameManager.Reset` 후 `Playing`으로 바꾼다.
@@ -111,6 +113,13 @@ Scene 간 참조는 직렬화할 수 없으므로 맵 Scene의 `MapRoot`가 상�
 
 실패하면 `FailStartRun`이 사유를 기록하고 `ClearRunObjects`(대화 등록 해제, Player 제거, 로더 기록 초기화)를 호출한다. `SceneFlowManager`는 `Playing`이 아니면 Title로 돌아간다. Title 복귀는 Single 로드이므로 맵 Scene도 함께 내려가고, 로더는 기록만 비운다.
 
+### 카메라 경계와 패럴랙스
+
+- `MapRoot._cameraBounds`(월드 Rect)가 카메라 화면이 벗어나지 않을 영역이다. 지형 Tilemap의 바깥 테두리에 맞춘다.
+- `CameraFollow2D`는 Orthographic 크기와 화면 비율로 화면 절반 크기를 구해 목표 위치를 경계 안으로 제한한다. 경계가 화면보다 좁은 축은 경계 중앙에 고정한다. 추적(`LateUpdate`)과 순간 이동(`SnapTo`) 모두 같은 제한을 쓴다.
+- 경계는 `EnterMap`이 맵 로드 직후 지정하므로 시작과 문 이동 모두 첫 위치부터 경계가 적용된다.
+- `MapParallaxLayer`는 배치 위치를 기준으로 `위치 = 기준 + (카메라 − 기준) × factor`를 매 프레임 계산한다. 이동량을 누적하지 않아 맵 진입 때 카메라가 순간 이동해도 배경이 같은 결과 위치에 놓인다. `[DefaultExecutionOrder(100)]`로 카메라 추적 이후에 실행한다.
+
 ### 맵 Scene 소속 규칙
 
 - 맵 로드 후 Active Scene은 맵 Scene이므로, Run 중 부모 없이 생성된 오브젝트는 맵 Scene에 속해 맵과 함께 정리된다.
@@ -125,7 +134,8 @@ Scene 간 참조는 직렬화할 수 없으므로 맵 Scene의 `MapRoot`가 상�
 
 - Run이 랜덤 생성 클래스 대신 Scene 이름과 입장 id만으로 시작 맵을 정한다. 맵 추가는 Scene 제작과 Build Settings 등록으로 끝난다.
 - 맵 Scene과 Play 씬의 소속이 분리돼 맵을 교체해도 Player·카메라·UI·조명을 다시 만들지 않는다.
-- 시작과 문 이동이 같은 `EnterMap`을 사용해 맵 로드·입장 위치 처리가 한 곳에 있다.
+- 시작과 문 이동이 같은 `EnterMap`을 사용해 맵 로드·입장 위치·카메라 경계 처리가 한 곳에 있다.
+- 맵마다 카메라 경계를 Inspector 값으로 정해 맵 밖 빈 공간이 보이지 않는다.
 - 로드 실패(Build Settings 누락, `MapRoot` 누락, 입장 id 누락)가 사유와 함께 기존 실패 경로로 처리된다.
 
 ### 검증 근거
@@ -136,5 +146,7 @@ Scene 간 참조는 직렬화할 수 없으므로 맵 Scene의 `MapRoot`가 상�
 - `MapManager` 분리 후 시작 흐름을 다시 확인했고 새 Console 오류는 없었다.
 - 문 상호작용으로 `Map_Start`↔`Map_Second`를 10회 이상 왕복했다. 로드된 맵은 항상 하나였고 Player·카메라·UI·Global Light의 인스턴스가 같았다. Player는 입장 위치 지면(y 0.86)에 섰고 카메라는 이동 직후 입장 위치를 비췄다.
 - 잠긴 문은 이동하지 않았다. 없는 Scene 이름은 현재 맵을 유지했고, 없는 입장 id는 Run 실패 후 Title로 돌아갔다. `Map_Second`의 Goal 도달 후 Title 복귀와 재시작을 확인했다.
+
+- 화면 비율 16:9(화면 절반 폭 8.89)에서 경계 x −12~33, y −3~9인 맵의 카메라가 x −3.11~24.11, y 2~4로 제한됐다. 문 이동 직후 카메라는 입장 위치의 경계 안 좌표(−3.11, 2)였고 배경 레이어는 계산 위치와 같았다.
 
 세부 기록은 [고정 맵 로그](../Refactoring_Log/Fixed_Map_Refactoring_Log.md)를 참고한다. 랜덤 맵 EditMode 테스트는 이번 변경 후 실행하지 않았다.
