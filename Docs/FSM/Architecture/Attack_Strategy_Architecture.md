@@ -62,12 +62,13 @@ classDiagram
 ```
 
 - **SO 수명** — 초기화 때 `AgentAttackHandler`가 장착 항목별 실행 복제본을 한 번 만들고 추적한다. 재활성화 시 복제본을 재사용하고, 개체 제거 시 Controller가 State를 종료한 뒤 Handler가 복제본을 해제한다.
+- **복제본 초기화** — 각 Handler는 개체의 실행 참조를 context 하나로 묶어 모든 복제본에 전달하고, 전략은 필요한 참조만 꺼내 보관한다. Player는 `PlayerAttackContext`, 지상 몬스터는 `GroundedMonsterAttackContext`, 비행 몬스터는 `FlyingMonsterAttackContext`, 보스는 `BossAttackContext`를 쓴다. 지상·비행 몬스터의 Animator 공격 타입은 장착 항목마다 달라 `Initialize`의 두 번째 인자로 받는다.
 - **공격 선택과 실행** — `EnemyAttackHandler<TAttack>`가 사거리와 재사용 시각을 충족한 후보를 균등하게 선택한다. 예약과 현재 공격을 별도로 보관하고 `EnemyAttackSO` 계약으로 갱신·Animation Event·종료를 전달한다.
 - **타격 수치와 시작 비용** — `AgentAttackSO`의 `AttackData`에 순서대로 `AttackHitData`를 보관한다. 한 항목에 피해량·오프셋·크기가 들어간다. 지상 콤보는 Animation Event 단계에 해당하는 항목을 읽고, 기존 단일 공격은 첫 항목을 읽는다. Player의 공격 시작 비용은 `PlayerAttackSO.UsedStamina`로 설정한다.
 - **공격 간격** — 일반 몬스터는 개체 내 장착 공격의 재사용 시각을 공유한다. 보스는 슬롯별로 시각을 관리하며, `BossAttackHandler`가 완료된 공격을 종료할 때 쿨타임을 시작한다.
-- **보스 공격 장착** — 보스 루트의 `BossAttackHandler`에 `BossAttackSO`와 Animator 타입을 설정한다. `BossCombatSetup`이 실행 복제본에 이동·타격 참조를 전달한다. 지상 Cleave·JumpAttack은 방향 정렬·정지·타격 표시를 공유하고, JumpAttack은 보스가 제공한 콜백으로 공중 모션을 전환하고, 바닥 접촉과 벽 감지는 `BodyTerrainProbe2D`에 맡긴다. Flying Eye 돌진·후퇴의 벽 거리 검사도 같은 Probe를 쓴다.
+- **보스 공격 장착** — 보스 루트의 `BossAttackHandler`에 `BossAttackSO`와 Animator 타입을 설정한다. `BossCombatSetup`이 `BossAttackContext`로 실행 복제본에 이동·타격·체력 참조를 전달한다. 지상 Cleave·JumpAttack은 방향 정렬·정지·타격 표시를 공유하고, JumpAttack은 보스가 제공한 콜백으로 공중 모션을 전환하고, 바닥 접촉과 벽 감지는 `BodyTerrainProbe2D`에 맡긴다. Flying Eye 돌진·후퇴의 벽 거리 검사도 같은 Probe를 쓴다.
 - **보스 후속 공격** — 각 `BossAttackSO`에 `BossFollowUpAttackSO`를 장착할 수 있다. 모션 종료로 주 공격이 완료되면 `BossAttackHandler`가 State 종료 시 후속 전략을 한 번 실행한다. 데몬 슬라임의 점프는 실제 착지에서 타격하고, 착지 모션이 끝나면 탄환 전략을 실행한다. 탄환 전략은 체력 구간을 선택하고 `PooledBulletEmitter2D`에 발사를 요청한다. [투사체 ObjectPool](Projectile_Pooling_Architecture.md)
-- **보스 공격 이벤트** — 네 공격은 `OnFrame`으로 타격·검기 발사·도약을 실행하고, `End`에서 현재 전략을 완료한다. Howling은 한 번 타격하고 Attack State를 나갈 때 전조를 정리한다. Jump의 완료 이벤트는 착지 클립에 둔다.
+- **보스 공격 이벤트** — 네 공격은 `OnFrame`으로 타격·검기 발사·도약을 실행하고, `End`에서 현재 전략을 완료한다. Cleave·Howling·SwordWave는 `GroundedBossBoxAttackSO.TryApplyHitOnce`로 실행당 한 번만 타격하며, Howling은 넉백 배율과 수평 밀기를 인자로 넘긴다. Howling은 Attack State를 나갈 때 전조를 정리한다. Jump의 완료 이벤트는 착지 클립에 둔다.
 
 | 항목 | 변경 전 (`d1ff759e`) | 현재 구현 |
 | --- | --- | --- |
@@ -76,7 +77,7 @@ classDiagram
 
 ### Player와 몬스터를 분리한 이유
 
-Player의 `AttackTransition`은 입력을 받아 `IAttackStarter`를 호출한다. `PlayerAttackHandler`는 접지 상태로 공격 역할 하나를 고르고 스태미나를 검사한다. State 진입 시 비용을 한 번 소비하고, 지상 콤보는 Animation Event에 지정된 단계로 타격한다. [입력 전이](../../../Assets/Scripts/FSM/Agent/StateControl/TransitionRules/Attack/AttackTransition.cs) · [Player Handler](../../../Assets/Scripts/FSM/Player/Attack/PlayerAttackHandler.cs)
+Player의 `AttackTransition`은 `InputRequestTransition`을 상속해 공격 요청을 받고, `IAttackStarter`가 시작을 허용할 때까지 요청을 유지한다. `PlayerAttackHandler`는 접지 상태로 공격 역할 하나를 고르고 스태미나를 검사한다. State 진입 시 비용을 한 번 소비하고, 지상 콤보는 Animation Event에 지정된 단계로 타격한다. [입력 전이](../../../Assets/Scripts/FSM/Agent/StateControl/TransitionRules/Attack/AttackTransition.cs) · [Player Handler](../../../Assets/Scripts/FSM/Player/Attack/PlayerAttackHandler.cs)
 
 일반 몬스터와 보스는 전이 조건에서 대상의 거리와 쿨타임을 평가한다. `EnemyAttackHandler<TAttack>`는 조건을 충족한 후보 중 하나를 예약하고 State 진입 시 실행한다. 보스는 정상 완료 후 다음 행동을 고른다. 두 흐름을 한 Handler에서 처리하면 입력·스태미나와 대상·쿨타임으로 내부 분기가 필요하다. 각자의 선택·실행 정책을 두고 `AgentAttackHandler`의 SO 수명과 `AgentAttackSO`의 타격 배열을 공유하면, Player의 역할·비용과 AI 후보 규칙을 독립적으로 수정할 수 있다. [적 Handler](../../../Assets/Scripts/FSM/Agent/Combat/EnemyAttackHandler.cs) · [보스 공격 종료](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackHandler.cs)
 
