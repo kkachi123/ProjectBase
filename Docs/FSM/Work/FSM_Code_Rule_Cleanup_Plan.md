@@ -60,7 +60,7 @@ FSM과 보스 탄환 코드를 작업 지침의 코드 구조 원칙에 맞춘�
   - `WallDetector`는 측면 법선 조건과 접촉 판정이 달라 현재 구현을 유지한다.
   - 벽 판정 법선 기준은 사용처마다 다르다. 점프 공격은 -0.5, Flying Eye는 -0.01이며 Probe 생성자로 받는다.
   - 검증: 고정 맵 Run에서 점프 공격의 목표 고정, 임시 벽 앞 정지, 착지 1회 피해, 시간 초과 시 피해 없는 종료를 확인했다. Flying Eye는 Player 바로 뒤에 임시 벽을 두고 확인했다. 돌진은 Player를 지나 벽 면(접촉 오차 0.01)에서 멈췄고, 벽에 붙은 상태의 후퇴는 벽 쪽으로 이동하지 않고 바로 끝났다. Console 오류는 0건이었다.
-- [ ] **4. 방어 코드 제거와 입력 등록 이동**
+- [x] **4. 방어 코드 제거와 입력 등록 이동**
   - 제거 대상:
     - `AgentController`: `Health?.`, `_animationEventProxy?.`, 대입 직후의 `_currentState?.Enter()`, `OnDestroy`의 try/finally
     - `AgentAnimator`: Data null 반환, `SetBool` 오류 로그, `_anim?.` 호출. 등록되지 않은 파라미터는 `SetBool`·`SetFloat`·`SetInteger`·Trigger에서 같은 방식으로 처리한다.
@@ -71,6 +71,8 @@ FSM과 보스 탄환 코드를 작업 지침의 코드 구조 원칙에 맞춘�
     - `BossController`: `_combat?.RefreshSensors?.`
   - `TestPlayerManager.RegisterPlayer`가 Player의 입력도 함께 등록한다. `PlayerInput`의 `Managers` 등록·해제 코드는 삭제한다.
   - 결과: 대화 중 입력 차단과 리스폰 후 입력 교체가 그대로 동작한다.
+  - Prefab 정리: `AgentDashHandler2D`·`WallDetector`가 Variant에만 있어 `RequireComponent`가 기본 Prefab에 같은 컴포넌트를 메모리상으로 추가했고, 초기화되지 않은 Dash 핸들러가 파괴 시 예외를 냈다. 두 컴포넌트와 Variant의 나머지 설정(Motor Data, 발 위치, Collider 크기·오프셋, 연속 충돌 감지)을 기본 `Player.prefab`에 적용하고 `ProjectRE_Player Variant`는 삭제했다. `Title`·`InGame`·`RoomTemplateMovementSample` Scene의 참조는 기본 Prefab으로 바꿨고 각 인스턴스의 Override는 유지했다.
+  - 검증: 고정 맵 Run에서 이동·점프 공격·Dash·연속 공격·피격, 대화 중 입력 차단과 해제, 사망 리스폰 후 새 입력 등록과 차단·해제를 확인했다. 임시 생성한 Skeleton·Flying Eye·데몬 슬라임이 추적·공격했고 Play 종료까지 Console 오류는 0건이었다. 연속 공격의 콤보 단계 전환은 입력 간격 조절이 필요해 따로 확인하지 않았다.
 - [ ] **5. 중복 정리**
   - `InputRequestTransition`을 추가한다. 구독·해제·플래그 초기화는 기반 클래스가, 요청 후 시작 조건은 파생 클래스의 `CanStart()`가 판단한다.
     - Attack: 조건이 충족될 때까지 요청을 유지한다.

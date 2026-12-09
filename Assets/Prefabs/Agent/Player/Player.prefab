@@ -23,6 +23,8 @@ GameObject:
   - component: {fileID: 7307054896481694828}
   - component: {fileID: 4642858764327218376}
   - component: {fileID: 1600941926975400784}
+  - component: {fileID: 5783242634588861617}
+  - component: {fileID: 8163177915384278587}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -101,7 +103,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   rayBoxSize: {x: 0.5, y: 0.1}
-  playerFootPos: {x: 0, y: 0.6, z: 0}
+  playerFootPos: {x: 0.1, y: 0.84, z: 0}
 --- !u!114 &4506167850545434978
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -189,8 +191,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 1, y: 1.21875}
+  m_Offset: {x: -0.12, y: 0.1}
+  m_Size: {x: 1, y: 1.9}
   m_Direction: 0
 --- !u!50 &8565116985865354277
 Rigidbody2D:
@@ -217,7 +219,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!114 &396939088099968938
 MonoBehaviour:
@@ -259,7 +261,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f272d71ec1f11b64a9bfc8d0d9b71c95, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.PlayerAttackHandler
   _attackDefinitions:
   - Role: 0
@@ -278,9 +280,37 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c821f919cc53d948a38748014f5bae7, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.PlayerSetup
-  _motorData: {fileID: 0}
+  _motorData: {fileID: 11400000, guid: 357a38596309c704ea5f0b7ef944bf03, type: 2}
+--- !u!114 &5783242634588861617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6748850014222937685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c450731d633f29b4cb83428cb004ca49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.AgentDashHandler2D
+--- !u!114 &8163177915384278587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6748850014222937685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d11a9065b6bc134292c8ff5da7f540a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.WallDetector
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 192
+  viewRange: 0.55
 --- !u!1 &8998790350646415857
 GameObject:
   m_ObjectHideFlags: 0

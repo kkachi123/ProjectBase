@@ -328,7 +328,7 @@ Unity Input System 기반 Player 입력 컴포넌트입니다.
 - `IAgentCombatInput`
 - `IAgentInteractionInput`
 
-`PlayerManager.Register(input)`로 현재 입력 컴포넌트를 등록합니다.
+입력 컴포넌트는 `TestPlayerManager.RegisterPlayer(player)`가 Player와 함께 등록하고 `UnregisterPlayer`가 함께 해제합니다.
 Dialogue 중에는 `UIDialogueController`가 입력 차단에 사용합니다.
 
 ### `Assets/Scripts/FSM/Player/Input/PlayerInputCommands.inputactions`

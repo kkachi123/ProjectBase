@@ -49,7 +49,7 @@ namespace ProjectRE
         protected override void FixedUpdate()
         {
             // 점프처럼 접지 상태에 의존하는 전략을 갱신하기 전에 센서를 읽는다.
-            _combat?.RefreshSensors?.Invoke();
+            _combat.RefreshSensors();
             if (!Health.IsDead.Value && _currentState is BossAttackState attack)
                 attack.FixedExecute(Time.fixedDeltaTime);
         }

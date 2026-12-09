@@ -18,9 +18,6 @@ public class AgentAnimator : MonoBehaviour, IHitAnimation, IDeathAnimation
 
     public virtual void Initialize()
     {
-        if (_animationData == null)
-            return;
-
         Register(_boolParameters, AgentAnimationBoolType.Hit, _animationData.IsHitBool);
         Register(_boolParameters, AgentAnimationBoolType.Death, _animationData.IsDeathBool);
     }
@@ -34,48 +31,18 @@ public class AgentAnimator : MonoBehaviour, IHitAnimation, IDeathAnimation
             parameters[type] = Animator.StringToHash(parameterName);
     }
 
-    protected bool TryGetHash<T>(Dictionary<T, int> parameters, T type, out int hash) =>
-        parameters.TryGetValue(type, out hash);
+    // 등록되지 않은 파라미터는 Data 설정 누락이므로 사전 조회 예외로 드러낸다.
+    protected void SetBool<T>(Dictionary<T, int> parameters, T type, bool value) =>
+        _anim.SetBool(parameters[type], value);
 
-    protected void SetBool<T>(Dictionary<T, int> parameters, T type, bool value)
-    {
-        if (!TryGetHash(parameters, type, out int hash))
-        {
-            Debug.LogError($"{GetType().Name}: Animator bool parameter '{type}' is not registered.", this);
-            return;
-        }
+    protected void SetFloat<T>(Dictionary<T, int> parameters, T type, float value) =>
+        _anim.SetFloat(parameters[type], value);
 
-        if (_anim == null)
-        {
-            Debug.LogError($"{GetType().Name}: Animator reference is missing.", this);
-            return;
-        }
+    protected void SetInteger<T>(Dictionary<T, int> parameters, T type, int value) =>
+        _anim.SetInteger(parameters[type], value);
 
-        _anim.SetBool(hash, value);
-    }
+    protected void Trigger<T>(Dictionary<T, int> parameters, T type) => _anim.SetTrigger(parameters[type]);
 
-    protected void SetFloat<T>(Dictionary<T, int> parameters, T type, float value)
-    {
-        if (TryGetHash(parameters, type, out int hash))
-            _anim?.SetFloat(hash, value);
-    }
-
-    protected void SetInteger<T>(Dictionary<T, int> parameters, T type, int value)
-    {
-        if (TryGetHash(parameters, type, out int hash))
-            _anim?.SetInteger(hash, value);
-    }
-
-    protected void Trigger<T>(Dictionary<T, int> parameters, T type)
-    {
-        if (TryGetHash(parameters, type, out int hash))
-            _anim?.SetTrigger(hash);
-    }
-
-    protected void ResetTrigger<T>(Dictionary<T, int> parameters, T type)
-    {
-        if (TryGetHash(parameters, type, out int hash))
-            _anim?.ResetTrigger(hash);
-    }
+    protected void ResetTrigger<T>(Dictionary<T, int> parameters, T type) => _anim.ResetTrigger(parameters[type]);
 }
 }

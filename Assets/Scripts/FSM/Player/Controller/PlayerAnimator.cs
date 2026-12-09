@@ -1,7 +1,6 @@
 namespace ProjectRE
 {
 using System.Collections.Generic;
-using UnityEngine;
 
 public enum PlayerAnimationBoolType
 {
@@ -38,12 +37,7 @@ public class PlayerAnimator : AgentAnimator, IGroundedAnimation, IAirborneAnimat
     public override void Initialize()
     {
         base.Initialize();
-        PlayerAnimationDataSO playerData = _animationData as PlayerAnimationDataSO;
-        if (playerData == null)
-        {
-            Debug.LogError("PlayerAnimator requires PlayerAnimationDataSO.", this);
-            return;
-        }
+        var playerData = (PlayerAnimationDataSO)_animationData;
 
         _boolParameters.Clear();
         _floatParameters.Clear();
