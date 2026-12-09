@@ -126,7 +126,7 @@ Scene 간 참조는 직렬화할 수 없으므로 맵 Scene의 `MapRoot`가 상�
 
 1. `SceneFlowManager`가 Play를 Single로 로드하고 `StartRun`을 기다린다.
 2. `StartRun`이 Play 씬이 Active인 동안 Global Light를 준비하고 Play 씬을 기록한다.
-3. `MapEntryService.Enter`가 `MapSceneLoader.Load(_startMapScene)`를 호출하고 `MapRoot.GetEntryPosition(_startEntryId)`로 입장 위치를 얻은 뒤 `MapRoot.CameraBounds`를 카메라 경계로 지정한다.
+3. 시작 위치를 정한다. 월드 상태에 체크포인트가 있으면(이어하기) 그 맵·입장 id, 없으면 `_startMapScene`·`_startEntryId`다. 리스폰도 같은 규칙을 쓴다. `MapEntryService.Enter`가 `MapSceneLoader.Load`로 그 맵을 로드하고 `MapRoot.GetEntryPosition`으로 입장 위치를 얻은 뒤 `MapRoot.CameraBounds`를 카메라 경계로 지정한다.
 4. 로더는 이전 맵을 Unload한 뒤 새 맵을 Additive로 로드하고, 로드 중 등록된 `MapRoot`의 Scene을 Active Scene으로 지정해 `CurrentMap`에 둔다.
 5. `RunPlayerSpawner.Spawn`이 입장 위치에 Player를 생성하고, 부모가 없으면 Play 씬으로 옮긴다. 한 프레임 뒤(첫 State 진입 후) Player 등록·카메라 연결을 한다.
 6. 대화 UI 연결, `GameManager.Reset` 후 `Playing`으로 바꾼다.
