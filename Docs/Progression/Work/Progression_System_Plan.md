@@ -90,7 +90,11 @@
   - 스크립트는 `Assets/Scripts/Progression/World`·`Save`에 두고, 저장 파일은 `persistentDataPath/save.json`이다. `IAbilityQuery` 구현은 인터페이스를 만드는 5단계에서 연결한다.
   - `WorldState.Apply`(불러오기)는 변경 알림을 보내지 않고, `Reset`(새 게임)은 알림을 보내 빈 상태로 저장을 덮어쓴다. 같은 값으로 바꾸면 알림·저장이 없다. 체크포인트가 없는 저장을 불러오면 맵 이름이 빈 문자열이 된다.
   - 검증: Title Run에서 능력 해금·기록 추가·체크포인트 등록마다 저장 파일이 갱신됐고, 새 `WorldState`에 불러와 같은 값을 얻었다. 버전 0 파일과 깨진 JSON은 저장 없음으로 처리됐다. `Map_Start`를 바로 Play하면 저장이 꺼진 빈 상태로 시작했고, 상태를 바꿔도 저장 파일이 생기지 않았다. 컴파일·Console 오류 0건, 검증 후 저장 파일은 삭제했다.
-- [ ] 3. 체크포인트: 보관 위치를 `WorldState`로 옮기고 `Health.RestoreFull`, `MapCheckpoint` 역할 축소, `CheckpointIndicator` 분리를 적용한다. 결과: 닿으면 회복·등록되고 리스폰이 기존처럼 동작한다.
+- [x] 3. 체크포인트: 보관 위치를 `WorldState`로 옮기고 `Health.RestoreFull`, `MapCheckpoint` 역할 축소, `CheckpointIndicator` 분리를 적용한다. 결과: 닿으면 회복·등록되고 리스폰이 기존처럼 동작한다.
+  - 리스폰은 월드 상태의 체크포인트를 쓰고, 없으면 Run 시작 맵·입장 id를 쓴다. `RestoreFull`은 사망 상태를 되살리지 않는다. 이동 중 기록 무시 조건은 없앴다(리스폰·이어하기로 체크포인트 위에 생성돼도 같은 값이라 저장하지 않는다).
+  - `CheckpointIndicator`는 `World.Changed`를 구독해 다른 체크포인트가 켜지면 원래 색으로 돌아간다. `MapCheckpoint.prefab` 루트에 추가했고 Scene은 바꾸지 않았다.
+  - 4단계 전까지는 월드 상태가 Title 복귀 후에도 남아, 같은 Play 안의 두 번째 Run이 이전 체크포인트로 리스폰한다.
+  - 검증: 체크포인트 없이 사망하면 `Map_Start`에서 리스폰했다. `Map_Second` 체크포인트에 닿으면 체력 7→10, 체크포인트 등록, 저장 파일 갱신, 표시 색 전환이 일어났다. 사망 후 같은 체크포인트 위치(오차 0)에서 리스폰했고, 다시 로드된 맵에서도 활성 색이었다. 컴파일·Console 오류 0건, 검증 후 저장 파일은 삭제했다.
 - [ ] 4. 새 게임·이어하기: `GameStartService`, Title 버튼·확인창, 체크포인트 기준 Run 시작을 연결한다. 결과: 이어하기가 저장된 체크포인트에서 시작한다.
 - [ ] 5. Dash 해금: 능력 관련 클래스와 Dash 에셋·획득 지점을 만든다. 결과: 획득 전 Dash 입력은 무시되고 획득 후 동작한다.
 - [ ] 6. 문서: `Work/Result/`에 결과를 정리하고 `Architecture/`에 월드 상태·저장·능력 해금 구조 문서를 추가한 뒤 이 계획을 삭제한다. 진행 현황·마일스톤·고정 맵·FSM 문서를 갱신한다.

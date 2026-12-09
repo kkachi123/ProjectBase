@@ -27,9 +27,6 @@ public class AdventureRunManager : MonoBehaviour
     public RunState State { get; private set; } = RunState.None;
     public bool IsTraveling { get; private set; }
 
-    public string CheckpointScene { get; private set; }
-    public string CheckpointEntryId { get; private set; }
-
     private Scene _playScene;
     private MapEntryService _mapEntry;
     private RunPlayerSpawner _playerSpawner;
@@ -64,8 +61,6 @@ public class AdventureRunManager : MonoBehaviour
         // Global Light가 맵과 함께 Unload되지 않도록 Play 씬이 Active인 동안 준비한다.
         PrepareLighting();
         _playScene = SceneManager.GetActiveScene();
-        CheckpointScene = _startMapScene;
-        CheckpointEntryId = _startEntryId;
 
         yield return _mapEntry.Enter(_startMapScene, _startEntryId);
         yield return _playerSpawner.Spawn(_mapEntry.EntryPosition, _playScene);
@@ -94,17 +89,6 @@ public class AdventureRunManager : MonoBehaviour
         IsTraveling = false;
     }
 
-    // 플레이 중 닿은 체크포인트를 리스폰 위치로 기록한다.
-    public bool SetCheckpoint(string sceneName, string entryId)
-    {
-        if (State != RunState.Playing || IsTraveling) return false;
-        if (CheckpointScene == sceneName && CheckpointEntryId == entryId) return false;
-
-        CheckpointScene = sceneName;
-        CheckpointEntryId = entryId;
-        return true;
-    }
-
     public void EndRun()
     {
         FinishRun(RunState.Completed, null, _notifyDialogue.PlayClear);
@@ -122,10 +106,15 @@ public class AdventureRunManager : MonoBehaviour
         FinishRun(RunState.Failed, Managers.Instance.Game.TriggerGameOver, _notifyDialogue.PlayGameOver);
     }
 
+    // 월드 상태의 체크포인트에서 다시 시작한다. 체크포인트가 없으면 시작 맵 입장 위치를 쓴다.
     private IEnumerator RespawnRoutine()
     {
         IsTraveling = true;
-        yield return _respawnFlow.Respawn(CheckpointScene, CheckpointEntryId, _playScene);
+        WorldState world = Managers.Instance.World;
+        bool hasCheckpoint = !string.IsNullOrEmpty(world.CheckpointScene);
+        string sceneName = hasCheckpoint ? world.CheckpointScene : _startMapScene;
+        string entryId = hasCheckpoint ? world.CheckpointEntryId : _startEntryId;
+        yield return _respawnFlow.Respawn(sceneName, entryId, _playScene);
         IsTraveling = false;
     }
 
