@@ -1,6 +1,6 @@
 # 고정 맵 Scene 로드 구조
 
-Run은 상주하는 Play 씬 위에 고정 맵 Scene 하나를 Additive로 로드한다. Player·카메라·UI는 Play 씬에, 지형·입장 위치·Goal은 맵 Scene에 둔다. 이 문서는 현재 구현된 시작 맵 로드, 문을 통한 맵 이동, Player 배치, 카메라 경계·패럴랙스와 체크포인트 리스폰을 설명한다. 계획 중인 기능은 [고정 맵 Additive 구성 계획](../Work/Fixed_Map_Additive_Plan.md)을 따른다.
+Run은 상주하는 Play 씬 위에 고정 맵 Scene 하나를 Additive로 로드한다. Player·카메라·UI는 Play 씬에, 지형·입장 위치·Goal은 맵 Scene에 둔다. 이 문서는 현재 구현된 시작 맵 로드, 문을 통한 맵 이동, Player 배치, 카메라 경계·패럴랙스, 체크포인트 리스폰과 에디터 실행 보조를 설명한다. 도입 전후 비교는 [고정 맵 Additive 구성 결과](../Work/Result/Fixed_Map_Additive_Result.md)에 있다.
 
 ## 도입 의도
 
@@ -31,6 +31,7 @@ Title (Managers: DontDestroyOnLoad — SceneFlowManager, MapSceneLoader, Adventu
 | `MapEntryPoint` | 맵 Scene | 입장 id와 위치. |
 | `CameraFollow2D`·`CameraManager` | Play 씬 카메라·Title `Managers` | 대상 추적과 순간 이동. 현재 맵의 경계(`SetBounds`) 안으로 카메라 위치를 제한한다. |
 | `MapParallaxLayer` | 맵 Scene 배경 | 카메라 위치에 비례해 배경 레이어를 배치한다. |
+| `FixedMapPlayModeStarter` | Editor 스크립트 | 맵 Scene을 연 상태의 Play를 Title 시작 + 열린 맵 Run 시작으로 바꾼다. |
 | `MapCheckpoint` | 맵 Scene | Player가 닿으면 같은 오브젝트의 `MapEntryPoint` id를 `AdventureRunManager.SetCheckpoint`로 기록한다. |
 | `MapDoor` | 맵 Scene | `IInteractable`. 상호작용 시 `_targetScene`·`_targetEntryId`로 `TravelTo`를 호출한다. `_isLocked`면 무시한다. |
 | `PlayerSpawnManager` | Run 하위 | Player 생성·등록·제거. 생성된 Player는 Play 씬으로 옮긴다. |
@@ -130,6 +131,13 @@ Scene 간 참조는 직렬화할 수 없으므로 맵 Scene의 `MapRoot`가 상�
 - 경계는 `EnterMap`이 맵 로드 직후 지정하므로 시작과 문 이동 모두 첫 위치부터 경계가 적용된다.
 - `MapParallaxLayer`는 배치 위치를 기준으로 `위치 = 기준 + (카메라 − 기준) × factor`를 매 프레임 계산한다. 이동량을 누적하지 않아 맵 진입 때 카메라가 순간 이동해도 배경이 같은 결과 위치에 놓인다. `[DefaultExecutionOrder(100)]`로 카메라 추적 이후에 실행한다.
 
+### 에디터 실행 보조
+
+- `FixedMapPlayModeStarter`는 Play 진입(`ExitingEditMode`) 때 Active Scene 루트에 `MapRoot`가 있고 Build Settings에 등록돼 있으면 `EditorSceneManager.playModeStartScene`을 Title로 지정한다. 맵 이름과 입장 id는 도메인 리로드를 넘도록 `SessionState`에 둔다.
+- Play 진입 후 `Managers.Instance`가 준비되고 `SceneFlow`가 Title 상태가 되면 `AdventureRunManager.SetStartMap(맵, 입장 id)` 후 `SceneFlow.StartGame()`을 호출한다. 이후 흐름은 Title 버튼으로 시작한 Run과 같다.
+- 입장 id는 선택한 `MapEntryPoint`, 없으면 `MapRoot._entryPoints`의 첫 유효 항목이다. 맵 Scene은 Play 중 디스크에서 다시 로드되므로, 저장하지 않은 변경이 있으면 저장 여부를 묻고 취소하면 Play를 취소한다.
+- Play가 끝나면(`EnteredEditMode`) 시작 Scene 지정과 대기 값을 지운다. `SetStartMap`은 실행 중인 컴포넌트 값만 바꾸므로 Play 종료 후 Title의 `_startMapScene` 설정은 그대로다. 같은 Play 안에서 Title로 돌아가 다시 시작하면 지정한 맵에서 시작한다.
+
 ### 맵 Scene 소속 규칙
 
 - 맵 로드 후 Active Scene은 맵 Scene이므로, Run 중 부모 없이 생성된 오브젝트는 맵 Scene에 속해 맵과 함께 정리된다.
@@ -146,6 +154,7 @@ Scene 간 참조는 직렬화할 수 없으므로 맵 Scene의 `MapRoot`가 상�
 - 맵 Scene과 Play 씬의 소속이 분리돼 맵을 교체해도 Player·카메라·UI·조명을 다시 만들지 않는다.
 - 시작과 문 이동이 같은 `EnterMap`을 사용해 맵 로드·입장 위치·카메라 경계 처리가 한 곳에 있다.
 - 맵마다 카메라 경계를 Inspector 값으로 정해 맵 밖 빈 공간이 보이지 않는다.
+- 맵 Scene을 연 채로 Play해도 정상 Run과 같은 초기화로 그 맵에 진입한다.
 - 사망이 Run 종료 대신 체크포인트 복귀로 이어지며, Player 생성 경로(`SpawnPlayer`)를 시작과 리스폰이 공유한다.
 - 로드 실패(Build Settings 누락, `MapRoot` 누락, 입장 id 누락)가 사유와 함께 기존 실패 경로로 처리된다.
 
@@ -160,5 +169,6 @@ Scene 간 참조는 직렬화할 수 없으므로 맵 Scene의 `MapRoot`가 상�
 
 - 화면 비율 16:9(화면 절반 폭 8.89)에서 경계 x −12~33, y −3~9인 맵의 카메라가 x −3.11~24.11, y 2~4로 제한됐다. 문 이동 직후 카메라는 입장 위치의 경계 안 좌표(−3.11, 2)였고 배경 레이어는 계산 위치와 같았다.
 - 체크포인트 없이 사망하면 시작 위치, `Map_Second` 체크포인트 기록 후 `Map_Start`에서 사망하면 `Map_Second` 체크포인트(1, 0.86)에 새 Player가 체력 10으로 생성됐다. 로드된 맵은 하나였고 입력·HUD·카메라가 새 Player에 연결됐다.
+- `Map_Second`를 연 상태의 Play에서 선택한 `Checkpoint_Mid`(1, 0.86)와 선택이 없을 때 `FromStart`(−8, 0.86)로 진입했고 Managers·HUD·조명·입력이 초기화됐다.
 
-세부 기록은 [고정 맵 로그](../Refactoring_Log/Fixed_Map_Refactoring_Log.md)를 참고한다. 랜덤 맵 EditMode 테스트는 이번 변경 후 실행하지 않았다.
+세부 기록은 [고정 맵 로그](../Refactoring_Log/Fixed_Map_Refactoring_Log.md)를 참고한다.

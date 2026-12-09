@@ -114,6 +114,13 @@ public class AdventureRunManager : MonoBehaviour
         IsTraveling = false;
     }
 
+    // 다음 Run의 시작 맵과 입장 위치를 바꾼다. 에디터에서 연 맵 Scene으로 바로 시작할 때 사용한다.
+    public void SetStartMap(string sceneName, string entryId)
+    {
+        _startMapScene = sceneName;
+        _startEntryId = entryId;
+    }
+
     // 플레이 중 닿은 체크포인트를 리스폰 위치로 기록한다.
     public bool SetCheckpoint(string sceneName, string entryId)
     {

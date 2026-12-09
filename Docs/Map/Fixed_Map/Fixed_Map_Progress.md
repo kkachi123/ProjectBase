@@ -1,6 +1,6 @@
 # 고정 맵 개발 진행 현황
 
-손으로 배치한 맵 Scene을 Play 씬 위에 Additive로 로드하는 횡스크롤 탐험 구성의 개발·검증 상태와 다음 작업을 정리한다. 진행 중인 계획은 [고정 맵 Additive 구성 계획](Work/Fixed_Map_Additive_Plan.md), 상세 변경·검증 이력은 [고정 맵 로그](Refactoring_Log/Fixed_Map_Refactoring_Log.md)를 기준으로 한다.
+손으로 배치한 맵 Scene을 Play 씬 위에 Additive로 로드하는 횡스크롤 탐험 구성의 개발·검증 상태와 다음 작업을 정리한다. 완료한 계획의 결과는 [고정 맵 Additive 구성 결과](Work/Result/Fixed_Map_Additive_Result.md), 상세 변경·검증 이력은 [고정 맵 로그](Refactoring_Log/Fixed_Map_Refactoring_Log.md)를 기준으로 한다.
 
 ## 현재 상태
 
@@ -10,7 +10,7 @@
 | 맵 이동 | 완료 | 문 상호작용으로 `Map_Start`↔`Map_Second`를 왕복한다. Player·카메라·UI·Global Light가 같은 인스턴스로 유지된다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#3-맵-이동) |
 | 카메라 | 완료 | 맵별 `MapRoot._cameraBounds` 안으로 카메라를 제한하고, 맵 진입 시 경계 안 위치로 즉시 맞춘다. 배경은 `MapParallaxLayer`로 원경·중경을 다르게 움직인다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#4-카메라-경계와-패럴랙스) |
 | 체크포인트·리스폰 | 완료 | `MapCheckpoint`에 닿으면 기록하고, 사망 시 체크포인트 맵을 다시 로드해 새 Player로 시작한다. 맵 안 상태는 초기화되고 인벤토리는 유지된다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#5-체크포인트와-리스폰) |
-| 에디터 실행 보조 | 미시작 | 맵 Scene만 연 상태에서 Play하면 Play 씬과 함께 실행되도록 한다. |
+| 에디터 실행 보조 | 완료 | 맵 Scene을 연 상태에서 Play하면 Title을 거쳐 그 맵으로 Run을 시작한다. 선택한 `MapEntryPoint`, 없으면 첫 입장 위치에 선다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#6-에디터-실행-보조) |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분하며, 필요한 검증이 남아 있으면 완료로 표시하지 않는다.
 
@@ -60,17 +60,19 @@
 
 완료 기준: 다른 맵에서 사망해도 체크포인트 맵·위치로 복귀하고 정한 유지 범위가 적용된다.
 
-### 5. 에디터 실행 보조 — 미시작
+### 5. 에디터 실행 보조 — 완료
 
 목표: 맵 Scene 작업 중 바로 Play해 확인할 수 있다.
 
-- [ ] 맵 Scene만 연 상태에서 Play하면 Title·Play 씬 흐름을 거쳐 해당 맵으로 진입한다.
+- [x] `FixedMapPlayModeStarter`(Editor)가 Active Scene에 `MapRoot`가 있으면 Play 시작 Scene을 Title로 지정하고, Managers 초기화 후 `AdventureRunManager.SetStartMap`과 `StartGame`으로 열린 맵에서 Run을 시작한다.
+- [x] 입장 위치는 Hierarchy에서 선택한 `MapEntryPoint`, 없으면 `MapRoot._entryPoints`의 첫 항목이다. `Tools > Fixed Map > Play From Open Map`으로 끌 수 있다.
+- [x] 선택 체크포인트·첫 입장 위치 진입, 진입 후 문 이동, 기능 끄기, Play 종료 후 시작 Scene 해제, Title 직접 Play를 확인했다.
 
 완료 기준: 열린 맵 Scene에서 Play해도 Managers·Player·UI가 정상 초기화된다.
 
 ## 보류·의존성
 
-- **랜덤 맵:** `MapManager`, `RoomMapFactory`, `MapGenerator`, RoomTemplate 카탈로그, `RoomMapGeneratorWindow`, EditMode 테스트는 보존하고 Run에서 분리했다. 재개 시 생성 흐름을 호출하는 맵 Scene으로 연결한다. 상태는 [맵 작업 진행 현황](../Map_Progress.md)을 따른다.
+- **랜덤 맵:** 프로젝트 범위에 포함하지 않는다. `MapManager`, `RoomMapFactory`, `MapGenerator`, RoomTemplate 카탈로그, `RoomMapGeneratorWindow`는 코드·데이터만 보존하고 Run에서 분리했다. 랜덤 맵 EditMode 테스트(`Assets/Tests/EditMode/MapGeneration`)와 테스트 전용 `AssemblyInfo.cs`는 삭제했다.
 - **Title 복귀 메뉴:** `AdventureRunManager`가 `Playing` 상태면 `StartRun`을 건너뛰므로, Run 종료 경로 밖에서 Title로 돌아가는 기능은 `ClearRun`을 먼저 호출해야 한다.
 - **조명 탐색:** `AdventureRunManager.PrepareLighting`과 `LightingManager`는 Run 시작 시 한 번 `FindFirstObjectByType`·`FindObjectsByType`로 기존 객체를 찾는다. 기존 코드이며 직접 할당 방식으로의 정리는 별도 작업이다.
 - **아이템 재획득:** 리스폰하면 맵 아이템이 다시 생성되지만 인벤토리는 유지돼 같은 아이템을 다시 얻을 수 있다. 현재 고정 맵에는 아이템이 없으며, 맵 오브젝트 상태 저장은 아이템·문 배치 시 정한다.
@@ -81,7 +83,7 @@
 
 - **기술 구조** — [고정 맵 Scene 로드 구조](Architecture/Fixed_Map_Scene_Loading_Architecture.md)
 - **제작 가이드** — [고정 맵 Scene 제작](ProjectSkill/Fixed_Map_Scene_Creation_Guide.md)
-- [고정 맵 Additive 구성 계획](Work/Fixed_Map_Additive_Plan.md) · [고정 맵 로그](Refactoring_Log/Fixed_Map_Refactoring_Log.md)
+- [고정 맵 Additive 구성 결과](Work/Result/Fixed_Map_Additive_Result.md) · [고정 맵 로그](Refactoring_Log/Fixed_Map_Refactoring_Log.md)
 - [맵 작업 진행 현황](../Map_Progress.md) · [AI 협업 개발 절차](../../AI_Assisted_Development_Workflow.md) · [Plan 작성 기준](../../Skill/Plan_Guide.md)
 
 각 작업을 마치면 이 문서의 상태·체크리스트·다음 작업을 갱신한다. 상세 변경과 관찰 근거는 로그에 남기고, 맵 Scene 구성 규칙이 바뀌면 제작 가이드를 갱신한다. 확인하지 않은 결과는 미검증으로 유지한다.
