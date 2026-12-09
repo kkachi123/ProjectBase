@@ -31,13 +31,15 @@ namespace ProjectRE
         };
 
         /// <summary>보스의 현재 체력 구간에 맞는 발사 수와 반복 횟수를 선택해 후속 탄환 공격을 시작한다.</summary>
+        /// <remarks>보스나 Player가 사망하면 남은 준비탄을 거두고 연사를 중단한다.</remarks>
         internal override void Execute(BossAttackContext context, float attackDirection)
         {
             var encounter = context.Encounter;
-            if (!encounter.HasLivingPlayer || !context.Owner.TryGetComponent<PooledBulletEmitter2D>(out var emitter))
+            if (!encounter.HasLivingPlayer)
                 return;
 
-            var health = context.Owner.GetComponent<Health>();
+            var health = context.Health;
+            var emitter = context.Owner.GetComponent<PooledBulletEmitter2D>();
             double scaledHealth = health.CurrentHealth.Value * 100d;
             float closestLimit = float.PositiveInfinity;
             HealthBand selected = default;
@@ -51,9 +53,8 @@ namespace ProjectRE
                 closestLimit = band.MaxHealthPercent;
             }
 
-            if (selected.Repetitions > 0)
-                emitter.Begin(_volley, selected.ProjectileCount, selected.Repetitions,
-                    () => encounter.HasLivingPlayer ? encounter.PlayerPosition : null);
+            emitter.Begin(_volley, selected.ProjectileCount, selected.Repetitions,
+                () => !health.IsDead.Value && encounter.HasLivingPlayer ? encounter.PlayerPosition : null);
         }
     }
 }

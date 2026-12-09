@@ -6,7 +6,7 @@
 
 기존 검기와 Flying Eye 탄환은 발사할 때 `Instantiate()`하고 소멸 모션이 끝나면 `Destroy()`한다. 어깨 Fireball은 한 번의 착지 뒤 여러 발을 준비하고 순차 발사하므로, 소멸한 인스턴스를 다음 발사에서 다시 사용하도록 했다.
 
-초기 풀링 구현에서는 `AgentProjectile2D`가 발사 전 표시와 풀 반환까지 처리했다. 현재 공용 클래스는 발사 후 이동·충돌·피해·소멸을 실행하고, 풀 반환과 준비 연출은 각각 `PooledProjectile2D`와 발사 컴포넌트에서 처리한다. [투사체 책임 분리 기록](../Refactoring_Log/FSM_Refactoring_Source_Log.md#449-어깨-탄환과-공용-투사체의-종료-책임-분리)
+초기 풀링 구현에서는 `AgentProjectile2D`가 발사 전 표시와 풀 반환까지 처리했다. 현재 공용 클래스는 발사 후 이동·충돌·피해·소멸을 실행한다. 풀 반환과 준비탄 모션 초기화는 `PooledProjectile2D`가, 배치 좌표는 `BulletFormation2D`가, 준비·발사 일정은 발사 컴포넌트가 처리한다. [투사체 책임 분리 기록](../Refactoring_Log/FSM_Refactoring_Source_Log.md#449-어깨-탄환과-공용-투사체의-종료-책임-분리)
 
 ## 구현 내용
 
@@ -25,6 +25,7 @@ config:
         placements:
             BossBulletAttackSO: { row: 1, column: 1 }
             PooledBulletEmitter2D: { row: 2, column: 1 }
+            BulletFormation2D: { row: 1, column: 2 }
             SceneProjectilePool: { row: 3, column: 1 }
             ObjectPool: { row: 4, column: 1 }
             AgentProjectile2D: { row: 2, column: 2 }
@@ -41,6 +42,10 @@ classDiagram
         -SceneProjectilePool _pool
         ~Begin(settings, count, repetitions, target)
         -CancelPrepared()
+    }
+
+    class BulletFormation2D {
+        +GetSlot(index, count, arcHeight, radius, obstacles)
     }
 
     class SceneProjectilePool {
@@ -62,11 +67,14 @@ classDiagram
 
     class PooledProjectile2D {
         -SceneProjectilePool _pool
+        ~PrepareHeld()
         #FinishProjectile()
     }
 
     BossBulletAttackSO --> PooledBulletEmitter2D : 발사 요청
     PooledBulletEmitter2D --> SceneProjectilePool : 조회·대여·취소
+    PooledBulletEmitter2D --> BulletFormation2D : 배치 좌표
+    PooledBulletEmitter2D --> PooledProjectile2D : 준비탄 초기화
     SceneProjectilePool *-- ObjectPool : 관리
     AgentProjectile2D <|-- PooledProjectile2D
     PooledProjectile2D --> SceneProjectilePool : 소멸 후 반환
@@ -75,11 +83,12 @@ classDiagram
 
 | 구성 | 책임 |
 | --- | --- |
-| `BossBulletAttackSO` | 주 공격의 정상 종료 후 보스 루트의 체력과 발사기를 조회하고 현재 체력 구간의 발사 수와 반복 수를 전달한다. |
-| `PooledBulletEmitter2D` | 요청받은 탄환을 두 기준점 사이의 반원으로 펼치고, 발사 순간 대상 위치를 조준한다. |
+| `BossBulletAttackSO` | 주 공격의 정상 종료 후 context의 보스 체력으로 체력 구간을 고르고 보스 루트의 발사기에 발사 수와 반복 수를 전달한다. 조준 대상은 보스와 Player가 모두 살아 있을 때만 제공한다. |
+| `PooledBulletEmitter2D` | 준비 → 펼침 → 순차 발사 일정을 관리하고, 발사 순간 대상 위치를 조준한다. 조준 대상이 없어지면 남은 준비탄을 풀로 돌려보낸다. |
+| `BulletFormation2D` | 배치 기준 Transform의 로컬 좌표로 두 기준점 사이 반원 위 출발·도착 위치를 계산하고, 지형에 묻히지 않게 제한한다. 벽 검사 반지름에는 기준과 Prefab 스케일을 반영한다. |
 | `SceneProjectilePool` | `(Scene, PooledProjectile2D Prefab)` 키로 풀을 조회한다. `ObjectPool<PooledProjectile2D>`를 통해 인스턴스를 생성·대여·회수한다. |
 | `AgentProjectile2D` | 발사 후 이동, 수명, 충돌과 피해를 처리한다. 소멸 모션이 끝나면 `FinishProjectile()`을 호출하며 기본 구현은 오브젝트를 파괴한다. |
-| `PooledProjectile2D` | `FinishProjectile()`을 재정의해 자신을 대여한 풀에 반환한다. |
+| `PooledProjectile2D` | `PrepareHeld()`로 대여한 탄환을 활성화하고 비행 모션부터 다시 재생한다. `FinishProjectile()`을 재정의해 자신을 대여한 풀에 반환한다. |
 
 ### 대여와 반환
 
@@ -96,8 +105,8 @@ sequenceDiagram
     V->>P: GetOrCreate(scene, prefab)
     V->>P: Rent()
     P-->>V: 물리가 꺼진 준비탄
-    V->>F: Visual 아래에 배치하고 준비 모션 표시
-    alt 발사기 비활성화 또는 조준 대상 없음
+    V->>F: Visual 아래에 배치하고 PrepareHeld()
+    alt 발사기 비활성화, 보스 사망 또는 Player 사망
         V->>P: Return(미발사 탄환)
     else 발사
         V->>F: 풀 아래로 이동 후 Initialize()
@@ -108,14 +117,14 @@ sequenceDiagram
 ```
 
 - **씬과 Prefab 단위로 공유한다.** `GetOrCreate()`는 발사자의 `gameObject.scene`과 탄환 Prefab으로 정적 딕셔너리를 조회한다. 첫 사용 때만 같은 씬의 루트에 `DemonSlime_Fireball Pool`을 만든다. [풀 조회와 생성](../../../Assets/Scripts/Projectile/SceneProjectilePool.cs#L15)
-- **보스와 발사탄의 수명을 분리한다.** 준비탄은 두 발사 기준점이 달린 보스 `Visual` 아래에서 움직인다. 발사 즉시 씬 풀 아래로 옮기므로, 보스 사망이나 비활성화 시에도 발사를 마친 탄환은 자기 수명에 따라 소멸한다. [준비 및 발사](../../../Assets/Scripts/Projectile/PooledBulletEmitter2D.cs)
+- **보스와 발사탄의 수명을 분리한다.** 준비탄은 두 발사 기준점이 달린 보스 `Visual` 아래에서 움직인다. 보스가 사망하거나 비활성화되면 아직 발사하지 않은 준비탄은 풀로 돌아간다. 발사한 탄환은 즉시 씬 풀 아래로 옮기므로 자기 수명에 따라 소멸한다. [준비 및 발사](../../../Assets/Scripts/Projectile/PooledBulletEmitter2D.cs)
 - **씬이 언로드되면 정리한다.** 풀의 `OnDestroy()`가 딕셔너리에서 키를 제거하고 `Dispose()`를 호출해 보관 중인 인스턴스를 정리한다. 풀 아래에서 비행하거나 소멸 중인 탄환은 씬 오브젝트로 함께 제거된다. Additive 로딩에서 활성 씬만 바꾸면 소유 씬의 풀은 유지된다. [풀 종료 처리](../../../Assets/Scripts/Projectile/SceneProjectilePool.cs#L63)
 
 ## 사용법
 
 1. **탄환 Prefab을 연결한다.** Rigidbody2D와 트리거 Collider2D를 가진 Prefab에 `PooledProjectile2D`를 붙이고 `ProjectileDataSO.Prefab`에 연결한다. 속도·비행 수명·장애물 레이어는 `ProjectileDataSO`에 설정한다. [Fireball Prefab](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_Fireball.prefab) · [Fireball 설정 SO](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_FireballData.asset)
 2. **Animator 종료 이벤트를 연결한다.** 어깨 탄환이 준비될 때 표시할 `Flight` State를 둔다. `IsDissolving`이 켜지면 소멸 모션으로 전환하고, 마지막 부분의 Animation Event에서 `OnProjectileDeathFinished()`를 호출한다. [Fireball Animator](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_Fireball.controller) · [소멸 Clip](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_FireballImpact.anim)
-3. **후속 공격과 발사 위치를 연결한다.** `BossBulletAttackSO`에 Fireball SO와 발사 설정을 넣고 주 공격 SO의 후속 슬롯에 할당한다. 보스 Prefab의 루트에 `PooledBulletEmitter2D`를 두고 두 발사 기준점을 연결한다. 주 공격이 정상 완료되면 Handler가 탄환 전략을 실행하고, 발사기가 씬 풀에서 준비탄을 대여한다. [데몬 슬라임 Prefab](../../../Assets/Prefabs/Agent/Boss/DemonSlime/DemonSlime.prefab) · [후속 전략 SO](../../../Assets/Prefabs/Agent/Boss/DemonSlime/ScriptableObjects/FollowUpAttacks/DemonSlimeBulletAttack.asset)
+3. **후속 공격과 발사 위치를 연결한다.** `BossBulletAttackSO`에 Fireball SO와 발사 설정을 넣고 주 공격 SO의 후속 슬롯에 할당한다. 보스 Prefab의 루트에 `PooledBulletEmitter2D`를 두고 배치 기준 Transform(`Visual`)과 두 발사 기준점을 연결한다. 주 공격이 정상 완료되면 Handler가 탄환 전략을 실행하고, 발사기가 씬 풀에서 준비탄을 대여한다. [데몬 슬라임 Prefab](../../../Assets/Prefabs/Agent/Boss/DemonSlime/DemonSlime.prefab) · [후속 전략 SO](../../../Assets/Prefabs/Agent/Boss/DemonSlime/ScriptableObjects/FollowUpAttacks/DemonSlimeBulletAttack.asset)
 
 ## 개선 효과와 검증 근거
 

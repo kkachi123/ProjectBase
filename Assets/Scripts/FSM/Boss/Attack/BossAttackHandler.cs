@@ -34,7 +34,7 @@ namespace ProjectRE
         {
             _animation = animation;
             _context = context;
-            _health = context.Owner.GetComponent<Health>();
+            _health = context.Health;
             foreach (var definition in _attackDefinitions)
             {
                 var source = definition.Attack;

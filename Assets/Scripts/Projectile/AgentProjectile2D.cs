@@ -6,6 +6,9 @@ namespace ProjectRE
     [RequireComponent(typeof(Animator), typeof(Rigidbody2D))]
     public class AgentProjectile2D : MonoBehaviour
     {
+        private static readonly int DissolvingParameter = Animator.StringToHash("IsDissolving");
+        private static readonly int FlightState = Animator.StringToHash("Flight");
+
         private ProjectileDataSO _data;
         private Vector2 _direction;
         private Vector2 _origin;
@@ -74,7 +77,7 @@ namespace ProjectRE
             _active = false;
             _dissolving = true;
             _body.simulated = false;
-            _animator.SetBool("IsDissolving", true);
+            _animator.SetBool(DissolvingParameter, true);
         }
 
         // 소멸 Clip 종료 Event.
@@ -88,5 +91,13 @@ namespace ProjectRE
         }
 
         protected virtual void FinishProjectile() => Destroy(gameObject);
+
+        // 재사용 투사체의 소멸 상태를 해제하고 비행 모션을 처음부터 재생한다.
+        protected void RestartFlight()
+        {
+            _animator.SetBool(DissolvingParameter, false);
+            _animator.Play(FlightState, 0, 0f);
+            _animator.Update(0f);
+        }
     }
 }

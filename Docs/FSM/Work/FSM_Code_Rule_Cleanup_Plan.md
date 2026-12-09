@@ -38,7 +38,7 @@ FSM과 보스 탄환 코드를 작업 지침의 코드 구조 원칙에 맞춘�
   - `BossController.Activate`는 공용 연결로 `BossEncounter.BindPlayer`를 호출하고, `OnDisable`에서 연결을 해제한다.
   - 결과: 고정 맵 Run에 배치한 보스가 Player 진입을 감지한다.
   - 검증: `Map_Start`에 임시 생성한 보스가 Run Player에 연결돼 공격했고, 리스폰 후 Console 오류 0건이었다. `InGame`에서는 `ScenePlayerManager` Player에 연결됐다. 고정 맵에 임시 생성한 Skeleton·Flying Eye도 Run Player를 추적했다.
-- [ ] **2. 탄환 연사 역할 분리와 사망 중단**
+- [x] **2. 탄환 연사 역할 분리와 사망 중단**
   - 반원 좌표 계산과 벽 제한을 `BulletFormation2D`로 옮긴다. 벽 검사 반지름에 프리팹 스케일을 반영한다.
   - 탄환 Animator 초기화는 `PooledProjectile2D.PrepareHeld()`가 맡는다. 모션 문자열은 투사체 쪽 한 곳에만 둔다.
   - `BossBulletAttackSO`의 대상 조건을 "보스 생존 + Player 생존"으로 바꾼다. 이 조건이 깨지면 emitter가 준비탄을 풀로 돌려보낸다.
@@ -48,6 +48,7 @@ FSM과 보스 탄환 코드를 작업 지침의 코드 구조 원칙에 맞춘�
     - `Repetitions > 0` 확인 (체력 구간은 100% 항목이 필수다)
     - `FormerlySerializedAs`
   - 결과: 연사 중 보스가 죽으면 남은 탄이 발사되지 않는다.
+  - 검증: 고정 맵 Run에서 체력 100%는 2발, 40%는 5발을 준비했다. 100%는 2발을 모두 발사했고, 준비 중 보스·Player가 사망하면 준비탄이 풀로 돌아가고 발사되지 않았다. Console 오류는 0건이었다. 벽 근처 배치는 계산식 변경이 없어 따로 확인하지 않았다.
 - [ ] **3. 지형 검사 통합과 점프 공격 정리**
   - `BodyTerrainProbe2D`를 추가한다. 몸통 Collider, 지형 `ContactFilter2D`, 버퍼를 보관하며 바닥 접촉 여부와 벽까지 거리를 반환한다.
   - 점프 공격은 다음과 같이 바꾼다.
