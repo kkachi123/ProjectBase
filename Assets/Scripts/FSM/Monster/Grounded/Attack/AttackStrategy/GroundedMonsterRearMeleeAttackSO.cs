@@ -13,13 +13,11 @@ namespace ProjectRE
         private float _targetFacing;
         private float _endTime;
 
-        public override void Initialize(GroundedMotor2D motor, GroundedMovementHandler2D movement,
-            GroundedMonsterTargetHandler target, GroundedMonsterAnimator animator, AgentMeleeHitHandler2D hitHandler,
-            float arrivalDistance, int animatorAttackType)
+        public override void Initialize(GroundedMonsterAttackContext context, int animatorAttackType)
         {
-            base.Initialize(motor, movement, target, animator, hitHandler, arrivalDistance, animatorAttackType);
-            _movement = movement;
-            _arrivalDistance = arrivalDistance;
+            base.Initialize(context, animatorAttackType);
+            _movement = context.Movement;
+            _arrivalDistance = context.ArrivalDistance;
         }
 
         /// <summary>대상 방향·제한 시각 고정. 실제 공격 모션은 보류.</summary>

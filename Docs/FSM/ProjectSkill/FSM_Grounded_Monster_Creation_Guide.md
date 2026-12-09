@@ -36,7 +36,7 @@
 - 전략은 State를 전환하지 않고 Preparing/Attacking/Completed/Failed/TargetLost 결과만 기록.
 - 지속 처리는 GroundedMonsterAttackState.OnExecute에서 호출. 전략 자체 Update·Coroutine 없음.
 - End는 정상·피격·사망·Disable·Destroy에 필요한 이동·표시·구독 정리.
-- Handler.Initialize에서 장착 SO를 개체별로 한 번 Instantiate하고 기존 Motor·이동·대상·Animator·타격·도착 범위·모션값을 Initialize로 주입. 각 구현은 사용하는 참조만 저장.
+- Handler.Initialize에서 장착 SO를 개체별로 한 번 Instantiate하고 `Initialize(GroundedMonsterAttackContext, animatorAttackType)`으로 주입. context(Motor·이동·대상·Animator·타격·도착 범위)는 한 번 만들어 모든 복제본이 공유하고, 모션값은 장착 항목마다 따로 전달. 각 구현은 사용하는 참조만 저장.
 - 실행 참조·Status·타이머는 복제본에만 보관. 원본의 Play 중 수정은 다음 초기화부터 반영하며 SO 생명주기 콜백에서 공격을 시작하지 않음.
 - Disable/Enable은 복제본을 재사용. Controller.OnDestroy는 State Exit 후 Handler.Dispose로 복제본 제거. 배후 SO 내부에 하위 SO·별도 전략 객체를 생성하지 않음.
 - 정상 공격 End부터 다음 간격 적용. 실패·중단을 정상 완료로 기록하지 않음.

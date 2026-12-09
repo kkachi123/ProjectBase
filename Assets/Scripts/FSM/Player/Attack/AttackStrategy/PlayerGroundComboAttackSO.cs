@@ -11,13 +11,12 @@ namespace ProjectRE
         private IComboAnimation _animator;
         private AgentMeleeHitHandler2D _hitHandler;
 
-        public override void Initialize(GroundedMotor2D motor, IAgentCombatInput combatInput,
-            IComboAnimation animator, AgentMeleeHitHandler2D hitHandler)
+        public override void Initialize(PlayerAttackContext context)
         {
-            _motor = motor;
-            _combatInput = combatInput;
-            _animator = animator;
-            _hitHandler = hitHandler;
+            _motor = context.Motor;
+            _combatInput = context.CombatInput;
+            _animator = context.Animator;
+            _hitHandler = context.HitHandler;
         }
 
         /// <summary>수평 이동 정지 및 공격 중 콤보 입력 구독.</summary>
