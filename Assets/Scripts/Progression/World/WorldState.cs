@@ -4,7 +4,7 @@ namespace ProjectRE
     using System.Collections.Generic;
 
     /// <summary>해금 능력·1회성 기록·마지막 체크포인트를 보관하고 변경을 알린다.</summary>
-    public class WorldState
+    public class WorldState : IAbilityQuery
     {
         private readonly HashSet<string> _abilities = new();
         private readonly HashSet<string> _records = new();
@@ -16,6 +16,8 @@ namespace ProjectRE
         public string CheckpointEntryId { get; private set; }
 
         public bool HasAbility(string abilityId) => _abilities.Contains(abilityId);
+
+        public bool IsUnlocked(AbilityDefinition ability) => HasAbility(ability.Id);
 
         public void UnlockAbility(string abilityId)
         {

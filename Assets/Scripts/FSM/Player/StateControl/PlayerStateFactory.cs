@@ -20,6 +20,8 @@
         public IAgentDashInput DashInput { get; set; }
         public PlayerDashHandler2D DashHandler { get; set; }
         public PlayerAttackHandler AttackHandler { get; set; }
+        public IAbilityQuery Abilities { get; set; }
+        public AbilityDefinition DashAbility { get; set; }
     }
 
     /// <summary>Player 전용 State를 생성하고 입력 이벤트·접지·모션 종료에 따른 전이를 구성한다.</summary>
@@ -36,10 +38,14 @@
 
         protected override void ConfigureTransitions(PlayerStateFactoryData data, Dictionary<Type, AgentStateBase> states)
         {
+            // Dash는 해금 능력이다. 해금 전 입력은 소비만 하고 전이하지 않는다.
+            ITransitionRule Dash() =>
+                new AbilityGatedTransition(new DashTransition(data.DashInput, data.DashHandler), data.Abilities, data.DashAbility);
+
             // 각 State에서는 먼저 등록한 규칙부터 평가한다. 지상에서는 피격을 행동 입력보다 우선한다.
             var grounded = states[typeof(GroundedState)];
             grounded.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
-            grounded.AddTransition(new DashTransition(data.DashInput, data.DashHandler));
+            grounded.AddTransition(Dash());
             grounded.AddTransition(new JumpTransition(data.JumpInput, data.GroundDetector));
             grounded.AddTransition(new AttackTransition(data.CombatInput, data.AttackStarter));
             grounded.AddTransition(new ConditionTransition(typeof(FallState),
@@ -47,13 +53,13 @@
 
             var jump = states[typeof(JumpState)];
             jump.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
-            jump.AddTransition(new DashTransition(data.DashInput, data.DashHandler));
+            jump.AddTransition(Dash());
             jump.AddTransition(new ConditionTransition(typeof(FallState), () => data.Motor.VerticalVelocity <= 0f));
             jump.AddTransition(new AttackTransition(data.CombatInput, data.AttackStarter));
 
             var fall = states[typeof(FallState)];
             fall.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
-            fall.AddTransition(new DashTransition(data.DashInput, data.DashHandler));
+            fall.AddTransition(Dash());
             // 착지 시 수직 속도 오차 허용.
             fall.AddTransition(new ConditionTransition(typeof(GroundedState),
                 () => data.GroundDetector.IsGrounded && data.Motor.VerticalVelocity <= 0.01f));

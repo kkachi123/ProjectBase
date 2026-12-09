@@ -11,6 +11,10 @@ namespace ProjectRE
         public PlayerController CurrentPlayer { get; private set; }
         public PlayerInput Input { get; private set; }
 
+        /// <summary>Trigger에 닿은 Collider가 현재 Player의 몸통인지 확인한다.</summary>
+        public bool IsCurrentPlayer(UnityEngine.Collider2D other) =>
+            CurrentPlayer != null && other.attachedRigidbody != null && other.attachedRigidbody.gameObject == CurrentPlayer.gameObject;
+
         /// <summary>Player와 그 입력을 현재 대상으로 등록하고 교체를 알린다.</summary>
         public void RegisterPlayer(PlayerController player)
         {

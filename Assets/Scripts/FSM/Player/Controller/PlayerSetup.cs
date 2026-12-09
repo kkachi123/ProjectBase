@@ -13,6 +13,8 @@ namespace ProjectRE
     public sealed class PlayerSetup : MonoBehaviour
     {
         [SerializeField] private PlayerMotorData _motorData;
+        [Tooltip("월드 상태에서 해금돼야 Dash 전이를 허용하는 능력입니다.")]
+        [SerializeField] private AbilityDefinition _dashAbility;
 
         internal PlayerRuntime Build(PlayerStatData stats, Health health, IAnimationEventSource animationEvents)
         {
@@ -46,7 +48,10 @@ namespace ProjectRE
                 DashHandler = dash,
                 AttackHandler = attack,
                 AnimationEventSource = animationEvents,
-                AttackStarter = attack
+                AttackStarter = attack,
+                // Managers 없이 실행한 Scene(InGame 등)에는 월드 상태가 없어 모든 능력을 허용한다.
+                Abilities = Managers.Instance != null ? Managers.Instance.World : new AllAbilitiesUnlocked(),
+                DashAbility = _dashAbility
             });
 
             return new PlayerRuntime
