@@ -45,10 +45,10 @@ classDiagram
 
 | 책임 | 구현 |
 | --- | --- |
-| 공통 실행 | `AgentController`가 현재 State를 실행하고 교체하며, 공격 프레임·공격 모션 완료·사망 모션 완료를 전달한다. `AgentStateBase`는 등록 순서대로 전이를 평가하며 진입·종료 때 이벤트형 전이를 구독·해제한다. |
-| Player | `PlayerSetup`이 입력·이동·공격을 초기화해 `PlayerStateFactory`에 전달한다. `PlayerController`는 첫 지상 상태 진입 후 스폰 준비를 공개하고 사망 모션 종료 후 Run 실패를 알린다. |
+| 공통 실행 | `AgentController`가 현재 State를 실행하고 교체하며, 공격 프레임·공격 모션 완료·사망 모션 완료를 전달한다. `AgentStateBase`는 등록 순서대로 전이를 평가하며 진입·종료 때 이벤트형 전이를 구독·해제한다. 전이 목록은 `AddTransition`으로만 추가하고, 전환 알림은 `OnTransition` event로 구독한다. |
+| Player | `PlayerSetup`이 입력·이동·공격을 초기화해 `PlayerStateFactory`에 전달한다. Attack·Dash·Jump 전이는 입력 구독과 요청 플래그를 `InputRequestTransition`에서 공유하며, 공격 요청은 시작될 때까지 유지하고 Dash·Jump 요청은 한 번 평가 후 소비한다. 입력 차단에 쓰는 `PlayerInput`은 `TestPlayerManager.RegisterPlayer`가 Player와 함께 등록한다. `PlayerController`는 첫 지상 상태 진입 후 스폰 준비를 공개하고 사망 모션 종료 후 Run 실패를 알린다. |
 | 일반 몬스터 | 지상·비행 Setup이 이동 부품과 Factory를 연결한다. 하나의 `MonsterController`가 Player 연결·State 실행과 실행 SO 해제를 담당한다. `MonsterTargetHandler`와 `MonsterWaitState`는 공통 감지와 대기 규칙을 제공한다. |
-| 보스 | `BossController`가 Prefab의 `BossCombatSetup`에서 상태 목록·시작 상태·실행 의존성을 받는다. `DemonSlimeCombatSetup`이 이동·센서·공격 전략을 연결하고 전투 규칙은 `DemonSlimeStateFactory`가 구성한다. |
+| 보스 | `BossController`가 `AgentPlayerConnection`으로 일반 몬스터와 같은 Player 연결 우선순위(Scene 배치 Player, 다음 `Managers.Player`)를 사용한다. Prefab의 `BossCombatSetup`에서 상태 목록·시작 상태·실행 의존성을 받는다. `DemonSlimeCombatSetup`이 이동·센서·공격 전략을 연결하고 전투 규칙은 `DemonSlimeStateFactory`가 구성한다. |
 
 `AgentController`는 `OnFrame`을 현재 공격 State의 `OnAttackFrame()`으로 전달한다. 공격 `End`에서는 `OnAttackAnimationEnd()`를 먼저 호출하고 `OnAnimationEnded`를 발행한다. 몬스터와 보스 공격 State는 완료를 Handler에 전달하고, Player는 이벤트 전이에서 접지 여부를 평가한다. 사망 상태의 `End`는 `OnDeathFinished()`를 호출해 기본적으로 오브젝트를 제거한다. Player는 여기서 Run 실패를 알린다.
 
@@ -109,7 +109,7 @@ stateDiagram-v2
 
 ### 개선 효과
 
-- **공통 행동의 수정 범위가 줄었다.** Player 연결 수명은 공용 `MonsterController`, 대기 타이머는 공용 `MonsterWaitState`에서 수정한다. 지상·비행 전용 전이와 이동 규칙은 각 Factory와 State에서 조정할 수 있다.
+- **공통 행동의 수정 범위가 줄었다.** Player 연결 수명은 몬스터와 보스가 함께 쓰는 `AgentPlayerConnection`, 대기 타이머는 공용 `MonsterWaitState`에서 수정한다. 지상·비행 전용 전이와 이동 규칙은 각 Factory와 State에서 조정할 수 있다.
 - **공용화 후에도 같은 행동의 새 지상 몬스터는 에셋으로 추가할 수 있다.** 기존 Controller와 Factory를 재사용하고, 종별 외형·수치·장착 공격은 Prefab Variant와 SO, Animator Override에서 설정한다.
 - **조립 위치와 공통 전이 규칙이 일정하다.** Player·일반 몬스터·보스의 부품 연결은 Setup에서 찾을 수 있다. 일반 몬스터가 공유하는 사망·피격 우선순위와 대상 재인식 등록은 `MonsterTransitionRules`에서 관리한다. [Controller 비교](Agent_Controller_Comparison.md)
 - **보스 전투 규칙을 실행부와 독립적으로 확장할 수 있다.** 체력에 따른 페이즈 같은 규칙을 추가하는 작업은 State와 전투 구성에 집중되고, 공용 Controller의 시작·갱신·종료 처리를 재사용한다.
