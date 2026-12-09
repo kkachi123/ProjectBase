@@ -18,7 +18,7 @@
         public GroundDetector GroundDetector { get; set; }
         public IAgentJumpInput JumpInput { get; set; }
         public IAgentDashInput DashInput { get; set; }
-        public AgentDashHandler2D DashHandler { get; set; }
+        public PlayerDashHandler2D DashHandler { get; set; }
         public PlayerAttackHandler AttackHandler { get; set; }
     }
 

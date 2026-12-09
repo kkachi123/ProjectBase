@@ -5,8 +5,8 @@ namespace ProjectRE
 
     public abstract class AgentStateBase
     {
-        public List<ITransitionRule> _transitionRules = new();
-        public Action<Type> OnTransition;
+        private readonly List<ITransitionRule> _transitionRules = new();
+        public event Action<Type> OnTransition;
 
         public void Enter()
         {

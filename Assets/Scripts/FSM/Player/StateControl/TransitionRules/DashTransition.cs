@@ -6,9 +6,9 @@ namespace ProjectRE
     public class DashTransition : InputRequestTransition
     {
         private readonly IAgentDashInput _dashInput;
-        private readonly AgentDashHandler2D _dashHandler;
+        private readonly PlayerDashHandler2D _dashHandler;
 
-        public DashTransition(IAgentDashInput dashInput, AgentDashHandler2D dashHandler)
+        public DashTransition(IAgentDashInput dashInput, PlayerDashHandler2D dashHandler)
             : base(keepRequestUntilStart: false)
         {
             _dashInput = dashInput;

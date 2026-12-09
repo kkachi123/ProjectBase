@@ -1,16 +1,16 @@
-﻿namespace ProjectRE
+namespace ProjectRE
 {
-using System;
+    using System;
 
-public interface ITransitionRule
-{
-    Type NextStateType { get; }
-    bool ShouldTransition(float deltatime);
-}
+    public interface ITransitionRule
+    {
+        Type NextStateType { get; }
+        bool ShouldTransition(float deltaTime);
+    }
 
-public interface IEventTransitionRule : ITransitionRule
-{
-    void Subscribe();
-    void Unsubscribe();
-}
+    public interface IEventTransitionRule : ITransitionRule
+    {
+        void Subscribe();
+        void Unsubscribe();
+    }
 }

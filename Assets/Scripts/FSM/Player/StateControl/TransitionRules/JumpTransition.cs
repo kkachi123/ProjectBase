@@ -1,4 +1,4 @@
-﻿namespace ProjectRE
+namespace ProjectRE
 {
     using System;
 

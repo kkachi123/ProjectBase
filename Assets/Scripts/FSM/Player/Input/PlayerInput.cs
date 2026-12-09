@@ -1,83 +1,83 @@
-﻿namespace ProjectRE
+namespace ProjectRE
 {
-using UnityEngine;
-using UnityEngine.InputSystem;
+    using UnityEngine;
+    using UnityEngine.InputSystem;
 
-public class PlayerInput : MonoBehaviour , IAgentMovementInput , IAgentJumpInput , IAgentDashInput , IAgentCombatInput
-{
-    public PlayerInputCommands inputActions;
-
-    public Vector2 Horizontal { get; private set; }
-    public event System.Action OnJumpRequested;
-    public event System.Action OnDashRequested;
-    public event System.Action OnAttackRequested;
-    public event System.Action OnInteractRequested;
-
-    public bool IsInputBlocked { get; private set; }
-
-    public void SetInputBlocked(bool blocked)
+    public class PlayerInput : MonoBehaviour , IAgentMovementInput , IAgentJumpInput , IAgentDashInput , IAgentCombatInput
     {
-        IsInputBlocked = blocked;
-    }
+        public PlayerInputCommands inputActions;
 
-    private void Awake()
-    {
-        inputActions = new PlayerInputCommands();
+        public Vector2 Horizontal { get; private set; }
+        public event System.Action OnJumpRequested;
+        public event System.Action OnDashRequested;
+        public event System.Action OnAttackRequested;
+        public event System.Action OnInteractRequested;
 
-        inputActions.gamePlay.Move.performed += MoveInput;
-        inputActions.gamePlay.Move.canceled += MoveInput;
+        public bool IsInputBlocked { get; private set; }
 
-        inputActions.gamePlay.Jump.performed += JumpInput;
-
-        inputActions.gamePlay.Dash.performed += DashInput;
-
-        inputActions.gamePlay.Attack.performed += AttackInput;
-
-        inputActions.gamePlay.Interact.performed += InteractInput;
-    }
-
-    public Vector2 GetMovementInput()
-    {
-        return IsInputBlocked ? Vector2.zero : Horizontal;
-    }
-
-    public void MoveInput(InputAction.CallbackContext context)
-    {
-        if (context.canceled)
+        public void SetInputBlocked(bool blocked)
         {
-            Horizontal = Vector2.zero;
-            return;
+            IsInputBlocked = blocked;
         }
-        Vector2 input = context.ReadValue<Vector2>();
-        Horizontal = input.normalized;
+
+        private void Awake()
+        {
+            inputActions = new PlayerInputCommands();
+
+            inputActions.gamePlay.Move.performed += MoveInput;
+            inputActions.gamePlay.Move.canceled += MoveInput;
+
+            inputActions.gamePlay.Jump.performed += JumpInput;
+
+            inputActions.gamePlay.Dash.performed += DashInput;
+
+            inputActions.gamePlay.Attack.performed += AttackInput;
+
+            inputActions.gamePlay.Interact.performed += InteractInput;
+        }
+
+        public Vector2 GetMovementInput()
+        {
+            return IsInputBlocked ? Vector2.zero : Horizontal;
+        }
+
+        public void MoveInput(InputAction.CallbackContext context)
+        {
+            if (context.canceled)
+            {
+                Horizontal = Vector2.zero;
+                return;
+            }
+            Vector2 input = context.ReadValue<Vector2>();
+            Horizontal = input.normalized;
+        }
+
+        public void JumpInput(InputAction.CallbackContext context)
+        {
+            if (!IsInputBlocked && context.performed)
+                OnJumpRequested?.Invoke();
+        }
+
+        private void AttackInput(InputAction.CallbackContext context)
+        {
+            if (!IsInputBlocked && context.performed)
+                OnAttackRequested?.Invoke();
+        }
+
+        private void DashInput(InputAction.CallbackContext context)
+        {
+            if (!IsInputBlocked && context.performed)
+                OnDashRequested?.Invoke();
+        }
+
+        private void InteractInput(InputAction.CallbackContext context)
+        {
+            if (!IsInputBlocked && context.performed)
+                OnInteractRequested?.Invoke();
+        }
+
+        private void OnEnable() => inputActions.Enable();
+
+        private void OnDisable() => inputActions.Disable();
     }
-
-    public void JumpInput(InputAction.CallbackContext context)
-    {
-        if (!IsInputBlocked && context.performed)
-            OnJumpRequested?.Invoke();
-    }
-
-    private void AttackInput(InputAction.CallbackContext context)
-    {
-        if (!IsInputBlocked && context.performed)
-            OnAttackRequested?.Invoke();
-    }
-
-    private void DashInput(InputAction.CallbackContext context)
-    {
-        if (!IsInputBlocked && context.performed)
-            OnDashRequested?.Invoke();
-    }
-
-    private void InteractInput(InputAction.CallbackContext context)
-    {
-        if (!IsInputBlocked && context.performed)
-            OnInteractRequested?.Invoke();
-    }
-
-    private void OnEnable() => inputActions.Enable();
-
-    private void OnDisable() => inputActions.Disable();
-}
 }
