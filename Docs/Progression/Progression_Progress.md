@@ -7,7 +7,7 @@
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
 | Run 역할 분리 | 완료 | `AdventureRunManager`의 절차를 맵 진입·Player 생성·이동·리스폰·화면 전환 클래스로 나눴다. 기존 Run 흐름 Play 회귀 확인. [Scene 로드 구조](../Map/Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md) |
-| 월드 상태·저장 | 미시작 | 계획 2단계 |
+| 월드 상태·저장 | 완료 | `Managers.World`가 능력·1회성 기록·체크포인트를 보관하고, `Managers.Save`가 변경 때마다 `save.json`에 저장한다. 에디터 맵 바로 Play는 저장하지 않는다. 불러오기 연결은 계획 4단계. |
 | 체크포인트 회복 | 미시작 | 계획 3단계 |
 | 새 게임·이어하기 | 미시작 | 계획 4단계 |
 | Dash 해금 | 미시작 | 계획 5단계 |
