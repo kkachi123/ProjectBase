@@ -12,12 +12,9 @@ namespace ProjectRE
         private void OnTriggerEnter2D(Collider2D other)
         {
             // 맵 Scene을 Run 없이 그대로 Play하면 Managers가 없다.
-            if (Managers.Instance == null) return;
+            if (Managers.Instance == null || !Managers.Instance.Player.IsCurrentPlayer(other)) return;
 
-            PlayerController player = Managers.Instance.Player.CurrentPlayer;
-            if (player == null || other.attachedRigidbody == null || other.attachedRigidbody.gameObject != player.gameObject) return;
-
-            player.Health.RestoreFull();
+            Managers.Instance.Player.CurrentPlayer.Health.RestoreFull();
             Managers.Instance.World.SetCheckpoint(gameObject.scene.name, _entry.Id);
         }
 
