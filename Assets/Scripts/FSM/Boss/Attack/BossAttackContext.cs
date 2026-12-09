@@ -8,11 +8,13 @@ namespace ProjectRE
     {
         public Transform Owner { get; }
         public BossEncounter Encounter { get; }
+        public Health Health { get; }
 
-        public BossAttackContext(Transform owner, BossEncounter encounter)
+        public BossAttackContext(Transform owner, BossEncounter encounter, Health health)
         {
             Owner = owner;
             Encounter = encounter;
+            Health = health;
         }
     }
 
@@ -27,10 +29,10 @@ namespace ProjectRE
         public AttackRangeIndicator2D RangeIndicator { get; }
         public AttackRangeIndicator2D ProjectilePathIndicator { get; }
 
-        public GroundedBossAttackContext(Transform owner, BossEncounter encounter, GroundedMotor2D motor,
+        public GroundedBossAttackContext(Transform owner, BossEncounter encounter, Health health, GroundedMotor2D motor,
             GroundDetector ground, Collider2D body, AgentMeleeHitHandler2D hitHandler, Action<bool> setJumpAirborne,
             AttackRangeIndicator2D rangeIndicator = null, AttackRangeIndicator2D projectilePathIndicator = null)
-            : base(owner, encounter)
+            : base(owner, encounter, health)
         {
             Motor = motor;
             Ground = ground;

@@ -30,7 +30,7 @@ namespace ProjectRE
 
             animator.Initialize();
             encounter.Initialize(body);
-            attack.Initialize(animator, new GroundedBossAttackContext(transform, encounter, motor, ground, body,
+            attack.Initialize(animator, new GroundedBossAttackContext(transform, encounter, health, motor, ground, body,
                 GetComponent<AgentMeleeHitHandler2D>(), animator.SetJumpAirborne, _attackRangeIndicator,
                 _projectilePathIndicator));
 

@@ -3,7 +3,6 @@ namespace ProjectRE
     using System;
     using System.Collections.Generic;
     using UnityEngine;
-    using UnityEngine.Serialization;
 
     [Serializable]
     internal struct BulletVolleySettings
@@ -17,7 +16,7 @@ namespace ProjectRE
         [Min(0f)] public float VolleyInterval;
     }
 
-    /// <summary>씬 풀에서 탄환을 대여해 반원으로 배치하고 지정된 간격으로 발사한다.</summary>
+    /// <summary>씬 풀에서 빌린 탄환을 반원 배치로 펼친 뒤 지정된 간격으로 대상에게 발사한다.</summary>
     [DisallowMultipleComponent]
     public sealed class PooledBulletEmitter2D : MonoBehaviour
     {
@@ -35,12 +34,14 @@ namespace ProjectRE
             }
         }
 
-        [Header("탄환 배치 기준점")]
-        [FormerlySerializedAs("_firstShoulder"), SerializeField] private Transform _firstSpawnPoint;
-        [FormerlySerializedAs("_lastShoulder"), SerializeField] private Transform _lastSpawnPoint;
+        [Header("탄환 배치")]
+        [SerializeField, Tooltip("준비탄이 붙어 함께 움직이고 뒤집히는 기준 Transform입니다.")]
+        private Transform _formationRoot;
+        [SerializeField] private Transform _firstSpawnPoint;
+        [SerializeField] private Transform _lastSpawnPoint;
 
         private readonly List<PreparedShot> _prepared = new();
-        private Transform _formation;
+        private BulletFormation2D _formation;
         private SceneProjectilePool _pool;
         private BulletVolleySettings _settings;
         private Func<Vector2?> _getTargetPosition;
@@ -51,16 +52,18 @@ namespace ProjectRE
         private int _nextShot;
         private int _remainingVolleys;
 
+        private void Awake() => _formation = new BulletFormation2D(_formationRoot, _firstSpawnPoint, _lastSpawnPoint);
+
+        /// <summary>연사를 시작한다. 대상 위치가 null이 되면 남은 준비탄을 풀로 돌려보내고 중단한다.</summary>
         internal void Begin(BulletVolleySettings settings, int projectileCount, int repetitions,
             Func<Vector2?> getTargetPosition)
         {
-            if (!isActiveAndEnabled || _remainingVolleys > 0)
+            if (_remainingVolleys > 0)
                 return;
 
             var prefab = settings.Projectile.Prefab.GetComponent<PooledProjectile2D>();
             _pool = SceneProjectilePool.GetOrCreate(gameObject.scene, prefab);
-            _formation = _firstSpawnPoint.parent;
-            _projectileRadius = prefab.GetComponent<CircleCollider2D>().radius;
+            _projectileRadius = GetWorldRadius(prefab);
             _settings = settings;
             _getTargetPosition = getTargetPosition;
             _projectileCount = projectileCount;
@@ -108,6 +111,7 @@ namespace ProjectRE
 
         private void OnDisable() => CancelPrepared();
 
+        // 연사를 시작하기 전에도 비활성화될 수 있어 풀이 없으면 돌려보낼 탄환도 없다.
         private void CancelPrepared()
         {
             if (_pool != null)
@@ -121,47 +125,29 @@ namespace ProjectRE
             _getTargetPosition = null;
         }
 
+        // 준비탄은 기준 Transform의 자식으로 붙으므로 기준과 프리팹의 스케일을 함께 반영한다.
+        private float GetWorldRadius(PooledProjectile2D prefab)
+        {
+            Vector3 scale = Vector3.Scale(_formationRoot.lossyScale, prefab.transform.localScale);
+            return prefab.GetComponent<CircleCollider2D>().radius * Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.y));
+        }
+
         private void PrepareVolley(float now)
         {
             _nextShot = 0;
             _spreadStartedAt = now;
             _nextActionAt = now + _settings.SpreadDuration;
-            Vector3 first = _firstSpawnPoint.localPosition;
-            Vector3 last = _formation.InverseTransformPoint(_lastSpawnPoint.position);
 
             for (int i = 0; i < _projectileCount; i++)
             {
-                float step = _projectileCount == 1 ? 0.5f : (float)i / (_projectileCount - 1);
-                float angle = Mathf.PI * step;
-                float across = (1f - Mathf.Cos(angle)) * 0.5f;
-                Vector3 end = Vector3.Lerp(first, last, across) + Vector3.up * (Mathf.Sin(angle) * _settings.ArcHeight);
-                Vector3 start = KeepInsideWall(step <= 0.5f ? first : last);
-                end = KeepInsideWall(end);
-
+                var (start, end) = _formation.GetSlot(i, _projectileCount, _settings.ArcHeight, _projectileRadius,
+                    _settings.Projectile.ObstacleMask);
                 var projectile = _pool.Rent();
-                projectile.transform.SetParent(_formation, false);
+                projectile.transform.SetParent(_formationRoot, false);
                 projectile.transform.SetLocalPositionAndRotation(start, Quaternion.identity);
-                projectile.gameObject.SetActive(true);
-                var animator = projectile.GetComponent<Animator>();
-                animator.SetBool("IsDissolving", false);
-                animator.Play("Flight", 0, 0f);
-                animator.Update(0f);
+                projectile.PrepareHeld();
                 _prepared.Add(new PreparedShot(projectile, start, end));
             }
-        }
-
-        // 슬롯과 몸통 중심 사이에 지형이 있으면 탄환의 외곽이 벽 앞에 남도록 제한한다.
-        private Vector3 KeepInsideWall(Vector3 localPoint)
-        {
-            Vector3 worldPoint = _formation.TransformPoint(localPoint);
-            float centerX = _formation.position.x;
-            float deltaX = worldPoint.x - centerX;
-            Vector2 direction = Vector2.right * Mathf.Sign(deltaX);
-            var hit = Physics2D.CircleCast(new Vector2(centerX, worldPoint.y), _projectileRadius,
-                direction, Mathf.Abs(deltaX), _settings.Projectile.ObstacleMask);
-            if (hit.collider != null)
-                worldPoint.x = centerX + direction.x * Mathf.Max(0f, hit.distance - 0.01f);
-            return _formation.InverseTransformPoint(worldPoint);
         }
 
         private void SpreadPrepared(float now)
@@ -176,7 +162,7 @@ namespace ProjectRE
             Vector3 start = projectile.transform.position;
             Vector2 direction = targetPosition - (Vector2)start;
             if (direction == Vector2.zero)
-                direction = _formation.TransformVector(Vector3.right);
+                direction = _formationRoot.TransformVector(Vector3.right);
             direction.Normalize();
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             projectile.transform.SetParent(_pool.transform, false);
