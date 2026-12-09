@@ -37,7 +37,8 @@ Title (Managers: DontDestroyOnLoad — SceneFlowManager, MapSceneLoader, Adventu
 | `CameraFollow2D`·`CameraManager` | Play 씬 카메라·Title `Managers` | 대상 추적과 순간 이동. 현재 맵의 경계(`SetBounds`) 안으로 카메라 위치를 제한한다. |
 | `MapParallaxLayer` | 맵 Scene 배경 | 카메라 위치에 비례해 배경 레이어를 배치한다. |
 | `FixedMapPlayModeStarter` | Editor 스크립트 | 맵 Scene을 연 상태의 Play를 Title 시작 + 열린 맵 Run 시작으로 바꾼다. |
-| `MapCheckpoint` | 맵 Scene | Player가 닿으면 같은 오브젝트의 `MapEntryPoint` id를 `AdventureRunManager.SetCheckpoint`로 기록한다. |
+| `MapCheckpoint` | 맵 Scene | Player가 닿으면 체력을 회복하고 같은 오브젝트의 `MapEntryPoint` id를 `WorldState.SetCheckpoint`로 기록한다. |
+| `CheckpointIndicator` | 맵 Scene | 월드 상태의 현재 체크포인트이면 활성 색, 아니면 원래 색으로 표시한다. |
 | `MapDoor` | 맵 Scene | `IInteractable`. 상호작용 시 `_targetScene`·`_targetEntryId`로 `TravelTo`를 호출한다. `_isLocked`면 무시한다. |
 | `PlayerSpawnManager` | Run 하위 | Player 생성·등록·제거. 생성된 Player는 Play 씬으로 옮긴다. |
 
@@ -127,9 +128,8 @@ Scene 간 참조는 직렬화할 수 없으므로 맵 Scene의 `MapRoot`가 상�
 2. `StartRun`이 Play 씬이 Active인 동안 Global Light를 준비하고 Play 씬을 기록한다.
 3. `MapEntryService.Enter`가 `MapSceneLoader.Load(_startMapScene)`를 호출하고 `MapRoot.GetEntryPosition(_startEntryId)`로 입장 위치를 얻은 뒤 `MapRoot.CameraBounds`를 카메라 경계로 지정한다.
 4. 로더는 이전 맵을 Unload한 뒤 새 맵을 Additive로 로드하고, 로드 중 등록된 `MapRoot`의 Scene을 Active Scene으로 지정해 `CurrentMap`에 둔다.
-5. 시작 맵·입장 id를 첫 체크포인트로 기록한다.
-6. `RunPlayerSpawner.Spawn`이 입장 위치에 Player를 생성하고, 부모가 없으면 Play 씬으로 옮긴다. 한 프레임 뒤(첫 State 진입 후) Player 등록·카메라 연결을 한다.
-7. 대화 UI 연결, `GameManager.Reset` 후 `Playing`으로 바꾼다.
+5. `RunPlayerSpawner.Spawn`이 입장 위치에 Player를 생성하고, 부모가 없으면 Play 씬으로 옮긴다. 한 프레임 뒤(첫 State 진입 후) Player 등록·카메라 연결을 한다.
+6. 대화 UI 연결, `GameManager.Reset` 후 `Playing`으로 바꾼다.
 
 ### 맵 이동 순서
 
@@ -147,9 +147,9 @@ Run 종료 시 `ClearRunObjects`가 대화 등록 해제, Player 제거, 로더 
 
 ### 체크포인트와 리스폰
 
-- `MapCheckpoint` Trigger에 현재 Player의 Rigidbody가 닿으면 `SetCheckpoint(맵 Scene 이름, 입장 id)`를 호출한다. `Playing`이고 이동 중이 아닐 때만 기록한다. 체크포인트 오브젝트의 `MapEntryPoint`는 `MapRoot._entryPoints`에도 할당돼 있어야 한다.
+- `MapCheckpoint` Trigger에 현재 Player의 Rigidbody가 닿으면 `Health.RestoreFull()`로 체력을 채우고 `Managers.World.SetCheckpoint(맵 Scene 이름, 입장 id)`를 호출한다. 닿을 때마다 회복하며, 같은 체크포인트는 다시 저장하지 않는다. 체크포인트는 월드 상태에 있어 변경 시 저장 파일에 기록된다. 체크포인트 오브젝트의 `MapEntryPoint`는 `MapRoot._entryPoints`에도 할당돼 있어야 한다.
 - Player 사망 애니메이션이 끝나면 `PlayerController.OnDeathFinished`가 기존대로 `FailRun`을 호출한다. `_respawnOnDeath`가 켜져 있으면 `RespawnFlow`, 꺼져 있으면 게임 오버 → Title 흐름을 탄다.
-- `RespawnFlow.Respawn`: `ScreenTransition.Cover(pauseFirst: false)`로 페이드 후 정지 → 이전 Player 제거 후 한 프레임 대기 → `MapEntryService.Enter(체크포인트)`로 맵 재로드 → `RunPlayerSpawner.Spawn`으로 새 Player 생성·등록·카메라 연결 → `Reveal`. `AdventureRunManager`가 실행 동안 `IsTraveling`을 켠다.
+- `RespawnFlow.Respawn`: `ScreenTransition.Cover(pauseFirst: false)`로 페이드 후 정지 → 이전 Player 제거 후 한 프레임 대기 → `MapEntryService.Enter(체크포인트)`로 맵 재로드(월드 상태에 체크포인트가 없으면 Run 시작 맵·입장 id) → `RunPlayerSpawner.Spawn`으로 새 Player 생성·등록·카메라 연결 → `Reveal`. `AdventureRunManager`가 실행 동안 `IsTraveling`을 켠다.
 - 같은 맵이어도 다시 로드하므로 몬스터·문·맵 아이템은 초기 상태가 된다. 인벤토리·장비는 상주 `TestPlayerManager`에 있어 유지된다. HUD와 몬스터는 `OnPlayerChanged`로 새 Player에 다시 연결된다.
 - Player 입력은 `TestPlayerManager.RegisterPlayer`가 Player와 함께 등록하고 `UnregisterPlayer`가 함께 해제한다. 이전 Player는 제거 전에 등록을 해제하므로 새 Player의 입력 등록과 겹치지 않는다.
 

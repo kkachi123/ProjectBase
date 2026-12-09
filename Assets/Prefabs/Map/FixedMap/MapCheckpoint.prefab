@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 4387570692215364244}
   - component: {fileID: 109930408329272152}
   - component: {fileID: 1763658376741814674}
+  - component: {fileID: 7208849516999088803}
   m_Layer: 0
   m_Name: MapCheckpoint
   m_TagString: Untagged
@@ -198,6 +199,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7061ac838a25aa242b11098d080cfb9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.MapCheckpoint
+  _entry: {fileID: 109930408329272152}
+--- !u!114 &7208849516999088803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8724593260551705519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b860007389bb1c47b9d365e1995f9b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.CheckpointIndicator
   _entry: {fileID: 109930408329272152}
   _visual: {fileID: 7827996330693095939}
   _activeColor: {r: 0.3, g: 0.9, b: 1, a: 1}

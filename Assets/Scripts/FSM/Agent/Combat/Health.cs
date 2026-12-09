@@ -36,6 +36,14 @@ public class Health : MonoBehaviour, IDamageable
         _hitInvulnerabilityDuration = duration;
     }
 
+    /// <summary>체력을 최대로 채웁니다. 사망 상태는 되살리지 않습니다.</summary>
+    public void RestoreFull()
+    {
+        if (_isDead.Value) return;
+
+        _currentHealth.Value = MaxHealth;
+    }
+
     public bool TakeDamage(float damageAmount)
     {
         // Unity가 갱신하는 게임 시각을 피해 요청 시 읽어 무적 종료 시각과 비교한다.
