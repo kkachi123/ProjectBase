@@ -51,13 +51,13 @@ classDiagram
 
 | 클래스 | 역할과 설계 의도 |
 | --- | --- |
-| `PlayerController` · `PlayerSetup` | Controller는 `Awake`에서 Setup을 호출한다. Setup은 무적 시간·스태미나·이동·입력·공격 부품을 초기화하고 Factory를 호출한다. Controller는 `Start`에서 첫 지상 상태에 진입하고 `IsReady`를 공개한다. 접지 갱신과 사망 후 Run 실패 통지도 맡는다. |
+| `PlayerController` · `PlayerSetup` | Controller는 `Awake`에서 Setup을 호출한다. Setup은 무적 시간·스태미나·이동·입력·공격 부품을 초기화하고 Factory를 호출한다. Controller는 `Start`에서 첫 지상 상태에 진입한다. 접지 갱신과 사망 후 Run 실패 통지도 맡는다. |
 | `PlayerInput` · `PlayerStateFactory` | 입력이 이동값과 공격·점프·Dash 요청을 제공한다. Factory는 이를 접지·수직 속도·모션 종료 조건과 함께 전이에 연결한다. 공격 종료 순간의 접지 여부로 지상 또는 낙하 상태를 고른다. |
 | `GroundedMovementHandler2D` · `GroundedMotor2D` · `AgentDashHandler2D` | 공용 지상 이동과 실제 물리 이동을 분담한다. Dash의 이동과 종료 판정은 Dash Handler가 담당한다. |
 | `PlayerAttackState` · `PlayerAttackHandler` · `Stamina` | State는 공격을 시작하고 타격 프레임과 종료를 전달한다. Handler는 접지 상태로 지상 콤보와 공중 공격을 선택하고, 공격 진입 시 스태미나를 한 번 소비한다. `Stamina`는 잔량과 회복을 관리한다. |
 | `PlayerAttackSO` · `PlayerAnimator` | 공격 전략은 콤보 진행과 타격처럼 공격별 동작을 담당한다. Animator 어댑터는 이동·공격·콤보·Dash 파라미터를 전달한다. |
 
-스폰 완료 판단에는 Run 관리자가 `IsReady`를, HUD 연결에는 `Stamina`를 쓴다. Player의 초기화 구조를 변경할 때는 두 참조가 제공되는 시점도 비교해야 한다. [PlayerController](../../../Assets/Scripts/FSM/Player/Controller/PlayerController.cs) · [PlayerStateFactory](../../../Assets/Scripts/FSM/Player/StateControl/PlayerStateFactory.cs) · [PlayerAttackHandler](../../../Assets/Scripts/FSM/Player/Attack/PlayerAttackHandler.cs)
+HUD 연결에는 `Stamina`를 쓴다. Run의 Player 생성은 첫 State 진입 한 프레임 뒤에 Player를 등록하므로, 초기화 구조를 변경할 때는 `Stamina` 제공 시점과 첫 State 진입 시점을 비교해야 한다. [PlayerController](../../../Assets/Scripts/FSM/Player/Controller/PlayerController.cs) · [PlayerStateFactory](../../../Assets/Scripts/FSM/Player/StateControl/PlayerStateFactory.cs) · [PlayerAttackHandler](../../../Assets/Scripts/FSM/Player/Attack/PlayerAttackHandler.cs)
 
 ## 3. 지상 몬스터 · Goblin과 Skeleton
 
@@ -66,7 +66,7 @@ classDiagram
     direction TB
     MonsterController --> MonsterSetup : 초기화와 물리 실행 호출
     MonsterSetup <|-- GroundedMonsterSetup
-    MonsterController --> MonsterPlayerConnection : 대상 연결과 해제
+    MonsterController --> AgentPlayerConnection : 대상 연결과 해제
     MonsterController --> IMonsterTarget : State 실행 전 감지 갱신
     GroundedMonsterSetup --> GroundedMonsterStateFactory : 상태 구성
     GroundedMonsterSetup --> GroundedMonsterTargetHandler : 높이 조건 주입
@@ -78,7 +78,7 @@ classDiagram
 
 | 클래스 | 역할과 설계 의도 |
 | --- | --- |
-| `MonsterController` · `MonsterPlayerConnection` | 씬 배치 Player를 우선 연결한다. 씬 참조가 없으면 `Managers`의 Player 등록·교체 이벤트를 사용한다. State 실행 전에 감지 결과를 갱신하고, 비활성화 시 연결·State·이동·대상 참조를 정리한다. 공격 모션 종료는 현재 공격 State에 전달한다. |
+| `MonsterController` · `AgentPlayerConnection` | 씬 배치 Player를 우선 연결한다. 씬 참조가 없으면 `Managers`의 Player 등록·교체 이벤트를 사용한다. State 실행 전에 감지 결과를 갱신하고, 비활성화 시 연결·State·이동·대상 참조를 정리한다. 공격 모션 종료는 현재 공격 State에 전달한다. |
 | `GroundedMonsterSetup` · `GroundedMovementHandler2D` · `GroundDetector` | Setup이 지상 Motor·Animator·타격 부품을 연결하고 최초 X 좌표를 복귀 기준으로 넘긴다. Controller는 순찰 대기로 시작하고, 물리 주기에 Setup을 통해 접지를 갱신한다. |
 | `IMonsterTarget` · `MonsterTargetHandler` · `GroundedMonsterTargetHandler` | `IMonsterTarget`은 대상 갱신과 유효성의 공통 계약이다. 공용 Handler는 생존·거리·시야를 확인한다. 지상 Handler는 Collider 하단 높이 차이까지 검사하고, 추적과 공격에 수평 거리 `DeltaX`를 제공한다. |
 | `GroundedMonsterStateFactory` · `GroundedMonsterChaseState` · `GroundedMonsterAttackState` | Factory는 순찰·상실 대기·추적·복귀와 피격 우선순위를 연결한다. 추적 State는 장착 공격 하나라도 사거리 안이면 멈추며, 공격 State는 시작·실행·타격 프레임을 Handler에 전달한다. |
@@ -142,7 +142,7 @@ classDiagram
 | `DemonSlimeStateFactory` · `BossAttackState` | 구역 진입 후 접근하고, 접지·수평 사거리·쿨타임을 만족하면 공격한다. 모두 쿨타임이면 `Approach`에서 정지한다. 사망을 우선하고, 공격 완료 후 전투 구역에 따라 접근하거나 대기한다. Attack State는 물리 실행과 Cue를 전달한다. |
 | `BossAttackHandler` · `BossAttackSO` | 장착 SO와 이동 구성의 호환성을 검사한 뒤 실행본을 생성한다. 공격 후보 선택을 공유하되 쿨타임은 슬롯별로 두고 공격 완료에서 시작한다. Cleave의 단발 타격과 Jump의 벽 검사·착지 판정은 각각의 지상 전략에 있다. |
 
-보스의 동작은 `BossController`를 실행기로 재사용하고 Setup·Factory·공격 SO를 연결해 바꾼다. 현재 Player 참조는 Controller 활성화 시 `ScenePlayerManager`에서 가져온다. [BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [DemonSlimeCombatSetup](../../../Assets/Scripts/FSM/Boss/DemonSlime/Controller/DemonSlimeCombatSetup.cs) · [데몬 슬라임 Factory](../../../Assets/Scripts/FSM/Boss/DemonSlime/StateControl/DemonSlimeStateFactory.cs) · [BossAttackHandler](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackHandler.cs)
+보스의 동작은 `BossController`를 실행기로 재사용하고 Setup·Factory·공격 SO를 연결해 바꾼다. Player 참조는 일반 몬스터와 같은 `AgentPlayerConnection`으로 활성화 시 연결하고 비활성화 시 해제한다. 씬 배치 Player가 우선이며, 없으면 `Managers`의 Player 등록·교체 이벤트를 받는다. [BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [DemonSlimeCombatSetup](../../../Assets/Scripts/FSM/Boss/DemonSlime/Controller/DemonSlimeCombatSetup.cs) · [데몬 슬라임 Factory](../../../Assets/Scripts/FSM/Boss/DemonSlime/StateControl/DemonSlimeStateFactory.cs) · [BossAttackHandler](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackHandler.cs)
 
 ## 6. 실행 구조 비교
 
@@ -161,7 +161,7 @@ classDiagram
 | --- | --- | --- |
 | **일반 몬스터 전이 등록** | `MonsterTransitionRules`에 `사망 → 피격`과 `순찰·대기·복귀 중 재인식 → 추적` 등록을 모은다. 각 Factory가 해당 State의 타입을 전달한다. | State별로 독립된 이벤트 Rule을 등록한다. 지상·비행별 Hit 종료와 공격 종료 전이는 각 Factory에서 정한다. |
 | **일반 몬스터 실행 수명** | `MonsterController`가 하나의 실행 흐름에서 Player 연결·FSM 전환·공격 종료 신호·실행 SO 파괴를 처리한다. 지상·비행 Setup은 각 이동 방식에 필요한 실행 시점을 받는다. | 지상 접지 갱신과 비행 State 전환 후 넉백 적용 순서를 Setup별로 확인한다. 재활성화는 같은 공격 실행본을 사용한다. |
-| **보스의 Player 참조 획득** | Run에서 생성·교체되는 Player를 보스도 받아야 할 때 `MonsterPlayerConnection`의 씬 우선·Manager 이벤트 대체 경로 재사용을 검토한다. 공용화 경계는 Player 획득과 구독 수명이다. | `BossEncounter`의 생존·구역 판정 정책을 적용한다. Run에서 Player 지연 등록, 교체, 해제와 씬 배치 Player 연결을 각각 확인한다. |
+| **Player 참조 획득** | 일반 몬스터와 보스가 `AgentPlayerConnection`을 공유한다. 씬 배치 Player를 우선하고, 없으면 `Managers`의 등록·교체 이벤트를 구독한다. 구독은 Controller 활성 구간에만 유지한다. | 보스는 받은 Player에 `BossEncounter`의 생존·구역 판정을 적용한다. 고정 맵 Run 배치와 `InGame` 씬 배치 Player 연결을 확인했다. |
 | **Agent 간 물리 실행** | Player의 접지 갱신, 비행 몬스터의 공격·후퇴와 보스의 센서·공격 갱신은 실행 조건이 다르다. 같은 호출과 상태가 추가로 반복되는 경우 공통 계약을 검토할 수 있다. | 고정 주기 갱신 순서와 피격·사망 중단 조건을 대조한다. |
 
 설정 변경은 Setup, 전이 변경은 Factory, 상태 실행 수명 변경은 Controller에서 시작한다. [몬스터 전이 등록](../../../Assets/Scripts/FSM/Monster/StateControl/MonsterTransitionRules.cs) · [FSM 검증 기록](../Refactoring_Log/FSM_Refactoring_Source_Log.md)

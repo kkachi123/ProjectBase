@@ -36,7 +36,8 @@ classDiagram
     MonsterSetup <|-- FlyingMonsterSetup
     AgentController --> AgentStateBase : 실행과 종료
     AgentStateBase --> ITransitionRule : 등록 순서로 평가
-    MonsterController --> MonsterPlayerConnection : 대상 연결
+    MonsterController --> AgentPlayerConnection : 대상 연결
+    BossController --> AgentPlayerConnection : 대상 연결
     BossController --> BossCombatSetup : 전투 구성
     BossCombatSetup <|-- DemonSlimeCombatSetup
     DemonSlimeCombatSetup --> DemonSlimeStateFactory : 상태와 규칙 구성

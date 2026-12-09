@@ -2,13 +2,13 @@ namespace ProjectRE
 {
     using System;
 
-    /// <summary>씬 배치 Player 우선 연결과 등록 이벤트 구독 관리.</summary>
-    internal sealed class MonsterPlayerConnection
+    /// <summary>몬스터·보스가 공유하는 Player 연결. 씬 배치 Player를 우선하고, 없으면 등록·교체 이벤트를 구독한다.</summary>
+    internal sealed class AgentPlayerConnection
     {
         private readonly Action<PlayerController> _bindPlayer;
         private TestPlayerManager _playerManager;
 
-        public MonsterPlayerConnection(Action<PlayerController> bindPlayer) => _bindPlayer = bindPlayer;
+        public AgentPlayerConnection(Action<PlayerController> bindPlayer) => _bindPlayer = bindPlayer;
 
         public void Connect()
         {
