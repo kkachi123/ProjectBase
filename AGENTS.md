@@ -9,6 +9,7 @@
 
 ## 분야별 확인
 
+- **기획:** 기능 범위·우선순위를 정하거나 새 콘텐츠를 만들 때 [게임 기획서](Docs/GameDesign/Game_Design_Document.md)의 목표와 제약(1개월 플레이 가능 빌드, 15~20분 분량)을 기준으로 판단하고, 주차별 제작 진행은 [1개월 제작 마일스톤](Docs/GameDesign/Production_Milestones.md)을 확인한다.
 - **FSM·Agent·공격:** [FSM 진행 현황](Docs/FSM/FSM_Progress.md)과 작업에 맞는 [State 확장](Docs/FSM/ProjectSkill/FSM_State_Extension_Guide.md), [Agent 제작](Docs/FSM/ProjectSkill/FSM_Agent_Creation_Guide.md), [지상 Monster 제작](Docs/FSM/ProjectSkill/FSM_Grounded_Monster_Creation_Guide.md), [Player 공격 확장](Docs/FSM/ProjectSkill/Player_Attack_Extension_Guide.md) Guide를 확인한다. 변경 이력은 [FSM 로그](Docs/FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md)를 참고한다.
 - **Map·방·Chunk:** 고정 맵 작업은 [고정 맵 진행 현황](Docs/Map/Fixed_Map/Fixed_Map_Progress.md)과 [맵 Scene 제작 Guide](Docs/Map/Fixed_Map/ProjectSkill/Fixed_Map_Scene_Creation_Guide.md)를 확인한다. 보류 중인 랜덤 맵은 [Map 진행 현황](Docs/Map/Map_Progress.md)과 [코드 구조](Docs/Map/Map_Code_Architecture_Guide.md)를 확인하고, 대상에 따라 Map Assembly 또는 Chunk Generation의 세부 문서를 읽는다. Chunk Generation 문서는 [문서 안내](Docs/Map/Chunk_Generation/README.md)의 사용자용·AI 작업용 폴더 기준을 따른다.
 - **UI:** [UI 진행 현황](Docs/UI/UI_Progress.md)과 `Assets/Scripts/Managers/UIManager/`의 실제 화면·관리 코드를 확인하고 연결된 Prefab·Scene과 해당 프로젝트 문서를 조사한다. 사용 가능한 Unity UI Skill은 작업에 맞게 적용한다.
