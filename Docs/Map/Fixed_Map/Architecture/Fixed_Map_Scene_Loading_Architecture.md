@@ -151,7 +151,7 @@ Run 종료 시 `ClearRunObjects`가 대화 등록 해제, Player 제거, 로더 
 - Player 사망 애니메이션이 끝나면 `PlayerController.OnDeathFinished`가 기존대로 `FailRun`을 호출한다. `_respawnOnDeath`가 켜져 있으면 `RespawnFlow`, 꺼져 있으면 게임 오버 → Title 흐름을 탄다.
 - `RespawnFlow.Respawn`: `ScreenTransition.Cover(pauseFirst: false)`로 페이드 후 정지 → 이전 Player 제거 후 한 프레임 대기 → `MapEntryService.Enter(체크포인트)`로 맵 재로드 → `RunPlayerSpawner.Spawn`으로 새 Player 생성·등록·카메라 연결 → `Reveal`. `AdventureRunManager`가 실행 동안 `IsTraveling`을 켠다.
 - 같은 맵이어도 다시 로드하므로 몬스터·문·맵 아이템은 초기 상태가 된다. 인벤토리·장비는 상주 `TestPlayerManager`에 있어 유지된다. HUD와 몬스터는 `OnPlayerChanged`로 새 Player에 다시 연결된다.
-- 이전 Player 제거를 먼저 끝내는 이유: `PlayerInput`은 `Awake`에서 등록하고 `OnDestroy`에서 해제하므로, 새 Player 등록 뒤 이전 Player가 제거되면 새 입력 등록이 지워진다. `TestPlayerManager.Unregister`도 자신이 등록한 입력일 때만 해제하도록 바꿨다.
+- Player 입력은 `TestPlayerManager.RegisterPlayer`가 Player와 함께 등록하고 `UnregisterPlayer`가 함께 해제한다. 이전 Player는 제거 전에 등록을 해제하므로 새 Player의 입력 등록과 겹치지 않는다.
 
 ### 카메라 경계와 패럴랙스
 

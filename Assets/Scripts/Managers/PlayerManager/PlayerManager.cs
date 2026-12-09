@@ -11,16 +11,11 @@ public class TestPlayerManager
     public PlayerController CurrentPlayer { get; private set; }
     public PlayerInput Input { get; private set; }
 
-    public void Register(PlayerInput input) => Input = input;
-    // 리스폰 시 새 Player가 먼저 등록되므로, 제거되는 이전 입력만 해제한다.
-    public void Unregister(PlayerInput input)
-    {
-        if (Input == input) Input = null;
-    }
-
+    /// <summary>Player와 그 입력을 현재 대상으로 등록하고 교체를 알린다.</summary>
     public void RegisterPlayer(PlayerController player)
     {
         CurrentPlayer = player;
+        Input = player.GetComponent<PlayerInput>();
         OnPlayerChanged?.Invoke(CurrentPlayer);
     }
 
@@ -29,6 +24,7 @@ public class TestPlayerManager
         if (CurrentPlayer != player) return;
 
         CurrentPlayer = null;
+        Input = null;
         OnPlayerChanged?.Invoke(null);
     }
 }

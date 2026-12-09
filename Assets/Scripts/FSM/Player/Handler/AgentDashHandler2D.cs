@@ -34,21 +34,10 @@ namespace ProjectRE
             GroundDetector groundDetector,
             WallDetector wallDetector)
         {
-            if (_groundDetector != null)
-                _groundDetector.OnGroundedChanged -= HandleGroundedChanged;
-
             _rigidbody = GetComponent<Rigidbody2D>();
             _motorData = motorData;
             _groundDetector = groundDetector;
             _wallDetector = wallDetector;
-            bool _isInitialized = _rigidbody != null && _motorData != null && _groundDetector != null && _wallDetector != null;
-
-            if (!_isInitialized)
-            {
-                Debug.LogError("AgentDashHandler2D 초기화에 필요한 참조가 없습니다.", this);
-                return;
-            }
-
             _groundDetector.OnGroundedChanged += HandleGroundedChanged;
 
             // 초기화 시 이미 지상이면 공중 Dash 횟수 초기화.
@@ -141,10 +130,6 @@ namespace ProjectRE
             _usedAirDashCount = 0;
         }
 
-        private void OnDestroy()
-        {
-            if (_groundDetector != null)
-                _groundDetector.OnGroundedChanged -= HandleGroundedChanged;
-        }
+        private void OnDestroy() => _groundDetector.OnGroundedChanged -= HandleGroundedChanged;
     }
 }

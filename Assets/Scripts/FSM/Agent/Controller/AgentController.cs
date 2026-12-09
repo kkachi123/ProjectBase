@@ -25,9 +25,9 @@ public abstract class AgentController : MonoBehaviour, IAgentAnimationListener ,
     protected virtual void Awake()
     {
         Health = GetComponent<Health>();
-        Health?.Initialize(StatData.maxHealth);
+        Health.Initialize(StatData.maxHealth);
 
-        _animationEventProxy?.Initialize(this);
+        _animationEventProxy.Initialize(this);
     }
 
     /// <summary>상태 목록을 채운 뒤 첫 State에 진입하기 전에 전환 콜백을 연결한다.</summary>
@@ -47,15 +47,9 @@ public abstract class AgentController : MonoBehaviour, IAgentAnimationListener ,
     /// <summary>오브젝트 파괴 시 현재 State 구독과 상태 전환 연결 해제.</summary>
     protected virtual void OnDestroy()
     {
-        try
-        {
-            ExitCurrentState();
-        }
-        finally
-        {
-            foreach (AgentStateBase state in _states.Values)
-                state.OnTransition -= ChangeState;
-        }
+        ExitCurrentState();
+        foreach (AgentStateBase state in _states.Values)
+            state.OnTransition -= ChangeState;
     }
 
     /// <summary>현재 State를 비운 뒤 종료해 비활성화 후 파괴될 때 Exit가 중복되지 않게 한다.</summary>
@@ -73,7 +67,7 @@ public abstract class AgentController : MonoBehaviour, IAgentAnimationListener ,
         {
             _currentState?.Exit();
             _currentState = newState;
-            _currentState?.Enter();
+            _currentState.Enter();
         }
     }
     

@@ -16,7 +16,7 @@ public class GetHitTransition : IEventTransitionRule
 
     public void Subscribe()
     {
-        if (CurrentHealth == null || _subscription != null)
+        if (_subscription != null)
             return;
 
         _subscription = CurrentHealth

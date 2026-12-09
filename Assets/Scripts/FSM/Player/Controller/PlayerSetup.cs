@@ -7,7 +7,8 @@ namespace ProjectRE
     /// <summary>Player의 입력·이동·공격 부품을 조립하고 Factory에 전달한다.</summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(AgentImpactHandler), typeof(PlayerAnimator), typeof(PlayerInput))]
-    [RequireComponent(typeof(AgentMeleeHitHandler2D))]
+    [RequireComponent(typeof(AgentMeleeHitHandler2D), typeof(Stamina), typeof(AgentDashHandler2D))]
+    [RequireComponent(typeof(WallDetector))]
     [RequireComponent(typeof(GroundDetector), typeof(GroundedMotor2D), typeof(PlayerAttackHandler))]
     public sealed class PlayerSetup : MonoBehaviour
     {
@@ -23,7 +24,7 @@ namespace ProjectRE
             var animator = GetComponent<PlayerAnimator>();
             animator.Initialize();
             var stamina = GetComponent<Stamina>();
-            stamina?.Initialize(stats.maxStamina, stats.staminaRegenRate);
+            stamina.Initialize(stats.maxStamina, stats.staminaRegenRate);
 
             var input = GetComponent<PlayerInput>();
             var dash = GetComponent<AgentDashHandler2D>();
