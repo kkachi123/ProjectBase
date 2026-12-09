@@ -86,7 +86,10 @@
 ## 핵심 단계
 
 - [x] 1. Run 역할 분리: `MapEntryService`·`RunPlayerSpawner`·`MapTravelFlow`·`RespawnFlow`·`ScreenTransition`으로 절차를 옮겼다. 조명 준비는 `Managers.Lighting`만 사용한다. Run 절차의 방어 코드와 실패 복구 경로를 제거하고, 입장 id 누락만 `MapRoot.GetEntryPosition` 오류 로그로 남겼다. Play에서 시작, 문 왕복 4회, 사망 리스폰, 클리어 후 Title 복귀를 각 1회 실행으로 확인했고 Console 오류는 없었다. 구조는 [고정 맵 Scene 로드 구조](../../Map/Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md)에 반영했다.
-- [ ] 2. 월드 상태와 저장: `WorldStateData`·`WorldState`·`ISaveStorage`·`JsonFileSaveStorage`·`SaveService`를 만들고 `Managers`·에디터 실행 보조에 연결한다. 결과: 상태 변경 시 저장 파일이 갱신되고, 에디터 바로 Play는 저장하지 않는다.
+- [x] 2. 월드 상태와 저장: `WorldStateData`·`WorldState`·`ISaveStorage`·`JsonFileSaveStorage`·`SaveService`를 만들고 `Managers`·에디터 실행 보조에 연결한다. 결과: 상태 변경 시 저장 파일이 갱신되고, 에디터 바로 Play는 저장하지 않는다.
+  - 스크립트는 `Assets/Scripts/Progression/World`·`Save`에 두고, 저장 파일은 `persistentDataPath/save.json`이다. `IAbilityQuery` 구현은 인터페이스를 만드는 5단계에서 연결한다.
+  - `WorldState.Apply`(불러오기)는 변경 알림을 보내지 않고, `Reset`(새 게임)은 알림을 보내 빈 상태로 저장을 덮어쓴다. 같은 값으로 바꾸면 알림·저장이 없다. 체크포인트가 없는 저장을 불러오면 맵 이름이 빈 문자열이 된다.
+  - 검증: Title Run에서 능력 해금·기록 추가·체크포인트 등록마다 저장 파일이 갱신됐고, 새 `WorldState`에 불러와 같은 값을 얻었다. 버전 0 파일과 깨진 JSON은 저장 없음으로 처리됐다. `Map_Start`를 바로 Play하면 저장이 꺼진 빈 상태로 시작했고, 상태를 바꿔도 저장 파일이 생기지 않았다. 컴파일·Console 오류 0건, 검증 후 저장 파일은 삭제했다.
 - [ ] 3. 체크포인트: 보관 위치를 `WorldState`로 옮기고 `Health.RestoreFull`, `MapCheckpoint` 역할 축소, `CheckpointIndicator` 분리를 적용한다. 결과: 닿으면 회복·등록되고 리스폰이 기존처럼 동작한다.
 - [ ] 4. 새 게임·이어하기: `GameStartService`, Title 버튼·확인창, 체크포인트 기준 Run 시작을 연결한다. 결과: 이어하기가 저장된 체크포인트에서 시작한다.
 - [ ] 5. Dash 해금: 능력 관련 클래스와 Dash 에셋·획득 지점을 만든다. 결과: 획득 전 Dash 입력은 무시되고 획득 후 동작한다.

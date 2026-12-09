@@ -1,5 +1,6 @@
 ﻿namespace ProjectRE
 {
+using System.IO;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -24,6 +25,10 @@ public class Managers : MonoBehaviour
     public LightingManager Lighting => _lighting;
     public AdventureRunManager AdventureRun => _adventureRun;
     public TestPlayerManager Player { get; private set; }
+    public WorldState World { get; private set; }
+    public SaveService Save { get; private set; }
+
+    private const string SaveFileName = "save.json";
 
     void Awake()
     {
@@ -32,6 +37,8 @@ public class Managers : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         Player = new TestPlayerManager();
+        World = new WorldState();
+        Save = new SaveService(World, new JsonFileSaveStorage(Path.Combine(Application.persistentDataPath, SaveFileName)));
     }
 }
 }
