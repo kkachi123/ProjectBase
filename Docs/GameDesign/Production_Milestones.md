@@ -9,12 +9,12 @@
 | 작업 | 상태 | 분야 문서 |
 | --- | --- | --- |
 | `AdventureRunManager` 역할 분리(맵 진입·Player 생성·이동·리스폰·전환 연출) | 완료 | [진행 시스템](../Progression/Progression_Progress.md) |
-| 월드 상태 상주 객체(능력·문·획득 지점·장비·보스·체크포인트) | 미시작 | [진행 시스템](../Progression/Progression_Progress.md) |
-| JSON 저장·불러오기, 데이터 버전 확인 | 미시작 | [진행 시스템](../Progression/Progression_Progress.md) |
-| Title 새 게임·이어하기, 덮어쓰기 확인 | 미시작 | [진행 시스템](../Progression/Progression_Progress.md) |
-| `Health` 회복 기능, 체크포인트 회복·저장 | 미시작 | [진행 시스템](../Progression/Progression_Progress.md) |
-| Dash 해금(`DashTransition` 조건, 획득 지점) | 미시작 | [진행 시스템](../Progression/Progression_Progress.md) |
-| 리스폰 시 월드 상태 유지 확인 | 미시작 | [진행 시스템](../Progression/Progression_Progress.md) |
+| 월드 상태 상주 객체(능력·문·획득 지점·장비·보스·체크포인트) | 완료 | [진행 시스템](../Progression/Progression_Progress.md) |
+| JSON 저장·불러오기, 데이터 버전 확인 | 완료 | [진행 시스템](../Progression/Progression_Progress.md) |
+| Title 새 게임·이어하기, 덮어쓰기 확인 | 완료 | [진행 시스템](../Progression/Progression_Progress.md) |
+| `Health` 회복 기능, 체크포인트 회복·저장 | 완료 | [진행 시스템](../Progression/Progression_Progress.md) |
+| Dash 해금(`DashTransition` 조건, 획득 지점) | 완료 | [진행 시스템](../Progression/Progression_Progress.md) |
+| 리스폰 시 월드 상태 유지 확인 | 완료 | [진행 시스템](../Progression/Progression_Progress.md) |
 
 ## 2주 — 그레이박스 지역 완성 (12-17 ~ 12-23)
 

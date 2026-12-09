@@ -57,6 +57,7 @@
 - [x] 유지 범위: 리스폰은 체크포인트 맵을 다시 로드하므로 몬스터·문·맵 아이템은 초기 상태로 돌아간다. 인벤토리·장비(`TestPlayerManager`)는 유지된다. Run 시작 위치가 첫 체크포인트다.
 - [x] `MapCheckpoint`(기본 사각형 프리팹)와 `AdventureRunManager.SetCheckpoint`·리스폰을 구현했다. 사망 시 기존 `FailRun` 호출에서 리스폰으로 분기하며 FSM 코드는 수정하지 않았다. `_respawnOnDeath`를 끄면 기존 게임 오버 흐름을 사용한다.
 - [x] 체크포인트 없이 사망, 다른 맵에서 사망 후 체크포인트 맵 복귀, 리스폰 후 Goal·재시작, 게임 오버 흐름을 확인했다.
+- [x] 진행 시스템 1주 차에서 체크포인트 보관을 월드 상태로 옮겨 저장·이어하기에 쓰고, 닿을 때 체력 회복과 `CheckpointIndicator` 표시를 추가했다. 체크포인트가 없으면 Run 시작 맵으로 리스폰한다. 1회성 획득 지점(`AbilityPickup`)은 리스폰 후에도 다시 나타나지 않는다. [진행 시스템 구조](../../Progression/Architecture/Progression_Architecture.md)
 
 완료 기준: 다른 맵에서 사망해도 체크포인트 맵·위치로 복귀하고 정한 유지 범위가 적용된다.
 

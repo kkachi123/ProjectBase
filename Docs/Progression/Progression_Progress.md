@@ -4,10 +4,12 @@
 
 ## 현재 상태
 
+> 2026-12-10 1주 차 진행 시스템을 완료했다. [결과](Work/Result/Progression_System_Week1_Result.md) · [구조](Architecture/Progression_Architecture.md)
+
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
 | Run 역할 분리 | 완료 | `AdventureRunManager`의 절차를 맵 진입·Player 생성·이동·리스폰·화면 전환 클래스로 나눴다. 기존 Run 흐름 Play 회귀 확인. [Scene 로드 구조](../Map/Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md) |
-| 월드 상태·저장 | 완료 | `Managers.World`가 능력·1회성 기록·체크포인트를 보관하고, `Managers.Save`가 변경 때마다 `save.json`에 저장한다. 에디터 맵 바로 Play는 저장하지 않는다. 불러오기 연결은 계획 4단계. |
+| 월드 상태·저장 | 완료 | `Managers.World`가 능력·1회성 기록·체크포인트를 보관하고, `Managers.Save`가 변경 때마다 `save.json`에 저장한다. 에디터 맵 바로 Play는 저장하지 않는다. |
 | 체크포인트 회복 | 완료 | `MapCheckpoint`가 닿을 때 체력을 회복하고 체크포인트를 월드 상태에 등록·저장한다. 표시는 `CheckpointIndicator`가 맡고, 리스폰은 월드 상태의 체크포인트를 쓴다. |
 | 새 게임·이어하기 | 완료 | Title의 새 게임은 월드 상태·저장을 비우고(저장이 있으면 확인창), 이어하기는 저장된 체크포인트에서 시작한다. 저장이 없으면 이어하기 버튼을 숨긴다. |
 | Dash 해금 | 완료 | Dash 전이 3곳을 `AbilityGatedTransition`으로 감싸 월드 상태의 해금 여부를 확인한다. `Map_Second`의 `AbilityPickup`에 닿으면 해금·기록·저장되고 다시 나타나지 않는다(2주 차에 맵 4로 이동). |
