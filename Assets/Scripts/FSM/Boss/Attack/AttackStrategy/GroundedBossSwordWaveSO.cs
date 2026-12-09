@@ -15,7 +15,6 @@ namespace ProjectRE
         [SerializeField] private LayerMask _projectileTargets;
 
         private Vector2 _direction;
-        private bool _hasStruck;
         private AttackRangeIndicator2D _pathIndicator;
         private BoxCollider2D _projectileBox;
 
@@ -28,7 +27,6 @@ namespace ProjectRE
         protected override void OnPrepare()
         {
             _direction = Motor.transform.localScale.x < 0f ? Vector2.left : Vector2.right;
-            _hasStruck = false;
             ShowHitWarning(_warningDuration);
             ShowPathWarning();
         }
@@ -76,13 +74,11 @@ namespace ProjectRE
 
         public override void OnFrame(int parameter)
         {
-            if (IsComplete || _hasStruck)
+            if (!TryApplyHitOnce())
                 return;
 
-            _hasStruck = true;
             HideHitWarning();
             HidePathWarning();
-            ApplyHit();
 
             Vector2 origin = Motor.transform.position;
             var (start, rotation) = GetLaunchPose();

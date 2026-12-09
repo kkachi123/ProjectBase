@@ -6,18 +6,7 @@ namespace ProjectRE
     [CreateAssetMenu(menuName = "Boss/Grounded/Cleave")]
     public sealed class GroundedBossCleaveSO : GroundedBossBoxAttackSO
     {
-        private bool _hitApplied;
-
-        protected override void OnPrepare() => _hitApplied = false;
-
-        public override void OnFrame(int parameter)
-        {
-            if (!_hitApplied && !IsComplete)
-            {
-                _hitApplied = true;
-                ApplyHit();
-            }
-        }
+        public override void OnFrame(int parameter) => TryApplyHitOnce();
 
         public override void OnAnimationEnd() => TryComplete();
     }
