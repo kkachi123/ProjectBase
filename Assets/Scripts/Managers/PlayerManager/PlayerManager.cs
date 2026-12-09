@@ -12,7 +12,11 @@ public class TestPlayerManager
     public PlayerInput Input { get; private set; }
 
     public void Register(PlayerInput input) => Input = input;
-    public void Unregister(PlayerInput _) => Input = null;
+    // 리스폰 시 새 Player가 먼저 등록되므로, 제거되는 이전 입력만 해제한다.
+    public void Unregister(PlayerInput input)
+    {
+        if (Input == input) Input = null;
+    }
 
     public void RegisterPlayer(PlayerController player)
     {

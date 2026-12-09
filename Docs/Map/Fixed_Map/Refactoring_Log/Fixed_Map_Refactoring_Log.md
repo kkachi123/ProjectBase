@@ -111,3 +111,31 @@
 - `Map_Start` 오른쪽 문 → `Map_Second` 이동 직후 카메라는 (−3.11, 2), 원경·중경 레이어 x는 0.97·5.06으로 계산값과 같았다.
 - 게임 화면 캡처 두 장에서 왼쪽 벽 바깥이 보이지 않고 원경·중경이 서로 다른 위치로 이동한 것을 확인했다. 지형은 `SampleSolid` 타일 색상인 흰색으로 표시된다.
 - 새 Console 오류는 없었고 경고는 관련 없는 Account API 경고 1건이었다. 실제 키 입력으로 이동하며 화면 떨림을 보는 확인은 하지 않았다.
+
+## 5. 체크포인트와 리스폰
+
+기준 커밋 `918485a4a`. 2026-12-09.
+
+### 결정
+
+- 리스폰은 체크포인트 맵을 다시 로드하고 Player를 새로 생성한다. 맵 상태를 따로 저장하지 않고도 몬스터·문·아이템을 초기화할 수 있고, 사망 상태의 Player FSM·Health를 되돌리는 처리가 필요 없다. HUD와 몬스터는 기존 `OnPlayerChanged` 구독으로 새 Player에 연결된다.
+- 인벤토리·장비는 상주 `TestPlayerManager`에 있어 유지된다. 맵 아이템을 다시 얻을 수 있는 문제는 아이템·문 배치 시 맵 오브젝트 상태 저장과 함께 정한다.
+- Run 시작 위치를 첫 체크포인트로 둔다. 체크포인트는 같은 오브젝트의 `MapEntryPoint`를 사용해 리스폰도 기존 `EnterMap`·`TryGetEntry` 경로를 탄다.
+- FSM 코드는 수정하지 않는다. 사망 완료 시 호출되는 기존 `FailRun`에서 `_respawnOnDeath`에 따라 리스폰과 기존 게임 오버를 나눈다.
+- 체크포인트 접촉 판정은 부모 탐색 없이 `Collider2D.attachedRigidbody`와 현재 Player를 비교한다.
+
+### 변경
+
+- 추가: `MapCheckpoint`, `Assets/Prefabs/Map/FixedMap/MapCheckpoint.prefab`(Trigger 1×2, `MapEntryPoint`, 회색 → 활성 시 하늘색 기본 사각형).
+- `AdventureRunManager`: `CheckpointScene`·`CheckpointEntryId`, `SetCheckpoint`, `RespawnRoutine`, `_respawnOnDeath`(기본 켜짐), 시작·리스폰 공용 `SpawnPlayer`. `FailRun`이 리스폰으로 분기한다.
+- `TestPlayerManager.Unregister`: 등록된 입력과 같을 때만 해제한다. 새 Player 등록 뒤 이전 Player가 제거되며 새 입력이 지워지는 문제를 막는다.
+- `MapCheckpoint.Start`: 현재 체크포인트면 맵 재로드 후에도 활성 색으로 표시한다.
+- `Map_Second`: `Checkpoint_Mid`(x 1, y 1)를 배치하고 `_entryPoints`에 추가했다.
+
+### 검증
+
+- 체크포인트 없이 `Map_Start`에서 사망 → 새 Player가 시작 위치(0, 0.86)에 체력 10으로 생성됐고 입력·카메라가 새 Player를 가리켰다.
+- `Map_Second` 체크포인트 접촉 → 기록과 색 변경 → `Map_Start`로 이동 후 사망 → `Map_Second`가 다시 로드되고 체크포인트(1, 0.86)에 새 Player가 생성됐다. 로드된 맵은 하나였고 HUD 체력 표시가 새 Player Health에 연결됐다. 재로드 후 체크포인트는 활성 색이었다.
+- 리스폰 후 Goal 도달 → Title 복귀, 재시작 시 체크포인트가 `Map_Start/Start`로 초기화됐다.
+- `_respawnOnDeath`를 Play 중 메모리에서 끄고 사망 → 기존 게임 오버(`Failed`, timeScale 0) → 대화 종료 후 Title 복귀를 확인하고 값을 되돌렸다.
+- 사망은 `Health.TakeDamage(999)`로 발생시켰다. 몬스터·함정 피격에 의한 사망과 아이템 재획득은 고정 맵에 해당 배치가 없어 확인하지 않았다. 새 Console 오류는 없었다.

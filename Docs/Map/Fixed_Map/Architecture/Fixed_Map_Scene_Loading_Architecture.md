@@ -1,6 +1,6 @@
 # 고정 맵 Scene 로드 구조
 
-Run은 상주하는 Play 씬 위에 고정 맵 Scene 하나를 Additive로 로드한다. Player·카메라·UI는 Play 씬에, 지형·입장 위치·Goal은 맵 Scene에 둔다. 이 문서는 현재 구현된 시작 맵 로드, 문을 통한 맵 이동, Player 배치와 카메라 경계·패럴랙스를 설명한다. 체크포인트 등 계획 중인 기능은 [고정 맵 Additive 구성 계획](../Work/Fixed_Map_Additive_Plan.md)을 따른다.
+Run은 상주하는 Play 씬 위에 고정 맵 Scene 하나를 Additive로 로드한다. Player·카메라·UI는 Play 씬에, 지형·입장 위치·Goal은 맵 Scene에 둔다. 이 문서는 현재 구현된 시작 맵 로드, 문을 통한 맵 이동, Player 배치, 카메라 경계·패럴랙스와 체크포인트 리스폰을 설명한다. 계획 중인 기능은 [고정 맵 Additive 구성 계획](../Work/Fixed_Map_Additive_Plan.md)을 따른다.
 
 ## 도입 의도
 
@@ -31,6 +31,7 @@ Title (Managers: DontDestroyOnLoad — SceneFlowManager, MapSceneLoader, Adventu
 | `MapEntryPoint` | 맵 Scene | 입장 id와 위치. |
 | `CameraFollow2D`·`CameraManager` | Play 씬 카메라·Title `Managers` | 대상 추적과 순간 이동. 현재 맵의 경계(`SetBounds`) 안으로 카메라 위치를 제한한다. |
 | `MapParallaxLayer` | 맵 Scene 배경 | 카메라 위치에 비례해 배경 레이어를 배치한다. |
+| `MapCheckpoint` | 맵 Scene | Player가 닿으면 같은 오브젝트의 `MapEntryPoint` id를 `AdventureRunManager.SetCheckpoint`로 기록한다. |
 | `MapDoor` | 맵 Scene | `IInteractable`. 상호작용 시 `_targetScene`·`_targetEntryId`로 `TravelTo`를 호출한다. `_isLocked`면 무시한다. |
 | `PlayerSpawnManager` | Run 하위 | Player 생성·등록·제거. 생성된 Player는 Play 씬으로 옮긴다. |
 
@@ -96,8 +97,9 @@ Scene 간 참조는 직렬화할 수 없으므로 맵 Scene의 `MapRoot`가 상�
 2. `StartRun`이 Play 씬이 Active인 동안 Global Light를 준비하고 Play 씬을 기록한다.
 3. 공용 `EnterMap`이 `MapSceneLoader.Load(_startMapScene)`를 호출하고 `MapRoot.TryGetEntry(_startEntryId)`로 입장 위치를 얻은 뒤 `MapRoot.CameraBounds`를 카메라 경계로 지정한다.
 4. 로더는 Build Settings 등록을 먼저 확인하고, 이전 맵을 Unload한 뒤 새 맵을 Additive로 로드한다. 로드 중 등록된 `MapRoot`의 Scene 이름이 일치하면 Active Scene으로 지정하고 `CurrentMap`에 둔다. 아니면 `Error`를 남기고 Scene을 Unload한다.
-5. 입장 위치에 Player를 생성하고, 부모가 없으면 기록한 Play 씬으로 옮긴다.
-6. 한 프레임 뒤 `IsReady`를 확인하고 Player 등록, 대화 UI·카메라 연결, `GameManager.Reset` 후 `Playing`으로 바꾼다.
+5. 시작 맵·입장 id를 첫 체크포인트로 기록한다.
+6. 공용 `SpawnPlayer`가 입장 위치에 Player를 생성하고, 부모가 없으면 Play 씬으로 옮긴다. 한 프레임 뒤 `IsReady`를 확인하고 Player 등록·카메라 연결을 한다.
+7. 대화 UI 연결, `GameManager.Reset` 후 `Playing`으로 바꾼다.
 
 ### 맵 이동 순서
 
@@ -112,6 +114,14 @@ Scene 간 참조는 직렬화할 수 없으므로 맵 Scene의 `MapRoot`가 상�
 실패 처리: Scene 이름이 Build Settings에 없으면 로더가 Unload 전에 실패하므로 현재 맵에서 계속 진행한다. 맵이 교체된 뒤 `MapRoot`나 입장 위치가 없으면 Run을 `Failed`로 두고 Title로 돌아간다.
 
 실패하면 `FailStartRun`이 사유를 기록하고 `ClearRunObjects`(대화 등록 해제, Player 제거, 로더 기록 초기화)를 호출한다. `SceneFlowManager`는 `Playing`이 아니면 Title로 돌아간다. Title 복귀는 Single 로드이므로 맵 Scene도 함께 내려가고, 로더는 기록만 비운다.
+
+### 체크포인트와 리스폰
+
+- `MapCheckpoint` Trigger에 현재 Player의 Rigidbody가 닿으면 `SetCheckpoint(맵 Scene 이름, 입장 id)`를 호출한다. `Playing`이고 이동 중이 아닐 때만 기록한다. 체크포인트 오브젝트의 `MapEntryPoint`는 `MapRoot._entryPoints`에도 할당돼 있어야 한다.
+- Player 사망 애니메이션이 끝나면 `PlayerController.OnDeathFinished`가 기존대로 `FailRun`을 호출한다. `_respawnOnDeath`가 켜져 있으면 `RespawnRoutine`, 꺼져 있으면 게임 오버 → Title 흐름을 탄다.
+- `RespawnRoutine`: `IsTraveling` 설정 → 페이드 → `GameManager.Pause` → 이전 Player 제거 후 한 프레임 대기 → `EnterMap(체크포인트)`로 맵 재로드 → `SpawnPlayer`로 새 Player 생성·등록·카메라 연결 → 재개·페이드 해제. 실패하면 Run을 `Failed`로 두고 Title로 돌아간다.
+- 같은 맵이어도 다시 로드하므로 몬스터·문·맵 아이템은 초기 상태가 된다. 인벤토리·장비는 상주 `TestPlayerManager`에 있어 유지된다. HUD와 몬스터는 `OnPlayerChanged`로 새 Player에 다시 연결된다.
+- 이전 Player 제거를 먼저 끝내는 이유: `PlayerInput`은 `Awake`에서 등록하고 `OnDestroy`에서 해제하므로, 새 Player 등록 뒤 이전 Player가 제거되면 새 입력 등록이 지워진다. `TestPlayerManager.Unregister`도 자신이 등록한 입력일 때만 해제하도록 바꿨다.
 
 ### 카메라 경계와 패럴랙스
 
@@ -136,6 +146,7 @@ Scene 간 참조는 직렬화할 수 없으므로 맵 Scene의 `MapRoot`가 상�
 - 맵 Scene과 Play 씬의 소속이 분리돼 맵을 교체해도 Player·카메라·UI·조명을 다시 만들지 않는다.
 - 시작과 문 이동이 같은 `EnterMap`을 사용해 맵 로드·입장 위치·카메라 경계 처리가 한 곳에 있다.
 - 맵마다 카메라 경계를 Inspector 값으로 정해 맵 밖 빈 공간이 보이지 않는다.
+- 사망이 Run 종료 대신 체크포인트 복귀로 이어지며, Player 생성 경로(`SpawnPlayer`)를 시작과 리스폰이 공유한다.
 - 로드 실패(Build Settings 누락, `MapRoot` 누락, 입장 id 누락)가 사유와 함께 기존 실패 경로로 처리된다.
 
 ### 검증 근거
@@ -148,5 +159,6 @@ Scene 간 참조는 직렬화할 수 없으므로 맵 Scene의 `MapRoot`가 상�
 - 잠긴 문은 이동하지 않았다. 없는 Scene 이름은 현재 맵을 유지했고, 없는 입장 id는 Run 실패 후 Title로 돌아갔다. `Map_Second`의 Goal 도달 후 Title 복귀와 재시작을 확인했다.
 
 - 화면 비율 16:9(화면 절반 폭 8.89)에서 경계 x −12~33, y −3~9인 맵의 카메라가 x −3.11~24.11, y 2~4로 제한됐다. 문 이동 직후 카메라는 입장 위치의 경계 안 좌표(−3.11, 2)였고 배경 레이어는 계산 위치와 같았다.
+- 체크포인트 없이 사망하면 시작 위치, `Map_Second` 체크포인트 기록 후 `Map_Start`에서 사망하면 `Map_Second` 체크포인트(1, 0.86)에 새 Player가 체력 10으로 생성됐다. 로드된 맵은 하나였고 입력·HUD·카메라가 새 Player에 연결됐다.
 
 세부 기록은 [고정 맵 로그](../Refactoring_Log/Fixed_Map_Refactoring_Log.md)를 참고한다. 랜덤 맵 EditMode 테스트는 이번 변경 후 실행하지 않았다.
