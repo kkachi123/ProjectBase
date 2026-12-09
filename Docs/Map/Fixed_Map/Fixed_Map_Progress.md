@@ -9,7 +9,7 @@
 | Play 씬과 최소 경로 | 완료 | Title → Play + `Map_Start` Additive → Goal → Title, 재시작과 실패 복귀를 확인했다. [씬 로드 구조](Architecture/Fixed_Map_Scene_Loading_Architecture.md) |
 | 맵 이동 | 완료 | 문 상호작용으로 `Map_Start`↔`Map_Second`를 왕복한다. Player·카메라·UI·Global Light가 같은 인스턴스로 유지된다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#3-맵-이동) |
 | 카메라 | 완료 | 맵별 `MapRoot._cameraBounds` 안으로 카메라를 제한하고, 맵 진입 시 경계 안 위치로 즉시 맞춘다. 배경은 `MapParallaxLayer`로 원경·중경을 다르게 움직인다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#4-카메라-경계와-패럴랙스) |
-| 체크포인트·리스폰 | 미시작 | 마지막 체크포인트를 기록하고 사망 시 해당 맵·위치로 복귀한다. 유지 범위를 먼저 정한다. |
+| 체크포인트·리스폰 | 완료 | `MapCheckpoint`에 닿으면 기록하고, 사망 시 체크포인트 맵을 다시 로드해 새 Player로 시작한다. 맵 안 상태는 초기화되고 인벤토리는 유지된다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#5-체크포인트와-리스폰) |
 | 에디터 실행 보조 | 미시작 | 맵 Scene만 연 상태에서 Play하면 Play 씬과 함께 실행되도록 한다. |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분하며, 필요한 검증이 남아 있으면 완료로 표시하지 않는다.
@@ -50,12 +50,13 @@
 
 완료 기준: 각 맵의 경계 끝에서 카메라가 멈추고 맵 교체 후 첫 프레임부터 대상 위치를 비춘다.
 
-### 4. 체크포인트·리스폰 — 미시작
+### 4. 체크포인트·리스폰 — 완료
 
 목표: 사망 시 마지막 체크포인트의 맵·위치로 복귀한다.
 
-- [ ] 몬스터 재생성, 열린 문·획득 아이템의 유지 범위를 정한다.
-- [ ] 체크포인트 기록과 사망 후 복귀를 구현한다.
+- [x] 유지 범위: 리스폰은 체크포인트 맵을 다시 로드하므로 몬스터·문·맵 아이템은 초기 상태로 돌아간다. 인벤토리·장비(`TestPlayerManager`)는 유지된다. Run 시작 위치가 첫 체크포인트다.
+- [x] `MapCheckpoint`(기본 사각형 프리팹)와 `AdventureRunManager.SetCheckpoint`·리스폰을 구현했다. 사망 시 기존 `FailRun` 호출에서 리스폰으로 분기하며 FSM 코드는 수정하지 않았다. `_respawnOnDeath`를 끄면 기존 게임 오버 흐름을 사용한다.
+- [x] 체크포인트 없이 사망, 다른 맵에서 사망 후 체크포인트 맵 복귀, 리스폰 후 Goal·재시작, 게임 오버 흐름을 확인했다.
 
 완료 기준: 다른 맵에서 사망해도 체크포인트 맵·위치로 복귀하고 정한 유지 범위가 적용된다.
 
@@ -72,6 +73,7 @@
 - **랜덤 맵:** `MapManager`, `RoomMapFactory`, `MapGenerator`, RoomTemplate 카탈로그, `RoomMapGeneratorWindow`, EditMode 테스트는 보존하고 Run에서 분리했다. 재개 시 생성 흐름을 호출하는 맵 Scene으로 연결한다. 상태는 [맵 작업 진행 현황](../Map_Progress.md)을 따른다.
 - **Title 복귀 메뉴:** `AdventureRunManager`가 `Playing` 상태면 `StartRun`을 건너뛰므로, Run 종료 경로 밖에서 Title로 돌아가는 기능은 `ClearRun`을 먼저 호출해야 한다.
 - **조명 탐색:** `AdventureRunManager.PrepareLighting`과 `LightingManager`는 Run 시작 시 한 번 `FindFirstObjectByType`·`FindObjectsByType`로 기존 객체를 찾는다. 기존 코드이며 직접 할당 방식으로의 정리는 별도 작업이다.
+- **아이템 재획득:** 리스폰하면 맵 아이템이 다시 생성되지만 인벤토리는 유지돼 같은 아이템을 다시 얻을 수 있다. 현재 고정 맵에는 아이템이 없으며, 맵 오브젝트 상태 저장은 아이템·문 배치 시 정한다.
 - **기존 패럴랙스:** `Assets/Scripts/Map/ParallaxLayer.cs`(`MapSystem`)는 어떤 Scene·프리팹에서도 사용하지 않는다. `Camera.main`과 이동량 누적 방식이라 맵 진입 시 카메라 순간 이동에 배경이 밀리므로 고정 맵에는 쓰지 않는다. 삭제 여부는 별도로 정한다.
 - **맵 그래픽:** 맵과 문·Goal은 기본 2D 오브젝트로 구성한다. 기존 환경 프리팹을 사용한 그래픽 작업은 이후 별도로 진행한다.
 
