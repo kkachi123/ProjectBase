@@ -15,13 +15,6 @@ public class PlayerSpawnManager : MonoBehaviour
     public PlayerController Spawn(Vector3 position)
     {
         ClearCurrentPlayer();
-
-        if (_playerPrefab == null)
-        {
-            Debug.LogError("[PlayerSpawnManager] Player prefab is missing.");
-            return null;
-        }
-
         CurrentPlayer = Instantiate(_playerPrefab, position, Quaternion.identity, _playerParent);
         _currentBody = CurrentPlayer.GetComponent<Rigidbody2D>();
         return CurrentPlayer;

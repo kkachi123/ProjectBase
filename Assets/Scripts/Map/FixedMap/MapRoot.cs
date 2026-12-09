@@ -24,17 +24,16 @@ public class MapRoot : MonoBehaviour
         if (loader != null) loader.Unregister(this);
     }
 
-    public bool TryGetEntry(string id, out Vector3 position)
+    // 문·체크포인트의 입장 id 오타는 맵 제작 중 생길 수 있어 찾지 못하면 오류를 남긴다.
+    public Vector3 GetEntryPosition(string id)
     {
         foreach (MapEntryPoint entry in _entryPoints)
         {
-            if (entry == null || entry.Id != id) continue;
-            position = entry.transform.position;
-            return true;
+            if (entry.Id == id) return entry.transform.position;
         }
 
-        position = default;
-        return false;
+        Debug.LogError($"[MapRoot] Entry point '{id}' is missing in '{gameObject.scene.name}'.");
+        return transform.position;
     }
 
     private void OnDrawGizmos()

@@ -5,7 +5,7 @@
 ## 1. Scene 생성과 등록
 
 - `Assets/Scenes/Build/Maps/`에 `Map_{이름}.unity`로 만든다.
-- Build Settings에 등록한다. 등록되지 않은 Scene은 로더가 `not in Build Settings` 오류로 실패시킨다.
+- Build Settings에 등록한다. 등록되지 않은 Scene은 Unity 로드 오류가 난다. 문·체크포인트의 입장 id가 `MapRoot._entryPoints`에 없으면 `MapRoot` 오류 로그가 남는다.
 - 카메라, Global Light, EventSystem, Player, `Managers`를 넣지 않는다. 새 Scene 기본 템플릿에 포함된 카메라·조명은 삭제한다.
 - 현재 맵은 기본 2D 오브젝트(Tilemap 지형, 기본 Square 스프라이트)로 구성한다. 기존 환경·장식 프리팹은 사용하지 않는다.
 
