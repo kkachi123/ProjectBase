@@ -41,11 +41,11 @@
 
 ## 기본 지형 RuleTile 규칙
 
-- [시제품 RuleTile](../../../../Assets/Art/Map/Terrain/Nova_Ground_Prototype.asset)은 같은 지형의 상하좌우와 관련 대각선을 판정한다. 16가지 기본 형상과 31가지 복합 안쪽 모서리 조건을 사용하며, 구체적인 모서리 조건을 기본 형상보다 먼저 검사한다.
+- [시제품 RuleTile](../../../../Assets/Art/Map/RandomMap/Terrain/Nova_Ground_Prototype.asset)은 같은 지형의 상하좌우와 관련 대각선을 판정한다. 16가지 기본 형상과 31가지 복합 안쪽 모서리 조건을 사용하며, 구체적인 모서리 조건을 기본 형상보다 먼저 검사한다.
 - `Nova_Platform1_1Unit.png`는 원본의 분할을 유지한 300 PPU 복사본이다. `Nova_Interior.png`는 내부 Sprite의 중심 무늬를 반복 가능하게 만든 채움이고, `Nova_Vertical_*`와 `Nova_Isolated.png`는 원본 조각을 조합한 한 셀 지형이다.
 - `Nova_SingleCorners.png`는 원본 안쪽 모서리와 인접한 바닥·벽·내부 그림을 섞어 만든 네 방향 모서리다. `Nova_InnerCorners.png`는 여러 경계가 함께 있는 31가지 조합을 담는다. `Nova_WallSeams.png`는 원본 좌우 벽과 한 셀 세로 벽의 위아래 경계를 완화한 Sprite를 담는다. 각 그림은 원본 NovaDevs Sprite를 바탕으로 만들었다.
 - 기본 Sprite는 내부 채움이다. 출력은 그래픽 전용이며 충돌 판정에는 사용하지 않는다. 무작위 Sprite나 회전·반전은 적용하지 않는다.
-- [지형 머티리얼](../../../../Assets/Art/Map/Terrain/NovaTerrainLit.mat)은 Sprite의 어두운 색을 2D 조명 계산 전에 보정해 검은 내부를 빈 공간과 구분한다. 알파와 충돌은 바꾸지 않는다. [셰이더](../../../../Assets/Art/Map/Terrain/NovaTerrainLit.shader)는 현재 URP `Sprite-Lit-Default` 구현을 바탕으로 하므로 URP 버전 변경 시 원본의 렌더링·조명 처리와 비교해야 한다. 현재 확인은 전역 조명과 대표 방에 한정된다.
+- [지형 머티리얼](../../../../Assets/Art/Map/RandomMap/Terrain/NovaTerrainLit.mat)은 Sprite의 어두운 색을 2D 조명 계산 전에 보정해 검은 내부를 빈 공간과 구분한다. 알파와 충돌은 바꾸지 않는다. [셰이더](../../../../Assets/Art/Map/RandomMap/Terrain/NovaTerrainLit.shader)는 현재 URP `Sprite-Lit-Default` 구현을 바탕으로 하므로 URP 버전 변경 시 원본의 렌더링·조명 처리와 비교해야 한다. 현재 확인은 전역 조명과 대표 방에 한정된다.
 
 ## 배경과 장식 배치
 

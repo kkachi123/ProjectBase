@@ -6,7 +6,7 @@
 
 ## 현재 구조
 
-- **지형:** 맵 6개는 셀 크기 1인 `Grid`의 `Ground` Tilemap 하나가 충돌과 표시를 함께 맡는다(충돌 타일 `SampleSolid`, 정렬 레이어 `Ground`). `Art/Map/Terrain/WOODS_Ground` RuleTile(karsiori WOODS, PPU 32, Point)은 만들어져 있지만 실제 Tilemap에서 검증하지 않았다. 경사 Sprite(`WOODS_29–44`)는 규칙에 없다.
+- **지형:** 맵 6개는 셀 크기 1인 `Grid`의 `Ground` Tilemap 하나가 충돌과 표시를 함께 맡는다(충돌 타일 `SampleSolid`, 정렬 레이어 `Ground`). `Art/Map/FixedMap/Terrain/WOODS_Ground` RuleTile(karsiori WOODS, PPU 32, Point)은 만들어져 있지만 실제 Tilemap에서 검증하지 않았다. 경사 Sprite(`WOODS_29–44`)는 규칙에 없다.
 - **픽셀 크기:** Player Sprite는 PPU 20(약 1.7×1.9 단위)이고 WOODS 타일은 PPU 32다.
 - **배경:** 맵마다 `Background`의 `Far`·`Mid`(`MapParallaxLayer`)가 단색 Square다. 후보 에셋은 karsiori `Backgrounds`(배경·숲 4겹·수풀·덩굴)와 `Free Pixel Art Forest` 레이어다.
 - **오브젝트:** 문·지름길 문·체크포인트·능력·장비 획득 지점·안내 NPC는 기본 도형이다. 프로젝트에 이 대상용 픽셀 Sprite는 없고, 아이콘 팩 `SkymonIconPackFree`(장비·능력 아이콘)만 있다.
@@ -51,6 +51,9 @@
 ## 핵심 단계
 
 - [ ] 1. 첫 맵 교체와 기준 확정: 거점(1)에 `GroundArt`·`WOODS_Ground`와 배경을 적용하고 RuleTile 규칙을 보정한다. 결과: 거점의 지형 경계·모서리가 맞게 그려지고 충돌은 그대로이며, 사용자가 화면을 보고 픽셀 크기와 배경 구성을 확정한다.
+  - 기존 `WOODS_Ground` 규칙(9개)은 Sprite 번호가 실제 그림과 맞지 않고 윗면 규칙이 없어, 상하좌우 네 이웃 조합 16개 규칙으로 다시 만들었다(Collider Type `None`). 규칙표는 [WOODS Ground RuleTile 규칙](../../BackGround/WOODS_Ground_RuleTile_Draft.md)에 있다. 경사·안쪽 모서리 타일은 쓰지 않는다.
+  - `Map_01_Hub`: `Grid/GroundArt`에 `Ground`와 같은 205칸을 칠하고 `Ground` 렌더러를 껐다. `Background`의 단색 Square 32개를 지우고 karsiori 레이어 5개(하늘 1, 숲4 0.8, 숲3 0.65, 숲2·덩굴 0.5, 수풀 0.35)를 배율 4/3, Tiled 모드로 넣었다. 배경 PNG 7장의 Mesh Type을 `Full Rect`로 바꿨다. 큰 나무 랜드마크와 오브젝트는 3단계에서 다룬다. 구성 규칙은 맵 Scene 제작 Guide 3·6절에 적었다.
+  - 검증: `GroundArt`와 `Ground`의 칸 불일치 0, `Ground` 칸 위치는 변경 전과 같았다. Play에서 바닥(y 0.86)·발판 두 곳(2.85, 4.85)에 착지했고, 체크포인트 등록, 지름길 문 잠김 대사, 문 이동(맵 2)이 동작했다. Console 오류 0건, 첫 실행에서 통과했다. 사용자의 저장 파일은 검증 전에 백업하고 검증 후 되돌렸다.
 - [ ] 2. 나머지 맵 교체: 맵 2~6에 1단계 방식을 적용하고 맵 4·6의 색을 조정한다. 결과: 6개 맵의 지형·배경이 교체되고 기존 경로를 그대로 통과한다.
 - [ ] 3. 오브젝트 교체: 준비된 Sprite로 문·체크포인트·획득 지점·NPC의 표시를 바꾼다. 결과: 대상이 그레이박스 도형 없이 보이고 상호작용 범위는 그대로다.
 - [ ] 4. 사운드 교체: 준비된 클립으로 Cue를 바꾸고 남은 재생 지점을 연결한다. 결과: 재생 지점마다 최종 클립이 나고, 모든 Cue를 바꿨으면 임시 클립 폴더가 삭제된다.
