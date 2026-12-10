@@ -5,18 +5,21 @@ namespace ProjectRE
     /// <summary>대상 하나에 피해와 넉백 전달.</summary>
     public static class AgentAttackHitUtility2D
     {
-        public static void Apply(Collider2D target, float damage, Vector3 origin, float knockbackMultiplier = 1f)
+        /// <summary>피해가 들어갔으면 true.</summary>
+        public static bool Apply(Collider2D target, float damage, Vector3 origin, float knockbackMultiplier = 1f)
         {
-            ApplyWithKnockback(target, damage, (target.transform.position - origin).normalized, knockbackMultiplier);
+            return ApplyWithKnockback(target, damage, (target.transform.position - origin).normalized, knockbackMultiplier);
         }
 
-        public static void ApplyWithKnockback(Collider2D target, float damage, Vector2 direction, float multiplier)
+        /// <summary>피해가 들어갔으면 true.</summary>
+        public static bool ApplyWithKnockback(Collider2D target, float damage, Vector2 direction, float multiplier)
         {
             if (!target.TryGetComponent(out IDamageable damageable) || !damageable.TakeDamage(damage))
-                return;
+                return false;
 
             if (target.TryGetComponent(out IKnockbackListener knockbackListener))
                 knockbackListener.HandleKnockback(direction, multiplier);
+            return true;
         }
     }
 }

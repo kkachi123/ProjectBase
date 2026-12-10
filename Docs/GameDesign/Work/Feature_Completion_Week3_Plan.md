@@ -25,8 +25,8 @@
 - **엔딩:** `EndRun` 뒤 대화창 메시지 대신 엔딩 화면(처치 메시지, Title로 버튼)을 띄운다.
 - **히트 스톱:** 상주 서비스가 짧은 시간 `Time.timeScale`을 낮췄다가 되돌린다. 일시정지 중이면 실행하지 않고, 되돌릴 때 일시정지 상태를 덮어쓰지 않는다.
 - **화면 흔들림:** 카메라 추적이 끝난 뒤 위치 오프셋만 더하는 컴포넌트로 처리한다. 경계 제한과 순간 이동 계산은 바꾸지 않는다.
-- **타격감 연결:** Player 근접 공격 적중은 히트 스톱과 적중음, Player 피격은 화면 흔들림·깜빡임·피격음, 보스 강공격 착지는 화면 흔들림이다. 수치는 타격감 설정 에셋에 둔다. 피격 깜빡임은 기존 `AgentDamageFlash`를 Player와 몬스터 3종 Prefab에도 붙인다.
-- **사운드 구조:** 재생 지점은 `SoundCue` 에셋(클립 목록·음량·배경음 여부)을 참조한다. 최종 클립은 에셋의 클립만 바꿔 끼운다. 상주 `SoundManager`가 배경음 채널(교차 전환)과 효과음 채널을 가진다. 음량은 AudioMixer의 Master·BGM·SFX 그룹 노출 값으로 조절하며, 음량 조절 화면은 다듬기 기간에 만든다.
+- **타격감 연결:** Player 근접 공격 적중은 히트 스톱, Player 피격은 화면 흔들림·깜빡임, 보스 강공격 착지는 화면 흔들림이다. 수치는 타격감 설정 에셋에 둔다. 적중음·피격음은 2단계의 `PlayerSoundEmitter`가 맡는다. 피격 깜빡임은 기존 `AgentDamageFlash`를 Player와 몬스터 3종 Prefab에도 붙인다.
+- **사운드 구조:** 재생 지점은 `SoundCue` 에셋(클립 목록·음량)을 참조한다. 최종 클립은 에셋의 클립만 바꿔 끼운다. 상주 `SoundManager`가 배경음 채널(교차 전환)과 효과음 채널을 가진다. AudioMixer는 그룹·노출 값을 공개 API로 만들 수 없어 쓰지 않고, `SoundManager`가 전체·배경음·효과음 채널 음량을 곱해 적용한다(`SetVolume`). 음량 조절 화면은 다듬기 기간에 만든다.
 - **임시 사운드:** 효과음은 높이·길이로 구분한 짧은 생성음, 배경음은 무음 클립으로 둔다. 생성은 Unity CLI로 한 번 실행하고 생성 코드는 프로젝트에 남기지 않는다. 클립은 `Assets/Audio/Placeholder/`에 두고, 4주 차에 `SoundCue`의 클립을 교체한 뒤 폴더째 삭제한다. 이번 주에 연결하는 재생 지점은 변경 범위의 표와 같다.
 
 ## 변경 범위
@@ -47,9 +47,11 @@
 | `HitStopService` | 신규 | 히트 스톱 실행, 일시정지 상태 보존 |
 | `CameraShake` | 신규 | 카메라 위치에 흔들림 오프셋 추가 |
 | `HitFeedbackSettings` | 신규 SO | 히트 스톱 시간·흔들림 세기와 시간 |
-| `PlayerHitFeedback` | 신규 | Player 적중·피격을 히트 스톱·흔들림·효과음으로 연결 |
-| `SoundCue` | 신규 SO | 클립 목록·음량·배경음 여부 |
-| `SoundManager` | 신규 | 배경음·효과음 재생, Mixer 음량 설정 |
+| `PlayerHitFeedback` | 신규 | Player 적중·피격을 히트 스톱·흔들림으로 연결 |
+| `SoundCue` | 신규 SO | 클립 목록·음량 |
+| `SoundManager` | 신규 | 배경음·효과음 재생, 채널 음량 설정 |
+| `SceneBgm` | 신규 | Scene 시작 시 배경음 재생 |
+| `PlayerSoundEmitter` | 신규 | Player 상태 진입·공격·적중·피격·사망 효과음 |
 | UI 화면(`HUDScreen`·`PauseScreen`·`EquipmentScreen`·`EndingScreen`, Title 재구성) | 신규·교체 | 화면별 표시와 버튼 처리. 체력·스태미나 표시는 기존 ViewModel을 재사용할 수 있으면 쓴다 |
 | `PlayerInput`·`PlayerInputCommands` | 수정 | `Pause`(Esc) 액션 |
 | 기존 `InventorySystem`·`PlayerEquipment`·`ItemData`·`ItemPickup`·탭 메뉴 화면 | 삭제 | 새 장비·UI로 대체 |
@@ -60,7 +62,7 @@
 | --- | --- |
 | 장비 에셋 | `@Data/Equipment/`에 무기·방어구 정의와 카탈로그 |
 | `EquipmentPickup.prefab` | 기본 도형 획득 지점(`MapObject` 정렬). 맵 2·4에 배치 |
-| 타격감·사운드 에셋 | `HitFeedbackSettings`, `SoundCue` 에셋, AudioMixer(Master·BGM·SFX), 임시 클립(`Audio/Placeholder/`) |
+| 타격감·사운드 에셋 | `HitFeedbackSettings`, `SoundCue` 에셋, 임시 클립(`Audio/Placeholder/`) |
 | `Play.unity`·`Title.unity` | 기존 UI 오브젝트를 새 화면으로 교체, `SoundManager`·`HitStopService` 등록 |
 | Agent Prefab | Player·Goblin·Skeleton·FlyingEye Visual에 `AgentDamageFlash` 추가 |
 | 기존 아이템·장비 데이터와 Prefab | `@Data/Equip`·`Prefabs/Item` 삭제. `InGame`·`InGameChunk`의 관련 참조 정리 |
@@ -83,7 +85,11 @@
   - `EquipmentPickup.prefab`은 `AbilityPickup`과 같은 구성(닿으면 획득)이다. 무기는 `Map_02_Forest` 언덕 위 (39.5, 3), 방어구는 `Map_04_Shrine` 높은 발판 위 (19.5, 6)에 두고 Id는 `WeaponPickup`·`ArmorPickup`이다. Player Prefab에 `PlayerEquipmentApplier`(카탈로그 연결)를 붙였다. 적용기는 `Start`에서 반영하고 `World.Changed`를 구독하며, 이미 반영한 최대 체력 보너스는 다시 더하지 않는다.
   - 기존 `ItemPickup`·`ItemData`·`InventorySystem`·`PlayerEquipment`·탭 메뉴 화면 코드 13개와 `Prefabs/Item`·`@Data/Equip`·`@Data/Item`(Prefab 4개, ItemData 44개)를 삭제했다. `Play`·`InGame`·`InGameChunk`에서 `MenuCanvas`·HUD `MainMenu` 버튼, `InGame`의 아이템 획득 오브젝트 4개를 지웠다. 세 Scene과 Title에 빈 스크립트 참조는 없다. 4단계 전까지 게임 안 메뉴는 없다.
   - 검증: 새 게임은 체력 10/10, 보정 0이었다. 무기 전 같은 공격(피해 1)으로 Goblin 체력이 1 줄었고, 무기 획득 후 기록·장착·저장되고 지점이 사라졌으며 같은 공격이 2를 줬다. Goblin이 Player에게 주는 피해는 전후 모두 2였다. 방어구 획득 시 체력 4/10 → 9/15가 됐다. 사망 리스폰 후 15/15·보정 1이었고, 맵 2 재진입 시 무기 지점은 다시 나타나지 않았다. Title로 나가 메모리 상태를 비우고 이어하기해도 15/15·보정 1과 장비 2개가 유지됐다. 버전 2 저장 파일은 저장 없음으로 처리됐다. 컴파일·Console 오류 0건, 첫 실행에서 통과했고 검증 후 저장 파일은 삭제했다.
-- [ ] 2. 사운드 재생 구조: `SoundCue`·`SoundManager`·AudioMixer와 임시 클립을 만들고, 위 표의 재생 지점과 맵별 배경음을 연결한다. 결과: 재생 지점마다 소리가 나고 맵 이동 시 배경음이 바뀌며 그룹별 음량 값이 적용된다.
+- [x] 2. 사운드 재생 구조: `SoundCue`·`SoundManager`와 임시 클립을 만들고, 위 표의 재생 지점과 맵별 배경음을 연결한다. 결과: 재생 지점마다 소리가 나고 맵 이동 시 배경음이 바뀌며 채널 음량 값이 적용된다.
+  - `SoundManager`(Title `Managers/SoundManager`)는 효과음 AudioSource 8개를 돌려 쓰고, 배경음은 AudioSource 2개로 1초 교차 전환한다(실제 시간 기준, 같은 곡이면 유지). `SceneBgm`을 Title(`TitleBgm`)과 맵 6개(`MapRoot/SceneBgm`)에 두었다. 맵 1·2·3·5는 숲, 4는 사당, 6은 보스전 곡이다. 보스방은 처치 후에도 보스전 곡이다.
+  - Player 효과음은 `PlayerSoundEmitter`(Player Prefab)가 맡는다. 점프·Dash는 `AgentController.StateChanged`, 휘두르기·적중은 `AgentMeleeHitHandler2D.Performed`·`HitLanded`(피해를 준 대상이 있을 때만), 피격·사망은 `Health`를 구독한다. `AgentAttackHitUtility2D`가 피해 적용 여부를 반환하도록 바꿨다. 체크포인트는 새로 등록될 때, 문은 이동이 시작될 때, 획득 지점은 얻을 때 Prefab에 연결한 Cue를 재생한다.
+  - 임시 클립 13개(효과음 12, 무음 배경음 1)는 `Assets/Audio/Placeholder/`, Cue 16개(효과음 12, 배경음 4)는 `@Data/Sound/`에 있다. UI Cue 3개는 4·5단계 화면에 연결한다. 엔딩 배경음 Cue는 5단계에서 만든다.
+  - 검증: Title에서 Title 곡, 새 게임 후 숲 곡이 재생됐다. 문으로 맵 2에 가도 숲 곡이 다시 전환되지 않았고, 사당·보스방에서는 각 곡으로 바뀌었다. 체크포인트는 처음 닿을 때만, 문·점프·Dash·장비 획득·피격·사망은 각각 해당 클립이 재생됐다. 빈 곳 공격은 휘두르기만, Goblin 공격은 휘두르기·적중이 재생됐다. 배경음 0.6에서 배경음 채널 0.5 → 0.30, 전체 0.5 → 0.15, 효과음 채널 0.5·전체 0.5에서 효과음 0.25가 적용됐다. 컴파일·Console 오류 0건, 첫 실행에서 통과했고 검증 후 저장 파일은 삭제했다.
 - [ ] 3. 타격감: `HitStopService`·`CameraShake`·`HitFeedbackSettings`·`PlayerHitFeedback`, 적중 이벤트, Agent Prefab 깜빡임을 추가한다. 결과: 적중 시 히트 스톱과 적중음, 피격 시 흔들림·깜빡임이 나고 일시정지와 겹쳐도 시간이 멈춘 상태가 유지된다.
 - [ ] 4. 인게임 UI: 새 HUD(체력·스태미나·알림), 대화창, 일시정지(Esc, 계속·장비·Title로), 장비 화면을 만들고 기존 UI를 제거한다. 결과: 키보드만으로 일시정지·장비 확인·Title 이동을 할 수 있고 알림이 뜬다.
 - [ ] 5. Title·엔딩: Title 화면(새 게임·이어하기·종료, 덮어쓰기 확인창)과 엔딩 화면을 다시 만들고 종료 버튼을 연결한다. 결과: Title에서 키보드로 시작·이어하기·종료를 하고, 보스 처치 후 엔딩 화면에서 Title로 돌아간다.
@@ -96,7 +102,7 @@ Unity CLI Play 검증(`eval`, Input System 가상 입력, 위치 이동)으로 �
 
 - 단계마다 컴파일 오류와 Console 오류가 없다.
 - 장비: 획득하면 장착·기록·저장되고 지점이 사라진다. 무기를 얻은 뒤 같은 공격의 피해가 1 늘고, 방어구를 얻으면 최대 체력과 현재 체력이 5 늘어난다. 몬스터 피해는 그대로다. 리스폰·맵 재진입·이어하기 후에도 장비 수치가 유지된다. 버전 2 저장은 이어하기가 숨겨진다.
-- 사운드: 각 재생 지점에서 해당 `SoundCue` 재생이 일어나고, 맵 이동·보스전 진입·엔딩에서 배경음이 바뀐다. Mixer 그룹 음량 값이 적용된다.
+- 사운드: 각 재생 지점에서 해당 `SoundCue` 재생이 일어나고, 맵 이동·보스전 진입·엔딩에서 배경음이 바뀐다. 채널 음량 값이 적용된다.
 - 타격감: 적중 시 `Time.timeScale`이 설정 시간 동안 낮아졌다가 1로 돌아온다. 히트 스톱 중 일시정지하면 0으로 유지되고 해제 후 1로 돌아온다. 피격 시 카메라가 흔들린 뒤 경계 안 원래 위치로 돌아오고, Agent 색이 잠깐 바뀐다.
 - UI: Esc로 일시정지가 열리고 게임 시간이 멈춘다. 방향키·Enter만으로 계속·장비·Title로를 실행한다. 장비 화면에 장착 장비와 현재 공격력·최대 체력이 맞게 표시된다. 체력·스태미나 표시가 실제 값과 같다. 능력 해금·장비 획득·저장 때 알림이 뜬다. 대화 중에는 일시정지가 열리지 않는다.
 - Title·엔딩: 저장 유무에 따라 이어하기가 보이고, 키보드로 새 게임·이어하기·덮어쓰기 확인을 할 수 있다. 보스 처치 후 엔딩 화면이 뜨고 Title로 돌아간다. 일시정지의 Title로 후 새 게임·이어하기가 정상 동작한다.

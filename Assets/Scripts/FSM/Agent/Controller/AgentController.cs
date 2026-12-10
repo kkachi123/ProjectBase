@@ -16,6 +16,8 @@ namespace ProjectRE
         protected abstract AgentStatData StatData { get; }
         public Health Health { get; private set; }
         public event Action OnAnimationEnded;
+        /// <summary>새 State에 진입한 뒤 그 State 타입을 알린다.</summary>
+        public event Action<Type> StateChanged;
 
         [Header("State Machine")]
         protected Dictionary<Type, AgentStateBase> _states = new();
@@ -67,6 +69,7 @@ namespace ProjectRE
                 _currentState?.Exit();
                 _currentState = newState;
                 _currentState.Enter();
+                StateChanged?.Invoke(stateType);
             }
         }
     

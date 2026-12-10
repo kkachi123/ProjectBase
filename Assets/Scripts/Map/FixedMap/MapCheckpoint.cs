@@ -8,6 +8,8 @@ namespace ProjectRE
     public class MapCheckpoint : MonoBehaviour
     {
         [SerializeField] private MapEntryPoint _entry;
+        [Tooltip("새 체크포인트로 등록될 때 재생합니다.")]
+        [SerializeField] private SoundCue _registerSound;
 
         private void OnTriggerEnter2D(Collider2D other)
         {
@@ -15,7 +17,11 @@ namespace ProjectRE
             if (Managers.Instance == null || !Managers.Instance.Player.IsCurrentPlayer(other)) return;
 
             Managers.Instance.Player.CurrentPlayer.Health.RestoreFull();
-            Managers.Instance.World.SetCheckpoint(gameObject.scene.name, _entry.Id);
+            WorldState world = Managers.Instance.World;
+            bool isNewCheckpoint = world.CheckpointScene != gameObject.scene.name || world.CheckpointEntryId != _entry.Id;
+            world.SetCheckpoint(gameObject.scene.name, _entry.Id);
+            if (isNewCheckpoint)
+                Managers.Instance.Sound.Play(_registerSound);
         }
 
         private void Reset()
