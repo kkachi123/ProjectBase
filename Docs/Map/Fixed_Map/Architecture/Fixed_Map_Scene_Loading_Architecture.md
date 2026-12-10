@@ -1,6 +1,6 @@
 # 고정 맵 Scene 로드 구조
 
-Run은 상주하는 Play 씬 위에 고정 맵 Scene 하나를 Additive로 로드한다. Player·카메라·UI는 Play 씬에, 지형·입장 위치·Goal은 맵 Scene에 둔다. 이 문서는 현재 구현된 시작 맵 로드, 문을 통한 맵 이동, Player 배치, 카메라 경계·패럴랙스, 체크포인트 리스폰과 에디터 실행 보조를 설명한다. 도입 전후 비교는 [고정 맵 Additive 구성 결과](../Work/Result/Fixed_Map_Additive_Result.md)에 있다.
+Run은 상주하는 Play 씬 위에 고정 맵 Scene 하나를 Additive로 로드한다. Player·카메라·UI는 Play 씬에, 지형·입장 위치·문·맵 오브젝트는 맵 Scene에 둔다. 이 문서는 현재 구현된 시작 맵 로드, 문을 통한 맵 이동, Player 배치, 카메라 경계·패럴랙스, 체크포인트 리스폰과 에디터 실행 보조를 설명한다. 도입 전후 비교는 [고정 맵 Additive 구성 결과](../Work/Result/Fixed_Map_Additive_Result.md)에 있다.
 
 ## 도입 의도
 
@@ -19,7 +19,7 @@ Run은 상주하는 Play 씬 위에 고정 맵 Scene 하나를 Additive로 로�
 ```text
 Title (Managers: DontDestroyOnLoad — SceneFlowManager, MapSceneLoader, AdventureRunManager …)
   → Play (EventSystem, UIRoot, Main Camera, Global Light 2D, Player)
-      └─ Additive 맵 Scene 1개 (MapRoot, Grid/Ground, EntryPoint, MapDoor, MapGoal) — Active Scene
+      └─ Additive 맵 Scene 1개 (MapRoot, Grid/Ground, EntryPoint, MapDoor, 체크포인트·몬스터·보스 등) — Active Scene
 ```
 
 | 대상 | 위치 | 역할 |
@@ -39,7 +39,9 @@ Title (Managers: DontDestroyOnLoad — SceneFlowManager, MapSceneLoader, Adventu
 | `FixedMapPlayModeStarter` | Editor 스크립트 | 맵 Scene을 연 상태의 Play를 Title 시작 + 열린 맵 Run 시작으로 바꾼다. |
 | `MapCheckpoint` | 맵 Scene | Player가 닿으면 체력을 회복하고 같은 오브젝트의 `MapEntryPoint` id를 `WorldState.SetCheckpoint`로 기록한다. |
 | `CheckpointIndicator` | 맵 Scene | 월드 상태의 현재 체크포인트이면 활성 색, 아니면 원래 색으로 표시한다. |
-| `MapDoor` | 맵 Scene | `IInteractable`. 상호작용 시 `_targetScene`·`_targetEntryId`로 `TravelTo`를 호출한다. `_isLocked`면 무시한다. |
+| `MapDoor` | 맵 Scene | `IInteractable`. 상호작용 시 `_targetScene`·`_targetEntryId`로 `TravelTo`를 호출한다. `_lock`(`DoorLock`)이 있으면 `TryPass()`가 허용할 때만 이동한다. |
+| `DoorLock`·`ShortcutDoorLock` | 맵 Scene | 문 통과 조건 계약과 지름길 구현. 지름길은 여는 쪽에서 처음 통과할 때 개방을 기록하고, 잠긴 쪽은 개방 전 안내 대사를 재생한 뒤 막는다. |
+| `BossEndingTrigger` | 맵 Scene(보스방) | 보스가 죽고 사망 연출이 끝나 사라지면 지연 시간 뒤 `EndRun`을 호출한다. |
 | `PlayerSpawnManager` | Run 하위 | Player 생성·등록·제거. 생성된 Player는 Play 씬으로 옮긴다. |
 
 ### 클래스 관계
@@ -62,7 +64,7 @@ classDiagram
     class MapDoor {
         -string _targetScene
         -string _targetEntryId
-        -bool _isLocked
+        -DoorLock _lock
         +Interact()
     }
     class MapSceneLoader {
@@ -143,7 +145,7 @@ Scene 간 참조는 직렬화할 수 없으므로 맵 Scene의 `MapRoot`가 상�
 
 Run 절차에는 실패 복구 경로를 두지 않는다. 맵 제작 중 생길 수 있는 오류는 원인이 드러나게 남긴다: Build Settings에 없는 Scene은 Unity 로드 오류, 문·체크포인트의 입장 id 오타는 `MapRoot.GetEntryPosition`의 오류 로그(위치는 `MapRoot` 위치로 대체)로 확인한다.
 
-Run 종료 시 `ClearRunObjects`가 대화 등록 해제, Player 제거, 로더 기록 초기화를 한다. Title 복귀는 Single 로드이므로 맵 Scene도 함께 내려가고, 로더는 기록만 비운다.
+Run 종료는 보스방의 `BossEndingTrigger`가 `EndRun`을 호출해 시작하며, 클리어 메시지(`GameClear.asset`) 뒤 Title로 돌아간다. Run 종료 시 `ClearRunObjects`가 대화 등록 해제, Player 제거, 로더 기록 초기화를 한다. Title 복귀는 Single 로드이므로 맵 Scene도 함께 내려가고, 로더는 기록만 비운다.
 
 ### 체크포인트와 리스폰
 

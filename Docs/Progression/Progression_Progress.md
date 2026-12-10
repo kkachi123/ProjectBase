@@ -5,6 +5,8 @@
 ## 현재 상태
 
 > 2026-12-10 1주 차 진행 시스템을 완료했다. [결과](Work/Result/Progression_System_Week1_Result.md) · [구조](Architecture/Progression_Architecture.md)
+>
+> 2026-12-10 2주 차 그레이박스 지역에서 지름길·보스 처치 기록과 능력별 NPC 대사를 추가했다. [결과](../Map/Fixed_Map/Work/Result/Greybox_Region_Week2_Result.md)
 
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
@@ -13,6 +15,9 @@
 | 체크포인트 회복 | 완료 | `MapCheckpoint`가 닿을 때 체력을 회복하고 체크포인트를 월드 상태에 등록·저장한다. 표시는 `CheckpointIndicator`가 맡고, 리스폰은 월드 상태의 체크포인트를 쓴다. |
 | 새 게임·이어하기 | 완료 | Title의 새 게임은 월드 상태·저장을 비우고(저장이 있으면 확인창), 이어하기는 저장된 체크포인트에서 시작한다. 저장이 없으면 이어하기 버튼을 숨긴다. |
 | Dash 해금 | 완료 | Dash 전이 3곳을 `AbilityGatedTransition`으로 감싸 월드 상태의 해금 여부를 확인한다. `Map_04_Shrine`의 `AbilityPickup`에 닿으면 해금·기록·저장되고 다시 나타나지 않는다. |
+| 지름길 문 기록 | 완료 | `ShortcutDoorLock`이 여는 쪽 문을 처음 통과할 때 `Shortcut/Id`를 기록한다. 두 맵의 문이 같은 기록을 보고, 리스폰·이어하기 후에도 열려 있다. |
+| 보스 처치 기록 | 완료 | `BossDefeatRecord`가 처치를 기록하고 보스방 입장 위치를 체크포인트로 등록한다. 이어하기는 보스 없는 보스방에서 시작한다. |
+| 상태별 NPC 대사 | 완료 | `NPCDialogue`가 `DialogueSelector` 구현이 고른 대사를 재생한다. 안내 NPC는 `AbilityDialogueSelector`로 Dash 해금 전후 대사를 바꾼다. |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분한다.
 
