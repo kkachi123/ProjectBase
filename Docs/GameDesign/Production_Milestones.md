@@ -20,13 +20,13 @@
 
 | 작업 | 상태 | 분야 문서 |
 | --- | --- | --- |
-| 맵 6개 그레이박스와 문 연결(거점·숲길·갈림길·동굴 사당·Dash 구간·보스방) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
-| 일방향 지름길 문, 획득 지점 상태 반영 | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
-| 몬스터·함정 배치 | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
-| 보스방 연결, 보스 처치 기록, 보스전 사망 복귀 | 미시작 | [FSM](../FSM/FSM_Progress.md) |
-| 안내 NPC(월드 상태별 대사) | 미시작 | 신규 |
-| 엔딩 → Title | 미시작 | [UI](../UI/UI_Progress.md) |
-| 처음부터 끝까지 통과 확인 | 미시작 | — |
+| 맵 6개 그레이박스와 문 연결(거점·숲길·갈림길·동굴 사당·Dash 구간·보스방) | 완료 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
+| 일방향 지름길 문, 획득 지점 상태 반영 | 완료 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
+| 몬스터·함정 배치 | 완료 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
+| 보스방 연결, 보스 처치 기록, 보스전 사망 복귀 | 완료 | [FSM](../FSM/FSM_Progress.md) |
+| 안내 NPC(월드 상태별 대사) | 완료 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
+| 엔딩 → Title | 완료 | [UI](../UI/UI_Progress.md) |
+| 처음부터 끝까지 통과 확인 | 완료 | — |
 
 ## 3주 — 기능 완성 (12-24 ~ 12-30)
 

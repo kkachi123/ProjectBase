@@ -11,7 +11,7 @@
 | 카메라 | 완료 | 맵별 `MapRoot._cameraBounds` 안으로 카메라를 제한하고, 맵 진입 시 경계 안 위치로 즉시 맞춘다. 배경은 `MapParallaxLayer`로 원경·중경을 다르게 움직인다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#4-카메라-경계와-패럴랙스) |
 | 체크포인트·리스폰 | 완료 | `MapCheckpoint`에 닿으면 기록하고, 사망 시 체크포인트 맵을 다시 로드해 새 Player로 시작한다. 맵 안 상태는 초기화되고 인벤토리는 유지된다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#5-체크포인트와-리스폰) |
 | 에디터 실행 보조 | 완료 | 맵 Scene을 연 상태에서 Play하면 Title을 거쳐 그 맵으로 Run을 시작한다. 선택한 `MapEntryPoint`, 없으면 첫 입장 위치에 선다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#6-에디터-실행-보조) |
-| 그레이박스 지역(2주 차) | 진행 중 | 맵 6개, 지름길 문, 몬스터·함정·보스 배치, 안내 NPC, 엔딩까지 통과. [계획](Work/Greybox_Region_Week2_Plan.md) |
+| 그레이박스 지역(2주 차) | 완료 | 맵 6개(`Map_01_Hub`~`Map_06_BossRoom`)를 문으로 연결하고 Dash 간격, 지름길 문, 몬스터·함정, 보스·엔딩, 안내 NPC를 배치했다. 새 게임부터 엔딩까지 직접 플레이로 통과를 확인했다. [결과](Work/Result/Greybox_Region_Week2_Result.md) |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분하며, 필요한 검증이 남아 있으면 완료로 표시하지 않는다.
 
@@ -72,12 +72,27 @@
 
 완료 기준: 열린 맵 Scene에서 Play해도 Managers·Player·UI가 정상 초기화된다.
 
+### 6. 그레이박스 지역 — 완료
+
+목표: 기획서 4절의 맵 6개를 연결해 새 게임부터 엔딩까지 한 번에 통과한다.
+
+- [x] `Map_Start`·`Map_Second`를 `Map_01_Hub`·`Map_02_Forest`로 바꾸고 맵 3~6을 만들었다. 시작 맵은 `Map_01_Hub`, 데이터 버전은 2다. 정렬 레이어 `Landmark`·`MapObject`를 추가했다.
+- [x] 맵 3·5에 점프로 닿지 않는 Dash 간격(9칸)을 만들고 Dash 획득 지점을 맵 4로 옮겼다.
+- [x] 맵 1·5 사이에 한쪽에서만 여는 지름길 문(`DoorLock`·`ShortcutDoorLock`)을 두었다.
+- [x] 맵 2~5에 몬스터 8마리와 함정 4종을 배치했다.
+- [x] 맵 6의 Demon Slime 처치 기록·보스방 체크포인트와 엔딩 → Title을 연결했다. Goal은 배치하지 않는다.
+- [x] 맵 1에 Dash 해금 전후로 대사가 바뀌는 안내 NPC를 두었다.
+- [x] 단계별 CLI Play 검증과 사용자의 처음부터 엔딩까지 플레이로 통과를 확인했다. [결과](Work/Result/Greybox_Region_Week2_Result.md)
+
+완료 기준: 새 게임부터 엔딩·Title 복귀까지 막힘 없이 통과하고, 지름길·보스 처치 상태가 리스폰과 이어하기 후에도 유지된다.
+
 ## 보류·의존성
 
 - **랜덤 맵:** 프로젝트 범위에 포함하지 않는다. `MapManager`, `RoomMapFactory`, `MapGenerator`, RoomTemplate 카탈로그, `RoomMapGeneratorWindow`는 코드·데이터만 보존하고 Run에서 분리했다. 랜덤 맵 EditMode 테스트(`Assets/Tests/EditMode/MapGeneration`)와 테스트 전용 `AssemblyInfo.cs`는 삭제했다.
 - **Title 복귀 메뉴:** `AdventureRunManager`가 `Playing` 상태면 `StartRun`을 건너뛰므로, Run 종료 경로 밖에서 Title로 돌아가는 기능은 `ClearRun`을 먼저 호출해야 한다.
 - **조명 탐색:** `AdventureRunManager.PrepareLighting`과 `LightingManager`는 Run 시작 시 한 번 `FindFirstObjectByType`·`FindObjectsByType`로 기존 객체를 찾는다. 기존 코드이며 직접 할당 방식으로의 정리는 별도 작업이다.
-- **아이템 재획득:** 리스폰하면 맵 아이템이 다시 생성되지만 인벤토리는 유지돼 같은 아이템을 다시 얻을 수 있다. 현재 고정 맵에는 아이템이 없으며, 맵 오브젝트 상태 저장은 아이템·문 배치 시 정한다.
+- **아이템 재획득:** 리스폰하면 맵 아이템이 다시 생성되지만 인벤토리는 유지돼 같은 아이템을 다시 얻을 수 있다. 현재 고정 맵에는 아이템이 없다. 획득 지점·지름길 문·보스는 월드 상태에 기록하며, 장비 획득도 같은 방식(`OneTimePickup`)으로 추가한다.
+- **미사용 Goal:** `MapGoal` Prefab(`GoalTrigger`)은 보스 엔딩으로 대체돼 어느 맵에도 배치하지 않는다. 삭제 여부는 별도로 정한다.
 - **기존 패럴랙스:** `Assets/Scripts/Map/ParallaxLayer.cs`(`MapSystem`)는 어떤 Scene·프리팹에서도 사용하지 않는다. `Camera.main`과 이동량 누적 방식이라 맵 진입 시 카메라 순간 이동에 배경이 밀리므로 고정 맵에는 쓰지 않는다. 삭제 여부는 별도로 정한다.
 - **맵 그래픽:** 맵과 문·Goal은 기본 2D 오브젝트로 구성한다. 기존 환경 프리팹을 사용한 그래픽 작업은 이후 별도로 진행한다.
 
@@ -85,7 +100,7 @@
 
 - **기술 구조** — [고정 맵 Scene 로드 구조](Architecture/Fixed_Map_Scene_Loading_Architecture.md)
 - **제작 가이드** — [고정 맵 Scene 제작](ProjectSkill/Fixed_Map_Scene_Creation_Guide.md)
-- [고정 맵 Additive 구성 결과](Work/Result/Fixed_Map_Additive_Result.md) · [고정 맵 로그](Refactoring_Log/Fixed_Map_Refactoring_Log.md)
+- [고정 맵 Additive 구성 결과](Work/Result/Fixed_Map_Additive_Result.md) · [그레이박스 지역 결과](Work/Result/Greybox_Region_Week2_Result.md) · [고정 맵 로그](Refactoring_Log/Fixed_Map_Refactoring_Log.md)
 - [맵 작업 진행 현황](../Map_Progress.md) · [AI 협업 개발 절차](../../AI_Assisted_Development_Workflow.md) · [Plan 작성 기준](../../Skill/Plan_Guide.md)
 
 각 작업을 마치면 이 문서의 상태·체크리스트·다음 작업을 갱신한다. 상세 변경과 관찰 근거는 로그에 남기고, 맵 Scene 구성 규칙이 바뀌면 제작 가이드를 갱신한다. 확인하지 않은 결과는 미검증으로 유지한다.

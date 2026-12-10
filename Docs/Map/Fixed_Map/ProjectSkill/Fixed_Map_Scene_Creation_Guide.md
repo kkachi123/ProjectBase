@@ -25,7 +25,6 @@
 | `Traps` | 선택. 함정 Prefab(`Assets/Prefabs/Trap/...`, `FallingPlatform`)을 하위에 둔다. 가시는 1칸 단위라 여러 개를 묶음 오브젝트 아래 나란히 둔다. |
 | `Boss`·`BossEncounter` | 보스방에만 둔다. `Boss` 하위에 보스 Prefab을 바닥에 두고(전투 구역은 배치 위치 기준), `BossEncounter`에 `BossDefeatRecord`(`_id`, 보스 `Health`, 처치 후 체크포인트로 쓸 입장 위치)와 `BossEndingTrigger`(보스 `Health`)를 붙인다. 처치하면 기록 후 엔딩으로 Run이 끝나고, 이후에는 보스가 나타나지 않는다. |
 | `GuideNPC` 등 NPC | 선택. `NPCDialogue`는 같은 오브젝트의 `DialogueSelector` 구현이 고른 대사를 재생한다. 조건 없는 대사도 선택기를 거치며, 능력 해금 여부로 바꿀 때는 `AbilityDialogueSelector`를 쓴다. 오브젝트는 `Interact` 레이어 Trigger 콜라이더를 가져야 상호작용(E)으로 감지된다. |
-| `MapGoal` | Run을 끝내는 맵에만 `Assets/Prefabs/Map/FixedMap/MapGoal.prefab`을 바닥에 둔다. Player가 닿으면 Run이 완료된다. |
 
 `MapRoot` 외의 맵 오브젝트는 모두 `MapRoot` 하위에 둔다. 입장 위치는 문 Trigger와 겹치지 않게 1~2칸 떨어뜨린다.
 
@@ -65,5 +64,5 @@ Title 씬 `Managers`의 `AdventureRunManager`에서 `_startMapScene`에 Scene �
 3. Player가 입장 위치에 낙하 없이 서고 좌우 이동·점프가 되는지 확인한다.
 4. 맵 양 끝으로 이동해 카메라가 경계 밖(빈 공간)을 비추지 않는지 확인한다.
 5. 문 앞에서 `E`로 상호작용해 대상 맵의 입장 위치에 서는지, 돌아오는 문으로 복귀하는지 확인한다.
-6. Goal이 있으면 도달 후 클리어 메시지와 Title 복귀를 확인한다.
+6. 보스방이면 보스 처치 후 엔딩 메시지와 Title 복귀를 확인한다.
 7. Console에 새 오류가 없는지 확인한다.

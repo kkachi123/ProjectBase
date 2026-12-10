@@ -17,6 +17,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 | 데몬 슬라임 전투 확장 | 완료 | `InGame`에서 BigAttack·Howling과 JumpAttack의 체력별 어깨 탄환을 확인했다. 어깨 탄환은 착지 후속 전략으로 실행되며, 다음 행동을 판단하는 동안에도 연사가 이어진다. Title 이후 보스방 연결은 별도 작업이다. [확장 결과](Work/Result/Demon_Slime_Combat_Expansion_Result.md) |
 | 통합 마무리 | 완료 | 폴더 이동 전후 참조, Agent 간 회귀, 목표 구조와 확장 경로를 확인했다. 대상별 남은 검증은 각 단계에 기록했다. |
 | Dash 해금 조건 | 완료 | Player의 Dash 전이 3곳을 `AbilityGatedTransition`으로 감싸 월드 상태에서 해금됐을 때만 전이한다. Player State와 `DashTransition`은 바꾸지 않았다. [진행 시스템 구조](../Progression/Architecture/Progression_Architecture.md) |
+| 고정 맵 몬스터·보스 배치 | 완료 | 2주 차 그레이박스 지역에 Goblin·Skeleton·FlyingEye 8마리와 Demon Slime을 배치했다. FSM 코드는 바꾸지 않았다. 비행 몬스터는 감지 반경 기준상 지면 위 3칸 이하에 둔다. 보스 처치 기록과 엔딩은 맵 쪽 `BossDefeatRecord`·`BossEndingTrigger`가 `Health`를 구독해 처리한다. [결과](../Map/Fixed_Map/Work/Result/Greybox_Region_Week2_Result.md) |
 | FSM 코드 규칙 정리 | 완료 | 보스가 일반 몬스터와 같은 Player 연결을 쓰고, 사망 시 탄환 연사를 중단한다. 지형 검사·입력 요청 전이·보스 1회 타격·공격 초기화 context를 공용화하고 방어 코드를 제거했다. Player Variant는 기본 Prefab에 합쳤다. [정리 결과](Work/Result/FSM_Code_Rule_Cleanup_Result.md) |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분하며, 필요한 검증이 남아 있으면 완료로 표시하지 않는다.
