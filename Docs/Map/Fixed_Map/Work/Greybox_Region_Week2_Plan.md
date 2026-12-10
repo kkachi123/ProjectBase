@@ -66,7 +66,11 @@
   - 정렬 레이어를 정리했다. `Landmark`(BG_Mid와 Ground 사이)·`MapObject`(Ground와 Monster 사이)를 추가하고 ID가 0으로 손상된 `Deco`·`FG`를 삭제했다. 지형은 `Ground`, 랜드마크는 `Landmark`, 문·체크포인트·획득 지점 Prefab은 `MapObject`를 쓴다. 맵별 렌더링에서 원경·중경·랜드마크·지형·맵 오브젝트·Player 순서로 그려지는 것을 확인했다. 규칙은 맵 Scene 제작 Guide 4절에 있다.
   - 맵은 Editor 스크립트로 생성했다. 타일을 바꾼 뒤 `TilemapCollider2D.ProcessTilemapChanges()`와 `CompositeCollider2D.GenerateGeometry()`를 호출하지 않으면 저장된 충돌 형상이 이전 지형으로 남는다.
   - 검증: 새 게임이 `Map_01_Hub` `Start`에서 시작했다. 문 10개를 모두 지나 대상 입장 위치(오차 0)에 섰고 카메라가 경계 안에 있었다. 맵 3의 왼쪽 발판 끝에서 점프만 하면 바닥으로 떨어졌고, 점프 0.4초 뒤 Dash하면 오른쪽 발판에 올라섰다. 오른쪽 발판 아래에서 점프하면 발판 밑면에 막혔다. 맵 5 구덩이 두 곳 모두 점프만 하면 바닥(y −6)으로 떨어졌고 왼쪽 계단으로 지면에 돌아왔으며, 점프 후 Dash로는 건넜다. 이른 Dash에서도 착지 여유는 발판 끝에서 약 0.8칸이다. Console 오류 0건, 검증 후 저장 파일은 삭제했다.
-- [ ] 2. 지름길 문: `MapRecordKey`·`DoorLock`·`ShortcutDoorLock`·`ShortcutDoorIndicator`와 `MapDoor` 변경, 문 Prefab을 맵 1·5에 배치. 결과: 맵 1 쪽은 잠김 안내, 맵 5 쪽에서 열면 이후 양쪽에서 통과한다.
+- [x] 2. 지름길 문: `MapRecordKey`·`DoorLock`·`ShortcutDoorLock`·`ShortcutDoorIndicator`와 `MapDoor` 변경, 문 Prefab을 맵 1·5에 배치. 결과: 맵 1 쪽은 잠김 안내, 맵 5 쪽에서 열면 이후 양쪽에서 통과한다.
+  - `MapDoor`는 Run이 있을 때 `_lock.TryPass()`를 확인한 뒤 이동한다. 여는 쪽은 상호작용 한 번에 개방을 기록하고 바로 통과한다. 잠긴 쪽 안내 대사는 재생할 때 대화창을 연결하고, 맵이 내려가면 해제한다.
+  - `ShortcutDoor.prefab`은 `MapDoor`의 Variant이며 닫힘 색은 회청색, 열림 색은 문 원래 색이다. 맵 1 x −10(`Map_05_DashPass`/`FromHub`, 잠긴 쪽), 맵 5 x 70(`Map_01_Hub`/`FromDashPass`, 여는 쪽)에 두고 Id는 `HubDashPass`다. 안내 대사는 `@Data/Dialogue/ShortcutLocked.asset`("반대편에서 잠겨 있다.", 화자 없음)이다.
+  - 대화창 폰트(`LiberationSans SDF`)에 한글이 없어 `Play.unity` 대화창의 이름·본문 텍스트를 `NotoSansKR-Regular SDF`로 바꿨다. Scene 저장 때 TMP 기본 필드가 함께 다시 기록됐다.
+  - 검증: 맵 1 쪽 문은 이동하지 않고 안내 대사가 열렸으며(입력 차단, 한글 표시), 대사를 넘기면 닫혔고 기록은 남지 않았다. 맵 5 쪽 문으로 맵 1 `FromDashPass`(오차 0)에 도착했고 기록·저장 파일 갱신과 양쪽 문 열림 색 전환이 일어났다. 이후 맵 1 쪽 문으로 맵 5 `FromHub`에 도착했다. 사망 리스폰과 이어하기(메모리 상태를 비운 뒤)에도 열린 상태였고, 일반 문 이동도 그대로였다. 첫 실행은 Prefab의 대사 참조가 비어 대사가 열리지 않아 참조를 다시 연결한 뒤 통과했다. 컴파일·Console 오류 0건, 검증 후 저장 파일은 삭제했다.
 - [ ] 3. 몬스터·함정 배치: 기획서 배치표대로 맵 2·3·5에 지상 몬스터, 4·5에 비행 몬스터, 2·5에 함정을 둔다. 결과: 맵 진입·리스폰 시 몬스터가 Player를 추적·공격하고 함정이 피해를 준다.
 - [ ] 4. 보스방과 엔딩: `BossDefeatRecord`·`BossEndingTrigger`, 맵 6에 Demon Slime 배치, 엔딩 문구 수정. 결과: 처치하면 기록·저장 후 엔딩 메시지와 Title 복귀, 보스전 사망은 맵 5 체크포인트로 복귀하고 보스가 초기화된다.
 - [ ] 5. 안내 NPC: `DialogueSelector`·`AbilityDialogueSelector`, `NPCDialogue` 수정, NPC Prefab과 대사 에셋을 맵 1에 배치. 결과: Dash 해금 전후 대사가 바뀐다.

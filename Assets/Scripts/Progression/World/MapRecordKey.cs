@@ -1,0 +1,12 @@
+namespace ProjectRE
+{
+    using UnityEngine;
+
+    /// <summary>월드 상태 기록 키. 맵에 속한 대상은 `맵 Scene 이름/Id`, 지름길은 두 맵이 공유하는 `Shortcut/Id`를 쓴다.</summary>
+    public static class MapRecordKey
+    {
+        public static string ForMapObject(Component owner, string id) => $"{owner.gameObject.scene.name}/{id}";
+
+        public static string ForShortcut(string id) => $"Shortcut/{id}";
+    }
+}
