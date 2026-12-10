@@ -5,7 +5,6 @@ using UnityEngine;
 
 public class NotifyDialogue : MonoBehaviour
 {
-    [SerializeField] private DialogueDataSO _clearMessage;
     [SerializeField] private DialogueDataSO _gameOverMessage;
 
     private readonly DialogueSequencePlayer _sequencePlayer = new();
@@ -18,11 +17,6 @@ public class NotifyDialogue : MonoBehaviour
     public void UnregisterDialogue()
     {
         _sequencePlayer.UnregisterDialogue();
-    }
-
-    public bool PlayClear(Action onFinished = null)
-    {
-        return _sequencePlayer.Play(_clearMessage, onFinished);
     }
 
     public bool PlayGameOver(Action onFinished = null)
