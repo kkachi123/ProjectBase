@@ -78,7 +78,8 @@ Title 씬 `Managers`의 `AdventureRunManager`에서 `_startMapScene`에 Scene �
 | `Woods_Second` | 자식 `WOODS_Second`·`VINES_Second` | `BG_Mid` 0·1 | 0.5 |
 | `Bush` | `BUSH - BACKGROUND` | `BG_Mid` 2 | 0.35 |
 
-- 위치는 `_cameraBounds` 중심, 배율은 `_cameraBounds` 높이 ÷ 9(높이 12면 4/3)로 맞춰 경계 높이를 덮는다.
+- 위치는 `_cameraBounds` 중심, 배율은 모든 맵에서 4/3(높이 12)이다. 경계 높이가 12보다 크면 하늘 외 레이어의 `_factor` y를 0.7, 하늘은 1로 둬 세로로도 카메라를 따라가게 한다(맵 5, 높이 16).
+- 색으로 지역을 구분할 때는 배경 SpriteRenderer 색과 `GroundArt`의 Tilemap 색을 곱한다. 동굴 사당은 배경 (0.35, 0.3, 0.5)·지형 (0.6, 0.55, 0.75), 보스방은 배경 (0.45, 0.25, 0.25)·지형 (0.7, 0.55, 0.55)이다.
 - SpriteRenderer는 Draw Mode `Tiled`, 크기 (`(_cameraBounds` 폭 + 20) ÷ 배율, 9)로 가로를 반복한다. `Sky`는 카메라를 따라가므로 폭 18이면 된다.
 - `WOODS - First`(검은 앞 나무 틀)는 화면을 가려 쓰지 않는다.
 
