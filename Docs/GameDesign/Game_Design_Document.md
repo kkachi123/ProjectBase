@@ -209,7 +209,7 @@ MVP 시스템의 동작 기준이다. 구현 방식은 각 분야 작업 계획�
 | UI | 기본 uGUI 패널·버튼 + Noto Sans KR | 간단한 픽셀 UI 프레임·아이콘 |
 | 배경음·효과음 | 재생 지점·키만 연결, 임시 클립 또는 무음 | 사용자 준비 소스 (아래 목록) |
 
-- 쓰지 않는 에셋: Mossy Cavern, NovaDevs(현재 `Art/Map/Terrain`의 Nova 타일 포함), RPG&Fantasy Mobile GUI. 고해상도 그림체라 캐릭터와 맞지 않는다. 먼 배경용으로만 예외적으로 검토한다.
+- 쓰지 않는 에셋: Mossy Cavern, NovaDevs(`Art/Map/RandomMap/Terrain`의 Nova 타일 포함), RPG&Fantasy Mobile GUI. 고해상도 그림체라 캐릭터와 맞지 않는다. 먼 배경용으로만 예외적으로 검토한다.
 - **픽셀 크기:** 캐릭터는 PPU 20, WOODS 타일은 PPU 32라 화면에 보이는 픽셀 크기가 다르다. 지형을 교체할 때 한쪽 PPU에 맞추거나 차이를 허용할지 정하고 맵 제작 Guide에 기록한다. 그레이박스 크기는 Unity 단위 기준으로 잡아 교체 시 충돌 크기가 바뀌지 않게 한다.
 
 ### 사운드 목록

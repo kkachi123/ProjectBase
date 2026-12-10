@@ -7,7 +7,7 @@
 - `Assets/Scenes/Build/Maps/`에 `Map_{이름}.unity`로 만든다.
 - Build Settings에 등록한다. 등록되지 않은 Scene은 Unity 로드 오류가 난다. 문·체크포인트의 입장 id가 `MapRoot._entryPoints`에 없으면 `MapRoot` 오류 로그가 남는다.
 - 카메라, Global Light, EventSystem, Player, `Managers`를 넣지 않는다. 새 Scene 기본 템플릿에 포함된 카메라·조명은 삭제한다.
-- 현재 맵은 기본 2D 오브젝트(Tilemap 지형, 기본 Square 스프라이트)로 구성한다. 기존 환경·장식 프리팹은 사용하지 않는다.
+- 지형은 karsiori WOODS 타일, 배경은 karsiori 배경 레이어로 표시한다. 문·체크포인트·획득 지점·NPC는 교체 전까지 기본 Square 스프라이트다. 기존 환경·장식 프리팹은 사용하지 않는다.
 
 ## 2. 필수 구성
 
@@ -15,9 +15,10 @@
 | --- | --- |
 | `MapRoot` | Scene 루트에 하나만 둔다. `_entryPoints`에 Scene의 `MapEntryPoint`를 모두 할당하고, `_cameraBounds`를 지형 바깥 테두리(벽·바닥 타일 외곽)에 맞춘다. Scene 뷰의 노란 사각형으로 확인한다. |
 | `EntryPoint_{id}` | `MapEntryPoint` 컴포넌트와 고유 `_id`. 위치는 발이 닿는 지면 바로 위로 둔다. 시작 맵은 Run 설정 `_startEntryId`(기본 `Start`)와 같은 id가 있어야 한다. 문으로 들어오는 위치는 `From{출발 맵}`처럼 이름 짓는다. |
-| `Grid/Ground` | 충돌 지형 Tilemap. 아래 규칙을 따른다. |
+| `Grid/Ground` | 충돌 지형 Tilemap. 렌더러는 끈다. 아래 규칙을 따른다. |
+| `Grid/GroundArt` | 표시용 지형 Tilemap. `Ground`와 같은 칸을 `WOODS_Ground`로 칠한다. 아래 규칙을 따른다. |
 | `Door_To_{대상 맵}` | `Assets/Prefabs/Map/FixedMap/MapDoor.prefab`. 바닥(지면 윗면)에 두고 `_targetScene`·`_targetEntryId`를 설정한다. 대상 맵에는 돌아오는 문과 입장 위치를 함께 둔다. |
-| `Background` | 선택. 하위에 레이어 오브젝트를 두고 `MapParallaxLayer`의 `_factor`를 원경일수록 크게(예: 원경 0.7, 중경 0.4) 설정한다. 레이어 위치는 맵 가로 중앙에 두고, 카메라가 경계 끝에 있어도 화면이 비지 않도록 맵 폭보다 넓게 채운다. Sorting Layer는 `BG_Far`·`BG_Mid`를 쓴다. |
+| `Background` | 하위에 레이어 오브젝트를 두고 `MapParallaxLayer`의 `_factor`를 원경일수록 크게 설정한다. 숲 배경 구성은 아래 6절을 따른다. |
 | `Checkpoint_{이름}` | 선택. `Assets/Prefabs/Map/FixedMap/MapCheckpoint.prefab`을 입장 위치처럼 지면 바로 위(y = 지면 + 1)에 두고, `MapEntryPoint._id`를 맵 안에서 고유하게 바꾼 뒤 `MapRoot._entryPoints`에 추가한다. 닿으면 체력이 회복되고, 현재 체크포인트는 `CheckpointIndicator`가 활성 색으로 표시한다. 리스폰은 이 맵을 다시 로드하므로 맵 안의 몬스터·문·아이템은 초기 상태가 된다. |
 | `{능력}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/AbilityPickup.prefab`을 지면 바로 위에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 `_ability`(예: `@Data/Ability/Dash.asset`)를 설정한다. 한 번 얻으면 월드 상태에 기록돼 다시 나타나지 않는다. |
 | `{장비}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/EquipmentPickup.prefab`을 지면 바로 위에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 장비 정의(`EquipmentDefinition`)를 설정한다. 정의는 `EquipmentCatalog`에 들어 있어야 이어하기 때 수치가 반영된다. 닿으면 바로 장착되고 다시 나타나지 않는다. |
@@ -38,6 +39,13 @@
 - 충돌 타일: Grid 충돌 타일 `SampleSolid`를 칠한다.
 - `GridTileGround` RuleTile은 충돌 형식이 Sprite라 충돌 형상이 생기지 않는다. 그래픽용 Tilemap에만 사용한다.
 - 맵 가장자리는 벽 타일로 막아 Player가 맵 밖으로 나가지 않게 한다.
+- `TilemapRenderer`는 끈다. 화면에는 `GroundArt`만 그린다.
+
+### 표시 Tilemap(`GroundArt`)
+
+- `Grid` 아래에 `Tilemap`·`TilemapRenderer`만 둔다. 레이어 `Default`, 정렬 레이어 `Ground`, 충돌 컴포넌트 없음.
+- `Ground`와 같은 칸을 `Assets/Art/Map/FixedMap/Terrain/WOODS_Ground.asset`으로 칠한다. 지형을 고칠 때는 두 Tilemap을 함께 고치고 칸이 같은지 확인한다. 규칙은 [WOODS Ground RuleTile 규칙](../../../BackGround/WOODS_Ground_RuleTile_Draft.md)을 참고한다.
+- 픽셀 크기: 셀 크기 1, WOODS PPU 32로 타일 1개가 1 단위다. 캐릭터 Sprite는 PPU 20이라 픽셀 밀도가 다르지만 그대로 둔다. Pixel Perfect Camera는 쓰지 않는다.
 
 ## 4. 정렬 레이어
 
@@ -57,6 +65,22 @@
 ## 5. 시작 맵 지정
 
 Title 씬 `Managers`의 `AdventureRunManager`에서 `_startMapScene`에 Scene 이름, `_startEntryId`에 입장 id를 설정한다.
+
+## 6. 숲 배경
+
+`Assets/@tempAssets/karsiori/TileMap/Backgrounds/`의 레이어(512×288px, PPU 32, Mesh Type `Full Rect`)를 쓴다. `Background` 아래 레이어마다 오브젝트 하나에 `MapParallaxLayer`(`_factor` y는 0)와 SpriteRenderer를 둔다.
+
+| 오브젝트 | Sprite | 정렬 | `_factor` x |
+| --- | --- | --- | --- |
+| `Sky` | `BACKGROUND` | `BG_Far` 0 | 1 |
+| `Woods_Fourth` | `WOODS - Fourth` | `BG_Far` 1 | 0.8 |
+| `Woods_Third` | `WOODS - Third` | `BG_Far` 2 | 0.65 |
+| `Woods_Second` | 자식 `WOODS_Second`·`VINES_Second` | `BG_Mid` 0·1 | 0.5 |
+| `Bush` | `BUSH - BACKGROUND` | `BG_Mid` 2 | 0.35 |
+
+- 위치는 `_cameraBounds` 중심, 배율은 `_cameraBounds` 높이 ÷ 9(높이 12면 4/3)로 맞춰 경계 높이를 덮는다.
+- SpriteRenderer는 Draw Mode `Tiled`, 크기 (`(_cameraBounds` 폭 + 20) ÷ 배율, 9)로 가로를 반복한다. `Sky`는 카메라를 따라가므로 폭 18이면 된다.
+- `WOODS - First`(검은 앞 나무 틀)는 화면을 가려 쓰지 않는다.
 
 ## 6. 검증
 

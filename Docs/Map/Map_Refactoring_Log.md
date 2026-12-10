@@ -196,7 +196,7 @@
 - 음수 좌표와 방·패턴 셀 통합, 미지원 Collider, 중복 셀을 확인하는 [EditMode 테스트](../../Assets/Tests/EditMode/MapGeneration/MapVisualBuilderTests.cs)를 작성했다. Unity에서 맵 관련 EditMode 테스트 35개가 통과했다.
 - 기존 `DownThrough` 프리팹의 출입구가 Unity Flags Inspector의 `Everything` 값인 `-1`로 저장되어 검사에 실패하던 문제를 발견했다. `RoomTemplate.Openings`에서 이 값을 네 방향으로 해석하고, 다른 잘못된 비트는 계속 거부한다. 두 경우를 테스트로 확인했다.
 - Platform 1 Sprite 34개의 3×3 색상 분석에서 대부분이 같은 패턴으로 분류됐다. 자동 분류 결과만으로는 모서리와 지형의 역할을 구분할 수 없으므로 데모 배치와 실제 화면을 확인해 Sprite를 선정해야 한다.
-- [Nova 지형 RuleTile 시제품](../../Assets/Art/Map/Terrain/Nova_Ground_Prototype.asset)과 시험용 맵 설정을 만들었다. 원본 시트는 유지하고 1×1 셀에 맞춘 복사본과 원본 조각을 조합한 세로 벽·고립 셀·안쪽 모서리 Sprite를 사용한다. 그래픽 Tilemap에는 Collider를 두지 않는다.
+- [Nova 지형 RuleTile 시제품](../../Assets/Art/Map/RandomMap/Terrain/Nova_Ground_Prototype.asset)과 시험용 맵 설정을 만들었다. 원본 시트는 유지하고 1×1 셀에 맞춘 복사본과 원본 조각을 조합한 세로 벽·고립 셀·안쪽 모서리 Sprite를 사용한다. 그래픽 Tilemap에는 Collider를 두지 않는다.
 - 4개 seed의 4×4 맵 생성과 지형 셀 수집을 확인했다. 통합 검사와 그래픽 미리보기 Undo·Redo를 포함한 EditMode 테스트 38개가 통과했다. Play 모드에서도 seed 42의 방 16개와 그래픽 셀 1,972개가 생성됐다.
 - 가상 입력으로 대표 방의 좌→우·우→좌 경계 통과와 점프 후 착지를 확인했다. 패턴과 확률 셀이 적용된 샘플을 사용했다. 첫 입력은 포커스 설정으로 전달되지 않았고, 수정 후 정상 동작했다. 가상 키보드와 콜백을 제거하고 입력 설정을 복원했다.
 - 복합 안쪽 모서리를 포함한 47가지 이웃 조합의 Sprite 선택을 회귀 테스트로 확인했다. 최종 변경 후 맵 EditMode 테스트 39개가 통과했다.
