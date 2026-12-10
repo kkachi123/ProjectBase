@@ -4,11 +4,10 @@ using UnityEngine;
 
 public class InGameUI : MonoBehaviour
 {
-    [SerializeField] private UIHUD _hud;
+    [SerializeField] private GameObject _hud;
     [SerializeField] private UIDialogueController _dialogue;
     [SerializeField] private UINotificationController _notification;
 
-    public UIHUD HUD                         => _hud;
     public UIDialogueController Dialogue     => _dialogue;
     public UINotificationController Notification => _notification;
 
@@ -30,7 +29,7 @@ public class InGameUI : MonoBehaviour
     {
         if (active) _game.Resume();
         else _game.Pause();
-        _hud?.gameObject.SetActive(active);
+        _hud.SetActive(active);
     }
      
 }

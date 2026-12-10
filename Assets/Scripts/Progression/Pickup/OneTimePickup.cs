@@ -31,11 +31,15 @@ namespace ProjectRE
             WorldState world = Managers.Instance.World;
             world.AddRecord(RecordKey);
             OnPickedUp(world);
+            Managers.Instance.Notifications.Post(NotificationMessage);
             Managers.Instance.Sound.Play(_pickupSound);
             gameObject.SetActive(false);
         }
 
         protected abstract void OnPickedUp(WorldState world);
+
+        /// <summary>획득했을 때 화면에 띄울 알림 문구.</summary>
+        protected abstract string NotificationMessage { get; }
 
         private void Reset() => GetComponent<Collider2D>().isTrigger = true;
     }

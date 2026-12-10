@@ -8,5 +8,7 @@ namespace ProjectRE
         [SerializeField] private AbilityDefinition _ability;
 
         protected override void OnPickedUp(WorldState world) => world.UnlockAbility(_ability.Id);
+
+        protected override string NotificationMessage => $"능력 획득: {_ability.DisplayName}";
     }
 }

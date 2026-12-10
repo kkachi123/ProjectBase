@@ -20,8 +20,8 @@
 - **기존 기능 정리:** 새 장비로 대체되는 기존 인벤토리·장비·아이템 코드·데이터·Prefab과 기존 탭 메뉴(인벤토리·장비·지도·설정)를 삭제하고, `InGame`·`InGameChunk`의 깨진 참조도 정리한다. 스토리 아이템은 다듬기 기간에 새로 만든다.
 - **장비 배치와 수치:** 무기는 맵 2 언덕 위(x 39)에 두고 공격력 +1(콤보 1·2·1 → 2·3·2), 방어구는 맵 4 높은 발판(x 19.5, 높이 4) 위에 두고 최대 체력 +5(10 → 15)다.
 - **화면 구성:** uGUI와 `NotoSansKR-Regular SDF`로 다시 만들고, 기본 패널·버튼만 쓴다. 화면 전환은 기존 `UIScreen`·`UIScreenNavigator`를 쓴다. 각 화면은 열릴 때 첫 버튼을 선택해 방향키·Enter만으로 조작한다.
-- **일시정지:** Player 입력에 `Pause`(Esc) 액션을 추가한다. 일시정지 화면은 계속·장비·Title로를 가진다. Title로는 Run 정리(`ClearRun`) 후 이동하며 따로 저장하지 않는다.
-- **알림:** 능력 해금·장비 획득·저장 때 HUD에 짧은 알림을 띄운다. 월드 상태의 `Changed`는 내용을 전달하지 않으므로 획득 지점이 알림 문구를 알리고, `SaveService`가 저장 완료를 알린다. HUD는 두 알림을 구독만 한다.
+- **일시정지:** Esc 액션은 Player 입력이 아니라 `PauseController`가 직접 가진다. Player 입력은 일시정지 중 막혀 Esc로 닫을 수 없고 리스폰마다 새로 만들어지기 때문이다(대화창의 Enter 액션과 같은 방식). 일시정지 화면은 계속·장비·Title로를 가진다. Title로는 Run 정리(`ClearRun`) 후 이동하며 따로 저장하지 않는다.
+- **알림:** 능력 해금·장비 획득 때 HUD에 짧은 알림을 띄운다. 월드 상태의 `Changed`는 내용을 전달하지 않으므로 획득 지점이 알림 문구를 알린다. 저장은 획득 한 번에 연속 2회 일어나므로 알림 큐에 넣지 않고, `SaveService`의 저장 완료 이벤트로 오른쪽 아래 "저장됨" 표시를 잠깐 보여준다(연속 저장은 표시 시간을 다시 센다).
 - **엔딩:** `EndRun` 뒤 대화창 메시지 대신 엔딩 화면(처치 메시지, Title로 버튼)을 띄운다.
 - **히트 스톱:** 상주 서비스가 짧은 시간 `Time.timeScale`을 낮췄다가 되돌린다. 일시정지 중이면 실행하지 않고, 되돌릴 때 일시정지 상태를 덮어쓰지 않는다.
 - **화면 흔들림:** 카메라 추적이 끝난 뒤 위치 오프셋만 더하는 컴포넌트로 처리한다. 경계 제한과 순간 이동 계산은 바꾸지 않는다.
@@ -44,6 +44,9 @@
 | `AgentMeleeHitHandler2D` | 수정 | 피해 보정값, 적중 이벤트 |
 | `ProgressNotifications` | 신규 | 획득 지점의 알림 문구 전달 |
 | `SaveService` | 수정 | 저장 완료 이벤트 |
+| `UISaveIndicator` | 신규 | 저장 완료 시 저장 표시 |
+| `PauseController` | 신규 | Esc 입력, 일시정지 열기·닫기, 화면 스택 |
+| `UIButtonSound` | 신규 | 버튼 선택·결정 효과음 |
 | `HitStopService` | 신규 | 히트 스톱 실행, 일시정지 상태 보존 |
 | `CameraShake` | 신규 | 카메라 위치에 흔들림 오프셋 추가 |
 | `HitFeedbackSettings` | 신규 SO | 히트 스톱 시간·흔들림 세기와 시간 |
@@ -53,7 +56,6 @@
 | `SceneBgm` | 신규 | Scene 시작 시 배경음 재생 |
 | `PlayerSoundEmitter` | 신규 | Player 상태 진입·공격·적중·피격·사망 효과음 |
 | UI 화면(`HUDScreen`·`PauseScreen`·`EquipmentScreen`·`EndingScreen`, Title 재구성) | 신규·교체 | 화면별 표시와 버튼 처리. 체력·스태미나 표시는 기존 ViewModel을 재사용할 수 있으면 쓴다 |
-| `PlayerInput`·`PlayerInputCommands` | 수정 | `Pause`(Esc) 액션 |
 | 기존 `InventorySystem`·`PlayerEquipment`·`ItemData`·`ItemPickup`·탭 메뉴 화면 | 삭제 | 새 장비·UI로 대체 |
 
 ### 에셋·Scene
@@ -96,7 +98,11 @@
   - `PlayerHitFeedback`(Player Prefab)은 적중 시 히트 스톱, 사망이 아닌 피격 시 흔들림(0.15, 0.2초)을 건다. `GroundedBossJumpAttackSO`는 착지 타격 순간에 흔들림(0.3, 0.3초)을 건다. 수치는 `@Data/HitFeedback/HitFeedbackSettings`에 있다.
   - `AgentDamageFlash`를 Player `Hero`와 `BasicMonster`·`BasicFlyingMonster` 원본의 `Visual`에 붙였다(Goblin·Skeleton·FlyingEye는 Variant로 적용). Player에는 기존 무적 시간 연출이 없어 겹치지 않는다.
   - 검증: 빈 곳 공격은 배속 1을 유지했고, Goblin 적중 시 0.05로 낮아졌다가 0.15초 뒤 1로 돌아왔다. 히트 스톱 중 배속을 0으로 바꾸면 끝난 뒤에도 0이었다. Goblin·Player 피격 시 색이 바뀌었다가 원래 색으로 돌아왔다. Player 피격 시 세기 0.15 흔들림(최대 오프셋 0.131)이 생기고, 끝나면 추적 위치와의 차이가 0이었다. 보스 점프 공격 착지에서 세기 0.3 흔들림(최대 오프셋 0.255)이 생기고 끝나면 0이었다. 1회차는 프로브가 Title에서 카메라를 먼저 찾아 실패했고, 2회차는 보스 착지 흔들림만 60초 안에 관찰되지 않았다(체력 회복 조건이 느슨해 Player가 보스방 밖으로 부활한 것으로 보인다). 3회차에서 체력을 매 프레임 채워 확인했다. 컴파일·Console 오류 0건, 검증 후 저장 파일은 삭제했다.
-- [ ] 4. 인게임 UI: 새 HUD(체력·스태미나·알림), 대화창, 일시정지(Esc, 계속·장비·Title로), 장비 화면을 만들고 기존 UI를 제거한다. 결과: 키보드만으로 일시정지·장비 확인·Title 이동을 할 수 있고 알림이 뜬다.
+- [x] 4. 인게임 UI: 새 HUD(체력·스태미나·알림), 대화창, 일시정지(Esc, 계속·장비·Title로), 장비 화면을 만들고 기존 UI를 제거한다. 결과: 키보드만으로 일시정지·장비 확인·Title 이동을 할 수 있고 알림이 뜬다.
+  - `Play.unity`의 `UIRoot/PauseCanvas`(정렬 50)에 어두운 배경, `PauseScreen`(계속·장비·Title로), `EquipmentScreen`(무기·방어구·공격력 보너스·최대 체력, 돌아가기)과 `PauseController`(Esc)를 두었다. 화면 전환은 `UIScreenNavigator`(화면 수 `Count` 추가)를 쓰고, 화면이 열리면 `UIScreen.Select`로 첫 버튼을 선택한다. 장비 화면의 수치는 Player에 실제 적용된 피해 보정값과 최대 체력을 읽는다.
+  - 일시정지는 Run 진행 중이고 이동·대화·사망 중이 아닐 때만 열린다. 열린 상태의 Esc는 장비 화면이면 일시정지 화면으로, 일시정지 화면이면 재개로 동작한다. 열 때 `UI_Pause`, 버튼 선택·결정 때 `UI_Move`·`UI_Confirm`(`UIButtonSound`)을 재생한다.
+  - HUD는 미니맵과 `UIHUD`를 지우고 체력 숫자(`HealthViewModel.HpText`)와 `UISaveIndicator`를 추가했다. 알림은 `OneTimePickup`이 구현 클래스의 문구("능력 획득: 대시", "장비 장착: 녹슨 검")를 `ProgressNotifications`로 보내고 기존 `UINotificationController`가 표시한다. 대화창은 기존 동작(시간 정지·HUD 숨김·Enter 진행)을 유지했다.
+  - 검증(Input System 가상 키 입력): Esc로 열리면 배속 0·입력 차단·계속 선택, ↓·Enter로 장비 화면(장비 전 "없음"·+0·10, 무기·방어구 후 녹슨 검·가죽 갑옷·+1·15), Esc 두 번으로 일시정지 화면을 거쳐 재개(배속 1·입력 해제)됐다. 대화 중과 맵 이동 중에는 Esc로 열리지 않았다. 체력 숫자와 바(피해 후 7/15, 0.467), 스태미나 바가 실제 값과 같았다. 장비·능력 획득 시 해당 문구 알림과 "저장됨"이 떴고 각각 2초·1.5초 뒤 사라졌다. Title로 이동 후 Run 상태 None·배속 1이었고, 이어하기(장비 2개, 15/15)와 새 게임(장비 0개, 10/10)이 정상 동작했다. 1회차에서 프로브가 같은 이름의 다른 오브젝트를 읽은 배경·알림 문구 두 항목은 2회차에서 확인했다. 컴파일·Console 오류 0건, 검증 후 저장 파일은 삭제했다.
 - [ ] 5. Title·엔딩: Title 화면(새 게임·이어하기·종료, 덮어쓰기 확인창)과 엔딩 화면을 다시 만들고 종료 버튼을 연결한다. 결과: Title에서 키보드로 시작·이어하기·종료를 하고, 보스 처치 후 엔딩 화면에서 Title로 돌아간다.
 - [ ] 6. 통과 확인: 사용자가 새 게임부터 엔딩까지 플레이하고 소요 시간과 거슬리는 점을 기록한다.
 - [ ] 7. 문서: 결과 문서를 정리하고 이 계획을 삭제한다. 진행 시스템·UI·FSM 진행 현황과 구조 문서, 맵 Scene 제작 Guide(장비 획득 지점), 마일스톤을 갱신한다.

@@ -15,6 +15,9 @@ namespace ProjectRE
 
         public bool IsEnabled { get; private set; } = true;
 
+        /// <summary>저장 파일을 쓴 뒤 알린다.</summary>
+        public event System.Action Saved;
+
         /// <summary>읽을 수 있고 현재 데이터 버전과 같은 저장이 있는지 확인한다.</summary>
         public bool HasSave => TryReadCurrent(out _);
 
@@ -33,8 +36,10 @@ namespace ProjectRE
 
         private void Save()
         {
-            if (IsEnabled)
-                _storage.Write(_world.ToData());
+            if (!IsEnabled) return;
+
+            _storage.Write(_world.ToData());
+            Saved?.Invoke();
         }
 
         private bool TryReadCurrent(out WorldStateData data) =>

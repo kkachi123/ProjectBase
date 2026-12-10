@@ -8,6 +8,8 @@ public class UIScreenNavigator
     private readonly Stack<UIScreen> _screenStack = new ();
     private readonly Dictionary<Type , UIScreen> _screenMap  = new ();
 
+    public int Count => _screenStack.Count;
+
     public void Register(UIScreen screen)
     {
         _screenMap[screen.GetType()] = screen;
