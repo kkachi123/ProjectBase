@@ -137,8 +137,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48d468bfd48e6f3448d65f04e749a0f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundedMonsterController
-  _statData: {fileID: 0}
-  _animationEventProxy: {fileID: 1449512428884320504}
   _motorData: {fileID: 0}
   _behaviorData: {fileID: 0}
 --- !u!70 &3004176759045309049
@@ -222,7 +220,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 21b4a0337f0444d489829dd1d167b3a1, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundedMonsterAttackHandler
   _attackDefinitions: []
 --- !u!114 &553015134675079010
@@ -235,7 +233,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 721ec5b1db3b1c043b2dd4a8eed482f9, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.MonsterController
   _animationEventProxy: {fileID: 1449512428884320504}
   _statData: {fileID: 0}
@@ -252,6 +250,7 @@ GameObject:
   - component: {fileID: 4301408341181955096}
   - component: {fileID: 6337107652496726756}
   - component: {fileID: 1449512428884320504}
+  - component: {fileID: 4517520814367798429}
   m_Layer: 9
   m_Name: Visual
   m_TagString: Untagged
@@ -368,3 +367,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0342741f2a3f469b9f36640bb82afac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.AgentAnimationEventProxy
+--- !u!114 &4517520814367798429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6212682088628437652}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fb3f5ad8bc96694d82f75d83de65081, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.AgentDamageFlash

@@ -22,6 +22,8 @@ namespace ProjectRE
         [SerializeField, Min(0f)] private float _landingTimeout = 1.2f;
         [Tooltip("점프 공격 중 착지 타격을 일으키는 바닥과 수평 이동을 막는 벽의 레이어입니다.")]
         [SerializeField] private LayerMask _terrainLayers;
+        [Tooltip("착지 타격 때의 화면 흔들림 수치입니다.")]
+        [SerializeField] private HitFeedbackSettings _hitFeedback;
 
         private GroundedBossAttackContext _context;
         private BodyTerrainProbe2D _terrain;
@@ -72,6 +74,14 @@ namespace ProjectRE
             _context.SetJumpAirborne(true);
         }
 
+        // 보스방 Scene을 Managers 없이 직접 Play하면 카메라 관리자가 없다.
+        private void ShakeCameraOnLanding()
+        {
+            if (Managers.Instance == null) return;
+
+            Managers.Instance.Camera.Shake(_hitFeedback.BossLandingShake);
+        }
+
         /// <summary>착지 전에 목표 X에 도달하도록 예상 체공 시간에서 물리 스텝 한 번을 뺀다.</summary>
         private float GetTravelTime(Rigidbody2D body)
         {
@@ -93,6 +103,7 @@ namespace ProjectRE
                 _phase = JumpPhase.Landed;
                 Motor.StopHorizontal();
                 ApplyHit();
+                ShakeCameraOnLanding();
                 _context.SetJumpAirborne(false);
                 return;
             }

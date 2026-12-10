@@ -17,6 +17,7 @@ public class Managers : MonoBehaviour
     [SerializeField] private LightingManager _lighting;
     [SerializeField] private AdventureRunManager _adventureRun;
     [SerializeField] private SoundManager _sound;
+    [SerializeField] private HitStopService _hitStop;
 
     public UIManager UI => _ui;
     public GameManager Game => _game;
@@ -26,6 +27,7 @@ public class Managers : MonoBehaviour
     public LightingManager Lighting => _lighting;
     public AdventureRunManager AdventureRun => _adventureRun;
     public SoundManager Sound => _sound;
+    public HitStopService HitStop => _hitStop;
     public TestPlayerManager Player { get; private set; }
     public WorldState World { get; private set; }
     public SaveService Save { get; private set; }
