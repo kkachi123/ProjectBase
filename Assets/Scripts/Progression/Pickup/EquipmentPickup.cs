@@ -8,5 +8,7 @@ namespace ProjectRE
         [SerializeField] private EquipmentDefinition _equipment;
 
         protected override void OnPickedUp(WorldState world) => world.Equip(_equipment.Id);
+
+        protected override string NotificationMessage => $"장비 장착: {_equipment.DisplayName}";
     }
 }

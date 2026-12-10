@@ -1,0 +1,95 @@
+namespace ProjectRE
+{
+    using UnityEngine;
+    using UnityEngine.InputSystem;
+
+    /// <summary>Esc 입력으로 일시정지를 열고 닫으며 일시정지 화면 스택을 관리한다.</summary>
+    public class PauseController : MonoBehaviour
+    {
+        [SerializeField] private InputAction _pauseAction;
+        [Tooltip("일시정지 동안 게임 화면을 어둡게 가리는 배경입니다.")]
+        [SerializeField] private GameObject _background;
+        [SerializeField] private PauseScreen _pauseScreen;
+        [SerializeField] private EquipmentScreen _equipmentScreen;
+        [SerializeField] private SoundCue _openSound;
+
+        private readonly UIScreenNavigator _navigator = new();
+
+        public bool IsOpen { get; private set; }
+
+        private void Awake()
+        {
+            _navigator.Register(_pauseScreen);
+            _navigator.Register(_equipmentScreen);
+            _background.SetActive(false);
+
+            _pauseAction.performed += _ => OnPausePressed();
+            _pauseScreen.ContinueRequested += Resume;
+            _pauseScreen.EquipmentRequested += _navigator.Push<EquipmentScreen>;
+            _pauseScreen.TitleRequested += ReturnToTitle;
+            _equipmentScreen.BackRequested += _navigator.Pop;
+        }
+
+        private void OnEnable() => _pauseAction.Enable();
+        private void OnDisable() => _pauseAction.Disable();
+
+        // 열려 있으면 위 화면부터 닫고, 마지막 화면이면 게임을 재개한다.
+        private void OnPausePressed()
+        {
+            if (IsOpen)
+            {
+                if (_navigator.Count > 1) _navigator.Pop();
+                else Resume();
+                return;
+            }
+
+            if (CanOpen()) Open();
+        }
+
+        // 플레이 중이고 이동·대화·사망 중이 아닐 때만 연다.
+        private static bool CanOpen()
+        {
+            Managers managers = Managers.Instance;
+            AdventureRunManager run = managers.AdventureRun;
+            PlayerController player = managers.Player.CurrentPlayer;
+            return run.State == AdventureRunManager.RunState.Playing
+                && !run.IsTraveling
+                && managers.Game.State == GameManager.GameState.Playing
+                && !managers.UI.InGameUI.Dialogue.IsOpen
+                && player != null
+                && !player.Health.IsDead.Value;
+        }
+
+        private void Open()
+        {
+            IsOpen = true;
+            Managers.Instance.Game.Pause();
+            Managers.Instance.Player.Input.SetInputBlocked(true);
+            _background.SetActive(true);
+            _navigator.Push<PauseScreen>();
+            Managers.Instance.Sound.Play(_openSound);
+        }
+
+        private void Resume()
+        {
+            Close();
+            Managers.Instance.Player.Input.SetInputBlocked(false);
+        }
+
+        // Run을 정리하고 Title로 간다. 진행은 이미 변경 때마다 저장돼 있어 따로 저장하지 않는다.
+        private void ReturnToTitle()
+        {
+            Close();
+            Managers.Instance.AdventureRun.ClearRun();
+            Managers.Instance.SceneFlow.GoToTitle();
+        }
+
+        private void Close()
+        {
+            IsOpen = false;
+            _navigator.Clear();
+            _background.SetActive(false);
+            Managers.Instance.Game.Resume();
+        }
+    }
+}

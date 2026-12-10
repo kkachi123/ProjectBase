@@ -8,6 +8,7 @@ using UnityEngine.UI;
 public class HealthView : MonoBehaviour
 {
     [SerializeField] private Image hpBarImage;
+    [SerializeField] private TMPro.TextMeshProUGUI _hpText;
 
     private HealthViewModel _viewModel;
     private CompositeDisposable _bindings = new();
@@ -19,6 +20,7 @@ public class HealthView : MonoBehaviour
 
         _viewModel = viewModel;
         _viewModel.HpRatio.Subscribe(ActionHpChanged).AddTo(_bindings);
+        _viewModel.HpText.Subscribe(text => _hpText.text = text).AddTo(_bindings);
     }
 
     public void Unbind()

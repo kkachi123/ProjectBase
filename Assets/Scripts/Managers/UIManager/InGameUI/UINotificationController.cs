@@ -14,6 +14,9 @@ public class UINotificationController : MonoBehaviour
     private readonly Queue<string> _queue = new();
     private bool _isPlaying;
 
+    private void OnEnable() => Managers.Instance.Notifications.Posted += Show;
+    private void OnDisable() => Managers.Instance.Notifications.Posted -= Show;
+
     public void Show(string message)
     {
         _queue.Enqueue(message);
