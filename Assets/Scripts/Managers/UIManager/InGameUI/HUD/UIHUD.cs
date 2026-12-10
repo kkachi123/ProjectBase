@@ -11,9 +11,5 @@ public class UIHUD : MonoBehaviour
         _miniMap.SetActive(active);
     }
 
-    public void OnClickMenuButton()
-    {
-        Managers.Instance.UI.InGameUI.MenuTabController.ToggleMenu();
-    }
 }
 }

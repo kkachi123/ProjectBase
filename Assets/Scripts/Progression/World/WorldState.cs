@@ -3,17 +3,19 @@ namespace ProjectRE
     using System;
     using System.Collections.Generic;
 
-    /// <summary>해금 능력·1회성 기록·마지막 체크포인트를 보관하고 변경을 알린다.</summary>
+    /// <summary>해금 능력·1회성 기록·장착 장비·마지막 체크포인트를 보관하고 변경을 알린다.</summary>
     public class WorldState : IAbilityQuery
     {
         private readonly HashSet<string> _abilities = new();
         private readonly HashSet<string> _records = new();
+        private readonly HashSet<string> _equipment = new();
 
         /// <summary>상태가 바뀐 뒤 발행한다. 불러오기(Apply)에서는 발행하지 않는다.</summary>
         public event Action Changed;
 
         public string CheckpointScene { get; private set; }
         public string CheckpointEntryId { get; private set; }
+        public IReadOnlyCollection<string> Equipment => _equipment;
 
         public bool HasAbility(string abilityId) => _abilities.Contains(abilityId);
 
@@ -31,6 +33,13 @@ namespace ProjectRE
         public void AddRecord(string key)
         {
             if (_records.Add(key))
+                Changed?.Invoke();
+        }
+
+        /// <summary>장비 Id를 장착 목록에 더한다. 교체·해제는 없다.</summary>
+        public void Equip(string equipmentId)
+        {
+            if (_equipment.Add(equipmentId))
                 Changed?.Invoke();
         }
 
@@ -55,6 +64,7 @@ namespace ProjectRE
         {
             Abilities = new List<string>(_abilities),
             Records = new List<string>(_records),
+            Equipment = new List<string>(_equipment),
             CheckpointScene = CheckpointScene,
             CheckpointEntryId = CheckpointEntryId,
         };
@@ -64,6 +74,7 @@ namespace ProjectRE
             Clear();
             _abilities.UnionWith(data.Abilities);
             _records.UnionWith(data.Records);
+            _equipment.UnionWith(data.Equipment);
             CheckpointScene = data.CheckpointScene;
             CheckpointEntryId = data.CheckpointEntryId;
         }
@@ -72,6 +83,7 @@ namespace ProjectRE
         {
             _abilities.Clear();
             _records.Clear();
+            _equipment.Clear();
             CheckpointScene = null;
             CheckpointEntryId = null;
         }

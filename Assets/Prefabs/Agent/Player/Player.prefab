@@ -25,6 +25,7 @@ GameObject:
   - component: {fileID: 1600941926975400784}
   - component: {fileID: 5783242634588861617}
   - component: {fileID: 8163177915384278587}
+  - component: {fileID: 432949451785640102}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -312,6 +313,19 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 192
   viewRange: 0.55
+--- !u!114 &432949451785640102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6748850014222937685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d52ab779eebd05a4e840dfbc1bc330fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.PlayerEquipmentApplier
+  _catalog: {fileID: 11400000, guid: 243370844407a1549afa8a24a80166e3, type: 2}
 --- !u!1 &8998790350646415857
 GameObject:
   m_ObjectHideFlags: 0

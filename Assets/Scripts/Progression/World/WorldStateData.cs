@@ -7,11 +7,12 @@ namespace ProjectRE
     [Serializable]
     public class WorldStateData
     {
-        public const int CurrentVersion = 2;
+        public const int CurrentVersion = 3;
 
         public int Version = CurrentVersion;
         public List<string> Abilities = new();
         public List<string> Records = new();
+        public List<string> Equipment = new();
         public string CheckpointScene;
         public string CheckpointEntryId;
     }
