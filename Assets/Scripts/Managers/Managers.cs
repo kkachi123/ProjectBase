@@ -16,6 +16,7 @@ public class Managers : MonoBehaviour
     [SerializeField] private CameraManager _camera;
     [SerializeField] private LightingManager _lighting;
     [SerializeField] private AdventureRunManager _adventureRun;
+    [SerializeField] private SoundManager _sound;
 
     public UIManager UI => _ui;
     public GameManager Game => _game;
@@ -24,6 +25,7 @@ public class Managers : MonoBehaviour
     public CameraManager Camera => _camera;
     public LightingManager Lighting => _lighting;
     public AdventureRunManager AdventureRun => _adventureRun;
+    public SoundManager Sound => _sound;
     public TestPlayerManager Player { get; private set; }
     public WorldState World { get; private set; }
     public SaveService Save { get; private set; }

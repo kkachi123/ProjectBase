@@ -26,6 +26,7 @@ GameObject:
   - component: {fileID: 5783242634588861617}
   - component: {fileID: 8163177915384278587}
   - component: {fileID: 432949451785640102}
+  - component: {fileID: 7958243937182232521}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -326,6 +327,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.PlayerEquipmentApplier
   _catalog: {fileID: 11400000, guid: 243370844407a1549afa8a24a80166e3, type: 2}
+--- !u!114 &7958243937182232521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6748850014222937685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1969b81d9b1d0264ea0247a21ad83a53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.PlayerSoundEmitter
+  _jump: {fileID: 11400000, guid: 3cd7a1dc08015084cba9e291d874f278, type: 2}
+  _dash: {fileID: 11400000, guid: fa25f4a7349ba1a44bc0e1018a9c1554, type: 2}
+  _attackSwing: {fileID: 11400000, guid: bc65cc955f6791b4082705d27beab77b, type: 2}
+  _attackHit: {fileID: 11400000, guid: 5d0f2782c0ec35a40bd365c48adf3d29, type: 2}
+  _damaged: {fileID: 11400000, guid: 8534fd3eb876069418433afe14eeb010, type: 2}
+  _death: {fileID: 11400000, guid: caeb99bfe57af1c479195f218228dfb9, type: 2}
 --- !u!1 &8998790350646415857
 GameObject:
   m_ObjectHideFlags: 0

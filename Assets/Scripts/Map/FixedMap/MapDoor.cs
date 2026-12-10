@@ -10,6 +10,8 @@ namespace ProjectRE
         [SerializeField] private string _targetScene;
         [SerializeField] private string _targetEntryId;
         [SerializeField] private DoorLock _lock;
+        [Tooltip("맵 이동을 시작할 때 재생합니다.")]
+        [SerializeField] private SoundCue _travelSound;
 
         public void Interact()
         {
@@ -18,7 +20,8 @@ namespace ProjectRE
 
             if (_lock != null && !_lock.TryPass()) return;
 
-            run.TravelTo(_targetScene, _targetEntryId);
+            if (run.TravelTo(_targetScene, _targetEntryId))
+                Managers.Instance.Sound.Play(_travelSound);
         }
 
         private void Reset()

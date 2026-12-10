@@ -12,6 +12,11 @@ public class AgentMeleeHitHandler2D : MonoBehaviour
     /// <summary>공격 데이터의 피해에 더하는 값. Player 장비가 설정하며 기본은 0이다.</summary>
     public float DamageBonus { get; set; }
 
+    /// <summary>타격 판정을 실행할 때마다 알린다.</summary>
+    public event System.Action Performed;
+    /// <summary>타격 판정에서 피해를 준 대상이 있으면 알린다.</summary>
+    public event System.Action HitLanded;
+
     /// <summary>시선 방향을 반영한 실제 타격·Editor 공용 범위 계산.</summary>
     public void GetHitBox(AttackHitData data, out Vector2 center, out Vector2 size)
     {
@@ -29,17 +34,21 @@ public class AgentMeleeHitHandler2D : MonoBehaviour
         float damage = data.damage + DamageBonus;
         GetHitBox(data, out Vector2 center, out Vector2 size);
         Collider2D[] hitTargets = Physics2D.OverlapBoxAll(center, size, 0f, _targetLayer);
+        Performed?.Invoke();
+        bool landed = false;
         foreach (Collider2D target in hitTargets)
         {
             if (pushHorizontally)
             {
                 float offsetX = target.bounds.center.x - transform.position.x;
                 float side = Mathf.Sign(offsetX == 0f ? transform.localScale.x : offsetX);
-                AgentAttackHitUtility2D.ApplyWithKnockback(target, damage, Vector2.right * side, knockbackMultiplier);
+                landed |= AgentAttackHitUtility2D.ApplyWithKnockback(target, damage, Vector2.right * side, knockbackMultiplier);
             }
             else
-                AgentAttackHitUtility2D.Apply(target, damage, transform.position, knockbackMultiplier);
+                landed |= AgentAttackHitUtility2D.Apply(target, damage, transform.position, knockbackMultiplier);
         }
+
+        if (landed) HitLanded?.Invoke();
     }
     /// <summary>실행 선택과 무관한 Gizmo 표시 데이터 설정.</summary>
     public void SetPreviewData(AttackHitData? data) => _previewData = data;

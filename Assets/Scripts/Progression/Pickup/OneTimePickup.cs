@@ -11,6 +11,7 @@ namespace ProjectRE
     {
         [Tooltip("맵 Scene 안에서 고유한 Id입니다. 저장 파일의 기록 키가 되므로 배포 후 바꾸지 않습니다.")]
         [SerializeField] private string _id;
+        [SerializeField] private SoundCue _pickupSound;
 
         private string RecordKey => MapRecordKey.ForMapObject(this, _id);
 
@@ -30,6 +31,7 @@ namespace ProjectRE
             WorldState world = Managers.Instance.World;
             world.AddRecord(RecordKey);
             OnPickedUp(world);
+            Managers.Instance.Sound.Play(_pickupSound);
             gameObject.SetActive(false);
         }
 
