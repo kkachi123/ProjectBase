@@ -4,7 +4,7 @@ using ProjectRE;
 [RequireComponent(typeof(Collider2D))]
 public class NPCDialogue : MonoBehaviour, IInteractable
 {
-    [SerializeField] private DialogueDataSO _data;
+    [SerializeField] private DialogueSelector _selector;
 
     private readonly DialogueSequencePlayer _sequencePlayer = new();
 
@@ -20,6 +20,6 @@ public class NPCDialogue : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        _sequencePlayer.Play(_data);
+        _sequencePlayer.Play(_selector.Select());
     }
 }
