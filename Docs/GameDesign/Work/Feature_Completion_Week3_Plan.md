@@ -90,7 +90,12 @@
   - Player 효과음은 `PlayerSoundEmitter`(Player Prefab)가 맡는다. 점프·Dash는 `AgentController.StateChanged`, 휘두르기·적중은 `AgentMeleeHitHandler2D.Performed`·`HitLanded`(피해를 준 대상이 있을 때만), 피격·사망은 `Health`를 구독한다. `AgentAttackHitUtility2D`가 피해 적용 여부를 반환하도록 바꿨다. 체크포인트는 새로 등록될 때, 문은 이동이 시작될 때, 획득 지점은 얻을 때 Prefab에 연결한 Cue를 재생한다.
   - 임시 클립 13개(효과음 12, 무음 배경음 1)는 `Assets/Audio/Placeholder/`, Cue 16개(효과음 12, 배경음 4)는 `@Data/Sound/`에 있다. UI Cue 3개는 4·5단계 화면에 연결한다. 엔딩 배경음 Cue는 5단계에서 만든다.
   - 검증: Title에서 Title 곡, 새 게임 후 숲 곡이 재생됐다. 문으로 맵 2에 가도 숲 곡이 다시 전환되지 않았고, 사당·보스방에서는 각 곡으로 바뀌었다. 체크포인트는 처음 닿을 때만, 문·점프·Dash·장비 획득·피격·사망은 각각 해당 클립이 재생됐다. 빈 곳 공격은 휘두르기만, Goblin 공격은 휘두르기·적중이 재생됐다. 배경음 0.6에서 배경음 채널 0.5 → 0.30, 전체 0.5 → 0.15, 효과음 채널 0.5·전체 0.5에서 효과음 0.25가 적용됐다. 컴파일·Console 오류 0건, 첫 실행에서 통과했고 검증 후 저장 파일은 삭제했다.
-- [ ] 3. 타격감: `HitStopService`·`CameraShake`·`HitFeedbackSettings`·`PlayerHitFeedback`, 적중 이벤트, Agent Prefab 깜빡임을 추가한다. 결과: 적중 시 히트 스톱과 적중음, 피격 시 흔들림·깜빡임이 나고 일시정지와 겹쳐도 시간이 멈춘 상태가 유지된다.
+- [x] 3. 타격감: `HitStopService`·`CameraShake`·`HitFeedbackSettings`·`PlayerHitFeedback`, 적중 이벤트, Agent Prefab 깜빡임을 추가한다. 결과: 적중 시 히트 스톱과 적중음, 피격 시 흔들림·깜빡임이 나고 일시정지와 겹쳐도 시간이 멈춘 상태가 유지된다.
+  - `HitStopService`(Title `Managers/HitStopService`)는 실제 시간 0.06초 동안 0.05배속으로 낮춘다. 끝날 때 배속이 자신이 설정한 값 그대로일 때만 1로 되돌려, 그사이 걸린 일시정지나 Scene 전환의 값을 유지한다. 적중은 2단계의 `AgentMeleeHitHandler2D.HitLanded`를 쓴다.
+  - `CameraFollow2D`는 추적 위치를 따로 보관해 매 프레임 그 위치를 카메라에 쓰고, `CameraShake`(Main Camera Prefab, 실행 순서 100)가 그 뒤에 줄어드는 오프셋을 더한다. 흔들림은 `CameraManager.Shake`로 요청하며, 남은 흔들림보다 셀 때만 바뀐다.
+  - `PlayerHitFeedback`(Player Prefab)은 적중 시 히트 스톱, 사망이 아닌 피격 시 흔들림(0.15, 0.2초)을 건다. `GroundedBossJumpAttackSO`는 착지 타격 순간에 흔들림(0.3, 0.3초)을 건다. 수치는 `@Data/HitFeedback/HitFeedbackSettings`에 있다.
+  - `AgentDamageFlash`를 Player `Hero`와 `BasicMonster`·`BasicFlyingMonster` 원본의 `Visual`에 붙였다(Goblin·Skeleton·FlyingEye는 Variant로 적용). Player에는 기존 무적 시간 연출이 없어 겹치지 않는다.
+  - 검증: 빈 곳 공격은 배속 1을 유지했고, Goblin 적중 시 0.05로 낮아졌다가 0.15초 뒤 1로 돌아왔다. 히트 스톱 중 배속을 0으로 바꾸면 끝난 뒤에도 0이었다. Goblin·Player 피격 시 색이 바뀌었다가 원래 색으로 돌아왔다. Player 피격 시 세기 0.15 흔들림(최대 오프셋 0.131)이 생기고, 끝나면 추적 위치와의 차이가 0이었다. 보스 점프 공격 착지에서 세기 0.3 흔들림(최대 오프셋 0.255)이 생기고 끝나면 0이었다. 1회차는 프로브가 Title에서 카메라를 먼저 찾아 실패했고, 2회차는 보스 착지 흔들림만 60초 안에 관찰되지 않았다(체력 회복 조건이 느슨해 Player가 보스방 밖으로 부활한 것으로 보인다). 3회차에서 체력을 매 프레임 채워 확인했다. 컴파일·Console 오류 0건, 검증 후 저장 파일은 삭제했다.
 - [ ] 4. 인게임 UI: 새 HUD(체력·스태미나·알림), 대화창, 일시정지(Esc, 계속·장비·Title로), 장비 화면을 만들고 기존 UI를 제거한다. 결과: 키보드만으로 일시정지·장비 확인·Title 이동을 할 수 있고 알림이 뜬다.
 - [ ] 5. Title·엔딩: Title 화면(새 게임·이어하기·종료, 덮어쓰기 확인창)과 엔딩 화면을 다시 만들고 종료 버튼을 연결한다. 결과: Title에서 키보드로 시작·이어하기·종료를 하고, 보스 처치 후 엔딩 화면에서 Title로 돌아간다.
 - [ ] 6. 통과 확인: 사용자가 새 게임부터 엔딩까지 플레이하고 소요 시간과 거슬리는 점을 기록한다.

@@ -13,6 +13,8 @@ public class CameraFollow2D : MonoBehaviour
     private Camera _camera;
     private Rect _bounds;
     private bool _hasBounds;
+    // 흔들림 등 추적 뒤에 더해진 오프셋과 섞이지 않도록 추적 위치를 따로 보관한다.
+    private Vector3 _followPosition;
 
     public Vector3 Offset => _offset;
     public Transform Target => _target;
@@ -20,15 +22,19 @@ public class CameraFollow2D : MonoBehaviour
     private void Awake()
     {
         _camera = GetComponent<Camera>();
+        _followPosition = transform.position;
     }
 
     private void LateUpdate()
     {
-        if (_target == null) return;
+        if (_target != null)
+        {
+            Vector3 desiredPosition = ClampToBounds(_target.position + _offset);
+            float t = 1f - Mathf.Exp(-_followSpeed * Time.deltaTime);
+            _followPosition = Vector3.Lerp(_followPosition, desiredPosition, t);
+        }
 
-        Vector3 desiredPosition = ClampToBounds(_target.position + _offset);
-        float t = 1f - Mathf.Exp(-_followSpeed * Time.deltaTime);
-        transform.position = Vector3.Lerp(transform.position, desiredPosition, t);
+        transform.position = _followPosition;
     }
 
     public void SetTarget(Transform target, bool snap = true)
@@ -41,7 +47,8 @@ public class CameraFollow2D : MonoBehaviour
     // 대상 위치를 경계 안에서 바로 비춘다.
     public void SnapTo(Vector3 targetPosition)
     {
-        transform.position = ClampToBounds(targetPosition + _offset);
+        _followPosition = ClampToBounds(targetPosition + _offset);
+        transform.position = _followPosition;
     }
 
     // 카메라 화면이 월드 영역 밖을 비추지 않게 제한한다.

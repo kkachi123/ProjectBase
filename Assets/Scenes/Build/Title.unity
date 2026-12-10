@@ -1238,6 +1238,7 @@ MonoBehaviour:
   _lighting: {fileID: 2138193811}
   _adventureRun: {fileID: 1818831842}
   _sound: {fileID: 1001297451}
+  _hitStop: {fileID: 1270422439}
 --- !u!4 &718685768
 Transform:
   m_ObjectHideFlags: 0
@@ -1258,6 +1259,7 @@ Transform:
   - {fileID: 2138193812}
   - {fileID: 1818831841}
   - {fileID: 1001297452}
+  - {fileID: 1270422440}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &718685769
@@ -2220,6 +2222,50 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _clearMessage: {fileID: 11400000, guid: 45981484b648cd44a98eb74489820e7a, type: 2}
   _gameOverMessage: {fileID: 11400000, guid: 6c8bca0a2c3d878449e9f6b962a73287, type: 2}
+--- !u!1 &1270422438
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1270422440}
+  - component: {fileID: 1270422439}
+  m_Layer: 0
+  m_Name: HitStopService
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1270422439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270422438}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca344d42e850bd849b39de3fdfeca8dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.HitStopService
+--- !u!4 &1270422440
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270422438}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 718685768}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1322434070
 GameObject:
   m_ObjectHideFlags: 0

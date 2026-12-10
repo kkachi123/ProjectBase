@@ -8,6 +8,7 @@ public class CameraManager : MonoBehaviour
 
     public Camera CurrentCamera { get; private set; }
     public CameraFollow2D CurrentFollow { get; private set; }
+    public CameraShake CurrentShake { get; private set; }
 
     public void BindTarget(Transform target)
     {
@@ -69,6 +70,27 @@ public class CameraManager : MonoBehaviour
 
         CurrentCamera = FindFirstObjectByType<Camera>();
         return CurrentCamera;
+    }
+
+    // 현재 카메라를 흔든다.
+    public void Shake(CameraShakeSettings settings)
+    {
+        Camera camera = GetOrCreateCamera();
+        if (camera == null) return;
+
+        GetOrCreateShake(camera).Shake(settings);
+    }
+
+    private CameraShake GetOrCreateShake(Camera camera)
+    {
+        if (CurrentShake != null)
+            return CurrentShake;
+
+        CurrentShake = camera.GetComponent<CameraShake>();
+        if (CurrentShake == null)
+            CurrentShake = camera.gameObject.AddComponent<CameraShake>();
+
+        return CurrentShake;
     }
 
     private CameraFollow2D GetOrCreateFollow(Camera camera)
