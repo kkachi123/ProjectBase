@@ -80,7 +80,10 @@
   - `BossDefeatRecord`는 보스 `Health`를 참조하며, 이미 처치했으면 `Awake`에서 보스를 끈다. 보스가 죽으면 `Map_06_BossRoom/DemonSlime`을 기록하고 `FromDashPass`를 체크포인트로 등록한다. `BossEndingTrigger`는 사망 애니메이션이 끝나 보스가 파괴된 뒤 1초 기다려 `EndRun()`을 호출하므로 기록·저장이 항상 먼저 끝난다.
   - Demon Slime은 `MapRoot/Boss` 아래 (20, 0)에 두고 전투 구역은 Prefab 기본값(12×6, x 14~26)이다. 두 컴포넌트는 `MapRoot/BossEncounter`에 있다. `GameClear.asset`은 화자 없이 "데몬 슬라임을 쓰러뜨렸다." / "숲에 고요가 돌아왔다." / "타이틀로 돌아갑니다."로 바꿨다.
   - 검증: 맵 5 체크포인트(`BossGate`)를 등록한 뒤 보스방 전투 구역에 들어가자 보스가 대기에서 공격으로 바뀌어 0.5초 만에 Player 체력이 10→8이 됐다. 보스 체력을 20까지 깎고 Player가 죽자 맵 5 체크포인트(x 78)로 복귀했고, 보스방 재입장 시 보스 체력은 30이었다. 처치하면 기록·체크포인트 등록·저장 후 보스가 사라지고 처치 3초 뒤 엔딩 메시지 세 줄이 순서대로 나온 다음 Title로 돌아갔다. 이어하기(메모리 상태를 비운 뒤)는 보스가 없는 보스방 `FromDashPass`에서 시작했고 엔딩은 다시 나오지 않았다. 컴파일·Console 오류 0건, 검증 후 저장 파일은 삭제했다.
-- [ ] 5. 안내 NPC: `DialogueSelector`·`AbilityDialogueSelector`, `NPCDialogue` 수정, NPC Prefab과 대사 에셋을 맵 1에 배치. 결과: Dash 해금 전후 대사가 바뀐다.
+- [x] 5. 안내 NPC: `DialogueSelector`·`AbilityDialogueSelector`, `NPCDialogue` 수정, NPC Prefab과 대사 에셋을 맵 1에 배치. 결과: Dash 해금 전후 대사가 바뀐다.
+  - `DialogueSelector`(추상)는 상황에 맞는 대사 데이터를 고르고, `AbilityDialogueSelector`는 월드 상태(`IAbilityQuery`)의 능력 해금 여부로 해금 전·후 대사를 고른다. `NPCDialogue`는 고정 대사 대신 선택기가 고른 대사를 재생한다. 새 조건(지름길 개방, 보스 처치 등)은 선택기 구현 클래스로 추가한다.
+  - `GuideNPC.prefab`(`Prefabs/Map/FixedMap/`)은 `Interact` 레이어 Trigger 콜라이더, `NPCDialogue`, `AbilityDialogueSelector`(Dash)와 연두색 사각형 `Visual`(`MapObject` 정렬)로 구성했다. 대사는 `GuideNPC_Default`(목표·조작·사당 안내 3줄)와 `GuideNPC_DashUnlocked`(Dash 조작·지름길 안내 2줄), 화자는 "안내인"이다. `Map_01_Hub` x 10에 배치했다.
+  - 검증: 새 게임에서 NPC와 떨어진 곳(x 5)에서는 상호작용 입력에도 대화가 열리지 않았다. NPC 앞(x 9)에서 실제 상호작용 입력 이벤트를 보내자 대화가 열리고 입력이 막혔으며, 기본 대사 3줄이 순서대로 나온 뒤 닫히고 입력이 풀렸다. Dash 해금 후에는 해금 후 대사 2줄이 나왔다. 대사의 모든 글자(화살표 포함)가 대화 폰트에 있었다. 컴파일·Console 오류 0건, 검증 후 저장 파일은 삭제했다.
 - [ ] 6. 통과 확인: 새 게임부터 엔딩까지 한 번 플레이하고 소요 시간과 막히는 지점을 기록한다. 이어하기로 보스 처치 후 상태를 확인한다.
 - [ ] 7. 문서: `Work/Result/`에 결과를 정리하고 이 계획을 삭제한다. 맵 Scene 제작 Guide(지름길 문·NPC·보스·몬스터 배치, Goal 제거), 고정 맵·진행 시스템 진행 현황, 마일스톤을 갱신한다.
 
