@@ -4,8 +4,6 @@ namespace ProjectRE
 
     public class TestPlayerManager
     {
-        public InventorySystem Inventory { get; } = new();
-        public PlayerEquipment Equipment { get; } = new();
         public event Action<PlayerController> OnPlayerChanged;
 
         public PlayerController CurrentPlayer { get; private set; }

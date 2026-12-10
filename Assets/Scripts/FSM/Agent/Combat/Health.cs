@@ -1,4 +1,4 @@
-﻿namespace ProjectRE
+namespace ProjectRE
 {
 using UnityEngine;
 using UniRx;
@@ -34,6 +34,13 @@ public class Health : MonoBehaviour, IDamageable
     public void ConfigureHitInvulnerability(float duration)
     {
         _hitInvulnerabilityDuration = duration;
+    }
+
+    /// <summary>최대 체력을 늘리고 늘어난 만큼 현재 체력도 채웁니다.</summary>
+    public void IncreaseMaxHealth(float amount)
+    {
+        MaxHealth += amount;
+        _currentHealth.Value += amount;
     }
 
     /// <summary>체력을 최대로 채웁니다. 사망 상태는 되살리지 않습니다.</summary>
