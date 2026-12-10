@@ -11,6 +11,7 @@
 | 카메라 | 완료 | 맵별 `MapRoot._cameraBounds` 안으로 카메라를 제한하고, 맵 진입 시 경계 안 위치로 즉시 맞춘다. 배경은 `MapParallaxLayer`로 원경·중경을 다르게 움직인다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#4-카메라-경계와-패럴랙스) |
 | 체크포인트·리스폰 | 완료 | `MapCheckpoint`에 닿으면 기록하고, 사망 시 체크포인트 맵을 다시 로드해 새 Player로 시작한다. 맵 안 상태는 초기화되고 인벤토리는 유지된다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#5-체크포인트와-리스폰) |
 | 에디터 실행 보조 | 완료 | 맵 Scene을 연 상태에서 Play하면 Title을 거쳐 그 맵으로 Run을 시작한다. 선택한 `MapEntryPoint`, 없으면 첫 입장 위치에 선다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#6-에디터-실행-보조) |
+| 그레이박스 지역(2주 차) | 진행 중 | 맵 6개, 지름길 문, 몬스터·함정·보스 배치, 안내 NPC, 엔딩까지 통과. [계획](Work/Greybox_Region_Week2_Plan.md) |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분하며, 필요한 검증이 남아 있으면 완료로 표시하지 않는다.
 

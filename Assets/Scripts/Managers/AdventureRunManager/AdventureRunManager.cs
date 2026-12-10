@@ -9,7 +9,7 @@ public class AdventureRunManager : MonoBehaviour
 {
     [SerializeField] private PlayerSpawnManager _playerSpawnManager;
     [SerializeField] private NotifyDialogue _notifyDialogue;
-    [SerializeField] private string _startMapScene = "Map_Start";
+    [SerializeField] private string _startMapScene = "Map_01_Hub";
     [SerializeField] private string _startEntryId = "Start";
     [SerializeField] private float _travelFadeTime = 0.3f;
     [Tooltip("켜면 사망 시 마지막 체크포인트에서 다시 시작하고, 끄면 게임 오버 후 Title로 돌아간다.")]

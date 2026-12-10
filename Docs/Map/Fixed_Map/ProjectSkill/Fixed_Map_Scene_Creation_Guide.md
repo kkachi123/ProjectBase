@@ -1,6 +1,6 @@
 # 고정 맵 Scene 제작 가이드
 
-새 고정 맵 Scene을 만들거나 수정할 때 사용하는 작업 지침이다. **맵 Scene에는 맵 데이터만 두고, Player·카메라·UI·상주 시스템은 Play 씬에 둔다.** 로드 흐름은 [고정 맵 Scene 로드 구조](../Architecture/Fixed_Map_Scene_Loading_Architecture.md)를 참고한다. 예시는 `Assets/Scenes/Build/Maps/Map_Start.unity`다.
+새 고정 맵 Scene을 만들거나 수정할 때 사용하는 작업 지침이다. **맵 Scene에는 맵 데이터만 두고, Player·카메라·UI·상주 시스템은 Play 씬에 둔다.** 로드 흐름은 [고정 맵 Scene 로드 구조](../Architecture/Fixed_Map_Scene_Loading_Architecture.md)를 참고한다. 예시는 `Assets/Scenes/Build/Maps/Map_01_Hub.unity`다.
 
 ## 1. Scene 생성과 등록
 
@@ -34,11 +34,26 @@
 - `GridTileGround` RuleTile은 충돌 형식이 Sprite라 충돌 형상이 생기지 않는다. 그래픽용 Tilemap에만 사용한다.
 - 맵 가장자리는 벽 타일로 막아 Player가 맵 밖으로 나가지 않게 한다.
 
-## 4. 시작 맵 지정
+## 4. 정렬 레이어
+
+맵 Scene의 렌더러는 아래 정렬 레이어를 쓴다. 뒤에서 앞 순서이며, `Default`는 배경보다 뒤에 그려지므로 맵에서 쓰지 않는다.
+
+| 정렬 레이어 | 대상 |
+| --- | --- |
+| `BG_Far` | 원경 패럴랙스 레이어 |
+| `BG_Mid` | 중경 패럴랙스 레이어 |
+| `Landmark` | 충돌 없는 랜드마크·장식 |
+| `Ground` | 지형 Tilemap(`TilemapRenderer`) |
+| `MapObject` | 문·체크포인트·획득 지점·NPC·함정 |
+| `Monster`·`Boss`·`Player` | 각 Agent Prefab(이미 설정됨) |
+
+`MapDoor`·`MapCheckpoint`·`AbilityPickup` Prefab은 `MapObject`로 설정돼 있다. `BackGround_Front`는 기존 환경 Prefab용이라 고정 맵에서 쓰지 않는다.
+
+## 5. 시작 맵 지정
 
 Title 씬 `Managers`의 `AdventureRunManager`에서 `_startMapScene`에 Scene 이름, `_startEntryId`에 입장 id를 설정한다.
 
-## 5. 검증
+## 6. 검증
 
 1. 작업 중인 맵 Scene을 열고 Play한다. Title을 거쳐 이 맵에서 Run이 바로 시작된다. 특정 입장 위치·체크포인트에서 시작하려면 Hierarchy에서 그 `MapEntryPoint` 오브젝트를 선택한 뒤 Play한다. 선택이 없으면 `MapRoot._entryPoints`의 첫 항목에서 시작한다. 맵 Scene은 Build Settings에 등록돼 있어야 하고, 저장하지 않은 변경은 Play 전에 저장 여부를 묻는다. 이 기능은 `Tools > Fixed Map > Play From Open Map`으로 끌 수 있다. 처음부터 확인하려면 Title 씬을 열고 Play한다.
 2. Hierarchy에 Play 씬과 맵 Scene이 함께 로드되고 맵 Scene이 Active인지 확인한다.
