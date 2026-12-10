@@ -18,6 +18,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 | 통합 마무리 | 완료 | 폴더 이동 전후 참조, Agent 간 회귀, 목표 구조와 확장 경로를 확인했다. 대상별 남은 검증은 각 단계에 기록했다. |
 | Dash 해금 조건 | 완료 | Player의 Dash 전이 3곳을 `AbilityGatedTransition`으로 감싸 월드 상태에서 해금됐을 때만 전이한다. Player State와 `DashTransition`은 바꾸지 않았다. [진행 시스템 구조](../Progression/Architecture/Progression_Architecture.md) |
 | 고정 맵 몬스터·보스 배치 | 완료 | 2주 차 그레이박스 지역에 Goblin·Skeleton·FlyingEye 8마리와 Demon Slime을 배치했다. FSM 코드는 바꾸지 않았다. 비행 몬스터는 감지 반경 기준상 지면 위 3칸 이하에 둔다. 보스 처치 기록과 엔딩은 맵 쪽 `BossDefeatRecord`·`BossEndingTrigger`가 `Health`를 구독해 처리한다. [결과](../Map/Fixed_Map/Work/Result/Greybox_Region_Week2_Result.md) |
+| 타격감·Agent 이벤트 | 완료 | 3주 차에 `AgentController.StateChanged`, `AgentMeleeHitHandler2D.Performed`·`HitLanded`(피해를 준 대상이 있을 때만)와 피해 보정값을 추가했다. Player 적중 히트 스톱·피격 흔들림은 `PlayerHitFeedback`, 보스 점프 공격 착지 흔들림은 `GroundedBossJumpAttackSO`가 건다. `AgentDamageFlash`를 Player와 `BasicMonster`·`BasicFlyingMonster`에 붙였다. State 코드는 바꾸지 않았다. [결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) |
 | FSM 코드 규칙 정리 | 완료 | 보스가 일반 몬스터와 같은 Player 연결을 쓰고, 사망 시 탄환 연사를 중단한다. 지형 검사·입력 요청 전이·보스 1회 타격·공격 초기화 context를 공용화하고 방어 코드를 제거했다. Player Variant는 기본 Prefab에 합쳤다. [정리 결과](Work/Result/FSM_Code_Rule_Cleanup_Result.md) |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분하며, 필요한 검증이 남아 있으면 완료로 표시하지 않는다.

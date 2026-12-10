@@ -1,0 +1,76 @@
+# 교체와 마감 계획 (4주 차)
+
+## 목표
+
+그레이박스 지역의 지형·배경·오브젝트와 임시 사운드를 최종 에셋으로 바꾸고, 처음 하는 플레이어의 플레이테스트로 분량·밸런스·버그를 정리한다. 기간(2026-12-31 ~ 2027-01-09) 안에 처음부터 엔딩까지 통과하는 PC 빌드와 플레이 영상을 만든다.
+
+## 현재 구조
+
+- **지형:** 맵 6개는 셀 크기 1인 `Grid`의 `Ground` Tilemap 하나가 충돌과 표시를 함께 맡는다(충돌 타일 `SampleSolid`, 정렬 레이어 `Ground`). `Art/Map/Terrain/WOODS_Ground` RuleTile(karsiori WOODS, PPU 32, Point)은 만들어져 있지만 실제 Tilemap에서 검증하지 않았다. 경사 Sprite(`WOODS_29–44`)는 규칙에 없다.
+- **픽셀 크기:** Player Sprite는 PPU 20(약 1.7×1.9 단위)이고 WOODS 타일은 PPU 32다.
+- **배경:** 맵마다 `Background`의 `Far`·`Mid`(`MapParallaxLayer`)가 단색 Square다. 후보 에셋은 karsiori `Backgrounds`(배경·숲 4겹·수풀·덩굴)와 `Free Pixel Art Forest` 레이어다.
+- **오브젝트:** 문·지름길 문·체크포인트·능력·장비 획득 지점·안내 NPC는 기본 도형이다. 프로젝트에 이 대상용 픽셀 Sprite는 없고, 아이콘 팩 `SkymonIconPackFree`(장비·능력 아이콘)만 있다.
+- **사운드:** `SoundCue` 17개(효과음 12, 배경음 5)가 `Audio/Placeholder/`의 임시 클립을 쓴다. 프로젝트에 최종 사운드 소스는 없다. 연결하지 않은 재생 지점은 발걸음·착지, 몬스터·보스의 공격·피격·사망, 보스 등장, 함정, UI 취소다.
+- **빌드:** Build Settings에 쓰지 않는 랜덤 맵 Scene `InGame`·`InGameChunk`가 들어 있다. 제품 이름 `ProjectBase`, 회사 `DefaultCompany`, Windows x64 Mono, 1920×1080 전체 창이다. `.gitignore`에 빌드 출력 폴더가 없다.
+- **분량:** 3주 차 제작자 통과 시간은 약 5분이다(기획서 목표 15~20분).
+
+## 설계 결정
+
+- **픽셀 크기:** 셀 크기 1과 WOODS PPU 32를 유지해 타일 1개를 1 단위로 쓴다. 캐릭터(PPU 20)와의 픽셀 밀도 차이는 허용하고, 충돌·이동 수치와 맵 배치는 바꾸지 않는다. Pixel Perfect Camera는 쓰지 않는다.
+- **지형 표시 분리:** 충돌용 `Grid/Ground`는 그대로 두고 TilemapRenderer만 끈다. 표시용 `Grid/GroundArt` Tilemap(충돌 없음, 정렬 레이어 `Ground`)에 `Ground`와 같은 셀을 `WOODS_Ground`로 칠한다. 칠하기는 Unity CLI로 한 번 실행하고 코드는 남기지 않는다. 이후 지형을 고칠 때는 두 Tilemap을 함께 고친다.
+- **배경:** karsiori 레이어를 `Far`·`Mid` 패럴랙스에 넣는다. 동굴 사당(4)·보스방(6)은 같은 에셋에 어두운 색(SpriteRenderer·Tilemap 색)을 입혀 구분한다.
+- **오브젝트:** 사용자가 준비한 Sprite가 있는 대상만 각 Prefab의 표시용 자식 SpriteRenderer를 바꾼다. 동작 오브젝트와 충돌 크기는 그대로 둔다. 획득 지점은 아이콘 팩 아이콘을 쓸 수 있다.
+- **사운드:** 사용자가 `Assets/Audio/`(배경음·Player·몬스터·월드·UI 폴더)에 넣은 클립으로 각 `SoundCue`의 클립을 바꾼다. 클립이 없는 Cue는 임시 클립을 유지하고 결과에 남긴다. 모든 Cue를 바꾸면 `Audio/Placeholder/`를 삭제한다. 연결하지 않은 재생 지점은 클립이 준비된 항목만 연결한다.
+- **분량:** 처음 하는 플레이어 1명 이상의 통과 시간을 잰 뒤, 수치 조정·콘텐츠 추가·기획서 분량 수정 중 대응을 사용자가 정한다. 대응 작업은 정한 내용에 맞춰 이 계획에 추가한다.
+- **빌드:** Build Settings에서 `InGame`·`InGameChunk`를 빼고(Scene과 코드는 보존), `Builds/Windows/`에 빌드하며 `Builds/`를 `.gitignore`에 넣는다.
+- **우선순위:** 빌드와 처음부터 엔딩까지의 통과가 교체보다 먼저다. 기간 안에 교체를 다 못 하면 남은 대상은 그레이박스로 빌드하고 다듬기 기간으로 넘긴다.
+
+## 변경 범위
+
+### 코드
+
+| 대상 | 종류 | 역할·변경 |
+| --- | --- | --- |
+| `PlayerSoundEmitter` | 수정 | 착지(낙하 → 지상 상태 진입), 지상 이동 중 일정 간격 발걸음 |
+| `MonsterSoundEmitter` | 신규 | 몬스터·보스 공격(`AgentMeleeHitHandler2D.Performed`)·피격·사망 효과음. 종류별 Cue는 Prefab에서 지정 |
+| 보스 교전 시작 지점 | 수정 | 보스 등장 효과음 |
+| 맵에 배치된 함정 | 수정 | 함정 작동 효과음(배치된 종류만) |
+| `PauseController` | 수정 | 화면을 닫을 때 UI 취소 효과음 |
+
+### 에셋·Scene·설정
+
+| 대상 | 내용 |
+| --- | --- |
+| 맵 Scene 6개 | `Grid/GroundArt` 추가, `Ground` 렌더러 끄기, 배경 레이어 교체, 맵 4·6 색 조정 |
+| `WOODS_Ground` | 첫 맵에서 드러난 규칙 오류 보정 |
+| 오브젝트 Prefab | `MapDoor`·`ShortcutDoor`·`MapCheckpoint`·`AbilityPickup`·`EquipmentPickup`·`GuideNPC`의 표시용 자식 Sprite |
+| 사운드 | 최종 클립(`Assets/Audio/`), `SoundCue` 클립 교체와 신규 Cue, `Audio/Placeholder/` 삭제 |
+| 빌드 설정 | Build Settings Scene 목록, PlayerSettings 제품·회사 이름, `.gitignore` |
+| 문서 | 맵 Scene 제작 Guide(픽셀 크기, `GroundArt` 규칙), 분야 진행 현황, 결과 문서, 마일스톤 |
+
+## 핵심 단계
+
+- [ ] 1. 첫 맵 교체와 기준 확정: 거점(1)에 `GroundArt`·`WOODS_Ground`와 배경을 적용하고 RuleTile 규칙을 보정한다. 결과: 거점의 지형 경계·모서리가 맞게 그려지고 충돌은 그대로이며, 사용자가 화면을 보고 픽셀 크기와 배경 구성을 확정한다.
+- [ ] 2. 나머지 맵 교체: 맵 2~6에 1단계 방식을 적용하고 맵 4·6의 색을 조정한다. 결과: 6개 맵의 지형·배경이 교체되고 기존 경로를 그대로 통과한다.
+- [ ] 3. 오브젝트 교체: 준비된 Sprite로 문·체크포인트·획득 지점·NPC의 표시를 바꾼다. 결과: 대상이 그레이박스 도형 없이 보이고 상호작용 범위는 그대로다.
+- [ ] 4. 사운드 교체: 준비된 클립으로 Cue를 바꾸고 남은 재생 지점을 연결한다. 결과: 재생 지점마다 최종 클립이 나고, 모든 Cue를 바꿨으면 임시 클립 폴더가 삭제된다.
+- [ ] 5. 플레이테스트와 수정: 처음 하는 플레이어가 새 게임부터 엔딩까지 플레이하며 시간과 막힌 곳을 기록하고, 사용자가 분량 대응을 정한 뒤 밸런스·버그를 고친다. 결과: 분량 대응이 정해져 반영되고 알려진 진행 차단 버그가 없다.
+- [ ] 6. PC 빌드: 빌드 설정을 정리하고 Windows 빌드를 만든다. 결과: 빌드 실행 파일로 새 게임·이어하기·엔딩·종료가 동작한다.
+- [ ] 7. 플레이 영상: 사용자가 빌드로 처음부터 엔딩까지 녹화한다. 결과: 플레이 영상 파일이 나온다.
+- [ ] 8. 문서: 결과 문서를 정리하고 이 계획을 삭제한다. 맵 Scene 제작 Guide, 분야 진행 현황, 마일스톤을 갱신한다.
+
+## 검증 기준
+
+Unity CLI Play 검증으로 확인하고, 같은 항목은 최대 3회까지 실행한다. 화면 모양은 사용자가 확인한다. 검증 중 만든 저장 파일은 삭제한다.
+
+- 단계마다 컴파일 오류와 Console 오류가 없고 Missing Sprite·Missing Script가 없다.
+- 지형: 맵마다 `GroundArt`의 칠한 셀이 `Ground`의 셀과 같고, `Ground`의 타일·충돌 형상은 교체 전과 같다. 각 맵의 문 사이와 획득 지점·체크포인트를 기존처럼 통과한다.
+- 오브젝트: 교체한 Prefab의 Collider 크기와 상호작용 동작이 교체 전과 같다.
+- 사운드: 각 Cue가 최종 클립을 참조하고(없으면 목록으로 남김), 새로 연결한 재생 지점에서 해당 Cue가 재생된다. 삭제 후 `Audio/Placeholder/`를 참조하는 에셋이 없다.
+- 빌드: Build Settings에 Title·Play·맵 6개만 있고 빌드가 오류 없이 끝난다. 빌드에서 저장·이어하기가 동작하고 Title 종료로 프로그램이 닫힌다.
+- 처음부터 엔딩까지 빌드에서 막힘 없이 통과한다.
+
+## 확인 사항
+
+- 최종 사운드 클립과 오브젝트·NPC Sprite는 사용자가 준비한다. 각 단계 시작 전에 준비된 파일과 위치를 확인한다.
+- 빌드 제품 이름(현재 `ProjectBase`, Title 표시 `Project RE`)과 회사 이름은 6단계 전에 정한다.

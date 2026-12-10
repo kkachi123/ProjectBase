@@ -145,7 +145,7 @@ Scene 간 참조는 직렬화할 수 없으므로 맵 Scene의 `MapRoot`가 상�
 
 Run 절차에는 실패 복구 경로를 두지 않는다. 맵 제작 중 생길 수 있는 오류는 원인이 드러나게 남긴다: Build Settings에 없는 Scene은 Unity 로드 오류, 문·체크포인트의 입장 id 오타는 `MapRoot.GetEntryPosition`의 오류 로그(위치는 `MapRoot` 위치로 대체)로 확인한다.
 
-Run 종료는 보스방의 `BossEndingTrigger`가 `EndRun`을 호출해 시작하며, 클리어 메시지(`GameClear.asset`) 뒤 Title로 돌아간다. Run 종료 시 `ClearRunObjects`가 대화 등록 해제, Player 제거, 로더 기록 초기화를 한다. Title 복귀는 Single 로드이므로 맵 Scene도 함께 내려가고, 로더는 기록만 비운다.
+Run 종료는 보스방의 `BossEndingTrigger`가 `EndRun`을 호출해 시작하며, `EndingScreen`의 Title로 버튼을 누르면 Title로 돌아간다. 일시정지 화면의 Title로는 `ClearRun` 뒤 Title로 이동하며 따로 저장하지 않는다. Run 종료 시 `ClearRunObjects`가 대화 등록 해제, Player 제거, 로더 기록 초기화를 한다. Title 복귀는 Single 로드이므로 맵 Scene도 함께 내려가고, 로더는 기록만 비운다.
 
 ### 체크포인트와 리스폰
 

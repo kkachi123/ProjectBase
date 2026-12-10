@@ -1,15 +1,28 @@
 # UI 작업 진행 현황
 
-## 예정 작업
+Title·HUD·일시정지·장비·대화·엔딩 화면의 개발·검증 상태를 정리한다. 화면 구성 기준은 [게임 기획서](../GameDesign/Game_Design_Document.md), 주차 일정은 [1개월 제작 마일스톤](../GameDesign/Production_Milestones.md)을 따른다.
 
-- [ ] **방별 목표 UI:** 현재 방의 목표 종류와 완료 수·전체 수를 화면 오른쪽에 표시한다. 목표가 갱신되면 표시를 갱신하고, 현재 방이 바뀌거나 Run이 종료되면 해당 상태를 반영한다. 목표가 없는 방과 완료된 방의 표시는 실제 구현 및 UI 디자인 단계에서 정한다.
+> 2026-12-10 3주 차 UI를 uGUI 기본 패널·버튼과 `NotoSansKR-Regular SDF`로 다시 만들고 키보드 조작을 연결했다. [결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md)
 
-방별 진행 조건과 임시 표시·효과는 [방별 진행 조건 계획](../Map/Chunk_Generation/Work/Room_Progression_Plan.md)에 따라 제작한다. 목표 로직이 구현된 뒤 실제 상태 조회·변경 알림과 수명 주기를 확인하고 HUD에 연결한다. UI가 목표 완료나 출구 잠금의 판단을 담당하지 않도록 한다. 기존 `InGameUI`·`UIHUD`와 실제 Prefab·Scene 구성을 확인하고 프로젝트 UI 작업 방식에 맞춰 구현한다.
+## 현재 상태
 
-`RoomObjectiveController`는 목표 목록·진행 수·방 체류 상태와 `Changed` 이벤트를 제공한다. 현재 대표 `WestSouth` 방에는 실제 생성된 목표와 임시 표시가 연결돼 있다. UI 작업 시 여러 방에서 현재 방을 선택하는 방법과 최종 연결 구조를 확인한다.
+| 대상 | 상태 | 현재 구성·다음 작업 |
+| --- | --- | --- |
+| Title | 완료 | `TitleScreen`이 이어하기(저장이 있을 때만 표시)·새 게임·종료 중 이어하기, 없으면 새 게임을 먼저 선택한다. 저장이 있을 때 새 게임은 `ConfirmPopup`(취소 먼저 선택, 확인·취소만 오가는 명시 탐색)으로 확인한다. EventSystem은 `InputSystemUIInputModule`이다. |
+| HUD | 완료 | 체력 바·숫자(`HealthView`·`HealthViewModel.HpText`), 스태미나 바, 획득 알림(`UINotificationController`), "저장됨" 표시(`UISaveIndicator`). 미니맵과 `UIHUD`는 삭제했다. |
+| 일시정지·장비 | 완료 | `Play.unity` `UIRoot/PauseCanvas`(정렬 50). `PauseController`가 Esc 입력을 직접 가지며 Run 진행 중이고 이동·대화·사망 중이 아닐 때만 연다. `PauseScreen`(계속·장비·Title로), `EquipmentScreen`(장착 장비, 실제 적용된 공격력 보너스·최대 체력). 전환은 `UIScreenNavigator`, 첫 버튼 선택은 `UIScreen.Select`. |
+| 대화 | 완료 | 기존 `UIDialogueController`(시간 정지·HUD 숨김·Enter 진행)를 유지했다. |
+| 엔딩 | 완료 | `Play.unity` `UIRoot/EndingCanvas`(정렬 60). `EndRun` 뒤 `EndingScreen`이 입력을 막고 엔딩 배경음을 재생하며 Title로 버튼을 선택한다. |
+| 버튼 효과음 | 완료 | `UIButtonSound`가 선택 이동·결정에 `UI_Move`·`UI_Confirm`을 재생한다. 열 때 `UI_Pause`. 닫기 소리는 4주 차 사운드 교체 때 연결한다. |
+| 음량 조절 화면 | 미시작 | 다듬기 기간에 만든다. 값 적용은 `SoundManager.SetVolume`으로 할 수 있다. |
+| 픽셀 UI 교체 | 미시작 | 4주 차 교체 범위에 포함하지 않았다. 기본 패널·버튼을 유지한다. |
+| 방별 목표 UI | 보류 | 랜덤 맵(`RoomObjectiveController`) 전용 계획이다. 랜덤 맵이 프로젝트 범위에서 빠져 진행하지 않는다. [방별 진행 조건 계획](../Map/Chunk_Generation/Work/Room_Progression_Plan.md) |
 
-## 검증 기준
+상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다.
 
-- 실제 게임에서 현재 방의 트리거·스위치·몬스터 목표와 진행 수가 생성 결과 및 완료 상태와 일치한다.
-- 방 이동, 재입장, 목표 완료, 목표가 없는 방, Run 종료·재시작에서 표시와 구독이 현재 상태에 맞게 갱신·정리된다.
-- 기존 HUD와 겹치지 않고 식별 가능하며 일시정지·메뉴 전환 후에도 상태가 정확하다.
+## 화면 추가 규칙
+
+- 화면은 `UIScreen`을 상속하고 열릴 때 첫 버튼을 `Select`로 선택해 방향키·Enter만으로 조작되게 한다.
+- 겹쳐 뜨는 확인창처럼 자동 탐색이 뒤 화면 버튼으로 빠져나갈 수 있으면 버튼 탐색을 명시 지정한다.
+- 게임 안 화면을 여는 입력은 Player 입력이 아니라 화면 관리 쪽이 직접 가진다. Player 입력은 일시정지 중 막히고 리스폰마다 새로 만들어진다.
+- 글꼴은 `NotoSansKR-Regular SDF`를 쓴다.
