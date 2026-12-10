@@ -7,9 +7,11 @@ public class InGameUI : MonoBehaviour
     [SerializeField] private GameObject _hud;
     [SerializeField] private UIDialogueController _dialogue;
     [SerializeField] private UINotificationController _notification;
+    [SerializeField] private EndingScreen _ending;
 
     public UIDialogueController Dialogue     => _dialogue;
     public UINotificationController Notification => _notification;
+    public EndingScreen Ending => _ending;
 
     private GameManager _game;
 

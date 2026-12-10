@@ -92,7 +92,13 @@ public class AdventureRunManager : MonoBehaviour
 
     public void EndRun()
     {
-        FinishRun(RunState.Completed, null, _notifyDialogue.PlayClear);
+        FinishRun(RunState.Completed, null, ShowEnding);
+    }
+
+    private bool ShowEnding(Action onFinished)
+    {
+        Managers.Instance.UI.InGameUI.Ending.Show(onFinished);
+        return true;
     }
 
     // Player 사망 완료 시 호출된다. 리스폰을 사용하면 마지막 체크포인트에서 다시 시작한다.
