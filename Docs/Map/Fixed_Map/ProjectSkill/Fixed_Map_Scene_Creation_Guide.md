@@ -20,6 +20,7 @@
 | `Background` | 선택. 하위에 레이어 오브젝트를 두고 `MapParallaxLayer`의 `_factor`를 원경일수록 크게(예: 원경 0.7, 중경 0.4) 설정한다. 레이어 위치는 맵 가로 중앙에 두고, 카메라가 경계 끝에 있어도 화면이 비지 않도록 맵 폭보다 넓게 채운다. Sorting Layer는 `BG_Far`·`BG_Mid`를 쓴다. |
 | `Checkpoint_{이름}` | 선택. `Assets/Prefabs/Map/FixedMap/MapCheckpoint.prefab`을 입장 위치처럼 지면 바로 위(y = 지면 + 1)에 두고, `MapEntryPoint._id`를 맵 안에서 고유하게 바꾼 뒤 `MapRoot._entryPoints`에 추가한다. 닿으면 체력이 회복되고, 현재 체크포인트는 `CheckpointIndicator`가 활성 색으로 표시한다. 리스폰은 이 맵을 다시 로드하므로 맵 안의 몬스터·문·아이템은 초기 상태가 된다. |
 | `{능력}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/AbilityPickup.prefab`을 지면 바로 위에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 `_ability`(예: `@Data/Ability/Dash.asset`)를 설정한다. 한 번 얻으면 월드 상태에 기록돼 다시 나타나지 않는다. |
+| `ShortcutDoor_To_{대상 맵}` | 선택. 한쪽에서만 여는 지름길 문. `Assets/Prefabs/Map/FixedMap/ShortcutDoor.prefab`을 두 맵에 하나씩 두고 `MapDoor`의 대상 맵·입장 id와 `ShortcutDoorLock._shortcutId`(두 문이 같은 값, 배포 후 변경 금지)를 설정한다. 여는 쪽 문만 `_canOpenFromHere`를 켠다. 다른 통과 조건이 필요하면 `DoorLock` 구현 클래스를 추가해 `MapDoor._lock`에 연결한다. |
 | `MapGoal` | Run을 끝내는 맵에만 `Assets/Prefabs/Map/FixedMap/MapGoal.prefab`을 바닥에 둔다. Player가 닿으면 Run이 완료된다. |
 
 `MapRoot` 외의 맵 오브젝트는 모두 `MapRoot` 하위에 둔다. 입장 위치는 문 Trigger와 겹치지 않게 1~2칸 떨어뜨린다.
