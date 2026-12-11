@@ -3,7 +3,7 @@
 효과음·배경음 재생 구조와 클립 교체 상태를 정리한다. 주차 일정은 [1개월 제작 마일스톤](../GameDesign/Production_Milestones.md)을 따른다.
 
 > 2026-12-10 3주 차 재생 구조와 임시 클립을 연결했다. [결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md)
-> 2026-12-11 4주 차 4단계에서 최종 클립으로 교체하고 남은 재생 지점을 연결했다. [계획](../GameDesign/Work/Replacement_Polish_Week4_Plan.md)
+> 2026-12-11 4주 차 6단계(사운드 교체)에서 최종 클립으로 교체하고 남은 재생 지점을 연결했다. [계획](../GameDesign/Work/Replacement_Polish_Week4_Plan.md)
 
 ## 현재 상태
 
