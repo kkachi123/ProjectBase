@@ -20,7 +20,7 @@
 - **지형 표시 분리:** 충돌용 `Grid/Ground`는 그대로 두고 TilemapRenderer만 끈다. 표시용 `Grid/GroundArt` Tilemap(충돌 없음, 정렬 레이어 `Ground`)에 `Ground`와 같은 셀을 `WOODS_Ground`로 칠한다. 칠하기는 Unity CLI로 한 번 실행하고 코드는 남기지 않는다. 이후 지형을 고칠 때는 두 Tilemap을 함께 고친다.
 - **배경:** karsiori 레이어를 `Far`·`Mid` 패럴랙스에 넣는다. 동굴 사당(4)·보스방(6)은 같은 에셋에 어두운 색(SpriteRenderer·Tilemap 색)을 입혀 구분한다.
 - **오브젝트:** `@tempAssets`의 Castle·Cave 시트로 각 Prefab의 표시용 자식 SpriteRenderer와 맵 랜드마크를 바꾼다. 동작 오브젝트와 충돌 크기는 그대로 둔다. 애니메이션 시트가 있는 대상은 반복 클립을 Animator로 재생한다. 교체 예정인 `7_UI` 팩(`SkymonIconPackFree` 등)은 쓰지 않는다. 지름길 문은 잠김·열림을 색 대신 Sprite로 바꿔 보여 준다.
-- **사운드:** 사용자가 `Assets/Audio/`(배경음·Player·몬스터·월드·UI 폴더)에 넣은 클립으로 각 `SoundCue`의 클립을 바꾼다. 클립이 없는 Cue는 임시 클립을 유지하고 결과에 남긴다. 모든 Cue를 바꾸면 `Audio/Placeholder/`를 삭제한다. 연결하지 않은 재생 지점은 클립이 준비된 항목만 연결한다.
+- **사운드:** 사용자가 `@tempAssets/9_Sound/`에 넣은 팩(Fantasy Music Suite, Ancient Game, Empire Game, Footsteps Pack Expanded)의 클립을 복사하지 않고 각 `SoundCue`가 직접 참조한다(아트 에셋과 같은 방식). 클립이 없는 Cue는 임시 클립을 유지하고 결과에 남긴다. 모든 Cue를 바꾸면 `Audio/Placeholder/`를 삭제한다. 연결하지 않은 재생 지점은 클립이 준비된 항목만 연결한다. 효과음은 거리와 상관없이 같은 크기로 나므로, SpikeHead는 화면에 보일 때만 소리를 낸다. 맞는 클립이 없는 톱날 회전음은 연결하지 않고, 지름길 문 열림음은 맵 다듬기 기간에 문 그래픽과 함께 넣는다.
 - **분량:** 처음 하는 플레이어 1명 이상의 통과 시간을 잰 뒤, 수치 조정·콘텐츠 추가·기획서 분량 수정 중 대응을 사용자가 정한다. 대응 작업은 정한 내용에 맞춰 이 계획에 추가한다.
 - **빌드:** Build Settings에서 `InGame`·`InGameChunk`를 빼고(Scene과 코드는 보존), `Builds/Windows/`에 빌드하며 `Builds/`를 `.gitignore`에 넣는다.
 - **우선순위:** 빌드와 처음부터 엔딩까지의 통과가 교체보다 먼저다. 기간 안에 교체를 다 못 하면 남은 대상은 그레이박스로 빌드하고 다듬기 기간으로 넘긴다.
@@ -32,13 +32,13 @@
 | 대상 | 종류 | 역할·변경 |
 | --- | --- | --- |
 | `PlayerSoundEmitter` | 수정 | 착지(낙하 → 지상 상태 진입), 지상 이동 중 일정 간격 발걸음 |
-| `MonsterSoundEmitter` | 신규 | 몬스터·보스 공격(`AgentMeleeHitHandler2D.Performed`)·피격·사망 효과음. 종류별 Cue는 Prefab에서 지정 |
+| `MonsterSoundEmitter` | 신규 | 몬스터·보스 공격(`AttackState` 계열 진입. FlyingEye에는 `AgentMeleeHitHandler2D`가 없다)·피격·사망 효과음. 종류별 Cue는 Prefab에서 지정 |
 | `OneTimePickup` | 수정 | 닿으면 획득하던 방식을 상호작용(E) → 여는 애니메이션 → 지연 뒤 알림·사라짐으로 변경 |
 | `CheckpointAnimatorIndicator` | 신규 | 현재 체크포인트 여부를 Animator 파라미터로 넘김. 색을 바꾸던 `CheckpointIndicator`를 대신하고 삭제 |
 | `ShortcutDoorSpriteIndicator` | 신규 | 지름길 문 개방 여부에 따라 표시 Sprite 교체. 색을 바꾸던 `ShortcutDoorIndicator`를 대신하고 삭제 |
-| 보스 교전 시작 지점 | 수정 | 보스 등장 효과음 |
-| 맵에 배치된 함정 | 수정 | 함정 작동 효과음(배치된 종류만) |
-| `PauseController` | 수정 | 화면을 닫을 때 UI 취소 효과음 |
+| `BossEngageSoundEmitter` | 신규 | 보스가 첫 State(대기)를 처음 벗어날 때(Player의 전투 구역 진입) 등장 효과음 1회 |
+| `SpikeHeadTrap`·`FallingPlatform` | 수정 | 내리찍기를 마칠 때(화면에 보일 때만)·밟혀 무너지기 시작할 때 효과음 |
+| `PauseController` | 수정 | `Esc`로 화면을 닫을 때 UI 취소 효과음. 취소·뒤로 버튼은 `UIButtonSound`의 결정 Cue를 `UI_Cancel`로 지정 |
 
 ### 에셋·Scene·설정
 
@@ -48,7 +48,8 @@
 | `WOODS_Ground` | 첫 맵에서 드러난 규칙 오류 보정 |
 | 오브젝트 Prefab | `MapDoor`·`ShortcutDoor`·`MapCheckpoint`·`AbilityPickup`·`EquipmentPickup`·`GuideNPC`의 표시용 자식 Sprite·Animator |
 | 오브젝트 아트 | `Art/Map/FixedMap/Objects/`의 Castle 오브젝트 Sprite와 반복 애니메이션 클립·Controller |
-| 사운드 | 최종 클립(`Assets/Audio/`), `SoundCue` 클립 교체와 신규 Cue, `Audio/Placeholder/` 삭제 |
+| 사운드 | `@tempAssets/9_Sound/` 클립의 Import 설정, `SoundCue` 클립 교체와 신규 Cue, `Audio/Placeholder/` 삭제 |
+| 사운드 연결 | Player·몬스터·보스·함정 Prefab의 Cue, `Play`·`Title` Scene의 일시정지·취소 버튼 Cue |
 | 빌드 설정 | Build Settings Scene 목록, PlayerSettings 제품·회사 이름, `.gitignore` |
 | 문서 | 맵 Scene 제작 Guide(픽셀 크기, `GroundArt` 규칙), 분야 진행 현황, 결과 문서, 마일스톤 |
 
@@ -75,6 +76,12 @@
   - 상호작용 레이어 이름은 `LayerNames.Interact` 상수로 모아 `OneTimePickup`·`MapDoor`의 `Reset`이 함께 쓴다.
   - 2026-12-11 사용자가 화면을 보고 3단계를 확정했다. 문·랜드마크 교체는 맵 다듬기 기간으로 넘긴다.
 - [ ] 4. 사운드 교체: 준비된 클립으로 Cue를 바꾸고 남은 재생 지점을 연결한다. 결과: 재생 지점마다 최종 클립이 나고, 모든 Cue를 바꿨으면 임시 클립 폴더가 삭제된다.
+  - 기존 Cue 17개의 클립을 모두 바꾸고 `Assets/Audio/`(임시 클립 13개)를 삭제했다. 배경음은 Title `Ancient Ruins (Calm) Full`, 숲 `Exploring Ambient Loop`, 사당 `Cathedral Long Loop`, 보스 `Combat Loop`, 엔딩 Empire `Sad_Loss_Full`이다. 같은 종류 클립이 여러 개면 2~5개를 넣어 무작위로 재생한다.
+  - 새 Cue 18개: 발걸음·착지, UI 취소, Goblin·Skeleton·FlyingEye 공격·피격·사망, 보스 공격·피격·사망·등장, SpikeHead 충돌, 떨어지는 발판 붕괴. Skeleton 피격·사망은 뼈 소리가 없어 물체가 부서지는 소리로 대신했다.
+  - Cue 음량은 클립의 최대 50ms 구간 RMS(배경음은 전체 RMS)를 재서 배경음 -28dB, UI -20dB, 발걸음 -26dB, 나머지 -14dB에 맞춘 초기값이다(1 초과는 1). 쓰는 클립 67개만 Import를 Vorbis 0.7로 바꾸고, 배경음은 Streaming, 효과음은 Decompress On Load·Mono, Empire(96kHz)는 44.1kHz로 낮췄다.
+  - 몬스터 공통 Prefab(`BasicMonster`·`BasicFlyingMonster`)과 `DemonSlime`에 `MonsterSoundEmitter`를 붙이고 종류별 Cue는 변형 Prefab에서 지정했다. `Play` Scene의 장비 화면 뒤로 버튼과 `PauseController`에 `UI_Cancel`을 지정했다.
+  - 남은 항목: `Title` Scene의 새 게임 확인 창 `Deny` 버튼 취소음. 작업 시점에 Editor에서 `Title`이 저장되지 않은 다른 변경(UI 기준점·글자색)과 함께 열려 있어 저장하지 않았다.
+  - 검증: Cue 35개 모두 클립이 있고 임시 클립 참조가 없으며, 7개 Prefab의 Cue 참조가 모두 채워졌다. Play에서 맵별 배경음(거점·맵 2·5 숲, 4 사당, 6 보스), 발걸음(착지 직후에는 나지 않음)·착지·점프, 일시정지 열기·`Esc` 닫기, 발판 붕괴, SpikeHead 충돌, Goblin·Skeleton·FlyingEye·보스의 공격·피격·사망, 보스 등장(구역 진입 전에는 나지 않음)이 해당 Cue로 재생됐다. 첫 실행에서 통과했고 게임 Console 오류 0건이었다. 저장 파일은 백업 후 되돌렸다. 소리가 어울리는지와 음량 균형은 사용자가 듣고 확인한다.
 - [ ] 5. 플레이테스트와 수정: 처음 하는 플레이어가 새 게임부터 엔딩까지 플레이하며 시간과 막힌 곳을 기록하고, 사용자가 분량 대응을 정한 뒤 밸런스·버그를 고친다. 결과: 분량 대응이 정해져 반영되고 알려진 진행 차단 버그가 없다.
 - [ ] 6. PC 빌드: 빌드 설정을 정리하고 Windows 빌드를 만든다. 결과: 빌드 실행 파일로 새 게임·이어하기·엔딩·종료가 동작한다.
 - [ ] 7. 플레이 영상: 사용자가 빌드로 처음부터 엔딩까지 녹화한다. 결과: 플레이 영상 파일이 나온다.

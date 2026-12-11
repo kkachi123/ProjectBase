@@ -19,6 +19,8 @@ namespace ProjectRE
         [SerializeField, Min(0.01f)] private float returnSpeed = 2f;
         [SerializeField, Min(0f)] private float cooldownDuration = 1f;
         [SerializeField] private Color warningColor = new Color(1f, 0.3f, 0.3f, 1f);
+        [Tooltip("내리찍기를 마칠 때 재생합니다. 효과음은 거리와 상관없이 들리므로 화면에 보일 때만 냅니다.")]
+        [SerializeField] private SoundCue impactSound;
 
         private readonly Collider2D[] detected = new Collider2D[8];
         private readonly RaycastHit2D[] groundHits = new RaycastHit2D[1];
@@ -80,7 +82,11 @@ namespace ProjectRE
                     }
                     break;
                 case Phase.Dropping:
-                    if (Drop()) phase = Phase.Returning;
+                    if (Drop())
+                    {
+                        phase = Phase.Returning;
+                        if (spriteRenderer.isVisible) Managers.Instance.Sound.Play(impactSound);
+                    }
                     break;
                 case Phase.Returning:
                     if (MoveTo(start, returnSpeed))
