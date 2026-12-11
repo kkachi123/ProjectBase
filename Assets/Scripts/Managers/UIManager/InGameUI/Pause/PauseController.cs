@@ -12,6 +12,8 @@ namespace ProjectRE
         [SerializeField] private PauseScreen _pauseScreen;
         [SerializeField] private EquipmentScreen _equipmentScreen;
         [SerializeField] private SoundCue _openSound;
+        [Tooltip("Esc로 화면을 하나 닫거나 게임을 재개할 때 재생합니다.")]
+        [SerializeField] private SoundCue _backSound;
 
         private readonly UIScreenNavigator _navigator = new();
 
@@ -38,6 +40,8 @@ namespace ProjectRE
         {
             if (IsOpen)
             {
+                // 버튼으로 닫을 때는 버튼 효과음이 나므로 Esc로 닫을 때만 낸다.
+                Managers.Instance.Sound.Play(_backSound);
                 if (_navigator.Count > 1) _navigator.Pop();
                 else Resume();
                 return;

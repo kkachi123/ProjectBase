@@ -354,6 +354,8 @@ GameObject:
   - component: {fileID: 5161389832663422358}
   - component: {fileID: 7206606881585521485}
   - component: {fileID: 8652503922591570734}
+  - component: {fileID: 927468644407453019}
+  - component: {fileID: 6745010517778148193}
   m_Layer: 9
   m_Name: DemonSlime
   m_TagString: Untagged
@@ -602,6 +604,34 @@ MonoBehaviour:
   _formationRoot: {fileID: 6516148162128414932}
   _firstSpawnPoint: {fileID: 5942664156798255898}
   _lastSpawnPoint: {fileID: 4558668705278853417}
+--- !u!114 &927468644407453019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6486683030540761018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02b979134debcd943a63199efad6486b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.MonsterSoundEmitter
+  _attack: {fileID: 11400000, guid: 86e8913ca8e753b4e99ee989d1748c47, type: 2}
+  _hurt: {fileID: 11400000, guid: 2bd9357907e374b4dbde54bd67aa8adb, type: 2}
+  _death: {fileID: 11400000, guid: 93e8eac38f4c66a43809c8dc6554a109, type: 2}
+--- !u!114 &6745010517778148193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6486683030540761018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b457075e5bb1de42ba43d8acc412956, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossEngageSoundEmitter
+  _engage: {fileID: 11400000, guid: 6c40064273040dd459f6b54899bc6174, type: 2}
 --- !u!1 &7698145765853487755
 GameObject:
   m_ObjectHideFlags: 0

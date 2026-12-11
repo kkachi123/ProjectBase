@@ -15,6 +15,8 @@ namespace ProjectRE
         [SerializeField] private LayerMask playerLayers;
         [SerializeField] private LayerMask groundLayers;
         [SerializeField] private Color warningColor = new Color(1f, 0.55f, 0.35f, 1f);
+        [Tooltip("Player가 밟아 무너지기 시작할 때 재생합니다.")]
+        [SerializeField] private SoundCue crumbleSound;
 
         private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
         private readonly Collider2D[] occupants = new Collider2D[8];
@@ -58,6 +60,7 @@ namespace ProjectRE
             phase = Phase.Warning;
             remaining = warningDuration;
             visual.color = warningColor;
+            Managers.Instance.Sound.Play(crumbleSound);
         }
 
         private void FixedUpdate()
