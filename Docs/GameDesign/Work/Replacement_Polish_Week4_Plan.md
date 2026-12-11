@@ -19,7 +19,7 @@
 - **픽셀 크기:** 셀 크기 1과 WOODS PPU 32를 유지해 타일 1개를 1 단위로 쓴다. 캐릭터(PPU 20)와의 픽셀 밀도 차이는 허용하고, 충돌·이동 수치와 맵 배치는 바꾸지 않는다. Pixel Perfect Camera는 쓰지 않는다.
 - **지형 표시 분리:** 충돌용 `Grid/Ground`는 그대로 두고 TilemapRenderer만 끈다. 표시용 `Grid/GroundArt` Tilemap(충돌 없음, 정렬 레이어 `Ground`)에 `Ground`와 같은 셀을 `WOODS_Ground`로 칠한다. 칠하기는 Unity CLI로 한 번 실행하고 코드는 남기지 않는다. 이후 지형을 고칠 때는 두 Tilemap을 함께 고친다.
 - **배경:** karsiori 레이어를 `Far`·`Mid` 패럴랙스에 넣는다. 동굴 사당(4)·보스방(6)은 같은 에셋에 어두운 색(SpriteRenderer·Tilemap 색)을 입혀 구분한다.
-- **오브젝트:** 사용자가 준비한 Sprite가 있는 대상만 각 Prefab의 표시용 자식 SpriteRenderer를 바꾼다. 동작 오브젝트와 충돌 크기는 그대로 둔다. 획득 지점은 아이콘 팩 아이콘을 쓸 수 있다.
+- **오브젝트:** `@tempAssets`의 Castle·Cave 시트로 각 Prefab의 표시용 자식 SpriteRenderer와 맵 랜드마크를 바꾼다. 동작 오브젝트와 충돌 크기는 그대로 둔다. 애니메이션 시트가 있는 대상은 반복 클립을 Animator로 재생한다. 교체 예정인 `7_UI` 팩(`SkymonIconPackFree` 등)은 쓰지 않는다. 지름길 문은 잠김·열림을 색 대신 Sprite로 바꿔 보여 준다.
 - **사운드:** 사용자가 `Assets/Audio/`(배경음·Player·몬스터·월드·UI 폴더)에 넣은 클립으로 각 `SoundCue`의 클립을 바꾼다. 클립이 없는 Cue는 임시 클립을 유지하고 결과에 남긴다. 모든 Cue를 바꾸면 `Audio/Placeholder/`를 삭제한다. 연결하지 않은 재생 지점은 클립이 준비된 항목만 연결한다.
 - **분량:** 처음 하는 플레이어 1명 이상의 통과 시간을 잰 뒤, 수치 조정·콘텐츠 추가·기획서 분량 수정 중 대응을 사용자가 정한다. 대응 작업은 정한 내용에 맞춰 이 계획에 추가한다.
 - **빌드:** Build Settings에서 `InGame`·`InGameChunk`를 빼고(Scene과 코드는 보존), `Builds/Windows/`에 빌드하며 `Builds/`를 `.gitignore`에 넣는다.
@@ -33,6 +33,9 @@
 | --- | --- | --- |
 | `PlayerSoundEmitter` | 수정 | 착지(낙하 → 지상 상태 진입), 지상 이동 중 일정 간격 발걸음 |
 | `MonsterSoundEmitter` | 신규 | 몬스터·보스 공격(`AgentMeleeHitHandler2D.Performed`)·피격·사망 효과음. 종류별 Cue는 Prefab에서 지정 |
+| `OneTimePickup` | 수정 | 닿으면 획득하던 방식을 상호작용(E) → 여는 애니메이션 → 지연 뒤 알림·사라짐으로 변경 |
+| `CheckpointAnimatorIndicator` | 신규 | 현재 체크포인트 여부를 Animator 파라미터로 넘김. 색을 바꾸던 `CheckpointIndicator`를 대신하고 삭제 |
+| `ShortcutDoorSpriteIndicator` | 신규 | 지름길 문 개방 여부에 따라 표시 Sprite 교체. 색을 바꾸던 `ShortcutDoorIndicator`를 대신하고 삭제 |
 | 보스 교전 시작 지점 | 수정 | 보스 등장 효과음 |
 | 맵에 배치된 함정 | 수정 | 함정 작동 효과음(배치된 종류만) |
 | `PauseController` | 수정 | 화면을 닫을 때 UI 취소 효과음 |
@@ -43,7 +46,8 @@
 | --- | --- |
 | 맵 Scene 6개 | `Grid/GroundArt` 추가, `Ground` 렌더러 끄기, 배경 레이어 교체, 맵 4·6 색 조정 |
 | `WOODS_Ground` | 첫 맵에서 드러난 규칙 오류 보정 |
-| 오브젝트 Prefab | `MapDoor`·`ShortcutDoor`·`MapCheckpoint`·`AbilityPickup`·`EquipmentPickup`·`GuideNPC`의 표시용 자식 Sprite |
+| 오브젝트 Prefab | `MapDoor`·`ShortcutDoor`·`MapCheckpoint`·`AbilityPickup`·`EquipmentPickup`·`GuideNPC`의 표시용 자식 Sprite·Animator |
+| 오브젝트 아트 | `Art/Map/FixedMap/Objects/`의 Castle 오브젝트 Sprite와 반복 애니메이션 클립·Controller |
 | 사운드 | 최종 클립(`Assets/Audio/`), `SoundCue` 클립 교체와 신규 Cue, `Audio/Placeholder/` 삭제 |
 | 빌드 설정 | Build Settings Scene 목록, PlayerSettings 제품·회사 이름, `.gitignore` |
 | 문서 | 맵 Scene 제작 Guide(픽셀 크기, `GroundArt` 규칙), 분야 진행 현황, 결과 문서, 마일스톤 |
@@ -59,7 +63,17 @@
   - 맵 2~6에 1단계와 같은 `GroundArt`(258·248·217·622·168칸)와 배경 레이어 5개를 적용했다. 배율은 모두 4/3이고, 경계 높이가 16인 맵 5는 배경이 세로로 카메라를 0.7(하늘 1) 따라간다. 동굴 사당(4)은 보라, 보스방(6)은 붉은 색을 배경·지형 색에 곱했다. 랜드마크(바위·표지판·기둥)는 3단계에서 다룬다.
   - 검증: 맵마다 `GroundArt`와 `Ground`의 칸이 같고 `Ground` 칸 위치는 변경 전과 같았다. Play에서 맵 2~6 입장 위치(y 0.86), 맵 2 구덩이(-1.14), 맵 3·4 발판(4.85, 5.86), 맵 5 두 구덩이 바닥(-5.14)과 계단(-3.14)에 착지했다. 맵 2 평지·언덕은 Goblin과 접촉해 움직이는 중에 기록돼 착지 값이 흔들렸다. 게임 Console 오류 0건이었다(Play 진입 중 CLI 재접속으로 Pipeline 서버 오류 2건이 남았다). 저장 파일은 백업 후 되돌렸다.
   - 2026-12-10 사용자가 화면을 보고 사당·보스방 색을 지금 값으로 확정했다.
-- [ ] 3. 오브젝트 교체: 준비된 Sprite로 문·체크포인트·획득 지점·NPC의 표시를 바꾼다. 결과: 대상이 그레이박스 도형 없이 보이고 상호작용 범위는 그대로다.
+- [x] 3. 오브젝트 교체: 준비된 Sprite로 문·체크포인트·획득 지점·NPC의 표시를 바꾼다. 결과: 대상이 그레이박스 도형 없이 보이고 상호작용 범위는 그대로다.
+  - 문은 Castle 열린 아치, 지름길 문의 잠김은 쇠창살 아치(창살을 바닥까지 늘려 가공), 체크포인트는 Cave 분수 석상, 획득 지점은 Cave 보물상자(Dash 파랑, 무기 빨강, 방어구 금색), 안내 NPC는 `ArmoredWarrior`로 바꿨다. 분수·상자·NPC는 Animator로 움직인다.
+  - 지름길 문은 `ShortcutDoorSpriteIndicator`가 잠김 Sprite와 원래 Sprite를 바꿔 보여 주고, `ShortcutDoorIndicator`는 삭제했다. 획득 지점은 루트 SpriteRenderer를 자식 `Visual`로 옮기고 루트 배율 0.6을 Collider 크기 0.6으로 옮겨 실제 판정 크기를 유지했다.
+  - 랜드마크: 거점 큰 나무(Cave 나무 ×4), 맵 2 바위 더미(×2), 맵 4 룬 기둥(×1), 맵 5 돌 아치(×2), 맵 6 기둥(온전한 것·부서진 것 ×2)으로 바꿨다. 맵 4·6은 지형과 같은 색을 곱했다. 맵 3 표지판은 맞는 Sprite가 없어 그레이박스로 남겼다.
+  - Castle 시트는 16px 타일 단위로만 잘려 있어, 쓸 오브젝트 7개를 `Art/Map/FixedMap/Objects/Sprites/`에 PNG로 잘라 넣었다(PPU 32, Point, 피벗 아래 가운데). Cave 시트 3장은 PPU 32·Point·무압축으로 바꿨다. 배치 규칙은 맵 Scene 제작 Guide 7절에 적었다.
+  - 검증: Prefab의 실제 Collider 크기·위치와 스크립트 값, `Ground` 칸이 변경 전과 같았다. Play에서 분수·상자 3개·NPC의 Sprite가 시간에 따라 바뀌었고, 문 이동, 체크포인트 활성 색, 지름길 문 잠김 대사와 개방 뒤 열린 아치 표시, 무기·Dash 획득, NPC 대화가 동작했다. NPC 대화는 첫 실행에서 상호작용 범위 밖으로 이동시킨 검증 오류로 실패해 두 번째에 통과했다. 게임 Console 오류 0건이었다. 저장 파일은 백업 후 되돌렸다.
+  - 사용자 확인 후 수정: 분수가 파란 물·빨간 물 프레임을 섞어 흐르던 것을 현재 체크포인트면 파란 물, 아니면 빨간 물로 나눴다(`CheckpointAnimatorIndicator`, `CheckpointIndicator` 삭제). 상자는 닿으면 얻던 방식을 `E` 상호작용으로 바꿔, 여는 2프레임을 재생하고 0.6초 뒤 알림과 함께 사라진다(`OneTimePickup` 수정, 상자 Controller 하나와 색별 Override Controller). 바닥에서 0.5칸 떠 있던 상자 3개는 루트를 지면 높이에 두는 규칙으로 바꿔 바닥에 놓았다.
+  - 문(Castle 아치)과 랜드마크가 숲 환경과 어울리지 않는다는 사용자 의견이 있어, 맵 다듬기 기간에 맵 미술 방향을 정하며 함께 바꾼다.
+  - 수정 검증: 상자는 닿아도 얻어지지 않고, `E`를 누르면 Collider가 꺼지고 여는 프레임이 나온 뒤 0.6초에 알림 1건과 함께 꺼졌다. 무기·방어구 장착, Dash 해금, 맵 재입장 시 상자 없음, 상자 바닥 = 지면 높이(2, 5, 1)를 확인했다. 체크포인트는 닿기 전 빨간 물, 닿은 뒤 파란 물이었고, 다른 체크포인트를 등록한 뒤 거점 체크포인트는 빨간 물로 돌아갔다. 첫 실행에서 통과했고 게임 Console 오류 0건이었다.
+  - 상호작용 레이어 이름은 `LayerNames.Interact` 상수로 모아 `OneTimePickup`·`MapDoor`의 `Reset`이 함께 쓴다.
+  - 2026-12-11 사용자가 화면을 보고 3단계를 확정했다. 문·랜드마크 교체는 맵 다듬기 기간으로 넘긴다.
 - [ ] 4. 사운드 교체: 준비된 클립으로 Cue를 바꾸고 남은 재생 지점을 연결한다. 결과: 재생 지점마다 최종 클립이 나고, 모든 Cue를 바꿨으면 임시 클립 폴더가 삭제된다.
 - [ ] 5. 플레이테스트와 수정: 처음 하는 플레이어가 새 게임부터 엔딩까지 플레이하며 시간과 막힌 곳을 기록하고, 사용자가 분량 대응을 정한 뒤 밸런스·버그를 고친다. 결과: 분량 대응이 정해져 반영되고 알려진 진행 차단 버그가 없다.
 - [ ] 6. PC 빌드: 빌드 설정을 정리하고 Windows 빌드를 만든다. 결과: 빌드 실행 파일로 새 게임·이어하기·엔딩·종료가 동작한다.

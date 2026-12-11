@@ -7,7 +7,7 @@
 - `Assets/Scenes/Build/Maps/`에 `Map_{이름}.unity`로 만든다.
 - Build Settings에 등록한다. 등록되지 않은 Scene은 Unity 로드 오류가 난다. 문·체크포인트의 입장 id가 `MapRoot._entryPoints`에 없으면 `MapRoot` 오류 로그가 남는다.
 - 카메라, Global Light, EventSystem, Player, `Managers`를 넣지 않는다. 새 Scene 기본 템플릿에 포함된 카메라·조명은 삭제한다.
-- 지형은 karsiori WOODS 타일, 배경은 karsiori 배경 레이어로 표시한다. 문·체크포인트·획득 지점·NPC는 교체 전까지 기본 Square 스프라이트다. 기존 환경·장식 프리팹은 사용하지 않는다.
+- 지형은 karsiori WOODS 타일, 배경은 karsiori 배경 레이어로 표시한다. 문·체크포인트·획득 지점·NPC와 랜드마크는 Castle·Cave 시트의 Sprite로 표시한다(7절). 기존 환경·장식 프리팹은 사용하지 않는다.
 
 ## 2. 필수 구성
 
@@ -19,10 +19,10 @@
 | `Grid/GroundArt` | 표시용 지형 Tilemap. `Ground`와 같은 칸을 `WOODS_Ground`로 칠한다. 아래 규칙을 따른다. |
 | `Door_To_{대상 맵}` | `Assets/Prefabs/Map/FixedMap/MapDoor.prefab`. 바닥(지면 윗면)에 두고 `_targetScene`·`_targetEntryId`를 설정한다. 대상 맵에는 돌아오는 문과 입장 위치를 함께 둔다. |
 | `Background` | 하위에 레이어 오브젝트를 두고 `MapParallaxLayer`의 `_factor`를 원경일수록 크게 설정한다. 숲 배경 구성은 아래 6절을 따른다. |
-| `Checkpoint_{이름}` | 선택. `Assets/Prefabs/Map/FixedMap/MapCheckpoint.prefab`을 입장 위치처럼 지면 바로 위(y = 지면 + 1)에 두고, `MapEntryPoint._id`를 맵 안에서 고유하게 바꾼 뒤 `MapRoot._entryPoints`에 추가한다. 닿으면 체력이 회복되고, 현재 체크포인트는 `CheckpointIndicator`가 활성 색으로 표시한다. 리스폰은 이 맵을 다시 로드하므로 맵 안의 몬스터·문·아이템은 초기 상태가 된다. |
-| `{능력}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/AbilityPickup.prefab`을 지면 바로 위에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 `_ability`(예: `@Data/Ability/Dash.asset`)를 설정한다. 한 번 얻으면 월드 상태에 기록돼 다시 나타나지 않는다. |
-| `{장비}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/EquipmentPickup.prefab`을 지면 바로 위에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 장비 정의(`EquipmentDefinition`)를 설정한다. 정의는 `EquipmentCatalog`에 들어 있어야 이어하기 때 수치가 반영된다. 닿으면 바로 장착되고 다시 나타나지 않는다. |
-| `ShortcutDoor_To_{대상 맵}` | 선택. 한쪽에서만 여는 지름길 문. `Assets/Prefabs/Map/FixedMap/ShortcutDoor.prefab`을 두 맵에 하나씩 두고 `MapDoor`의 대상 맵·입장 id와 `ShortcutDoorLock._shortcutId`(두 문이 같은 값, 배포 후 변경 금지)를 설정한다. 여는 쪽 문만 `_canOpenFromHere`를 켠다. 다른 통과 조건이 필요하면 `DoorLock` 구현 클래스를 추가해 `MapDoor._lock`에 연결한다. |
+| `Checkpoint_{이름}` | 선택. `Assets/Prefabs/Map/FixedMap/MapCheckpoint.prefab`을 입장 위치처럼 지면 바로 위(y = 지면 + 1)에 두고, `MapEntryPoint._id`를 맵 안에서 고유하게 바꾼 뒤 `MapRoot._entryPoints`에 추가한다. 닿으면 체력이 회복되고, 현재 체크포인트는 `CheckpointAnimatorIndicator`가 파란 물 애니메이션으로 표시한다(나머지는 빨간 물). 리스폰은 이 맵을 다시 로드하므로 맵 안의 몬스터·문·아이템은 초기 상태가 된다. |
+| `{능력}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/AbilityPickup.prefab`(보물상자)을 문처럼 지면 높이(바닥 칸 윗면)에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 `_ability`(예: `@Data/Ability/Dash.asset`)를 설정한다. `E`로 열면 획득되고, 열린 모습을 0.6초 보인 뒤 알림과 함께 사라진다. 한 번 얻으면 월드 상태에 기록돼 다시 나타나지 않는다. |
+| `{장비}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/EquipmentPickup.prefab`(보물상자)을 지면 높이에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 장비 정의(`EquipmentDefinition`)를 설정한다. 정의는 `EquipmentCatalog`에 들어 있어야 이어하기 때 수치가 반영된다. `E`로 열면 바로 장착되고 다시 나타나지 않는다. 상자 색은 배치의 `Visual` Animator Controller로 정한다(7절). |
+| `ShortcutDoor_To_{대상 맵}` | 선택. 한쪽에서만 여는 지름길 문. `Assets/Prefabs/Map/FixedMap/ShortcutDoor.prefab`을 두 맵에 하나씩 두고 `MapDoor`의 대상 맵·입장 id와 `ShortcutDoorLock._shortcutId`(두 문이 같은 값, 배포 후 변경 금지)를 설정한다. 여는 쪽 문만 `_canOpenFromHere`를 켠다. 잠긴 동안은 `ShortcutDoorSpriteIndicator`가 쇠창살 아치 Sprite로 바꿔 보여 준다. 다른 통과 조건이 필요하면 `DoorLock` 구현 클래스를 추가해 `MapDoor._lock`에 연결한다. |
 | `Monsters` | 선택. 몬스터 Prefab(`Assets/Prefabs/Agent/Monster/...`)을 하위에 둔다. Player 연결은 자동이며, 순찰은 배치 위치 기준이다. 비행 몬스터는 감지 반경(5)이 몬스터 위 1칸에서 재므로 지면 위 3칸 이하에 둔다. 체크포인트·입장 위치 근처는 비운다. |
 | `Traps` | 선택. 함정 Prefab(`Assets/Prefabs/Trap/...`, `FallingPlatform`)을 하위에 둔다. 가시는 1칸 단위라 여러 개를 묶음 오브젝트 아래 나란히 둔다. |
 | `Boss`·`BossEncounter` | 보스방에만 둔다. `Boss` 하위에 보스 Prefab을 바닥에 두고(전투 구역은 배치 위치 기준), `BossEncounter`에 `BossDefeatRecord`(`_id`, 보스 `Health`, 처치 후 체크포인트로 쓸 입장 위치)와 `BossEndingTrigger`(보스 `Health`)를 붙인다. 처치하면 기록 후 엔딩으로 Run이 끝나고, 이후에는 보스가 나타나지 않는다. |
@@ -68,7 +68,7 @@ Title 씬 `Managers`의 `AdventureRunManager`에서 `_startMapScene`에 Scene �
 
 ## 6. 숲 배경
 
-`Assets/@tempAssets/karsiori/TileMap/Backgrounds/`의 레이어(512×288px, PPU 32, Mesh Type `Full Rect`)를 쓴다. `Background` 아래 레이어마다 오브젝트 하나에 `MapParallaxLayer`(`_factor` y는 0)와 SpriteRenderer를 둔다.
+`Assets/@tempAssets/1_BackGrounds/karsiori/TileMap/Backgrounds/`의 레이어(512×288px, PPU 32, Mesh Type `Full Rect`)를 쓴다. `Background` 아래 레이어마다 오브젝트 하나에 `MapParallaxLayer`(`_factor` y는 0)와 SpriteRenderer를 둔다.
 
 | 오브젝트 | Sprite | 정렬 | `_factor` x |
 | --- | --- | --- | --- |
@@ -83,7 +83,26 @@ Title 씬 `Managers`의 `AdventureRunManager`에서 `_startMapScene`에 Scene �
 - SpriteRenderer는 Draw Mode `Tiled`, 크기 (`(_cameraBounds` 폭 + 20) ÷ 배율, 9)로 가로를 반복한다. `Sky`는 카메라를 따라가므로 폭 18이면 된다.
 - `WOODS - First`(검은 앞 나무 틀)는 화면을 가려 쓰지 않는다.
 
-## 6. 검증
+## 7. 오브젝트 표시
+
+Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, 루트의 Collider·스크립트는 표시와 상관없이 그대로 둔다. Sprite는 PPU 32·Point·무압축으로 가져와 정수 배율로만 키운다.
+
+| 대상 | Sprite | 배율 | 애니메이션 |
+| --- | --- | --- | --- |
+| `MapDoor` | `Castle_ArchOpen` | 1 | 없음 |
+| `ShortcutDoor` | 열림 `Castle_ArchOpen`, 잠김 `Castle_ArchBarred` | 1 | 없음 |
+| `MapCheckpoint` | Cave `objects_fountain_animated`. 빨간 물 `fountain_5~8`, 파란 물 `fountain_1~4` | 1 | `Checkpoint_Fountain`(`IsCurrent`로 두 상태 전환) |
+| `AbilityPickup` | Cave `objects_misc_animated`의 파랑 상자 | 2 | `Chest`(반짝임 반복 → `Open` 트리거로 열기) |
+| `EquipmentPickup` | 같은 시트의 빨강 상자(무기), 금색 상자(방어구) | 2 | `Chest_Red`·`Chest_Gold` Override Controller(배치에서 지정) |
+| `GuideNPC` | `2_Player/ArmoredWarrior`의 idle 시트 | 1(PPU 20) | `GuideNpc_Idle` |
+
+- Castle Sprite는 `Assets/Art/Map/FixedMap/Objects/Sprites/`에 잘라 둔 PNG이고 피벗이 아래 가운데라 바닥 높이에 그대로 둔다. 원본은 `@tempAssets/1_BackGrounds/Pixel2DCastleTileset/Sprites/Sliced/env_objects.png`이다.
+- 애니메이션은 `Assets/Art/Map/FixedMap/Objects/Animations/`의 클립과 Animator Controller다. Animator는 `Visual`에 붙이고 Sprite만 바꾼다. 상자 색은 기본 `Chest` Controller(파랑)의 클립만 바꾼 Override Controller로 만든다.
+- 상자의 루트는 지면 높이에 두고, 그림(`Visual`)과 Collider는 0.5칸 위에 있다.
+- 랜드마크는 `Landmark_{이름}` 아래 SpriteRenderer(정렬 `Landmark`)로 둔다. 큰 나무는 Cave `trees-trunk-dark_1` ×4, 바위는 `Castle_RockHeap` ×2, 사당 기둥은 `Castle_PillarRune` ×1, 문은 `Castle_StoneArch` ×2, 보스방 기둥은 `Castle_PillarIntact`·`Castle_PillarBroken` ×2다. 지역 색을 입힌 맵은 랜드마크에도 지형과 같은 색을 곱한다.
+- `@tempAssets/7_UI`의 팩은 교체 예정이라 맵 오브젝트에 쓰지 않는다.
+
+## 8. 검증
 
 1. 작업 중인 맵 Scene을 열고 Play한다. Title을 거쳐 이 맵에서 Run이 바로 시작된다. 특정 입장 위치·체크포인트에서 시작하려면 Hierarchy에서 그 `MapEntryPoint` 오브젝트를 선택한 뒤 Play한다. 선택이 없으면 `MapRoot._entryPoints`의 첫 항목에서 시작한다. 맵 Scene은 Build Settings에 등록돼 있어야 하고, 저장하지 않은 변경은 Play 전에 저장 여부를 묻는다. 이 기능은 `Tools > Fixed Map > Play From Open Map`으로 끌 수 있다. 처음부터 확인하려면 Title 씬을 열고 Play한다.
 2. Hierarchy에 Play 씬과 맵 Scene이 함께 로드되고 맵 Scene이 Active인지 확인한다.

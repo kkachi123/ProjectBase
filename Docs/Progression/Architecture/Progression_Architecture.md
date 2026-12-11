@@ -28,13 +28,13 @@ classDiagram
     OneTimePickup ..> MapRecordKey
     DoorLock <|-- ShortcutDoorLock
     ShortcutDoorLock --> WorldState : 개방 기록
-    ShortcutDoorIndicator --> WorldState : Changed 구독
+    ShortcutDoorSpriteIndicator --> WorldState : Changed 구독
     BossDefeatRecord --> WorldState : 처치 기록·체크포인트
     BossDefeatRecord ..> MapRecordKey
     DialogueSelector <|-- AbilityDialogueSelector
     AbilityDialogueSelector --> IAbilityQuery
     MapCheckpoint --> WorldState : 체크포인트
-    CheckpointIndicator --> WorldState : Changed 구독
+    CheckpointAnimatorIndicator --> WorldState : Changed 구독
     GameStartService --> SaveService
 ```
 
@@ -49,14 +49,14 @@ classDiagram
 | `IAbilityQuery`·`AllAbilitiesUnlocked` | `Progression/Ability` | 해금 조회 계약. Managers가 없는 Scene은 모든 능력을 허용한다. |
 | `AbilityGatedTransition` | `FSM/Agent/StateControl/TransitionRules` | 감싼 전이에 해금 조건을 더한다. 잠긴 동안에도 감싼 규칙을 평가해 입력 요청을 소비한다. |
 | `MapRecordKey` | `Progression/World` | 기록 키 생성. 맵 오브젝트는 `맵 Scene 이름/Id`, 두 맵이 함께 보는 지름길은 `Shortcut/Id`다. |
-| `OneTimePickup`·`AbilityPickup`·`EquipmentPickup` | `Progression/Pickup` | 기록 키 `맵 Scene 이름/_id`. 이미 얻었으면 시작할 때 꺼지고, 현재 Player가 닿으면 기록한 뒤 구현 클래스의 획득 처리(능력 해금·장비 장착)를 호출하고 구현 클래스의 알림 문구를 `ProgressNotifications`로 보낸다. |
+| `OneTimePickup`·`AbilityPickup`·`EquipmentPickup` | `Progression/Pickup` | 기록 키 `맵 Scene 이름/_id`. 이미 얻었으면 시작할 때 꺼진다. `IInteractable`이라 상호작용(E)하면 기록한 뒤 구현 클래스의 획득 처리(능력 해금·장비 장착)를 호출하고, 표시 Animator에 `Open` 트리거를 보낸다. `_revealDelay`(0.6초) 뒤 구현 클래스의 알림 문구를 `ProgressNotifications`로 보내고 꺼진다. |
 | `EquipmentDefinition`·`EquipmentCatalog` | `Progression/Equipment` | 장비 Id·슬롯·표시 이름·공격력·최대 체력 보너스 SO와 Id 조회 목록. Id가 저장 키다. |
 | `PlayerEquipmentApplier` | `Progression/Equipment` | Player Prefab. 시작과 `Changed` 때 장착 장비 수치를 `Health` 최대치와 Player `AgentMeleeHitHandler2D`의 피해 보정값에 반영한다. 이미 더한 최대 체력 보너스는 다시 더하지 않는다. |
 | `ProgressNotifications` | `Progression` | `Managers.Notifications`. 획득 알림 문구를 HUD 알림(`UINotificationController`)에 전달한다. |
-| `ShortcutDoorLock`·`ShortcutDoorIndicator` | `Map/FixedMap` | 지름길 문 잠금(`DoorLock` 구현)과 개방 여부 색 표시. 여는 쪽 문이 처음 통과할 때 `Shortcut/Id`를 기록한다. |
+| `ShortcutDoorLock`·`ShortcutDoorSpriteIndicator` | `Map/FixedMap` | 지름길 문 잠금(`DoorLock` 구현)과 개방 여부 Sprite 표시. 여는 쪽 문이 처음 통과할 때 `Shortcut/Id`를 기록한다. |
 | `BossDefeatRecord` | `Map/FixedMap` | 보스가 죽으면 `맵 Scene 이름/_id`를 기록하고 지정 입장 위치를 체크포인트로 등록한다. 이미 처치했으면 `Awake`에서 보스를 끈다. |
 | `DialogueSelector`·`AbilityDialogueSelector` | `Interaction/Dialogue` | `NPCDialogue`가 재생할 대사 선택 계약과 능력 해금 여부 구현. |
-| `MapCheckpoint`·`CheckpointIndicator` | `Map/FixedMap` | 닿으면 체력을 회복하고 체크포인트를 등록한다. 표시는 현재 체크포인트 여부에 따라 색을 바꾼다. |
+| `MapCheckpoint`·`CheckpointAnimatorIndicator` | `Map/FixedMap` | 닿으면 체력을 회복하고 체크포인트를 등록한다. 표시는 현재 체크포인트 여부를 Animator의 `IsCurrent`로 넘겨 애니메이션 상태를 바꾼다. |
 
 ## 흐름
 
@@ -74,7 +74,7 @@ classDiagram
 | --- | --- |
 | 새 능력 | `AbilityDefinition` 에셋을 만들고, 그 능력이 여는 전이를 `PlayerStateFactory`에서 `AbilityGatedTransition`으로 감싼다. 에셋은 `PlayerSetup`에 연결한다. 전이와 무관한 능력은 해당 Handler가 `IAbilityQuery`를 받아 조건으로 쓴다. 획득 지점은 `AbilityPickup`을 배치한다. |
 | 새 장비 | `EquipmentDefinition` 에셋을 만들어 `EquipmentCatalog`에 넣고 `EquipmentPickup`을 배치한다. 새 수치 종류가 필요하면 정의와 `PlayerEquipmentApplier`에 추가한다. |
-| 새 1회성 오브젝트 | `OneTimePickup`을 상속해 `OnPickedUp`과 알림 문구를 구현한다. 키는 `MapRecordKey`로 만든다. |
+| 새 1회성 오브젝트 | `OneTimePickup`을 상속해 `OnPickedUp`과 알림 문구를 구현한다. 키는 `MapRecordKey`로 만든다. 루트는 `Interact` 레이어 Trigger, 표시 Animator에는 `Open` 트리거로 가는 상태가 필요하다. |
 | 새 문 통과 조건 | `DoorLock`을 상속해 `TryPass`를 구현하고 `MapDoor._lock`에 연결한다. |
 | 새 NPC 대사 조건 | `DialogueSelector`를 상속해 `Select`를 구현하고 `NPCDialogue._selector`에 연결한다(예: 지름길 개방 여부). |
 | 다른 저장 위치 | `ISaveStorage` 구현을 추가하고 `Managers`에서 바꿔 넘긴다. |
