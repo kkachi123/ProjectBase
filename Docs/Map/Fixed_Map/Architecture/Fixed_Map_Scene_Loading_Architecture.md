@@ -38,7 +38,7 @@ Title (Managers: DontDestroyOnLoad — SceneFlowManager, MapSceneLoader, Adventu
 | `MapParallaxLayer` | 맵 Scene 배경 | 카메라 위치에 비례해 배경 레이어를 배치한다. |
 | `FixedMapPlayModeStarter` | Editor 스크립트 | 맵 Scene을 연 상태의 Play를 Title 시작 + 열린 맵 Run 시작으로 바꾼다. |
 | `MapCheckpoint` | 맵 Scene | Player가 닿으면 체력을 회복하고 같은 오브젝트의 `MapEntryPoint` id를 `WorldState.SetCheckpoint`로 기록한다. |
-| `CheckpointIndicator` | 맵 Scene | 월드 상태의 현재 체크포인트이면 활성 색, 아니면 원래 색으로 표시한다. |
+| `CheckpointAnimatorIndicator` | 맵 Scene | 월드 상태의 현재 체크포인트인지를 표시 Animator의 `IsCurrent`로 넘긴다(현재면 파란 물, 아니면 빨간 물). |
 | `MapDoor` | 맵 Scene | `IInteractable`. 상호작용 시 `_targetScene`·`_targetEntryId`로 `TravelTo`를 호출한다. `_lock`(`DoorLock`)이 있으면 `TryPass()`가 허용할 때만 이동한다. |
 | `DoorLock`·`ShortcutDoorLock` | 맵 Scene | 문 통과 조건 계약과 지름길 구현. 지름길은 여는 쪽에서 처음 통과할 때 개방을 기록하고, 잠긴 쪽은 개방 전 안내 대사를 재생한 뒤 막는다. |
 | `BossEndingTrigger` | 맵 Scene(보스방) | 보스가 죽고 사망 연출이 끝나 사라지면 지연 시간 뒤 `EndRun`을 호출한다. |

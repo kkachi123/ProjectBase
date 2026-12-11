@@ -2,17 +2,15 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    // 같은 오브젝트의 체크포인트가 월드 상태의 현재 체크포인트인지에 따라 표시 색을 바꾼다.
-    public class CheckpointIndicator : MonoBehaviour
+    // 같은 오브젝트의 체크포인트가 월드 상태의 현재 체크포인트인지를 표시 Animator의 IsCurrent 파라미터로 넘긴다.
+    public class CheckpointAnimatorIndicator : MonoBehaviour
     {
+        private static readonly int IsCurrentParam = Animator.StringToHash("IsCurrent");
+
         [SerializeField] private MapEntryPoint _entry;
-        [SerializeField] private SpriteRenderer _visual;
-        [SerializeField] private Color _activeColor = new Color(0.3f, 0.9f, 1f);
+        [SerializeField] private Animator _animator;
 
-        private Color _inactiveColor;
         private WorldState _world;
-
-        private void Awake() => _inactiveColor = _visual.color;
 
         private void OnEnable()
         {
@@ -35,13 +33,13 @@ namespace ProjectRE
         private void Refresh()
         {
             bool isCurrent = _world.CheckpointScene == gameObject.scene.name && _world.CheckpointEntryId == _entry.Id;
-            _visual.color = isCurrent ? _activeColor : _inactiveColor;
+            _animator.SetBool(IsCurrentParam, isCurrent);
         }
 
         private void Reset()
         {
             _entry = GetComponent<MapEntryPoint>();
-            _visual = GetComponentInChildren<SpriteRenderer>();
+            _animator = GetComponentInChildren<Animator>();
         }
     }
 }

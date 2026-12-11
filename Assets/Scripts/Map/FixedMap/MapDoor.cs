@@ -27,7 +27,7 @@ namespace ProjectRE
         private void Reset()
         {
             GetComponent<Collider2D>().isTrigger = true;
-            gameObject.layer = LayerMask.NameToLayer("Interact");
+            gameObject.layer = LayerMask.NameToLayer(LayerNames.Interact);
         }
     }
 }

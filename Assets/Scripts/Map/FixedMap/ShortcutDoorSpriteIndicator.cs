@@ -2,17 +2,17 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    // 지름길 문의 개방 여부에 따라 표시 색을 바꾼다. 열린 색은 표시 오브젝트의 원래 색이다.
-    public class ShortcutDoorIndicator : MonoBehaviour
+    // 지름길 문의 개방 여부에 따라 표시 Sprite를 바꾼다. 열린 Sprite는 표시 오브젝트의 원래 Sprite다.
+    public class ShortcutDoorSpriteIndicator : MonoBehaviour
     {
         [SerializeField] private ShortcutDoorLock _lock;
         [SerializeField] private SpriteRenderer _visual;
-        [SerializeField] private Color _closedColor = new Color(0.35f, 0.38f, 0.45f);
+        [SerializeField] private Sprite _closedSprite;
 
-        private Color _openColor;
+        private Sprite _openSprite;
         private WorldState _world;
 
-        private void Awake() => _openColor = _visual.color;
+        private void Awake() => _openSprite = _visual.sprite;
 
         private void OnEnable()
         {
@@ -32,7 +32,7 @@ namespace ProjectRE
             _world = null;
         }
 
-        private void Refresh() => _visual.color = _lock.IsOpen(_world) ? _openColor : _closedColor;
+        private void Refresh() => _visual.sprite = _lock.IsOpen(_world) ? _openSprite : _closedSprite;
 
         private void Reset()
         {

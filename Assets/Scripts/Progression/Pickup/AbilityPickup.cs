@@ -2,7 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    /// <summary>닿으면 지정한 능력을 해금하는 1회성 획득 지점.</summary>
+    /// <summary>열면 지정한 능력을 해금하는 1회성 획득 지점.</summary>
     public class AbilityPickup : OneTimePickup
     {
         [SerializeField] private AbilityDefinition _ability;
