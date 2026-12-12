@@ -15,7 +15,7 @@ Title·HUD·일시정지·장비·대화·엔딩 화면의 개발·검증 상태
 | 엔딩 | 완료 | `Play.unity` `UIRoot/EndingCanvas`(정렬 60). `EndRun` 뒤 `EndingScreen`이 입력을 막고 엔딩 배경음을 재생하며 Title로 버튼을 선택한다. |
 | 버튼 효과음 | 완료 | `UIButtonSound`가 선택 이동·결정에 `UI_Move`·`UI_Confirm`을 재생한다. 열 때 `UI_Pause`, `Esc`로 닫을 때와 장비 화면 뒤로 버튼은 `UI_Cancel`. Title 새 게임 확인 창 `Deny` 버튼의 `UI_Cancel`은 4주 차 4단계(UI 디자인 수정)에서 지정한다. |
 | 음량 조절 화면 | 미시작 | 다듬기 기간에 만든다. 값 적용은 `SoundManager.SetVolume`으로 할 수 있다. |
-| UI 디자인 수정 | 미시작 | 4주 차 4단계로 SPUM 툴 점검·사운드 마무리보다 먼저 진행한다. 바꿀 화면과 에셋은 시작 전에 사용자가 정한다. [교체와 마감 계획](../GameDesign/Work/Replacement_Polish_Week4_Plan.md) |
+| UI 디자인 수정 | 미시작 | 4주 차 4단계로 SPUM 툴 점검·사운드 마무리보다 먼저 진행한다. 기사 컨셉에 맞춘 화면 배치·외형과 보스 체력 바. [UI 디자인 수정 계획](Work/UI_Design_Revision_Plan.md) |
 | 방별 목표 UI | 보류 | 랜덤 맵(`RoomObjectiveController`) 전용 계획이다. 랜덤 맵이 프로젝트 범위에서 빠져 진행하지 않는다. [방별 진행 조건 계획](../Map/Chunk_Generation/Work/Room_Progression_Plan.md) |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다.
