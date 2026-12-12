@@ -1,0 +1,34 @@
+# 캐릭터 외형 진행 현황
+
+Player·몬스터·보스·NPC의 외형과 애니메이션, 장비 외형 반영의 개발·검증 상태를 정리한다. 외형은 캐릭터 제작 툴 SPUM으로 통일한다. 동작(FSM)은 [FSM 진행 현황](../FSM/FSM_Progress.md), 장비 데이터·저장은 [진행 시스템 진행 현황](../Progression/Progression_Progress.md)을 따른다.
+
+## 현재 상태
+
+> 2026-12-12 SPUM으로 캐릭터를 바꾸는 계획을 세웠다. [SPUM 캐릭터 교체 계획](Work/SPUM_Character_Replacement_Plan.md)
+
+| 대상 | 상태 | 현재 구성·다음 작업 |
+| --- | --- | --- |
+| 연결 방식 | 미시작 | SPUM 클립을 우리 Animator Controller로 재생하는 방식을 Player 하나로 시험한다(4주 차 5단계). |
+| Player | 미시작 | `Hero` 자식의 단일 Sprite 애니메이션(`Hero_Anim`, PPU 20)이다. 연결 방식 확정 뒤 4주 차 5단계에서 SPUM 캐릭터로 바꾼다. |
+| Title 기사 | 완료 | SPUM 캐릭터 `SPUM_20260927163048106`이 기본 대기 동작으로 서 있다. Prefab이 git이 무시하는 `@tempAssets` 안에 있다. Player 교체 때 같은 캐릭터로 바꾸고 자세를 정한다. |
+| Goblin·Skeleton | 미시작 | 단일 Sprite 애니메이션이다. 사람형 공용 Controller로 `MS_Orc`·`Undead` 캐릭터로 바꾼다. |
+| FlyingEye | 보류 | SPUM에 대신할 캐릭터가 없어 기존 Sprite로 둔다. 다른 교체를 마친 뒤 역할 교체·삭제 여부를 정한다. |
+| 보스 | 미시작 | DemonSlime(슬라임)이다. 왕좌를 지키는 사람형 보스로 바꾸며, 패턴은 그 단계 시작 전에 설계한다. |
+| 안내 NPC | 미시작 | Cave `ArmoredWarrior` Sprite 애니메이션이다. SPUM 캐릭터로 바꾼다. |
+| 장비 외형 | 미시작 | 장비는 수치와 아이콘만 있고 외형에는 반영되지 않는다. 장착하면 SPUM 부위 Sprite가 바뀌게 한다. |
+| 무기 종류 | 미시작 | 검·창·도끼마다 공격 동작·범위를 다르게 한다. 장비 범위는 외형 반영과 무기 종류까지다. |
+| 몬스터 변종 | 미시작 | 부위·색·수치만 다른 정예 몬스터를 추가한다. |
+
+상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분한다.
+
+## 제작 규칙
+
+- SPUM(`@tempAssets/6_Tools/SPUM`) 코드는 수정하지 않는다.
+- 게임에 쓰는 캐릭터 Prefab·클립·Controller는 git이 추적하는 `Assets/Art/Character/` 아래에 둔다. SPUM 원본 Sprite는 복사하지 않고 참조한다.
+- 새 동작 애니메이션은 SPUM의 idle 클립을 복사해 부위 Transform 키를 조정해 만든다.
+
+## 문서 운영
+
+- 작업 계획은 `Work/`에 두고 진행에 맞춰 단계를 체크한다.
+- 계획을 마치면 `Work/Result/`에 결과(목적, 변경 전후 구조, 효과, 검증)를 정리하고 계획 문서는 삭제한다.
+- 구현으로 생긴 구조는 `Architecture/`에 구조 문서로 추가하고, 이 문서의 현재 상태 표에서 연결한다.
