@@ -8,7 +8,7 @@ Player·몬스터·보스·NPC의 외형과 애니메이션, 장비 외형 반�
 
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
-| 연결 방식 | 미시작 | SPUM 클립을 우리 Animator Controller로 재생하는 방식을 Player 하나로 시험한다(4주 차 5단계). |
+| 연결 방식 | 완료 | 시험 Player(`Assets/Scenes/Tests/SPUM/`)로 SPUM 클립을 우리 Animator Controller에서 재생해 FSM 동작을 확인했다. 배율 1.6, 정렬은 기존 정렬 레이어의 Sorting Group으로 확정했다. |
 | Player | 미시작 | `Hero` 자식의 단일 Sprite 애니메이션(`Hero_Anim`, PPU 20)이다. 연결 방식 확정 뒤 4주 차 5단계에서 SPUM 캐릭터로 바꾼다. |
 | Title 기사 | 완료 | SPUM 캐릭터 `SPUM_20260927163048106`이 기본 대기 동작으로 서 있다. Prefab이 git이 무시하는 `@tempAssets` 안에 있다. Player 교체 때 같은 캐릭터로 바꾸고 자세를 정한다. |
 | Goblin·Skeleton | 미시작 | 단일 Sprite 애니메이션이다. 사람형 공용 Controller로 `MS_Orc`·`Undead` 캐릭터로 바꾼다. |

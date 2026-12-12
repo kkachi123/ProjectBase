@@ -5,23 +5,28 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>부모 Agent의 비치명 체력 감소를 감지해 Visual 색상만 잠깐 바꾼다.</summary>
-    [RequireComponent(typeof(SpriteRenderer))]
     public sealed class AgentDamageFlash : MonoBehaviour
     {
         private const float FlashDuration = 0.12f;
         private static readonly Color DamageTint = new(1f, 0.48f, 0.48f);
 
-        private SpriteRenderer _sprite;
+        [Tooltip("함께 깜빡일 Renderer입니다. 컴포넌트를 붙일 때 자식 SpriteRenderer로 채웁니다.")]
+        [SerializeField] private SpriteRenderer[] _renderers;
+
         private Health _health;
-        private Color _originalColor;
+        private Color[] _originalColors;
         private IDisposable _subscription;
         private float _flashUntil;
 
+        private void Reset() => _renderers = GetComponentsInChildren<SpriteRenderer>(true);
+
         private void Awake()
         {
-            _sprite = GetComponent<SpriteRenderer>();
             _health = GetComponentInParent<Health>();
-            _originalColor = _sprite.color;
+            // SPUM 캐릭터처럼 부위마다 색이 다를 수 있어 Renderer별 원래 색을 기억한다.
+            _originalColors = new Color[_renderers.Length];
+            for (int i = 0; i < _renderers.Length; i++)
+                _originalColors[i] = _renderers[i].color;
         }
 
         private void OnEnable()
@@ -30,7 +35,8 @@ namespace ProjectRE
                 .Where(health => health.Current < health.Previous && health.Current > 0f)
                 .Subscribe(_ =>
                 {
-                    _sprite.color = _originalColor * DamageTint;
+                    for (int i = 0; i < _renderers.Length; i++)
+                        _renderers[i].color = _originalColors[i] * DamageTint;
                     _flashUntil = Time.time + FlashDuration;
                 });
         }
@@ -51,7 +57,8 @@ namespace ProjectRE
 
         private void ResetColor()
         {
-            _sprite.color = _originalColor;
+            for (int i = 0; i < _renderers.Length; i++)
+                _renderers[i].color = _originalColors[i];
             _flashUntil = 0f;
         }
     }

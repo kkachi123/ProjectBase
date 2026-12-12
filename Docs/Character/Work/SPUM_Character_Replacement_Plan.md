@@ -27,7 +27,7 @@ Player·몬스터·보스·NPC의 외형을 SPUM 캐릭터로 통일하고, 장�
 - **클립 Event:** 판정 Event는 `Assets/Art/Character/Animations/`의 역할 폴더로 복사한 클립에 붙이고, `AgentAnimationEventProxy`는 `UnitRoot`에 둔다.
 - **캐릭터 종류:** Player·몬스터·NPC는 일반 캐릭터(`Unit`)로 만든다. 말탄 캐릭터는 클립과 Controller를 따로 만들어야 하므로, 쓰게 되면 그 대상의 단계에서 별도 Controller를 추가한다.
 - **공용 Controller:** 사람형 지상 몬스터는 Controller 하나를 함께 쓰고, 종류마다 다른 클립(공격 등)은 `AnimatorOverrideController`로 바꾼다.
-- **Prefab 구성:** Agent Prefab의 표시 자식(Player는 `Hero`)을 SPUM 캐릭터 Prefab으로 바꾼다. 기본 왼쪽 방향은 표시 자식의 scale x를 뒤집어 오른쪽 기준으로 맞추고, 방향 전환은 기존 루트 scale을 그대로 쓴다. 정렬은 표시 자식의 Sorting Group(기존 정렬 레이어)으로 하고, 크기는 표시 자식 배율로 맞춘다. Collider·이동·공격 수치는 바꾸지 않는다.
+- **Prefab 구성:** Agent Prefab의 표시 자식(Player는 `Hero`)을 SPUM 캐릭터 Prefab으로 바꾼다. 기본 왼쪽 방향은 표시 자식의 scale x를 뒤집어 오른쪽 기준으로 맞추고, 방향 전환은 기존 루트 scale을 그대로 쓴다. 정렬은 표시 자식의 Sorting Group(기존 정렬 레이어, Player는 `Player`·0)으로 하고, 크기는 표시 자식 배율 1.6(Player는 scale (-1.6, 1.6))으로 맞춘다. 발은 Collider 바닥, 몸 가운데는 Collider 가운데에 맞춘다. Collider·이동·공격 수치는 바꾸지 않는다.
 - **폴더:** 커스텀 애니메이션은 SPUM `Resources/CustomAnimation/`에서 만들고 고친다(작업 원본). 게임에 쓸 때는 `Assets/Art/Character/Animations/`의 역할 폴더(`Player/`·`Monster/`·`Boss/`·`NPC/`)로 복사하고, Loop Time·판정 Event 같은 게임용 설정은 복사본에만 한다. 캐릭터 Prefab은 `Assets/Art/Character/Units/`, Controller는 `Assets/Art/Character/Controllers/`(역할 폴더 동일)에 둔다. SPUM Scene `SPUM_Manager`의 `unitPath`를 `Assets/Art/Character/Units/`로 바꾼다. Addons 캐릭터는 이 폴더로 복사해 쓰고, Sprite는 SPUM 원본을 참조한다.
 - **점프·낙하 애니메이션:** SPUM Player는 공중 동작을 반복 없는 JUMP 클립 하나로 표현한다. FSM의 `JumpState`·`FallState`와 `IsJump`·`IsFall`은 그대로 둔다.
   - Animator에서 점프 → 낙하 전이를 두지 않는다. 정점에서 FSM이 `FallState`로 바뀌어도 JUMP를 이어서 재생하고, 착지(`IsGrounded`)·공격·Dash·피격으로만 빠져나간다.
@@ -45,7 +45,7 @@ Player·몬스터·보스·NPC의 외형을 SPUM 캐릭터로 통일하고, 장�
 
 | 대상 | 종류 | 내용 |
 | --- | --- | --- |
-| 피격 깜빡임 | 신규 또는 수정 | 자식 SpriteRenderer 전체에 피격 깜빡임을 적용하는 구현. 구성은 1단계 시작 전에 설명한다 |
+| `AgentDamageFlash` | 수정 | Inspector의 SpriteRenderer 배열(붙일 때 `Reset`에서 자식으로 채움)의 각 원래 색을 기억해 함께 깜빡인다. 기존 Prefab 5개(Player·Goblin·Skeleton·FlyingEye·DemonSlime)의 배열을 연결한다 |
 | `EquipmentDefinition` | 수정 | SPUM 부위 Sprite 목록 추가 |
 | 장비 외형 컴포넌트 | 신규 | 장착 장비의 부위 Sprite를 SPUM 부위 Renderer에 적용 |
 | `Assets/Art/Character/` | 신규 | 캐릭터 Prefab, 복사·커스텀 클립, 역할별 Controller와 Override |
@@ -59,12 +59,16 @@ Player·몬스터·보스·NPC의 외형을 SPUM 캐릭터로 통일하고, 장�
 
 각 단계는 시작 전에 만들거나 고칠 클래스·에셋·테스트 방법을 설명하고 승인받는다.
 
-- [ ] 1. 연결 방식 시험(4주 차 5단계): SPUM 캐릭터 Player 하나를 시험 Scene에서 기존 FSM으로 움직인다. 결과: 이동·점프·낙하·Dash·3단 콤보·피격·사망과 좌우 반전, 공격 판정 Event, 피격 깜빡임, 무기 부위 교체가 동작하고, 사용자가 채택과 기준값(배율·정렬·폴더)을 확정한다.
-  - `unitPath`를 바꾸고, Title 기사를 SPUM 화면에서 불러와 시험용 이름으로 `Art/Character/Units/`에 저장한다.
+- [x] 1. 연결 방식 시험(4주 차 5단계): SPUM 캐릭터 Player 하나를 시험 Scene에서 기존 FSM으로 움직인다. 결과: 이동·점프·낙하·Dash·3단 콤보·피격·사망과 좌우 반전, 공격 판정 Event, 피격 깜빡임, 무기 부위 교체가 동작하고, 사용자가 채택과 기준값(배율·정렬·폴더)을 확정한다.
+  - `unitPath`를 바꾸고, Title 기사 Prefab을 복사해 시험 캐릭터 `Art/Character/Units/Knight.prefab`을 만든다(Title은 2단계까지 원본을 쓴다).
   - 시험용 Controller는 `Hero_Anim`의 파라미터와 지상·공격·Dash·피격·사망 전이를 그대로 두고, 공중 동작만 점프·낙하 애니메이션 결정대로 바꾼다. 클립은 SPUM `CustomAnimation/`의 `JUMP`·`DASH`·`ATTACK1`·`ATTACK2`·`ATTACK3`(콤보 1~3타)을 `Animations/Player/`로 복사해 쓰고, 복사한 `JUMP`의 Loop Time은 끈다.
   - 콤보 2·3타(`ATTACK2`·`ATTACK3`)는 AI가 idle 복사 방식으로 부위 Transform 키를 넣고 프레임 캡처로 확인하며 만들었다. 2026-12-12 사용자가 동작을 임시 확정했고, Player에 적용한 뒤 실제 속도로 보고 다듬는다. 2단계 커스텀 애니메이션에도 같은 방식을 쓸 수 있다.
-  - 판정 Event는 `Animations/Player/`의 복사본에 붙인다.
-  - 시험 Player는 기존 Player Prefab의 Variant로 만들고 `Hero`만 바꾼다. 기존 Player Prefab과 게임 Scene은 바꾸지 않는다.
+  - 판정 Event는 `Animations/Player/`의 복사본에 붙인다. `ATTACK1`~`3`에 `OnAnimationOnFrame(1~3)`을 한 번씩 둔다. 기존 3타는 판정 4회(합계 피해 4)지만 시험은 1회(피해 1)로 하고, 3타 피해는 2단계에서 정한다.
+  - 콤보 끝 동작은 idle 자세 클립(`ATTACK1_End`~`3_End`)을 기존 끝 동작과 같은 길이(0.33·0.33·0.5초)로 만들고 끝에 `OnAnimationEnd`를 둬 콤보 입력 시간을 유지한다.
+  - 대기·이동은 Legacy `0_idle`·`0_move`, 피격·사망은 Legacy `0_Damaged`·`0_Die`를 쓴다. 피격·사망은 마지막 프레임을 유지해 기존과 같은 0.5초·1.92초에 `OnAnimationEnd`를 둔다.
+  - 시험 Player는 기존 Player Prefab의 Variant(`Assets/Scenes/Tests/SPUM/`)로 만들고, `Hero`를 끄고 `Knight`를 넣어 루트 컴포넌트의 Animator·Event 참조를 `UnitRoot`로 바꾼다. 기존 Player Prefab과 게임 Scene은 바꾸지 않는다(`AgentDamageFlash` 배열 연결 제외).
+  - 시험 Scene은 Managers가 없어 사망 종료 뒤 `PlayerController.OnDeathFinished`의 Managers 참조 오류가 난다(기존 `InGame` 직접 실행과 같은 원인). 사망은 종료 Event 발생까지 확인한다.
+  - 2026-12-12 시험: 이동·점프·발판 낙하·Dash·콤보 1→3타·공중 공격·피격·사망과 좌우 반전이 동작했고, 판정 Event는 타격마다 1회, 피격 시 부위 전체가 0.12초 깜빡였다. 무기 Sprite 교체는 `R_Weapon` 교체로 보였다. 배율 1.6은 기존 Hero(약 1.8 높이)보다 작은 약 1.2 높이이고, 사망 자세는 몸이 바닥선에 조금 걸친다. 같은 날 사용자가 방식 채택과 배율 1.6·정렬·폴더 기준을 확정했다.
 - [ ] 2. Player 교체(4주 차 5단계): 1단계에서 쓴 클립을 다듬고 남은 커스텀 애니메이션(콤보 끝 동작 등)을 만들고 Player Prefab의 `Hero`를 SPUM 캐릭터로 바꾼다. Title 기사도 같은 캐릭터로 바꾸고 자세를 정한다. 결과: 게임 Player가 SPUM 캐릭터이고 조작감·공격 판정·충돌이 교체 전과 같다.
 - [ ] 3. 지상 몬스터 교체: 사람형 공용 Controller와 종류별 Override로 Goblin을 `MS_Orc`, Skeleton을 `Undead` 캐릭터로 바꾼다. 결과: 두 몬스터의 순찰·추적·공격·피격·사망이 교체 전과 같은 판정으로 동작한다.
 - [ ] 4. 사람형 보스 교체: 패턴·클립·이름을 설계해 승인받은 뒤 DemonSlime을 사람형 보스로 바꾼다. 결과: 새 보스의 교전 시작·패턴·체력 바·처치 기록·엔딩이 기존 흐름대로 이어진다.
