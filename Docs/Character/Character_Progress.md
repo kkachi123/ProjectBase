@@ -24,8 +24,8 @@ Player·몬스터·보스·NPC의 외형과 애니메이션, 장비 외형 반�
 ## 제작 규칙
 
 - SPUM(`@tempAssets/6_Tools/SPUM`) 코드는 수정하지 않는다.
-- 게임에 쓰는 캐릭터 Prefab·클립·Controller는 git이 추적하는 `Assets/Art/Character/` 아래에 둔다. SPUM 원본 Sprite는 복사하지 않고 참조한다.
-- 새 동작 애니메이션은 SPUM의 idle 클립을 복사해 부위 Transform 키를 조정해 만든다.
+- 새 동작 애니메이션은 SPUM의 idle 클립을 복사해 부위 Transform 키를 조정해 만들고, SPUM `Resources/CustomAnimation/`에 둔다(작업 원본).
+- 게임에 쓰는 클립은 git이 추적하는 `Assets/Art/Character/Animations/`의 역할 폴더(`Player/`·`Monster/`·`Boss/`·`NPC/`)로 복사하고, 게임용 설정(Loop Time·판정 Event)은 복사본에만 한다. 캐릭터 Prefab·Controller도 `Assets/Art/Character/` 아래에 둔다. SPUM 원본 Sprite는 복사하지 않고 참조한다.
 
 ## 문서 운영
 
