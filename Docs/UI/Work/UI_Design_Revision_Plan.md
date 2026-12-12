@@ -28,7 +28,7 @@
 | 조작 키 안내 | `Sprites/controller icons/keyboard_mouse/`의 `Esc`·`Enter_1`(가로형)·`arrow_top`·`arrow_bottom` |
 | 획득 알림·대화 띠 | 알림 `message_slot_1.png`, 대화 `message_slot_2.png`(위아래 금선). 둘 다 색을 어둡게 곱한다. |
 | 체력·스태미나 바 | 채움 `red.png`·`green.png`, 금테 `rank_bar_bg.png`(9-slice) |
-| 보스 체력 바 | `exp_bar_bg.png`·`exp_bar_top.png` 또는 `red.png` |
+| 보스 체력 바 | HUD 체력 바와 같은 `red.png` 채움과 `rank_bar_bg.png` 금테 |
 | 로딩 진행 바 | 바탕 `progress_bar_bg.png`, 채움 `progress_bar_top.png`(가는 금색) |
 
 후보가 둘 이상인 항목은 해당 단계에서 화면에 놓아 보고 고른다.
@@ -39,7 +39,7 @@
 | --- | --- |
 | Title | 오른쪽(가로 55~90%)에 어두운 숲 배경과 모닥불 옆 기사 장면을 두고 불빛 깜빡임·불씨를 반복한다. 왼쪽 절반을 어둡게 하고 위쪽 1/3에 제목 `Find The Throne`(임시)과 아래 선, 그 아래 메뉴(이어하기·새 게임·종료), 왼쪽 아래 버전을 둔다. 새 게임 확인 창은 중앙의 금테 판이다. |
 | HUD | 왼쪽 위에 체력 바(숫자 없음), 그 아래 더 짧고 얇은 스태미나 바를 둔다. 획득 알림은 왼쪽 아래 어두운 띠에 한 번에 하나씩 차례로 나오고, 저장 표시는 오른쪽 아래에 작게 둔다. |
-| 보스전 | 하단 중앙에 화면 폭 60%의 보스 체력 바, 그 위 왼쪽 정렬로 보스 이름을 둔다. 교전이 시작되면 나타나고 보스가 죽으면 사라진다. |
+| 보스전 | 하단 중앙(획득 알림 위)에 화면 폭 60%의 보스 체력 바, 그 위 왼쪽 정렬로 보스 이름을 둔다. 교전이 시작되면 나타나고 보스가 죽으면 사라진다. |
 | 일시정지 | 게임 화면을 어둡게 덮고 제목과 메뉴(계속·장비·Title로), 하단 중앙에 조작 키 안내를 둔다. |
 | 장비 | 왼쪽에 무기·방어구 칸(픽셀 아이콘), 오른쪽에 선택 항목 설명과 능력치(공격력 보너스·최대 체력), 하단에 조작 키 안내를 둔다. |
 | 대화 | 하단 중앙 띠에 대사, 띠 위 왼쪽에 화자 이름, 띠 오른쪽 아래에 진행 표시를 둔다. |
@@ -56,11 +56,11 @@
 - 로딩 화면: Title Scene `Managers`의 `OverlayCanvas/Loading`(`LoadingUI`). 흰 배경과 기본 Slider(손잡이 포함)를 검은 배경과 진행 바로 바꾼다. Slider는 그대로 쓰되 손잡이를 지우고 조작을 끈다. `LoadingUI`의 진행률 연결과 `SceneFlowManager`의 표시 흐름은 바꾸지 않는다.
 - 체력 숫자 삭제: `HUDCanvas`의 `HpText` 오브젝트, `HealthView._hpText`, `HealthViewModel.HpText`를 지운다. `HealthView`는 체력 비율로 바를 채우는 일만 한다.
 - 보스 체력 바(새 기능)
-  - 바 표시는 `HealthView`·`HealthViewModel`을 재사용한다.
-  - 보스 체력 표시 클래스: 등록된 보스의 `Health`를 바에 연결하고, 교전 시작에 보이고 사망에 숨긴다.
-  - 보스는 맵 Scene, UI는 Play Scene에 있어 Inspector로 이을 수 없다. 보스가 교전 시작 때 UI에 자신의 `Health`와 이름을 등록한다.
-  - 교전 시작 판정(첫 State 전환)은 지금 `BossEngageSoundEmitter` 안에 있다. 이 판정을 보스 쪽 한 곳의 교전 시작 이벤트로 옮기고, 효과음과 체력 바 등록이 같이 구독한다.
-  - 보스 이름은 보스 Prefab에서 Inspector로 지정한다.
+  - `BossEngagement`(신규, `FSM/Boss/Controller/`): 첫 State(대기)를 처음 벗어나는 전환을 교전 시작으로 판정해 `Engaged`를 한 번 알린다. `BossEngageSoundEmitter`에 있던 판정을 옮겼고, 효과음은 이 이벤트를 구독해 재생한다.
+  - `BossProfile`(신규 SO, `FSM/Boss/SOData/`): 보스 한 종의 표시 정보(지금은 이름)를 담는다. 보스를 추가하면 에셋을 새로 만들어 Prefab에 연결한다. 표 형식 관리가 필요해지면 Editor에서 표를 읽어 이 에셋을 채우는 가져오기 도구를 붙이고, 실행 코드는 계속 SO를 참조한다.
+  - `BossHealthBarSource`(신규, 보스 Prefab): `BossProfile`을 참조하고 표시 시점을 맡는다. `Engaged`에 `Managers.Instance.UI.InGameUI.BossHealthBar`로 이름과 `Health`를 넘기고, 사망 1초(실제 시간) 뒤와 보스 비활성화(리스폰·맵 이동) 때 숨긴다. 보스는 맵 Scene, UI는 Play Scene에 있어 Inspector로 이을 수 없어서 이 경로를 쓴다.
+  - `BossHealthBar`(신규, `UIManager/InGameUI/HUD/`): 이름 글자와 `HealthView`(`HealthViewModel` 재사용)를 켜고 끈다. `InGameUI`가 참조를 갖는다.
+  - `Managers`가 없는 `InGame` Scene에서는 효과음·체력 바 등록 모두 동작하지 않는다.
 - 문서: [UI 진행 현황](../UI_Progress.md)의 화면 상태와 화면 추가 규칙(`MenuButton` 사용, Artsystack 외형).
 
 ## 핵심 단계
@@ -96,7 +96,10 @@
   - `Loading` 배경은 불투명 검정이다. 오른쪽 아래(58, 32px 안쪽) `Progress`(360×60)에 "불러오는 중"(30), 진행률 `loadingText`(24, 흐린 색), 6px 진행 바 `loadingBar`를 둔다.
   - Slider는 손잡이 영역을 지우고 조작·색 변화·키 탐색을 껐다. 채움 영역 여백은 0이다. `LoadingUI` 연결과 코드, 즉시 표시하는 흐름은 그대로다.
   - 검증: 참조 누락·Missing Script 0건을 확인했다. Title Play에서 로딩을 직접 켜 0%·42%·100%의 채움과 글자를 확인했다. 이어하기 때 로딩이 켜졌다가 런 시작 뒤 꺼지고 암전이 풀렸으며, 일시정지 Title로 복귀 뒤에도 암전이 풀리고 이어하기가 선택됐다. 모두 첫 실행에서 통과했고, Console에는 Account API 경고만 있었으며 저장 파일은 바뀌지 않았다.
-- [ ] 6. 보스 체력 바: 교전 시작 이벤트를 분리하고, 체력 바 UI와 등록 연결을 만든다.
+- [x] 6. 보스 체력 바: 교전 시작 이벤트를 분리하고, 체력 바 UI와 등록 연결을 만든다.
+  - `DemonSlime.prefab`에 `BossEngagement`·`BossHealthBarSource`를 추가하고, 이름 "데몬 슬라임"을 담은 `DemonSlimeProfile`(`Prefabs/Agent/Boss/DemonSlime/ScriptableObjects/`)을 연결했다.
+  - `Play.unity` `HUDCanvas/HUD/BossHealthBar`: 가로 앵커 20~80%, 아래에서 130px(획득 알림 위). 이름(32, 금색)과 24px 바(어두운 바탕, `red` 채움, `rank_bar_bg` 금테)다. 평소 꺼져 있고 `HUD` 아래라 대화 중에도 숨겨진다.
+  - 검증: 컴파일 오류 0건, Prefab·Scene 참조를 확인했다. 지금 저장 파일은 보스 처치 기록이 있어 Play 중에만 보스를 다시 켜서 시험했다. 교전 전에는 바가 없었고, Player를 전투 구역에 넣자 "데몬 슬라임"과 가득 찬 바가 나타나며 `Boss_Engage`가 한 번 재생됐다. 획득 알림과 겹치지 않았다. 피해 9(30 중)에 바가 70%로 줄었고, 처치하자 0까지 줄어 약 1초 뒤 사라진 다음 보스 파괴와 엔딩이 이어졌다. Play를 다시 시작해 교전 중 Player가 죽자 리스폰 뒤 바가 사라졌다. 모두 첫 실행에서 통과했고, Console에는 Account API 경고만 있었으며 저장 파일은 바뀌지 않았다. 이름을 `BossProfile`로 옮긴 뒤 다시 교전을 시작해 같은 이름이 나오는 것도 확인했다.
 - [ ] 7. 전체 확인과 문서 갱신: 아래 검증 기준을 Play로 확인하고 UI 진행 현황을 갱신한다.
 
 ## 검증 기준
