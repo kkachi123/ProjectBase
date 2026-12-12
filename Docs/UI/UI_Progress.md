@@ -2,9 +2,11 @@
 
 Title·HUD·일시정지·장비·대화·엔딩 화면의 개발·검증 상태를 정리한다. 화면 구성 기준은 [게임 기획서](../GameDesign/Game_Design_Document.md), 주차 일정은 [1개월 제작 마일스톤](../GameDesign/Production_Milestones.md)을 따른다.
 
-> 2026-12-10 3주 차 UI를 uGUI 기본 패널·버튼과 `NotoSansKR-Regular SDF`로 다시 만들고 키보드 조작을 연결했다. [결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md)
-
 ## 현재 상태
+
+> 2026-12-10 3주 차 UI를 uGUI 기본 패널·버튼과 `NotoSansKR-Regular SDF`로 다시 만들고 키보드 조작을 연결했다. [결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md)
+>
+> 2026-12-12 4주 차 UI 디자인 수정으로 모든 화면을 기사 컨셉 외형으로 바꾸고 보스 체력 바를 추가했다. [결과](Work/Result/UI_Design_Revision_Result.md) · [구조](Architecture/UI_Architecture.md)
 
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
@@ -16,7 +18,7 @@ Title·HUD·일시정지·장비·대화·엔딩 화면의 개발·검증 상태
 | 엔딩 | 완료 | `Play.unity` `UIRoot/EndingCanvas`(정렬 60, 불투명 검정 바탕). `EndRun` 뒤 `EndingScreen`이 입력을 막고 엔딩 배경음을 재생하며 Title로 버튼을 선택한다. |
 | 버튼 효과음 | 완료 | `UIButtonSound`가 선택 이동·결정에 `UI_Move`·`UI_Confirm`을 재생한다. 열 때 `UI_Pause`, `Esc`로 닫을 때와 장비 화면 뒤로 버튼은 `UI_Cancel`. Title 새 게임 확인 창 `Deny` 버튼도 `UI_Cancel`이다. |
 | 음량 조절 화면 | 미시작 | 다듬기 기간에 만든다. 값 적용은 `SoundManager.SetVolume`으로 할 수 있다. |
-| UI 디자인 수정 | 완료 | 4주 차 4단계. Title·HUD·일시정지·장비·대화·엔딩·로딩을 기사 컨셉의 배치·외형(Artsystack, `MenuButton`)으로 바꾸고 보스 체력 바를 추가했다. 1920×1080·1280×720에서 전체 흐름을 확인했다. [UI 디자인 수정 계획](Work/UI_Design_Revision_Plan.md) |
+| UI 디자인 수정 | 완료 | 4주 차 4단계. Title·HUD·일시정지·장비·대화·엔딩·로딩을 기사 컨셉의 배치·외형(Artsystack, `MenuButton`)으로 바꾸고 보스 체력 바를 추가했다. 1920×1080·1280×720에서 전체 흐름을 확인했다. [결과](Work/Result/UI_Design_Revision_Result.md) |
 | 방별 목표 UI | 보류 | 랜덤 맵(`RoomObjectiveController`) 전용 계획이다. 랜덤 맵이 프로젝트 범위에서 빠져 진행하지 않는다. [방별 진행 조건 계획](../Map/Chunk_Generation/Work/Room_Progression_Plan.md) |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다.
@@ -26,4 +28,10 @@ Title·HUD·일시정지·장비·대화·엔딩 화면의 개발·검증 상태
 - 화면은 `UIScreen`을 상속하고 열릴 때 첫 버튼을 `Select`로 선택해 방향키·Enter만으로 조작되게 한다.
 - 겹쳐 뜨는 확인창처럼 자동 탐색이 뒤 화면 버튼으로 빠져나갈 수 있으면 버튼 탐색을 명시 지정한다.
 - 게임 안 화면을 여는 입력은 Player 입력이 아니라 화면 관리 쪽이 직접 가진다. Player 입력은 일시정지 중 막히고 리스폰마다 새로 만들어진다.
-- 글꼴은 `NotoSansKR-Regular SDF`를 쓴다.
+- 버튼은 `MenuButton` Prefab, 판은 `pop_up`·`placeholder`를 쓰고, Sprite는 `Assets/Art/UI/`로 복사한 것만 참조한다. 글꼴은 `NotoSansKR-Regular SDF`다. 세부 규칙은 [UI 화면 구조](Architecture/UI_Architecture.md#외형-규칙)에 있다.
+
+## 문서 운영
+
+- 작업 계획은 `Work/`에 두고 진행에 맞춰 단계를 체크한다.
+- 계획을 마치면 `Work/Result/`에 결과(목적, 변경 전후 구조, 효과, 검증)를 정리하고 계획 문서는 삭제한다.
+- 구현으로 생긴 구조는 `Architecture/`에 구조 문서로 추가하고, 이 문서의 현재 상태 표에서 연결한다.
