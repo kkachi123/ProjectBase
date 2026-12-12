@@ -7,14 +7,16 @@ namespace ProjectRE
         public IAgentCombatInput CombatInput { get; }
         public IComboAnimation Animator { get; }
         public AgentMeleeHitHandler2D HitHandler { get; }
+        public GroundDetector GroundDetector { get; }
 
         public PlayerAttackContext(GroundedMotor2D motor, IAgentCombatInput combatInput, IComboAnimation animator,
-            AgentMeleeHitHandler2D hitHandler)
+            AgentMeleeHitHandler2D hitHandler, GroundDetector groundDetector)
         {
             Motor = motor;
             CombatInput = combatInput;
             Animator = animator;
             HitHandler = hitHandler;
+            GroundDetector = groundDetector;
         }
     }
 }

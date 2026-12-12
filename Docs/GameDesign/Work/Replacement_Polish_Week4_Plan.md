@@ -82,7 +82,7 @@
   - 상호작용 레이어 이름은 `LayerNames.Interact` 상수로 모아 `OneTimePickup`·`MapDoor`의 `Reset`이 함께 쓴다.
   - 2026-12-11 사용자가 화면을 보고 3단계를 확정했다. 문·랜드마크 교체는 맵 다듬기 기간으로 넘긴다.
 - [x] 4. UI 디자인 수정: Title·HUD·일시정지·장비·대화·엔딩·로딩 화면의 배치와 외형을 바꾸고 보스 체력 바를 추가한다. 결과: 모든 화면이 기사 컨셉 외형으로 바뀌고 1920×1080·1280×720에서 겹치지 않는다. [UI 디자인 수정 결과](../../UI/Work/Result/UI_Design_Revision_Result.md)
-- [ ] 5. SPUM Player 교체: [SPUM 캐릭터 교체 계획](../../Character/Work/SPUM_Character_Replacement_Plan.md) 1·2단계를 진행한다. 결과: 게임 Player와 Title 기사가 SPUM 캐릭터이고, 이동·점프·Dash·콤보·피격·사망의 조작감·판정이 교체 전과 같다.
+- [x] 5. SPUM Player 교체: [SPUM 캐릭터 교체 계획](../../Character/Work/SPUM_Character_Replacement_Plan.md) 1·2단계를 진행한다. 결과: 게임 Player와 Title 기사가 SPUM 캐릭터이고, 이동·점프·Dash·콤보·피격·사망의 조작감·판정이 교체 전과 같다.
 - [ ] 6. 사운드 교체: 준비된 클립으로 Cue를 바꾸고 남은 재생 지점을 연결한다. 결과: 재생 지점마다 최종 클립이 나고, 모든 Cue를 바꿨으면 임시 클립 폴더가 삭제된다.
   - 기존 Cue 17개의 클립을 모두 바꾸고 `Assets/Audio/`(임시 클립 13개)를 삭제했다. 배경음은 Title `Ancient Ruins (Calm) Full`, 숲 `Exploring Ambient Loop`, 사당 `Cathedral Long Loop`, 보스 `Combat Loop`, 엔딩 Empire `Sad_Loss_Full`이다. 같은 종류 클립이 여러 개면 2~5개를 넣어 무작위로 재생한다.
   - 새 Cue 18개: 발걸음·착지, UI 취소, Goblin·Skeleton·FlyingEye 공격·피격·사망, 보스 공격·피격·사망·등장, SpikeHead 충돌, 떨어지는 발판 붕괴. Skeleton 피격·사망은 뼈 소리가 없어 물체가 부서지는 소리로 대신했다.
