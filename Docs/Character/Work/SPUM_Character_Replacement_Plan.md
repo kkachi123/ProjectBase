@@ -1,0 +1,89 @@
+# SPUM 캐릭터 교체 계획
+
+## 목표
+
+Player·몬스터·보스·NPC의 외형을 SPUM 캐릭터로 통일하고, 장착한 장비가 캐릭터 외형에 보이게 한다. 이후 캐릭터와 장비는 SPUM 에셋·클립·데이터를 추가하는 것만으로 늘릴 수 있게 한다.
+
+## 현재 구조
+
+- **Player:** 루트 아래 `Hero` 자식이 SpriteRenderer와 Animator(`Hero_Anim`, PPU 20)를 가진다. FSM은 `PlayerAnimationDataSO`의 파라미터(`IsHit`·`IsDeath`·`ComboTrigger`·`AttackType`·`MoveSpeed`·`IsGrounded`·`IsJump`·`IsFall`·`IsAttack`·`IsDash`)로 상태를 바꾼다. 클립은 대기, 걷기·방향 전환, 달리기, 점프 → 낙하 시작 → 낙하 반복(`Hero_jump`·`Hero_fall_start`·`Hero_fall_loop`), Dash, 3단 콤보와 끝 동작, 피격, 사망이다. 점프에서 낙하로 넘어가는 시점은 FSM이 수직 속도(0 이하)로 정한다.
+- **공격 판정:** 클립 Event(`OnAnimationOnFrame`·`OnAnimationEnd`)를 Animator와 같은 오브젝트의 `AgentAnimationEventProxy`가 받아 `AgentController`에 넘긴다.
+- **방향·피격:** 방향은 루트 scale x(±1)로 바꾼다. `AgentDamageFlash`는 SpriteRenderer 하나에만 동작한다.
+- **몬스터·보스:** Goblin·Skeleton(지상), FlyingEye(비행), DemonSlime(보스)이 각자 Sprite 애니메이션과 AnimationData SO를 쓴다.
+- **장비:** `EquipmentDefinition`은 Id·슬롯·수치·아이콘만 가지고, `PlayerEquipmentApplier`가 수치를 반영한다. 월드 상태는 장착 장비 Id만 저장한다.
+- **SPUM:** 캐릭터는 일반(`UnitType` `Unit`)과 말탄 캐릭터(`Horse`) 두 종류이고, 같은 종류끼리는 부위 계층이 같아 클립을 함께 쓸 수 있다. 일반은 `Root/BodySet/...`, 말탄 캐릭터는 `Pivot_Main/Pivot_Root/Pivot_Body/Acc/Root/BodySet/...` 경로라 두 종류의 클립은 서로 쓸 수 없고, 클립도 `0_Unit/1_Animation`과 `1_Horse/1_Animation`에 따로 있다. 사람형만 있고 PPU 32, 기본 왼쪽 방향이다. SPUM 자체 재생(`SPUM_Prefabs.PlayAnimation`)은 상태 칸 7개(`IDLE`~`OTHER`)와 이름 기반 트리거로 동작한다. `@tempAssets/**`는 git이 무시하므로 SPUM 폴더 안에 저장한 캐릭터는 git에 남지 않는다.
+- **SPUM Addons(`Resources/Addons/`):**
+
+| 묶음 | 내용 |
+| --- | --- |
+| 캐릭터 Prefab | `PaladinSet` 10(말탄 1), `Undead` 32, `MS_Orc` 36, `Elf` 20, `RetroHeroes` 30, `ChosunSet` 21(말탄 2), `ModernPackVer1` 200, `Legacy` 4(말탄 2) |
+| 일반 클립 | `Legacy` 기본 14개(대기·이동·근접·활·마법 공격과 스킬·피격·사망·기절·앉기), `ModernPackVer1`(달리기·점프 2종·인사·앉기·잠자기), `Ver300`(창·도끼·단검 공격), `ChosunSet`(총) |
+| 말탄 클립 | `Legacy/1_Horse` 12개(대기·걷기·달리기·근접·활·마법 공격·피격·사망·기절·기타 3) |
+| 커스텀 | `Resources/CustomAnimation/`: 사용자가 만든 `JUMP`·`DASH`(0.25초, 반복)·`ATTACK1`(0.25초)과 `CustomSPUMController`(Title 기사가 사용) |
+
+## 설계 결정
+
+- **재생 방식:** SPUM 캐릭터의 `UnitRoot` Animator에 우리 Animator Controller를 넣고 SPUM 클립을 상태 클립으로 쓴다. 파라미터 이름을 각 Agent의 AnimationData SO와 같게 두어 FSM 코드는 바꾸지 않는다. `SPUM_Prefabs`는 SPUM 편집 화면용 데이터로만 남기고 게임 중에는 `PlayAnimation`을 쓰지 않는다.
+- **클립 Event:** 판정 Event는 `Assets/Art/Character/Animations/`로 복사한 클립에 붙이고, `AgentAnimationEventProxy`는 `UnitRoot`에 둔다.
+- **캐릭터 종류:** Player·몬스터·NPC는 일반 캐릭터(`Unit`)로 만든다. 말탄 캐릭터는 클립과 Controller를 따로 만들어야 하므로, 쓰게 되면 그 대상의 단계에서 별도 Controller를 추가한다.
+- **공용 Controller:** 사람형 지상 몬스터는 Controller 하나를 함께 쓰고, 종류마다 다른 클립(공격 등)은 `AnimatorOverrideController`로 바꾼다.
+- **Prefab 구성:** Agent Prefab의 표시 자식(Player는 `Hero`)을 SPUM 캐릭터 Prefab으로 바꾼다. 기본 왼쪽 방향은 표시 자식의 scale x를 뒤집어 오른쪽 기준으로 맞추고, 방향 전환은 기존 루트 scale을 그대로 쓴다. 정렬은 표시 자식의 Sorting Group(기존 정렬 레이어)으로 하고, 크기는 표시 자식 배율로 맞춘다. Collider·이동·공격 수치는 바꾸지 않는다.
+- **폴더:** 캐릭터 Prefab `Assets/Art/Character/Units/`, 클립 `Assets/Art/Character/Animations/`, Controller `Assets/Art/Character/Controllers/`. SPUM Scene `SPUM_Manager`의 `unitPath`를 `Assets/Art/Character/Units/`로 바꾼다. Addons 캐릭터는 이 폴더로 복사해 쓰고, Sprite는 SPUM 원본을 참조한다.
+- **점프·낙하 애니메이션:** SPUM Player는 공중 동작을 반복 없는 JUMP 클립 하나로 표현한다. FSM의 `JumpState`·`FallState`와 `IsJump`·`IsFall`은 그대로 둔다.
+  - Animator에서 점프 → 낙하 전이를 두지 않는다. 정점에서 FSM이 `FallState`로 바뀌어도 JUMP를 이어서 재생하고, 착지(`IsGrounded`)·공격·Dash·피격으로만 빠져나간다.
+  - JUMP는 Loop Time을 끄고 마지막 프레임을 상승·낙하 모두에 어울리는 공중 자세로 만든다. 긴 낙하는 마지막 프레임으로 멈춘 채 떨어진다(정점까지 약 0.82초, 평지 체공 약 1.6초).
+  - 점프 없이 떨어지는 경우(발판에서 걸어 나감, 공중 공격·Dash 종료)는 낙하 상태가 같은 JUMP 클립을 뒷부분부터(전이 오프셋) 재생한다.
+  - JUMP에는 종료 Event를 붙이지 않는다.
+- **커스텀 애니메이션:** SPUM idle 클립을 복사해 부위 Transform 키를 동작에 맞게 조정한다. 공격 클립은 판정 프레임에 Event를 붙인다.
+- **장비 외형:** `EquipmentDefinition`에 SPUM 부위 Sprite를 추가하고, Player 표시 쪽 컴포넌트가 장착 변경 때 SPUM 부위 Renderer의 Sprite를 바꾼다. 수치 반영(`PlayerEquipmentApplier`)과 외형 반영은 클래스를 나눈다.
+- **장비 범위:** 장비는 외형 반영과 무기 종류별 공격까지 한다. 월드 상태의 저장 구조(장착 장비 Id)는 바꾸지 않는다.
+- **보스:** DemonSlime을 왕좌를 지키는 사람형 보스(1.5~2배 크기)로 바꾼다. 교전 시작·체력 바·처치 기록·엔딩 연결(`BossEngagement`·`BossHealthBarSource`·`BossDefeatRecord`·`BossEndingTrigger`)은 그대로 쓴다.
+- **일정:** 4주 차 5단계에서 1·2단계(연결 방식 시험, Player 교체)를 하고, 3단계부터는 빌드 뒤 다듬기 기간에 한다.
+- **발걸음:** 4주 차 6단계의 발걸음 Event는 2단계를 마친 뒤 SPUM 달리기 클립에 단다.
+
+## 변경 범위
+
+| 대상 | 종류 | 내용 |
+| --- | --- | --- |
+| 피격 깜빡임 | 신규 또는 수정 | 자식 SpriteRenderer 전체에 피격 깜빡임을 적용하는 구현. 구성은 1단계 시작 전에 설명한다 |
+| `EquipmentDefinition` | 수정 | SPUM 부위 Sprite 목록 추가 |
+| 장비 외형 컴포넌트 | 신규 | 장착 장비의 부위 Sprite를 SPUM 부위 Renderer에 적용 |
+| `Assets/Art/Character/` | 신규 | 캐릭터 Prefab, 복사·커스텀 클립, 역할별 Controller와 Override |
+| Agent Prefab | 수정 | Player·Goblin·Skeleton·NPC의 표시 자식 교체 |
+| 보스 | 신규·수정 | 사람형 보스 Prefab·`BossProfile`·패턴. 구성은 4단계 시작 전에 설계한다 |
+| `Title.unity` | 수정 | Title 기사를 `Art/Character/Units/`의 캐릭터로 교체, 자세 결정 반영 |
+| SPUM Scene | 수정 | `SPUM_Manager.unitPath` |
+| 시험 Scene | 신규 | `Assets/Scenes/Tests/SPUM_Player_Test.unity`(Build Settings에 넣지 않음) |
+
+## 핵심 단계
+
+각 단계는 시작 전에 만들거나 고칠 클래스·에셋·테스트 방법을 설명하고 승인받는다.
+
+- [ ] 1. 연결 방식 시험(4주 차 5단계): SPUM 캐릭터 Player 하나를 시험 Scene에서 기존 FSM으로 움직인다. 결과: 이동·점프·낙하·Dash·3단 콤보·피격·사망과 좌우 반전, 공격 판정 Event, 피격 깜빡임, 무기 부위 교체가 동작하고, 사용자가 채택과 기준값(배율·정렬·폴더)을 확정한다.
+  - `unitPath`를 바꾸고, Title 기사를 SPUM 화면에서 불러와 시험용 이름으로 `Art/Character/Units/`에 저장한다.
+  - 시험용 Controller는 `Hero_Anim`의 파라미터와 지상·공격·Dash·피격·사망 전이를 그대로 두고, 공중 동작만 점프·낙하 애니메이션 결정대로 바꾼다. 클립은 SPUM `CustomAnimation/`의 `JUMP`·`DASH`·`ATTACK1`(콤보 1타)을 쓰고, `JUMP`의 Loop Time은 끈다. 콤보 2·3타는 아래 `ATTACK2`·`ATTACK3`가 나올 때까지 `ATTACK1`을 임시로 쓴다.
+  - 콤보 2·3타(`ATTACK2`·`ATTACK3`)는 사용자와 함께 idle 복사 방식으로 만든다. AI가 부위 Transform 키를 편집하는 공동 작업이 되는지 이 작업으로 시험하고, 되면 2단계 커스텀 애니메이션에도 같은 방식을 쓴다.
+  - 쓰는 클립은 `Art/Character/Animations/`로 옮기고, 판정 Event는 옮긴 클립에 붙인다.
+  - 시험 Player는 기존 Player Prefab의 Variant로 만들고 `Hero`만 바꾼다. 기존 Player Prefab과 게임 Scene은 바꾸지 않는다.
+- [ ] 2. Player 교체(4주 차 5단계): 1단계에서 쓴 클립을 다듬고 남은 커스텀 애니메이션(콤보 끝 동작 등)을 만들고 Player Prefab의 `Hero`를 SPUM 캐릭터로 바꾼다. Title 기사도 같은 캐릭터로 바꾸고 자세를 정한다. 결과: 게임 Player가 SPUM 캐릭터이고 조작감·공격 판정·충돌이 교체 전과 같다.
+- [ ] 3. 지상 몬스터 교체: 사람형 공용 Controller와 종류별 Override로 Goblin을 `MS_Orc`, Skeleton을 `Undead` 캐릭터로 바꾼다. 결과: 두 몬스터의 순찰·추적·공격·피격·사망이 교체 전과 같은 판정으로 동작한다.
+- [ ] 4. 사람형 보스 교체: 패턴·클립·이름을 설계해 승인받은 뒤 DemonSlime을 사람형 보스로 바꾼다. 결과: 새 보스의 교전 시작·패턴·체력 바·처치 기록·엔딩이 기존 흐름대로 이어진다.
+- [ ] 5. 장비 외형 반영: 무기·방어구 정의에 부위 Sprite를 넣고 장비 외형 컴포넌트를 Player에 붙인다. 결과: 장착하면 외형이 바뀌고 리스폰·이어하기 뒤에도 유지된다.
+- [ ] 6. 무기 종류별 공격: 검·창·도끼마다 Player 공격 SO와 클립을 둔다([Player 공격 확장 Guide](../../FSM/ProjectSkill/Player_Attack_Extension_Guide.md)). 결과: 장착 무기에 따라 공격 동작·범위가 바뀐다.
+- [ ] 7. 몬스터 변종: 공용 Controller에 부위·색·수치만 다른 정예 몬스터를 만든다. 결과: 새 코드 없이 Prefab Variant와 데이터만으로 변종이 추가된다. 배치는 분량 대응과 함께 정한다.
+- [ ] 8. NPC 교체: 안내 NPC를 SPUM 캐릭터로 바꾼다. 결과: NPC 대화·상호작용 범위가 교체 전과 같다.
+
+## 검증 기준
+
+- 단계마다 컴파일 오류·Console 오류가 없고 Missing Sprite·Missing Script가 없다. SPUM 폴더의 코드 변경이 없다(`git status`).
+- 교체한 Agent의 Collider 크기·위치와 이동·공격 수치가 교체 전과 같고, 공격 판정 Event가 공격 동작의 맞는 프레임에서 한 번씩 발생한다.
+- 좌우 이동에 맞춰 캐릭터가 바라보는 방향이 바뀌고, 피격 때 모든 부위가 깜빡인다.
+- 점프 정점에서 JUMP가 처음부터 다시 재생되지 않는다. 발판에서 걸어 나가거나 공중 공격·Dash가 끝나면 낙하 자세로 보이고, 착지하면 지상 동작으로 돌아간다.
+- 게임에 쓰는 캐릭터 Prefab·클립·Controller가 모두 `Assets/Art/Character/` 아래에 있고 git에 추적된다.
+- 장비 외형: 장착·리스폰·이어하기 뒤 부위 Sprite가 장착 장비와 맞다.
+- Play 테스트 전 `save.json`을 백업하고 끝난 뒤 원본과 같은지 확인한다. 생김새와 움직임은 사용자가 스크린샷으로 확인한다.
+
+## 확인 사항
+
+- **FlyingEye:** SPUM에 대신할 캐릭터가 없어 지금은 기존 Sprite로 둔다. 다른 교체를 마친 뒤 외형이 어울리는지 보고, 사람형 원거리 몬스터(`Elf` 궁수·`Undead` 마법사)로 역할을 바꾸거나 삭제할지 정한다. 역할을 바꾸면 지상 원거리 공격이 필요하다.
+- **빌드 용량:** SPUM 전체가 `Resources/` 안이라 쓰지 않는 Addons까지 빌드에 들어간다. 4주 차 8단계 전에 정하는 `Resources` 팩 제외 방법에 SPUM을 포함한다.
