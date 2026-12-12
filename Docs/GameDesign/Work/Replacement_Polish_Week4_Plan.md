@@ -23,7 +23,7 @@
 - **오브젝트:** `@tempAssets`의 Castle·Cave 시트로 각 Prefab의 표시용 자식 SpriteRenderer와 맵 랜드마크를 바꾼다. 동작 오브젝트와 충돌 크기는 그대로 둔다. 애니메이션 시트가 있는 대상은 반복 클립을 Animator로 재생한다. 교체 예정인 `7_UI` 팩(`SkymonIconPackFree` 등)은 쓰지 않는다. 지름길 문은 잠김·열림을 색 대신 Sprite로 바꿔 보여 준다.
 - **사운드:** 사용자가 `@tempAssets/9_Sound/`에 넣은 팩(Fantasy Music Suite, Ancient Game, Empire Game, Footsteps Pack Expanded)의 클립을 복사하지 않고 각 `SoundCue`가 직접 참조한다(아트 에셋과 같은 방식). 클립이 없는 Cue는 임시 클립을 유지하고 결과에 남긴다. 모든 Cue를 바꾸면 `Audio/Placeholder/`를 삭제한다. 연결하지 않은 재생 지점은 클립이 준비된 항목만 연결한다. 효과음은 거리와 상관없이 같은 크기로 나므로, SpikeHead는 화면에 보일 때만 소리를 낸다. 맞는 클립이 없는 톱날 회전음은 연결하지 않고, 지름길 문 열림음은 맵 다듬기 기간에 문 그래픽과 함께 넣는다.
 - **진행 순서:** UI 디자인(4) → SPUM 툴 점검(5) → 사운드 마무리(6) 순서로 한 단계씩 진행해, 두 작업이 `Title`·`Play` Scene을 동시에 수정하지 않게 한다.
-- **UI:** uGUI 구조와 키보드 조작(첫 버튼 선택, 방향키·Enter, 확인 창 탐색 명시), `UIButtonSound`, `NotoSansKR-Regular SDF`, HUD 표시 항목은 유지한다. `7_UI`의 `RPG&Fantasy Mobile GUI`·`SkymonIconPackFree`는 쓰지 않는다. 픽셀 Sprite는 Point·무압축, 정수 배율로 쓴다.
+- **UI:** uGUI 구조와 키보드 조작(첫 버튼 선택, 방향키·Enter, 확인 창 탐색 명시), `UIButtonSound`, `NotoSansKR-Regular SDF`는 유지한다. 화면 배치·외형과 추가 기능은 [UI 디자인 수정 계획](../../UI/Work/UI_Design_Revision_Plan.md)을 따른다. 외형은 `7_UI`의 `Artsystack - Fantasy RPG GUI`, 아이콘은 `RPG Icons Pixel Art`를 쓴다. 픽셀 Sprite는 Point·무압축, 정수 배율로 쓴다.
 - **SPUM:** SPUM(`@tempAssets/6_Tools/SPUM`) 코드는 수정하지 않는다. 캐릭터 외형은 사용자가 SPUM 화면에서 만들고, 게임 연결(상태 애니메이션 재생, 장비 Sprite 교체, 크기·방향 맞춤)은 SPUM의 `SPUM_Prefabs.PlayAnimation`과 부위별 `SPUM_MatchingList`를 쓰는 별도 컴포넌트로 만든다. 5단계는 시험만 하고 기존 Player·몬스터 Prefab과 게임 Scene은 바꾸지 않는다. 채택하면 적용 작업은 결정에 맞춰 이 계획이나 다듬기 기간에 추가한다.
 - **분량:** 처음 하는 플레이어 1명 이상의 통과 시간을 잰 뒤, 수치 조정·콘텐츠 추가·기획서 분량 수정 중 대응을 사용자가 정한다. 대응 작업은 정한 내용에 맞춰 이 계획에 추가한다.
 - **빌드:** Build Settings에서 `InGame`·`InGameChunk`를 빼고(Scene과 코드는 보존), `Builds/Windows/`에 빌드하며 `Builds/`를 `.gitignore`에 넣는다.
@@ -54,7 +54,7 @@
 | 오브젝트 아트 | `Art/Map/FixedMap/Objects/`의 Castle 오브젝트 Sprite와 반복 애니메이션 클립·Controller |
 | 사운드 | `@tempAssets/9_Sound/` 클립의 Import 설정, `SoundCue` 클립 교체와 신규 Cue, `Audio/Placeholder/` 삭제 |
 | 사운드 연결 | Player·몬스터·보스·함정 Prefab의 Cue, `Play`·`Title` Scene의 일시정지·취소 버튼 Cue |
-| UI 화면 | `Title`·`Play` Scene의 Canvas와 UI Sprite. 바꿀 화면과 에셋은 4단계 시작 전에 정한다 |
+| UI 화면 | `Title`·`Play` Scene의 Canvas와 UI Sprite, 보스 체력 바. 세부 범위는 [UI 디자인 수정 계획](../../UI/Work/UI_Design_Revision_Plan.md)에 있다 |
 | SPUM 시험 | 사용자가 만든 캐릭터 Prefab, 빌드에 넣지 않는 시험 Scene, 지시로 만든 커스텀 애니메이션 1개, SPUM Scene의 `SPUM_Manager` 저장 경로 값. 게임 연결 컴포넌트의 클래스 구성은 5단계 시작 전에 설명하고 승인받는다 |
 | 빌드 설정 | Build Settings Scene 목록, PlayerSettings 제품·회사 이름, `.gitignore` |
 | 문서 | 맵 Scene 제작 Guide(픽셀 크기, `GroundArt` 규칙), 분야 진행 현황, 결과 문서, 마일스톤 |
@@ -81,8 +81,7 @@
   - 수정 검증: 상자는 닿아도 얻어지지 않고, `E`를 누르면 Collider가 꺼지고 여는 프레임이 나온 뒤 0.6초에 알림 1건과 함께 꺼졌다. 무기·방어구 장착, Dash 해금, 맵 재입장 시 상자 없음, 상자 바닥 = 지면 높이(2, 5, 1)를 확인했다. 체크포인트는 닿기 전 빨간 물, 닿은 뒤 파란 물이었고, 다른 체크포인트를 등록한 뒤 거점 체크포인트는 빨간 물로 돌아갔다. 첫 실행에서 통과했고 게임 Console 오류 0건이었다.
   - 상호작용 레이어 이름은 `LayerNames.Interact` 상수로 모아 `OneTimePickup`·`MapDoor`의 `Reset`이 함께 쓴다.
   - 2026-12-11 사용자가 화면을 보고 3단계를 확정했다. 문·랜드마크 교체는 맵 다듬기 기간으로 넘긴다.
-- [ ] 4. UI 디자인 수정: 사용자가 정한 화면·에셋으로 Title·HUD·일시정지·장비·대화·엔딩 화면의 디자인을 바꾼다. 결과: 바꾼 화면이 1920×1080·1280×720에서 깨지지 않고, 키보드 조작·버튼 효과음·HUD 표시 항목이 그대로 동작한다.
-  - Title 새 게임 확인 창 `Deny` 버튼의 `UIButtonSound` 결정 Cue를 `UI_Cancel`로 지정한다.
+- [ ] 4. UI 디자인 수정: [UI 디자인 수정 계획](../../UI/Work/UI_Design_Revision_Plan.md)의 단계대로 Title·HUD·일시정지·장비·대화·엔딩 화면의 배치와 외형을 바꾼다. 결과: 그 계획의 검증 기준을 통과한다.
 - [ ] 5. SPUM 툴 점검: 사용자가 SPUM 화면에서 만든 캐릭터 1개로 게임 연결 방식을 시험한다. 결과: 시험 Scene에서 캐릭터가 상태별 애니메이션·좌우 방향·무기 교체대로 보이고, 사용자가 SPUM 채택 여부와 적용 범위·시기를 정한다.
   - 사용자는 SPUM 화면에서 캐릭터 외형을 만들어 저장한다. 저장 경로는 SPUM Scene의 `SPUM_Manager` Inspector 값(`unitPath`)을 실제 폴더(`@tempAssets/6_Tools/SPUM/Resources/Units/`)로 맞춘다.
   - 빌드에 넣지 않는 시험 Scene에 캐릭터를 놓고 확인한다. 상태 7종(`IDLE`·`MOVE`·`ATTACK`·`DAMAGED`·`DEBUFF`·`DEATH`·`OTHER`) 재생, 기본 왼쪽 방향의 좌우 반전, PPU 32인 SPUM 이미지와 Player(PPU 20)의 크기 차이, 부위 Renderer 교체로 무기 바꾸기, 지시로 만든 간단한 커스텀 애니메이션(예: 점프) 1개 적용을 확인한다.
@@ -106,7 +105,7 @@ Unity CLI Play 검증으로 확인하고, 같은 항목은 최대 3회까지 실
 - 지형: 맵마다 `GroundArt`의 칠한 셀이 `Ground`의 셀과 같고, `Ground`의 타일·충돌 형상은 교체 전과 같다. 각 맵의 문 사이와 획득 지점·체크포인트를 기존처럼 통과한다.
 - 오브젝트: 교체한 Prefab의 Collider 크기와 상호작용 동작이 교체 전과 같다.
 - 사운드: 각 Cue가 최종 클립을 참조하고(없으면 목록으로 남김), 새로 연결한 재생 지점에서 해당 Cue가 재생된다. 삭제 후 `Audio/Placeholder/`를 참조하는 에셋이 없다.
-- UI: 바꾼 화면을 1920×1080·1280×720 스크린샷으로 사용자가 확인하고, 방향키·Enter 조작, 버튼 효과음(`Deny` 포함 취소음), HUD 체력·스태미나·알림·저장 표시가 그대로 동작한다.
+- UI: [UI 디자인 수정 계획](../../UI/Work/UI_Design_Revision_Plan.md)의 검증 기준을 통과하고, 바꾼 화면을 1920×1080·1280×720 스크린샷으로 사용자가 확인한다.
 - SPUM: SPUM 폴더의 코드 변경이 없고, 시험 Scene에서 상태별 애니메이션·좌우 반전·무기 교체·커스텀 애니메이션이 Console 오류 없이 재생된다. 생김새와 움직임은 사용자가 스크린샷으로 확인한다.
 - 빌드: Build Settings에 Title·Play·맵 6개만 있고 빌드가 오류 없이 끝난다. 빌드에서 저장·이어하기가 동작하고 Title 종료로 프로그램이 닫힌다.
 - 처음부터 엔딩까지 빌드에서 막힘 없이 통과한다.
@@ -114,6 +113,7 @@ Unity CLI Play 검증으로 확인하고, 같은 항목은 최대 3회까지 실
 ## 확인 사항
 
 - 최종 사운드 클립과 오브젝트·NPC Sprite는 사용자가 준비한다. 각 단계 시작 전에 준비된 파일과 위치를 확인한다.
-- UI 디자인으로 바꿀 화면과 사용할 에셋(`RPG Icons Pixel Art`, `Medieval_pixel_art_asset_FREE` 등)은 4단계 전에 사용자가 정한다.
+- UI 디자인의 미정 사항(지역 이름·상호작용 안내 추가 여부, Title 기사 Sprite)은 [UI 디자인 수정 계획](../../UI/Work/UI_Design_Revision_Plan.md)의 확인 사항에서 정한다.
 - SPUM 시험용 캐릭터는 5단계 전에 사용자가 SPUM 화면에서 만든다. 시험 Scene 위치와 커스텀 애니메이션 동작은 5단계 시작 때 정한다.
-- 빌드 제품 이름(현재 `ProjectBase`, Title 표시 `Project RE`)과 회사 이름은 8단계 전에 정한다.
+- `Resources/` 폴더가 있는 `@tempAssets` 팩(Artsystack 약 279MB, SPUM, FunkyCode 데모)은 쓰지 않는 파일까지 빌드에 들어간다. 빌드에서 빼는 방법은 8단계 전에 정한다.
+- 빌드 제품 이름(현재 `ProjectBase`, Title 표시는 4단계에서 임시 제목 `Find The Throne`으로 바꾼다)과 회사 이름은 8단계 전에 정한다.
