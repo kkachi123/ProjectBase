@@ -2,7 +2,7 @@
 
 ## 목표
 
-"미지의 장소에서 깨어나 왕좌를 찾아 떠나는 기사" 컨셉에 맞춰 Title·HUD·일시정지·장비·대화·엔딩 화면의 배치와 외형을 어둡고 무게감 있는 분위기로 바꾼다. 평소 HUD는 체력·스태미나만 보이고, 나머지 정보는 사건이 있을 때만 잠깐 띄운다. [교체와 마감 계획](../../GameDesign/Work/Replacement_Polish_Week4_Plan.md) 4단계다.
+"미지의 장소에서 깨어나 왕좌를 찾아 떠나는 기사" 컨셉에 맞춰 Title·HUD·일시정지·장비·대화·엔딩·로딩 화면의 배치와 외형을 어둡고 무게감 있는 분위기로 바꾼다. 평소 HUD는 체력·스태미나만 보이고, 나머지 정보는 사건이 있을 때만 잠깐 띄운다. [교체와 마감 계획](../../GameDesign/Work/Replacement_Polish_Week4_Plan.md) 4단계다.
 
 ## 디자인 기준
 
@@ -23,12 +23,13 @@
 | 메뉴 선택 표시 | `selected_line.png` |
 | Title 제목 아래 선 | `Line 1.png` |
 | 확인 창·일시정지 판 | `pop_up.png`(9-slice), 제목 명판 `placeholder.png`(가로 9-slice) |
-| 장비 칸·설명 | `item_slot.png`, `item_selected_slot.png`, `description_box_01~05.png` 중 하나 |
+| 장비 칸 | `item_slot.png` |
 | 장비 아이콘 | `RPG Icons Pixel Art`의 `Swords`·`Cuirass` |
-| 조작 키 안내 | `Sprites/controller icons/keyboard_mouse/`의 `Esc`·`Enter`·`E`·방향키 |
-| 획득 알림·대화 띠 | `message_slot_1.png`·`message_slot_2.png`(색을 어둡게 곱함) |
-| 체력·스태미나 바 | 채움 `red.png`·`green.png`, 바탕 `progress_bar_bg.png` 또는 `rank_bar_bg.png` |
+| 조작 키 안내 | `Sprites/controller icons/keyboard_mouse/`의 `Esc`·`Enter_1`(가로형)·`arrow_top`·`arrow_bottom` |
+| 획득 알림·대화 띠 | 알림 `message_slot_1.png`, 대화 `message_slot_2.png`(위아래 금선). 둘 다 색을 어둡게 곱한다. |
+| 체력·스태미나 바 | 채움 `red.png`·`green.png`, 금테 `rank_bar_bg.png`(9-slice) |
 | 보스 체력 바 | `exp_bar_bg.png`·`exp_bar_top.png` 또는 `red.png` |
+| 로딩 진행 바 | `progress_bar_bg.png`·`progress_bar_top.png` 또는 `rank_bar_bg.png`·`red.png` |
 
 후보가 둘 이상인 항목은 해당 단계에서 화면에 놓아 보고 고른다.
 
@@ -37,12 +38,13 @@
 | 화면 | 배치 |
 | --- | --- |
 | Title | 오른쪽(가로 55~90%)에 어두운 숲 배경과 모닥불 옆 기사 장면을 두고 불빛 깜빡임·불씨를 반복한다. 왼쪽 절반을 어둡게 하고 위쪽 1/3에 제목 `Find The Throne`(임시)과 아래 선, 그 아래 메뉴(이어하기·새 게임·종료), 왼쪽 아래 버전을 둔다. 새 게임 확인 창은 중앙의 금테 판이다. |
-| HUD | 왼쪽 위에 체력 바(숫자 없음), 그 아래 더 짧고 얇은 스태미나 바를 둔다. 획득 알림은 왼쪽 아래에서 위로 쌓이고, 저장 표시는 오른쪽 아래에 작게 둔다. |
+| HUD | 왼쪽 위에 체력 바(숫자 없음), 그 아래 더 짧고 얇은 스태미나 바를 둔다. 획득 알림은 왼쪽 아래 어두운 띠에 한 번에 하나씩 차례로 나오고, 저장 표시는 오른쪽 아래에 작게 둔다. |
 | 보스전 | 하단 중앙에 화면 폭 60%의 보스 체력 바, 그 위 왼쪽 정렬로 보스 이름을 둔다. 교전이 시작되면 나타나고 보스가 죽으면 사라진다. |
 | 일시정지 | 게임 화면을 어둡게 덮고 제목과 메뉴(계속·장비·Title로), 하단 중앙에 조작 키 안내를 둔다. |
 | 장비 | 왼쪽에 무기·방어구 칸(픽셀 아이콘), 오른쪽에 선택 항목 설명과 능력치(공격력 보너스·최대 체력), 하단에 조작 키 안내를 둔다. |
 | 대화 | 하단 중앙 띠에 대사, 띠 위 왼쪽에 화자 이름, 띠 오른쪽 아래에 진행 표시를 둔다. |
 | 엔딩 | 어두운 화면 중앙에 문구, 아래에 Title로 메뉴를 둔다. |
+| 로딩 | 검은 화면 오른쪽 아래에 "불러오는 중" 글자와 그 아래 가는 진행 바·진행률을 작게 둔다. |
 
 ## 변경 범위
 
@@ -51,6 +53,7 @@
 - `Assets/Prefabs/UI/MenuButton.prefab`(신규): 루트에 Button(Color Tint 대상은 글자: 평소 흰색, 선택·마우스 올림 금색), `UIButtonSound`(`UI_Move`·`UI_Confirm`), `UISelectionMarker`. 자식 `Label`(TMP, 가운데 정렬)과 그 아래 `Marker`(`selected_line`). 기존 버튼 10개는 2·4단계에서 이 Prefab으로 바꾸고, 각 화면 스크립트의 `Button` 필드와 확인 창 명시 탐색을 다시 연결한다.
 - `Assets/Scenes/Build/Title.unity` `TitleCanvas`: 제목·메뉴·확인 창 배치와 외형, 배경 장면 추가. 장면은 Canvas 밖 `TitleScene` 루트에 두고, 기사는 교체가 쉽도록 SPUM 캐릭터 Prefab 하나, 모닥불은 `@tempAssets/5_Effect/pvfx-foundry-thirteen-spritesheets`의 `campfire`·`campfire-sparks`로 구성한다. 확인 창 `Deny` 버튼의 `UIButtonSound` `_confirmSound`는 `UI_Cancel`이다.
 - `Assets/Scenes/Build/Play.unity` `UIRoot`: `HUDCanvas`·`NotificationCanvas`·`PauseCanvas`·`DialogueCanvas`·`EndingCanvas`의 배치와 외형. 기존 화면 스크립트의 참조 연결은 유지한다.
+- 로딩 화면: Title Scene `Managers`의 `OverlayCanvas/Loading`(`LoadingUI`). 흰 배경과 기본 Slider(손잡이 포함)를 검은 배경과 진행 바로 바꾼다. Slider는 그대로 쓰되 손잡이를 지우고 조작을 끈다. `LoadingUI`의 진행률 연결과 `SceneFlowManager`의 표시 흐름은 바꾸지 않는다.
 - 체력 숫자 삭제: `HUDCanvas`의 `HpText` 오브젝트, `HealthView._hpText`, `HealthViewModel.HpText`를 지운다. `HealthView`는 체력 비율로 바를 채우는 일만 한다.
 - 보스 체력 바(새 기능)
   - 바 표시는 `HealthView`·`HealthViewModel`을 재사용한다.
@@ -74,10 +77,23 @@
   - `VersionLabel`(신규, `Scripts/Managers/UIManager/Title/`): `Application.version`을 `v1.0` 형식으로 표시한다.
   - `TitleScene`(Canvas 밖 월드 루트): karsiori 숲 배경 6장과 `WOODS_Ground` 지면(색을 어둡게 곱함), 모닥불·불씨(기존 `.anim`, Unlit 재질), Title 전용 2D 조명(어두운 전역 조명, 모닥불 주황 점광원과 밝기 깜빡임 클립), 기사(SPUM `SPUM_20260927163048106` Prefab, `Player` 정렬 레이어 Sorting Group). 카메라 배경은 짙은 단색이다. Animator Controller 3개와 깜빡임 클립은 `Assets/Art/UI/Title/`에 있다.
   - 검증: 컴파일 오류 0건, 화면 스크립트 참조 누락·Missing Script 0건, UI Sprite가 모두 `Assets/Art/UI/` 아래인 것을 확인했다. Play(1920×1080)에서 저장이 있으면 이어하기가 선택돼 시작하고 위아래 이동에 맞춰 밑줄이 하나만 옮겨 갔다. 확인 창은 취소가 먼저 선택되고 좌우로만 오갔으며, 취소는 `UI_Cancel`을 재생하고 창을 닫은 뒤 새 게임으로 돌아왔다. 저장 파일을 잠시 치운 상태에서는 이어하기가 숨겨지고 새 게임이 선택됐다. 모닥불 프레임과 불빛 밝기 변화도 확인했다. 모두 첫 실행에서 통과했고, Console에는 Account API 경고만 있었다. 저장 파일은 복원 후 원본과 같았다.
-- [ ] 3. HUD: 체력 숫자를 지우고, 체력·스태미나·획득 알림·저장 표시를 새 위치와 외형으로 옮긴다.
-- [ ] 4. 일시정지·장비·대화·엔딩: 버튼을 `MenuButton`으로 바꾸고 같은 판·메뉴 형식으로 배치를 바꾼다. 장비 칸에 픽셀 아이콘을 넣는다.
-- [ ] 5. 보스 체력 바: 교전 시작 이벤트를 분리하고, 체력 바 UI와 등록 연결을 만든다.
-- [ ] 6. 전체 확인과 문서 갱신: 아래 검증 기준을 Play로 확인하고 UI 진행 현황을 갱신한다.
+- [x] 3. HUD: 체력 숫자를 지우고, 체력·스태미나·획득 알림·저장 표시를 새 위치와 외형으로 옮긴다.
+  - 코드: `HealthView._hpText`와 `HealthViewModel.HpText`를 지웠다.
+  - Sprite: `red`·`green`·`rank_bar_bg`(테두리 12px)·`message_slot_1`(좌우 330px)을 `Assets/Art/UI/Artsystack/`에 복사했다.
+  - `HUD`를 화면 전체에 맞추고, 왼쪽 위(58, 32px 안쪽)에 체력 바 500×36과 그 아래 스태미나 바 360×20을 뒀다. 각 바는 어두운 바탕, 채움(`red`·`green`, Filled Horizontal), 금테(`rank_bar_bg`) 순서로 겹친다. `HpText`는 지웠다.
+  - 획득 알림은 왼쪽 아래 640×72 띠(`message_slot_1`, 색을 어둡게 곱함)와 왼쪽 정렬 글자(30)다. 저장 표시는 오른쪽 아래 금색 글자(28)다. 기존 화면 스크립트 연결은 그대로다.
+  - 검증: 컴파일 오류 0건, 참조 누락·Missing Script 0건을 확인했다. 이어하기로 들어간 Play(1920×1080)에서 피해·회복에 맞춰 체력 바가, 소모·회복에 맞춰 스태미나 바가 변했다. 알림 2개는 왼쪽 아래에 차례로 하나씩 나왔다. 저장 표시는 오른쪽 아래에 나왔다가 사라졌고, 대화 중에는 HUD가 숨겨졌다. 첫 실행에서 알림 글자가 예전 TMP 여백(음수) 때문에 왼쪽 화면 밖으로 밀려, 여백을 0으로 고친 뒤 두 번째 실행에서 통과했다. Console에는 Account API 경고만 있었고, 저장 파일은 바뀌지 않았다.
+- [x] 4. 일시정지·장비·대화·엔딩: 버튼을 `MenuButton`으로 바꾸고 같은 판·메뉴 형식으로 배치를 바꾼다. 장비 칸에 픽셀 아이콘을 넣는다.
+  - 코드: `EquipmentDefinition`에 아이콘 `_icon`을 추가하고, `EquipmentScreen`이 무기·방어구 칸에 장착 장비의 이름과 아이콘을 넣는다(빈 칸은 아이콘을 끄고 "없음"). `Weapon_01`은 `Assets/Art/UI/Icons/Sword_Rusty`(`Swords` `Icon25`), `Armor_01`은 `Cuirass_Leather`(`Cuirass` `Icon7`)다. 픽셀 아이콘은 Point·무압축, 96px로 표시한다.
+  - 일시정지: 화면 가운데 `pop_up` 판(640×520)과 `placeholder` 명판 "일시정지", 메뉴 3개(`MenuButton`). `Background` 자식으로 화면 아래 가운데에 조작 키 안내(↑↓ 선택·Enter 결정·Esc 뒤로)를 둬, 일시정지가 열린 동안만 보인다.
+  - 장비: `pop_up` 판(920×560)과 명판 "장비". 왼쪽에 `item_slot` 칸 2개(아이콘, 이름표, 장비 이름), 금색 세로 구분선, 오른쪽에 능력치, 아래에 돌아가기다.
+  - 대화: 화면 아래 가운데 3% 안쪽의 1400×220 띠(`message_slot_2`). 띠 위 왼쪽에 화자(금색 36), 띠 안에 대사(34, 왼쪽 위 정렬), 오른쪽 아래에 `Enter_1` 아이콘을 둔다. 글자 상자가 200×50으로 잘못 잡혀 있던 것도 바로잡았다.
+  - 엔딩: 판을 빼고 어두운 막(검정 85%) 위 가운데에 "클리어"(금색 72), `Line 1`, 메시지(36), Title로(`MenuButton`)를 둔다.
+  - 버튼 5개는 이전 `UIButtonSound` 설정을 그대로 옮겼다(장비 돌아가기는 `UI_Cancel`). Play Scene은 이제 예전 팩(`7_UI`) Sprite를 참조하지 않는다.
+  - 검증: 컴파일 오류 0건, 화면 스크립트 참조 누락·Missing Script 0건을 확인했다. Play(1920×1080)에서 일시정지는 계속이 선택된 채 열리고 위아래 이동에 맞춰 밑줄이 하나만 옮겨 갔다. 장비 화면은 아이콘·이름·능력치(공격력 보너스 +1, 최대 체력 15)가 맞았고, 빈 칸 처리를 직접 호출해 아이콘이 꺼지고 "없음"이 나오는 것도 확인했다. 돌아가기와 Esc는 한 화면씩 닫으며 장비 버튼으로 선택을 되돌렸고, 마지막 Esc는 게임을 재개했다. 긴 대사는 띠 안에 두 줄로 들어갔고 대화 중 HUD가 숨겨졌다. 엔딩은 Title로가 선택된 채 열렸다. 모두 첫 실행에서 통과했고, Console에는 Account API 경고만 있었으며 저장 파일은 바뀌지 않았다.
+- [ ] 5. 로딩: `Loading`의 배경·진행 바·글자를 새 배치와 외형으로 바꾼다.
+- [ ] 6. 보스 체력 바: 교전 시작 이벤트를 분리하고, 체력 바 UI와 등록 연결을 만든다.
+- [ ] 7. 전체 확인과 문서 갱신: 아래 검증 기준을 Play로 확인하고 UI 진행 현황을 갱신한다.
 
 ## 검증 기준
 
@@ -85,6 +101,7 @@
 - UI가 참조하는 Sprite가 모두 `Assets/Art/UI/` 아래에 있고, Artsystack 팩 원본을 참조하지 않는다.
 - 1920×1080과 1280×720에서 모든 화면의 요소가 화면 안에 있고 서로 겹치지 않는다. 보스 체력 바와 획득 알림도 겹치지 않는다. 픽셀 아이콘이 흐리거나 찌그러지지 않는다.
 - Title·일시정지·장비·확인 창·엔딩을 방향키·Enter만으로 조작할 수 있고, 첫 버튼이 선택된 상태로 열린다. 선택 표시는 선택된 버튼 하나에만 보이고, 화면을 오간 뒤에도 남지 않는다. 새 게임 확인 창에서 `Deny`는 `UI_Cancel`을 재생한다.
+- Title에서 게임을 시작하거나 Title로 돌아갈 때 로딩 화면이 새 외형으로 나타나고, 진행 바와 진행률이 0%에서 100%까지 채워진 뒤 사라진다.
 - 체력·스태미나 바가 피해·회복·소모에 맞게 변하고, 획득 알림과 저장 표시가 새 위치에 나타난다.
 - 보스 교전 시작에 이름과 체력 바가 나타나 피해에 맞게 줄고, 보스 사망 시 사라진다. 등장 효과음은 지금처럼 한 번만 재생된다.
 - 대화 중 HUD 숨김, 일시정지 조건, 엔딩 입력 차단 등 기존 동작이 그대로다.
@@ -93,6 +110,5 @@
 ## 확인 사항
 
 - 새 기능 범위: 지역 이름 표시와 상호작용 안내를 추가할지 정한다.
-- 일시정지 배치: 왼쪽 정렬 메뉴와 화면 중앙 금테 판(`pop_up`) 안의 메뉴 중 하나를 4단계 시작 때 정한다.
 - Title 기사: 지금은 SPUM 캐릭터가 기본 대기 동작으로 서 있다. 앉은 자세(`Legacy` `0_Sit`)나 쓰러진 자세로 바꿀지는 4주 차 5단계 SPUM 점검 뒤 정한다.
 - 게임 제목은 최종 이름이 정해지면 Title 문구와 빌드 제품 이름(4주 차 8단계)에 함께 반영한다.
