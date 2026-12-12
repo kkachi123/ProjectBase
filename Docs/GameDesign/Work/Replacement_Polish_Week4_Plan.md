@@ -40,7 +40,7 @@
 | `OneTimePickup` | 수정 | 닿으면 획득하던 방식을 상호작용(E) → 여는 애니메이션 → 지연 뒤 알림·사라짐으로 변경 |
 | `CheckpointAnimatorIndicator` | 신규 | 현재 체크포인트 여부를 Animator 파라미터로 넘김. 색을 바꾸던 `CheckpointIndicator`를 대신하고 삭제 |
 | `ShortcutDoorSpriteIndicator` | 신규 | 지름길 문 개방 여부에 따라 표시 Sprite 교체. 색을 바꾸던 `ShortcutDoorIndicator`를 대신하고 삭제 |
-| `BossEngageSoundEmitter` | 신규 | 보스가 첫 State(대기)를 처음 벗어날 때(Player의 전투 구역 진입) 등장 효과음 1회 |
+| `BossEngageSoundEmitter` | 신규 | 보스의 교전 시작(`BossEngagement`, Player의 전투 구역 진입)에 등장 효과음 1회 |
 | `SpikeHeadTrap`·`FallingPlatform` | 수정 | 내리찍기를 마칠 때(화면에 보일 때만)·밟혀 무너지기 시작할 때 효과음 |
 | `PauseController` | 수정 | `Esc`로 화면을 닫을 때 UI 취소 효과음. 취소·뒤로 버튼은 `UIButtonSound`의 결정 Cue를 `UI_Cancel`로 지정 |
 
