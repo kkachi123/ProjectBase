@@ -28,7 +28,7 @@
 | 입력·선택 정책 | `Player/Input/PlayerInput.cs`, `PlayerInputCommands.inputactions`, `Player/Attack/PlayerAttackHandler.cs` |
 | 범위 편집 | `Assets/Editor/AgentCombat/`의 `AgentCombatEditor.cs`, `AgentAttackHandlerEditor.cs` |
 
-Animator·Clip은 `Assets/Prefabs/Agent/Player/Animations/`의 `Hero_Anim.controller`와 기존 `Hero_Attack*.anim`을 기준으로 확인한다. 이름이 같은 지상 3타·공중 State는 계층 경로로 구분한다.
+Animator·Clip은 `Assets/Art/Character/Controllers/Player/Player_SPUM.controller`와 `Assets/Art/Character/Animations/Player/`의 `ATTACK*.anim`을 기준으로 확인한다. 이름이 같은 지상 3타·공중 State는 계층 경로로 구분한다.
 
 ## 2. 지정 모션에서 시작하는 작업 순서
 
@@ -54,7 +54,7 @@ Animator·Clip은 `Assets/Prefabs/Agent/Player/Animations/`의 `Hero_Anim.contro
 | AgentMeleeHitHandler2D | 전달받은 `AttackHitData`로 수평 사각형 피해·넉백 적용, 공용 범위 계산·Gizmo 표시 |
 | Animator | 모션 선택, 콤보 입력 수락·순서 및 종료 모션 분기 |
 
-전략은 `AgentAttackSO` 기반의 `PlayerAttackSO`를 상속한다. 실행 계약은 `Initialize(PlayerAttackContext)`, `Begin()`, `OnAttackFrame(int attackStep)`, `End()`다. 공통 `Hits` 배열에서 단계별 타격을 읽고, Handler는 `UsedStamina`를 시작 비용으로 읽는다. 각 장착 원본을 Handler.Initialize에서 한 번 Instantiate하고, 한 번 만든 `PlayerAttackContext`(Motor·공격 입력·콤보 Animator·타격 Handler)를 모든 복제본에 전달한다. 각 전략은 사용하는 참조만 꺼내 보관한다. SO Unity 생명주기 콜백에서 구독·공격을 시작하지 않는다.
+전략은 `AgentAttackSO` 기반의 `PlayerAttackSO`를 상속한다. 실행 계약은 `Initialize(PlayerAttackContext)`, `Begin()`, `OnAttackFrame(int attackStep)`, `End()`다. 스태미나 외 사용 제한은 `CanStart`(기본 true)를 재정의한다. 공중 공격은 시작하면 막히고 착지(`GroundDetector.OnGroundedChanged`)하면 풀려 공중에서 한 번만 쓴다. 공통 `Hits` 배열에서 단계별 타격을 읽고, Handler는 `CanStart`와 `UsedStamina`를 시작 판정에 쓴다. 각 장착 원본을 Handler.Initialize에서 한 번 Instantiate하고, 한 번 만든 `PlayerAttackContext`(Motor·공격 입력·콤보 Animator·타격 Handler·접지 감지)를 모든 복제본에 전달한다. 각 전략은 사용하는 참조만 꺼내 보관한다. SO Unity 생명주기 콜백에서 구독·공격을 시작하지 않는다.
 
 ```text
 PlayerInput.OnAttackRequested
@@ -101,7 +101,7 @@ Clip End → OnAnimationEnded → AnimationEndTransition → State.Exit → 전�
 ### 지상 콤보 단계 추가
 
 1. GroundCombo에 장착한 SO의 타격 배열에 새 단계 `AttackHitData`를 추가한다. 별도 단계 SO는 생성하지 않는다.
-2. 해당 Clip·콤보 전이·실패 시 End 모션을 Animator에 연결하고, 타격 Event에 새 단계 번호를 넣는다.
+2. 해당 Clip과 콤보 전이를 Animator에 연결하고, 타격 Event에 새 단계 번호, Clip 끝에 종료 Event를 넣는다.
 3. 지상 전략은 `1..Hits.Count`만 처리한다. **0·음수·범위 초과는 무시**하며 인자 0을 첫 공격으로 해석하지 않는다.
 4. 같은 단계에서 여러 타격 Event가 필요하면 모두 같은 단계 번호를 사용한다. 단계별 Stamina 추가 소비는 현재 정책에 포함되지 않는다.
 
@@ -134,15 +134,15 @@ Clip End → OnAnimationEnded → AnimationEndTransition → State.Exit → 전�
 
 ### Attack 진입·배치
 
-현재 구조는 다음과 같다. Attack·Hero_Combo1은 별도 Animator Layer가 아니라 Sub State Machine이다.
+현재 구조는 다음과 같다. Attack·GroundCombo는 별도 Animator Layer가 아니라 Sub State Machine이다. 별도 End State는 없다.
 
 ```text
 Base Layer
 └─ Attack
-   ├─ Entry: IsAttack=true, AttackType=1 → Hero_Combo1/Hero_Attack1
-   ├─ Entry: IsAttack=true, AttackType=3 → Hero_Attack3 (공중)
-   ├─ Hero_Combo1: 공격 1→2→3 및 각 End 모션
-   └─ 공중 공격 → 공중 End 모션
+   ├─ Entry: IsAttack=true, AttackType=1 → GroundCombo/Attack1
+   ├─ Entry: IsAttack=true, AttackType=3 → AirAttack
+   ├─ GroundCombo: Attack1 → Attack2 → Attack3
+   └─ AirAttack
 ```
 
 1. 기존 외부 상태의 `IsAttack == true` 진입 경로를 재사용한다. 새 모션마다 Base Layer에 직접 진입 전이를 복제하지 않는다.
@@ -154,16 +154,13 @@ Base Layer
 
 | 경로 | 조건·설정 |
 | --- | --- |
-| 콤보 공격 → 다음 공격 | `ComboTrigger` AND `AttackType == 콤보 진입값`. 대응 End 전이보다 위에 배치 |
-| 콤보 공격 → 해당 End | 별도 조건 없는 fallback. 다음 콤보가 선택되지 않으면 실행 |
-| 마지막 공격 → 해당 End | 조건 없는 완료 경로. 첫 공격으로 자동 반복하지 않음 |
-| End → 내부 Exit | `IsAttack == false`, Has Exit Time 끔, Duration 0 |
+| 콤보 공격 → 다음 공격 | `ComboTrigger` AND `AttackType == 콤보 진입값`, Has Exit Time 켬·Exit Time 0.9·Duration 0 |
+| 각 공격 → 내부 Exit | `IsAttack == false`, Has Exit Time 끔, Duration 0 |
 | 상위 Attack → 기본 행동 | 기존 `IsGrounded == true` / `IsFall == true` 공통 전이 재사용 |
 
-- 현재 공격→다음 공격과 공격→End는 모두 Has Exit Time 켬·Exit Time 1·Duration 0이다. 기존 경로는 유지하고, 신규 모션은 실제 타격·회복 구간에 맞춰 시점을 정한다. 다음 공격 전이만 즉시 전환으로 만들면 연속 입력에서 모션을 건너뛸 수 있다.
-- 단발 공격은 공격 Clip 자체에서 종료하거나, 제공된 회복 Clip을 End State로 분리한다. 별도 End 모션을 임의로 요구하지 않는다. 최종 종료 Clip의 Event가 발생하기 전에 다른 경로로 빠져나가지 않도록 연결한다.
-- 콤보 실행 Clip에는 종료 Event를 넣지 않는다. 성공 시 다음 공격으로 이어지고 실패·최종 공격만 End Clip에서 종료한다.
-- Hero_Combo1 내부 End는 IsAttack false에서 내부 Exit로 나가고, Attack에 등록된 조건 없는 Sub State Machine 출구로 Attack Exit까지 전달된다. 새로 중첩한 그룹도 내부 Exit만 만들고 상위 출구 연결을 빠뜨리지 않는다.
+- 모든 공격 Clip은 끝에 종료 Event를 둔다. 콤보 입력이 있으면 Clip 90% 시점에 다음 공격으로 넘어가 이전 Clip의 종료 Event는 발생하지 않고, 입력이 없으면 Clip 끝의 종료 Event로 공격이 끝난다. 그래서 콤보 입력은 공격 동작 중에만 받는다.
+- 다음 공격 전이를 즉시 전환(Has Exit Time 끔)으로 만들면 연속 입력에서 모션을 건너뛸 수 있다.
+- GroundCombo 내부 공격은 IsAttack false에서 내부 Exit로 나가고, Attack에 등록된 조건 없는 Sub State Machine 출구로 Attack Exit까지 전달된다. 새로 중첩한 그룹도 내부 Exit만 만들고 상위 출구 연결을 빠뜨리지 않는다.
 - 새 공격의 최종 State도 IsAttack false에서 해당 그룹의 Exit로 나가게 한다. AttackType 0으로 바뀐 것만으로 Animator가 자동 종료되지는 않는다.
 - 피격·사망은 기존 상위 Any State 전이로 중단한다. 각 공격 State마다 Hit·Death·Grounded·Fall 목적지 전이를 복제하지 않으며, 기존 중단 우선순위·Duration을 유지한다.
 
@@ -172,17 +169,17 @@ Base Layer
 | Event | 수신·처리 |
 | --- | --- |
 | 타격 | `OnAnimationOnFrame(int intParameter)` → Controller.OnAnimationEvent → AttackState.OnAttackFrame |
-| 현재 지상 1·2·3타 | 각각 정수 1·2·3. 3타의 모든 타격 Event는 3 |
-| 공중 타격 | 전략이 단계 인자를 무시하고 모든 타격 Event 처리 |
+| 현재 지상 1·2·3타 | 각각 정수 1·2·3, 단계마다 1회 |
+| 공중 타격 | 전략이 단계 인자를 무시하고 모든 타격 Event 처리(`ATTACK_AIR` 회전마다 1회, 3회) |
 | 종료 | `OnAnimationEnd()` → `AnimationEndTransition`. Player는 종료 시점의 접지 여부에 따라 Grounded 또는 Fall 복귀 |
 
 - 지정 모션의 실제 타격 프레임에 OnAnimationOnFrame Event를 배치한다. 타격 횟수와 Event 개수를 맞춘다. 새로운 전략의 정수 해석은 명시하고 기존 지상 전략에는 반드시 유효한 1부터 시작하는 SO 단계 번호를 전달한다.
-- 최종 종료 Clip의 타격·회복이 끝나는 시점에 OnAnimationEnd Event를 한 번 배치한다. 타격·종료 Event 순서와 전이 중 누락·중복을 확인하고 공격 Clip은 특별한 요구가 없으면 Loop를 끈다.
+- 각 공격 Clip의 끝에 OnAnimationEnd Event를 한 번 배치한다. 타격·종료 Event 순서와 전이 중 누락·중복을 확인하고 공격 Clip은 특별한 요구가 없으면 Loop를 끈다.
 - End Event는 FSM 전이 요청이다. AnimationEndTransition → State.Exit → IsAttack false·AttackType 0 → Animator Exit의 순서를 유지한다. Animator의 Exit만 연결해 FSM 종료 Event를 생략하지 않는다.
 - Proxy·Controller의 `intParameter`는 일반 정수 전달용이며, 공격 경로에서만 `attackStep`으로 해석한다. 현재 OnFrame 처리 대상은 AttackState 계열이다.
 - 실제 Unity Animator와 Proxy는 같은 GameObject에 연결한다. 기존 함수 이름·Event 시점을 임의로 바꾸지 않는다.
 - 타격 Handler의 `_targetLayer`, 기존 SO 값·GUID·Prefab Override를 보존한다. 역할별 Attack과 AnimatorAttackType은 Player 루트의 `PlayerAttackHandler`에 설정한다.
-- 지정·신규 Clip과 End Clip은 `Assets/Prefabs/Agent/Player/Animations/`, 공격 SO는 `Assets/Prefabs/Agent/Player/ScriptableObjects/Attacks/`, 전용 SO 전략 클래스는 `Assets/Scripts/FSM/Player/Attack/AttackStrategy/`에 배치한다. 기존 사용자 경로·공유 에셋은 필요 없이 이동하지 않는다.
+- 지정·신규 Clip은 `Assets/Art/Character/Animations/Player/`(원본 동작은 SPUM `CustomAnimation/`), 공격 SO는 `Assets/Prefabs/Agent/Player/ScriptableObjects/Attacks/`, 전용 SO 전략 클래스는 `Assets/Scripts/FSM/Player/Attack/AttackStrategy/`에 배치한다. 기존 사용자 경로·공유 에셋은 필요 없이 이동하지 않는다.
 - Scene·Prefab·Animator·Clip·SO는 Unity Editor API로 변경한다. CLI는 샌드박스 밖에서 실행한다. 미저장 Scene을 자동 저장·재로드하지 않으며, 연결 불가 시 수동 설정 위치·값을 안내한다.
 - 코드 주석은 짧은 단답형으로 작성한다. 과도한 throw 검증·중복 null 체크·임시 Migration·Verification 스크립트를 추가하지 않는다.
 

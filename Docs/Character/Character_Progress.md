@@ -8,9 +8,9 @@ Player·몬스터·보스·NPC의 외형과 애니메이션, 장비 외형 반�
 
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
-| 연결 방식 | 완료 | 시험 Player(`Assets/Scenes/Tests/SPUM/`)로 SPUM 클립을 우리 Animator Controller에서 재생해 FSM 동작을 확인했다. 배율 1.6, 정렬은 기존 정렬 레이어의 Sorting Group으로 확정했다. |
-| Player | 미시작 | `Hero` 자식의 단일 Sprite 애니메이션(`Hero_Anim`, PPU 20)이다. 연결 방식 확정 뒤 4주 차 5단계에서 SPUM 캐릭터로 바꾼다. |
-| Title 기사 | 완료 | SPUM 캐릭터 `SPUM_20260927163048106`이 기본 대기 동작으로 서 있다. Prefab이 git이 무시하는 `@tempAssets` 안에 있다. Player 교체 때 같은 캐릭터로 바꾸고 자세를 정한다. |
+| 연결 방식 | 완료 | 시험 Scene(`Assets/Scenes/Tests/SPUM_Player_Test.unity`)에서 SPUM 클립을 우리 Animator Controller에서 재생해 FSM 동작을 확인했다. 배율 1.6, 정렬은 기존 정렬 레이어의 Sorting Group으로 확정했다. |
+| Player | 완료 | Player Prefab의 표시 자식이 SPUM 기사(`Knight`, Controller `Player_SPUM`)다. 콤보는 끝 동작 없이 약 0.9초, 공중 공격은 칼 3회전(`ATTACK_AIR`, 공중에서 1회)이고 Rigidbody2D 보간을 켰다. 기존 Hero 클립·Controller는 지웠다. |
+| Title 기사 | 완료 | Player와 같은 `Knight` Prefab이 모닥불 옆에 앉아 쉰다(`Title_Knight` Controller, `sit_idle`). |
 | Goblin·Skeleton | 미시작 | 단일 Sprite 애니메이션이다. 사람형 공용 Controller로 `MS_Orc`·`Undead` 캐릭터로 바꾼다. |
 | FlyingEye | 보류 | SPUM에 대신할 캐릭터가 없어 기존 Sprite로 둔다. 다른 교체를 마친 뒤 역할 교체·삭제 여부를 정한다. |
 | 보스 | 미시작 | DemonSlime(슬라임)이다. 왕좌를 지키는 사람형 보스로 바꾸며, 패턴은 그 단계 시작 전에 설계한다. |
@@ -25,7 +25,7 @@ Player·몬스터·보스·NPC의 외형과 애니메이션, 장비 외형 반�
 
 - SPUM(`@tempAssets/6_Tools/SPUM`) 코드는 수정하지 않는다.
 - 새 동작 애니메이션은 SPUM의 idle 클립을 복사해 부위 Transform 키를 조정해 만들고, SPUM `Resources/CustomAnimation/`에 둔다(작업 원본).
-- 게임에 쓰는 클립은 git이 추적하는 `Assets/Art/Character/Animations/`의 역할 폴더(`Player/`·`Monster/`·`Boss/`·`NPC/`)로 복사하고, 게임용 설정(Loop Time·판정 Event)은 복사본에만 한다. 캐릭터 Prefab·Controller도 `Assets/Art/Character/` 아래에 둔다. SPUM 원본 Sprite는 복사하지 않고 참조한다.
+- 게임에 쓰는 클립은 git이 추적하는 `Assets/Art/Character/Animations/`의 역할 폴더(`Player/`·`Monster/`·`Boss/`·`NPC/`·`Title/`)로 복사하고, 게임용 설정(Loop Time·판정 Event)은 복사본에만 한다. 캐릭터 Prefab·Controller도 `Assets/Art/Character/` 아래에 둔다. SPUM 원본 Sprite는 복사하지 않고 참조한다.
 
 ## 문서 운영
 

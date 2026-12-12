@@ -13,6 +13,8 @@ namespace ProjectRE
 
         /// <summary>복제본에 실행 의존성 주입. 사용하는 참조만 구현별 보관.</summary>
         public abstract void Initialize(PlayerAttackContext context);
+        /// <summary>전략 고유 사용 제한. 스태미나 외 조건이 없으면 항상 시작 가능.</summary>
+        public virtual bool CanStart => true;
         public abstract void Begin();
         public abstract void OnAttackFrame(int attackStep);
         public abstract void End();

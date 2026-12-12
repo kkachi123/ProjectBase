@@ -48,7 +48,7 @@ namespace ProjectRE
             _stamina = stamina;
             _animator = animator;
 
-            var context = new PlayerAttackContext(motor, combatInput, animator, hitHandler);
+            var context = new PlayerAttackContext(motor, combatInput, animator, hitHandler, groundDetector);
             foreach (AttackDefinition definition in _attackDefinitions)
             {
                 PlayerAttackSO strategy = CreateRuntimeAttack(definition.Attack);
@@ -57,12 +57,12 @@ namespace ProjectRE
             }
         }
 
-        /// <summary>전이 평가에서 접지·Stamina를 확인하고 전략만 선택한다. 비용은 State 진입 때 사용한다.</summary>
+        /// <summary>전이 평가에서 접지·전략 사용 제한·Stamina를 확인하고 전략만 선택한다. 비용은 State 진입 때 사용한다.</summary>
         public bool TryStartAttack()
         {
             PlayerAttackRole role = _groundDetector.IsGrounded ? PlayerAttackRole.GroundCombo : PlayerAttackRole.AirAttack;
             var attack = _strategies[role];
-            if (!_stamina.CanUse(attack.Strategy.UsedStamina))
+            if (!attack.Strategy.CanStart || !_stamina.CanUse(attack.Strategy.UsedStamina))
                 return false;
 
             _selectedAttack = attack;
