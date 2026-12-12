@@ -29,7 +29,7 @@
 | 획득 알림·대화 띠 | 알림 `message_slot_1.png`, 대화 `message_slot_2.png`(위아래 금선). 둘 다 색을 어둡게 곱한다. |
 | 체력·스태미나 바 | 채움 `red.png`·`green.png`, 금테 `rank_bar_bg.png`(9-slice) |
 | 보스 체력 바 | `exp_bar_bg.png`·`exp_bar_top.png` 또는 `red.png` |
-| 로딩 진행 바 | `progress_bar_bg.png`·`progress_bar_top.png` 또는 `rank_bar_bg.png`·`red.png` |
+| 로딩 진행 바 | 바탕 `progress_bar_bg.png`, 채움 `progress_bar_top.png`(가는 금색) |
 
 후보가 둘 이상인 항목은 해당 단계에서 화면에 놓아 보고 고른다.
 
@@ -91,7 +91,11 @@
   - 엔딩: 판을 빼고 어두운 막(검정 85%) 위 가운데에 "클리어"(금색 72), `Line 1`, 메시지(36), Title로(`MenuButton`)를 둔다.
   - 버튼 5개는 이전 `UIButtonSound` 설정을 그대로 옮겼다(장비 돌아가기는 `UI_Cancel`). Play Scene은 이제 예전 팩(`7_UI`) Sprite를 참조하지 않는다.
   - 검증: 컴파일 오류 0건, 화면 스크립트 참조 누락·Missing Script 0건을 확인했다. Play(1920×1080)에서 일시정지는 계속이 선택된 채 열리고 위아래 이동에 맞춰 밑줄이 하나만 옮겨 갔다. 장비 화면은 아이콘·이름·능력치(공격력 보너스 +1, 최대 체력 15)가 맞았고, 빈 칸 처리를 직접 호출해 아이콘이 꺼지고 "없음"이 나오는 것도 확인했다. 돌아가기와 Esc는 한 화면씩 닫으며 장비 버튼으로 선택을 되돌렸고, 마지막 Esc는 게임을 재개했다. 긴 대사는 띠 안에 두 줄로 들어갔고 대화 중 HUD가 숨겨졌다. 엔딩은 Title로가 선택된 채 열렸다. 모두 첫 실행에서 통과했고, Console에는 Account API 경고만 있었으며 저장 파일은 바뀌지 않았다.
-- [ ] 5. 로딩: `Loading`의 배경·진행 바·글자를 새 배치와 외형으로 바꾼다.
+- [x] 5. 로딩: `Loading`의 배경·진행 바·글자를 새 배치와 외형으로 바꾼다.
+  - `progress_bar_bg`(가로 2727px라 최대 크기 4096)·`progress_bar_top`을 `Assets/Art/UI/Artsystack/`에 복사했다.
+  - `Loading` 배경은 불투명 검정이다. 오른쪽 아래(58, 32px 안쪽) `Progress`(360×60)에 "불러오는 중"(30), 진행률 `loadingText`(24, 흐린 색), 6px 진행 바 `loadingBar`를 둔다.
+  - Slider는 손잡이 영역을 지우고 조작·색 변화·키 탐색을 껐다. 채움 영역 여백은 0이다. `LoadingUI` 연결과 코드, 즉시 표시하는 흐름은 그대로다.
+  - 검증: 참조 누락·Missing Script 0건을 확인했다. Title Play에서 로딩을 직접 켜 0%·42%·100%의 채움과 글자를 확인했다. 이어하기 때 로딩이 켜졌다가 런 시작 뒤 꺼지고 암전이 풀렸으며, 일시정지 Title로 복귀 뒤에도 암전이 풀리고 이어하기가 선택됐다. 모두 첫 실행에서 통과했고, Console에는 Account API 경고만 있었으며 저장 파일은 바뀌지 않았다.
 - [ ] 6. 보스 체력 바: 교전 시작 이벤트를 분리하고, 체력 바 UI와 등록 연결을 만든다.
 - [ ] 7. 전체 확인과 문서 갱신: 아래 검증 기준을 Play로 확인하고 UI 진행 현황을 갱신한다.
 
