@@ -7,33 +7,34 @@
 ## 연결 현황
 
 ### 배경음
+-- 다듬기 단계에서 배경음은 던전 컨셉을 고려하여 설정한다. 배경사운드(바람소리), 배경음악등이 구분될수 있음.
 
 | 확인 | Cue | 재생 시점 | 연결 위치 | 음량 | 사운드 경로 | 메모 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `BGM_Title` | Title 화면 | Title Scene `SceneBgm` | 0.6 | `Fantasy Music Suite/Ancient Ruins (Calm) Full.wav` (127.76s) |  |
-| [ ] | `BGM_Forest` | 맵 1·2·3·5 | 각 맵 Scene `SceneBgm` | 0.78 | `Fantasy Music Suite/Exploring Ambient Loop.wav` (72.0s) |  |
-| [ ] | `BGM_Shrine` | 맵 4 동굴 사당 | Map_04 `SceneBgm` | 0.69 | `Fantasy Music Suite/Cathedral Long Loop.wav` (64.0s) |  |
-| [ ] | `BGM_Boss` | 맵 6 보스방 | Map_06 `SceneBgm` | 1.0 | `Fantasy Music Suite/Combat Loop.wav` (39.27s) |  |
-| [ ] | `BGM_Ending` | 엔딩 화면 | Play Scene `EndingScreen` | 0.48 | `Empire Game/Empire Game/Ambience_Loops/Empire_Game_Ambience_Loop_Music_Sad_Loss_Full_Cm_95.wav` (28.0s) |  |
+| [v] | `BGM_Title` | Title 화면 | Title Scene `SceneBgm` | 0.6 | `Fantasy Music Suite/Ancient Ruins (Calm) Full.wav` (127.76s) |  |
+| [v] | `BGM_Forest` | 맵 1·2·3·5 | 각 맵 Scene `SceneBgm` | 0.78 | `Fantasy Music Suite/Exploring Ambient Loop.wav` (72.0s) |  |
+| [v] | `BGM_Shrine` | 맵 4 동굴 사당 | Map_04 `SceneBgm` | 0.69 | `Fantasy Music Suite/Cathedral Long Loop.wav` (64.0s) |  |
+| [v] | `BGM_Boss` | 맵 6 보스방 | Map_06 `SceneBgm` | 1.0 | `Fantasy Music Suite/Combat Loop.wav` (39.27s) |  |
+| [v] | `BGM_Ending` | 엔딩 화면 | Play Scene `EndingScreen` | 0.48 | `Empire Game/Empire Game/Ambience_Loops/Empire_Game_Ambience_Loop_Music_Sad_Loss_Full_Cm_95.wav` (28.0s) |  |
 
 ### UI
 
 | 확인 | Cue | 재생 시점 | 연결 위치 | 음량 | 사운드 경로 | 메모 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `UI_Move` | 버튼 선택 이동 | Title·Play Scene `UIButtonSound` | 0.75 | `Empire Game/Empire Game/Menu_UI/Empire_Game_Menu_User_Interface_UI_Navigation_1_Click_Snap_Tone.wav` (0.13s) |  |
-| [ ] | `UI_Confirm` | 버튼 결정 | Title·Play Scene `UIButtonSound` | 1.0 | `Empire Game/Empire Game/Menu_UI/Empire_Game_Menu_User_Interface_UI_Select_1_Stone_Rock_Hit_Click.wav` (0.4s) |  |
-| [ ] | `UI_Pause` | 일시정지 열기 | Play Scene `PauseController` | 0.44 | `Empire Game/Empire Game/Menu_UI/Empire_Game_Menu_User_Interface_Open_Paper_Quest_Log_3_UI_Crinkle_Map_1.wav` (1.07s) |  |
-| [ ] | `UI_Cancel` | `Esc`로 닫기, 장비 화면 뒤로 버튼, Title 새 게임 확인 창 `Deny` | Play·Title Scene `PauseController`·`UIButtonSound` | 1.0 | `Empire Game/Empire Game/Menu_UI/Empire_Game_Menu_User_Interface_UI_Cancel_1_Stone_Rock_Metal_Hit.wav` (0.35s) |  |
+| [v] | `UI_Move` | 버튼 선택 이동 | Title·Play Scene `UIButtonSound` | 0.75 | `Empire Game/Empire Game/Menu_UI/Empire_Game_Menu_User_Interface_UI_Navigation_1_Click_Snap_Tone.wav` (0.13s) |  |
+| [v] | `UI_Confirm` | 버튼 결정 | Title·Play Scene `UIButtonSound` | 1.0 | `Empire Game/Empire Game/Menu_UI/Empire_Game_Menu_User_Interface_UI_Select_1_Stone_Rock_Hit_Click.wav` (0.4s) |  |
+| [ ] | `UI_Pause` | 일시정지 열기 | Play Scene `PauseController` | 0.44 | `Empire Game/Empire Game/Menu_UI/Empire_Game_Menu_User_Interface_Open_Paper_Quest_Log_3_UI_Crinkle_Map_1.wav` (1.07s) -> -> Empire_Game_Menu_User_Interface_UI_Wooden_Tab_Navigation_Turn_Page_Click_4 로 변경 |  |
+| [v] | `UI_Cancel` | `Esc`로 닫기, 장비 화면 뒤로 버튼, Title 새 게임 확인 창 `Deny` | Play·Title Scene `PauseController`·`UIButtonSound` | 1.0 | `Empire Game/Empire Game/Menu_UI/Empire_Game_Menu_User_Interface_UI_Cancel_1_Stone_Rock_Metal_Hit.wav` (0.35s) |  |
 
 ### Player·월드
 
 | 확인 | Cue | 재생 시점 | 연결 위치 | 음량 | 사운드 경로 | 메모 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `SFX_Jump` | 점프 | Player `PlayerSoundEmitter` | 1.0 | `Footsteps Pack Expanded/Loops/Jumps/Jump01.wav` (0.87s)<br>`Footsteps Pack Expanded/Loops/Jumps/Jump03.wav` (0.56s)<br>`Footsteps Pack Expanded/Loops/Jumps/Jump05.wav` (0.59s) |  |
-| [ ] | `SFX_Land` | 낙하 후 착지 | Player `PlayerSoundEmitter` | 0.48 | `Footsteps Pack Expanded/Loops/Jumps/Jump08.wav` (1.34s)<br>`Footsteps Pack Expanded/Loops/Jumps/Jump10.wav` (1.4s)<br>`Footsteps Pack Expanded/Loops/Jumps/Jump21.wav` (1.22s) |  |
-| [ ] | `SFX_Footstep` | 지상 이동(달리기 클립의 발 닿는 프레임, 0.167초 간격) | Player `PlayerSoundEmitter` | 1.0 | `Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps01.wav` (0.39s)<br>`Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps04.wav` (0.48s)<br>`Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps07.wav` (0.52s)<br>`Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps08.wav` (0.29s)<br>`Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps10.wav` (0.37s) |  |
-| [ ] | `SFX_Dash` | Dash | Player `PlayerSoundEmitter` | 0.68 | `Empire Game/Empire Game/Warfare/Empire_Game_Warfare_Movement_Woosh_Wind_Fly_Transition_1.wav` (2.31s)<br>`Empire Game/Empire Game/Warfare/Empire_Game_Warfare_Movement_Woosh_Wind_Fly_Transition_2.wav` (1.45s) |  |
-| [ ] | `SFX_AttackSwing` | 공격 휘두르기 | Player `PlayerSoundEmitter` | 0.84 | `Ancient Game/Ancient_Game_16bit/Gore_and_Warfare/Ancient_Game_Sword_Swing_Dry.wav` (1.5s)<br>`Ancient Game/Ancient_Game_16bit/Gore_and_Warfare/Ancient_Game_Sword_Weapon_Swing_Ring.wav` (1.37s)<br>`Ancient Game/Ancient_Game_16bit/Gore_and_Warfare/Ancient_Game_Sword_Weapon_Swing_Ring_2.wav` (1.37s)<br>`Ancient Game/Ancient_Game_16bit/Gore_and_Warfare/Ancient_Game_Sword_Weapon_Swing_Ring_3.wav` (1.37s) |  |
+| [v] | `SFX_Jump` | 점프 | Player `PlayerSoundEmitter` | 1.0 | `Footsteps Pack Expanded/Loops/Jumps/Jump01.wav` (0.87s)<br>`Footsteps Pack Expanded/Loops/Jumps/Jump03.wav` (0.56s)<br>`Footsteps Pack Expanded/Loops/Jumps/Jump05.wav` (0.59s) |  |
+| [v] | `SFX_Land` | 낙하 후 착지 | Player `PlayerSoundEmitter` | 0.48 | `Footsteps Pack Expanded/Loops/Jumps/Jump08.wav` (1.34s)<br>`Footsteps Pack Expanded/Loops/Jumps/Jump10.wav` (1.4s)<br>`Footsteps Pack Expanded/Loops/Jumps/Jump21.wav` (1.22s) |  |
+| [v] | `SFX_Footstep` | 지상 이동(달리기 클립의 발 닿는 프레임, 0.167초 간격) | Player `PlayerSoundEmitter` | 1.0 | `Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps01.wav` (0.39s)<br>`Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps04.wav` (0.48s)<br>`Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps07.wav` (0.52s)<br>`Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps08.wav` (0.29s)<br>`Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps10.wav` (0.37s) |  |
+| [ ] | `SFX_Dash` | Dash | Player `PlayerSoundEmitter` | 0.68 | `Empire Game/Empire Game/Warfare/Empire_Game_Warfare_Movement_Woosh_Wind_Fly_Transition_1.wav` (2.31s)<br>`Empire Game/Empire Game/Warfare/Empire_Game_Warfare_Movement_Woosh_Wind_Fly_Transition_2.wav` (1.45s)-> 2로만 |   |
+| [v] | `SFX_AttackSwing` | 공격 휘두르기 | Player `PlayerSoundEmitter` | 0.84 | `Ancient Game/Ancient_Game_16bit/Gore_and_Warfare/Ancient_Game_Sword_Swing_Dry.wav` (1.5s)<br>`Ancient Game/Ancient_Game_16bit/Gore_and_Warfare/Ancient_Game_Sword_Weapon_Swing_Ring.wav` (1.37s)<br>`Ancient Game/Ancient_Game_16bit/Gore_and_Warfare/Ancient_Game_Sword_Weapon_Swing_Ring_2.wav` (1.37s)<br>`Ancient Game/Ancient_Game_16bit/Gore_and_Warfare/Ancient_Game_Sword_Weapon_Swing_Ring_3.wav` (1.37s) |  |
 | [ ] | `SFX_AttackHit` | 공격 적중 | Player `PlayerSoundEmitter` | 0.9 | `Ancient Game/Ancient_Game_16bit/Gore_and_Warfare/Ancient_Game_Bloody_Hit.wav` (1.5s)<br>`Ancient Game/Ancient_Game_16bit/Gore_and_Warfare/Ancient_Game_Weapon_Blood_Hit_1.wav` (1.25s)<br>`Ancient Game/Ancient_Game_16bit/Gore_and_Warfare/Ancient_Game_Weapon_Blunt_Hit.wav` (1.71s) |  |
 | [ ] | `SFX_Damaged` | Player 피격 | Player `PlayerSoundEmitter` | 0.74 | `Ancient Game/Ancient_Game_16bit/Monster_Voice/Ancient_Game_Character_Male_Grunt.wav` (0.37s) | **교체 필요** |
 | [ ] | `SFX_Death` | Player 사망 | Player `PlayerSoundEmitter` | 0.73 | `Ancient Game/Ancient_Game_16bit/Monster_Voice/Ancient_Game_Character_Scream.wav` (2.0s) | **교체 필요** |
