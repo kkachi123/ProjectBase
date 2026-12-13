@@ -88,7 +88,8 @@
   - 새 Cue 18개: 발걸음·착지, UI 취소, Goblin·Skeleton·FlyingEye 공격·피격·사망, 보스 공격·피격·사망·등장, SpikeHead 충돌, 떨어지는 발판 붕괴. Skeleton 피격·사망은 뼈 소리가 없어 물체가 부서지는 소리로 대신했다.
   - Cue 음량은 클립의 최대 50ms 구간 RMS(배경음은 전체 RMS)를 재서 배경음 -28dB, UI -20dB, 발걸음 -26dB, 나머지 -14dB에 맞춘 초기값이다(1 초과는 1). 쓰는 클립 67개만 Import를 Vorbis 0.7로 바꾸고, 배경음은 Streaming, 효과음은 Decompress On Load·Mono, Empire(96kHz)는 44.1kHz로 낮췄다.
   - 몬스터 공통 Prefab(`BasicMonster`·`BasicFlyingMonster`)과 `DemonSlime`에 `MonsterSoundEmitter`를 붙이고 종류별 Cue는 변형 Prefab에서 지정했다. `Play` Scene의 장비 화면 뒤로 버튼과 `PauseController`에 `UI_Cancel`을 지정했다.
-  - 남은 항목: 사운드 매칭표([사운드 매칭표](../../Sound/Sound_Matching_Table.md))의 교체 필요 Cue 8개를 사용자가 고른 후보로 교체, 발걸음을 5단계에서 만든 SPUM Player 달리기 클립의 발 닿는 프레임 Animation Event로 재생(현재 0.32초 간격 재생). `Title` 새 게임 확인 창 `Deny` 버튼 취소음은 4단계에서 지정한다.
+  - 발걸음은 SPUM Player 달리기 클립(`MOVE`)의 두 발이 닿는 프레임(0·0.167초) Animation Event로 재생하고(`AnimationFootstepRelay`), 착지 후 0.15초는 내지 않는다. 효과음이 겹치면 쉬는 AudioSource를 먼저 써서, 발걸음이 이어져도 긴 효과음이 끊기지 않는다. `Title` 새 게임 확인 창 `Deny`는 4단계에서 `UI_Cancel`을 지정했다.
+  - 남은 항목: [사운드 매칭표](../../Sound/Sound_Matching_Table.md)의 교체 필요 Cue 8개를 사용자가 고른 후보로 교체.
   - 검증: Cue 35개 모두 클립이 있고 임시 클립 참조가 없으며, 7개 Prefab의 Cue 참조가 모두 채워졌다. Play에서 맵별 배경음(거점·맵 2·5 숲, 4 사당, 6 보스), 발걸음(착지 직후에는 나지 않음)·착지·점프, 일시정지 열기·`Esc` 닫기, 발판 붕괴, SpikeHead 충돌, Goblin·Skeleton·FlyingEye·보스의 공격·피격·사망, 보스 등장(구역 진입 전에는 나지 않음)이 해당 Cue로 재생됐다. 첫 실행에서 통과했고 게임 Console 오류 0건이었다. 저장 파일은 백업 후 되돌렸다. 소리가 어울리는지와 음량 균형은 사용자가 듣고 확인한다.
 - [ ] 7. 플레이테스트와 수정: 처음 하는 플레이어가 새 게임부터 엔딩까지 플레이하며 시간과 막힌 곳을 기록하고, 사용자가 분량 대응을 정한 뒤 밸런스·버그를 고친다. 결과: 분량 대응이 정해져 반영되고 알려진 진행 차단 버그가 없다.
 - [ ] 8. PC 빌드: 빌드 설정을 정리하고 Windows 빌드를 만든다. 결과: 빌드 실행 파일로 새 게임·이어하기·엔딩·종료가 동작한다.

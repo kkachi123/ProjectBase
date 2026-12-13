@@ -348,7 +348,8 @@ MonoBehaviour:
   _attackHit: {fileID: 11400000, guid: 5d0f2782c0ec35a40bd365c48adf3d29, type: 2}
   _damaged: {fileID: 11400000, guid: 8534fd3eb876069418433afe14eeb010, type: 2}
   _death: {fileID: 11400000, guid: caeb99bfe57af1c479195f218228dfb9, type: 2}
-  _footstepInterval: 0.32
+  _footstepRelay: {fileID: 9165531191392240032}
+  _landFootstepBlock: 0.15
   _footstepMinSpeed: 0.5
 --- !u!114 &7764610290282505989
 MonoBehaviour:
@@ -789,6 +790,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3423447707491359031, guid: 557b8ac1d93653d4891b5f181916ca49, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1943326645452230922}
+    - targetCorrespondingSourceObject: {fileID: 3423447707491359031, guid: 557b8ac1d93653d4891b5f181916ca49, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9165531191392240032}
   m_SourcePrefab: {fileID: 100100000, guid: 557b8ac1d93653d4891b5f181916ca49, type: 3}
 --- !u!212 &42430253260748707 stripped
 SpriteRenderer:
@@ -999,6 +1003,18 @@ MonoBehaviour:
   - {fileID: 619919993892484466}
   - {fileID: 4376747190130528366}
   - {fileID: 954651629510627214}
+--- !u!114 &9165531191392240032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8526701516124735266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ccffd39ea64f5644a28604a32aa3d9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.AnimationFootstepRelay
 --- !u!212 &8899096618961721772 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 2497698368412993465, guid: 557b8ac1d93653d4891b5f181916ca49, type: 3}

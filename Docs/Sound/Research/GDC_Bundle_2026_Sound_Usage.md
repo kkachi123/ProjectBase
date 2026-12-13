@@ -2,6 +2,8 @@
 
 `E:\SoundAsset\GDC Bundle`(Sonniss #GameAudioGDC Bundle Part 9)의 WAV 347개를 분석해 이 프로젝트의 `SoundCue`와 추가 재생 지점에 맞춘 후보를 정리한다. 파일별 내용·일반 사용처·적합도는 [전체 목록 CSV](GDC_Bundle_2026_Sound_Catalog.csv)에 있으며, 아래 번호는 CSV의 `번호` 열이다.
 
+> 현재 게임의 Cue는 `@tempAssets/9_Sound/` 팩 클립을 쓰며 이 번들은 쓰지 않는다. 아래 사용 규칙의 `Assets/Audio/` 복사 방식은 현재 규칙과 다르니, 번들 클립을 쓸 때는 [사운드 구조](../Architecture/Sound_Architecture.md#확장)의 Import 규칙을 따른다.
+
 ## 번들 개요
 
 | 항목 | 내용 |

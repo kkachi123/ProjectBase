@@ -2,7 +2,7 @@
 
 `SoundCue`별로 연결된 클립을 정리한 표다. 소리를 들어 보고 맞으면 확인 칸을 `[x]`로 바꾼다. 클립 교체는 Cue 에셋(`Assets/Prefabs/@Data/Sound/{Cue}.asset`)의 `Clips` 목록만 바꾸면 되고, 목록에 여러 개를 넣으면 재생할 때마다 하나를 무작위로 고른다. 사운드 경로는 `Assets/@tempAssets/9_Sound/` 기준이다.
 
-새로 고른 클립은 Import 설정(Vorbis 0.7, 효과음 Decompress On Load·Mono, 배경음 Streaming, 44.1kHz 이하)과 Cue 음량을 맞춰야 한다. 재생 구조와 규칙은 [사운드 진행 현황](Sound_Progress.md)을 따른다.
+새로 고른 클립은 Import 설정(Vorbis 0.7, 효과음 Decompress On Load·Mono, 배경음 Streaming, 44.1kHz 이하)과 Cue 음량을 맞춰야 한다. 재생 구조와 규칙은 [사운드 구조](Architecture/Sound_Architecture.md)를 따른다.
 
 ## 연결 현황
 
@@ -23,7 +23,7 @@
 | [ ] | `UI_Move` | 버튼 선택 이동 | Title·Play Scene `UIButtonSound` | 0.75 | `Empire Game/Empire Game/Menu_UI/Empire_Game_Menu_User_Interface_UI_Navigation_1_Click_Snap_Tone.wav` (0.13s) |  |
 | [ ] | `UI_Confirm` | 버튼 결정 | Title·Play Scene `UIButtonSound` | 1.0 | `Empire Game/Empire Game/Menu_UI/Empire_Game_Menu_User_Interface_UI_Select_1_Stone_Rock_Hit_Click.wav` (0.4s) |  |
 | [ ] | `UI_Pause` | 일시정지 열기 | Play Scene `PauseController` | 0.44 | `Empire Game/Empire Game/Menu_UI/Empire_Game_Menu_User_Interface_Open_Paper_Quest_Log_3_UI_Crinkle_Map_1.wav` (1.07s) |  |
-| [ ] | `UI_Cancel` | `Esc`로 닫기, 장비 화면 뒤로 버튼 | Play Scene `PauseController`·`UIButtonSound` | 1.0 | `Empire Game/Empire Game/Menu_UI/Empire_Game_Menu_User_Interface_UI_Cancel_1_Stone_Rock_Metal_Hit.wav` (0.35s) | Title 새 게임 확인 창 `Deny` 버튼 미연결 |
+| [ ] | `UI_Cancel` | `Esc`로 닫기, 장비 화면 뒤로 버튼, Title 새 게임 확인 창 `Deny` | Play·Title Scene `PauseController`·`UIButtonSound` | 1.0 | `Empire Game/Empire Game/Menu_UI/Empire_Game_Menu_User_Interface_UI_Cancel_1_Stone_Rock_Metal_Hit.wav` (0.35s) |  |
 
 ### Player·월드
 
@@ -31,7 +31,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [ ] | `SFX_Jump` | 점프 | Player `PlayerSoundEmitter` | 1.0 | `Footsteps Pack Expanded/Loops/Jumps/Jump01.wav` (0.87s)<br>`Footsteps Pack Expanded/Loops/Jumps/Jump03.wav` (0.56s)<br>`Footsteps Pack Expanded/Loops/Jumps/Jump05.wav` (0.59s) |  |
 | [ ] | `SFX_Land` | 낙하 후 착지 | Player `PlayerSoundEmitter` | 0.48 | `Footsteps Pack Expanded/Loops/Jumps/Jump08.wav` (1.34s)<br>`Footsteps Pack Expanded/Loops/Jumps/Jump10.wav` (1.4s)<br>`Footsteps Pack Expanded/Loops/Jumps/Jump21.wav` (1.22s) |  |
-| [ ] | `SFX_Footstep` | 지상 이동(0.32초 간격) | Player `PlayerSoundEmitter` | 1.0 | `Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps01.wav` (0.39s)<br>`Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps04.wav` (0.48s)<br>`Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps07.wav` (0.52s)<br>`Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps08.wav` (0.29s)<br>`Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps10.wav` (0.37s) | **수정 필요:** 걷는 모션과 박자가 맞지 않음 |
+| [ ] | `SFX_Footstep` | 지상 이동(달리기 클립의 발 닿는 프레임, 0.167초 간격) | Player `PlayerSoundEmitter` | 1.0 | `Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps01.wav` (0.39s)<br>`Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps04.wav` (0.48s)<br>`Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps07.wav` (0.52s)<br>`Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps08.wav` (0.29s)<br>`Footsteps Pack Expanded/SingleSteps/GrassSteps/GrassSteps10.wav` (0.37s) |  |
 | [ ] | `SFX_Dash` | Dash | Player `PlayerSoundEmitter` | 0.68 | `Empire Game/Empire Game/Warfare/Empire_Game_Warfare_Movement_Woosh_Wind_Fly_Transition_1.wav` (2.31s)<br>`Empire Game/Empire Game/Warfare/Empire_Game_Warfare_Movement_Woosh_Wind_Fly_Transition_2.wav` (1.45s) |  |
 | [ ] | `SFX_AttackSwing` | 공격 휘두르기 | Player `PlayerSoundEmitter` | 0.84 | `Ancient Game/Ancient_Game_16bit/Gore_and_Warfare/Ancient_Game_Sword_Swing_Dry.wav` (1.5s)<br>`Ancient Game/Ancient_Game_16bit/Gore_and_Warfare/Ancient_Game_Sword_Weapon_Swing_Ring.wav` (1.37s)<br>`Ancient Game/Ancient_Game_16bit/Gore_and_Warfare/Ancient_Game_Sword_Weapon_Swing_Ring_2.wav` (1.37s)<br>`Ancient Game/Ancient_Game_16bit/Gore_and_Warfare/Ancient_Game_Sword_Weapon_Swing_Ring_3.wav` (1.37s) |  |
 | [ ] | `SFX_AttackHit` | 공격 적중 | Player `PlayerSoundEmitter` | 0.9 | `Ancient Game/Ancient_Game_16bit/Gore_and_Warfare/Ancient_Game_Bloody_Hit.wav` (1.5s)<br>`Ancient Game/Ancient_Game_16bit/Gore_and_Warfare/Ancient_Game_Weapon_Blood_Hit_1.wav` (1.25s)<br>`Ancient Game/Ancient_Game_16bit/Gore_and_Warfare/Ancient_Game_Weapon_Blunt_Hit.wav` (1.71s) |  |
@@ -170,6 +170,5 @@
 
 | 확인 | 대상 | 상태 |
 | --- | --- | --- |
-| [ ] | Title 새 게임 확인 창 `Deny` 버튼 취소음 | `UIButtonSound`의 결정 Cue를 `UI_Cancel`로 지정 필요 |
 | [ ] | 톱날 회전음 | 맞는 클립 없음. 계속 나는 소리라 거리 처리가 필요 |
 | [ ] | 지름길 문 열림음 | 맵 다듬기 기간에 문 그래픽과 함께 연결 |
