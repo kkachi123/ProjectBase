@@ -13,7 +13,8 @@ namespace ProjectRE
 
         private AudioSource[] _sfxSources;
         private readonly AudioSource[] _bgmSources = new AudioSource[2];
-        private int _nextSfxIndex;
+        // 효과음 AudioSource별 마지막 재생 시작 시각(실제 시간).
+        private float[] _sfxStartTimes;
         private int _activeBgmIndex;
         private SoundCue _currentBgm;
         private Coroutine _bgmFade;
@@ -27,6 +28,7 @@ namespace ProjectRE
         private void Awake()
         {
             _sfxSources = new AudioSource[_sfxSourceCount];
+            _sfxStartTimes = new float[_sfxSourceCount];
             for (int i = 0; i < _sfxSources.Length; i++)
                 _sfxSources[i] = CreateSource(loop: false);
 
@@ -34,11 +36,12 @@ namespace ProjectRE
                 _bgmSources[i] = CreateSource(loop: true);
         }
 
-        /// <summary>효과음을 재생한다. 효과음 AudioSource를 차례로 돌려 쓴다.</summary>
+        /// <summary>효과음을 재생한다. 쉬는 AudioSource를 먼저 쓰고, 모두 재생 중이면 가장 먼저 시작한 소리를 끊는다.</summary>
         public void Play(SoundCue cue)
         {
-            AudioSource source = _sfxSources[_nextSfxIndex];
-            _nextSfxIndex = (_nextSfxIndex + 1) % _sfxSources.Length;
+            int index = PickSfxSourceIndex();
+            AudioSource source = _sfxSources[index];
+            _sfxStartTimes[index] = Time.unscaledTime;
 
             source.clip = PickClip(cue);
             source.volume = cue.Volume * _sfxVolume * _masterVolume;
@@ -100,6 +103,17 @@ namespace ProjectRE
             from.Stop();
             to.volume = BgmTargetVolume;
             _bgmFade = null;
+        }
+
+        private int PickSfxSourceIndex()
+        {
+            int oldest = 0;
+            for (int i = 0; i < _sfxSources.Length; i++)
+            {
+                if (!_sfxSources[i].isPlaying) return i;
+                if (_sfxStartTimes[i] < _sfxStartTimes[oldest]) oldest = i;
+            }
+            return oldest;
         }
 
         private static AudioClip PickClip(SoundCue cue) => cue.Clips[Random.Range(0, cue.Clips.Length)];

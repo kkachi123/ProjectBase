@@ -16,8 +16,10 @@ namespace ProjectRE
         [SerializeField] private SoundCue _attackHit;
         [SerializeField] private SoundCue _damaged;
         [SerializeField] private SoundCue _death;
-        [Tooltip("지상에서 움직이는 동안 발걸음 소리를 내는 간격(초)입니다.")]
-        [SerializeField, Min(0.05f)] private float _footstepInterval = 0.32f;
+        [Tooltip("이동 클립의 발 닿는 프레임 Event를 전달하는 표시 자식의 중계 컴포넌트입니다.")]
+        [SerializeField] private AnimationFootstepRelay _footstepRelay;
+        [Tooltip("착지 후 이 시간(초) 동안은 발걸음 소리를 내지 않아 착지음과 겹치지 않게 합니다.")]
+        [SerializeField, Min(0f)] private float _landFootstepBlock = 0.15f;
         [Tooltip("이 속도보다 빠르게 수평 이동할 때만 발걸음 소리를 냅니다.")]
         [SerializeField, Min(0f)] private float _footstepMinSpeed = 0.5f;
 
@@ -27,7 +29,7 @@ namespace ProjectRE
         private SoundManager _sound;
         private readonly CompositeDisposable _subscriptions = new();
         private Type _currentState;
-        private float _footstepTimer;
+        private float _landedTime = float.NegativeInfinity;
 
         private void Awake()
         {
@@ -50,6 +52,7 @@ namespace ProjectRE
 
             _hitHandler.Performed += OnAttackPerformed;
             _hitHandler.HitLanded += OnAttackHitLanded;
+            _footstepRelay.Stepped += OnFootstep;
 
             Health health = _controller.Health;
             health.CurrentHealth.Pairwise()
@@ -61,24 +64,6 @@ namespace ProjectRE
                 .AddTo(_subscriptions);
         }
 
-        private void Update()
-        {
-            if (_sound == null || _currentState != typeof(GroundedState)) return;
-
-            if (Mathf.Abs(_body.linearVelocity.x) < _footstepMinSpeed)
-            {
-                // 멈췄다가 다시 걸으면 첫 발걸음이 바로 나도록 한다.
-                _footstepTimer = 0f;
-                return;
-            }
-
-            _footstepTimer -= Time.deltaTime;
-            if (_footstepTimer > 0f) return;
-
-            _sound.Play(_footstep);
-            _footstepTimer = _footstepInterval;
-        }
-
         private void OnDestroy()
         {
             if (_sound == null) return;
@@ -86,6 +71,7 @@ namespace ProjectRE
             _controller.StateChanged -= OnStateChanged;
             _hitHandler.Performed -= OnAttackPerformed;
             _hitHandler.HitLanded -= OnAttackHitLanded;
+            _footstepRelay.Stepped -= OnFootstep;
             _subscriptions.Dispose();
         }
 
@@ -96,11 +82,20 @@ namespace ProjectRE
             else if (stateType == typeof(GroundedState) && _currentState == typeof(FallState))
             {
                 _sound.Play(_land);
-                // 착지음과 첫 발걸음이 겹치지 않게 한 간격을 미룬다.
-                _footstepTimer = _footstepInterval;
+                _landedTime = Time.time;
             }
 
             _currentState = stateType;
+        }
+
+        // 대기·이동 Blend Tree에서는 멈춰 있어도 이동 클립 Event가 올 수 있어 속도로 거른다.
+        private void OnFootstep()
+        {
+            if (_currentState != typeof(GroundedState)) return;
+            if (Mathf.Abs(_body.linearVelocity.x) < _footstepMinSpeed) return;
+            if (Time.time - _landedTime < _landFootstepBlock) return;
+
+            _sound.Play(_footstep);
         }
 
         private void OnAttackPerformed() => _sound.Play(_attackSwing);
