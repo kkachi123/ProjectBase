@@ -5,6 +5,8 @@ Player·몬스터·보스·NPC의 외형과 애니메이션, 장비 외형 반�
 ## 현재 상태
 
 > 2026-12-12 SPUM으로 캐릭터를 바꾸는 계획을 세웠다. [SPUM 캐릭터 교체 계획](Work/SPUM_Character_Replacement_Plan.md)
+>
+> 2026-12-13 SPUM 제작·클립 재사용·모션 편집 범위를 조사했다. 다른 체크아웃의 Knight 표시에는 SPUM 원본과 동일한 `.meta`가 필요하다. [SPUM 제작 범위 조사](Work/Result/SPUM_Capability_Review.md)
 
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
