@@ -60,7 +60,6 @@ namespace ProjectRE
                 return;
 
             _playerConnection.Disconnect();
-            _combat.Attack.CancelFollowUp();
             ExitCurrentState();
             _combat.MovementStop.Stop();
             if (_damageFlash != null)
