@@ -14,7 +14,7 @@ namespace ProjectRE
 
         internal sealed override bool CanEquip(BossAttackContext context) => context is GroundedBossAttackContext;
 
-        internal sealed override void Initialize(BossAttackContext context)
+        private protected sealed override void OnInitialize(BossAttackContext context)
         {
             var grounded = (GroundedBossAttackContext)context;
             Motor = grounded.Motor;

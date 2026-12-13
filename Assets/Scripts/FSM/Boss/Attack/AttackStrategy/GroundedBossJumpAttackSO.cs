@@ -103,6 +103,7 @@ namespace ProjectRE
                 _phase = JumpPhase.Landed;
                 Motor.StopHorizontal();
                 ApplyHit();
+                ExecuteFollowUp();
                 ShakeCameraOnLanding();
                 _context.SetJumpAirborne(false);
                 return;
