@@ -112,6 +112,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 
 - **Managers 연결:** Title에서 시작한 InGameChunk에서 맵·Player·HUD 초기화, 클리어 후 Title 복귀·재시작을 확인했다. InGame 직접 실행에서는 기존 InGameUI 초기화 오류가 재현됐으며, Player 사망 처리는 기존 오류 이력이 있다.
 - **Player Dash 참조 이력:** 과거 로그에는 Player Variant의 DashHandler 누락이 기록되어 있으나 현재 Variant에 컴포넌트가 있다. 현재 Prefab 초기화와 Play 동작을 다시 확인한다.
+- **Agent 간 물리 실행 계약:** Player 접지 갱신, 비행 몬스터 공격·후퇴, 보스 센서·공격 갱신은 실행 조건이 달라 공통 계약을 두지 않았다. 같은 호출과 상태가 더 반복되면 고정 주기 갱신 순서와 피격·사망 중단 조건을 대조해 검토한다.
 - **보스방 통합:** 데몬 슬라임은 InGame에 배치돼 있다. Title 이후 Run의 보스방 진입·처치 후 진행은 별도 작업이다.
 
 ## 관련 문서와 갱신
@@ -119,7 +120,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 개발·검증 상태와 
 - **기술 구조** — [Agent FSM 실행과 행동](Architecture/Agent_FSM_Architecture.md) · [공격 전략과 SO](Architecture/Attack_Strategy_Architecture.md) · [Combat Editor](Architecture/Combat_Editor_Architecture.md) · [투사체 ObjectPool](Architecture/Projectile_Pooling_Architecture.md)
 - [AI 협업 개발 절차](../AI_Assisted_Development_Workflow.md) · [Plan 작성 기준](../Skill/Plan_Guide.md)
 - [FSM Agent 제작](ProjectSkill/FSM_Agent_Creation_Guide.md) · [State 확장](ProjectSkill/FSM_State_Extension_Guide.md) · [지상 Monster 제작](ProjectSkill/FSM_Grounded_Monster_Creation_Guide.md) · [Player 공격 확장](ProjectSkill/Player_Attack_Extension_Guide.md)
-- [FSM 리팩토링 로그와 공격 SO 전환 이력](Refactoring_Log/FSM_Refactoring_Source_Log.md) · [Boss FSM 조사 기록](Hollow_Knight_Boss_Research/Research_Notes.md)
+- [FSM 리팩토링 로그와 공격 SO 전환 이력](Refactoring_Log/FSM_Refactoring_Source_Log.md) · [Boss FSM 조사 기록](Research/Hollow_Knight_Boss_Research/Research_Notes.md)
 
 각 작업을 마치면 이 문서의 상태·체크리스트·다음 작업을 갱신한다. 상세 변경과 관찰 근거는 로그에 남기고, 반복 작업 절차가 바뀌면 해당 Guide를 갱신한다. 확인하지 않은 결과는 미검증으로 유지한다.
 
