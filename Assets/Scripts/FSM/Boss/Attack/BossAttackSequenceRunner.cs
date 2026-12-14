@@ -93,12 +93,6 @@ namespace ProjectRE
             if (!HasSequence)
                 return;
 
-            if (result == BossAttackResult.Running)
-            {
-                Cancel();
-                return;
-            }
-
             _stepInProgress = false;
             _stepIndex++;
             if (result == BossAttackResult.LandingTimedOut || _leftArena || _stepIndex == _current.Steps.Length)

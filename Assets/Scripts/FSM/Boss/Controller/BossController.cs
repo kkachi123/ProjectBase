@@ -61,14 +61,7 @@ namespace ProjectRE
         protected override void Update()
         {
             // 상태 종료가 완료를 소비하기 전에 취소를 확정한다.
-            if (_combat.Attack.HasSequence)
-            {
-                if (Health.IsDead.Value || !_combat.Encounter.HasLivingPlayer)
-                    _combat.Attack.CancelSequence();
-                else if (!_combat.Encounter.HasPlayerInArena)
-                    _combat.Attack.LeaveArena(Time.time);
-            }
-
+            _combat.Attack.UpdateSequence(Time.time);
             base.Update();
         }
 

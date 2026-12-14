@@ -683,7 +683,15 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 
 - 2026-12-14. Inspector에서 기존 공격을 조합하고 조합별 간격을 조정할 수 있도록 패턴 SO와 개체별 Runner를 연결했다. 슬롯·Animator 타입·공격 SO 복제 수명은 기존 경로에 두고, Runner가 패턴 선택·진행과 재사용 시각을 맡는다. [공격 전략 구조](../Architecture/Attack_Strategy_Architecture.md#보스-공격)
 - Unity에서 패턴 6개, Animator 태그 6개, 사각형 타격 항목 4개와 Missing Script 0개를 확인했다. 보스방 Play에서 단독 공격, 두 연계, 동일 SO 재진입, 실제 착지 탄환과 검기, 착지 시간 초과, 구역 이탈·재진입, 비활성화·재활성화, 모션 완료 직후 보스 사망을 확인했다. 연계 B의 쿨타임이 남은 상태에서도 단독 BigAttack이 시작됐다.
-- 런타임 대상 교체는 임시 Player 준비 단계에서 중단됐다. 기존 보스의 공격 실행 중 초기화를 마친 Player를 교체하는 검증을 계획에 남겼다. [공격 패턴화 계획](../Work/Boss_Attack_Sequence_Plan.md#검증-기준)
+- 런타임 대상 교체는 임시 Player 준비 단계에서 중단됐다. 초기화를 마친 Player를 사용하는 재검증은 4.61절과 결과 문서에 기록했다. [공격 패턴화 결과](../Work/Result/Boss_Attack_Sequence_Result.md#검증)
+
+### 4.61 보스 취소 판단과 몬스터 공격 선택 분리
+
+- 보스 패턴의 취소 판단을 `BossAttackHandler.UpdateSequence`로 옮겼다. Handler가 초기화 시 받은 체력·구역 참조를 조회하고, Controller는 전이 평가 전에 호출한다. 취소는 Attack 종료 전에 처리돼, 진행 중인 단계가 Runner의 완료 경로로 들어오는 방어 분기를 제거했다.
+- 두 몬스터가 공유하는 자동 후보 선택과 쿨타임을 `MonsterAttackHandler`에 뒀다. 보스는 공통 슬롯 등록과 직접 예약을 사용한다. 중복 장착은 복제 전에 제외하고, Editor Play 초기화에 한해 중복 원본과 제외 패턴을 한 경고에 모은다. [공격 전략 구조](../Architecture/Attack_Strategy_Architecture.md)
+- 2026-12-14. 본 변경의 Unity 컴파일과 데몬 슬라임 Prefab의 참조·Missing Script를 확인했다. 보스방 Play 한 세션에서 Cleave·연계 B, 모션 중·단계 사이 이탈, Player·보스 사망, 보스 비활성화·재활성화, 실행 중 Player 교체를 확인했다. 잘못된 패턴 구성은 경고 한 번과 후보 제외로 확인했다. Goblin과 Flying Eye는 사거리 안의 후보로 공격하고 재사용 시각 이후 다음 공격을 시작했다.
+- 마무리에서 `MonsterAttackHandler`를 GUID를 유지해 `Monster/Attack/`으로 옮겼다. 제외 사유는 Editor 전용 메서드에 모았다. `HasSequence`는 Player 교체로 취소한 뒤 Idle 전이 전까지 들어올 수 있는 물리 실행과 Animation Event를 막는다. 업데이트된 연계와 경고, Prefab 세 종의 확인 결과는 결과 문서에 남겼다. [공격 패턴화 결과](../Work/Result/Boss_Attack_Sequence_Result.md#검증)
+- 미검증 항목 없음.
 
 ## 5. 검증 상태
 

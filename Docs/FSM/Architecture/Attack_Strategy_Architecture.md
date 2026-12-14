@@ -32,8 +32,9 @@ config:
             EnemyAttackHandler: { row: 4, column: 2 }
             EnemyAttackSO: { row: 4, column: 5 }
             BossAttackHandler: { row: 5, column: 1 }
-            GroundedMonsterAttackHandler: { row: 5, column: 2 }
-            FlyingMonsterAttackHandler: { row: 5, column: 3 }
+            MonsterAttackHandler: { row: 5, column: 2 }
+            GroundedMonsterAttackHandler: { row: 6, column: 2 }
+            FlyingMonsterAttackHandler: { row: 6, column: 3 }
 ---
 classDiagram
     direction TB
@@ -41,8 +42,9 @@ classDiagram
     AgentAttackHandler <|-- PlayerAttackHandler
     AgentAttackHandler <|-- EnemyAttackHandler
     EnemyAttackHandler <|-- BossAttackHandler
-    EnemyAttackHandler <|-- GroundedMonsterAttackHandler
-    EnemyAttackHandler <|-- FlyingMonsterAttackHandler
+    EnemyAttackHandler <|-- MonsterAttackHandler
+    MonsterAttackHandler <|-- GroundedMonsterAttackHandler
+    MonsterAttackHandler <|-- FlyingMonsterAttackHandler
     AgentAttackHandler --> AgentAttackSO : 복제·해제
     PlayerAttackHandler --> PlayerAttackSO : 역할 선택과 실행
     AgentAttackSO <|-- PlayerAttackSO
@@ -55,7 +57,8 @@ classDiagram
 | --- | --- |
 | `AgentAttackHandler` | 장착 항목별 실행 복제본을 초기화 때 한 번 만들고 추적한다. 재활성화 때 재사용하고, 개체 제거 때 Controller가 State를 종료한 뒤 해제한다. |
 | `PlayerAttackHandler` | 접지 상태로 지상 콤보와 공중 공격 중 하나를 고르고 스태미나를 검사한다. |
-| `EnemyAttackHandler<TAttack>` | 일반 몬스터의 사거리·재사용 시각으로 후보를 고르거나 보스가 지정한 슬롯을 예약한다. 현재 공격과 예약을 따로 보관하고 `EnemyAttackSO`에 갱신·Animation Event·종료를 전달한다. |
+| `EnemyAttackHandler<TAttack>` | `RegisterAttackSlot`으로 실행 복제본을 장착한다. 현재 공격과 예약을 따로 보관하고 `EnemyAttackSO`에 갱신·Animation Event·종료를 전달한다. |
+| `MonsterAttackHandler<TAttack>` | `RegisterSelectableAttack`으로 장착한 공격을 후보에 넣고, 거리·재사용 시각을 충족한 후보 중 하나를 예약한다. 지상·비행 Handler가 기존 종료 조건에 따라 후보의 쿨타임을 시작한다. |
 | `AgentAttackSO` · `AttackHitData` | 타격 배열에 항목마다 피해량·오프셋·크기를 둔다. 지상 콤보는 Animation Event 단계의 항목을, 단일 공격은 첫 항목을 읽는다. |
 
 ## 복제본 초기화
@@ -79,7 +82,7 @@ flowchart LR
         PH --> PState["PlayerAttackState 진입<br>비용 1회 소비"]
     end
     subgraph E["일반 몬스터"]
-        ERule["전이 조건<br>대상 거리·쿨타임"] --> EH["EnemyAttackHandler<br>후보 예약"]
+        ERule["전이 조건<br>대상 거리·쿨타임"] --> EH["MonsterAttackHandler<br>후보 예약"]
         EH --> EState["Attack State 진입<br>예약 공격 실행"]
     end
     subgraph B["보스"]
@@ -100,14 +103,15 @@ Player는 입력·스태미나로, 적은 대상 거리·쿨타임으로 고른�
 
 일반 몬스터는 개체 안의 장착 공격이 재사용 시각을 공유한다. 보스는 개체별 Runner가 패턴마다 독립된 재사용 시각을 보관한다.
 
-[AttackTransition](../../../Assets/Scripts/FSM/Agent/StateControl/TransitionRules/Attack/AttackTransition.cs) · [PlayerAttackHandler](../../../Assets/Scripts/FSM/Player/Attack/PlayerAttackHandler.cs) · [EnemyAttackHandler](../../../Assets/Scripts/FSM/Agent/Combat/EnemyAttackHandler.cs)
+[AttackTransition](../../../Assets/Scripts/FSM/Agent/StateControl/TransitionRules/Attack/AttackTransition.cs) · [PlayerAttackHandler](../../../Assets/Scripts/FSM/Player/Attack/PlayerAttackHandler.cs) · [EnemyAttackHandler](../../../Assets/Scripts/FSM/Agent/Combat/EnemyAttackHandler.cs) · [MonsterAttackHandler](../../../Assets/Scripts/FSM/Monster/Attack/MonsterAttackHandler.cs)
 
 ## 보스 공격
 
 | 항목 | 내용 |
 | --- | --- |
 | 장착 | 보스 루트의 `BossAttackHandler`에 `BossAttackSO`와 Animator 타입을 설정한다. 각 `BossAttackSequenceSO`의 단계는 원본 SO로 장착 슬롯을 참조하고, 반복 단계는 그 슬롯의 실행 복제본을 사용한다. |
-| 초기화 | `BossCombatSetup`이 이동·타격·체력 참조를 넘긴다. Handler는 장착할 때 이동 구성과의 호환성을 확인하고, 모든 단계가 유효한 슬롯에 연결된 패턴을 후보로 등록한다. |
+| 초기화 | `BossCombatSetup`이 이동·타격·체력 참조를 넘긴다. Handler는 복제 전에 중복 SO와 이동 구성 호환성을 검사하고, 모든 단계가 유효한 슬롯에 연결된 패턴을 등록한다. Editor Play에서는 `WarnInvalidSetup`이 제외된 패턴의 이름과 사유를 초기화당 한 경고로 출력한다. |
+| 취소 판단 | `BossAttackHandler.UpdateSequence`가 보스 체력과 교전 구역을 읽고 사망·대상 상실 시 취소, 구역 이탈 시 후속 단계 중단을 처리한다. `BossController`가 이 메서드를 FSM 전이 평가 전에 호출한다. |
 | 단계 결과 | `BossAttackSO`가 실행 중·정상 완료·착지 시간 초과를 구분한다. Runner는 마지막 모션 종료, 착지 시간 초과 또는 구역 이탈로 패턴이 끝나는 시점에 두 간격을 시작한다. 대상 상실·교체와 사망·비활성화는 진행만 취소한다. |
 | 지상 전략 공유 | Cleave·JumpAttack은 방향 정렬·정지·타격 표시를 공유한다. JumpAttack은 보스가 준 콜백으로 공중 모션을 바꾸고, 바닥 접촉과 벽 감지는 `BodyTerrainProbe2D`에 맡긴다. Flying Eye 돌진·후퇴의 벽 거리 검사도 같은 Probe를 쓴다. |
 | 후속 공격 | 각 `BossAttackSO`에 `BossFollowUpAttackSO`를 장착할 수 있다. 주 전략이 타격 판정 직후 `ExecuteFollowUp()`을 부른다. 데몬 슬라임은 내려찍기 직후 검기를, 실제 착지 타격 직후 어깨 탄환 준비를 시작한다. 탄환 전략은 체력 구간을 고르고 `PooledBulletEmitter2D`에 발사를 요청한다. [투사체 ObjectPool](Projectile_Pooling_Architecture.md) |
