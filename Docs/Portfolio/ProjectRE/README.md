@@ -22,12 +22,12 @@ git 이력 기준이다. 포트폴리오에 쓸 구간은 정리할 때 고른�
 
 | Notion 절 | 주제 | 작성 방식 | 근거 |
 | --- | --- | --- | --- |
-| 02 FSM 구성과 전환 책임 | FSM 전이·조립 리팩토링(`FSM_Transition_Refactoring.md`) | 미지정 | [Agent FSM 리팩토링 결과](../../FSM/Work/Result/Agent_FSM_Refactoring_Result.md) · [Agent Setup 구조 통일 결과](../../FSM/Work/Result/Agent_Setup_Refactoring_Result.md) · [FSM 코드 규칙 정리 결과](../../FSM/Work/Result/FSM_Code_Rule_Cleanup_Result.md) · [FSM 로그](../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md) 1·2절 |
-| 03 공격 SO 전략과 실행 수명 | 공격 SO·Player 콤보 리팩토링(`Attack_SO_Refactoring.md`) | 미지정 | [FSM 로그](../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md) 4.5·4.11·4.29·4.35·4.36절 |
+| 02 FSM 구성과 전환 책임 | [FSM 전이·조립 리팩토링](FSM_Transition_Refactoring.md) | 미지정 | [Agent FSM 리팩토링 결과](../../FSM/Work/Result/Agent_FSM_Refactoring_Result.md) · [Agent Setup 구조 통일 결과](../../FSM/Work/Result/Agent_Setup_Refactoring_Result.md) · [FSM 코드 규칙 정리 결과](../../FSM/Work/Result/FSM_Code_Rule_Cleanup_Result.md) · [FSM 로그](../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md) 1·2절 |
+| 03 공격 SO 전략과 실행 수명 | [공격 SO·Player 콤보 리팩토링](Attack_SO_Refactoring.md) | 미지정 | [FSM 로그](../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md) 4.5·4.11·4.29·4.35·4.36절 |
 | 04 아이템 획득 알림과 장비 장착 반영 | 주제 문서 없음 | 미지정 | [진행 시스템 1주 차 결과](../../Progression/Work/Result/Progression_System_Week1_Result.md) · [기능 완성 3주 차 결과](../../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) |
 | 05 UI 책임 분리와 체력 반응형 데이터 | 주제 문서 없음 | 미지정 | [UI 디자인 수정 결과](../../UI/Work/Result/UI_Design_Revision_Result.md) |
-| 06 CombatEditor 제작과 현재 SO 구조 대응 | Combat Editor 리팩토링(`Combat_Editor_Refactoring.md`) | 미지정 | [FSM 로그](../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md) 4.18·4.29절 |
-| (새 절 후보) | 보스 Controller 책임 분리·투사체 풀(`Boss_Controller_Refactoring.md`) | 미지정 | [데몬 슬라임 전투 확장 결과](../../FSM/Work/Result/Demon_Slime_Combat_Expansion_Result.md) · [FSM 로그](../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md) 4.21·4.32절 |
+| 06 CombatEditor 제작과 현재 SO 구조 대응 | [Combat Editor 리팩토링](Combat_Editor_Refactoring.md) | 미지정 | [FSM 로그](../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md) 4.18·4.29절 |
+| (새 절 후보) | [보스 Controller 책임 분리·투사체 풀](Boss_Controller_Refactoring.md) | 미지정 | [데몬 슬라임 전투 확장 결과](../../FSM/Work/Result/Demon_Slime_Combat_Expansion_Result.md) · [FSM 로그](../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md) 4.21·4.32절 |
 | (새 절 후보) | 랜덤 맵에서 고정 맵 Additive로 전환 | 미지정 | [고정 맵 Additive 결과](../../Map/Fixed_Map/Work/Result/Fixed_Map_Additive_Result.md) · [그레이박스 지역 결과](../../Map/Fixed_Map/Work/Result/Greybox_Region_Week2_Result.md) |
 
 - 주제 문서 형식: 요약 → 작업 구간·기준 커밋 → 작성 방식 → 이전 구조(그림·문제) → 개선 구조(그림·변경) → 효과 → 근거. 결과 문서 내용은 복사하지 않고 요약과 링크로 둔다.
