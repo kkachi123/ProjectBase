@@ -23,7 +23,7 @@ flowchart LR
 | 구성 | 위치 | 책임 |
 | --- | --- | --- |
 | `UIManager` | `Managers/UIManager` | `Managers.UI`. 상주 `UIOverlayController`와 Play Scene이 등록한 `InGameUI`를 제공한다. |
-| `UIOverlayController`·`LoadingUI` | Title `Managers/OverlayCanvas` | 암전과 로딩 화면(Slider와 진행률 글자). 표시 시점은 `SceneFlowManager`·`ScreenTransition`이 정한다. 피격 깜빡임·일시정지 어둡게 메서드도 있지만 지금은 호출하는 곳이 없다. |
+| `UIOverlayController`·`LoadingUI` | Title `Managers/OverlayCanvas` | 암전과 로딩 화면(Slider와 진행률 글자). 표시 시점은 `SceneFlowManager`·`ScreenTransition`이 정한다. |
 | `InGameUI` | Play `UIRoot` | Play Scene UI 참조 묶음. `SetHUDActive`로 HUD 표시와 게임 일시정지를 함께 바꾼다. |
 
 - **Title:** 저장이 있으면 이어하기, 없으면 새 게임이 선택된 채 열린다. 시작하면 로딩 화면이 바로 켜지고 Run 시작 뒤 꺼진다.
