@@ -103,6 +103,6 @@ classDiagram
 1. `AdventureRunManager.StartRun()` → `MapManager.GenerateMap()` → `RoomMapFactory.TryCreate()`로 런타임 진입점을 확인한다.
 2. `MapGenerator.Generate()` → `MapPlanner.Create()`를 읽고 `MapPlan`과 `MapPlanValidator`를 비교한다.
 3. `MapBuilder.Build()`에서 방 ID와 계획의 선택을 실제 프리팹·타일로 바꾸는 부분을 읽는다. `RoomMapGeneratorWindow`의 컨텍스트와 비교하면 Undo 처리 차이를 볼 수 있다.
-4. [MapPlannerTests.cs](../../../Assets/Tests/EditMode/MapGeneration/MapPlannerTests.cs), [MapBuilderTests.cs](../../../Assets/Tests/EditMode/MapGeneration/MapBuilderTests.cs), [RoomMapPreviewTests.cs](../../../Assets/Tests/EditMode/MapGeneration/RoomMapPreviewTests.cs)에서 계획·실패 정리·미리보기 검증을 확인한다.
+4. 계획·실패 정리·미리보기를 검증하던 `MapPlannerTests.cs`, `MapBuilderTests.cs`, `RoomMapPreviewTests.cs`는 `e913d02b4`에서 삭제했다. 필요하면 그 커밋 이전 기록에서 참고한다.
 
 계산 코드는 [ProjectRE.MapGeneration.asmdef](../../../Assets/Scripts/Map/RoomTemplates/ProjectRE.MapGeneration.asmdef)에 속한다. Factory와 Run 관련 클래스는 프로젝트 기본 어셈블리에 있다. 정적 계획 검사는 실제 Player의 충돌·이동을 보증하지 않으므로 Play 검증이 별도로 필요하다.

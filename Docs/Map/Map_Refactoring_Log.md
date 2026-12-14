@@ -193,7 +193,7 @@
 ### 구현 진행
 
 - [MapVisualBuilder](../../Assets/Scripts/Map/RoomTemplates/MapVisualBuilder.cs)를 추가하고 `MapBuilder`가 방·패턴의 지형을 수집해 선택된 그래픽 타일을 적용하도록 연결했다. 설정의 그래픽 타일이 비어 있으면 기존 생성 흐름을 사용한다.
-- 음수 좌표와 방·패턴 셀 통합, 미지원 Collider, 중복 셀을 확인하는 [EditMode 테스트](../../Assets/Tests/EditMode/MapGeneration/MapVisualBuilderTests.cs)를 작성했다. Unity에서 맵 관련 EditMode 테스트 35개가 통과했다.
+- 음수 좌표와 방·패턴 셀 통합, 미지원 Collider, 중복 셀을 확인하는 EditMode 테스트를 작성했다. Unity에서 맵 관련 EditMode 테스트 35개가 통과했다.
 - 기존 `DownThrough` 프리팹의 출입구가 Unity Flags Inspector의 `Everything` 값인 `-1`로 저장되어 검사에 실패하던 문제를 발견했다. `RoomTemplate.Openings`에서 이 값을 네 방향으로 해석하고, 다른 잘못된 비트는 계속 거부한다. 두 경우를 테스트로 확인했다.
 - Platform 1 Sprite 34개의 3×3 색상 분석에서 대부분이 같은 패턴으로 분류됐다. 자동 분류 결과만으로는 모서리와 지형의 역할을 구분할 수 없으므로 데모 배치와 실제 화면을 확인해 Sprite를 선정해야 한다.
 - [Nova 지형 RuleTile 시제품](../../Assets/Art/Map/RandomMap/Terrain/Nova_Ground_Prototype.asset)과 시험용 맵 설정을 만들었다. 원본 시트는 유지하고 1×1 셀에 맞춘 복사본과 원본 조각을 조합한 세로 벽·고립 셀·안쪽 모서리 Sprite를 사용한다. 그래픽 Tilemap에는 Collider를 두지 않는다.

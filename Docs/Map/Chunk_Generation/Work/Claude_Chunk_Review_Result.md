@@ -87,7 +87,7 @@
 - **근거:**
   - 사망 구독만 사용: [RoomMonsterObjective.cs:53](../../../../Assets/Scripts/Map/MapRuntime/RoomObjectives/RoomMonsterObjective.cs#L53)
   - 완료 집계: [RoomObjectiveController.cs:58](../../../../Assets/Scripts/Map/MapRuntime/RoomObjectives/RoomObjectiveController.cs#L58)
-  - 현재 제거는 사망 후에만 일어난다: [GroundedMonsterController.cs:132](../../../../Assets/Scripts/FSM/Monster/Grounded/@Hub/GroundedMonsterController.cs#L132)
+  - 현재 제거는 사망 후에만 일어난다: `GroundedMonsterController.cs:132`
 - **권장 수정 방향:** 대상이 파괴되면 완료로 처리한다.
 
 ### 6. 슬롯 변환 계층과 해시·검사 중복 — 낮음
@@ -118,8 +118,8 @@
   - 실제 에셋의 Elite 경로(현재 Elite를 쓰는 Variant가 없다)
   - 잠금→처치→개방의 Play 흐름
 - **취약:**
-  - `seen.Count == 11`과 슬롯 수 1 단정은 Variant에 슬롯을 추가하면 깨진다([RoomSpawnSettingsTests.cs:26](../../../../Assets/Tests/EditMode/MapGeneration/RoomSpawnSettingsTests.cs#L26), [:30](../../../../Assets/Tests/EditMode/MapGeneration/RoomSpawnSettingsTests.cs#L30)).
-  - 목표 테스트는 문자열 리플렉션으로 `Assembly-CSharp` 타입에 접근한다. 이름을 바꾸면 컴파일이 아니라 실행 시점에 실패한다([RoomMapPreviewTests.cs:51](../../../../Assets/Tests/EditMode/MapGeneration/RoomMapPreviewTests.cs#L51)).
+  - `seen.Count == 11`과 슬롯 수 1 단정은 Variant에 슬롯을 추가하면 깨진다(`RoomSpawnSettingsTests.cs:26`, `:30`).
+  - 목표 테스트는 문자열 리플렉션으로 `Assembly-CSharp` 타입에 접근한다. 이름을 바꾸면 컴파일이 아니라 실행 시점에 실패한다(`RoomMapPreviewTests.cs:51`).
 - **권장 수정 방향:** 누락 항목 중 1번과 2번의 수정에 맞춰 실패 경로와 겹침 검사부터 추가한다. 단정의 고정 숫자는 "주 경로 Variant마다 슬롯이 1개 이상"처럼 제작 변경에 견디는 조건으로 바꾼다.
 
 ### 8. 문서 불일치 — 낮음

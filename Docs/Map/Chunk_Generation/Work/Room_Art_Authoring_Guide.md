@@ -26,9 +26,9 @@
 
 | 대상 | 배치 방법 | 확인할 점 |
 | --- | --- | --- |
-| [Trees](../../../../Assets/@tempAssets/NovaDevs/2D%20Platformer%20-%20Skull%20Garden%20%20Tilesets%20Asset%20Pack/Trees/) | 방의 자식 SpriteRenderer로 수동 배치 | 나무 밑부분을 지면에 맞추고 화면 위쪽과 방 경계에서 잘리거나 반복되는 모습이 어색하지 않은지 확인한다. |
-| [Bushes](../../../../Assets/@tempAssets/NovaDevs/2D%20Platformer%20-%20Skull%20Garden%20%20Tilesets%20Asset%20Pack/Bushes/)·[Rocks](../../../../Assets/@tempAssets/NovaDevs/2D%20Platformer%20-%20Skull%20Garden%20%20Tilesets%20Asset%20Pack/Rocks/) | 바닥 주변에 SpriteRenderer로 수동 배치 | 실제 Sprite 크기와 피벗을 확인한다. 출입구·착지 지점·콘텐츠가 읽히도록 크기와 위치를 조절한다. |
-| [Architecture·Prefabs](../../../../Assets/@tempAssets/NovaDevs/2D%20Platformer%20-%20Skull%20Garden%20%20Tilesets%20Asset%20Pack/Prefabs/) | 가로등·사당·아치 등을 프리팹으로 배치 | 자식 Renderer의 정렬, 조명·파티클, Collider와 실제 지면 기준점을 확인한다. |
+| `Trees` | 방의 자식 SpriteRenderer로 수동 배치 | 나무 밑부분을 지면에 맞추고 화면 위쪽과 방 경계에서 잘리거나 반복되는 모습이 어색하지 않은지 확인한다. |
+| `Bushes`·`Rocks` | 바닥 주변에 SpriteRenderer로 수동 배치 | 실제 Sprite 크기와 피벗을 확인한다. 출입구·착지 지점·콘텐츠가 읽히도록 크기와 위치를 조절한다. |
+| `Architecture·Prefabs` | 가로등·사당·아치 등을 프리팹으로 배치 | 자식 Renderer의 정렬, 조명·파티클, Collider와 실제 지면 기준점을 확인한다. |
 
 장식은 기본적으로 물리 충돌을 추가하지 않는다. 프리팹에 Collider가 있는 경우 역할과 이동 영향을 확인하고, 물리 장애물로 사용할 때는 방 지형 변경과 동일하게 통과를 다시 검증한다. Player·몬스터·아이템·Goal과 출입구를 가리거나 플레이어가 빈 공간으로 오해할 그림은 피한다.
 
