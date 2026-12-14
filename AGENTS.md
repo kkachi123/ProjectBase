@@ -26,4 +26,4 @@
 - **UI:** [UI 진행 현황](Docs/UI/UI_Progress.md)과 `Assets/Scripts/Managers/UIManager/`의 실제 화면·관리 코드를 확인하고 연결된 Prefab·Scene과 해당 프로젝트 문서를 조사한다. 사용 가능한 Unity UI Skill은 작업에 맞게 적용한다.
 - **디자인·Sprite·Tile:** 대상 원본과 프로젝트 에셋·설정, 관련 분야 Guide를 먼저 확인한다. 맵 그래픽은 [방 그래픽 제작 규칙](Docs/Map/Chunk_Generation/Work/Room_Art_Authoring_Guide.md), WOODS RuleTile은 [규칙 기록](Docs/BackGround/WOODS_Ground_RuleTile_Draft.md)을 참고한다. 사용 가능한 Sprite·Pixel 관련 Skill은 작업에 맞게 적용한다.
 
-작업 순서와 검증·인수인계는 [AI 협업 개발 절차](Docs/AI_Assisted_Development_Workflow.md)를 참고한다. 문서는 현재 소스보다 우선하지 않으며, 프로젝트 문서와 지침이 충돌하면 현재 사용자 지시와 실제 구현을 확인한다.
+작업 순서와 검증·인수인계는 [AI 협업 개발 절차](Docs/AI_Assisted_Development_Workflow.md)를 참고하고, 작업을 마치면 [문서 정리 Guide](Docs/Skill/Doc_Maintenance_Guide.md)에 따라 관련 문서를 갱신한다. 문서는 현재 소스보다 우선하지 않으며, 프로젝트 문서와 지침이 충돌하면 현재 사용자 지시와 실제 구현을 확인한다.
