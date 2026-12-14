@@ -679,6 +679,12 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 타격 옵션의 사용처가 사라진 `Finish()`를 제거했다. Cleave와 점프 착지 모션 종료는 `TryComplete()`를 호출하고, 점프 착지 시간 초과는 해당 물리 스텝에서 수평 이동을 멈춘 뒤 완료 처리한다.
 - Unity 컴파일과 `InGame` Play를 확인했다. Cleave와 Jump는 타격 후 정상 종료했고, 착지 시간 초과는 피해와 후속 탄환 없이 접근 상태로 전환하고 쿨타임을 시작했다.
 
+### 4.60 보스 공격 패턴화
+
+- 2026-12-14. Inspector에서 기존 공격을 조합하고 조합별 간격을 조정할 수 있도록 패턴 SO와 개체별 Runner를 연결했다. 슬롯·Animator 타입·공격 SO 복제 수명은 기존 경로에 두고, Runner가 패턴 선택·진행과 재사용 시각을 맡는다. [공격 전략 구조](../Architecture/Attack_Strategy_Architecture.md#보스-공격)
+- Unity에서 패턴 6개, Animator 태그 6개, 사각형 타격 항목 4개와 Missing Script 0개를 확인했다. 보스방 Play에서 단독 공격, 두 연계, 동일 SO 재진입, 실제 착지 탄환과 검기, 착지 시간 초과, 구역 이탈·재진입, 비활성화·재활성화, 모션 완료 직후 보스 사망을 확인했다. 연계 B의 쿨타임이 남은 상태에서도 단독 BigAttack이 시작됐다.
+- 런타임 대상 교체는 임시 Player 준비 단계에서 중단됐다. 기존 보스의 공격 실행 중 초기화를 마친 Player를 교체하는 검증을 계획에 남겼다. [공격 패턴화 계획](../Work/Boss_Attack_Sequence_Plan.md#검증-기준)
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.

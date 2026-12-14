@@ -18,16 +18,18 @@ namespace ProjectRE
 
         protected override void OnEnter() { }
 
+        /// <summary>준비된 패턴의 사거리까지 접근하고 다음 단계 대기 중에는 정지한다.</summary>
         protected override void OnExecute(float deltaTime)
         {
-            // 모든 슬롯이 쿨타임이면 접근 상태에서 정지한 채 공격 조건을 재평가한다.
-            if (!_data.Ground.IsGrounded || !_data.Attack.HasReadyAttack(Time.time))
+            float playerX = _data.Encounter.PlayerPosition.x;
+            float ownerX = _data.Owner.position.x;
+            if (!_data.Ground.IsGrounded || !_data.Attack.CanApproach(Mathf.Abs(playerX - ownerX), Time.time))
             {
                 StopMoving();
                 return;
             }
 
-            float difference = _data.Encounter.ClampX(_data.Encounter.PlayerPosition.x) - _data.Owner.position.x;
+            float difference = _data.Encounter.ClampX(playerX) - ownerX;
             if (Mathf.Abs(difference) <= 0.05f)
             {
                 StopMoving();

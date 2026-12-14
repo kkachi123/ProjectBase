@@ -162,31 +162,31 @@ classDiagram
 
 | 클래스 | 역할 |
 | --- | --- |
-| `BossController` · `BossCombatRuntime` | `Start`에서 `BossCombatSetup.Build`로 한 번 조립한 상태 목록·시작 State·접지 갱신·이동·공격 참조로 FSM을 실행한다. 비활성화 때 State·이동·피격 연출을 정리한다. |
+| `BossController` · `BossCombatRuntime` | `Start`에서 조립한 참조로 FSM을 실행한다. 상태 전이 전에 대상·구역과 취소를 확인하고, 비활성화 때 State·예약·이동·피격 연출을 정리한다. |
 | `DemonSlimeCombatSetup` · `GroundedBossAttackContext` | 지상 Motor·접지·Collider·Animator·공격을 연결하고 Cue `3`·`4`를 경직·사망 종료로 해석한다. 공격 Context는 재사용 지상 전략에 이동·타격 부품과 공중 모션 콜백을 준다. |
 | `BossEncounter` · `AgentDamageFlash` | 전투 구역은 최초 위치에 고정한다. `BossEncounter`가 Player의 생존·구역 진입과 접근·도약 목표의 가로 경계를 판정한다. `AgentDamageFlash`는 비치명 피해의 색상 연출을 맡는다. |
-| `BossAttackHandler` · `BossAttackSO` | 장착 SO와 이동 구성의 호환성을 검사한 뒤 실행본을 만든다. 후보 선택은 공유하고 쿨타임은 슬롯별로 두며 공격 완료에서 시작한다. |
+| `BossAttackHandler` · `BossAttackSequenceRunner` | Handler가 패턴 단계를 기존 장착 슬롯으로 연결한다. Runner가 패턴 선택·진행과 재사용 시각을 관리한다. |
 
 ### 데몬 슬라임 행동
 
-`BossEncounter`가 살아 있는 Player의 전투 구역 진입을 확인하면 교전을 시작한다. 접지 상태에서 사거리와 쿨타임이 맞으면 공격하고, 준비된 공격이 사거리 밖이면 접근한다. 모든 공격이 쿨타임이면 `Approach`에서 정지한 채 다시 평가한다.
+`BossEncounter`가 살아 있는 Player의 전투 구역 진입을 확인하면 교전을 시작한다. 준비된 패턴의 첫 공격이 사거리 밖이면 접근한다. 패턴 재사용 간격이나 다음 단계의 접지·Animator 재진입을 기다릴 때는 `Approach`에서 정지한다. 패턴의 단계는 같은 `Attack` State를 다시 진입해 실행한다.
 
 ```mermaid
 stateDiagram-v2
     [*] --> Idle
     Idle --> Approach : Player가 전투 구역에 진입
     Approach --> Idle : 구역 이탈 또는 대상 무효
-    Approach --> Attack : 접지·거리·쿨타임 충족
-    Attack --> Approach : 공격 완료·Player가 구역 안
-    Attack --> Idle : 대상 무효
-    Attack --> Idle : 공격 완료·Player가 구역 밖
+    Approach --> Attack : 패턴 또는 다음 단계 준비
+    Attack --> Approach : 단계 종료·Player가 구역 안
+    Attack --> Idle : 대상 상실·교체 또는 구역 밖에서 단계 종료
     Hit --> Approach : 경직 모션 종료
 ```
 
 - 모든 생존 State에서 사망 전이를 먼저 평가한다. Hit 진입은 별도 경직 조건이 정의될 때 연결한다.
+- Animator의 `BossAttack` 태그를 현재 상태와 전이 목적지에서 확인한다. 공격 그룹을 빠져나온 뒤 `AttackType`으로 다음 모션에 진입한다.
 - 공격 클립의 `OnFrame`은 타격·검기 발사·도약을 실행하고, `End`는 활성 공격 전략에 모션 완료를 전달한다.
 - Howling은 단발 타격 뒤에도 전조를 유지하다 Attack State 종료 때 정리한다.
-- Jump는 물리 착지에서 피해를 주고, 착지 모션 완료로 Attack State를 나갈 때 Handler가 후속 탄환을 시작한다.
+- Jump는 실제 착지에서 피해를 주고, 같은 시점에 공격 SO가 후속 탄환을 요청한다. 착지 모션이 끝나면 단계를 완료한다.
 
 [BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [DemonSlimeCombatSetup](../../../Assets/Scripts/FSM/Boss/DemonSlime/Controller/DemonSlimeCombatSetup.cs) · [데몬 슬라임 Factory](../../../Assets/Scripts/FSM/Boss/DemonSlime/StateControl/DemonSlimeStateFactory.cs)
 
@@ -196,7 +196,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 부품 조립 | `Awake`의 `PlayerSetup.Build` | `Awake`의 `Prepare`, `Start`의 `Build` | `Awake`의 `Prepare`, `Start`의 `Build` | `Start`의 `BossCombatSetup.Build` |
 | 전투 진입 | 입력·접지·스태미나 | 거리·시야·허용 높이 | 거리·시야 | 살아 있는 Player의 전투 구역 진입 |
-| 공격 선택과 간격 | 접지 기준 선택, 진입 때 비용 소비 | 수평 거리, 정상 종료 기준 공유 간격 | XY 거리, 공격 또는 후퇴 종료 기준 공유 간격 | 접지와 수평 거리, 공격 완료 기준 슬롯별 쿨타임 |
+| 공격 선택과 간격 | 접지 기준 선택, 진입 때 비용 소비 | 수평 거리, 정상 종료 기준 공유 간격 | XY 거리, 공격 또는 후퇴 종료 기준 공유 간격 | 접지와 첫 단계 수평 거리, 패턴 종료 기준 재사용 간격 |
 | 사망 후 | Run 실패 | 개체 제거 | 개체 제거 | 개체 제거 |
 
 공격 선택과 SO 수명은 [공격 전략과 SO](Attack_Strategy_Architecture.md)에 있다.
