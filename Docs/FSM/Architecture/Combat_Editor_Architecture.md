@@ -1,46 +1,55 @@
 # Agent Combat Editor
 
-캐릭터에 장착된 원본 SO에서 사각형 타격의 **피해량·오프셋·크기**를 편집한다. 애니메이션 미리보기와 Scene Handle로 범위를 확인하고, `Save to SO`로 값을 저장한다.
+캐릭터에 장착된 원본 SO에서 사각형 타격의 **피해량·오프셋·크기**를 편집한다. 애니메이션 미리보기와 Scene Handle로 범위를 확인하고 `Save to SO`로 저장한다.
 
-## 리팩토링 의도
+진입점과 편집 경로를 하나로 줄인 과정은 [Combat Editor 리팩토링](../../Portfolio/ProjectRE/Combat_Editor_Refactoring.md)에 있다.
 
-기준 커밋 `9cfebe21`의 Inspector는 버튼을 그리는 코드를 공유하면서도 Handler별 Editor 클래스 네 개를 등록했다. 파생 Handler를 포괄하는 공용 Inspector로 진입점을 합쳤다. 후속 작업으로 SO마다 다른 직렬화 경로를 처리하던 편집 흐름도 공통 타격 배열에 맞춰 통일했다.
+## 규칙
 
-## 구현 내용
+- **원본 SO만 편집한다.** Play 중 저장한 값은 실행 복제본에 바로 반영되지 않고 다음 Play부터 쓰인다.
+- **입력은 저장 전까지 SO에 쓰지 않는다.** `Save to SO` 한 번이 Undo 한 단계다.
+- **편집 화면과 실행 판정은 같은 계산을 쓴다.** 사각형 중심·축은 `AttackBoxGeometry2D`가 계산한다.
+- **사각형 타격만 이 창에서 편집한다.** 몸통 돌진·투사체 설정은 해당 공격 SO의 Inspector에서 바꾼다.
 
-| 구성 | 책임 |
+## 구조
+
+```mermaid
+flowchart LR
+    Insp["AgentAttackHandlerEditor<br>Open Agent Combat Editor"] --> Win["AgentCombatEditor"]
+    Menu["Window/Custom/<br>Agent Combat Editor"] --> Win
+    Win -- "대상 AgentController" --> Load["IAttackLoadoutSource<br>장착 원본·표시 이름"]
+    Load -- "IAttackBoxSource인 SO만" --> Entry["편집 항목<br>SO × Hits 인덱스"]
+    Entry --> Fields["입력란<br>Damage·Offset·Size"]
+    Entry --> Handle["BoxAttackRangeEditor<br>Scene Handle"]
+    Fields --> Save["Save to SO<br>_data._hits[인덱스]"]
+    Handle --> Save
+```
+
+| 클래스 | 역할 |
 | --- | --- |
-| `AgentAttackHandlerEditor` | `[CustomEditor(typeof(AgentAttackHandler), true)]` 한 개로 파생 Handler의 Inspector에 **Open Agent Combat Editor** 버튼을 제공한다. 같은 오브젝트의 `AgentController`를 창의 대상으로 전달한다. |
-| `IAttackLoadoutSource` | 대상의 Handler에서 장착 원본 `AgentAttackSO`와 표시 이름을 제공한다. |
-| `IAttackBoxSource` | 사각형 편집을 지원하는 공격에서 오프셋 기준을 제공한다. |
-| `AgentAttackSO` | 공통 타격 배열 `_data._hits`를 보관한다. 창은 배열의 요소별로 편집 항목을 표시한다. |
-| `AgentCombatEditor`·`BoxAttackRangeEditor` | 선택한 원본 SO의 편집용 값을 표시하고, 수치와 Scene Handle 입력을 받아 저장한다. 사각형 표시와 실행 판정은 `AttackBoxGeometry2D`의 중심·축 계산을 사용한다. |
+| `AgentAttackHandlerEditor` | `[CustomEditor(typeof(AgentAttackHandler), true)]` 하나로 모든 파생 Handler의 Inspector에 창 열기 버튼을 그린다. 같은 오브젝트의 `AgentController`를 창의 대상으로 넘긴다. |
+| `IAttackLoadoutSource` · `IAttackBoxSource` | Handler가 장착 원본과 표시 이름을 제공한다. 사각형 편집을 지원하는 SO는 `IAttackBoxSource`로 오프셋 기준(좌우 반전 또는 공격 방향 회전)을 제공한다. |
+| `AgentCombatEditor` | 편집 항목 목록, 입력란, 애니메이션 미리보기, 저장·불러오기를 맡는다. 타격이 여러 개인 SO는 `이름 / 번호`로 항목을 나눈다. |
+| `BoxAttackRangeEditor` | 입력란과 Scene의 사각형·중심 이동·크기 조절 Handle을 그린다. |
+| `BossAttackRangeGizmo` | 보스를 선택하면 `BossAttackHandler`의 공격별 발동 거리를 Scene에 선으로 표시한다. 편집 기능은 없다. |
 
-편집 창은 데몬 슬라임의 Cleave·Jump처럼 사각형 타격이 있는 공격을 표시한다. Flying Eye는 Attack2가 이 계약을 제공한다. 몸통 돌진과 투사체 설정은 해당 공격 SO의 Inspector에서 관리한다.
+현재 편집 항목은 Player 4, Goblin·Skeleton 각 2, Flying Eye 1(Attack2), 데몬 슬라임 2(Cleave·Jump)개다.
 
-### 타격 배열 편집 전후
+## 사용법
 
-| 항목 | 변경 전 (`d1ff759e`) | 변경 후 |
-| --- | --- | --- |
-| 편집 데이터 위치 | `IAttackDataSource`가 제공한 SO별 경로를 조회하고, 단일 값과 배열을 나눠 처리했다. | `AgentAttackSO.Hits`의 항목마다 편집 항목을 만든다. 공통 경로 `_data._hits`와 항목 인덱스로 선택한 값을 저장한다. |
-| 사각형 편집 계약 | `IAttackDataSource`가 직렬화 필드 경로와 오프셋 기준을 함께 제공했다. | `IAttackBoxSource`가 사각형 편집 대상과 오프셋 기준을 제공한다. |
+1. **창을 연다.** 캐릭터의 공격 Handler Inspector에서 **Open Agent Combat Editor**를 누른다. 메뉴 `Window > Custom > Agent Combat Editor`로 열면 `Target Agent`에 캐릭터를 직접 넣는다.
+2. **공격을 고른다.** `Select Attack`에서 편집할 항목을 고른다. `Attack Strategy Asset`에 편집 대상 원본 SO가 표시된다.
+3. **모션을 맞춘다.** `Animation Preview`에서 공격 Clip을 고르고 `Timeline`을 타격 프레임에 맞춘다.
+4. **범위를 조절한다.** `Damage`·오프셋·크기를 입력하거나, Scene에서 노란 사각형의 중심을 끌고 흰 점으로 크기를 바꾼다. Handle을 숨기려면 `Show Scene Handles`를 끈다.
+5. **저장한다.** `Save to SO`로 원본에 쓴다. 저장 전 값으로 돌아가려면 `Load from SO`, 저장 후 되돌리려면 Undo를 쓴다.
+6. **미리보기를 끝낸다.** `Reset Pose / Stop Mode`로 캐릭터 포즈를 복원한다. 창을 닫아도 복원된다.
 
-## 개선 효과와 검증 근거
+## 확장
 
-### 개선 효과
-
-- **Inspector 등록이 4개에서 1개로 줄었다.** `AgentAttackHandler`를 상속하는 새 Handler는 같은 편집 버튼을 자동으로 제공받는다.
-- **사각형 공격의 편집 경로가 하나로 줄었다.** 새 사각형 공격은 공통 타격 배열과 `IAttackBoxSource`를 사용해 목록과 저장 기능을 재사용한다.
-
-### 검증 근거
-
-다섯 캐릭터에서 공용 Inspector와 편집 항목 수가 유지됐다. 임시 Skeleton Variant에 장착한 원본 SO도 목록에 표시됐다. 타격 배열 전환 후 메모리에 복제한 Player 콤보 SO에서 2타 값을 저장해 선택한 항목만 바뀌고, 원본 SO와 시작 비용이 유지됨을 확인했다. [Combat Editor 통합 검증](../Refactoring_Log/FSM_Refactoring_Source_Log.md#433-fsm-폴더-정리와-통합-검증) · [Variant 확장 검증](../Work/Result/Agent_FSM_Refactoring_Result.md#신규-확장-검증) · [타격 배열 저장 검증](../Refactoring_Log/FSM_Refactoring_Source_Log.md#436-공격-타격-배열과-player-비용-분리)
-
-| 대상 | 확인한 편집 항목 수 |
-| --- | ---: |
-| Player | 4 |
-| Goblin·Skeleton | 각 2 |
-| Flying Eye | 1 |
-| 데몬 슬라임 | 2 |
+| 추가할 것 | 할 일 |
+| --- | --- |
+| 새 사각형 공격 | `AgentAttackSO`의 공통 타격 배열을 쓰고 `IAttackBoxSource`를 구현한다. 목록·저장·Handle은 그대로 재사용한다. |
+| 새 Handler | `AgentAttackHandler`를 상속하고 `IAttackLoadoutSource`를 구현하면 Inspector 버튼과 목록이 생긴다. |
+| 새 오프셋 기준 | `AttackBoxOffsetMode`에 값을 추가하고 `AttackBoxGeometry2D`에 계산을 넣는다. 편집과 판정이 함께 바뀐다. |
 
 [AgentCombatEditor](../../../Assets/Editor/AgentCombat/AgentCombatEditor.cs) · [공격 편집 계약](../../../Assets/Scripts/FSM/Agent/Combat/AttackEditingContracts.cs) · [공격 전략과 SO](Attack_Strategy_Architecture.md)

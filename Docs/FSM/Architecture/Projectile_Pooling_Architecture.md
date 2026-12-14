@@ -2,15 +2,15 @@
 
 데몬 슬라임의 어깨 Fireball은 씬과 탄환 Prefab을 기준으로 풀을 공유한다. 발사자는 준비와 발사 시점을 정하고, 풀은 탄환의 대여·반환과 씬 종료 시 정리를 담당한다.
 
-## 도입 의도
+검기와 Flying Eye 탄환은 발사 때 `Instantiate()`, 소멸 모션 뒤 `Destroy()`한다. 어깨 Fireball은 착지 한 번에 여러 발을 준비해 순차 발사하므로 소멸한 인스턴스를 다음 발사에서 다시 쓴다. 도입 과정은 [보스 Controller 책임 분리·투사체 풀](../../Portfolio/ProjectRE/Boss_Controller_Refactoring.md#3-어깨-탄환과-씬-단위-objectpool)에 있다.
 
-기존 검기와 Flying Eye 탄환은 발사할 때 `Instantiate()`하고 소멸 모션이 끝나면 `Destroy()`한다. 어깨 Fireball은 한 번의 착지 뒤 여러 발을 준비하고 순차 발사하므로, 소멸한 인스턴스를 다음 발사에서 다시 사용하도록 했다.
+## 규칙
 
-초기 풀링 구현에서는 `AgentProjectile2D`가 발사 전 표시와 풀 반환까지 처리했다. 현재 공용 클래스는 발사 후 이동·충돌·피해·소멸을 실행한다. 풀 반환과 준비탄 모션 초기화는 `PooledProjectile2D`가, 배치 좌표는 `BulletFormation2D`가, 준비·발사 일정은 발사 컴포넌트가 처리한다. [투사체 책임 분리 기록](../Refactoring_Log/FSM_Refactoring_Source_Log.md#449-어깨-탄환과-공용-투사체의-종료-책임-분리)
+- **풀은 씬과 탄환 Prefab 단위로 공유한다.** 발사자가 풀을 소유하지 않는다.
+- **공용 투사체는 발사 후 동작만 맡는다.** 풀 반환과 준비탄 초기화는 `PooledProjectile2D`, 배치 좌표는 `BulletFormation2D`, 준비·발사 일정은 발사기가 맡는다.
+- **미발사탄은 발사기가, 발사탄은 자신이 반환한다.**
 
-## 구현 내용
-
-### 클래스 관계
+## 클래스 관계
 
 ```mermaid
 ---
@@ -90,7 +90,7 @@ classDiagram
 | `AgentProjectile2D` | 발사 후 이동, 수명, 충돌과 피해를 처리한다. 소멸 모션이 끝나면 `FinishProjectile()`을 호출하며 기본 구현은 오브젝트를 파괴한다. |
 | `PooledProjectile2D` | `PrepareHeld()`로 대여한 탄환을 활성화하고 비행 모션부터 다시 재생한다. `FinishProjectile()`을 재정의해 자신을 대여한 풀에 반환한다. |
 
-### 대여와 반환
+## 대여와 반환
 
 ```mermaid
 sequenceDiagram
@@ -126,10 +126,12 @@ sequenceDiagram
 2. **Animator 종료 이벤트를 연결한다.** 어깨 탄환이 준비될 때 표시할 `Flight` State를 둔다. `IsDissolving`이 켜지면 소멸 모션으로 전환하고, 마지막 부분의 Animation Event에서 `OnProjectileDeathFinished()`를 호출한다. [Fireball Animator](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_Fireball.controller) · [소멸 Clip](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_FireballImpact.anim)
 3. **후속 공격과 발사 위치를 연결한다.** `BossBulletAttackSO`에 Fireball SO와 발사 설정을 넣고 주 공격 SO의 후속 슬롯에 할당한다. 보스 Prefab의 루트에 `PooledBulletEmitter2D`를 두고 배치 기준 Transform(`Visual`)과 두 발사 기준점을 연결한다. 점프 공격은 실제 착지 타격 직후 후속 전략을 실행하고, 발사기가 씬 풀에서 준비탄을 대여한다. [데몬 슬라임 Prefab](../../../Assets/Prefabs/Agent/Boss/DemonSlime/DemonSlime.prefab) · [후속 전략 SO](../../../Assets/Prefabs/Agent/Boss/DemonSlime/ScriptableObjects/FollowUpAttacks/DemonSlimeBulletAttack.asset)
 
-## 개선 효과와 검증 근거
+## 확장
 
-- **같은 탄환 인스턴스를 재사용한다.** `InGame`에서 한 차례 발사한 5발을 회수한 뒤 다음 JumpAttack에서 같은 5개를 재대여했다. 체력 50%에서는 5발씩 두 차례 발사했다.
-- **다음 행동 판단과 발사가 독립적으로 실행된다.** 탄환 준비는 착지 타격 직후 시작되며, 다음 행동 중에도 발사기에서 연사가 계속된다. 발사기는 미발사 탄환을, 각 발사탄은 소멸 모션 후 자신을 반환한다.
-- **일반 탄환이 공용 실행 경로를 재사용한다.** 검기와 Flying Eye 탄환은 벽 충돌 후 소멸 모션 종료에서 파괴되는 것을 회귀 확인했다. [보스전 확장 결과](../Work/Result/Demon_Slime_Combat_Expansion_Result.md) · [풀링 회귀 검증](../Refactoring_Log/FSM_Refactoring_Source_Log.md#449-어깨-탄환과-공용-투사체의-종료-책임-분리)
+| 추가할 것 | 할 일 |
+| --- | --- |
+| 새 풀링 탄환 | `PooledProjectile2D`를 붙인 Prefab과 `ProjectileDataSO`를 만들고 사용법 1~2단계를 따른다. 풀은 첫 사용 때 자동으로 만들어진다. |
+| 다른 보스의 탄환 후속 공격 | `BossBulletAttackSO` 에셋을 만들어 주 공격 SO의 후속 슬롯에 넣고, 보스 루트에 `PooledBulletEmitter2D`를 둔다. |
+| 새 배치 모양 | `BulletFormation2D`의 좌표 계산만 바꾼다. 발사 일정은 고치지 않는다. |
 
 [공용 투사체 소스](../../../Assets/Scripts/Projectile/AgentProjectile2D.cs) · [풀 반환 소스](../../../Assets/Scripts/Projectile/PooledProjectile2D.cs) · [공격 전략과 SO](Attack_Strategy_Architecture.md)
