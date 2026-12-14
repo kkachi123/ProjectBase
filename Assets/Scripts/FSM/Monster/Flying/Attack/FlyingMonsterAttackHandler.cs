@@ -6,7 +6,7 @@ namespace ProjectRE
 
     /// <summary>비행 공격 장착·실행과 후퇴에 따른 간격 적용.</summary>
     [DisallowMultipleComponent]
-    public class FlyingMonsterAttackHandler : EnemyAttackHandler<FlyingMonsterAttackSO>, IAttackLoadoutSource
+    public class FlyingMonsterAttackHandler : MonsterAttackHandler<FlyingMonsterAttackSO>, IAttackLoadoutSource
     {
         [Serializable]
         public struct AttackDefinition
@@ -45,6 +45,7 @@ namespace ProjectRE
         }
 
         // 원본 SO를 개체별 실행 복제본으로 연결.
+        /// <summary>비행 공격을 자동 후보로 장착하고 이동과 대상 참조를 연결한다.</summary>
         public void Initialize(Transform owner, FlyingMotor2D motor, FlyingMovementHandler2D movement,
             FlyingMonsterAnimator animator, FlyingMonsterTargetHandler target)
         {
@@ -53,7 +54,7 @@ namespace ProjectRE
             ClosestAttackDistance = float.PositiveInfinity;
             foreach (var definition in _attackDefinitions)
             {
-                var attack = RegisterAttack(definition.Attack, definition.AnimatorAttackType, _cooldown);
+                var attack = RegisterSelectableAttack(definition.Attack, definition.AnimatorAttackType, _cooldown);
                 attack.Initialize(_context, definition.AnimatorAttackType);
                 if (definition.RetreatAfterAttack) _retreatAttacks.Add(attack);
                 ClosestAttackDistance = Mathf.Min(ClosestAttackDistance, attack.MaxAttackDistance);

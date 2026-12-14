@@ -1,73 +1,28 @@
 namespace ProjectRE
 {
-    using System.Collections.Generic;
-    using UnityEngine;
-
-    /// <summary>일반 몬스터와 보스의 공격 등록·선택·예약 및 실행 전달을 관리한다.</summary>
+    /// <summary>적 공격 슬롯의 복제·예약·실행을 관리한다.</summary>
     public abstract class EnemyAttackHandler<TAttack> : AgentAttackHandler where TAttack : EnemyAttackSO
     {
-        protected sealed class AttackCooldown
-        {
-            public float ReadyAt { get; set; }
-        }
-
         protected sealed class EquippedAttack
         {
             public TAttack Attack { get; }
             public int AnimatorAttackType { get; }
-            public AttackCooldown Cooldown { get; }
-
-            public EquippedAttack(TAttack attack, int animatorAttackType, AttackCooldown cooldown)
+            /// <summary>개체별 실행 SO와 Animator 타입을 한 슬롯으로 묶는다.</summary>
+            public EquippedAttack(TAttack attack, int animatorAttackType)
             {
                 Attack = attack;
                 AnimatorAttackType = animatorAttackType;
-                Cooldown = cooldown;
             }
         }
 
-        private readonly List<EquippedAttack> _attacks = new();
-        private readonly List<EquippedAttack> _eligible = new();
         private EquippedAttack _prepared;
         private EquippedAttack _active;
 
         protected TAttack ActiveAttack => _active.Attack;
 
-        /// <summary>장착 항목마다 실행 SO를 복제한다. 같은 쿨타임 객체를 받는 항목들은 사용 가능 시각을 공유한다.</summary>
-        protected TAttack RegisterAttack(TAttack source, int animatorAttackType, AttackCooldown cooldown) =>
-            RegisterSlot(source, animatorAttackType, cooldown).Attack;
-
-        /// <summary>별도 선택 정책을 쓰는 장착 슬롯도 공용 실행 수명을 사용한다.</summary>
-        protected EquippedAttack RegisterSlot(TAttack source, int animatorAttackType, AttackCooldown cooldown = null)
-        {
-            var slot = new EquippedAttack(CreateRuntimeAttack(source), animatorAttackType, cooldown);
-            if (cooldown != null)
-                _attacks.Add(slot);
-            return slot;
-        }
-
-        protected bool HasAttackInRange(float distance)
-        {
-            foreach (var attack in _attacks)
-                if (distance <= attack.Attack.MaxAttackDistance)
-                    return true;
-            return false;
-        }
-
-        /// <summary>사거리와 쿨타임을 충족한 공격 중 하나를 전이 시점에 예약한다.</summary>
-        protected bool TryPrepareAttack(float distance, float now)
-        {
-            _eligible.Clear();
-            foreach (var candidate in _attacks)
-                if (now >= candidate.Cooldown.ReadyAt && distance <= candidate.Attack.MaxAttackDistance)
-                    _eligible.Add(candidate);
-
-            if (_eligible.Count == 0)
-                return false;
-
-            int index = _eligible.Count == 1 ? 0 : Random.Range(0, _eligible.Count);
-            PrepareAttack(_eligible[index]);
-            return true;
-        }
+        /// <summary>원본 SO를 복제해 공통 실행 슬롯을 만든다.</summary>
+        protected EquippedAttack RegisterAttackSlot(TAttack source, int animatorAttackType) =>
+            new EquippedAttack(CreateRuntimeAttack(source), animatorAttackType);
 
         /// <summary>다음 Attack State가 시작할 슬롯을 예약한다.</summary>
         protected void PrepareAttack(EquippedAttack attack) => _prepared = attack;
@@ -99,13 +54,9 @@ namespace ProjectRE
 
         protected virtual void OnEndAttack(EquippedAttack attack) { }
 
-        protected static void StartCooldown(AttackCooldown cooldown, float interval, float now) =>
-            cooldown.ReadyAt = now + interval;
-
+        /// <summary>해제된 공격의 예약과 실행 슬롯 참조를 비운다.</summary>
         protected override void ClearRuntimeReferences()
         {
-            _attacks.Clear();
-            _eligible.Clear();
             _prepared = null;
             _active = null;
         }

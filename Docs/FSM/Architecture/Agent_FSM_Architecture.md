@@ -151,6 +151,7 @@ classDiagram
     BossController --> BossCombatSetup : Prefab의 구성 컴포넌트
     BossController --> BossCombatRuntime : 조립 결과로 FSM 실행
     BossController --> AgentDamageFlash : 활성화 수명 연결
+    BossController --> BossAttackHandler : 전이 평가 전 패턴 갱신 요청
     BossCombatSetup <|-- DemonSlimeCombatSetup
     DemonSlimeCombatSetup --> DemonSlimeStateFactory : 전이와 상태 구성
     DemonSlimeCombatSetup --> BossEncounter : 전투 구역 초기화
@@ -162,10 +163,10 @@ classDiagram
 
 | 클래스 | 역할 |
 | --- | --- |
-| `BossController` · `BossCombatRuntime` | `Start`에서 조립한 참조로 FSM을 실행한다. 상태 전이 전에 대상·구역과 취소를 확인하고, 비활성화 때 State·예약·이동·피격 연출을 정리한다. |
+| `BossController` · `BossCombatRuntime` | `Start`에서 조립한 참조로 FSM을 실행한다. `base.Update` 전에 Handler의 패턴 갱신을 호출하고, 비활성화 때 State·예약·이동·피격 연출을 정리한다. |
 | `DemonSlimeCombatSetup` · `GroundedBossAttackContext` | 지상 Motor·접지·Collider·Animator·공격을 연결하고 Cue `3`·`4`를 경직·사망 종료로 해석한다. 공격 Context는 재사용 지상 전략에 이동·타격 부품과 공중 모션 콜백을 준다. |
 | `BossEncounter` · `AgentDamageFlash` | 전투 구역은 최초 위치에 고정한다. `BossEncounter`가 Player의 생존·구역 진입과 접근·도약 목표의 가로 경계를 판정한다. `AgentDamageFlash`는 비치명 피해의 색상 연출을 맡는다. |
-| `BossAttackHandler` · `BossAttackSequenceRunner` | Handler가 패턴 단계를 기존 장착 슬롯으로 연결한다. Runner가 패턴 선택·진행과 재사용 시각을 관리한다. |
+| `BossAttackHandler` · `BossAttackSequenceRunner` | Handler가 패턴 단계를 장착 슬롯으로 연결하고 체력·대상·구역을 기준으로 전이 전에 취소를 판단한다. Runner가 패턴 선택·진행과 재사용 시각을 관리한다. |
 
 ### 데몬 슬라임 행동
 

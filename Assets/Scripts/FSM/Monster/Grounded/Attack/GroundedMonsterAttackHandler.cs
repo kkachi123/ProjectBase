@@ -6,7 +6,7 @@ namespace ProjectRE
 
     /// <summary>지상 공격 장착·실행과 정상 종료 간격 적용.</summary>
     [DisallowMultipleComponent]
-    public class GroundedMonsterAttackHandler : EnemyAttackHandler<GroundedMonsterAttackSO>, IAttackLoadoutSource
+    public class GroundedMonsterAttackHandler : MonsterAttackHandler<GroundedMonsterAttackSO>, IAttackLoadoutSource
     {
         [Serializable]
         public struct AttackDefinition
@@ -36,7 +36,7 @@ namespace ProjectRE
             var context = new GroundedMonsterAttackContext(motor, movement, target, animator, hitHandler, arrivalDistance);
             foreach (AttackDefinition definition in _attackDefinitions)
             {
-                var strategy = RegisterAttack(definition.Attack, definition.AnimatorAttackType, _cooldown);
+                var strategy = RegisterSelectableAttack(definition.Attack, definition.AnimatorAttackType, _cooldown);
                 strategy.Initialize(context, definition.AnimatorAttackType);
             }
         }
