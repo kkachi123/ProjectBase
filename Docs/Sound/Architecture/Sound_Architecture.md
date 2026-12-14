@@ -1,59 +1,125 @@
 # 사운드 재생 구조
 
-재생 지점은 언제 어떤 `SoundCue`를 낼지만 정하고, 실제 재생과 음량 적용은 상주하는 `Managers.Sound`(`SoundManager`)가 맡는다. Agent의 소리는 Agent 이벤트를 구독하는 전용 컴포넌트가 내고, FSM State에는 재생 코드가 없다.
+재생 지점은 언제 어떤 `SoundCue`를 낼지만 정하고, 재생과 음량 적용은 상주하는 `Managers.Sound`(`SoundManager`)가 맡는다. Cue 클립 점검·교체는 Editor 전용 [점검 창](#점검-창)에서 한다.
 
-## 구성
+## 규칙
+
+- Agent의 소리는 Agent 이벤트를 구독하는 전용 Emitter가 낸다. FSM State에는 재생 코드를 넣지 않는다.
+- Managers 없이 실행한 Scene(`InGame`, 시험 Scene)에서는 Agent Emitter와 `SceneBgm`이 재생하지 않는다.
+- 효과음은 위치와 상관없이 같은 크기로 들린다. 화면 밖에서 작동할 수 있는 오브젝트는 화면에 보일 때만 재생한다(`SpikeHeadTrap`).
+
+## 재생 핵심
 
 ```mermaid
-classDiagram
-    direction TB
-    Managers --> SoundManager : Sound
-    SoundManager ..> SoundCue : 재생
-    SoundManager ..> SoundChannel : 채널 음량
-    SceneBgm --> SoundManager : PlayBgm
-    EndingScreen --> SoundManager : PlayBgm
-    PlayerSoundEmitter --> SoundManager : Play
-    PlayerSoundEmitter --> PlayerController : StateChanged 구독
-    PlayerSoundEmitter --> AgentMeleeHitHandler2D : Performed·HitLanded 구독
-    PlayerSoundEmitter --> AnimationFootstepRelay : Stepped 구독
-    MonsterSoundEmitter --> SoundManager : Play
-    MonsterSoundEmitter --> AgentController : StateChanged·Health 구독
-    BossEngageSoundEmitter --> SoundManager : Play
-    BossEngageSoundEmitter --> BossEngagement : Engaged 구독
-    UIButtonSound --> SoundManager : Play
-    PauseController --> SoundManager : Play
+flowchart LR
+    Points["재생 지점<br>Agent Emitter · 직접 재생 지점"] -- "Play / PlayBgm(SoundCue)" --> SM[SoundManager]
+    SM --> Sfx["효과음 AudioSource ×8"]
+    SM --> Bgm["배경음 AudioSource ×2"]
+    Cue[("SoundCue<br>클립 목록 · 음량")] -.-> Points
 ```
 
 | 구성 | 위치 | 책임 |
 | --- | --- | --- |
-| `SoundCue` | `Managers/SoundManager` | 재생 지점 하나의 클립 목록과 음량(0~1) SO. 클립이 여러 개면 재생할 때마다 하나를 무작위로 고른다. 에셋은 `Assets/Prefabs/@Data/Sound/`에 있다. |
-| `SoundManager` | `Managers/SoundManager` | Title `Managers/SoundManager`. 효과음 AudioSource 8개 중 쉬는 것을 먼저 쓰고, 모두 재생 중이면 가장 먼저 시작한 소리를 끊고 재생한다. 배경음은 AudioSource 2개로 실제 시간 1초 동안 교차 전환하고, 같은 Cue면 그대로 둔다. Cue 음량에 전체·채널 음량을 곱한다(배경음은 바로, 효과음은 다음 재생부터). AudioMixer는 쓰지 않는다. |
+| `SoundCue` | `Managers/SoundManager` | 재생 지점 하나의 클립 목록·음량 SO. 재생할 때마다 클립 하나를 무작위로 고른다. 에셋은 `Assets/Prefabs/@Data/Sound/`. |
+| `SoundManager` | `Managers/SoundManager` | Title `Managers/SoundManager`. 효과음 재생, 배경음 교차 전환, 채널 음량 적용. |
 | `SoundChannel` | `Managers/SoundManager` | 음량 채널 `Master`·`Bgm`·`Sfx`. |
-| `SceneBgm` | `Managers/SoundManager` | Title·맵 Scene. 시작할 때 지정한 배경음을 재생한다. |
-| `EndingScreen` | `Managers/UIManager/InGameUI` | 엔딩을 띄울 때 엔딩 배경음을 재생한다. |
-| `PlayerSoundEmitter` | `FSM/Player/Handler` | Player Prefab. 점프·Dash 진입, 낙하 후 착지, 공격 휘두르기·적중, 체력 감소(피격)·사망 효과음을 낸다. 발걸음은 `Stepped`를 받아 지상 상태이고 수평 속도가 `_footstepMinSpeed`(0.5) 이상이며 착지 후 `_landFootstepBlock`(0.15초)이 지났을 때만 낸다. |
-| `AnimationFootstepRelay` | `FSM/Agent/Handler` | Animator가 있는 표시 자식(Player `Knight/UnitRoot`). 이동 클립의 `OnFootstep` Animation Event를 `Stepped` 이벤트로 전달한다. Player `MOVE` 클립(0.333초 반복)은 두 발이 닿는 0초·0.167초에 Event가 있다. |
-| `MonsterSoundEmitter` | `FSM/Agent/Handler` | 공통 몬스터 Prefab(`BasicMonster`·`BasicFlyingMonster`)과 `DemonSlime`. 공격 State 진입·피격·사망 효과음을 내고, 종류별 Cue는 변형 Prefab에서 지정한다. |
-| `BossEngageSoundEmitter` | `FSM/Boss/Controller` | 보스 교전이 시작될 때(`BossEngagement.Engaged`) 등장 효과음을 한 번 낸다. |
-| `UIButtonSound` | `Managers/UIManager` | 버튼 선택 이동·결정(Submit·클릭) 효과음. 취소·뒤로 버튼은 결정 Cue를 `UI_Cancel`로 지정한다. |
-| `PauseController` | `Managers/UIManager/InGameUI/Pause` | 일시정지 열기(`UI_Pause`)와 `Esc`로 닫기(`UI_Cancel`) 효과음. |
-| 맵·함정 오브젝트 | `Map/FixedMap`·`Progression/Pickup`·`Trap` | `MapCheckpoint`(등록)·`MapDoor`(이동)·`OneTimePickup`(획득)·`FallingPlatform`(붕괴)·`SpikeHeadTrap`(충돌)이 각자의 Cue를 재생한다. `SpikeHeadTrap`은 Sprite가 화면에 보일 때만 재생한다. |
 
-## 흐름
+- **효과음:** 쉬는 AudioSource를 먼저 쓰고, 8개가 모두 재생 중이면 가장 먼저 시작한 소리를 끊는다.
+- **배경음:** 실제 시간 1초 동안 교차 전환해 일시정지 중에도 진행된다. 같은 Cue면 전환하지 않아 같은 곡을 쓰는 맵끼리는 끊기지 않는다.
+- **음량:** Cue 음량 × 채널 음량 × 전체 음량. 배경음은 바로, 효과음은 다음 재생부터 적용된다. AudioMixer는 쓰지 않는다.
 
-- **효과음:** 위치와 상관없이 같은 크기로 들린다. 동시에 8개를 넘으면 가장 오래 재생 중인 소리가 끊긴다.
-- **배경음:** 맵을 옮기면 새 Scene의 `SceneBgm`이 교차 전환을 시작한다. 같은 Cue를 쓰는 맵끼리는 곡이 끊기지 않는다. 일시정지(`timeScale` 0) 중에도 전환이 진행된다.
-- **발걸음:** 대기·이동 Blend Tree에서는 멈춰 있어도 이동 클립 Event가 올 수 있어 `PlayerSoundEmitter`가 속도로 거른다. 공중·공격·Dash 중에는 이동 클립이 재생되지 않는다.
-- **Managers 없는 Scene:** `InGame`이나 시험 Scene처럼 Managers 없이 실행하면 Agent Emitter와 `SceneBgm`은 재생하지 않는다.
+## Agent 소리
+
+```mermaid
+flowchart LR
+    subgraph P["Player"]
+        PC["PlayerController<br>StateChanged"] --> PSE[PlayerSoundEmitter]
+        PH["AgentMeleeHitHandler2D<br>Performed · HitLanded"] --> PSE
+        PHP["Health<br>감소 · 사망"] --> PSE
+        FR["AnimationFootstepRelay<br>Stepped"] --> PSE
+    end
+    subgraph MB["Monster·Boss"]
+        AC["AgentController<br>StateChanged · Health"] --> MSE[MonsterSoundEmitter]
+        BE["BossEngagement<br>Engaged"] --> BSE[BossEngageSoundEmitter]
+    end
+    PSE --> SM[SoundManager]
+    MSE --> SM
+    BSE --> SM
+```
+
+| Emitter | 위치·부착 | 내는 소리 |
+| --- | --- | --- |
+| `PlayerSoundEmitter` | `FSM/Player/Handler`, Player Prefab | 점프·Dash 진입, 낙하 후 착지, 발걸음, 공격 휘두르기(`Performed`)·적중(`HitLanded`), 피격·사망 |
+| `MonsterSoundEmitter` | `FSM/Agent/Handler`, `BasicMonster`·`BasicFlyingMonster`·`DemonSlime` | 공격 State 진입, 피격, 사망. 종류별 Cue는 변형 Prefab에서 지정한다. |
+| `BossEngageSoundEmitter` | `FSM/Boss/Controller`, `DemonSlime` | 교전 시작 때 등장음 1회 |
+
+- 피격은 체력이 줄었지만 0보다 클 때, 사망은 `IsDead`가 될 때 낸다.
+
+## 직접 재생 지점
+
+자기 동작이 일어날 때 Inspector에 지정한 Cue를 바로 재생한다.
+
+| 분류 | 컴포넌트 | 재생 시점 |
+| --- | --- | --- |
+| 배경음 | `SceneBgm`(`Managers/SoundManager`) | Title·맵 Scene 시작 |
+|  | `EndingScreen`(`Managers/UIManager/InGameUI`) | 엔딩 표시 |
+| UI | `UIButtonSound`(`Managers/UIManager`) | 버튼 선택 이동·결정. 취소·뒤로 버튼은 결정 Cue가 `UI_Cancel`이다. |
+|  | `PauseController`(`Managers/UIManager/InGameUI/Pause`) | 일시정지 열기, `Esc`로 닫기 |
+| 맵·함정 | `MapCheckpoint`·`MapDoor`(`Map/FixedMap`), `OneTimePickup`(`Progression/Pickup`), `FallingPlatform`·`SpikeHeadTrap`(`Trap`) | 체크포인트 등록, 문 이동, 획득, 발판 붕괴, SpikeHead 충돌 |
+
+## 발걸음 경로
+
+```mermaid
+flowchart LR
+    Clip["MOVE 클립<br>OnFootstep Event"] --> Relay["AnimationFootstepRelay<br>Knight/UnitRoot"]
+    Relay -- Stepped --> PSE["PlayerSoundEmitter<br>지상 · 속도 · 착지 후 시간 확인"]
+    PSE -- SFX_Footstep --> SM[SoundManager]
+```
+
+- Player `MOVE` 클립(0.333초 반복)은 두 발이 닿는 0초·0.167초에 `OnFootstep` Event가 있다. Animation Event는 Animator가 있는 오브젝트로만 오므로 `AnimationFootstepRelay`가 C# 이벤트로 넘긴다.
+- `PlayerSoundEmitter`는 지상 상태이고, 수평 속도가 `_footstepMinSpeed`(0.5) 이상이며, 착지 후 `_landFootstepBlock`(0.15초)이 지났을 때만 낸다. 대기·이동 Blend Tree에서는 멈춰 있어도 이동 클립 Event가 올 수 있어 속도로 거른다.
 
 ## 확장
 
 | 추가 대상 | 작업 |
 | --- | --- |
-| 새 효과음 | `SoundCue` 에셋을 만들어 재생 지점 컴포넌트의 Cue 필드에 연결하고 `Managers.Sound.Play`로 재생한다. 배경음은 `PlayBgm`을 쓴다. |
-| 새 Agent 소리 | 해당 Agent의 이벤트(`AgentController.StateChanged`, `AgentMeleeHitHandler2D.Performed`·`HitLanded`, `Health`)를 구독하는 전용 컴포넌트에 추가한다. |
-| 발 동작에 맞춘 소리 | 클립의 발 닿는 프레임에 `OnFootstep` Event를 넣고, Animator 오브젝트에 `AnimationFootstepRelay`를 붙여 재생 컴포넌트가 `Stepped`를 구독한다. |
-| 클립 교체 | Cue의 `Clips` 목록만 바꾼다. 새 클립은 Vorbis 0.7로 Import하고, 배경음은 Streaming, 효과음은 Decompress On Load·Mono로 둔다. 44.1kHz보다 높으면 44.1kHz로 낮춘다. |
-| 화면 밖에서 작동하는 오브젝트 | 화면에 보일 때만 재생한다(`SpikeHeadTrap` 방식). |
-| 계속 나는 소리 | `SoundManager.Play`는 한 번 재생만 한다. 대상 오브젝트가 자기 AudioSource로 반복 재생하는 컴포넌트를 추가한다. |
-| 음량 설정 저장 | 저장·불러오기를 맡는 클래스를 따로 두고 `SoundManager.SetVolume`을 호출한다. |
+| 새 소리 | `SoundCue`를 만들어 재생 지점의 Cue 필드에 연결하고 `Managers.Sound.Play`(배경음은 `PlayBgm`)로 재생한다. |
+| 새 Agent 소리 | 해당 Agent 이벤트를 구독하는 Emitter에 추가한다. |
+| 발 동작에 맞춘 소리 | 클립의 발 닿는 프레임에 `OnFootstep` Event를 넣고, Animator 오브젝트에 `AnimationFootstepRelay`를 붙여 Emitter가 `Stepped`를 구독한다. |
+| 계속 나는 소리 | `Play`는 한 번 재생만 한다. 대상이 자기 AudioSource로 반복 재생하는 컴포넌트를 둔다. |
+| 음량 설정 저장 | 저장을 맡는 클래스를 따로 두고 `SoundManager.SetVolume`을 호출한다. |
+
+## 점검 창
+
+`Window/Custom/Sound Cue Auditor`. 모든 Cue의 현재 클립과 후보를 듣고, 후보를 Cue에 넣고, 확인 여부를 기록한다. Editor 전용(`Assets/Editor/Sound/`)이라 빌드 Scene·Prefab은 참조하지 않는다.
+
+```mermaid
+flowchart LR
+    W[SoundCueAuditorWindow] --> R[("SoundCueReview<br>설명 · 후보 · 확인 · 메모")]
+    W --> P["EditorSoundPreview<br>숨긴 AudioSource"]
+    W --> A[SoundCueClipApplier]
+    A --> Cue[("SoundCue<br>클립 목록 · 음량")]
+    A --> Imp["클립 Import 설정"]
+```
+
+| 구성 | 책임 |
+| --- | --- |
+| `SoundCueAuditorWindow` | 창 화면. Cue 목록과 선택한 Cue의 클립·후보·기록을 그리고 버튼 동작을 나머지 구성에 넘긴다. |
+| `SoundCueReview` | `Assets/Editor/Sound/SoundCueReview.asset`. Cue별 재생 시점 설명, 후보 클립, 확인 여부, 메모. |
+| `EditorSoundPreview` | 편집 모드 미리 듣기. Cue 음량으로 재생하고, 다른 클립을 누르면 이전 소리를 멈춘다. |
+| `SoundCueClipApplier` | Cue 클립 추가·교체·빼기와 음량 변경(Undo 가능), 새로 넣는 클립에 Import 규칙 적용. |
+
+**Import 규칙:** Vorbis 품질 0.7. 배경음(이름이 `BGM_`로 시작하는 Cue)은 Streaming, 나머지는 Decompress On Load·Mono. 44.1kHz보다 높으면 44.1kHz로 낮춘다.
+
+### 사용법
+
+1. `Window/Custom/Sound Cue Auditor`를 연다. 툴바의 "미확인만"으로 아직 확인하지 않은 Cue만 보고, 검색 칸으로 이름을 거른다. 툴바에 전체 중 확인한 Cue 수가 보인다.
+2. 왼쪽 목록에서 Cue를 고른다. 위쪽 "재생 시점"에 언제·어디서 나는 소리인지 적혀 있다.
+3. **현재 클립**의 ▶로 하나씩 듣거나 "게임처럼 재생"으로 게임과 같은 방식(무작위 클립·Cue 음량)으로 듣는다. 다시 누르거나 툴바 "■ 정지"로 멈춘다.
+4. **후보**의 ▶로 듣는다. 다른 후보는 Project 창에서 클립을 아래 상자로 끌어 놓아 등록하고, 필요 없는 후보는 ✕로 지운다.
+5. 고른 후보를 "추가"(클립 목록에 더해 무작위 재생에 포함) 또는 "교체"(목록을 그 클립 하나로)한다. 현재 클립의 "빼기"로 목록에서 뺀다. 음량 슬라이더로 크기를 맞춘다.
+6. 맞으면 "확인"을 켜고, 남길 내용은 메모에 적는다.
+
+- Cue 변경은 Ctrl+Z로 되돌릴 수 있지만, 클립에 적용된 Import 설정은 되돌아가지 않는다.
+- Game 창의 "Mute Audio"가 켜져 있으면 미리 듣기 소리도 나지 않는다.
+- 새 Cue는 Project 창의 `ProjectRE/Sound/Sound Cue` 메뉴로 만든다. 창 목록에 바로 나타나고, 처음 고를 때 기록이 생긴다.
