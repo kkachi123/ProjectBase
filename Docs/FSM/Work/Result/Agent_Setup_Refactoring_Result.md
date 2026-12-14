@@ -57,4 +57,4 @@ classDiagram
 
 `InGame` 직접 실행에서는 기존 `InGameUI.Awake()`의 Managers 참조 오류가 재현됐다. 기존 Player 기본 템플릿의 Motor 참조는 이전 전부터 해석되지 않았고, 실제 스폰에 쓰이는 Variant의 유효한 Motor SO를 이전했다. 씬은 편집 상태를 유지했다.
 
-[현재 클래스 관계도](../../Architecture/Agent_Controller_Comparison.md) · [Agent 제작 가이드](../../ProjectSkill/FSM_Agent_Creation_Guide.md) · [지상 몬스터 제작 가이드](../../ProjectSkill/FSM_Grounded_Monster_Creation_Guide.md)
+[현재 클래스 관계도](../../Architecture/Agent_FSM_Architecture.md) · [Agent 제작 가이드](../../ProjectSkill/FSM_Agent_Creation_Guide.md) · [지상 몬스터 제작 가이드](../../ProjectSkill/FSM_Grounded_Monster_Creation_Guide.md)

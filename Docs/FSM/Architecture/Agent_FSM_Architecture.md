@@ -1,28 +1,17 @@
 # Agent FSM 실행과 행동 구조
 
-Player는 입력에 따라 전이하고, 일반 몬스터와 보스는 감지·거리·전투 상태에 따라 전이한다. 각 Factory가 State와 전이 규칙을 구성하고 `AgentController`가 현재 State를 실행한다.
+Player는 입력에 따라, 일반 몬스터와 보스는 감지·거리·전투 상태에 따라 전이한다. Setup이 부품을 조립하고, Factory가 State와 전이 규칙을 구성하며, `AgentController`가 현재 State를 실행한다.
 
-## 리팩토링 의도
+이전 구조와 개선 과정은 [FSM 전이·조립 리팩토링](../../Portfolio/ProjectRE/FSM_Transition_Refactoring.md)과 [보스 Controller 책임 분리](../../Portfolio/ProjectRE/Boss_Controller_Refactoring.md)에 있다.
 
-기준 커밋 `9cfebe21`에서는 지상·비행 몬스터가 같은 Player 연결 부품을 사용하면서도 연결·해제, 공격 종료 전달, 감지 갱신과 대기를 각각 구현했다. 데몬 슬라임은 전투 부품을 조립하는 코드와 FSM을 실행하는 코드가 한 Controller에 있었다. 공통 수명 관리를 모으고, 이동 방식과 전투 정책은 필요한 곳에서 바꿀 수 있도록 실행과 구성을 분리했다.
+## 규칙
 
-### 리팩토링 전
+- **조립은 Setup에서 한다.** 설정 변경은 Setup, 전이 변경은 Factory, State 실행 수명 변경은 Controller에서 시작한다.
+- **State는 생성자로 받은 부품만 쓴다.** Controller에 직접 닿지 않는다.
+- **전환은 전이 규칙이 결정한다.** State 안에서 다른 State로 직접 바꾸지 않는다.
+- **같은 행동의 새 몬스터는 에셋으로 추가한다.** Prefab Variant·SO·Animator Override로 외형·수치·장착 공격을 정한다.
 
-```mermaid
-classDiagram
-    direction TB
-    AgentController <|-- GroundedAgentController
-    GroundedAgentController <|-- PlayerController
-    AgentController <|-- GroundedMonsterController
-    AgentController <|-- FlyingAgentController
-    FlyingAgentController <|-- FlyingMonsterController
-    AgentController <|-- DemonSlimeController
-    AgentController --> AgentStateBase : 현재 State 실행
-    AgentStateBase --> ITransitionRule : 등록 순서로 평가
-    DemonSlimeController --> DemonSlimeStateFactory : 상태와 규칙 구성
-```
-
-## 구현 내용
+## 공통 실행
 
 ```mermaid
 classDiagram
@@ -34,27 +23,99 @@ classDiagram
     MonsterController --> MonsterSetup : 몬스터 전투 구성
     MonsterSetup <|-- GroundedMonsterSetup
     MonsterSetup <|-- FlyingMonsterSetup
-    AgentController --> AgentStateBase : 실행과 종료
-    AgentStateBase --> ITransitionRule : 등록 순서로 평가
-    MonsterController --> AgentPlayerConnection : 대상 연결
-    BossController --> AgentPlayerConnection : 대상 연결
     BossController --> BossCombatSetup : 전투 구성
     BossCombatSetup <|-- DemonSlimeCombatSetup
-    DemonSlimeCombatSetup --> DemonSlimeStateFactory : 상태와 규칙 구성
+    MonsterController --> AgentPlayerConnection : 대상 연결
+    BossController --> AgentPlayerConnection : 대상 연결
+    AgentController --> AgentStateBase : 현재 State 실행
+    AgentStateBase --> ITransitionRule : 등록 순서로 평가
+    AgentStateFactory --> AgentStateBase : 생성과 규칙 연결
 ```
 
-| 책임 | 구현 |
+| 클래스 | 역할 |
 | --- | --- |
-| 공통 실행 | `AgentController`가 현재 State를 실행하고 교체하며, 공격 프레임·공격 모션 완료·사망 모션 완료를 전달한다. `AgentStateBase`는 등록 순서대로 전이를 평가하며 진입·종료 때 이벤트형 전이를 구독·해제한다. 전이 목록은 `AddTransition`으로만 추가하고, 전환 알림은 `OnTransition` event로 구독한다. |
-| Player | `PlayerSetup`이 입력·이동·공격을 초기화해 `PlayerStateFactory`에 전달한다. Attack·Dash·Jump 전이는 입력 구독과 요청 플래그를 `InputRequestTransition`에서 공유하며, 공격 요청은 시작될 때까지 유지하고 Dash·Jump 요청은 한 번 평가 후 소비한다. 입력 차단에 쓰는 `PlayerInput`은 `TestPlayerManager.RegisterPlayer`가 Player와 함께 등록한다. `PlayerController`는 첫 지상 상태 진입 후 스폰 준비를 공개하고 사망 모션 종료 후 Run 실패를 알린다. |
-| 일반 몬스터 | 지상·비행 Setup이 이동 부품과 Factory를 연결한다. 하나의 `MonsterController`가 Player 연결·State 실행과 실행 SO 해제를 담당한다. `MonsterTargetHandler`와 `MonsterWaitState`는 공통 감지와 대기 규칙을 제공한다. |
-| 보스 | `BossController`가 `AgentPlayerConnection`으로 일반 몬스터와 같은 Player 연결 우선순위(Scene 배치 Player, 다음 `Managers.Player`)를 사용한다. Prefab의 `BossCombatSetup`에서 상태 목록·시작 상태·실행 의존성을 받는다. `DemonSlimeCombatSetup`이 이동·센서·공격 전략을 연결하고 전투 규칙은 `DemonSlimeStateFactory`가 구성한다. |
+| `AgentController` | `Health`와 `AgentAnimationEventProxy`를 초기화하고 매 프레임 현재 State를 실행한다. 전환 때 이전 State의 `Exit` 후 새 State의 `Enter`를 호출한다. 물리 갱신과 사망 후 처리는 각 Controller가 정한다. |
+| `AgentStateFactory<TData>` | 공통 `HitState`·`DeathState`를 만든 뒤 Agent별 State를 추가하거나 교체하고 전이 규칙을 연결한다. |
+| `AgentStateBase` · `ITransitionRule` | 등록 순서대로 평가해 처음 성립한 전이를 쓰고, 그 프레임에는 `OnExecute`를 건너뛴다. 이벤트형 규칙은 진입 때 구독하고 종료 때 해제한다. 전이는 `AddTransition`으로만 추가하고, 전환 알림은 `OnTransition` event로 받는다. |
+| `AgentPlayerConnection` | 일반 몬스터와 보스가 공유한다. Scene 배치 Player를 먼저 쓰고, 없으면 `Managers.Player`의 등록·교체 이벤트를 구독한다. 구독은 Controller가 활성인 동안만 유지한다. |
 
-`AgentController`는 `OnFrame`을 현재 공격 State의 `OnAttackFrame()`으로 전달한다. 공격 `End`에서는 `OnAttackAnimationEnd()`를 먼저 호출하고 `OnAnimationEnded`를 발행한다. 몬스터와 보스 공격 State는 완료를 Handler에 전달하고, Player는 이벤트 전이에서 접지 여부를 평가한다. 사망 상태의 `End`는 `OnDeathFinished()`를 호출해 기본적으로 오브젝트를 제거한다. Player는 여기서 Run 실패를 알린다.
+### Animation Event 전달
 
-### 일반 몬스터 행동
+```mermaid
+flowchart LR
+    Proxy["AgentAnimationEventProxy"] --> Ctrl["AgentController"]
+    Ctrl -- "OnFrame" --> Frame["공격 State<br>OnAttackFrame()"]
+    Ctrl -- "공격 End" --> AEnd["OnAttackAnimationEnd()<br>→ OnAnimationEnded 발행"]
+    Ctrl -- "사망 End" --> Death["OnDeathFinished()<br>기본: 오브젝트 제거"]
+```
 
-Goblin·Skeleton·Flying Eye의 주요 공통 전이다. 각 Factory는 사망 → 피격 → 일반 행동 순서로 평가하도록 등록한다. 대기 종료와 재인식이 겹치면 추적이 우선한다.
+- 몬스터와 보스의 공격 State는 모션 완료를 Handler에 전달한다. Player는 이벤트 전이에서 접지 여부로 지상 또는 낙하 상태를 고른다.
+- Player는 `OnDeathFinished()`에서 오브젝트를 제거하지 않고 Run 실패를 알린다.
+
+[AgentController](../../../Assets/Scripts/FSM/Agent/Controller/AgentController.cs) · [AgentStateFactory](../../../Assets/Scripts/FSM/Agent/StateControl/AgentStateFactory.cs) · [AgentStateBase](../../../Assets/Scripts/FSM/Agent/StateControl/AgentStateBase.cs)
+
+## Player
+
+```mermaid
+classDiagram
+    direction TB
+    PlayerController --> PlayerSetup : Awake에서 조립
+    PlayerSetup --> PlayerStateFactory : 상태 구성
+    PlayerSetup --> PlayerInput : 입력 연결
+    PlayerSetup --> GroundedMovementHandler2D : 이동 조립
+    PlayerSetup --> PlayerAttackHandler : 공격 장착 초기화
+    PlayerStateFactory --> PlayerAttackState : 공격 상태 생성
+    PlayerAttackState --> PlayerAttackHandler : 시작과 타격 전달
+    PlayerAttackHandler --> Stamina : 비용 확인과 소비
+    GroundedMovementHandler2D --> GroundedMotor2D : 이동 실행
+```
+
+| 클래스 | 역할 |
+| --- | --- |
+| `PlayerController` · `PlayerSetup` | Setup이 `Awake`에서 무적 시간·스태미나·이동·입력·공격을 초기화하고 Factory를 호출한다. Controller는 `Start`에서 첫 지상 상태에 들어가 스폰 준비를 알리고, 접지 갱신과 사망 후 Run 실패 통지를 맡는다. |
+| `PlayerInput` · `PlayerStateFactory` | 입력이 이동값과 공격·점프·Dash 요청을 제공하고, Factory가 이를 접지·수직 속도·모션 종료 조건과 함께 전이에 연결한다. |
+| `InputRequestTransition` | Attack·Dash·Jump 전이의 입력 구독과 요청 플래그를 공유한다. 공격 요청은 시작될 때까지 유지하고, Dash·Jump 요청은 한 번 평가 후 소비한다. |
+| `GroundedMovementHandler2D` · `GroundedMotor2D` · `PlayerDashHandler2D` | 지상 이동 판단, 실제 물리 이동, Dash 이동·종료 판정을 나눠 맡는다. |
+| `PlayerAttackState` · `PlayerAttackHandler` · `Stamina` | State는 공격 시작·타격 프레임·종료를 전달한다. Handler는 접지 상태로 지상 콤보와 공중 공격을 고르고 진입 때 스태미나를 한 번 소비한다. |
+
+입력 차단에 쓰는 `PlayerInput`은 `TestPlayerManager.RegisterPlayer`가 Player와 함께 등록한다. Run의 Player 생성은 첫 State 진입 한 프레임 뒤에 Player를 등록하므로, 초기화 순서를 바꿀 때는 HUD가 쓰는 `Stamina`의 제공 시점과 첫 State 진입 시점을 함께 확인한다.
+
+[PlayerController](../../../Assets/Scripts/FSM/Player/Controller/PlayerController.cs) · [PlayerStateFactory](../../../Assets/Scripts/FSM/Player/StateControl/PlayerStateFactory.cs) · [PlayerAttackHandler](../../../Assets/Scripts/FSM/Player/Attack/PlayerAttackHandler.cs)
+
+## 일반 몬스터
+
+하나의 `MonsterController`가 Player 연결·감지 갱신·State 실행·공격 종료 신호·실행 SO 해제를 맡는다. 이동 방식의 차이는 지상·비행 Setup이 정한다. Setup은 `Awake`에서 `Prepare`로 부품을 확보하고 `Start`에서 `Build`로 Factory를 호출한다.
+
+```mermaid
+classDiagram
+    direction TB
+    MonsterController --> MonsterSetup : 초기화와 물리 실행 호출
+    MonsterController --> IMonsterTarget : State 실행 전 감지 갱신
+    MonsterSetup <|-- GroundedMonsterSetup
+    MonsterSetup <|-- FlyingMonsterSetup
+    GroundedMonsterSetup --> GroundedMonsterStateFactory
+    GroundedMonsterSetup --> GroundedMonsterTargetHandler : 높이 조건
+    GroundedMonsterSetup --> GroundedMovementHandler2D
+    FlyingMonsterSetup --> FlyingMonsterStateFactory
+    FlyingMonsterSetup --> FlyingMonsterTargetHandler
+    FlyingMonsterSetup --> FlyingMovementHandler2D
+    FlyingMonsterSetup --> FlyingMonsterImpactHandler : 전환 후 넉백
+```
+
+| 항목 | 지상 (Goblin·Skeleton) | 비행 (Flying Eye) |
+| --- | --- | --- |
+| Prefab 기반 | `BasicMonster` | `BasicFlyingMonster` |
+| 감지 | `GroundedMonsterTargetHandler`가 거리·시야에 Collider 하단 높이 차이를 더해 검사하고 수평 거리 `DeltaX`를 제공한다. | `FlyingMonsterTargetHandler`가 거리·시야와 대상 Collider를 제공한다. |
+| 복귀 기준 | 최초 X 좌표 | 최초 XY 좌표. 순찰 목적지는 원형 영역에서 고른다. |
+| 추적 정지 | 장착 공격 하나라도 수평 사거리 안이면 멈춘다. | 장착 공격 중 최단 사거리까지 접근한다. |
+| 물리 갱신 | 물리 주기에 Setup을 통해 접지를 갱신한다. | 넉백 요청이 있으면 공격·후퇴 갱신을 건너뛰고 State 전환 후 넉백을 적용한다. |
+| 공격 종료 | `GroundedMonsterAttackEndTransition`: 배후 준비 중 대상을 잃으면 상실 대기, 정상 종료 후 대상이 없으면 복귀, 유효하면 재공격 또는 추적 | `FlyingMonsterAttackEndTransition`: 후퇴형 공격은 후퇴 후 추적, 그 밖은 추적, 대상을 잃었으면 상실 대기 |
+
+`IMonsterTarget`은 대상 갱신과 유효성의 공통 계약이고, 공용 `MonsterTargetHandler`가 생존·거리·시야를 확인한다. 사망·피격 우선순위와 순찰·대기·복귀 중 재인식 → 추적 등록은 `MonsterTransitionRules`에서 한 번 정의하고, 대기 타이머는 `MonsterWaitState`가 공유한다. Hit 종료와 공격 종료 전이는 각 Factory가 정한다.
+
+### 행동 전이
+
+각 Factory는 사망 → 피격 → 일반 행동 순서로 평가하도록 등록한다. 대기 종료와 재인식이 겹치면 추적이 우선한다.
 
 ```mermaid
 stateDiagram-v2
@@ -80,14 +141,35 @@ stateDiagram-v2
     ReturnHome --> Patrol : 복귀 지점 도착
 ```
 
-| 대상 | 감지와 추적 | 공격 후 전이 |
-| --- | --- | --- |
-| Goblin·Skeleton | 높이 제한을 적용하고, 장착 공격 중 하나의 수평 사거리에 들어올 때까지 추적한다. | 일반 근접 또는 배후 접근 후 근접 공격을 한다. 종료 시 대상과 공격 조건에 따라 재공격·추적·복귀한다. 배후 접근 중 대상을 잃으면 상실 대기로 간다. |
-| Flying Eye | XY 거리로 공격 후보를 고르고 추적 중에는 장착 공격의 최단 사거리까지 접근한다. | 대상이 유효하면 Attack1·2는 후퇴 후 추적하고 Attack3은 추적으로 돌아간다. 공격 완료 시 대상을 잃었으면 상실 대기로 간다. |
+[MonsterController](../../../Assets/Scripts/FSM/Monster/Controller/MonsterController.cs) · [몬스터 전이 등록](../../../Assets/Scripts/FSM/Monster/StateControl/MonsterTransitionRules.cs) · [지상 Setup](../../../Assets/Scripts/FSM/Monster/Grounded/Controller/GroundedMonsterSetup.cs) · [비행 Setup](../../../Assets/Scripts/FSM/Monster/Flying/Controller/FlyingMonsterSetup.cs)
+
+## 보스
+
+```mermaid
+classDiagram
+    direction TB
+    BossController --> BossCombatSetup : Prefab의 구성 컴포넌트
+    BossController --> BossCombatRuntime : 조립 결과로 FSM 실행
+    BossController --> AgentDamageFlash : 활성화 수명 연결
+    BossCombatSetup <|-- DemonSlimeCombatSetup
+    DemonSlimeCombatSetup --> DemonSlimeStateFactory : 전이와 상태 구성
+    DemonSlimeCombatSetup --> BossEncounter : 전투 구역 초기화
+    DemonSlimeCombatSetup --> GroundedBossAttackContext : 지상 공격 부품 주입
+    DemonSlimeStateFactory --> BossAttackState : 공격 실행 상태
+    BossAttackState --> BossAttackHandler : 물리 실행과 Cue 전달
+    BossAttackHandler --> BossAttackSO : 공격 장착과 실행
+```
+
+| 클래스 | 역할 |
+| --- | --- |
+| `BossController` · `BossCombatRuntime` | `Start`에서 `BossCombatSetup.Build`로 한 번 조립한 상태 목록·시작 State·접지 갱신·이동·공격 참조로 FSM을 실행한다. 비활성화 때 State·이동·피격 연출을 정리한다. |
+| `DemonSlimeCombatSetup` · `GroundedBossAttackContext` | 지상 Motor·접지·Collider·Animator·공격을 연결하고 Cue `3`·`4`를 경직·사망 종료로 해석한다. 공격 Context는 재사용 지상 전략에 이동·타격 부품과 공중 모션 콜백을 준다. |
+| `BossEncounter` · `AgentDamageFlash` | 전투 구역은 최초 위치에 고정한다. `BossEncounter`가 Player의 생존·구역 진입과 접근·도약 목표의 가로 경계를 판정한다. `AgentDamageFlash`는 비치명 피해의 색상 연출을 맡는다. |
+| `BossAttackHandler` · `BossAttackSO` | 장착 SO와 이동 구성의 호환성을 검사한 뒤 실행본을 만든다. 후보 선택은 공유하고 쿨타임은 슬롯별로 두며 공격 완료에서 시작한다. |
 
 ### 데몬 슬라임 행동
 
-`BossEncounter`가 살아 있는 Player의 전투 구역 진입을 확인하면 교전을 시작한다. 접지 상태에서 사거리와 쿨타임이 맞으면 공격한다. 준비된 공격이 사거리 밖이면 접근하고, 모든 공격이 쿨타임이면 `Approach`에서 정지한 채 재평가한다.
+`BossEncounter`가 살아 있는 Player의 전투 구역 진입을 확인하면 교전을 시작한다. 접지 상태에서 사거리와 쿨타임이 맞으면 공격하고, 준비된 공격이 사거리 밖이면 접근한다. 모든 공격이 쿨타임이면 `Approach`에서 정지한 채 다시 평가한다.
 
 ```mermaid
 stateDiagram-v2
@@ -101,22 +183,29 @@ stateDiagram-v2
     Hit --> Approach : 경직 모션 종료
 ```
 
-모든 생존 State에서 사망 전이를 먼저 평가한다. 비치명 피해에는 `AgentDamageFlash`의 색상 연출을 적용한다. 현재 전투에서 Hit 진입은 별도 경직 조건이 정의될 때 연결한다. Hit·Death 클립의 `OnAnimationEnd()`는 `AgentController`의 공용 경로로 전달하며, 사망 모션 완료 시 보스를 제거한다.
+- 모든 생존 State에서 사망 전이를 먼저 평가한다. Hit 진입은 별도 경직 조건이 정의될 때 연결한다.
+- 공격 클립의 `OnFrame`은 타격·검기 발사·도약을 실행하고, `End`는 활성 공격 전략에 모션 완료를 전달한다.
+- Howling은 단발 타격 뒤에도 전조를 유지하다 Attack State 종료 때 정리한다.
+- Jump는 물리 착지에서 피해를 주고, 착지 모션 완료로 Attack State를 나갈 때 Handler가 후속 탄환을 시작한다.
 
-공격 클립의 `OnFrame`은 타격·검기 발사·도약을 실행하고, `End`는 활성 공격 전략에 모션 완료를 전달한다. Howling은 단발 타격 후에도 전조를 유지하다 Attack State 종료 시 정리한다. Jump는 물리 착지에서 피해를 적용하고, 착지 모션 완료로 Attack State를 나갈 때 Handler가 후속 탄환을 시작한다.
+[BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [DemonSlimeCombatSetup](../../../Assets/Scripts/FSM/Boss/DemonSlime/Controller/DemonSlimeCombatSetup.cs) · [데몬 슬라임 Factory](../../../Assets/Scripts/FSM/Boss/DemonSlime/StateControl/DemonSlimeStateFactory.cs)
 
-## 개선 효과와 검증 근거
+## 실행 기준 비교
 
-### 개선 효과
+| 항목 | Player | 지상 몬스터 | 비행 몬스터 | 보스 |
+| --- | --- | --- | --- | --- |
+| 부품 조립 | `Awake`의 `PlayerSetup.Build` | `Awake`의 `Prepare`, `Start`의 `Build` | `Awake`의 `Prepare`, `Start`의 `Build` | `Start`의 `BossCombatSetup.Build` |
+| 전투 진입 | 입력·접지·스태미나 | 거리·시야·허용 높이 | 거리·시야 | 살아 있는 Player의 전투 구역 진입 |
+| 공격 선택과 간격 | 접지 기준 선택, 진입 때 비용 소비 | 수평 거리, 정상 종료 기준 공유 간격 | XY 거리, 공격 또는 후퇴 종료 기준 공유 간격 | 접지와 수평 거리, 공격 완료 기준 슬롯별 쿨타임 |
+| 사망 후 | Run 실패 | 개체 제거 | 개체 제거 | 개체 제거 |
 
-- **공통 행동의 수정 범위가 줄었다.** Player 연결 수명은 몬스터와 보스가 함께 쓰는 `AgentPlayerConnection`, 대기 타이머는 공용 `MonsterWaitState`에서 수정한다. 지상·비행 전용 전이와 이동 규칙은 각 Factory와 State에서 조정할 수 있다.
-- **공용화 후에도 같은 행동의 새 지상 몬스터는 에셋으로 추가할 수 있다.** 기존 Controller와 Factory를 재사용하고, 종별 외형·수치·장착 공격은 Prefab Variant와 SO, Animator Override에서 설정한다.
-- **조립 위치와 공통 전이 규칙이 일정하다.** Player·일반 몬스터·보스의 부품 연결은 Setup에서 찾을 수 있다. 일반 몬스터가 공유하는 사망·피격 우선순위와 대상 재인식 등록은 `MonsterTransitionRules`에서 관리한다. [Controller 비교](Agent_Controller_Comparison.md)
-- **보스 전투 규칙을 실행부와 독립적으로 확장할 수 있다.** 체력에 따른 페이즈 같은 규칙을 추가하는 작업은 State와 전투 구성에 집중되고, 공용 Controller의 시작·갱신·종료 처리를 재사용한다.
+공격 선택과 SO 수명은 [공격 전략과 SO](Attack_Strategy_Architecture.md)에 있다.
 
-### 검증 근거
+## 확장
 
-- 임시 Skeleton Variant가 기존 Controller·Factory로 순찰 대기 → 추적 → 공격 → 복귀를 실행했다. 지상 높이 제한, 비행 후퇴, 피격 우선순위도 Play에서 확인했다. [몬스터 회귀 검증](../Refactoring_Log/FSM_Refactoring_Source_Log.md#431-일반-몬스터-대상대기공격-종료-공용화) · [Variant 확장 검증](../Work/Result/Agent_FSM_Refactoring_Result.md#신규-확장-검증)
-- 공용 Controller를 수정하지 않고 Play 중 연결한 임시 체력 조건 페이즈가 한 번 진입·종료한 뒤 기존 공격·회복으로 이어졌다. 데몬 슬라임의 회복 중 경직과 Hit 종료 직전 치명타 후 정상 사망도 확인했다. [보스 회귀 검증](../Refactoring_Log/FSM_Refactoring_Source_Log.md#432-보스-실행과-전투-구성-분리) · [페이즈 확장 검증](../Work/Result/Agent_FSM_Refactoring_Result.md#신규-확장-검증)
-
-[AgentController](../../../Assets/Scripts/FSM/Agent/Controller/AgentController.cs) · [State 확장 가이드](../ProjectSkill/FSM_State_Extension_Guide.md) · [공격 전략과 SO](Attack_Strategy_Architecture.md)
+| 추가할 것 | 할 일 |
+| --- | --- |
+| 같은 행동의 지상·비행 몬스터 | 기반 Prefab의 Variant를 만들고 SO·장착 공격·Animator Override를 바꾼다. [지상 Monster 제작](../ProjectSkill/FSM_Grounded_Monster_Creation_Guide.md) |
+| 새 State·전이 | State를 만들고 해당 Factory에 등록한다. 몬스터 공통 우선순위는 `MonsterTransitionRules`를 쓴다. [State 확장](../ProjectSkill/FSM_State_Extension_Guide.md) |
+| 새 이동 방식의 Agent | `MonsterSetup` 또는 `BossCombatSetup` 파생과 Factory를 만들고 공용 Controller를 재사용한다. [Agent 제작](../ProjectSkill/FSM_Agent_Creation_Guide.md) |
+| 보스 페이즈 같은 전투 규칙 | 보스 Factory와 State에 추가한다. `BossController`는 고치지 않는다. |
