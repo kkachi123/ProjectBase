@@ -1,6 +1,6 @@
 # FSM Refactoring Source Log
 
-> PDF 갱신을 위한 단일 원본 문서다. 코드 구조가 바뀌면 먼저 이 문서의 **변경 이력**, **현재 구조**, **검증 상태**를 갱신한다.
+> FSM 리팩토링의 변경 이력과 검증 기록이다. 현재 구조는 [Agent FSM](../Architecture/Agent_FSM_Architecture.md)·[공격 전략과 SO](../Architecture/Attack_Strategy_Architecture.md)·[Combat Editor](../Architecture/Combat_Editor_Architecture.md)·[투사체 ObjectPool](../Architecture/Projectile_Pooling_Architecture.md) 문서를, 주제별 전후 정리는 [Project RE 포트폴리오 자료](../../Portfolio/ProjectRE/README.md)를 본다. 이 로그를 기준으로 만든 PDF 2개는 [보관 자료](../../Portfolio/ProjectRE/Archive/)에 있다.
 >
 > 대상 범위: Player 직접 입력 FSM과 지상 일반 Monster 판단·행동 FSM. Monster의 이전 BT·Input 구조는 이력으로 보존하고, 현재는 8개 State와 장착형 일반·배후 공격 SO를 사용한다. 최신 공격 구조는 4.11절, Skeleton 확장과 검증 범위는 4.12절을 기준으로 한다.
 
@@ -65,116 +65,6 @@ Controller -> StateFactory -> State(필요한 의존성만 주입)
 ```
 
 이 전환은 이후 `ITransitionRule`, capability interface, `PlayerAnimator` 분리의 공통 기반이다. State는 구체 Controller 전체나 범용 interface 묶음이 아니라 자신의 책임에 필요한 최소 의존성만 가져야 한다.
-
-## 3. 현재 구조 요약
-
-### State와 Factory
-
-- `AgentController`는 State Dictionary를 `Type` 키로 보관하고 현재 State 전환을 관리한다.
-- `AgentController`는 더 이상 구체 Animator 참조·초기화를 소유하지 않는다. PlayerController와 MonsterController가 각 전용 Animator를 직접 초기화한다.
-- `AgentStateFactory<TData>`가 공통 State 생성 → Agent별 State 추가·교체 → 전이 연결 순서를 관리한다. PlayerStateFactory와 MonsterStateFactory가 이를 상속한다.
-- `PlayerStateFactory`는 `GroundedState`, `JumpState`, `FallState`, `DashState`, `AttackState`, `HitState`, `DeathState`를 구성한다.
-- `MonsterStateFactory`는 PatrolWait·Patrol·Chase·LostTargetWait·Return·Attack·Hit·Death의 8개 Type key를 구성한다. Attack·Hit는 기반 key에 MonsterAttackState·MonsterHitState를 등록한다.
-- 공통 Controller·FactoryData의 Input·근접 타격 의존성을 제거하고 실제 사용하는 Player·Monster에 배치했다. GroundedState는 Player 전용 폴더로 이동했다.
-- State는 필요한 Handler, Input interface, Animator capability만 생성자로 받는다.
-- 전이 조건은 `ITransitionRule` 구현체를 Factory에서 조합한다.
-- State Exit에서 활성 Event Rule을 해제하고, Controller 파괴 시 현재 State Exit와 모든 `OnTransition` 연결을 정리한다.
-
-### 지상 행동과 Animator
-
-- 기존 `IdleState`, `MoveState`, `IdleToMoveTransition`은 제거했다.
-- Player의 `GroundedState`가 직접 입력에 따른 지상 정지와 이동을 함께 처리한다. Monster는 행동별 State에서 지상 Motor·이동 Handler를 재사용한다.
-- `Hero_Anim.controller`의 `Grounded` 1D Blend Tree가 `MoveSpeed`로 Idle/Move 표현을 선택한다.
-- 점프, 낙하, 공격, 피격, 사망처럼 제어 규칙이 다른 행동만 별도 FSM State로 유지한다.
-
-### 공격 Sub State Machine 진입
-
-- 외부 상태(`Grounded`, `Hero_jump`, `Hero_fall_start`, `Hero_fall_loop`)는 개별 Combo State가 아닌 `Attack` Sub State Machine으로만 진입한다.
-- `Attack` Sub State Machine의 `Entry`는 `Hero_Combo1` 내부의 지상 `Hero_Attack1`과 Attack 바로 아래의 공중 `Hero_Attack3`만 선택한다. 지상 2·3타는 Animator 내부 전이로만 이어진다.
-- 공용 `AttackTransition`이 최초 공격 입력을 받고 PlayerAttackHandler.TryStartAttack 성공 시에만 AttackState에 진입한다. 지면 상태·Stamina로 역할별 공격 SO 복제본과 모션값을 선택한다.
-- PlayerAttackState가 Handler.BeginAttack을 호출하여 모션값·전략 Begin·Stamina 소비를 처리하고 공용 AttackState가 Attack Bool을 설정한다. CurrentAttackType·CombatHandler 선택 경로는 사용하지 않는다.
-- `AttackType`은 최초 공격 진입점만 결정한다. 지상 Combo는 `1`, 공중 단일 공격은 `3`을 사용한다.
-- 지상 Combo의 1→2→3 순서는 Animator 내부의 `ComboTrigger` 전이로만 진행하며, AttackState는 Combo 중 재진입하지 않는다.
-
-### Combo Attack 책임 분리
-
-- `IAgentCombatInput`은 `OnAttackRequested` 이벤트를 제공한다. PlayerInput을 Player의 전이·콤보 SO 복제본에 주입하며 AgentController는 입력을 보관하지 않는다.
-- 기본 `AttackTransition`은 최초 공격 요청을 구독하고 `TryStartAttack()` 성공 시에만 AttackState로 진입하는 공용 이벤트 전이다.
-- `ComboAttackTransition`, `ComboAttackEndTransition`은 제거했다. TransitionRule은 다시 State 진입·종료 판단만 담당한다.
-- `AttackState`는 공통 Attack Bool과 종료 시 모션값 초기화를 담당한다.
-- `PlayerAttackState`는 Handler의 Begin·Frame·End만 연결한다. PlayerGroundComboAttackSO 복제본이 수평 정지와 공격 중 입력 구독·ComboTrigger·Preview를 관리한다.
-- PlayerAttackSO는 단계별 AttackData와 실행 계약을 보관한다. 지상 3단계·공중 1단계를 각각 하나의 원본 SO로 설정하며, 실행 개체마다 한 번 복제한다. 시작 비용은 첫 데이터로 진입당 한 번 소비한다.
-- Animator는 각 Combo 전이의 `Has Exit Time`, Exit Time, Duration으로 입력 수락 시점과 연결 타이밍을 제어한다.
-- 공격 실행 클립과 종료 클립을 분리했다. 지상 1·2타에서 콤보 입력이 있으면 다음 공격으로 연결하고, 입력이 없거나 최종타·공중 공격이면 대응하는 `Hero_AttackN_End` State로 진행한다.
-- 공격 실행 클립에는 타격 이벤트만, 대응 `_end` 클립에는 `OnAnimationEnd` 1개만 둔다. `AttackEndTransition`은 해당 End 클립의 이벤트를 받아 현재 지면 상태에 따라 Grounded/Fall로 복귀한다.
-- 공격 실행·콤보·End 모션 동안 같은 `PlayerAttackState`를 유지한다. 종료 이벤트 후 FSM Exit → Handler.EndAttack → SO.End에서 구독·잔여 ComboTrigger·Preview를 정리하고 공용 State가 IsAttack·AttackType을 초기화한다.
-- 지상·공중 공격의 기존 직접 `Attack → Exit` 전이 4개를 제거했다. 정상 종료는 `Attack → End → Exit`로 통일하고, 피격·사망은 기존 Any State 경로를 유지한다.
-
-### 공중 Sub State Machine 진입
-
-- `Grounded`는 `Hero_jump`, `Hero_fall_start` 클립에 직접 전이하지 않고 `Hero_Jump` Sub State Machine으로만 진입한다.
-- `Hero_Jump`의 `Entry`가 `IsJump` 또는 `IsFall` 조건으로 각각 `Hero_jump`, `Hero_fall_start`를 선택한다.
-- `JumpState`와 `FallState`는 진입 시 반대 공중 Bool을 먼저 해제해 두 Entry 조건이 동시에 성립하지 않도록 한다.
-
-### Animator 공통 전이 구조
-
-- 기존에는 `Hero_jump`, `Hero_fall_start`, `Hero_fall_loop` 등 각 Animation State에 Grounded·Attack·Dash 전이를 개별로 등록했다. 새 외부 행동을 추가할 때마다 공중 Animation State 전체에 전이를 반복해야 했다.
-- `Hero_Jump` 내부 State는 공통 종료 조건인 `IsJump == false AND IsFall == false`만 만족하면 `Exit`로 이동하도록 변경했다.
-- 상위 Base Layer의 `Hero_Jump` State Machine Transition이 Exit 뒤의 목적지를 결정한다. `IsGrounded → Grounded`, `IsAttack → Attack`, `IsDash → Dash`로 한 곳에서 라우팅한다.
-- Attack도 외부 State가 개별 Combo Clip을 직접 목적지로 지정하지 않고 `Attack` Sub State Machine을 거쳐 Entry와 상위 전이에서 진입·종료 흐름을 처리한다. 내부의 공격 실행 State는 콤보 또는 End로 진행하고, End State만 `IsAttack == false → Exit`로 정상 종료한다.
-- 이 구조로 공중/공격 내부 Animation State는 자체 Animation 흐름만 관리하고, 행동 State를 벗어나는 공통 전이 규칙은 상위 State Machine에 집중됐다.
-
-### Input
-
-| 입력 | 현재 표현 | 이유 |
-| --- | --- | --- |
-| Jump | `OnJumpRequested` 이벤트 + `IsJumpHeld`(현재 미사용) | GroundedState의 JumpTransition이 구독 중일 때만 점프 요청을 수신해 공중 입력이 착지 뒤 재사용되지 않음. `IsJumpHeld`는 가변 점프 요구가 생길 때 사용 여부를 재검토 |
-| Attack | `OnAttackRequested` 이벤트 | Input은 요청만 발행한다. 비공격 State는 `AttackTransition`이 최초 공격을 처리하고, AttackState는 `ComboTrigger`로 Animator 내부 Combo 전이를 요청한다. |
-| Interact | `OnInteractRequested` 이벤트 | 상태 보관보다 단발 명령 전달이 명확 |
-| Health / Stamina | UniRx 유지 | UI 등 여러 시스템이 값 변화를 구독할 수 있음 |
-
-### Dash 실행과 착지 초기화
-
-- `DashState`의 Enter / Execute / Exit가 Handler의 BeginDash / ExecuteDash / EndDash를 호출한다. Handler 자체의 Update·FixedUpdate로 별도 실행하지 않는다.
-- `PlayerMotorData : AgentMotorData`에 Dash 속도·거리·공중 횟수를 분리한다. 현재 Handler 데이터 의존성은 PlayerMotorData이며, 모든 Agent용 데이터로 일반화한 상태는 아니다.
-- Dash 진입 시 시선 방향을 확정하고 수직 속도·중력을 정지한다. 실행 중 목표 거리 또는 WallDetector 감지로 완료하고, Exit에서 속도와 중력을 정리한다.
-- `DashEndTransition`은 Handler의 완료 값만 확인하고 지면 상태에 따라 Grounded/Fall을 선택한다. Animation End Event가 종료 조건은 아니다.
-- GroundDetector의 `OnGroundedChanged`가 true로 바뀌면 Handler가 공중 Dash 횟수를 초기화한다. 지상 Dash 재진입이 초기화 조건이 아니다.
-- Dash 남은 거리 `<= 0.001f`, LandTransition 수직 속도 `<= 0.01f`처럼 용도별 허용 오차를 둔다. 정확한 float 0 도달을 완료 조건으로 요구하지 않는다.
-
-### 기본 Monster 실행 구조
-
-- `MonsterController : AgentController`가 GroundedMotor·이동 Handler·GroundDetector·대상·전략을 직접 초기화한다. BT·MonsterInput은 사용하지 않는다.
-- 최초 PatrolWait에서 대기·순찰 → 대상 인식 → Chase → Attack 흐름을 실행한다. Chase 상실은 LostTargetWait 후 Return, 재인식은 Chase다.
-- MonsterAttackState는 전략 준비·실행·Frame·End를 전달한다. MonsterHitState의 수평 정지와 공용 DeathState는 유지한다.
-- 전이는 등록 순서로 사망 → 피격 → 행동 조건을 평가한다. 공격·피격 종료는 거리·간격·현재 대상에 따라 Attack/Chase/Return을 선택하며, 배후 준비 중 상실은 LostTargetWait로 전환한다.
-- `BasicMonster_Anim.controller`는 Grounded Idle/Move Blend Tree와 단일 Attack·Hit·Death로 구성한다. 현재 AttackType parameter는 존재하지만 다중 공격 Entry 분기는 없다.
-- `BasicMonster.prefab`은 종별 데이터를 비워 둔 템플릿이고, `Goblin.prefab`은 Clip Override와 Stat/Motor 데이터를 연결한 완성 variant다.
-- Root의 MonsterAnimator가 Visual의 실제 Animator 한 개를 제어한다. Visual의 AgentAnimationEventProxy가 공격 유효 프레임·종료 이벤트를 Controller에 전달한다.
-- 같은 행동을 사용하는 다른 지상 일반 Monster는 Clip·Override·SO·장착 전략과 Variant를 교체한다. Goblin은 일반·배후 전략에 동일 모션값 1을 사용한다. 새 실제 모션 분기는 Animator 확장이 필요하다.
-
-### Monster 판단과 Player 인식
-
-- `ScenePlayerManager`에 씬의 실제 Player를 할당한다. Controller가 시작·재활성화 때 Health·몸통 Collider를 MonsterTargetHandler에 주입한다.
-- PlayerDetector의 중심 XY 거리·범위 안 Linecast와 Target의 생존·활성·몸통 바닥 높이 판정을 유지한다. 지속 갱신 중 Component 검색·Overlap 탐색은 없다.
-- Target은 Root·DeltaX·HasValidTarget을 제공한다. 기존 Blackboard·중복 상실 플래그·교전 기록은 제거했고 현재 State가 대기·복귀 진행을 나타낸다.
-- 행동 설정은 MonsterBehaviorDataSO, 공격 수치·로직은 MonsterAttackSO와 파생 SO에 둔다. 원본에는 설정만 저장하고 실행 참조·Status·타이머는 개체별 복제본에 보관한다.
-- Handler에는 모션값·공격 SO 목록을 장착한다. 역할 enum·종류별 생성 분기 없이 복제하고, 조건 충족 항목을 동일 확률로 선택하여 실제 정상 종료부터 다음 간격을 기록한다.
-- 배후 준비는 Grounded 이동, 도착 후 실제 Attack 모션·타격을 실행한다. AttackState 내부 전략 단계이며 HFSM이 아니다.
-- 배후 SO는 근접 SO를 상속하여 실제 타격·종료를 재사용한다. 복제본은 비활성화·재활성화 때 유지하며 Controller 파괴의 State Exit 후 Handler.Dispose로 제거한다. 원본 수정은 다음 초기화부터 반영한다.
-
-### Animator capability
-
-| 클래스 | 책임 |
-| --- | --- |
-| `AgentAnimator` | Animator 참조, parameter hash 등록, 안전한 `SetBool` / `SetFloat` / `SetInteger`, 공통 Hit·Death 표현 |
-| `PlayerAnimator` | Player 전용 Dictionary 및 Grounded·Jump·Fall·Dash·Attack·MoveSpeed·AttackType API |
-| `MonsterAnimator` | Monster 전용 Grounded·Attack·MoveSpeed·AttackType Dictionary와 API, 실제 parameter 이름·타입 검증 |
-| `AgentAnimationDataSO` | 공통 `IsHit`, `IsDeath` parameter 이름 |
-| `PlayerAnimationDataSO` | Player 전용 parameter 이름 |
-| `MonsterAnimationDataSO` | Monster 전용 Grounded·Attack·MoveSpeed·AttackType parameter 이름 |
-
-모든 Animator capability interface는 `IAgentAnimator.cs`에 둔다. State는 구체 Animator가 아닌 필요한 capability interface에 의존한다.
 
 ## 4. 주제별 리팩토링 이력
 
@@ -891,7 +781,6 @@ ScenePlayerManager가 실제 Player를 참조하는 InGame에서 사용자가 Pl
 - Player prefab의 기존 AgentDashHandler2D 누락과 전체 수동 회귀 확인
 - Player 공격·End 클립 분리 후 실제 종료 이벤트·콤보 분기·잔여 Trigger·피격 중단·공중 복귀 및 종료 포즈 수동 확인. End 추가에 따른 이동·점프 재개 타이밍 조정
 - Health·위치 재설정을 포함한 완전한 풀링·리스폰 정책. 현재 Disable/Enable의 State·대상·이동 정리만 구현
-- PDF 산출물 제작: 현행 구조의 산출물은 필요 시 본 로그와 현재 소스를 기준으로 다시 제작. 삭제한 구형 다이어그램을 현재 설계로 사용하지 않음
 
 ### 다음 권장 순서
 
@@ -899,33 +788,3 @@ ScenePlayerManager가 실제 Player를 참조하는 InGame에서 사용자가 Pl
 2. Goblin 시각·타격·Collider·간격을 수동 검증한 뒤 필요한 SO 값을 조정한다.
 3. 같은 지상 일반 Monster는 Controller·State 복제 없이 종별 SO·Override·Variant·장착 전략으로 제작한다.
 4. Flying·Boss·새 실제 공격·Runtime Player 교체는 별도 요구·계획으로 진행한다.
-5. 본 로그의 변경 전후 기록과 실제 검증 결과를 근거로 PDF를 제작한다. 성능·GC 수치는 측정 후에만 기록한다.
-
-## 7. PDF 갱신 규칙
-
-### 변경 로그 PDF
-
-`FSM_Refactoring_Change_Log.pdf`에는 다음을 반영한다.
-
-1. 리팩토링 이전 구조와 Factory 기반 의존성 주입 전환
-2. 변경 이력을 State·입력·Animator·공격·Dash·Monster·구독 수명 등 주제별로 기록하고 각 주제 안에서 변경 전후와 적용 과정을 설명
-3. 이전 구조와 현재 구조의 역할 비교
-4. 검증 완료/미완료와 보류 항목
-
-### 포트폴리오 PDF
-
-`FSM_Refactoring_Portfolio.pdf`에는 다음을 반영한다.
-
-1. 사용자 체감 문제
-2. Controller 중심 구조에서 Factory 주입으로 전환한 설계 판단
-3. GroundedState, Animator 계약, capability 분리의 핵심 개선
-4. Prefab Animator 바인딩 디버깅 사례
-5. 검증 근거와 다음 검증 항목
-6. Goblin 제작으로 확인한 공용 Factory·State·Animator 확장과 코드 복제 없는 에셋 교체 기준
-
-### 업데이트 시 작성 원칙
-
-- 과거 Behavior 이력·현재 지상 Monster FSM·공격 SO와 아직 구현하지 않은 Flying·Boss·다른 행동 프로필을 구분한다.
-- 성능 수치나 체감 개선 정도는 측정값이 없으면 추정하지 않는다.
-- 수동 테스트 전에는 ‘완료’ 대신 ‘코드/구성 완료, 수동 검증 필요’로 기록한다.
-- 코드 변경이 발생하면 먼저 이 문서의 변경 이력과 검증 상태를 갱신한 뒤 PDF를 갱신한다.
