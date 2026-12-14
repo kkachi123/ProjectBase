@@ -32,7 +32,7 @@ flowchart LR
 
 선택 방 후보는 필수 경로의 진입→진출, 진입→분기, 분기→진출과 막다른 방의 입장·복귀가 모두 검증된 조합이다. 한 방의 좌우 두 분기는 함께 평가하며 분기 사이의 양방향 통과도 검증돼야 한다. 두 분기 후보를 먼저 선택하고 남은 자리에 한 방향 후보를 연결한다. 후보가 없으면 유효한 주 경로만 생성한다. 분기 방과 막다른 방은 각각 Base 그룹·프리팹 순으로 선택한다. 콘텐츠 난수도 경로·분기·지형 선택과 분리하므로 가중치를 변경해도 이들의 배치는 유지된다.
 
-현재 기본 에셋은 [MapPlanningSettings](../../../Assets/Prefabs/@Data/Map/MapPlanningSettings.asset)와 [RoomTemplateCatalog](../../../Assets/Prefabs/@Data/Map/RoomTemplateCatalog.asset)다. 0~999 seed로 계획 불변 조건을 검사하는 [Edit Mode 테스트](../../../Assets/Tests/EditMode/MapGeneration/MapPlannerTests.cs)가 있다.
+현재 기본 에셋은 [MapPlanningSettings](../../../Assets/Prefabs/@Data/Map/MapPlanningSettings.asset)와 [RoomTemplateCatalog](../../../Assets/Prefabs/@Data/Map/RoomTemplateCatalog.asset)다. 0~999 seed로 계획 불변 조건을 검사하던 Edit Mode 테스트는 `e913d02b4`에서 삭제했다.
 
 ## 씬 생성과 Run 연결
 

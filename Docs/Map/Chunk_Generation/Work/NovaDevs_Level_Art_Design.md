@@ -2,24 +2,24 @@
 
 ## 목표와 범위
 
-[NovaDevs 에셋](../../../../Assets/@tempAssets/NovaDevs/)을 사용해 현재 방 템플릿과 랜덤 지형에 맞는 그래픽을 구성한다. 맵에 사용할 Sprite와 장식은 이 에셋을 원본으로 하며, 필요한 Tile·RuleTile과 프리팹 설정은 프로젝트에서 제작한다.
+NovaDevs 에셋(`Assets/@tempAssets/NovaDevs/`, 저장소 밖 로컬 에셋)을 사용해 현재 방 템플릿과 랜덤 지형에 맞는 그래픽을 구성한다. 맵에 사용할 Sprite와 장식은 이 에셋을 원본으로 하며, 필요한 Tile·RuleTile과 프리팹 설정은 프로젝트에서 제작한다.
 
 ## 에셋별 사용 방식
 
 | 에셋 | 권장 배치 | 용도와 조건 |
 | --- | --- | --- |
-| [Platform 1 Sprite Sheet](../../../../Assets/@tempAssets/NovaDevs/2D%20Platformer%20-%20Skull%20Garden%20%20Tilesets%20Asset%20Pack/Platform%20Tiles/Skull%20Garden%20Tiles_96x96%20Sprite%20Sheet.png) | 기본 지형 RuleTile 후보 하나 | 돌 바닥·벽·천장과 모서리를 지형 이웃 조건으로 선택한다. 내부 채움과 고립 발판까지 자연스럽게 표현되는지 확인하고, 부족한 조합은 원본 Sprite의 재분할 또는 수동 보완을 검토한다. |
-| [Platform 2 Sprite Sheet](../../../../Assets/@tempAssets/NovaDevs/2D%20Platformer%20-%20Skull%20Garden%20%20Tilesets%20Asset%20Pack/Platform%20Tiles/Skull%20Garden%20Tiles_960x960%20Sprite%20Sheet.png) | 큰 Sprite의 수동 배치 후보 | 큰 지형 형태와 강조 구간에 활용할 수 있는지 검토한다. 현재 조각 크기가 1×1 셀에 맞지 않아 일반 지형 RuleTile에 바로 넣지 않는다. |
-| [Bushes](../../../../Assets/@tempAssets/NovaDevs/2D%20Platformer%20-%20Skull%20Garden%20%20Tilesets%20Asset%20Pack/Bushes/)·[Rocks](../../../../Assets/@tempAssets/NovaDevs/2D%20Platformer%20-%20Skull%20Garden%20%20Tilesets%20Asset%20Pack/Rocks/) | 장식 Tile 또는 SpriteRenderer 수동 배치 | 지형 위의 풀·수풀과 돌 장식. 통로와 캐릭터를 가리지 않게 배치하며, 우선 시각 요소로 사용한다. |
-| [Trees](../../../../Assets/@tempAssets/NovaDevs/2D%20Platformer%20-%20Skull%20Garden%20%20Tilesets%20Asset%20Pack/Trees/) | 배경 SpriteRenderer 수동 배치 | 먼 나무와 수풀을 지형 뒤에 배치해 깊이감을 만든다. 방 경계에서 그림이 잘리지 않는지 확인한다. |
-| [Architecture](../../../../Assets/@tempAssets/NovaDevs/2D%20Platformer%20-%20Skull%20Garden%20%20Tilesets%20Asset%20Pack/Architecture/)·[Prefabs](../../../../Assets/@tempAssets/NovaDevs/2D%20Platformer%20-%20Skull%20Garden%20%20Tilesets%20Asset%20Pack/Prefabs/) | 프리팹 또는 Sprite 수동 배치 | `LampPost`, `Orion_Shrine_0`, `CastIronArch_0`, `SideWall_0`, `Stone Podium_0` 등으로 장소의 특징을 만든다. 가로등·사당 등에는 조명이나 파티클이 포함되어 있어 수와 표시 순서를 확인한다. |
+| Platform 1 Sprite Sheet | 기본 지형 RuleTile 후보 하나 | 돌 바닥·벽·천장과 모서리를 지형 이웃 조건으로 선택한다. 내부 채움과 고립 발판까지 자연스럽게 표현되는지 확인하고, 부족한 조합은 원본 Sprite의 재분할 또는 수동 보완을 검토한다. |
+| Platform 2 Sprite Sheet | 큰 Sprite의 수동 배치 후보 | 큰 지형 형태와 강조 구간에 활용할 수 있는지 검토한다. 현재 조각 크기가 1×1 셀에 맞지 않아 일반 지형 RuleTile에 바로 넣지 않는다. |
+| `Bushes`·`Rocks` | 장식 Tile 또는 SpriteRenderer 수동 배치 | 지형 위의 풀·수풀과 돌 장식. 통로와 캐릭터를 가리지 않게 배치하며, 우선 시각 요소로 사용한다. |
+| `Trees` | 배경 SpriteRenderer 수동 배치 | 먼 나무와 수풀을 지형 뒤에 배치해 깊이감을 만든다. 방 경계에서 그림이 잘리지 않는지 확인한다. |
+| `Architecture`·`Prefabs` | 프리팹 또는 Sprite 수동 배치 | `LampPost`, `Orion_Shrine_0`, `CastIronArch_0`, `SideWall_0`, `Stone Podium_0` 등으로 장소의 특징을 만든다. 가로등·사당 등에는 조명이나 파티클이 포함되어 있어 수와 표시 순서를 확인한다. |
 
 장식 배치의 랜덤화는 대표 방의 수동 배치 결과와 필요한 설치 조건을 확인한 뒤 설계한다. 같은 규칙으로 연결할 지형부터 RuleTile 하나로 시도하고, 별도의 충돌이나 배치 의미가 필요한 경우에만 추가 타일을 구분한다.
 
 ## 데모 씬 참고
 
-- [Demo 1](../../../../Assets/@tempAssets/NovaDevs/2D%20Platformer%20-%20Skull%20Garden%20%20Tilesets%20Asset%20Pack/Scenes/Demo%201.unity)과 [Demo 2](../../../../Assets/@tempAssets/NovaDevs/2D%20Platformer%20-%20Skull%20Garden%20%20Tilesets%20Asset%20Pack/Scenes/Demo%202.unity)는 `Platform 1`, `Platform 2`, `Trees`, `Bushes`, `Architecture` 등 여러 Tilemap과 사당·나무 Sprite를 함께 사용한다. 서로 다른 지형 이미지와 장식을 겹치는 구성의 참고 사례다.
-- [Demo 3](../../../../Assets/@tempAssets/NovaDevs/2D%20Platformer%20-%20Skull%20Garden%20%20Tilesets%20Asset%20Pack/Scenes/Demo%203.unity)는 `Platform`, `Bushes`, `Tree`, `Rails` Tilemap과 배경 나무 Sprite를 사용한다. 플랫폼에는 Platform 1 Palette의 개별 Tile을 여러 종류 배치하고, 씬 Grid의 셀 크기는 1×1이다. 지형·식생·구조물의 역할 분리와 개별 타일 조합을 참고한다.
+- Demo 1과 Demo 2는 `Platform 1`, `Platform 2`, `Trees`, `Bushes`, `Architecture` 등 여러 Tilemap과 사당·나무 Sprite를 함께 사용한다. 서로 다른 지형 이미지와 장식을 겹치는 구성의 참고 사례다.
+- Demo 3는 `Platform`, `Bushes`, `Tree`, `Rails` Tilemap과 배경 나무 Sprite를 사용한다. 플랫폼에는 Platform 1 Palette의 개별 Tile을 여러 종류 배치하고, 씬 Grid의 셀 크기는 1×1이다. 지형·식생·구조물의 역할 분리와 개별 타일 조합을 참고한다.
 - 실제 렌더링에서 Demo 3은 넓은 보라색 수관, 여러 종류의 줄기, 바닥 수풀과 난간을 겹쳐 숲의 밀도를 만든다. Demo 2의 사당 구간은 큰 아치 안에 조형물과 받침을 모아 시선을 집중한다. 방의 배경·장식과 상호작용 요소를 배치하기 전에 해당 에셋의 데모 화면과 구성 요소를 확인한다.
 - 데모는 방 경계와 랜덤 패턴 연결의 검증 자료가 아니므로, 이음새와 충돌은 현재 맵의 생성 결과에서 따로 확인한다. 데모의 1×1 Grid와 Palette의 약 1.176 셀 크기 차이가 표시 결과에 미치는 영향도 확인한다.
 
