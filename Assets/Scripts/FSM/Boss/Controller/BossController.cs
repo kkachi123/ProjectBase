@@ -12,6 +12,7 @@ namespace ProjectRE
 
         private BossCombatRuntime _combat;
         private AgentPlayerConnection _playerConnection;
+        private PlayerController _boundPlayer;
         private AgentDamageFlash _damageFlash;
 
         protected override void Awake()
@@ -25,7 +26,7 @@ namespace ProjectRE
             // 최초 한 번 조립한 상태와 실행 SO를 재활성화 시에도 사용한다.
             _combat = _combatSetup.Build(Health, this);
             _states = _combat.States;
-            _playerConnection = new AgentPlayerConnection(_combat.Encounter.BindPlayer);
+            _playerConnection = new AgentPlayerConnection(BindPlayer);
             base.Start();
             Activate();
         }
@@ -46,6 +47,31 @@ namespace ProjectRE
             ChangeState(Health.IsDead.Value ? typeof(DeathState) : _combat.InitialState);
         }
 
+        /// <summary>기존 패턴을 취소한 뒤 새 Player를 전투 구역에 연결한다.</summary>
+        private void BindPlayer(PlayerController player)
+        {
+            if (ReferenceEquals(player, _boundPlayer))
+                return;
+
+            _combat.Attack.CancelSequence();
+            _boundPlayer = player;
+            _combat.Encounter.BindPlayer(player);
+        }
+
+        protected override void Update()
+        {
+            // 상태 종료가 완료를 소비하기 전에 취소를 확정한다.
+            if (_combat.Attack.HasSequence)
+            {
+                if (Health.IsDead.Value || !_combat.Encounter.HasLivingPlayer)
+                    _combat.Attack.CancelSequence();
+                else if (!_combat.Encounter.HasPlayerInArena)
+                    _combat.Attack.LeaveArena(Time.time);
+            }
+
+            base.Update();
+        }
+
         protected override void FixedUpdate()
         {
             // 점프처럼 접지 상태에 의존하는 전략을 갱신하기 전에 센서를 읽는다.
@@ -54,12 +80,14 @@ namespace ProjectRE
                 attack.FixedExecute(Time.fixedDeltaTime);
         }
 
+        /// <summary>Player 연결과 현재 전투 상태를 해제해 공격과 이동을 정리한다.</summary>
         private void OnDisable()
         {
             if (_combat == null)
                 return;
 
             _playerConnection.Disconnect();
+            BindPlayer(null);
             ExitCurrentState();
             _combat.MovementStop.Stop();
             if (_damageFlash != null)

@@ -33,26 +33,22 @@ namespace ProjectRE
         protected TAttack ActiveAttack => _active.Attack;
 
         /// <summary>장착 항목마다 실행 SO를 복제한다. 같은 쿨타임 객체를 받는 항목들은 사용 가능 시각을 공유한다.</summary>
-        protected T RegisterAttack<T>(T source, int animatorAttackType, AttackCooldown cooldown) where T : TAttack
+        protected TAttack RegisterAttack(TAttack source, int animatorAttackType, AttackCooldown cooldown) =>
+            RegisterSlot(source, animatorAttackType, cooldown).Attack;
+
+        /// <summary>별도 선택 정책을 쓰는 장착 슬롯도 공용 실행 수명을 사용한다.</summary>
+        protected EquippedAttack RegisterSlot(TAttack source, int animatorAttackType, AttackCooldown cooldown = null)
         {
-            T attack = CreateRuntimeAttack(source);
-            _attacks.Add(new EquippedAttack(attack, animatorAttackType, cooldown));
-            return attack;
+            var slot = new EquippedAttack(CreateRuntimeAttack(source), animatorAttackType, cooldown);
+            if (cooldown != null)
+                _attacks.Add(slot);
+            return slot;
         }
 
         protected bool HasAttackInRange(float distance)
         {
             foreach (var attack in _attacks)
                 if (distance <= attack.Attack.MaxAttackDistance)
-                    return true;
-            return false;
-        }
-
-        /// <summary>사거리와 무관하게 쿨타임이 끝난 공격이 있는지 확인한다.</summary>
-        internal bool HasReadyAttack(float now)
-        {
-            foreach (var attack in _attacks)
-                if (now >= attack.Cooldown.ReadyAt)
                     return true;
             return false;
         }
@@ -69,9 +65,14 @@ namespace ProjectRE
                 return false;
 
             int index = _eligible.Count == 1 ? 0 : Random.Range(0, _eligible.Count);
-            _prepared = _eligible[index];
+            PrepareAttack(_eligible[index]);
             return true;
         }
+
+        /// <summary>다음 Attack State가 시작할 슬롯을 예약한다.</summary>
+        protected void PrepareAttack(EquippedAttack attack) => _prepared = attack;
+        /// <summary>아직 시작하지 않은 공격 예약을 비운다.</summary>
+        protected void ClearPreparedAttack() => _prepared = null;
 
         /// <summary>이전 State가 종료된 뒤 새 Attack State 진입 시 예약한 전략을 실행으로 옮긴다.</summary>
         public void BeginAttack()

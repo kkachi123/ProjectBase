@@ -90,7 +90,7 @@ namespace ProjectRE
             return Mathf.Max(Time.fixedDeltaTime, flightTime - Time.fixedDeltaTime);
         }
 
-        /// <summary>도약 후 수평 이동과 착지를 처리하고, 시간 초과 시 타격 없이 완료한다.</summary>
+        /// <summary>도약 중 이동과 실제 착지를 처리하고 미착지 시간 초과를 별도 결과로 기록한다.</summary>
         public override void FixedExecute(float deltaTime)
         {
             if (_phase != JumpPhase.Airborne || IsComplete)
@@ -112,7 +112,7 @@ namespace ProjectRE
             if (_elapsed >= _landingTimeout)
             {
                 Motor.StopHorizontal();
-                TryComplete();
+                TryFinish(BossAttackResult.LandingTimedOut);
                 return;
             }
 

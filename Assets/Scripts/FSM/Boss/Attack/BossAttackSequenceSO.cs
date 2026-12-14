@@ -1,0 +1,17 @@
+namespace ProjectRE
+{
+    using System;
+    using System.Collections.Generic;
+    using UnityEngine;
+
+    /// <summary>보스 공격 패턴의 단계 순서와 재사용 간격.</summary>
+    [CreateAssetMenu(menuName = "Boss/Attack Sequence")]
+    public sealed class BossAttackSequenceSO : ScriptableObject
+    {
+        [SerializeField] private BossAttackSO[] _steps = Array.Empty<BossAttackSO>();
+        [SerializeField, Min(0f)] private float _cooldown;
+
+        internal IReadOnlyList<BossAttackSO> Steps => _steps;
+        internal float Cooldown => _cooldown;
+    }
+}
