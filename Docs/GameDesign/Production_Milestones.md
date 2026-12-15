@@ -48,9 +48,9 @@
 
 | 작업 | 상태 | 분야 문서 |
 | --- | --- | --- |
-| 픽셀 크기(PPU) 결정, 첫 맵 지형·배경 교체 | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
-| 나머지 맵·오브젝트 교체 | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
-| 사운드 클립 교체 | 미시작 | [사운드](../Sound/Sound_Progress.md) |
+| 픽셀 크기(PPU) 결정, 첫 맵 지형·배경 교체 | 완료 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
+| 나머지 맵·오브젝트 교체 | 완료 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
+| 사운드 클립 교체 | 완료 | [사운드](../Sound/Sound_Progress.md) |
 | 밸런스 조정·플레이테스트(처음 하는 플레이어 시간 측정 후 분량 대응 결정)·버그 수정 | 미시작 | — |
 | PC 빌드, 플레이 영상 | 미시작 | — |
 

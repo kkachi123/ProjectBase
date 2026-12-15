@@ -83,14 +83,14 @@
   - 2026-12-11 사용자가 화면을 보고 3단계를 확정했다. 문·랜드마크 교체는 맵 다듬기 기간으로 넘긴다.
 - [x] 4. UI 디자인 수정: Title·HUD·일시정지·장비·대화·엔딩·로딩 화면의 배치와 외형을 바꾸고 보스 체력 바를 추가한다. 결과: 모든 화면이 기사 컨셉 외형으로 바뀌고 1920×1080·1280×720에서 겹치지 않는다. [UI 디자인 수정 결과](../../UI/Work/Result/UI_Design_Revision_Result.md)
 - [x] 5. SPUM Player 교체: [SPUM 캐릭터 교체 계획](../../Character/Work/SPUM_Character_Replacement_Plan.md) 1·2단계를 진행한다. 결과: 게임 Player와 Title 기사가 SPUM 캐릭터이고, 이동·점프·Dash·콤보·피격·사망의 조작감·판정이 교체 전과 같다.
-- [ ] 6. 사운드 교체: 준비된 클립으로 Cue를 바꾸고 남은 재생 지점을 연결한다. 결과: 재생 지점마다 최종 클립이 나고, 모든 Cue를 바꿨으면 임시 클립 폴더가 삭제된다.
+- [x] 6. 사운드 교체: 준비된 클립으로 Cue를 바꾸고 남은 재생 지점을 연결한다. 결과: 재생 지점마다 최종 클립이 나고, 모든 Cue를 바꿨으면 임시 클립 폴더가 삭제된다.
   - 기존 Cue 17개의 클립을 모두 바꾸고 `Assets/Audio/`(임시 클립 13개)를 삭제했다. 배경음은 Title `Ancient Ruins (Calm) Full`, 숲 `Exploring Ambient Loop`, 사당 `Cathedral Long Loop`, 보스 `Combat Loop`, 엔딩 Empire `Sad_Loss_Full`이다. 같은 종류 클립이 여러 개면 2~5개를 넣어 무작위로 재생한다.
   - 새 Cue 18개: 발걸음·착지, UI 취소, Goblin·Skeleton·FlyingEye 공격·피격·사망, 보스 공격·피격·사망·등장, SpikeHead 충돌, 떨어지는 발판 붕괴. Skeleton 피격·사망은 뼈 소리가 없어 물체가 부서지는 소리로 대신했다.
   - Cue 음량은 클립의 최대 50ms 구간 RMS(배경음은 전체 RMS)를 재서 배경음 -28dB, UI -20dB, 발걸음 -26dB, 나머지 -14dB에 맞춘 초기값이다(1 초과는 1). 쓰는 클립 67개만 Import를 Vorbis 0.7로 바꾸고, 배경음은 Streaming, 효과음은 Decompress On Load·Mono, Empire(96kHz)는 44.1kHz로 낮췄다.
   - 몬스터 공통 Prefab(`BasicMonster`·`BasicFlyingMonster`)과 `DemonSlime`에 `MonsterSoundEmitter`를 붙이고 종류별 Cue는 변형 Prefab에서 지정했다. `Play` Scene의 장비 화면 뒤로 버튼과 `PauseController`에 `UI_Cancel`을 지정했다.
   - 발걸음은 SPUM Player 달리기 클립(`MOVE`)의 두 발이 닿는 프레임(0·0.167초) Animation Event로 재생하고(`AnimationFootstepRelay`), 착지 후 0.15초는 내지 않는다. 효과음이 겹치면 쉬는 AudioSource를 먼저 써서, 발걸음이 이어져도 긴 효과음이 끊기지 않는다. `Title` 새 게임 확인 창 `Deny`는 4단계에서 `UI_Cancel`을 지정했다.
-  - Cue 점검 창(`Window/Custom/Sound Cue Auditor`)을 만들어 매칭표를 대신했다. [Cue 점검 창 계획](../../Sound/Work/Sound_Cue_Auditor_Plan.md)
-  - 공격·발걸음의 상황별 클립 지정을 마쳤다([계획](../../Sound/Work/Attack_Footstep_Clip_Mapping_Plan.md)). 남은 항목: [피격 소리 분리](../../Sound/Work/Hurt_Sound_Split_Plan.md).
+  - Cue 점검 창(`Window/Custom/Sound Cue Auditor`)을 만들어 매칭표를 대신했다. [사운드 클립 매칭 결과](../../Sound/Work/Result/Sound_Clip_Matching_Result.md)
+  - 공격·발걸음의 상황별 클립 지정과 보스 타격음·투사체 소리를 더하고, Player 적중음을 지워 맞은 쪽 피격음만 남겼다. [결과](../../Sound/Work/Result/Sound_Clip_Matching_Result.md)
   - 검증: Cue 35개 모두 클립이 있고 임시 클립 참조가 없으며, 7개 Prefab의 Cue 참조가 모두 채워졌다. Play에서 맵별 배경음(거점·맵 2·5 숲, 4 사당, 6 보스), 발걸음(착지 직후에는 나지 않음)·착지·점프, 일시정지 열기·`Esc` 닫기, 발판 붕괴, SpikeHead 충돌, Goblin·Skeleton·FlyingEye·보스의 공격·피격·사망, 보스 등장(구역 진입 전에는 나지 않음)이 해당 Cue로 재생됐다. 첫 실행에서 통과했고 게임 Console 오류 0건이었다. 저장 파일은 백업 후 되돌렸다. 소리가 어울리는지와 음량 균형은 사용자가 듣고 확인한다.
 - [ ] 7. 플레이테스트와 수정: 처음 하는 플레이어가 새 게임부터 엔딩까지 플레이하며 시간과 막힌 곳을 기록하고, 사용자가 분량 대응을 정한 뒤 밸런스·버그를 고친다. 결과: 분량 대응이 정해져 반영되고 알려진 진행 차단 버그가 없다.
 - [ ] 8. PC 빌드: 빌드 설정을 정리하고 Windows 빌드를 만든다. 결과: 빌드 실행 파일로 새 게임·이어하기·엔딩·종료가 동작한다.
