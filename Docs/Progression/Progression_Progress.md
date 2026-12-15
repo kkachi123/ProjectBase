@@ -1,6 +1,6 @@
 # 진행 시스템 개발 진행 현황
 
-월드 상태·저장·능력 해금처럼 플레이 진행을 기록하고 이어 주는 시스템의 개발·검증 상태를 정리한다. 동작 기준은 [게임 기획서 5절](../GameDesign/Game_Design_Document.md#5-시스템), 주차 일정은 [1개월 제작 마일스톤](../GameDesign/Production_Milestones.md)을 따른다.
+월드 상태·저장·능력 해금처럼 플레이 진행을 기록하고 이어 주는 시스템의 개발·검증 상태를 정리한다. 동작 기준은 [게임 기획서 5절](../GameDesign/Game_Design_Document.md#5-시스템), 주차 일정은 [1차 완성본 제작 마일스톤](../GameDesign/First_Build_Milestones.md)을 따른다.
 
 ## 현재 상태
 
