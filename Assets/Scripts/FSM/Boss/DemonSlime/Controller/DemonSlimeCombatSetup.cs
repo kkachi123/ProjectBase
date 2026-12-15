@@ -9,14 +9,10 @@ namespace ProjectRE
     [RequireComponent(typeof(BossAttackHandler), typeof(BossEngagement))]
     public sealed class DemonSlimeCombatSetup : BossCombatSetup
     {
-        [Header("이동")]
-        [SerializeField, Tooltip("플레이어에게 걸어서 접근할 때 사용하는 이동 설정입니다.")]
-        private GroundedMotorData _motorData;
-
         [SerializeField, Tooltip("검기 발사 전 실제 투사체가 지나갈 구간을 표시합니다.")]
         private AttackRangeIndicator2D _projectilePathIndicator;
 
-        /// <summary>교전 상태와 검기 경로 표시기를 전투 실행 환경에 연결한다.</summary>
+        /// <summary>지상 모터를 공격과 이동 정지에 연결하고 교전 상태를 조립한다.</summary>
         internal override BossCombatRuntime Build(Health health, IAnimationEventSource animationEvents)
         {
             var animator = GetComponent<DemonSlimeAnimator>();
@@ -26,21 +22,18 @@ namespace ProjectRE
             var encounter = GetComponent<BossEncounter>();
             var engagement = GetComponent<BossEngagement>();
             var attack = GetComponent<BossAttackHandler>();
-            var movement = new GroundedMovementHandler2D(motor, _motorData);
 
             animator.Initialize();
             encounter.Initialize(body);
             attack.Initialize(animator, new GroundedBossAttackContext(transform, encounter, health, motor, ground, body,
                 GetComponent<AgentMeleeHitHandler2D>(), animator.SetJumpAirborne, _projectilePathIndicator));
 
-            var states = new DemonSlimeStateFactory().CreateStates(new DemonSlimeStateData(animator)
+            var states = new DemonSlimeStateFactory().CreateStates(new DemonSlimeStateData(animator, motor)
             {
                 Owner = transform,
                 Ground = ground,
-                MotorData = _motorData,
                 Encounter = encounter,
                 Engagement = engagement,
-                Movement = movement,
                 Attack = attack,
                 Health = health,
                 AnimationEventSource = animationEvents
@@ -53,7 +46,7 @@ namespace ProjectRE
                 Encounter = encounter,
                 Engagement = engagement,
                 DeathAnimation = animator,
-                MovementStop = movement,
+                MovementStop = motor,
                 Attack = attack,
                 RefreshSensors = ground.UpdateGroundedStatus
             };

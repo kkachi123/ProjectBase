@@ -170,23 +170,20 @@ classDiagram
 | `BossController` · `BossCombatRuntime` | 교전 갱신 → 패턴 취소 판단 → FSM 전이 순서로 실행한다. 대상 교체·비활성화 때 교전과 예약을 정리한다. |
 | `BossEngagement` | `IsEngaged`로 장벽과 카메라에 교전 상태를 알린다. 최초 진입에만 `Engaged`를 발행한다. `IsReady`는 게임 시간 기준 준비 완료 여부다. |
 | `DemonSlimeCombatSetup` · `GroundedBossAttackContext` | 지상 Motor·접지·Collider·Animator·공격을 연결하고 Cue `3`·`4`를 경직·사망 종료로 해석한다. 공격 Context는 재사용 지상 전략에 이동·타격 부품과 공중 모션 콜백을 준다. |
-| `BossEncounter` · `AgentDamageFlash` | Scene의 `BossArena.Bounds`가 전투 구역을 제공한다. `BossEncounter`가 Player의 생존·구역 진입과 접근·도약 목표의 가로 경계를 판정한다. `AgentDamageFlash`는 비치명 피해의 색상 연출을 맡는다. |
+| `BossEncounter` · `AgentDamageFlash` | Scene의 `BossArena.Bounds`가 전투 구역을 제공한다. `BossEncounter`가 Player의 생존·구역 진입과 도약 목표의 가로 경계를 판정한다. `AgentDamageFlash`는 비치명 피해의 색상 연출을 맡는다. |
 | `BossAttackHandler` | 패턴 단계의 예약·실행과 전이 전 취소 판단을 맡는다. [보스 공격](Attack_Strategy_Architecture.md#보스-공격) |
 
 ### 데몬 슬라임 행동
 
 살아 있는 Player의 위치가 전투 구역 안에 있고 몸통의 좌우 끝이 모두 경계 안에 들어오면 교전을 시작한다. [장벽과 카메라](../../Map/Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md)가 전환되는 동안 보스는 `Idle`에서 `Preparation Time`만큼 대기한다. Player의 조작은 유지한다.
 
-공통 회복 후 모든 패턴의 시작 거리 밖이면 접근한다. 회복 중이거나 다음 단계의 접지·Animator 재진입을 기다릴 때는 `Approach`에서 정지한다. 각 단계는 같은 `Attack` State에 다시 진입해 실행한다.
+각 공격 단계가 끝나면 `Idle`에서 접지와 Animator 재진입을 기다린다. 남은 연계는 기존 순서대로 실행한다. 패턴을 마치면 0.8초 회복 후 수평 거리로 다시 선택한다. 보스는 JumpAttack으로 접근하며 원거리에서는 검기를 발사한다. 사망·비활성화 시 `GroundedMotor2D`가 수평 이동을 멈춘다.
 
 ```mermaid
 stateDiagram-v2
     [*] --> Idle
-    Idle --> Approach : 교전 준비 완료
-    Approach --> Idle : 교전 종료 또는 새 대상 준비
-    Approach --> Attack : 패턴 또는 다음 단계 준비
-    Attack --> Approach : 단계 종료
-    Attack --> Idle : 패턴 취소
+    Idle --> Attack : 교전 준비 완료 및 단계 예약
+    Attack --> Idle : 단계 종료 또는 패턴 취소
     Hit --> Idle : 경직 모션 종료
 ```
 

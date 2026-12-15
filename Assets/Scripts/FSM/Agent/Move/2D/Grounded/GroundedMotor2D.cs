@@ -3,7 +3,7 @@
     using UnityEngine;
 
     [RequireComponent(typeof(Rigidbody2D))]
-    public class GroundedMotor2D : MonoBehaviour, IAgentMotor2D
+    public class GroundedMotor2D : MonoBehaviour, IAgentMotor2D, IAgentMovementStop
     {
         Rigidbody2D _rb;
         public float VerticalVelocity => _rb.linearVelocity.y;
@@ -12,6 +12,9 @@
         {
             _rb = GetComponent<Rigidbody2D>();
         }
+
+        // 사망이나 비활성화 시 수직 속도를 유지한 채 수평 이동만 멈춘다.
+        void IAgentMovementStop.Stop() => StopHorizontal();
 
         public void StopHorizontal()
         {

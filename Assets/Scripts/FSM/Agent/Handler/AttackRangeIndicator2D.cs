@@ -19,11 +19,18 @@ namespace ProjectRE
         // 비활성화 시 남은 경고를 거둔다.
         private void OnDisable() => Hide();
 
-        // 두 경로를 같은 프레임에 표시한다.
-        public void ShowPaths(Rect first, Rect second)
+        // 두 경고가 맞닿으면 표시 영역의 안쪽만 줄여 경계를 구분한다.
+        public void ShowPaths(Rect lower, Rect upper)
         {
-            DrawPath(_line, first);
-            DrawPath(_fill, second);
+            const float halfGap = 0.02f;
+            if (Mathf.Approximately(lower.yMax, upper.yMin))
+            {
+                lower.yMax -= halfGap;
+                upper.yMin += halfGap;
+            }
+
+            DrawPath(_line, lower);
+            DrawPath(_fill, upper);
         }
 
         // 경로의 폭과 높이에 맞춰 수평 띠를 그린다.
