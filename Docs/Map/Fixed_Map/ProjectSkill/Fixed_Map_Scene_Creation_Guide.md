@@ -101,7 +101,7 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 - Castle Sprite는 `Assets/Art/Map/FixedMap/Objects/Sprites/`에 잘라 둔 PNG이고 피벗이 아래 가운데라 바닥 높이에 그대로 둔다. 원본은 `@tempAssets/1_BackGrounds/Pixel2DCastleTileset/Sprites/Sliced/env_objects.png`이다.
 - 애니메이션은 `Assets/Art/Map/FixedMap/Objects/Animations/`의 클립과 Animator Controller다. Animator는 `Visual`에 붙이고 Sprite만 바꾼다. 상자 색은 기본 `Chest` Controller(파랑)의 클립만 바꾼 Override Controller로 만든다.
 - 상자의 루트는 지면 높이에 두고, 그림(`Visual`)과 Collider는 0.5칸 위에 있다.
-- 랜드마크는 `Landmark_{이름}` 아래 SpriteRenderer(정렬 `Landmark`)로 둔다. 큰 나무는 Cave `trees-trunk-dark_1` ×4, 바위는 `Castle_RockHeap` ×2, 사당 기둥은 `Castle_PillarRune` ×1, 문은 `Castle_StoneArch` ×2, 보스방 기둥은 `Castle_PillarIntact`·`Castle_PillarBroken` ×2다. 지역 색을 입힌 맵은 랜드마크에도 지형과 같은 색을 곱한다.
+- 랜드마크는 `Landmark_{이름}` 아래 SpriteRenderer(정렬 `Landmark`)로 둔다. 큰 나무는 Cave `trees-trunk-dark_1` ×4, 바위는 `Castle_RockHeap` ×2, 사당 기둥은 `Castle_PillarRune` ×1, 보스방 기둥은 `Castle_PillarIntact`·`Castle_PillarBroken` ×2다. 지역 색을 입힌 맵은 랜드마크에도 지형과 같은 색을 곱한다.
 - `@tempAssets/7_UI`의 팩은 교체 예정이라 맵 오브젝트에 쓰지 않는다.
 
 ## 8. 검증
