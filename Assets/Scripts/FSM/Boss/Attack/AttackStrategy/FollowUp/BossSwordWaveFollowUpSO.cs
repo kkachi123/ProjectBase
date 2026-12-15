@@ -10,21 +10,27 @@ namespace ProjectRE
         [SerializeField] private BoxCollider2D _projectileBox;
         [SerializeField, Min(0f)] private float _projectileDamage = 2f;
         [SerializeField, Min(0f)] private float _horizontalOffset = 2.9f;
-        [SerializeField, Tooltip("보스 원점 기준 하단·중단·상단 검기의 중심 높이입니다.")]
-        private Vector3 _laneHeights = new(0.65f, 2.5f, 4.6f);
+        [SerializeField, Tooltip("보스 원점에서 가장 낮은 검기의 아래쪽까지 거리입니다.")]
+        private float _groundClearance = 0.05f;
+        [SerializeField, Tooltip("하단이 안전할 때 두 검기가 시작되는 높이입니다.")]
+        private float _lowerSafeHeight = 2.1f;
+        [SerializeField, Tooltip("중단이 안전할 때 위쪽 검기의 아래쪽 높이입니다.")]
+        private float _middleSafeTop = 4.2f;
         [SerializeField] private LayerMask _projectileTargets;
 
         private Vector2 _firstPosition;
         private Vector2 _secondPosition;
 
-        // 매 타격마다 안전 구간 하나를 제외하고 두 발사 위치와 경고 범위를 함께 계산한다.
+        // 중단을 비울 때만 검기를 벌리고 나머지는 판정 높이만큼 붙여 배치한다.
         void IBossFollowUpPathPreview.PreparePaths(Vector2 origin, float attackDirection, AttackRangeIndicator2D indicator)
         {
             int safe = Random.Range(0, 3);
             Vector2 size = Vector2.Scale(_projectileBox.size, _projectile.Prefab.transform.localScale);
             Vector2 direction = Vector2.right * attackDirection;
-            Rect first = PreparePath(origin, direction, size, _laneHeights[(safe + 1) % 3], out _firstPosition);
-            Rect second = PreparePath(origin, direction, size, _laneHeights[(safe + 2) % 3], out _secondPosition);
+            float firstHeight = (safe == 0 ? _lowerSafeHeight : _groundClearance) + size.y * 0.5f;
+            float secondHeight = safe == 1 ? _middleSafeTop + size.y * 0.5f : firstHeight + size.y;
+            Rect first = PreparePath(origin, direction, size, firstHeight, out _firstPosition);
+            Rect second = PreparePath(origin, direction, size, secondHeight, out _secondPosition);
             indicator.ShowPaths(first, second);
         }
 

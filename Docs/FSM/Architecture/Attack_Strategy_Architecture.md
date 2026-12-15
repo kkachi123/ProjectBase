@@ -120,18 +120,18 @@ flowchart LR
 | 클래스 | 역할 |
 | --- | --- |
 | `BossAttackHandler` | `BossAttackSO`를 Animator 타입과 함께 장착 슬롯으로 만든다. 패턴 단계를 슬롯에 연결하고, 전이 평가 전에 취소를 판단한다. |
-| `BossAttackSequenceSO` | 장착 원본의 단계 순서와 최대 시작 거리를 갖는다. 반복 단계는 같은 슬롯의 복제본을 쓴다. |
+| `BossAttackSequenceSO` | 장착 원본의 단계 순서와 시작 가능한 거리 구간을 `BossAttackRange` 플래그로 저장한다. 반복 단계는 같은 슬롯의 복제본을 쓴다. |
 | `BossAttackSequenceRunner` | 개체별로 직전에 시작한 패턴의 첫 공격 원본, 현재 단계와 공통 회복 종료 시각을 관리한다. |
 | `BossAttackSO` | 실행 결과를 실행 중·정상 완료·착지 시간 초과로 구분한다. |
 
-공통 회복 후 수평 거리가 최대 시작 거리 이내인 패턴을 고른다. 직전과 첫 공격이 다른 후보가 있으면 그 후보들 중에서, 없으면 거리 안의 전체 후보 중에서 균등하게 선택한다. 첫 단계 실행 시 원본을 기억한다. 후속 단계는 거리를 다시 검사하지 않는다.
+공통 회복 후 Handler가 수평 거리를 분류한다. 데몬 슬라임은 6 이하에서 A·B, 6 초과 9 이하에서 B·C, 9 초과에서 C를 선택할 수 있다. 원거리에는 상한이 없다. 직전과 첫 공격이 다른 후보가 있으면 그 후보들 중에서, 없으면 해당 구간의 전체 후보 중에서 균등하게 선택한다. 첫 단계 실행 시 원본을 기억한다. 후속 단계는 거리 변화와 관계없이 이어진다.
 
 ### 초기화와 종료
 
 | 상황 | 처리 |
 | --- | --- |
 | 초기화 | `BossCombatSetup`이 이동·타격·체력 참조를 넘긴다. Handler는 복제 전에 중복 SO와 이동 구성 호환성을 검사하고, 모든 단계가 유효한 슬롯에 연결된 패턴만 등록한다. |
-| 설정 오류 | 유효한 슬롯에 연결되지 않는 패턴은 등록에서 제외한다. Editor Play에서는 등록된 패턴이 0개일 때만 초기화당 한 번 경고한다. |
+| 설정 오류 | 유효한 슬롯에 연결되지 않는 패턴은 등록에서 제외한다. 해당 거리 구간에 후보가 없으면 Idle에서 대기한다. 패턴을 편집할 때 Gizmo로 구간별 후보를 확인한다. |
 | 마지막 단계 완료·착지 시간 초과 | 그 시점부터 공통 회복을 시작한다. |
 | 점프 중 Y 범위 이탈 | 교전과 진행 중인 연계를 유지한다. |
 | 대상 상실·교체, 사망·비활성화 | 교전 종료 시 진행과 예약을 취소한다. `BossController`는 전이 평가 전에 `UpdateSequence`에 교전 여부를 전달하고 대상 교체·비활성화 시 즉시 취소한다. |
@@ -142,7 +142,7 @@ flowchart LR
 - **Animation Event:** 네 공격은 `OnFrame`으로 타격·검기 발사·도약을 실행하고 `End`에서 현재 전략을 완료한다. Jump의 완료 이벤트는 착지 클립에 있다.
 - **단발 타격** Cleave·Howling·SwordWave는 `GroundedBossBoxAttackSO.TryApplyHitOnce`로 실행당 한 번만 타격한다. Howling은 넉백 배율과 수평 밀기를 넘긴다. 직접 타격은 경고 없이 타격 프레임에 처리하며 착지 타격을 포함해 SO의 `_impactSound`를 재생한다.
 - **검기 경고** `BossAttackSO`는 경로를 준비하는 후속 전략을 개체별로 복제하고 주 공격과 함께 해제한다. `BossSwordWaveFollowUpSO`는 하단·중단·상단 중 한 곳을 비우고 두 발사 위치를 저장한다. `BoxCast`로 장애물까지 계산한 두 경로를 `AttackRangeIndicator2D` 한 개로 표시한다. 발사와 취소 때 두 경고를 함께 지운다.
-- **검기 발사** 데몬 슬라임의 검기 중심 높이는 보스 기준 0.65·2.5·4.6이며 판정 높이는 0.8이다. 발사음은 한 쌍당 한 번 재생한다. 각 검기는 속도 10으로 최대 2.4초간 이동하며 보스의 공격 종료와 독립적으로 충돌을 처리한다.
+- **검기 발사** 검기 높이는 1.4다. 하단을 비울 때는 보스 원점 기준 높이 2.1부터, 상단을 비울 때는 0.05부터 두 검기를 붙인다. 중단을 비울 때는 0.05~1.45와 4.2~5.6에 발사한다. 공중 Dash로 몸통을 두 검기 사이에 유지해 통과할 수 있다. 발사음은 한 쌍당 한 번 재생한다. 각 검기는 속도 10으로 최대 2.4초간 이동하며 보스의 공격 종료와 독립적으로 충돌을 처리한다.
 - **후속 공격:** 주 전략이 타격 판정 직후 `ExecuteFollowUp()`으로 `BossFollowUpAttackSO`를 실행한다. 데몬 슬라임은 내려찍기 직후 검기를, 실제 착지 타격 직후 어깨 탄환을 시작한다. 탄환 전략은 체력 구간을 고르고 `PooledBulletEmitter2D`에 발사를 요청한다. [투사체 ObjectPool](Projectile_Pooling_Architecture.md)
 
 [BossAttackHandler](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackHandler.cs) · [BossAttackSequenceSO](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackSequenceSO.cs) · [BossAttackSequenceRunner](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackSequenceRunner.cs)
@@ -154,5 +154,5 @@ flowchart LR
 | Player 공격 | `PlayerAttackSO` 파생을 만들고 `PlayerAttackHandler`에 장착한다. [Player 공격 확장](../ProjectSkill/Player_Attack_Extension_Guide.md) |
 | 일반 몬스터 공격 | 이동 방식에 맞는 `EnemyAttackSO` 파생(지상·비행)을 만들어 장착한다. 기존 State·Handler는 고치지 않는다. |
 | 보스 공격·후속 공격 | `BossAttackSO` 또는 `BossFollowUpAttackSO` 파생을 만들어 슬롯에 장착한다. |
-| 보스 공격 패턴 | `BossAttackSequenceSO`에 장착된 공격 원본의 순서와 최대 시작 거리를 설정하고 보스의 패턴 목록에 추가한다. 선택한 보스의 Gizmo에서 패턴별 거리를 확인한다. |
+| 보스 공격 패턴 | `BossAttackSequenceSO`에 장착된 공격 원본의 순서와 시작 구간을 설정하고 보스의 패턴 목록에 추가한다. Handler에서 근거리·중거리 상한을 정하고 선택한 보스의 Gizmo에서 구간별 후보를 확인한다. |
 | 사각형 타격 편집 | 공통 타격 배열과 `IAttackBoxSource`를 쓰면 [Combat Editor](Combat_Editor_Architecture.md)에 나온다. |

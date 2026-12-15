@@ -17,6 +17,8 @@ namespace ProjectRE
 
         [SerializeField] private AttackDefinition[] _attackDefinitions = Array.Empty<AttackDefinition>();
         [SerializeField] private BossAttackSequenceSO[] _attackSequences = Array.Empty<BossAttackSequenceSO>();
+        [SerializeField, Min(0f)] private float _closeDistance = 6f;
+        [SerializeField, Min(0f)] private float _middleDistance = 9f;
         [SerializeField, Min(0f)] private float _attackInterval = 0.8f;
 
         private readonly Dictionary<BossAttackSO, EquippedAttack> _slots = new();
@@ -54,14 +56,9 @@ namespace ProjectRE
             foreach (var sequence in _attackSequences)
                 if (sequence != null)
                     RegisterSequence(sequence);
-
-#if UNITY_EDITOR
-            if (!_sequenceRunner.HasRegisteredSequence)
-                Debug.LogWarning("보스 공격 설정 확인 필요: 등록된 공격 패턴이 없습니다.", this);
-#endif
         }
 
-        /// <summary>장착된 공격의 단계 순서와 패턴 시작 거리를 등록한다.</summary>
+        /// <summary>장착된 공격의 단계 순서와 패턴 시작 구간을 등록한다.</summary>
         private void RegisterSequence(BossAttackSequenceSO sequence)
         {
             var sources = sequence.Steps;
@@ -78,7 +75,7 @@ namespace ProjectRE
                 steps[i] = source;
             }
 
-            _sequenceRunner.Add(steps, sequence.MaxDistance);
+            _sequenceRunner.Add(steps, sequence.Ranges);
         }
 
         IEnumerable<(AgentAttackSO Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
@@ -89,22 +86,30 @@ namespace ProjectRE
         }
 
 #if UNITY_EDITOR
-        /// <summary>Inspector에 연결한 패턴의 이름과 최대 시작 거리를 제공한다.</summary>
-        public IEnumerable<(string Label, float MaxDistance)> GetAttackRanges()
+        public float CloseDistance => _closeDistance;
+        public float MiddleDistance => _middleDistance;
+
+        /// <summary>거리 구간별 표시를 위해 패턴 이름과 허용 구간을 제공한다.</summary>
+        public IEnumerable<(string Label, BossAttackRange Ranges)> GetAttackRanges()
         {
             foreach (var sequence in _attackSequences)
                 if (sequence != null)
-                    yield return (sequence.name, sequence.MaxDistance);
+                    yield return (sequence.name, sequence.Ranges);
         }
 #endif
 
-        /// <summary>패턴을 시작할 수 있는 거리까지 접근할지 확인한다.</summary>
-        internal bool CanApproach(float distance, float now) => _sequenceRunner.CanApproach(distance, now);
+        /// <summary>수평 거리를 보스별 근거리와 중거리 상한에 따라 구분한다.</summary>
+        private BossAttackRange GetRange(float distance)
+        {
+            if (distance <= _closeDistance)
+                return BossAttackRange.Close;
+            return distance <= _middleDistance ? BossAttackRange.Middle : BossAttackRange.Far;
+        }
 
-        /// <summary>패턴 단계의 장착 슬롯과 이번 실행 방향을 예약한다.</summary>
+        /// <summary>거리 구간에 맞는 패턴 단계의 장착 슬롯과 이번 실행 방향을 예약한다.</summary>
         internal bool TryPrepareAttack(float distance, float direction, float now)
         {
-            var source = _sequenceRunner.PrepareStep(distance, now);
+            var source = _sequenceRunner.PrepareStep(GetRange(distance), now);
             if (source == null)
                 return false;
 

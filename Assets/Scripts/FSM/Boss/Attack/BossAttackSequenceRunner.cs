@@ -9,13 +9,13 @@ namespace ProjectRE
         private sealed class Sequence
         {
             public readonly BossAttackSO[] Steps;
-            public readonly float MaxDistance;
+            public readonly BossAttackRange Ranges;
 
-            /// <summary>패턴의 단계 순서와 최대 시작 거리를 담는다.</summary>
-            public Sequence(BossAttackSO[] steps, float maxDistance)
+            /// <summary>패턴의 단계 순서와 시작 거리 구간을 담는다.</summary>
+            public Sequence(BossAttackSO[] steps, BossAttackRange ranges)
             {
                 Steps = steps;
-                MaxDistance = maxDistance;
+                Ranges = ranges;
             }
         }
 
@@ -30,36 +30,25 @@ namespace ProjectRE
         /// <summary>보스 개체에 적용할 공통 공격 재개 간격을 받는다.</summary>
         public BossAttackSequenceRunner(float attackInterval) => _attackInterval = attackInterval;
 
-        public bool HasRegisteredSequence => _sequences.Count > 0;
         public bool HasSequence => _current != null;
 
-        /// <summary>개체가 선택할 수 있는 패턴을 추가한다.</summary>
-        public void Add(BossAttackSO[] steps, float maxDistance) =>
-            _sequences.Add(new Sequence(steps, maxDistance));
-
-        /// <summary>공통 회복 후 모든 패턴의 시작 거리 밖일 때만 접근을 허용한다.</summary>
-        public bool CanApproach(float distance, float now)
+        /// <summary>패턴의 공격 순서와 시작 가능한 거리 구간을 등록한다.</summary>
+        public void Add(BossAttackSO[] steps, BossAttackRange ranges)
         {
-            if (HasSequence || now < _readyAt)
-                return false;
-
-            foreach (var sequence in _sequences)
-                if (distance <= sequence.MaxDistance)
-                    return false;
-            return HasRegisteredSequence;
+            _sequences.Add(new Sequence(steps, ranges));
         }
 
-        /// <summary>필요하면 패턴을 선택하고 현재 단계의 장착 원본을 반환한다.</summary>
-        public BossAttackSO PrepareStep(float distance, float now)
+        /// <summary>새 패턴만 거리 구간으로 선택하고 현재 단계의 장착 원본을 반환한다.</summary>
+        public BossAttackSO PrepareStep(BossAttackRange range, float now)
         {
             if (!HasSequence)
             {
                 if (now < _readyAt)
                     return null;
 
-                CollectCandidates(distance, false);
+                CollectCandidates(range, false);
                 if (_eligible.Count == 0)
-                    CollectCandidates(distance, true);
+                    CollectCandidates(range, true);
                 if (_eligible.Count == 0)
                     return null;
 
@@ -70,12 +59,12 @@ namespace ProjectRE
             return _current.Steps[_stepIndex];
         }
 
-        /// <summary>거리 안에서 첫 공격이 다른 패턴을 우선하고 대안이 없으면 반복을 허용한다.</summary>
-        private void CollectCandidates(float distance, bool allowRepeat)
+        /// <summary>현재 거리 구간에서 첫 공격이 다른 패턴을 우선하고 대안이 없으면 반복을 허용한다.</summary>
+        private void CollectCandidates(BossAttackRange range, bool allowRepeat)
         {
             _eligible.Clear();
             foreach (var sequence in _sequences)
-                if (distance <= sequence.MaxDistance && (allowRepeat || sequence.Steps[0] != _lastFirstAttack))
+                if ((sequence.Ranges & range) != 0 && (allowRepeat || sequence.Steps[0] != _lastFirstAttack))
                     _eligible.Add(sequence);
         }
 
