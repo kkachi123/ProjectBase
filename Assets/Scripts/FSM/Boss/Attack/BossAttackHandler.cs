@@ -21,10 +21,6 @@ namespace ProjectRE
 
         private readonly Dictionary<BossAttackSO, EquippedAttack> _slots = new();
 
-#if UNITY_EDITOR
-        private readonly List<(string Label, BossAttackSO Attack)> _runtimeAttacksForGizmo = new();
-#endif
-
         private ICombatAnimation _animation;
         private BossAttackContext _context;
         private BossAttackSequenceRunner _sequenceRunner;
@@ -55,9 +51,6 @@ namespace ProjectRE
                 var slot = RegisterAttackSlot(source, definition.AnimatorAttackType);
                 _slots.Add(source, slot);
                 slot.Attack.Initialize(context);
-#if UNITY_EDITOR
-                _runtimeAttacksForGizmo.Add((source.name, slot.Attack));
-#endif
             }
 
             foreach (var sequence in _attackSequences)
@@ -70,7 +63,7 @@ namespace ProjectRE
 #endif
         }
 
-        /// <summary>유효한 단계의 순서를 복사하고 첫 공격 사거리로 패턴을 등록한다.</summary>
+        /// <summary>장착된 공격의 단계 순서와 패턴 시작 거리를 등록한다.</summary>
         private void RegisterSequence(BossAttackSequenceSO sequence)
         {
             var sources = sequence.Steps;
@@ -87,7 +80,7 @@ namespace ProjectRE
                 steps[i] = source;
             }
 
-            _sequenceRunner.Add(steps, _slots[steps[0]].Attack.MaxAttackDistance, sequence.Cooldown);
+            _sequenceRunner.Add(steps, sequence.MaxDistance);
         }
 
         IEnumerable<(AgentAttackSO Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
@@ -98,23 +91,16 @@ namespace ProjectRE
         }
 
 #if UNITY_EDITOR
-        /// <summary>편집 중에는 원본, Play 중에는 실제 등록된 각 슬롯의 실행 SO를 조회한다.</summary>
+        /// <summary>Inspector에 연결한 패턴의 이름과 최대 시작 거리를 제공한다.</summary>
         public IEnumerable<(string Label, float MaxDistance)> GetAttackRanges()
         {
-            if (Application.isPlaying)
-            {
-                foreach (var (label, attack) in _runtimeAttacksForGizmo)
-                    yield return (label, attack.MaxAttackDistance);
-                yield break;
-            }
-
-            foreach (var definition in _attackDefinitions)
-                if (definition.Attack != null)
-                    yield return (definition.Attack.name, definition.Attack.MaxAttackDistance);
+            foreach (var sequence in _attackSequences)
+                if (sequence != null)
+                    yield return (sequence.name, sequence.MaxDistance);
         }
 #endif
 
-        /// <summary>지금 사용할 패턴의 첫 공격 사거리까지 접근할지 확인한다.</summary>
+        /// <summary>패턴을 시작할 수 있는 거리까지 접근할지 확인한다.</summary>
         internal bool CanApproach(float distance, float now) => _sequenceRunner.CanApproach(distance, now);
 
         /// <summary>패턴 단계의 장착 슬롯과 이번 실행 방향을 예약한다.</summary>
@@ -168,9 +154,6 @@ namespace ProjectRE
             _context = null;
             _slots.Clear();
             _sequenceRunner = null;
-#if UNITY_EDITOR
-            _runtimeAttacksForGizmo.Clear();
-#endif
         }
     }
 }

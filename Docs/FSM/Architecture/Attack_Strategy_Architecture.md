@@ -36,7 +36,7 @@ flowchart LR
 | 클래스 | 역할 |
 | --- | --- |
 | `AgentAttackHandler` | 장착 항목별 실행 복제본을 초기화 때 한 번 만들고 추적한다. 재활성화 때 재사용하고, 개체 제거 때 Controller가 State를 종료한 뒤 해제한다. |
-| `PlayerAttackHandler` · `EnemyAttackHandler<TAttack>` | 공격 선택 정책을 따로 갖는다. Player는 입력·스태미나로, 적은 대상 거리·재사용 시각으로 고른다. |
+| `PlayerAttackHandler` · `EnemyAttackHandler<TAttack>` | Player는 입력·스태미나로 고른다. 적은 장착 슬롯과 실행을 공유하고 일반 몬스터와 보스가 각자 공격을 선택한다. |
 | `AgentAttackSO` · `AttackHitData` | 타격 배열에 항목마다 피해량·오프셋·크기를 둔다. 지상 콤보는 Animation Event 단계의 항목을, 단일 공격은 첫 항목을 읽는다. |
 
 각 Handler는 개체의 실행 참조를 context 하나로 묶어 모든 복제본에 넘기고, 전략은 필요한 참조만 꺼내 보관한다.
@@ -85,6 +85,7 @@ flowchart LR
 | 클래스 | 역할 |
 | --- | --- |
 | `EnemyAttackHandler<TAttack>` | `RegisterAttackSlot`으로 실행 복제본을 장착한다. 현재 공격과 예약을 따로 보관하고 `EnemyAttackSO`에 갱신·Animation Event·종료를 전달한다. |
+| [MonsterAttackSO](../../../Assets/Scripts/FSM/Monster/Attack/MonsterAttackSO.cs) | 지상·비행 공격의 자동 선택에 필요한 `MaxAttackDistance`를 제공한다. |
 | `MonsterAttackHandler<TAttack>` | `RegisterSelectableAttack`으로 장착한 공격을 후보에 넣고, 거리·재사용 시각을 충족한 후보 중 하나를 예약한다. 개체 안의 후보는 재사용 시각을 공유한다. |
 
 | 대상 | 선택 | 간격 시작 |
@@ -109,19 +110,21 @@ classDiagram
 
 ```mermaid
 flowchart LR
-    Pick["패턴 선택<br>첫 공격 거리·재사용 시각"] --> Prep["단계 예약<br>장착 슬롯"]
+    Pick["패턴 선택<br>수평 거리·직전 첫 공격"] --> Prep["단계 예약<br>장착 슬롯"]
     Prep --> Exec["Attack State<br>단계 실행"]
     Exec --> Result["단계 결과"]
     Result -- "남은 단계" --> Prep
-    Result -- "마지막·시간 초과·구역 이탈" --> Finish["패턴 종료<br>패턴 쿨타임·공통 간격"]
+    Result -- "마지막·시간 초과·구역 이탈" --> Finish["패턴 종료<br>공통 회복"]
 ```
 
 | 클래스 | 역할 |
 | --- | --- |
 | `BossAttackHandler` | `BossAttackSO`를 Animator 타입과 함께 장착 슬롯으로 만든다. 패턴 단계를 슬롯에 연결하고, 전이 평가 전에 취소를 판단한다. |
-| `BossAttackSequenceSO` | 장착 원본의 단계 순서와 패턴 재사용 간격을 갖는다. 반복 단계는 같은 슬롯의 복제본을 쓴다. |
-| `BossAttackSequenceRunner` | 개체별로 패턴 선택, 현재 단계, 패턴 재사용 시각과 공통 재개 시각을 관리한다. |
+| `BossAttackSequenceSO` | 장착 원본의 단계 순서와 최대 시작 거리를 갖는다. 반복 단계는 같은 슬롯의 복제본을 쓴다. |
+| `BossAttackSequenceRunner` | 개체별로 직전에 시작한 패턴의 첫 공격 원본, 현재 단계와 공통 회복 종료 시각을 관리한다. |
 | `BossAttackSO` | 실행 결과를 실행 중·정상 완료·착지 시간 초과로 구분한다. |
+
+공통 회복 후 수평 거리가 최대 시작 거리 이내인 패턴을 고른다. 직전과 첫 공격이 다른 후보가 있으면 그 후보들 중에서, 없으면 거리 안의 전체 후보 중에서 균등하게 선택한다. 첫 단계 실행 시 원본을 기억한다. 후속 단계는 거리를 다시 검사하지 않는다.
 
 ### 초기화와 종료
 
@@ -129,8 +132,8 @@ flowchart LR
 | --- | --- |
 | 초기화 | `BossCombatSetup`이 이동·타격·체력 참조를 넘긴다. Handler는 복제 전에 중복 SO와 이동 구성 호환성을 검사하고, 모든 단계가 유효한 슬롯에 연결된 패턴만 등록한다. |
 | 설정 오류 | 유효한 슬롯에 연결되지 않는 패턴은 등록에서 제외한다. Editor Play에서는 등록된 패턴이 0개일 때만 초기화당 한 번 경고한다. |
-| 마지막 단계 완료·착지 시간 초과 | 그 시점에 패턴 쿨타임과 공통 간격을 시작한다. |
-| 구역 이탈 | 후속 단계를 중단한다. 모션 중이면 끝난 뒤, 단계 사이면 즉시 두 간격을 시작한다. |
+| 마지막 단계 완료·착지 시간 초과 | 그 시점부터 공통 회복을 시작한다. |
+| 구역 이탈 | 후속 단계를 중단한다. 모션 중이면 끝난 뒤, 단계 사이면 즉시 공통 회복을 시작한다. |
 | 대상 상실·교체, 사망·비활성화 | 진행만 취소한다. `BossController`가 FSM 전이 평가 전에 `BossAttackHandler.UpdateSequence`를 호출한다. |
 
 ### 전략 실행
@@ -149,5 +152,5 @@ flowchart LR
 | Player 공격 | `PlayerAttackSO` 파생을 만들고 `PlayerAttackHandler`에 장착한다. [Player 공격 확장](../ProjectSkill/Player_Attack_Extension_Guide.md) |
 | 일반 몬스터 공격 | 이동 방식에 맞는 `EnemyAttackSO` 파생(지상·비행)을 만들어 장착한다. 기존 State·Handler는 고치지 않는다. |
 | 보스 공격·후속 공격 | `BossAttackSO` 또는 `BossFollowUpAttackSO` 파생을 만들어 슬롯에 장착한다. |
-| 보스 공격 패턴 | `BossAttackSequenceSO`에 장착된 공격 원본의 순서와 재사용 간격을 설정하고 보스의 패턴 목록에 추가한다. |
+| 보스 공격 패턴 | `BossAttackSequenceSO`에 장착된 공격 원본의 순서와 최대 시작 거리를 설정하고 보스의 패턴 목록에 추가한다. 선택한 보스의 Gizmo에서 패턴별 거리를 확인한다. |
 | 사각형 타격 편집 | 공통 타격 배열과 `IAttackBoxSource`를 쓰면 [Combat Editor](Combat_Editor_Architecture.md)에 나온다. |

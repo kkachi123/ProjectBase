@@ -9,16 +9,13 @@ namespace ProjectRE
         private sealed class Sequence
         {
             public readonly BossAttackSO[] Steps;
-            public readonly float FirstAttackDistance;
-            public readonly float Cooldown;
-            public float ReadyAt;
+            public readonly float MaxDistance;
 
-            /// <summary>등록할 패턴의 단계 순서, 첫 사거리, 쿨타임을 담는다.</summary>
-            public Sequence(BossAttackSO[] steps, float firstAttackDistance, float cooldown)
+            /// <summary>패턴의 단계 순서와 최대 시작 거리를 담는다.</summary>
+            public Sequence(BossAttackSO[] steps, float maxDistance)
             {
                 Steps = steps;
-                FirstAttackDistance = firstAttackDistance;
-                Cooldown = cooldown;
+                MaxDistance = maxDistance;
             }
         }
 
@@ -26,6 +23,7 @@ namespace ProjectRE
         private readonly List<Sequence> _eligible = new();
         private readonly float _attackInterval;
         private Sequence _current;
+        private BossAttackSO _lastFirstAttack;
         private int _stepIndex;
         private bool _stepInProgress;
         private bool _leftArena;
@@ -38,28 +36,19 @@ namespace ProjectRE
         public bool HasSequence => _current != null;
 
         /// <summary>개체가 선택할 수 있는 패턴을 추가한다.</summary>
-        public void Add(BossAttackSO[] steps, float firstAttackDistance, float cooldown) =>
-            _sequences.Add(new Sequence(steps, firstAttackDistance, cooldown));
+        public void Add(BossAttackSO[] steps, float maxDistance) =>
+            _sequences.Add(new Sequence(steps, maxDistance));
 
-        /// <summary>준비된 패턴이 있고 모두 첫 공격 사거리 밖일 때 접근을 허용한다.</summary>
+        /// <summary>공통 회복 후 모든 패턴의 시작 거리 밖일 때만 접근을 허용한다.</summary>
         public bool CanApproach(float distance, float now)
         {
             if (HasSequence || now < _readyAt)
                 return false;
 
-            bool hasReadySequence = false;
             foreach (var sequence in _sequences)
-            {
-                if (now < sequence.ReadyAt)
-                    continue;
-
-                if (distance <= sequence.FirstAttackDistance)
+                if (distance <= sequence.MaxDistance)
                     return false;
-
-                hasReadySequence = true;
-            }
-
-            return hasReadySequence;
+            return HasRegisteredSequence;
         }
 
         /// <summary>필요하면 패턴을 선택하고 현재 단계의 장착 원본을 반환한다.</summary>
@@ -70,11 +59,9 @@ namespace ProjectRE
                 if (now < _readyAt)
                     return null;
 
-                _eligible.Clear();
-                foreach (var sequence in _sequences)
-                    if (now >= sequence.ReadyAt && distance <= sequence.FirstAttackDistance)
-                        _eligible.Add(sequence);
-
+                CollectCandidates(distance, false);
+                if (_eligible.Count == 0)
+                    CollectCandidates(distance, true);
                 if (_eligible.Count == 0)
                     return null;
 
@@ -85,8 +72,22 @@ namespace ProjectRE
             return _current.Steps[_stepIndex];
         }
 
-        /// <summary>예약된 단계의 모션 실행을 시작으로 표시한다.</summary>
-        public void BeginStep() => _stepInProgress = true;
+        /// <summary>거리 안에서 첫 공격이 다른 패턴을 우선하고 대안이 없으면 반복을 허용한다.</summary>
+        private void CollectCandidates(float distance, bool allowRepeat)
+        {
+            _eligible.Clear();
+            foreach (var sequence in _sequences)
+                if (distance <= sequence.MaxDistance && (allowRepeat || sequence.Steps[0] != _lastFirstAttack))
+                    _eligible.Add(sequence);
+        }
+
+        /// <summary>첫 단계가 실제로 시작될 때 다음 선택에 사용할 공격 원본을 기억한다.</summary>
+        public void BeginStep()
+        {
+            _stepInProgress = true;
+            if (_stepIndex == 0)
+                _lastFirstAttack = _current.Steps[0];
+        }
 
         /// <summary>종료 결과에 따라 다음 단계로 넘어가거나 패턴을 마친다.</summary>
         public void EndStep(BossAttackResult result, float finishedAt)
@@ -109,7 +110,7 @@ namespace ProjectRE
                 Finish(now);
         }
 
-        /// <summary>현재 패턴의 진행 정보만 비워 이미 시작한 쿨타임을 유지한다.</summary>
+        /// <summary>직전 첫 공격과 공통 회복 시각을 유지하고 진행 정보만 비운다.</summary>
         public void Cancel()
         {
             _current = null;
@@ -118,10 +119,9 @@ namespace ProjectRE
             _leftArena = false;
         }
 
-        /// <summary>패턴과 공통 재개 시각을 기록하고 진행 정보를 비운다.</summary>
+        /// <summary>공통 회복 종료 시각을 기록하고 패턴을 마친다.</summary>
         private void Finish(float now)
         {
-            _current.ReadyAt = now + _current.Cooldown;
             _readyAt = now + _attackInterval;
             Cancel();
         }

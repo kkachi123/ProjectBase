@@ -698,6 +698,13 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 패턴 등록 중에만 단계의 장착 슬롯을 검사한다. 개별 제외 사유를 모으는 `WarnInvalidSetup`을 제거하고, 등록된 패턴이 0개일 때만 Editor Play 초기화에서 한 번 경고한다. [공격 전략 구조](../Architecture/Attack_Strategy_Architecture.md#보스-공격)
 - 2026-12-15. Unity 컴파일이 통과했다. 보스방 Play에서 중복 장착으로 제외되는 패턴과 정상 패턴을 함께 지정했을 때 후보 1개·경고 0회, 제외되는 패턴만 지정했을 때 후보 0개·경고 1회를 확인했다. 시험 설정은 Play 중에만 적용했다.
 
+### 4.63 데몬 슬라임 거리별 패턴 선택
+
+- 원거리에서 개별 쿨타임으로 공격이 끊기는 문제를 줄이기 위해 Sequence로 시작 거리를 옮기고 공통 회복만 남겼다. 첫 공격이 다른 후보를 우선한다. 일반 몬스터의 거리 계약은 MonsterAttackSO로 분리했다.
+- Prefab에 A·B·C를 연결하고 단독 Sequence 4개를 삭제했다. 컴파일과 세 Prefab의 참조, Gizmo 입력값과 거리 경계별 후보를 확인했다.
+- 보스방 Play에서 C 도중 구역 이탈 후 재진입해 A의 Cleave 3회와 약 0.8초 후 B 시작을 확인했다. Goblin은 공격 후 약 1초, Flying Eye는 후퇴 후 약 1.5초에 다시 공격했다. Play 종료 후 Scene과 저장 파일 변경은 없었다.
+- 중거리 교대·원거리 반복의 실제 Play와 Gizmo 화면 표시는 검증 필요. Play 진입 무렵 Unity Inspector의 SerializedObjectNotCreatableException 4건이 기록됐다. 원인은 확인하지 못했다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.

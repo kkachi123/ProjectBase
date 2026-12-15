@@ -170,7 +170,7 @@ classDiagram
 
 ### 데몬 슬라임 행동
 
-`BossEncounter`가 살아 있는 Player의 전투 구역 진입을 확인하면 교전을 시작한다. 준비된 패턴의 첫 공격이 사거리 밖이면 접근한다. 패턴 재사용 간격이나 다음 단계의 접지·Animator 재진입을 기다릴 때는 `Approach`에서 정지한다. 패턴의 단계는 같은 `Attack` State를 다시 진입해 실행한다.
+`BossEncounter`가 살아 있는 Player의 전투 구역 진입을 확인하면 교전을 시작한다. 공통 회복 후 모든 패턴의 시작 거리 밖이면 접근한다. 회복 중이거나 다음 단계의 접지·Animator 재진입을 기다릴 때는 `Approach`에서 정지한다. 각 단계는 같은 `Attack` State에 다시 진입해 실행한다.
 
 ```mermaid
 stateDiagram-v2

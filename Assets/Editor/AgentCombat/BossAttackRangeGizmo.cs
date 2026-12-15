@@ -4,6 +4,7 @@ using UnityEngine;
 
 internal static class BossAttackRangeGizmo
 {
+    /// <summary>선택한 보스의 패턴별 최대 시작 거리를 수평선으로 표시한다.</summary>
     [DrawGizmo(GizmoType.Selected)]
     private static void Draw(BossAttackHandler attack, GizmoType _)
     {
