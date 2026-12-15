@@ -37,6 +37,7 @@ namespace ProjectRE
             _remaining = data.Lifetime;
             _body.simulated = true;
             _active = true;
+            PlaySound(data.LaunchSound);
         }
 
         private void FixedUpdate()
@@ -61,6 +62,7 @@ namespace ProjectRE
             int layer = 1 << other.gameObject.layer;
             if ((_data.ObstacleMask.value & layer) != 0)
             {
+                PlaySound(_data.HitSound);
                 BeginDeath();
                 return;
             }
@@ -69,7 +71,16 @@ namespace ProjectRE
                 return;
 
             AgentAttackHitUtility2D.Apply(other, _damage, _origin);
+            PlaySound(_data.HitSound);
             BeginDeath();
+        }
+
+        // Managers 없이 직접 Play한 Scene(InGame 등)에는 사운드 관리자가 없다.
+        private static void PlaySound(SoundCue cue)
+        {
+            if (Managers.Instance == null) return;
+
+            Managers.Instance.Sound.Play(cue);
         }
 
         private void BeginDeath()

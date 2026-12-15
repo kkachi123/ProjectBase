@@ -87,7 +87,7 @@ classDiagram
 | `PooledBulletEmitter2D` | 준비 → 펼침 → 순차 발사 일정을 관리하고, 발사 순간 대상 위치를 조준한다. 조준 대상이 없어지면 남은 준비탄을 풀로 돌려보낸다. |
 | `BulletFormation2D` | 배치 기준 Transform의 로컬 좌표로 두 기준점 사이 반원 위 출발·도착 위치를 계산하고, 지형에 묻히지 않게 제한한다. 벽 검사 반지름에는 기준과 Prefab 스케일을 반영한다. |
 | `SceneProjectilePool` | `(Scene, PooledProjectile2D Prefab)` 키로 풀을 조회한다. `ObjectPool<PooledProjectile2D>`를 통해 인스턴스를 생성·대여·회수한다. |
-| `AgentProjectile2D` | 발사 후 이동, 수명, 충돌과 피해를 처리한다. 소멸 모션이 끝나면 `FinishProjectile()`을 호출하며 기본 구현은 오브젝트를 파괴한다. |
+| `AgentProjectile2D` | 발사 후 이동, 수명, 충돌과 피해를 처리한다. 발사·충돌 때 `ProjectileDataSO`의 발사음·적중음을 재생한다. 소멸 모션이 끝나면 `FinishProjectile()`을 호출하며 기본 구현은 오브젝트를 파괴한다. |
 | `PooledProjectile2D` | `PrepareHeld()`로 대여한 탄환을 활성화하고 비행 모션부터 다시 재생한다. `FinishProjectile()`을 재정의해 자신을 대여한 풀에 반환한다. |
 
 ## 대여와 반환
@@ -122,7 +122,7 @@ sequenceDiagram
 
 ## 사용법
 
-1. **탄환 Prefab을 연결한다.** Rigidbody2D와 트리거 Collider2D를 가진 Prefab에 `PooledProjectile2D`를 붙이고 `ProjectileDataSO.Prefab`에 연결한다. 속도·비행 수명·장애물 레이어는 `ProjectileDataSO`에 설정한다. [Fireball Prefab](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_Fireball.prefab) · [Fireball 설정 SO](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_FireballData.asset)
+1. **탄환 Prefab을 연결한다.** Rigidbody2D와 트리거 Collider2D를 가진 Prefab에 `PooledProjectile2D`를 붙이고 `ProjectileDataSO.Prefab`에 연결한다. 속도·비행 수명·장애물 레이어·발사음·적중음은 `ProjectileDataSO`에 설정한다. 소리 Cue가 비어 있으면 재생 때 오류가 난다. [Fireball Prefab](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_Fireball.prefab) · [Fireball 설정 SO](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_FireballData.asset)
 2. **Animator 종료 이벤트를 연결한다.** 어깨 탄환이 준비될 때 표시할 `Flight` State를 둔다. `IsDissolving`이 켜지면 소멸 모션으로 전환하고, 마지막 부분의 Animation Event에서 `OnProjectileDeathFinished()`를 호출한다. [Fireball Animator](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_Fireball.controller) · [소멸 Clip](../../../Assets/Prefabs/Agent/Boss/DemonSlime/Projectile/DemonSlime_FireballImpact.anim)
 3. **후속 공격과 발사 위치를 연결한다.** `BossBulletAttackSO`에 Fireball SO와 발사 설정을 넣고 주 공격 SO의 후속 슬롯에 할당한다. 보스 Prefab의 루트에 `PooledBulletEmitter2D`를 두고 배치 기준 Transform(`Visual`)과 두 발사 기준점을 연결한다. 점프 공격은 실제 착지 타격 직후 후속 전략을 실행하고, 발사기가 씬 풀에서 준비탄을 대여한다. [데몬 슬라임 Prefab](../../../Assets/Prefabs/Agent/Boss/DemonSlime/DemonSlime.prefab) · [후속 전략 SO](../../../Assets/Prefabs/Agent/Boss/DemonSlime/ScriptableObjects/FollowUpAttacks/DemonSlimeBulletAttack.asset)
 
