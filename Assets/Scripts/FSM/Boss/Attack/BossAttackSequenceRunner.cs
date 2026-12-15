@@ -25,8 +25,6 @@ namespace ProjectRE
         private Sequence _current;
         private BossAttackSO _lastFirstAttack;
         private int _stepIndex;
-        private bool _stepInProgress;
-        private bool _leftArena;
         private float _readyAt;
 
         /// <summary>보스 개체에 적용할 공통 공격 재개 간격을 받는다.</summary>
@@ -84,7 +82,6 @@ namespace ProjectRE
         /// <summary>첫 단계가 실제로 시작될 때 다음 선택에 사용할 공격 원본을 기억한다.</summary>
         public void BeginStep()
         {
-            _stepInProgress = true;
             if (_stepIndex == 0)
                 _lastFirstAttack = _current.Steps[0];
         }
@@ -95,19 +92,9 @@ namespace ProjectRE
             if (!HasSequence)
                 return;
 
-            _stepInProgress = false;
             _stepIndex++;
-            if (result == BossAttackResult.LandingTimedOut || _leftArena || _stepIndex == _current.Steps.Length)
+            if (result == BossAttackResult.LandingTimedOut || _stepIndex == _current.Steps.Length)
                 Finish(finishedAt);
-        }
-
-        /// <summary>구역 이탈 시 실행 중인 모션까지 마치고 남은 단계를 종료한다.</summary>
-        public void LeaveArena(float now)
-        {
-            if (_stepInProgress)
-                _leftArena = true;
-            else
-                Finish(now);
         }
 
         /// <summary>직전 첫 공격과 공통 회복 시각을 유지하고 진행 정보만 비운다.</summary>
@@ -115,8 +102,6 @@ namespace ProjectRE
         {
             _current = null;
             _stepIndex = 0;
-            _stepInProgress = false;
-            _leftArena = false;
         }
 
         /// <summary>공통 회복 종료 시각을 기록하고 패턴을 마친다.</summary>

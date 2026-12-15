@@ -17,6 +17,7 @@ namespace ProjectRE
         public Dictionary<Type, AgentStateBase> States { get; set; }
         public Type InitialState { get; set; }
         public BossEncounter Encounter { get; set; }
+        public BossEngagement Engagement { get; set; }
         public IDeathAnimation DeathAnimation { get; set; }
         public IAgentMovementStop MovementStop { get; set; }
         public BossAttackHandler Attack { get; set; }

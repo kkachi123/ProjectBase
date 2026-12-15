@@ -47,21 +47,23 @@ namespace ProjectRE
             ChangeState(Health.IsDead.Value ? typeof(DeathState) : _combat.InitialState);
         }
 
-        /// <summary>기존 패턴을 취소한 뒤 새 Player를 전투 구역에 연결한다.</summary>
+        /// <summary>기존 교전과 패턴을 정리한 뒤 새 Player를 연결한다.</summary>
         private void BindPlayer(PlayerController player)
         {
             if (ReferenceEquals(player, _boundPlayer))
                 return;
 
+            _combat.Engagement.EndEngagement();
             _combat.Attack.CancelSequence();
             _boundPlayer = player;
             _combat.Encounter.BindPlayer(player);
         }
 
+        /// <summary>FSM 전이 전에 교전 상태와 패턴 취소를 확정한다.</summary>
         protected override void Update()
         {
-            // 상태 종료가 완료를 소비하기 전에 취소를 확정한다.
-            _combat.Attack.UpdateSequence(Time.time);
+            _combat.Engagement.UpdateEngagement(_combat.Encounter, Health.IsDead.Value);
+            _combat.Attack.UpdateSequence(_combat.Engagement.IsEngaged.Value);
             base.Update();
         }
 

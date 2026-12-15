@@ -10,6 +10,7 @@ namespace ProjectRE
         public GroundDetector Ground { get; set; }
         public GroundedMotorData MotorData { get; set; }
         public BossEncounter Encounter { get; set; }
+        public BossEngagement Engagement { get; set; }
         public DemonSlimeAnimator BossAnimator { get; }
         public GroundedMovementHandler2D Movement { get; set; }
         public BossAttackHandler Attack { get; set; }
@@ -34,29 +35,27 @@ namespace ProjectRE
                 () => data.Attack.HasSequence && !data.Health.IsDead.Value && data.Encounter.HasLivingPlayer));
         }
 
-        /// <summary>사망을 우선 평가하고 공격 완료 후 전투 구역을 다시 확인한다.</summary>
+        /// <summary>사망을 우선 평가하고 교전 준비가 끝난 뒤 행동을 허용한다.</summary>
         protected override void ConfigureTransitions(DemonSlimeStateData data, Dictionary<Type, AgentStateBase> states)
         {
             foreach (var entry in states)
                 if (entry.Key != typeof(DeathState))
                     entry.Value.AddTransition(new DeathTransition(data.Health.IsDead));
 
-            var encounter = data.Encounter;
+            var engagement = data.Engagement;
             var idle = states[typeof(DemonSlimeIdleState)];
-            idle.AddTransition(new ConditionTransition(typeof(DemonSlimeApproachState), () => encounter.HasPlayerInArena));
+            idle.AddTransition(new ConditionTransition(typeof(DemonSlimeApproachState), () => engagement.IsReady));
 
             var approach = states[typeof(DemonSlimeApproachState)];
-            approach.AddTransition(new ConditionTransition(typeof(DemonSlimeIdleState), () => !encounter.HasPlayerInArena));
+            approach.AddTransition(new ConditionTransition(typeof(DemonSlimeIdleState), () => !engagement.IsReady));
             approach.AddTransition(new ConditionTransition(typeof(AttackState), () => TryPrepareAttack(data)));
 
             var attack = states[typeof(AttackState)];
-            // 이미 시작한 공격은 상대가 구역 밖으로 이동해도 생존한 대상이 있으면 계속된다.
             attack.AddTransition(new ConditionTransition(typeof(DemonSlimeIdleState), () => !data.Attack.HasSequence));
-            attack.AddTransition(new ConditionTransition(typeof(DemonSlimeApproachState), () => data.Attack.IsComplete && encounter.HasPlayerInArena));
-            attack.AddTransition(new ConditionTransition(typeof(DemonSlimeIdleState), () => data.Attack.IsComplete));
+            attack.AddTransition(new ConditionTransition(typeof(DemonSlimeApproachState), () => data.Attack.IsComplete));
 
             var hit = states[typeof(HitState)];
-            hit.AddTransition(new AnimationEndTransition(data.AnimationEventSource, typeof(DemonSlimeApproachState)));
+            hit.AddTransition(new AnimationEndTransition(data.AnimationEventSource, typeof(DemonSlimeIdleState)));
         }
 
         /// <summary>접지와 Animator 재진입 조건을 충족하면 수평 거리로 공격을 예약한다.</summary>

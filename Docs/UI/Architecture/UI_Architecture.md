@@ -68,7 +68,7 @@ flowchart LR
 | 구성 | 위치 | 책임 |
 | --- | --- | --- |
 | `HealthViewComposition`·`StaminaViewComposition` | Play `HUDCanvas/HUD` | 현재 Player가 바뀔 때마다 `Health`·`Stamina`를 View에 다시 연결한다. View는 비율로 바를 채운다. |
-| `BossEngagement` | `FSM/Boss/Controller`, 보스 Prefab | 첫 State(대기)를 처음 벗어나는 전환을 교전 시작으로 보고 `Engaged`를 한 번 알린다. |
+| `BossEngagement` | `FSM/Boss/Controller`, 보스 Prefab | Player가 구역에 완전히 진입해 교전 준비가 시작될 때 `Engaged`를 보스 개체당 한 번 알린다. |
 | `BossProfile` | `FSM/Boss/SOData` | 보스 표시 정보(이름) SO. |
 | `BossHealthBarSource` | `FSM/Boss/Controller`, 보스 Prefab | `Engaged` 때 `InGameUI.BossHealthBar`에 이름과 `Health`를 넘긴다. 사망 1초(실제 시간) 뒤와 보스 비활성화(리스폰·맵 이동) 때 숨긴다. |
 | `BossHealthBar` | Play `HUD/BossHealthBar` | 이름 글자와 `HealthView`를 켜고 끈다. `HUD` 아래라 대화 중에는 함께 숨겨진다. |

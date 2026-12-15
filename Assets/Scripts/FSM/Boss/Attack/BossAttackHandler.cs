@@ -22,7 +22,6 @@ namespace ProjectRE
         private readonly Dictionary<BossAttackSO, EquippedAttack> _slots = new();
 
         private ICombatAnimation _animation;
-        private BossAttackContext _context;
         private BossAttackSequenceRunner _sequenceRunner;
         private float _direction;
 
@@ -33,7 +32,6 @@ namespace ProjectRE
         internal void Initialize(ICombatAnimation animation, BossAttackContext context)
         {
             _animation = animation;
-            _context = context;
             _sequenceRunner = new BossAttackSequenceRunner(_attackInterval);
 
             var configuredSources = new HashSet<BossAttackSO>();
@@ -115,16 +113,11 @@ namespace ProjectRE
             return true;
         }
 
-        /// <summary>상태 전이 전에 사망과 대상 상실에 따른 취소 및 구역 이탈을 처리한다.</summary>
-        internal void UpdateSequence(float now)
+        /// <summary>교전이 끝나면 전이 평가 전에 남은 패턴을 취소한다.</summary>
+        internal void UpdateSequence(bool isEngaged)
         {
-            if (!HasSequence)
-                return;
-
-            if (_context.Health.IsDead.Value || !_context.Encounter.HasLivingPlayer)
+            if (HasSequence && !isEngaged)
                 CancelSequence();
-            else if (!_context.Encounter.HasPlayerInArena)
-                _sequenceRunner.LeaveArena(now);
         }
 
         /// <summary>현재 패턴과 아직 실행하지 않은 공격 예약을 취소한다.</summary>
@@ -151,7 +144,6 @@ namespace ProjectRE
         {
             base.ClearRuntimeReferences();
             _animation = null;
-            _context = null;
             _slots.Clear();
             _sequenceRunner = null;
         }
