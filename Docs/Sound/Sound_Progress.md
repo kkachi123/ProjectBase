@@ -6,7 +6,7 @@
 
 > 2026-12-10 3주 차 Cue 기반 재생 구조와 임시 클립을 연결했다. [결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) · [구조](Architecture/Sound_Architecture.md)
 >
-> 2026-12-11 4주 차 6단계에서 Cue를 최종 클립으로 바꾸고 남은 재생 지점을 연결했다. [계획](../GameDesign/Work/Replacement_Polish_Week4_Plan.md)
+> 2026-12-11 4주 차 6단계에서 Cue를 최종 클립으로 바꾸고 남은 재생 지점을 연결했다. [결과](../GameDesign/Work/Result/Replacement_Polish_Week4_Result.md)
 >
 > 2026-12-13 발걸음을 SPUM 달리기 클립의 발 닿는 프레임 Event로 바꾸고, 효과음이 겹칠 때 쉬는 AudioSource를 먼저 쓰게 했다.
 >
@@ -24,7 +24,7 @@
 | Cue 점검 창 | 완료 | `Window/Custom/Sound Cue Auditor`. [결과](Work/Result/Sound_Clip_Matching_Result.md) · [사용법](Architecture/Sound_Architecture.md#사용법) |
 | 피격 소리 정리 | 완료 | 맞은 쪽이 피격 타격음을 내고 처치 타격에도 낸다. [결과](Work/Result/Sound_Clip_Matching_Result.md) |
 | 추가 재생 지점 | 보류 | 톱날 회전음(맞는 클립 없음), 지름길 문 열림음(맵 다듬기 기간). |
-| 음량 조절 화면 | 미시작 | 다듬기 기간에 음량 저장과 함께 만든다. |
+| 음량 조절 화면 | 미시작 | 다듬기 기간에 옵션 창에서 음량 저장과 함께 만든다. [UI 진행 현황](../UI/UI_Progress.md) |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 최종 클립으로 재생을 확인하기 전까지 배경음·효과음은 검증 필요로 둔다.
 

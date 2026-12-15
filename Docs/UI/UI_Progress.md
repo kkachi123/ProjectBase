@@ -17,7 +17,7 @@ Title·HUD·일시정지·장비·대화·엔딩 화면의 개발·검증 상태
 | 보스 체력 바 | 완료 | 보스 Prefab의 `BossEngagement`가 교전 시작을 알리면 `BossHealthBarSource`가 `InGameUI.BossHealthBar`에 `BossProfile`의 이름과 `Health`를 넘긴다. 사망 1초 뒤와 보스 비활성화 때 숨긴다. |
 | 엔딩 | 완료 | `Play.unity` `UIRoot/EndingCanvas`(정렬 60, 불투명 검정 바탕). `EndRun` 뒤 `EndingScreen`이 입력을 막고 엔딩 배경음을 재생하며 Title로 버튼을 선택한다. |
 | 버튼 효과음 | 완료 | `UIButtonSound`가 선택 이동·결정에 `UI_Move`·`UI_Confirm`을 재생한다. 열 때 `UI_Pause`, `Esc`로 닫을 때와 장비 화면 뒤로 버튼은 `UI_Cancel`. Title 새 게임 확인 창 `Deny` 버튼도 `UI_Cancel`이다. |
-| 음량 조절 화면 | 미시작 | 다듬기 기간에 만든다. 값 적용은 `SoundManager.SetVolume`으로 할 수 있다. |
+| 옵션 창 | 미시작 | 다듬기 기간에 음량·해상도 조절과 설정 저장을 만든다. 음량 적용은 `SoundManager.SetVolume`으로 할 수 있다. 해상도는 Alt+Enter로 창 모드로 돌아올 때 전체 화면 크기가 남는 문제를 함께 다룬다. |
 | UI 디자인 수정 | 완료 | 4주 차 4단계. Title·HUD·일시정지·장비·대화·엔딩·로딩을 기사 컨셉의 배치·외형(Artsystack, `MenuButton`)으로 바꾸고 보스 체력 바를 추가했다. 1920×1080·1280×720에서 전체 흐름을 확인했다. [결과](Work/Result/UI_Design_Revision_Result.md) |
 | 방별 목표 UI | 보류 | 랜덤 맵(`RoomObjectiveController`) 전용 계획이다. 랜덤 맵이 프로젝트 범위에서 빠져 진행하지 않는다. [방별 진행 조건 계획](../Map/Chunk_Generation/Work/Room_Progression_Plan.md) |
 

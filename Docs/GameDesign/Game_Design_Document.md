@@ -109,9 +109,10 @@ ProjectBase로 만드는 2D 횡스크롤 탐험 액션 게임의 기획 기준�
 | 기능 | 2단 점프, 스토리·퀘스트 아이템과 확인 화면, 데이터 테이블, 지도 UI, Addressables, 게임패드·모바일 입력 | — |
 | 캐릭터 | Goblin·Skeleton·보스·NPC의 SPUM 교체, 장비 외형, 무기 종류별 공격, 정예 몬스터 변종 | [SPUM 캐릭터 교체 계획](../Character/Work/SPUM_Character_Replacement_Plan.md) 3~8단계 |
 | 캐릭터 | FlyingEye의 역할 교체 또는 삭제 | [캐릭터 진행 현황](../Character/Character_Progress.md) |
-| 맵 | 맵 미술 방향 결정과 문(Castle 아치)·랜드마크 교체. 숲 환경과 어울리지 않는다는 의견이 있다. | — |
-| 사운드·UI | 음량 조절 화면과 음량 저장, 톱날 회전음, 지름길 문 열림음(문 그래픽과 함께) | [사운드 진행 현황](../Sound/Sound_Progress.md) · [UI 진행 현황](../UI/UI_Progress.md) |
-| 빌드 | 빌드 크기 줄이기(816MB 중 약 580MB가 `@tempAssets` 안 `Resources` 폴더의 미사용 에셋) | [4주 차 계획](Work/Replacement_Polish_Week4_Plan.md) 8단계 |
+| 맵 | 맵 미술 방향 결정과 문(Castle 아치)·랜드마크 교체. 숲 환경과 어울리지 않는다는 의견이 있다. 맵 3 표지판은 그레이박스다. | [4주 차 결과](Work/Result/Replacement_Polish_Week4_Result.md) |
+| 사운드·UI | 옵션 창(음량·해상도 조절과 설정 저장), 톱날 회전음, 지름길 문 열림음(문 그래픽과 함께). 해상도는 Alt+Enter로 전체 화면에서 창 모드로 돌아올 때 전체 화면 크기가 남는 문제를 함께 다룬다. | [사운드 진행 현황](../Sound/Sound_Progress.md) · [UI 진행 현황](../UI/UI_Progress.md) |
+| 밸런스 | 세밀한 난이도 조정, 분량 대응(목표 15~20분, 제작자 통과 약 5분) | [마일스톤](Production_Milestones.md) |
+| 빌드 | 빌드 크기 줄이기(816MB 중 약 580MB가 `@tempAssets` 안 `Resources` 폴더의 미사용 에셋), 제품·회사 이름 결정(바꾸면 저장 파일 경로도 바뀜), 모바일 빌드 검토(화면 비율·터치 입력), 보스 첫 점프 공격의 프레임 드랍, 최종 소개 영상 | [4주 차 결과](Work/Result/Replacement_Polish_Week4_Result.md) |
 | 확장 후보 | 보스 처치 후 지역 변화, 환경 스토리텔링 | — |
 
 ## 5. 시스템
