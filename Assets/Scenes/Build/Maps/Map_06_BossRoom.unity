@@ -409,37 +409,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &142443720
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 142443721}
-  m_Layer: 0
-  m_Name: CameraAnchor
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &142443721
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 142443720}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 20, y: 2.5, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2133957495}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &202722248
 GameObject:
   m_ObjectHideFlags: 0
@@ -707,7 +676,7 @@ Transform:
   m_GameObject: {fileID: 420778976}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 26.25, y: 2, z: 0}
+  m_LocalPosition: {x: 30.25, y: 2, z: 0}
   m_LocalScale: {x: 2.5, y: 30, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -873,6 +842,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1788389252}
     m_Modifications:
+    - target: {fileID: 1468069388218046285, guid: 68d333079048aa64b97ddcbbff39ace1, type: 3}
+      propertyPath: _arena
+      value: 
+      objectReference: {fileID: 2133957500}
     - target: {fileID: 6486683030540761018, guid: 68d333079048aa64b97ddcbbff39ace1, type: 3}
       propertyPath: m_Name
       value: DemonSlime
@@ -949,17 +922,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba8baec052989ae4a8cc251a9c2dec43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossEngagement
---- !u!114 &819269753 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1468069388218046285, guid: 68d333079048aa64b97ddcbbff39ace1, type: 3}
-  m_PrefabInstance: {fileID: 819269749}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee0210a1b9c91ab40a5ec6a964e8529b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossEncounter
 --- !u!1 &926551873
 GameObject:
   m_ObjectHideFlags: 0
@@ -5386,7 +5348,7 @@ Transform:
   m_GameObject: {fileID: 1674843298}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 13.75, y: 2, z: 0}
+  m_LocalPosition: {x: 5.75, y: 2, z: 0}
   m_LocalScale: {x: 2.5, y: 30, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5579,8 +5541,9 @@ GameObject:
   - component: {fileID: 2133957496}
   - component: {fileID: 2133957499}
   - component: {fileID: 2133957498}
+  - component: {fileID: 2133957500}
   m_Layer: 0
-  m_Name: BossEncounter
+  m_Name: BossArena
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5601,7 +5564,6 @@ Transform:
   m_Children:
   - {fileID: 1674843299}
   - {fileID: 420778977}
-  - {fileID: 142443721}
   m_Father: {fileID: 388827878}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2133957496
@@ -5646,8 +5608,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossArenaCamera
   _engagement: {fileID: 819269752}
-  _cameraAnchor: {fileID: 142443721}
-  _sceneFollow: {fileID: 0}
+  _arena: {fileID: 2133957500}
+  _barriers: {fileID: 2133957499}
+  _map: {fileID: 388827877}
+  _centerY: 2.5
 --- !u!114 &2133957499
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5660,10 +5624,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eafee664fbb0d3b448e1ad61284401e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossArenaBarriers
-  _encounter: {fileID: 819269753}
+  _arena: {fileID: 2133957500}
   _engagement: {fileID: 819269752}
   _left: {fileID: 1674843300}
   _right: {fileID: 420778978}
+--- !u!114 &2133957500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2133957494}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f1b62cd0ec990a418f8dbf637904a12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossArena
+  _bounds:
+    serializedVersion: 2
+    x: 6
+    y: -1
+    width: 24
+    height: 6
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

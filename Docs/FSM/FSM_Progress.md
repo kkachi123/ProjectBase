@@ -9,7 +9,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 동작(FSM) 상태와 남
 | Player | 구현 완료/검증 필요 | SPUM 기사 외형으로 이동·Dash·콤보·공중 공격·피격·사망을 확인했다. 세부 입력 경계와 공격 범위 비교가 남았다. |
 | 지상 Monster | 구현 완료/검증 필요 | Goblin·Skeleton의 순찰·추적·일반/배후 공격·상실 대기·복귀·피격·사망을 확인했다. 공격 범위와 밸런스 확인이 남았다. |
 | Flying Monster | 구현 완료/검증 필요 | Flying Eye의 세 공격·후퇴 간격·넉백·투사체 수명을 확인했다. 중단 시점과 판정 경계 확인이 남았다. |
-| Boss 1종 | 진행 중 | 데몬 슬라임의 A·B·C 거리 선택, 교전 준비, 양 끝 장벽과 카메라 고정을 적용했다. Approach 제거와 그로기가 남았다. [전투 개선 계획](Work/Demon_Slime_Recovery_Stagger_Plan.md) |
+| Boss 1종 | 진행 중 | 데몬 슬라임의 A·B·C 거리 선택, 교전 준비, 맵 기준 장벽과 카메라 수평 추적을 적용했다. 보스방에서 양 끝 제한과 리스폰 후 복구를 확인했다. Approach 제거와 그로기가 남았다. [전투 개선 계획](Work/Demon_Slime_Recovery_Stagger_Plan.md) |
 | 구조 리팩토링 | 완료 | 공용 Controller와 Setup 조립, 공격 SO 수명·선택 공용화, 입력 요청 전이·Player 연결 공용화를 마쳤다. [Agent FSM 결과](Work/Result/Agent_FSM_Refactoring_Result.md) · [Setup 통일 결과](Work/Result/Agent_Setup_Refactoring_Result.md) · [코드 규칙 정리 결과](Work/Result/FSM_Code_Rule_Cleanup_Result.md) |
 | 게임 연동 | 완료 | Dash 전이는 `AbilityGatedTransition`으로 해금됐을 때만 성립한다. 고정 맵에 몬스터 8마리와 보스를 배치했고, 처치 기록·엔딩은 맵 쪽이 `Health`를 구독한다. 타격감은 `AgentController.StateChanged`, `AgentMeleeHitHandler2D.Performed`·`HitLanded` 이벤트로 연결한다. [진행 시스템 구조](../Progression/Architecture/Progression_Architecture.md) · [2주 차 결과](../Map/Fixed_Map/Work/Result/Greybox_Region_Week2_Result.md) · [3주 차 결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) |
 

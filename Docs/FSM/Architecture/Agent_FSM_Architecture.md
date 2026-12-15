@@ -158,7 +158,7 @@ classDiagram
     DemonSlimeStateFactory --> BossEngagement : 준비 완료 확인
     BossCombatSetup <|-- DemonSlimeCombatSetup
     DemonSlimeCombatSetup --> DemonSlimeStateFactory : 전이와 상태 구성
-    DemonSlimeCombatSetup --> BossEncounter : 전투 구역 초기화
+    DemonSlimeCombatSetup --> BossEncounter : 몸통 Collider 연결
     DemonSlimeCombatSetup --> GroundedBossAttackContext : 지상 공격 부품 주입
     DemonSlimeStateFactory --> BossAttackState : 공격 실행 상태
     BossAttackState --> BossAttackHandler : 물리 실행과 Cue 전달
@@ -170,7 +170,7 @@ classDiagram
 | `BossController` · `BossCombatRuntime` | 교전 갱신 → 패턴 취소 판단 → FSM 전이 순서로 실행한다. 대상 교체·비활성화 때 교전과 예약을 정리한다. |
 | `BossEngagement` | `IsEngaged`로 장벽과 카메라에 교전 상태를 알린다. 최초 진입에만 `Engaged`를 발행한다. `IsReady`는 게임 시간 기준 준비 완료 여부다. |
 | `DemonSlimeCombatSetup` · `GroundedBossAttackContext` | 지상 Motor·접지·Collider·Animator·공격을 연결하고 Cue `3`·`4`를 경직·사망 종료로 해석한다. 공격 Context는 재사용 지상 전략에 이동·타격 부품과 공중 모션 콜백을 준다. |
-| `BossEncounter` · `AgentDamageFlash` | 전투 구역은 최초 위치에 고정한다. `BossEncounter`가 Player의 생존·구역 진입과 접근·도약 목표의 가로 경계를 판정한다. `AgentDamageFlash`는 비치명 피해의 색상 연출을 맡는다. |
+| `BossEncounter` · `AgentDamageFlash` | Scene의 `BossArena.Bounds`가 전투 구역을 제공한다. `BossEncounter`가 Player의 생존·구역 진입과 접근·도약 목표의 가로 경계를 판정한다. `AgentDamageFlash`는 비치명 피해의 색상 연출을 맡는다. |
 | `BossAttackHandler` | 패턴 단계의 예약·실행과 전이 전 취소 판단을 맡는다. [보스 공격](Attack_Strategy_Architecture.md#보스-공격) |
 
 ### 데몬 슬라임 행동

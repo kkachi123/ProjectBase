@@ -49,7 +49,7 @@ namespace ProjectRE
                 AttackHandler = attack,
                 AnimationEventSource = animationEvents,
                 AttackStarter = attack,
-                // Managers 없이 실행한 Scene(InGame 등)에는 월드 상태가 없어 모든 능력을 허용한다.
+                // Managers 없이 실행한 Scene에는 월드 상태가 없어 모든 능력을 허용한다.
                 Abilities = Managers.Instance != null ? Managers.Instance.World : new AllAbilitiesUnlocked(),
                 DashAbility = _dashAbility
             });

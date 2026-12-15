@@ -12,7 +12,7 @@ namespace ProjectRE
 
         private void Awake()
         {
-            // Managers 없이 실행한 Scene(InGame 등)에는 SoundManager가 없다.
+            // Managers 없이 실행한 Scene에는 SoundManager가 없다.
             if (Managers.Instance == null) return;
 
             _engagement = GetComponent<BossEngagement>();
