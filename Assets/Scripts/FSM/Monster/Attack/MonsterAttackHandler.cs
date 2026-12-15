@@ -4,7 +4,7 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>거리와 쿨타임으로 몬스터의 공격 후보를 선택한다.</summary>
-    public abstract class MonsterAttackHandler<TAttack> : EnemyAttackHandler<TAttack> where TAttack : EnemyAttackSO
+    public abstract class MonsterAttackHandler<TAttack> : EnemyAttackHandler<TAttack> where TAttack : MonsterAttackSO
     {
         protected sealed class AttackCooldown
         {

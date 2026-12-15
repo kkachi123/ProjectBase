@@ -4,7 +4,7 @@ namespace ProjectRE
 
     /// <summary>비행 전략이 공유하는 공격 방향 고정, Animator 진입, 몸통 충돌 복원.</summary>
     /// <remarks>돌진·타격·발사 시점은 각 전략의 물리 갱신과 Animation Event에서 처리한다.</remarks>
-    public abstract class FlyingMonsterAttackSO : EnemyAttackSO
+    public abstract class FlyingMonsterAttackSO : MonsterAttackSO
     {
         [Tooltip("몬스터와 대상의 위치를 기준으로 이 공격을 선택할 수 있는 최대 2D 거리입니다.")]
         public float AttackDistance = 2f;

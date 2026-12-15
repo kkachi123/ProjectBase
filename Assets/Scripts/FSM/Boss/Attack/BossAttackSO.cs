@@ -9,18 +9,14 @@ namespace ProjectRE
         LandingTimedOut
     }
 
-    /// <summary>보스 공격의 발동 거리와 개체별 전략의 실행 계약.</summary>
+    /// <summary>보스의 개체별 공격 전략 실행과 종료 계약.</summary>
     public abstract class BossAttackSO : EnemyAttackSO
     {
-        [Header("공격 발동")]
-        [Tooltip("이 공격을 선택할 수 있는 최대 거리입니다.")]
-        [SerializeField, Min(0f)] private float _maxDistance;
         [SerializeField, Tooltip("주 공격의 타격 직후 실행할 후속 공격입니다.")]
         private BossFollowUpAttackSO _followUpAttack;
 
         private BossAttackContext _attackContext;
 
-        public override float MaxAttackDistance => _maxDistance;
         protected BossFollowUpAttackSO FollowUpAttack => _followUpAttack;
         protected float AttackDirection { get; private set; }
         internal BossAttackResult Result { get; private set; }

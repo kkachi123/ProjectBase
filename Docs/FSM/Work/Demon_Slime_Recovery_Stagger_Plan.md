@@ -63,10 +63,10 @@
 
 ## 핵심 단계
 
-- [ ] Sequence의 최대 시작 거리와 A·B·C의 초깃값을 연결한다. 보스의 공격 SO에서 거리 필드를 분리하고, Handler·Runner·Gizmo가 Sequence의 거리 설정을 읽게 한다.
+- [x] 보스 공격 SO에서 시작 거리를 Sequence로 옮기고 Handler·Runner·Gizmo에 연결한다. 거리·직전 첫 공격에 따른 선택과 공통 회복을 적용한다. Prefab에 A·B·C를 연결하고 단독 Sequence 4개를 삭제한다.
 - [ ] `BossEngagement`의 두 번째 State 진입 감지를 교전 시작 조건으로 교체한다. 패턴이 없는 `Idle`에서도 교전 시작·종료를 확인하고, `BindPlayer`와 비활성화 시 교전을 정리한다. Scene에 양쪽 장벽을 연결한다.
-- [ ] 교전 중 `Idle`에서 거리·직전 첫 공격에 따른 선택과 공통 회복을 적용한다. 장벽으로 이탈을 차단하므로 Handler의 구역 이탈 분기와 Runner의 `LeaveArena`·`_leftArena`를 정리한다. `Approach`와 걷기 의존성을 제거하고 정지 처리를 Motor로 연결한다.
-- [ ] 현재 공격 단계의 정상 종료와 그로기 전이, 그로기 진입 시 패턴 종료를 연결한다. Prefab 목록을 A·B·C와 그로기 설정으로 바꾼 뒤 단독 Sequence 4개를 삭제한다.
+- [ ] 교전 중 `Idle`에서 패턴 예약과 공통 회복 대기를 처리한다. 장벽으로 이탈을 차단하므로 Handler의 구역 이탈 분기와 Runner의 `LeaveArena`·`_leftArena`를 정리한다. `Approach`와 걷기 의존성을 제거하고 정지 처리를 Motor로 연결한다.
+- [ ] 현재 공격 단계의 정상 종료와 그로기 전이, 그로기 진입 시 패턴 종료를 연결하고 Prefab에 그로기 설정을 적용한다.
 - [ ] 보스방에서 대표 흐름을 확인하고 실제 검증 결과를 구조 문서·진행 현황·로그·결과 문서에 반영한다.
 
 ## 검증 기준
@@ -77,5 +77,5 @@
 - 양측 사망·보스 비활성화 시 표시와 충돌이 함께 해제되고 대상 교체 중 새 Player를 밖에 가두지 않는다. 재도전 및 처치 기록이 있는 맵 진입 시에도 통로가 열려 있어야 한다.
 - 거리 6 이하에서 A 다음에는 B·C, C 다음에는 A·B가 무작위로 나오고, 같은 첫 공격이 연속되지 않는다. `9 < 거리 ≤ 12`에서는 B만 가능하고 연속 선택돼도 마지막 단계 뒤 공통 회복만 적용된다. C의 두 BigAttack 사이에 플레이어가 각 타격을 알아보고 회피할 수 있는지와, 0.8초 공통 회복이 반격 기회로 충분한지 확인한다.
 - 가상 입력으로 50% 위의 피격과 도약 중 50%를 통과하는 피격을 비교한다. 착지 모션 뒤 한 번 그로기에 들어가고 남은 단계는 종료된다. 추가 피해로 종료 시각이 밀리지 않고 치명타는 사망으로 이어져야 한다. 그로기 1초와 이후 공통 회복 0.8초 동안 반격할 수 있는지, Hit 모션이 끝난 뒤 대기가 길게 느껴지는지 확인한다.
-- Managers 없이 `Map_06_BossRoom`만 Play하는 경우 실제 Player Prefab과 `ScenePlayerManager`를 Play 중 임시로 연결하고 보스를 재활성화해 `AgentPlayerConnection.Connect()`로 바인딩한다. 구역에 진입하면 화면 조건 없이 교전이 시작되고 장벽이 닫혀야 한다.
+- `Map_06_BossRoom` 직접 Play 시 `FixedMapPlayModeStarter`가 Run을 시작하면 자동 생성된 Player를 사용한다. Managers 없이 실행한 경우에만 실제 Player Prefab과 `ScenePlayerManager`를 Play 중 임시로 연결하고 보스를 재활성화해 `AgentPlayerConnection.Connect()`로 바인딩한다. 이 경우 화면 조건 없이 교전이 시작되고 장벽이 닫혀야 한다.
 - [AI 협업 개발 절차의 Play 검증](../../AI_Assisted_Development_Workflow.md#7-실제-동작-검증)을 따른다. 가상 입력과 장치를 정리하고 Play를 종료한 뒤 Scene·저장 파일 변경 여부를 확인하고 원래 Scene으로 돌아간다.
