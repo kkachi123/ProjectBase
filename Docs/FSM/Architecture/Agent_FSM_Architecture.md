@@ -21,12 +21,12 @@ classDiagram
     AgentController <|-- BossController
     PlayerController --> PlayerSetup : 입력과 이동 부품 조립
     MonsterController --> MonsterSetup : 몬스터 전투 구성
-    MonsterSetup <|-- GroundedMonsterSetup
-    MonsterSetup <|-- FlyingMonsterSetup
-    BossController --> BossCombatSetup : 전투 구성
-    BossCombatSetup <|-- DemonSlimeCombatSetup
     MonsterController --> AgentPlayerConnection : 대상 연결
     BossController --> AgentPlayerConnection : 대상 연결
+    BossController --> BossCombatSetup : 전투 구성
+    MonsterSetup <|-- GroundedMonsterSetup
+    MonsterSetup <|-- FlyingMonsterSetup
+    BossCombatSetup <|-- DemonSlimeCombatSetup
     AgentController --> AgentStateBase : 현재 State 실행
     AgentStateBase --> ITransitionRule : 등록 순서로 평가
     AgentStateFactory --> AgentStateBase : 생성과 규칙 연결
@@ -166,7 +166,7 @@ classDiagram
 | `BossController` · `BossCombatRuntime` | `Start`에서 조립한 참조로 FSM을 실행한다. `base.Update` 전에 Handler의 패턴 갱신을 호출하고, 비활성화 때 State·예약·이동·피격 연출을 정리한다. |
 | `DemonSlimeCombatSetup` · `GroundedBossAttackContext` | 지상 Motor·접지·Collider·Animator·공격을 연결하고 Cue `3`·`4`를 경직·사망 종료로 해석한다. 공격 Context는 재사용 지상 전략에 이동·타격 부품과 공중 모션 콜백을 준다. |
 | `BossEncounter` · `AgentDamageFlash` | 전투 구역은 최초 위치에 고정한다. `BossEncounter`가 Player의 생존·구역 진입과 접근·도약 목표의 가로 경계를 판정한다. `AgentDamageFlash`는 비치명 피해의 색상 연출을 맡는다. |
-| `BossAttackHandler` · `BossAttackSequenceRunner` | Handler가 패턴 단계를 장착 슬롯으로 연결하고 체력·대상·구역을 기준으로 전이 전에 취소를 판단한다. Runner가 패턴 선택·진행과 재사용 시각을 관리한다. |
+| `BossAttackHandler` | 패턴 단계의 예약·실행과 전이 전 취소 판단을 맡는다. [보스 공격](Attack_Strategy_Architecture.md#보스-공격) |
 
 ### 데몬 슬라임 행동
 
@@ -185,9 +185,7 @@ stateDiagram-v2
 
 - 모든 생존 State에서 사망 전이를 먼저 평가한다. Hit 진입은 별도 경직 조건이 정의될 때 연결한다.
 - Animator의 `BossAttack` 태그를 현재 상태와 전이 목적지에서 확인한다. 공격 그룹을 빠져나온 뒤 `AttackType`으로 다음 모션에 진입한다.
-- 공격 클립의 `OnFrame`은 타격·검기 발사·도약을 실행하고, `End`는 활성 공격 전략에 모션 완료를 전달한다.
-- Howling은 단발 타격 뒤에도 전조를 유지하다 Attack State 종료 때 정리한다.
-- Jump는 실제 착지에서 피해를 주고, 같은 시점에 공격 SO가 후속 탄환을 요청한다. 착지 모션이 끝나면 단계를 완료한다.
+- 패턴 선택·단계 결과·Animation Event 처리는 [보스 공격](Attack_Strategy_Architecture.md#보스-공격)에 있다.
 
 [BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [DemonSlimeCombatSetup](../../../Assets/Scripts/FSM/Boss/DemonSlime/Controller/DemonSlimeCombatSetup.cs) · [데몬 슬라임 Factory](../../../Assets/Scripts/FSM/Boss/DemonSlime/StateControl/DemonSlimeStateFactory.cs)
 
@@ -197,7 +195,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 부품 조립 | `Awake`의 `PlayerSetup.Build` | `Awake`의 `Prepare`, `Start`의 `Build` | `Awake`의 `Prepare`, `Start`의 `Build` | `Start`의 `BossCombatSetup.Build` |
 | 전투 진입 | 입력·접지·스태미나 | 거리·시야·허용 높이 | 거리·시야 | 살아 있는 Player의 전투 구역 진입 |
-| 공격 선택과 간격 | 접지 기준 선택, 진입 때 비용 소비 | 수평 거리, 정상 종료 기준 공유 간격 | XY 거리, 공격 또는 후퇴 종료 기준 공유 간격 | 접지와 첫 단계 수평 거리, 패턴 종료 기준 재사용 간격 |
 | 사망 후 | Run 실패 | 개체 제거 | 개체 제거 | 개체 제거 |
 
 공격 선택과 SO 수명은 [공격 전략과 SO](Attack_Strategy_Architecture.md)에 있다.
