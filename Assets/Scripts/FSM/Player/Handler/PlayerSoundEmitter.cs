@@ -14,7 +14,6 @@ namespace ProjectRE
         [SerializeField] private SoundCue[] _footsteps;
         [SerializeField] private SoundCue _dash;
         [SerializeField] private SoundCue _attackSwing;
-        [SerializeField] private SoundCue _attackHit;
         [SerializeField] private SoundCue _damaged;
         [SerializeField] private SoundCue _death;
         [Tooltip("이동 클립의 발 닿는 프레임 Event를 전달하는 표시 자식의 중계 컴포넌트입니다.")]
@@ -52,12 +51,11 @@ namespace ProjectRE
             if (_sound == null) return;
 
             _hitHandler.Performed += OnAttackPerformed;
-            _hitHandler.HitLanded += OnAttackHitLanded;
             _footstepRelay.Stepped += OnFootstep;
 
             Health health = _controller.Health;
             health.CurrentHealth.Pairwise()
-                .Where(change => change.Current < change.Previous && change.Current > 0f)
+                .Where(change => change.Current < change.Previous)
                 .Subscribe(_ => _sound.Play(_damaged))
                 .AddTo(_subscriptions);
             health.IsDead.Where(isDead => isDead)
@@ -71,7 +69,6 @@ namespace ProjectRE
 
             _controller.StateChanged -= OnStateChanged;
             _hitHandler.Performed -= OnAttackPerformed;
-            _hitHandler.HitLanded -= OnAttackHitLanded;
             _footstepRelay.Stepped -= OnFootstep;
             _subscriptions.Dispose();
         }
@@ -100,7 +97,5 @@ namespace ProjectRE
         }
 
         private void OnAttackPerformed() => _sound.Play(_attackSwing);
-
-        private void OnAttackHitLanded() => _sound.Play(_attackHit);
     }
 }

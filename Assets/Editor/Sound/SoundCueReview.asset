@@ -83,11 +83,6 @@ MonoBehaviour:
     Candidates: []
     Reviewed: 1
     Memo: 
-  - Cue: {fileID: 11400000, guid: 5d0f2782c0ec35a40bd365c48adf3d29, type: 2}
-    Description: "\uACF5\uACA9 \uC801\uC911 - Player `PlayerSoundEmitter`"
-    Candidates: []
-    Reviewed: 1
-    Memo: "\uC0AD\uC81C \uC608\uC815\uC77C\uD14C\uB2C8 \uBB34\uC2DC"
   - Cue: {fileID: 11400000, guid: 8534fd3eb876069418433afe14eeb010, type: 2}
     Description: "Player \uD53C\uACA9 - Player `PlayerSoundEmitter`"
     Candidates: []
@@ -129,7 +124,9 @@ MonoBehaviour:
     Memo: 
   - Cue: {fileID: 11400000, guid: 55719fff8240fd749a57ff8467faa0fb, type: 2}
     Description: "Goblin \uD53C\uACA9 - Goblin `MonsterSoundEmitter`"
-    Candidates: []
+    Candidates:
+    - {fileID: 8300000, guid: ab27880cfb097d9458241cf8fc63adea, type: 3}
+    - {fileID: 8300000, guid: 736b2f8d33281f54fa3fb719c9a03b31, type: 3}
     Reviewed: 1
     Memo: 
   - Cue: {fileID: 11400000, guid: 0dc3ae539a276424591b80d2226f1164, type: 2}

@@ -32,7 +32,7 @@ namespace ProjectRE
 
             Health health = _controller.Health;
             health.CurrentHealth.Pairwise()
-                .Where(change => change.Current < change.Previous && change.Current > 0f)
+                .Where(change => change.Current < change.Previous)
                 .Subscribe(_ => _sound.Play(_hurt))
                 .AddTo(_subscriptions);
             health.IsDead.Where(isDead => isDead)
