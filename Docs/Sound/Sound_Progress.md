@@ -17,8 +17,8 @@
 | 재생 구조 | 완료 | `SoundCue`를 `Managers.Sound`가 재생한다. [구조](Architecture/Sound_Architecture.md) |
 | 배경음 | 구현 완료/검증 필요 | Title, 숲(맵 1·2·3·5), 사당(맵 4), 보스전, 엔딩. 사용자가 듣고 확인한다. |
 | 효과음 | 구현 완료/검증 필요 | Player·몬스터·보스·함정·맵 오브젝트·UI 재생 지점 연결. 사용자가 듣고 확인한다. |
-| 발걸음 | 구현 완료/검증 필요 | 달리기 클립의 발 닿는 프레임에 재생. 빈도는 사용자가 듣고 확인한다. [구조](Architecture/Sound_Architecture.md#발걸음-경로) |
-| 클립 교체 | 진행 중 | 교체 필요 Cue 8개(점검 창 메모 "교체 필요")를 사용자가 점검 창에서 고른다. |
+| 발걸음 | 구현 완료/검증 필요 | 달리기 클립의 발 닿는 프레임에 발 번호별 Cue(`SFX_Footstep_1`·`_2`)를 재생. 빈도는 사용자가 듣고 확인한다. [구조](Architecture/Sound_Architecture.md#발걸음-경로) |
+| 클립 교체 | 구현 완료/검증 필요 | 점검 창에서 모든 Cue의 클립을 골랐다. 몬스터·보스 공격음은 공격 SO마다 Cue를 지정했다. 사용자가 듣고 확인한다. [계획](Work/Attack_Footstep_Clip_Mapping_Plan.md) |
 | Cue 점검 창 | 구현 완료/검증 필요 | `Window/Custom/Sound Cue Auditor`. 창 배치와 사용감은 사용자가 확인한다. [계획](Work/Sound_Cue_Auditor_Plan.md) · [사용법](Architecture/Sound_Architecture.md#사용법) |
 | 피격 소리 분리 | 미시작 | 맞은 쪽이 타격음과 피격 목소리를 낸다. 점검 창 다음에 진행한다. [계획](Work/Hurt_Sound_Split_Plan.md) |
 | 추가 재생 지점 | 보류 | 톱날 회전음(맞는 클립 없음), 지름길 문 열림음(맵 다듬기 기간). |
@@ -30,7 +30,7 @@
 
 | 대상 | 위치 |
 | --- | --- |
-| Cue | `Assets/Prefabs/@Data/Sound/` — 배경음 5(`BGM_*`), Player·월드 효과음 13(`SFX_*`), UI 4(`UI_*`), 몬스터·보스 13(`Goblin_*`·`Skeleton_*`·`FlyingEye_*`·`Boss_*`), 함정 2(`Trap_*`) |
+| Cue | `Assets/Prefabs/@Data/Sound/` — 배경음 5(`BGM_*`), Player·월드 효과음 12(`SFX_*`), UI 4(`UI_*`), 몬스터·보스 19(`Goblin_*`·`Skeleton_*`·`FlyingEye_*`·`Boss_*`), 함정 1(`Trap_PlatformCrumble`) |
 | Cue별 설명·후보·확인 | `Assets/Editor/Sound/SoundCueReview.asset` — `Window/Custom/Sound Cue Auditor`에서 보고 고친다 |
 | 클립 | `Assets/@tempAssets/9_Sound/` — Fantasy Music Suite(배경음), Ancient Game·Empire Game(효과음·UI), Footsteps Pack Expanded(점프·착지·발걸음) |
 

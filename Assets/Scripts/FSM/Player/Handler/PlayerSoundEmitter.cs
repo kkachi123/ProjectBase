@@ -10,7 +10,8 @@ namespace ProjectRE
     {
         [SerializeField] private SoundCue _jump;
         [SerializeField] private SoundCue _land;
-        [SerializeField] private SoundCue _footstep;
+        [Tooltip("발 번호(이동 클립 Event의 정수 인자) 순서의 발걸음 Cue입니다.")]
+        [SerializeField] private SoundCue[] _footsteps;
         [SerializeField] private SoundCue _dash;
         [SerializeField] private SoundCue _attackSwing;
         [SerializeField] private SoundCue _attackHit;
@@ -89,13 +90,13 @@ namespace ProjectRE
         }
 
         // 대기·이동 Blend Tree에서는 멈춰 있어도 이동 클립 Event가 올 수 있어 속도로 거른다.
-        private void OnFootstep()
+        private void OnFootstep(int foot)
         {
             if (_currentState != typeof(GroundedState)) return;
             if (Mathf.Abs(_body.linearVelocity.x) < _footstepMinSpeed) return;
             if (Time.time - _landedTime < _landFootstepBlock) return;
 
-            _sound.Play(_footstep);
+            _sound.Play(_footsteps[foot]);
         }
 
         private void OnAttackPerformed() => _sound.Play(_attackSwing);
