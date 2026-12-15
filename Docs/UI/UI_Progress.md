@@ -1,6 +1,6 @@
 # UI 작업 진행 현황
 
-Title·HUD·일시정지·장비·대화·엔딩 화면의 개발·검증 상태를 정리한다. 화면 구성 기준은 [게임 기획서](../GameDesign/Game_Design_Document.md), 주차 일정은 [1개월 제작 마일스톤](../GameDesign/Production_Milestones.md)을 따른다.
+Title·HUD·일시정지·장비·대화·엔딩 화면의 개발·검증 상태를 정리한다. 화면 구성 기준은 [게임 기획서](../GameDesign/Game_Design_Document.md), 주차 일정은 [1차 완성본 제작 마일스톤](../GameDesign/First_Build_Milestones.md)을 따른다.
 
 ## 현재 상태
 
