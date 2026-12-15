@@ -13,13 +13,23 @@ namespace ProjectRE
 
         private Collider2D _body;
         private PlayerController _player;
+        private Collider2D _playerBody;
         private Rect? _arena;
 
         internal Rect Arena => _arena ?? GetArena();
-        // 생존 여부는 진행 중 공격에, 구역 진입 여부는 교전 시작과 접근 전이에 사용한다.
         internal bool HasLivingPlayer => _player != null && _player.isActiveAndEnabled && !_player.Health.IsDead.Value;
-        internal bool HasPlayerInArena => HasLivingPlayer && Arena.Contains(_player.transform.position);
         internal Vector2 PlayerPosition => _player.transform.position;
+
+        // 장벽을 닫기 전에 몸통 양쪽이 수평 경계를 통과했는지 확인한다.
+        internal bool HasPlayerEnteredArena
+        {
+            get
+            {
+                Rect arena = Arena;
+                Bounds bounds = _playerBody.bounds;
+                return arena.Contains(PlayerPosition) && bounds.min.x >= arena.xMin && bounds.max.x <= arena.xMax;
+            }
+        }
 
         // 최초 Start 위치에 전투 구역 고정.
         internal void Initialize(Collider2D body)
@@ -28,7 +38,12 @@ namespace ProjectRE
             _body = body;
         }
 
-        internal void BindPlayer(PlayerController player) => _player = player;
+        /// <summary>대상 교체 시 진입 판정에 사용할 몸통을 함께 연결한다.</summary>
+        internal void BindPlayer(PlayerController player)
+        {
+            _player = player;
+            _playerBody = player != null ? player.GetComponent<Collider2D>() : null;
+        }
 
         /// <summary>보스 몸통이 전투 구역 안에 남도록 접근·도약의 X 목표를 제한한다.</summary>
         internal float ClampX(float x)

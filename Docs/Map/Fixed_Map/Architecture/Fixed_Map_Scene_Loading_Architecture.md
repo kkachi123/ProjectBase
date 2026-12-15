@@ -53,8 +53,14 @@ flowchart LR
 | `PlayerSpawnManager` | Run 하위 | Player 생성·이동·등록·제거. |
 | `MapDoor` | 맵 Scene | 상호작용 시 `_targetScene`·`_targetEntryId`로 `TravelTo`를 호출한다. `_lock`(`DoorLock`)이 있으면 허용할 때만 이동한다. |
 | `BossEndingTrigger` | 보스방 맵 Scene | 보스 사망 연출이 끝나 사라지면 지연 시간 뒤 `EndRun`을 호출한다. |
+| `BossArenaBarriers` | 보스방의 고정된 `BossEncounter` | 교전하면 장벽의 안쪽 면을 구역 양 끝에 맞추고 표시와 충돌을 함께 켠다. 교전 종료 시 둘 다 끈다. |
+| `BossArenaCamera` | 보스방의 고정된 `BossEncounter` | 교전 중 `CameraManager.CurrentFollow`의 대상을 `CameraAnchor`로 전환한다. 교전 종료 시 현재 Player 추적으로 복귀한다. |
 
 체크포인트·지름길 문·보스 처치 기록은 [월드 상태·저장 구조](../../../Progression/Architecture/Progression_Architecture.md#1회성-기록과-체크포인트)에 있다.
+
+장벽과 카메라는 [보스의 교전 상태](../../../FSM/Architecture/Agent_FSM_Architecture.md#데몬-슬라임-행동)를 각각 구독한다. 카메라는 `SetTarget(target, false)`로 기존 추적 보간과 흔들림을 유지한다. 독립 실행용으로 `CameraFollow2D`를 직접 연결할 수 있다. 현재 `InGame`에는 장벽과 카메라 제어가 연결되지 않았다.
+
+[BossArenaBarriers](../../../../Assets/Scripts/Map/FixedMap/BossArenaBarriers.cs) · [BossArenaCamera](../../../../Assets/Scripts/Map/FixedMap/BossArenaCamera.cs)
 
 ## Run 시작
 

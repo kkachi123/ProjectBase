@@ -705,6 +705,15 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 보스방 Play에서 C 도중 구역 이탈 후 재진입해 A의 Cleave 3회와 약 0.8초 후 B 시작을 확인했다. Goblin은 공격 후 약 1초, Flying Eye는 후퇴 후 약 1.5초에 다시 공격했다. Play 종료 후 Scene과 저장 파일 변경은 없었다.
 - 중거리 교대·원거리 반복의 실제 Play와 Gizmo 화면 표시는 검증 필요. Play 진입 무렵 Unity Inspector의 SerializedObjectNotCreatableException 4건이 기록됐다. 원인은 확인하지 못했다.
 
+### 4.64 데몬 슬라임 교전 준비와 전투 구역 고정
+
+- Player 몸통이 수평 경계를 완전히 통과하면 `BossEngagement`가 교전을 알린다. 보스방에서 장벽이 닫히고 카메라가 중앙으로 이동하는 동안 보스는 Idle에 머문다. 구역 이탈에 따른 연계 종료를 제거했다.
+- Unity 컴파일과 보스 Prefab·두 Scene의 교전 참조를 확인했다. 보스방에서 몸통 일부만 진입하면 대기했고, 완전 진입 시 장벽과 카메라가 전환됐다. 준비 중 Player 점프·공격과 교전 후 1.007초에 첫 공격 진입을 확인했다.
+- 보스방에서 걷기·점프·피격 시 양 끝 통과가 없었다. 카메라 투영 범위는 16:9에서 X 11.11~28.89, 16:10에서 X 12~28로 양쪽 장벽을 포함했다. 피격 흔들림과 기준 위치 복귀를 관찰했다.
+- Player 사망, 보스 비활성화, `Health.TakeDamage`로 치명타 적용 후 Death 진입에서 장벽 해제와 Player 추적 복구를 확인했다. 재시작 시 장벽은 열려 있었다. 검증 후 Play를 종료했고 Scene과 저장 파일 변경은 없었다.
+- InGame은 검증 당시 폭 12와 장벽·카메라를 연결했으나 현재 Scene은 폭 38이며 두 연결이 없다. 당시 Managers 없이 교전, Dash 후 지상 복귀, Player 사망 시 해제를 확인했다. 기존 HUD의 Missing Script와 `UINotificationController`·`InGameUI`·`PlayerController.OnDeathFinished`의 참조 오류가 발생했다. Scene 전환 무렵 Unity Inspector에서도 `SerializedObjectNotCreatableException`이 기록됐다.
+- 검증 필요 항목은 전투 중 Player 교체, 처치 기록이 있는 맵 복귀, 정상 공격만으로 처치하는 전체 전투, 실제 화면 비율별 연출과 등장음 청취다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.

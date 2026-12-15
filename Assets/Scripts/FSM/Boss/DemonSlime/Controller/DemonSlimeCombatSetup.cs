@@ -6,7 +6,7 @@ namespace ProjectRE
     /// <summary>데몬 슬라임의 지상 부품·전략·Factory를 공용 보스 실행에 연결한다.</summary>
     [RequireComponent(typeof(DemonSlimeAnimator), typeof(GroundedMotor2D), typeof(GroundDetector))]
     [RequireComponent(typeof(AgentMeleeHitHandler2D), typeof(Collider2D), typeof(BossEncounter))]
-    [RequireComponent(typeof(BossAttackHandler))]
+    [RequireComponent(typeof(BossAttackHandler), typeof(BossEngagement))]
     public sealed class DemonSlimeCombatSetup : BossCombatSetup
     {
         [Header("이동")]
@@ -18,6 +18,7 @@ namespace ProjectRE
         [SerializeField, Tooltip("검기 발사 전 실제 투사체가 지나갈 구간을 표시합니다.")]
         private AttackRangeIndicator2D _projectilePathIndicator;
 
+        /// <summary>Controller와 전이 조건에 같은 교전 상태를 연결한다.</summary>
         internal override BossCombatRuntime Build(Health health, IAnimationEventSource animationEvents)
         {
             var animator = GetComponent<DemonSlimeAnimator>();
@@ -25,6 +26,7 @@ namespace ProjectRE
             var ground = GetComponent<GroundDetector>();
             var body = GetComponent<Collider2D>();
             var encounter = GetComponent<BossEncounter>();
+            var engagement = GetComponent<BossEngagement>();
             var attack = GetComponent<BossAttackHandler>();
             var movement = new GroundedMovementHandler2D(motor, _motorData);
 
@@ -40,6 +42,7 @@ namespace ProjectRE
                 Ground = ground,
                 MotorData = _motorData,
                 Encounter = encounter,
+                Engagement = engagement,
                 Movement = movement,
                 Attack = attack,
                 Health = health,
@@ -51,6 +54,7 @@ namespace ProjectRE
                 States = states,
                 InitialState = typeof(DemonSlimeIdleState),
                 Encounter = encounter,
+                Engagement = engagement,
                 DeathAnimation = animator,
                 MovementStop = movement,
                 Attack = attack,
