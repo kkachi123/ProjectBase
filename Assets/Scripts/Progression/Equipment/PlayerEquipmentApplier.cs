@@ -22,7 +22,7 @@ namespace ProjectRE
         // 체력 초기화(AgentController.Awake)가 끝난 뒤 반영한다.
         private void Start()
         {
-            // Managers 없이 실행한 Scene(InGame 등)에는 월드 상태가 없다.
+            // Managers 없이 실행한 Scene에는 월드 상태가 없다.
             if (Managers.Instance == null) return;
 
             _world = Managers.Instance.World;

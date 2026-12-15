@@ -553,8 +553,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee0210a1b9c91ab40a5ec6a964e8529b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossEncounter
-  _arenaOffset: {x: 0, y: 2}
-  _arenaSize: {x: 12, y: 6}
+  _arena: {fileID: 0}
 --- !u!114 &5161389832663422358
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -650,6 +649,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba8baec052989ae4a8cc251a9c2dec43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossEngagement
+  _preparationTime: 1
 --- !u!114 &262005326105718785
 MonoBehaviour:
   m_ObjectHideFlags: 0

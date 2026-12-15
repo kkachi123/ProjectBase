@@ -37,7 +37,7 @@ namespace ProjectRE
             _hitHandler = GetComponent<AgentMeleeHitHandler2D>();
             _body = GetComponent<Rigidbody2D>();
 
-            // Managers 없이 실행한 Scene(InGame 등)에는 SoundManager가 없다.
+            // Managers 없이 실행한 Scene에는 SoundManager가 없다.
             if (Managers.Instance == null) return;
 
             // 첫 State 진입(PlayerController.Start)도 받도록 Awake에서 구독한다.

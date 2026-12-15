@@ -7,7 +7,7 @@
 - Player 전이와 맵 오브젝트는 `WorldState`를 조회하거나 기록만 한다. 저장 파일은 `SaveService`만 다룬다.
 - 저장 키(`_id`, `AbilityDefinition.Id`, `EquipmentDefinition.Id`)는 배포 후 바꾸지 않는다.
 - `Changed`는 바뀐 내용을 전달하지 않는다. 획득 내용이 필요한 HUD 알림은 획득 지점이 `ProgressNotifications`로 직접 보낸다.
-- Managers 없이 실행한 Scene(`InGame`)에서는 모든 능력이 해금된 것으로 보고, 맵 오브젝트는 아무것도 하지 않는다.
+- Managers 없이 실행한 Scene에서는 모든 능력이 해금된 것으로 보고, 맵 오브젝트는 아무것도 하지 않는다.
 
 ## 저장 핵심
 
