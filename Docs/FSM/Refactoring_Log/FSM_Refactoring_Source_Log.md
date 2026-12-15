@@ -693,6 +693,11 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 마무리에서 `MonsterAttackHandler`를 GUID를 유지해 `Monster/Attack/`으로 옮겼다. 제외 사유는 Editor 전용 메서드에 모았다. `HasSequence`는 Player 교체로 취소한 뒤 Idle 전이 전까지 들어올 수 있는 물리 실행과 Animation Event를 막는다. 업데이트된 연계와 경고, Prefab 세 종의 확인 결과는 결과 문서에 남겼다. [공격 패턴화 결과](../Work/Result/Boss_Attack_Sequence_Result.md#검증)
 - 미검증 항목 없음.
 
+### 4.62 보스 패턴 등록 경고 단순화
+
+- 패턴 등록 중에만 단계의 장착 슬롯을 검사한다. 개별 제외 사유를 모으는 `WarnInvalidSetup`을 제거하고, 등록된 패턴이 0개일 때만 Editor Play 초기화에서 한 번 경고한다. [공격 전략 구조](../Architecture/Attack_Strategy_Architecture.md#보스-공격)
+- 2026-12-15. Unity 컴파일이 통과했다. 보스방 Play에서 중복 장착으로 제외되는 패턴과 정상 패턴을 함께 지정했을 때 후보 1개·경고 0회, 제외되는 패턴만 지정했을 때 후보 0개·경고 1회를 확인했다. 시험 설정은 Play 중에만 적용했다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.

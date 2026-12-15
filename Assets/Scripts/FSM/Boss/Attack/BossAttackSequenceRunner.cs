@@ -34,6 +34,7 @@ namespace ProjectRE
         /// <summary>보스 개체에 적용할 공통 공격 재개 간격을 받는다.</summary>
         public BossAttackSequenceRunner(float attackInterval) => _attackInterval = attackInterval;
 
+        public bool HasRegisteredSequence => _sequences.Count > 0;
         public bool HasSequence => _current != null;
 
         /// <summary>개체가 선택할 수 있는 패턴을 추가한다.</summary>

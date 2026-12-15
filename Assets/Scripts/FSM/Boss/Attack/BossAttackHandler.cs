@@ -65,7 +65,8 @@ namespace ProjectRE
                     RegisterSequence(sequence);
 
 #if UNITY_EDITOR
-            WarnInvalidSetup(configuredSources, duplicateSources);
+            if (!_sequenceRunner.HasRegisteredSequence)
+                Debug.LogWarning("보스 공격 설정 확인 필요: 등록된 공격 패턴이 없습니다.", this);
 #endif
         }
 
@@ -73,26 +74,20 @@ namespace ProjectRE
         private void RegisterSequence(BossAttackSequenceSO sequence)
         {
             var sources = sequence.Steps;
-            if (sources.Count == 0 || FindUnavailableStep(sources) >= 0)
+            if (sources.Count == 0)
                 return;
 
             var steps = new BossAttackSO[sources.Count];
             for (int i = 0; i < steps.Length; i++)
-                steps[i] = sources[i];
+            {
+                var source = sources[i];
+                if (source == null || !_slots.ContainsKey(source))
+                    return;
+
+                steps[i] = source;
+            }
 
             _sequenceRunner.Add(steps, _slots[steps[0]].Attack.MaxAttackDistance, sequence.Cooldown);
-        }
-
-        /// <summary>유효한 장착 슬롯에 연결되지 않은 첫 단계의 위치를 반환한다.</summary>
-        private int FindUnavailableStep(IReadOnlyList<BossAttackSO> steps)
-        {
-            for (int i = 0; i < steps.Count; i++)
-            {
-                var source = steps[i];
-                if (source == null || !_slots.ContainsKey(source))
-                    return i;
-            }
-            return -1;
         }
 
         IEnumerable<(AgentAttackSO Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
@@ -103,56 +98,6 @@ namespace ProjectRE
         }
 
 #if UNITY_EDITOR
-        /// <summary>Editor Play 초기화 시 패턴 제외 사유를 모아 한 번 경고한다.</summary>
-        private void WarnInvalidSetup(HashSet<BossAttackSO> configuredSources, HashSet<BossAttackSO> duplicateSources)
-        {
-            var issues = new List<string>();
-            foreach (var source in duplicateSources)
-                issues.Add($"중복 장착 '{source.name}'");
-
-            int validCount = 0;
-            foreach (var sequence in _attackSequences)
-            {
-                if (sequence == null)
-                {
-                    issues.Add("비어 있는 패턴 참조");
-                    continue;
-                }
-
-                var steps = sequence.Steps;
-                if (steps.Count == 0)
-                {
-                    issues.Add($"제외 패턴 '{sequence.name}': 빈 패턴");
-                    continue;
-                }
-
-                int index = FindUnavailableStep(steps);
-                if (index < 0)
-                {
-                    validCount++;
-                    continue;
-                }
-
-                var source = steps[index];
-                string reason;
-                if (source == null)
-                    reason = "비어 있는 공격 SO 참조";
-                else if (duplicateSources.Contains(source))
-                    reason = $"중복 장착된 SO '{source.name}'";
-                else if (!configuredSources.Contains(source))
-                    reason = $"장착되지 않은 SO '{source.name}'";
-                else
-                    reason = $"이 보스에 장착할 수 없는 SO '{source.name}'";
-
-                issues.Add($"제외 패턴 '{sequence.name}': {index + 1}단계 {reason}");
-            }
-
-            if (validCount == 0)
-                issues.Add("유효한 패턴 없음");
-            if (issues.Count > 0)
-                Debug.LogWarning($"보스 공격 설정 확인 필요 ({string.Join(", ", issues)})", this);
-        }
-
         /// <summary>편집 중에는 원본, Play 중에는 실제 등록된 각 슬롯의 실행 SO를 조회한다.</summary>
         public IEnumerable<(string Label, float MaxDistance)> GetAttackRanges()
         {
