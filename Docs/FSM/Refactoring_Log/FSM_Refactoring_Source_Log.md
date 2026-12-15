@@ -719,6 +719,11 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 보스·FlyingEye·Skeleton이 공격마다 다른 소리를 내도록 `MonsterSoundEmitter`의 대상별 공격 Cue를 지우고 `EnemyAttackSO._startSound`로 옮겼다. 상태 타입 검사 대신 `EnemyAttackHandler.BeginAttack`이 `IEnemyAttackEvents.AttackBegan`으로 시작한 복제본을 알린다. 새 공격은 SO에 Cue만 지정하면 되고 Emitter·Prefab은 바뀌지 않는다.
 - Unity 컴파일과 적 공격 SO 11개의 Cue, Agent Prefab 7개의 Missing 0건을 확인했다. Play의 실제 교전에서 Goblin·Skeleton·FlyingEye 공격 7종과 DemonSlime 4종이 각자의 클립을 냈고, 보스 연계 공격은 단계마다 냈다. Play 종료 후 Scene 변경은 없었고 저장 파일은 백업으로 되돌렸다.
 
+### 4.66 보스 타격음과 투사체 발사·적중음
+
+- 시작음만으로는 타격 순간이 비어 보스 지상 공격 공용 기반 `GroundedBossBoxAttackSO`에 `_impactSound`를 두고 타격 적용 때 재생했다. 점프 공격의 착지음 필드는 이 공용 칸으로 합쳤다. 후속 공격은 투사체가 소리를 내도록 `ProjectileDataSO`에 발사음·적중음을 두고 `AgentProjectile2D`가 발사·충돌 때 재생한다. 수명 만료 소멸은 소리를 내지 않는다.
+- Unity 컴파일과 공격 SO 4개·투사체 설정 3개의 Cue 연결을 확인했다. 보스방 Play 교전에서 Cleave·Howling·BigAttack 타격 프레임과 JumpAttack 착지의 타격음, 검기 발사·적중음, 어깨 탄환 2발(체력 100% 구간)의 발사·적중음을 확인했다. 맵 5에서 FlyingEye 원거리 탄의 발사·적중음을 확인했다. Play 종료 후 Scene 변경은 없었고 저장 파일은 백업으로 되돌렸다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.
