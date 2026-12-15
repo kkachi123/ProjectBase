@@ -13,12 +13,10 @@ namespace ProjectRE
         [SerializeField, Tooltip("플레이어에게 걸어서 접근할 때 사용하는 이동 설정입니다.")]
         private GroundedMotorData _motorData;
 
-        [SerializeField, Tooltip("공격 준비 중 실제 타격 범위와 타격까지의 진행을 표시합니다.")]
-        private AttackRangeIndicator2D _attackRangeIndicator;
         [SerializeField, Tooltip("검기 발사 전 실제 투사체가 지나갈 구간을 표시합니다.")]
         private AttackRangeIndicator2D _projectilePathIndicator;
 
-        /// <summary>Controller와 전이 조건에 같은 교전 상태를 연결한다.</summary>
+        /// <summary>교전 상태와 검기 경로 표시기를 전투 실행 환경에 연결한다.</summary>
         internal override BossCombatRuntime Build(Health health, IAnimationEventSource animationEvents)
         {
             var animator = GetComponent<DemonSlimeAnimator>();
@@ -33,8 +31,7 @@ namespace ProjectRE
             animator.Initialize();
             encounter.Initialize(body);
             attack.Initialize(animator, new GroundedBossAttackContext(transform, encounter, health, motor, ground, body,
-                GetComponent<AgentMeleeHitHandler2D>(), animator.SetJumpAirborne, _attackRangeIndicator,
-                _projectilePathIndicator));
+                GetComponent<AgentMeleeHitHandler2D>(), animator.SetJumpAirborne, _projectilePathIndicator));
 
             var states = new DemonSlimeStateFactory().CreateStates(new DemonSlimeStateData(animator)
             {

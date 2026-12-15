@@ -12,17 +12,16 @@ namespace ProjectRE
 
         protected AgentMeleeHitHandler2D HitHandler { get; private set; }
         protected GroundedMotor2D Motor { get; private set; }
-        private AttackRangeIndicator2D _rangeIndicator;
         private bool _hitApplied;
 
         internal sealed override bool CanEquip(BossAttackContext context) => context is GroundedBossAttackContext;
 
+        // 지상 이동과 타격 부품을 연결한 뒤 개별 공격을 초기화한다.
         private protected sealed override void OnInitialize(BossAttackContext context)
         {
             var grounded = (GroundedBossAttackContext)context;
             Motor = grounded.Motor;
             HitHandler = grounded.HitHandler;
-            _rangeIndicator = grounded.RangeIndicator;
             InitializeGrounded(grounded);
         }
 
@@ -65,26 +64,11 @@ namespace ProjectRE
             Managers.Instance.Sound.Play(_impactSound);
         }
 
-        protected void ShowHitWarning(float duration)
-        {
-            if (_rangeIndicator == null || FirstHit is not AttackHitData hit)
-                return;
-
-            HitHandler.GetHitBox(hit, out Vector2 center, out Vector2 size);
-            _rangeIndicator.ShowProgressBox(center, size, duration);
-        }
-
-        protected void HideHitWarning()
-        {
-            if (_rangeIndicator != null)
-                _rangeIndicator.Hide();
-        }
-
+        // 공격 종료 시 수평 이동과 판정 미리보기를 정리한다.
         public override void End()
         {
             Motor.StopHorizontal();
             HitHandler.ClearPreview();
-            HideHitWarning();
         }
     }
 }

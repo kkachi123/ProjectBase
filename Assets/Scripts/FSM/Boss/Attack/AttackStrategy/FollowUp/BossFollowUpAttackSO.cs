@@ -8,9 +8,9 @@ namespace ProjectRE
         internal abstract void Execute(BossAttackContext context, float attackDirection);
     }
 
-    /// <summary>후속 공격의 사각형 경로 경고를 계산한다.</summary>
+    /// <summary>발사할 경로를 확정하고 준비 중인 검기 두 줄을 표시한다.</summary>
     internal interface IBossFollowUpPathPreview
     {
-        bool TryGetPath(Vector2 origin, float attackDirection, out Vector2 center, out Vector2 size);
+        void PreparePaths(Vector2 origin, float attackDirection, AttackRangeIndicator2D indicator);
     }
 }

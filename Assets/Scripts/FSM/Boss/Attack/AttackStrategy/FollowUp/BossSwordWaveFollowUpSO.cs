@@ -2,57 +2,59 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    /// <summary>고정 방향으로 검기를 발사하고 검기가 지나갈 경로를 계산한다.</summary>
+    /// <summary>세 높이 중 한 곳을 비우고 예고한 두 경로로 검기를 발사한다.</summary>
     [CreateAssetMenu(menuName = "Boss/Follow-Up/Sword Wave")]
     public sealed class BossSwordWaveFollowUpSO : BossFollowUpAttackSO, IBossFollowUpPathPreview
     {
         [SerializeField] private ProjectileDataSO _projectile;
         [SerializeField] private BoxCollider2D _projectileBox;
         [SerializeField, Min(0f)] private float _projectileDamage = 2f;
-        [SerializeField, Tooltip("보스 원점에서 바라보는 쪽과 위쪽을 기준으로 한 발사 위치입니다.")]
-        private Vector2 _spawnOffset = new(1.2f, 1.2f);
+        [SerializeField, Min(0f)] private float _horizontalOffset = 2.9f;
+        [SerializeField, Tooltip("보스 원점 기준 하단·중단·상단 검기의 중심 높이입니다.")]
+        private Vector3 _laneHeights = new(0.65f, 2.5f, 4.6f);
         [SerializeField] private LayerMask _projectileTargets;
 
+        private Vector2 _firstPosition;
+        private Vector2 _secondPosition;
+
+        // 매 타격마다 안전 구간 하나를 제외하고 두 발사 위치와 경고 범위를 함께 계산한다.
+        void IBossFollowUpPathPreview.PreparePaths(Vector2 origin, float attackDirection, AttackRangeIndicator2D indicator)
+        {
+            int safe = Random.Range(0, 3);
+            Vector2 size = Vector2.Scale(_projectileBox.size, _projectile.Prefab.transform.localScale);
+            Vector2 direction = Vector2.right * attackDirection;
+            Rect first = PreparePath(origin, direction, size, _laneHeights[(safe + 1) % 3], out _firstPosition);
+            Rect second = PreparePath(origin, direction, size, _laneHeights[(safe + 2) % 3], out _secondPosition);
+            indicator.ShowPaths(first, second);
+        }
+
+        // 장애물이 발사 위치보다 가까워도 장벽 바깥에서 검기가 생성되지 않도록 경로를 자른다.
+        private Rect PreparePath(Vector2 origin, Vector2 direction, Vector2 size, float height, out Vector2 position)
+        {
+            Vector2 start = origin + Vector2.up * height;
+            float reach = _horizontalOffset + _projectile.Speed * _projectile.Lifetime;
+            var hit = Physics2D.BoxCast(start, size, 0f, direction, reach, _projectile.ObstacleMask);
+            if (hit.collider != null)
+                reach = hit.distance;
+
+            float offset = Mathf.Min(_horizontalOffset, reach);
+            position = start + direction * offset;
+            float travel = reach - offset;
+            Vector2 center = position + direction * (travel * 0.5f);
+            size.x += travel;
+            return new Rect(center - size * 0.5f, size);
+        }
+
+        // 준비한 위치에서 두 검기를 동시에 발사하고 발사음은 한 번만 재생한다.
         internal override void Execute(BossAttackContext context, float attackDirection)
         {
-            Vector2 origin = context.Owner.position;
-            var (position, rotation) = GetLaunchPose(origin, attackDirection);
-            var wave = Instantiate(_projectile.Prefab, position, rotation);
-            wave.Initialize(_projectile, Vector2.right * attackDirection, _projectileDamage, _projectileTargets, origin);
-        }
-
-        bool IBossFollowUpPathPreview.TryGetPath(Vector2 origin, float attackDirection, out Vector2 center, out Vector2 size)
-            => TryGetSwordWavePath(origin, attackDirection, out center, out size);
-
-        private bool TryGetSwordWavePath(Vector2 origin, float attackDirection, out Vector2 center, out Vector2 size)
-        {
-            var (position, rotation) = GetLaunchPose(origin, attackDirection);
-            var toWorld = Matrix4x4.TRS(position, rotation, _projectile.Prefab.transform.localScale);
-            center = toWorld.MultiplyPoint3x4(_projectileBox.offset);
-            Vector2 right = toWorld.MultiplyVector(Vector3.right);
-            Vector2 up = toWorld.MultiplyVector(Vector3.up);
-            size = Vector2.Scale(_projectileBox.size, new Vector2(right.magnitude, up.magnitude));
-            float angle = Vector2.SignedAngle(Vector2.right, right);
-
-            Vector2 direction = Vector2.right * attackDirection;
-            float distance = _projectile.Speed * _projectile.Lifetime;
-            RaycastHit2D obstacle = Physics2D.BoxCast(center, size, angle, direction, distance, _projectile.ObstacleMask);
-            if (obstacle.collider != null)
-                distance = obstacle.distance;
-            if (distance <= 0f)
-                return false;
-
-            // 출발 상자와 도착 상자를 모두 덮도록 경로의 중심과 폭을 늘린다.
-            center += direction * (distance * 0.5f);
-            size.x += distance;
-            return true;
-        }
-
-        private (Vector2 Position, Quaternion Rotation) GetLaunchPose(Vector2 origin, float attackDirection)
-        {
-            Vector2 position = origin + new Vector2(_spawnOffset.x * attackDirection, _spawnOffset.y);
             Quaternion rotation = Quaternion.Euler(0f, attackDirection < 0f ? 180f : 0f, 0f);
-            return (position, rotation);
+            Vector2 direction = Vector2.right * attackDirection;
+            var first = Instantiate(_projectile.Prefab, _firstPosition, rotation);
+            var second = Instantiate(_projectile.Prefab, _secondPosition, rotation);
+            first.Initialize(_projectile, direction, _projectileDamage, _projectileTargets, context.Owner.position);
+            second.Initialize(_projectile, direction, _projectileDamage, _projectileTargets, context.Owner.position,
+                playLaunchSound: false);
         }
     }
 }

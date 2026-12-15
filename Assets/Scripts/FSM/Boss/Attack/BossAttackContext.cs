@@ -26,12 +26,12 @@ namespace ProjectRE
         public Collider2D Body { get; }
         public AgentMeleeHitHandler2D HitHandler { get; }
         public Action<bool> SetJumpAirborne { get; }
-        public AttackRangeIndicator2D RangeIndicator { get; }
         public AttackRangeIndicator2D ProjectilePathIndicator { get; }
 
+        // 지상 공격에 필요한 부품과 검기 경로 표시기를 연결한다.
         public GroundedBossAttackContext(Transform owner, BossEncounter encounter, Health health, GroundedMotor2D motor,
             GroundDetector ground, Collider2D body, AgentMeleeHitHandler2D hitHandler, Action<bool> setJumpAirborne,
-            AttackRangeIndicator2D rangeIndicator = null, AttackRangeIndicator2D projectilePathIndicator = null)
+            AttackRangeIndicator2D projectilePathIndicator)
             : base(owner, encounter, health)
         {
             Motor = motor;
@@ -39,7 +39,6 @@ namespace ProjectRE
             Body = body;
             HitHandler = hitHandler;
             SetJumpAirborne = setJumpAirborne;
-            RangeIndicator = rangeIndicator;
             ProjectilePathIndicator = projectilePathIndicator;
         }
     }
