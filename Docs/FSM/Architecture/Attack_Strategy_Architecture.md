@@ -84,7 +84,7 @@ flowchart LR
 
 | 클래스 | 역할 |
 | --- | --- |
-| `EnemyAttackHandler<TAttack>` | `RegisterAttackSlot`으로 실행 복제본을 장착한다. 현재 공격과 예약을 따로 보관하고 `EnemyAttackSO`에 갱신·Animation Event·종료를 전달한다. |
+| `EnemyAttackHandler<TAttack>` | `RegisterAttackSlot`으로 실행 복제본을 장착한다. 현재 공격과 예약을 따로 보관하고 `EnemyAttackSO`에 갱신·Animation Event·종료를 전달한다. 공격을 시작할 때 `IEnemyAttackEvents.AttackBegan`으로 시작한 SO를 알린다. 효과음은 SO의 `StartSound`를 `MonsterSoundEmitter`가 재생한다. |
 | [MonsterAttackSO](../../../Assets/Scripts/FSM/Monster/Attack/MonsterAttackSO.cs) | 지상·비행 공격의 자동 선택에 필요한 `MaxAttackDistance`를 제공한다. |
 | `MonsterAttackHandler<TAttack>` | `RegisterSelectableAttack`으로 장착한 공격을 후보에 넣고, 거리·재사용 시각을 충족한 후보 중 하나를 예약한다. 개체 안의 후보는 재사용 시각을 공유한다. |
 

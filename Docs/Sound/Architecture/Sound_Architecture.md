@@ -6,7 +6,7 @@
 
 - Agent의 소리는 Agent 이벤트를 구독하는 전용 Emitter가 낸다. FSM State에는 재생 코드를 넣지 않는다.
 - Managers 없이 실행한 Scene(`InGame`, 시험 Scene)에서는 Agent Emitter와 `SceneBgm`이 재생하지 않는다.
-- 효과음은 위치와 상관없이 같은 크기로 들린다. 화면 밖에서 작동할 수 있는 오브젝트는 화면에 보일 때만 재생한다(`SpikeHeadTrap`).
+- 효과음은 위치와 상관없이 같은 크기로 들린다. 화면 밖에서 작동할 수 있는 오브젝트에 효과음을 붙이면 화면에 보일 때만 재생한다.
 
 ## 재생 핵심
 
@@ -39,7 +39,8 @@ flowchart LR
         FR["AnimationFootstepRelay<br>Stepped"] --> PSE
     end
     subgraph MB["Monster·Boss"]
-        AC["AgentController<br>StateChanged · Health"] --> MSE[MonsterSoundEmitter]
+        AH["EnemyAttackHandler<br>AttackBegan"] --> MSE[MonsterSoundEmitter]
+        AC["AgentController<br>Health"] --> MSE
         BE["BossEngagement<br>Engaged"] --> BSE[BossEngageSoundEmitter]
     end
     PSE --> SM[SoundManager]
@@ -50,9 +51,10 @@ flowchart LR
 | Emitter | 위치·부착 | 내는 소리 |
 | --- | --- | --- |
 | `PlayerSoundEmitter` | `FSM/Player/Handler`, Player Prefab | 점프·Dash 진입, 낙하 후 착지, 발걸음, 공격 휘두르기(`Performed`)·적중(`HitLanded`), 피격·사망 |
-| `MonsterSoundEmitter` | `FSM/Agent/Handler`, `BasicMonster`·`BasicFlyingMonster`·`DemonSlime` | 공격 State 진입, 피격, 사망. 종류별 Cue는 변형 Prefab에서 지정한다. |
+| `MonsterSoundEmitter` | `FSM/Agent/Handler`, `BasicMonster`·`BasicFlyingMonster`·`DemonSlime` | 공격 시작(`IEnemyAttackEvents.AttackBegan`), 피격, 사망. 공격음은 공격 SO의 `_startSound`, 피격·사망 Cue는 변형 Prefab에서 지정한다. |
 | `BossEngageSoundEmitter` | `FSM/Boss/Controller`, `DemonSlime` | 교전 시작 때 등장음 1회 |
 
+- 공격음은 Attack State 진입 때 `EnemyAttackHandler.BeginAttack`이 시작한 공격의 Cue를 낸다. 공격마다 Cue가 달라 같은 대상도 공격별 소리가 다르다. 보스 연계 공격은 단계마다 State에 다시 들어가므로 단계마다 낸다. 후속 공격(검기·탄환)에는 시작음이 없다.
 - 피격은 체력이 줄었지만 0보다 클 때, 사망은 `IsDead`가 될 때 낸다.
 
 ## 직접 재생 지점
@@ -65,18 +67,19 @@ flowchart LR
 |  | `EndingScreen`(`Managers/UIManager/InGameUI`) | 엔딩 표시 |
 | UI | `UIButtonSound`(`Managers/UIManager`) | 버튼 선택 이동·결정. 취소·뒤로 버튼은 결정 Cue가 `UI_Cancel`이다. |
 |  | `PauseController`(`Managers/UIManager/InGameUI/Pause`) | 일시정지 열기, `Esc`로 닫기 |
-| 맵·함정 | `MapCheckpoint`·`MapDoor`(`Map/FixedMap`), `OneTimePickup`(`Progression/Pickup`), `FallingPlatform`·`SpikeHeadTrap`(`Trap`) | 체크포인트 등록, 문 이동, 획득, 발판 붕괴, SpikeHead 충돌 |
+| 맵·함정 | `MapCheckpoint`·`MapDoor`(`Map/FixedMap`), `OneTimePickup`(`Progression/Pickup`), `FallingPlatform`(`Trap`) | 체크포인트 등록, 문 이동, 획득, 발판 붕괴 |
 
 ## 발걸음 경로
 
 ```mermaid
 flowchart LR
-    Clip["MOVE 클립<br>OnFootstep Event"] --> Relay["AnimationFootstepRelay<br>Knight/UnitRoot"]
-    Relay -- Stepped --> PSE["PlayerSoundEmitter<br>지상 · 속도 · 착지 후 시간 확인"]
-    PSE -- SFX_Footstep --> SM[SoundManager]
+    Clip["MOVE 클립<br>OnFootstep(발 번호) Event"] --> Relay["AnimationFootstepRelay<br>Knight/UnitRoot"]
+    Relay -- "Stepped(발 번호)" --> PSE["PlayerSoundEmitter<br>지상 · 속도 · 착지 후 시간 확인"]
+    PSE -- "SFX_Footstep_1 · _2" --> SM[SoundManager]
 ```
 
-- Player `MOVE` 클립(0.333초 반복)은 두 발이 닿는 0초·0.167초에 `OnFootstep` Event가 있다. Animation Event는 Animator가 있는 오브젝트로만 오므로 `AnimationFootstepRelay`가 C# 이벤트로 넘긴다.
+- Player `MOVE` 클립(0.333초 반복)은 두 발이 닿는 0초·0.167초에 `OnFootstep` Event가 있고, 정수 인자로 발 번호 0·1을 넘긴다. Animation Event는 Animator가 있는 오브젝트로만 오므로 `AnimationFootstepRelay`가 C# 이벤트로 넘긴다.
+- `PlayerSoundEmitter`의 `_footsteps`는 발 번호 순서의 Cue 배열이다. 0번 발은 `SFX_Footstep_1`, 1번 발은 `SFX_Footstep_2`를 낸다.
 - `PlayerSoundEmitter`는 지상 상태이고, 수평 속도가 `_footstepMinSpeed`(0.5) 이상이며, 착지 후 `_landFootstepBlock`(0.15초)이 지났을 때만 낸다. 대기·이동 Blend Tree에서는 멈춰 있어도 이동 클립 Event가 올 수 있어 속도로 거른다.
 
 ## 확장
@@ -85,7 +88,8 @@ flowchart LR
 | --- | --- |
 | 새 소리 | `SoundCue`를 만들어 재생 지점의 Cue 필드에 연결하고 `Managers.Sound.Play`(배경음은 `PlayBgm`)로 재생한다. |
 | 새 Agent 소리 | 해당 Agent 이벤트를 구독하는 Emitter에 추가한다. |
-| 발 동작에 맞춘 소리 | 클립의 발 닿는 프레임에 `OnFootstep` Event를 넣고, Animator 오브젝트에 `AnimationFootstepRelay`를 붙여 Emitter가 `Stepped`를 구독한다. |
+| 발 동작에 맞춘 소리 | 클립의 발 닿는 프레임에 `OnFootstep` Event(정수 인자는 발 번호)를 넣고, Animator 오브젝트에 `AnimationFootstepRelay`를 붙여 Emitter가 `Stepped`를 구독한다. 발 번호마다 Emitter의 Cue 배열에 Cue를 둔다. |
+| 적 공격음 | 공격 SO의 `_startSound`에 Cue를 지정한다. Emitter·Prefab은 고치지 않는다. |
 | 계속 나는 소리 | `Play`는 한 번 재생만 한다. 대상이 자기 AudioSource로 반복 재생하는 컴포넌트를 둔다. |
 | 음량 설정 저장 | 저장을 맡는 클래스를 따로 두고 `SoundManager.SetVolume`을 호출한다. |
 

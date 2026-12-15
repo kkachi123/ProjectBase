@@ -18,7 +18,7 @@
 | FlyingEye | `FlyingEye_HurtImpact` 신규(물컹한 피 소리 후보) | `FlyingEye_Hurt` → `FlyingEye_HurtVoice` |
 | 보스(DemonSlime) | `Boss_Hurt` → `Boss_HurtImpact` | `Boss_HurtVoice` 신규(으르렁 후보) |
 
-- `SFX_AttackHit`는 클립을 `Goblin_HurtImpact`로 옮긴 뒤 삭제한다. Cue는 35개에서 38개가 된다.
+- `SFX_AttackHit`는 클립을 `Goblin_HurtImpact`로 옮긴 뒤 삭제한다. Cue는 41개에서 44개가 된다.
 - 선행 작업: [사운드 Cue 점검 창](Sound_Cue_Auditor_Plan.md). 후보는 점검 창 데이터(`SoundCueReview`)에 넣는다.
 - 문서: [사운드 구조](../Architecture/Sound_Architecture.md), [게임 기획서 사운드 목록](../../GameDesign/Game_Design_Document.md#사운드-목록)의 Player "적중" 항목.
 - 재생 규칙:
@@ -41,4 +41,4 @@
 - 몬스터를 처치하는 타격에서는 타격음과 사망음이 나고 목소리는 나지 않는다.
 - Player가 몬스터·함정에 맞으면 `SFX_HurtImpact`와 `SFX_HurtVoice`가 나고, 사망할 때는 타격음과 사망음이 난다.
 - 적중 히트 스톱과 피격 화면 흔들림은 이전과 같다.
-- Cue 38개 모두 클립이 있고, Emitter의 Cue 참조가 빠진 Prefab이 없다. 게임 Console 오류 0건.
+- Cue 44개 모두 클립이 있고, Emitter의 Cue 참조가 빠진 Prefab이 없다. 게임 Console 오류 0건.

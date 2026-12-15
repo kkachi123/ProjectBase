@@ -1,22 +1,25 @@
 namespace ProjectRE
 {
-    using System;
     using UniRx;
     using UnityEngine;
 
-    /// <summary>몬스터·보스의 공격 상태 진입·피격·사망을 효과음으로 연결한다. 종류별 Cue는 Prefab에서 지정한다.</summary>
+    /// <summary>몬스터·보스의 공격 시작·피격·사망을 효과음으로 연결한다. 공격음은 공격 SO, 피격·사망 Cue는 Prefab에서 지정한다.</summary>
     [RequireComponent(typeof(AgentController))]
     public class MonsterSoundEmitter : MonoBehaviour
     {
-        [SerializeField] private SoundCue _attack;
         [SerializeField] private SoundCue _hurt;
         [SerializeField] private SoundCue _death;
 
         private AgentController _controller;
+        private IEnemyAttackEvents _attack;
         private SoundManager _sound;
         private readonly CompositeDisposable _subscriptions = new();
 
-        private void Awake() => _controller = GetComponent<AgentController>();
+        private void Awake()
+        {
+            _controller = GetComponent<AgentController>();
+            _attack = GetComponent<IEnemyAttackEvents>();
+        }
 
         // Health 초기화(AgentController.Awake)가 끝난 뒤 구독한다.
         private void Start()
@@ -25,7 +28,7 @@ namespace ProjectRE
             if (Managers.Instance == null) return;
 
             _sound = Managers.Instance.Sound;
-            _controller.StateChanged += OnStateChanged;
+            _attack.AttackBegan += OnAttackBegan;
 
             Health health = _controller.Health;
             health.CurrentHealth.Pairwise()
@@ -41,14 +44,10 @@ namespace ProjectRE
         {
             if (_sound == null) return;
 
-            _controller.StateChanged -= OnStateChanged;
+            _attack.AttackBegan -= OnAttackBegan;
             _subscriptions.Dispose();
         }
 
-        // 모든 Agent의 공격 State는 AttackState를 상속한다.
-        private void OnStateChanged(Type stateType)
-        {
-            if (typeof(AttackState).IsAssignableFrom(stateType)) _sound.Play(_attack);
-        }
+        private void OnAttackBegan(EnemyAttackSO attack) => _sound.Play(attack.StartSound);
     }
 }

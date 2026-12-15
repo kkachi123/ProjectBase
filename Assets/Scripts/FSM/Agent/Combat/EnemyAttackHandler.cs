@@ -1,7 +1,9 @@
 namespace ProjectRE
 {
+    using System;
+
     /// <summary>적 공격 슬롯의 복제·예약·실행을 관리한다.</summary>
-    public abstract class EnemyAttackHandler<TAttack> : AgentAttackHandler where TAttack : EnemyAttackSO
+    public abstract class EnemyAttackHandler<TAttack> : AgentAttackHandler, IEnemyAttackEvents where TAttack : EnemyAttackSO
     {
         protected sealed class EquippedAttack
         {
@@ -17,6 +19,8 @@ namespace ProjectRE
 
         private EquippedAttack _prepared;
         private EquippedAttack _active;
+
+        public event Action<EnemyAttackSO> AttackBegan;
 
         protected TAttack ActiveAttack => _active.Attack;
 
@@ -35,6 +39,7 @@ namespace ProjectRE
             _active = _prepared;
             _prepared = null;
             OnBeginAttack(_active);
+            AttackBegan?.Invoke(_active.Attack);
         }
 
         protected abstract void OnBeginAttack(EquippedAttack attack);
