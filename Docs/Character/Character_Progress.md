@@ -25,7 +25,7 @@ Player·몬스터·보스·NPC의 외형과 애니메이션, 장비 외형 반�
 
 ## 제작 규칙
 
-- SPUM(`@tempAssets/6_Tools/SPUM`) 코드는 수정하지 않는다. 예외로 빌드 오류 때문에 스프라이트 편집기(Beta)의 `SPUM_SpriteEditManager.cs` 한 줄을 고쳤다([4주 차 계획](../GameDesign/Work/Replacement_Polish_Week4_Plan.md) 8단계).
+- SPUM(`@tempAssets/6_Tools/SPUM`) 코드는 수정하지 않는다. 예외로 빌드 오류 때문에 스프라이트 편집기(Beta)의 `SPUM_SpriteEditManager.cs` 한 줄을 고쳤다([4주 차 결과](../GameDesign/Work/Result/Replacement_Polish_Week4_Result.md#검증-결과)).
 - 새 동작 애니메이션은 SPUM의 idle 클립을 복사해 부위 Transform 키를 조정해 만들고, SPUM `Resources/CustomAnimation/`에 둔다(작업 원본).
 - 게임에 쓰는 클립은 git이 추적하는 `Assets/Art/Character/Animations/`의 역할 폴더(`Player/`·`Monster/`·`Boss/`·`NPC/`·`Title/`)로 복사하고, 게임용 설정(Loop Time·판정 Event)은 복사본에만 한다. 캐릭터 Prefab·Controller도 `Assets/Art/Character/` 아래에 둔다. SPUM 원본 Sprite는 복사하지 않고 참조한다.
 

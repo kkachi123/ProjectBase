@@ -13,6 +13,7 @@
 | 에디터 실행 보조 | 완료 | 맵 Scene을 연 상태에서 Play하면 Title을 거쳐 그 맵으로 Run을 시작한다. 선택한 `MapEntryPoint`, 없으면 첫 입장 위치에 선다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#6-에디터-실행-보조) |
 | 보스방 교전 | 구현 완료/검증 필요 | 구역 양 끝 장벽과 카메라 고정·해제를 확인했다. 처치 기록이 있는 맵 복귀 검증이 남았다. [교전 검증](../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#464-데몬-슬라임-교전-준비와-전투-구역-고정) |
 | 그레이박스 지역(2주 차) | 완료 | 맵 6개(`Map_01_Hub`~`Map_06_BossRoom`)를 문으로 연결하고 Dash 간격, 지름길 문, 몬스터·함정, 보스·엔딩, 안내 NPC를 배치했다. 새 게임부터 엔딩까지 직접 플레이로 통과를 확인했다. [결과](Work/Result/Greybox_Region_Week2_Result.md) |
+| 에셋 교체(4주 차) | 완료 | 맵 6개의 지형을 표시용 `GroundArt`(WOODS)로, 배경을 숲 레이어 패럴랙스로, 문·체크포인트·획득 지점·NPC를 Sprite·Animator로 바꿨다. 충돌과 상호작용 범위는 그대로다. [결과](../../GameDesign/Work/Result/Replacement_Polish_Week4_Result.md) |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분하며, 필요한 검증이 남아 있으면 완료로 표시하지 않는다.
 
@@ -94,7 +95,7 @@
 - **조명 탐색:** `AdventureRunManager.PrepareLighting`과 `LightingManager`는 Run 시작 시 한 번 `FindFirstObjectByType`·`FindObjectsByType`로 기존 객체를 찾는다. 기존 코드이며 직접 할당 방식으로의 정리는 별도 작업이다.
 - **미사용 Goal:** `MapGoal` Prefab(`GoalTrigger`)은 보스 엔딩으로 대체돼 어느 맵에도 배치하지 않는다. 삭제 여부는 별도로 정한다.
 - **기존 패럴랙스:** `Assets/Scripts/Map/ParallaxLayer.cs`(`MapSystem`)는 어떤 Scene·프리팹에서도 사용하지 않는다. `Camera.main`과 이동량 누적 방식이라 맵 진입 시 카메라 순간 이동에 배경이 밀리므로 고정 맵에는 쓰지 않는다. 삭제 여부는 별도로 정한다.
-- **맵 그래픽:** 맵과 문·체크포인트·획득 지점·NPC는 기본 2D 오브젝트로 구성한다. 4주 차에 WOODS 지형·배경과 픽셀 Sprite로 교체한다. [교체와 마감 계획](../../GameDesign/Work/Replacement_Polish_Week4_Plan.md)
+- **맵 미술:** 문(Castle 아치)·랜드마크가 숲 환경과 어울리지 않아 다듬기 기간에 맵 미술 방향을 정하며 바꾼다. 맵 3 표지판은 그레이박스다. [기획서 다듬기 항목](../../GameDesign/Game_Design_Document.md#다듬기-기간으로-넘기는-항목)
 
 ## 관련 문서와 갱신
 
