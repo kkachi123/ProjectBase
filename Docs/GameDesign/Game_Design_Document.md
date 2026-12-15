@@ -102,7 +102,17 @@ ProjectBase로 만드는 2D 횡스크롤 탐험 액션 게임의 기획 기준�
 
 ### 다듬기 기간으로 넘기는 항목
 
-2단 점프, 스토리·퀘스트 아이템과 확인 화면, 데이터 테이블, 지도 UI, Addressables, 게임패드·모바일 입력, 확장 후보(보스 처치 후 지역 변화, 환경 스토리텔링).
+1개월 빌드 뒤 다듬기 기간에 할 항목을 여기에 모은다. 세부 단계와 진행 상태는 연결한 문서에서 관리한다.
+
+| 분야 | 항목 | 세부 문서 |
+| --- | --- | --- |
+| 기능 | 2단 점프, 스토리·퀘스트 아이템과 확인 화면, 데이터 테이블, 지도 UI, Addressables, 게임패드·모바일 입력 | — |
+| 캐릭터 | Goblin·Skeleton·보스·NPC의 SPUM 교체, 장비 외형, 무기 종류별 공격, 정예 몬스터 변종 | [SPUM 캐릭터 교체 계획](../Character/Work/SPUM_Character_Replacement_Plan.md) 3~8단계 |
+| 캐릭터 | FlyingEye의 역할 교체 또는 삭제 | [캐릭터 진행 현황](../Character/Character_Progress.md) |
+| 맵 | 맵 미술 방향 결정과 문(Castle 아치)·랜드마크 교체. 숲 환경과 어울리지 않는다는 의견이 있다. | — |
+| 사운드·UI | 음량 조절 화면과 음량 저장, 톱날 회전음, 지름길 문 열림음(문 그래픽과 함께) | [사운드 진행 현황](../Sound/Sound_Progress.md) · [UI 진행 현황](../UI/UI_Progress.md) |
+| 빌드 | 빌드 크기 줄이기(816MB 중 약 580MB가 `@tempAssets` 안 `Resources` 폴더의 미사용 에셋) | [4주 차 계획](Work/Replacement_Polish_Week4_Plan.md) 8단계 |
+| 확장 후보 | 보스 처치 후 지역 변화, 환경 스토리텔링 | — |
 
 ## 5. 시스템
 
