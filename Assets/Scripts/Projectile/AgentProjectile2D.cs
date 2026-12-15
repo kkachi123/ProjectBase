@@ -26,8 +26,9 @@ namespace ProjectRE
             _animator = GetComponent<Animator>();
         }
 
-        // 발사 설정과 소유자 없는 독립 수명 초기화.
-        public void Initialize(ProjectileDataSO data, Vector2 direction, float damage, LayerMask targetMask, Vector2 origin)
+        // 독립 수명을 초기화하고 동시 발사 시 첫 투사체만 발사음을 재생할 수 있게 한다.
+        public void Initialize(ProjectileDataSO data, Vector2 direction, float damage, LayerMask targetMask,
+            Vector2 origin, bool playLaunchSound = true)
         {
             _data = data;
             _direction = direction;
@@ -37,7 +38,8 @@ namespace ProjectRE
             _remaining = data.Lifetime;
             _body.simulated = true;
             _active = true;
-            PlaySound(data.LaunchSound);
+            if (playLaunchSound)
+                PlaySound(data.LaunchSound);
         }
 
         private void FixedUpdate()

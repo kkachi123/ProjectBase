@@ -140,7 +140,9 @@ flowchart LR
 
 - **지상 전략 공유:** Cleave·JumpAttack은 방향 정렬·정지·타격 표시를 공유한다. JumpAttack은 보스가 준 콜백으로 공중 모션을 바꾸고, 바닥 접촉과 벽 감지는 `BodyTerrainProbe2D`에 맡긴다. Flying Eye 돌진·후퇴의 벽 거리 검사도 같은 Probe를 쓴다.
 - **Animation Event:** 네 공격은 `OnFrame`으로 타격·검기 발사·도약을 실행하고 `End`에서 현재 전략을 완료한다. Jump의 완료 이벤트는 착지 클립에 있다.
-- **단발 타격:** Cleave·Howling·SwordWave는 `GroundedBossBoxAttackSO.TryApplyHitOnce`로 실행당 한 번만 타격한다. Howling은 넉백 배율과 수평 밀기를 넘기고, 전조는 Attack State 종료 때 정리한다. 타격을 적용할 때 SO의 `_impactSound`를 재생한다(JumpAttack의 착지 타격 포함).
+- **단발 타격** Cleave·Howling·SwordWave는 `GroundedBossBoxAttackSO.TryApplyHitOnce`로 실행당 한 번만 타격한다. Howling은 넉백 배율과 수평 밀기를 넘긴다. 직접 타격은 경고 없이 타격 프레임에 처리하며 착지 타격을 포함해 SO의 `_impactSound`를 재생한다.
+- **검기 경고** `BossAttackSO`는 경로를 준비하는 후속 전략을 개체별로 복제하고 주 공격과 함께 해제한다. `BossSwordWaveFollowUpSO`는 하단·중단·상단 중 한 곳을 비우고 두 발사 위치를 저장한다. `BoxCast`로 장애물까지 계산한 두 경로를 `AttackRangeIndicator2D` 한 개로 표시한다. 발사와 취소 때 두 경고를 함께 지운다.
+- **검기 발사** 데몬 슬라임의 검기 중심 높이는 보스 기준 0.65·2.5·4.6이며 판정 높이는 0.8이다. 발사음은 한 쌍당 한 번 재생한다. 각 검기는 속도 10으로 최대 2.4초간 이동하며 보스의 공격 종료와 독립적으로 충돌을 처리한다.
 - **후속 공격:** 주 전략이 타격 판정 직후 `ExecuteFollowUp()`으로 `BossFollowUpAttackSO`를 실행한다. 데몬 슬라임은 내려찍기 직후 검기를, 실제 착지 타격 직후 어깨 탄환을 시작한다. 탄환 전략은 체력 구간을 고르고 `PooledBulletEmitter2D`에 발사를 요청한다. [투사체 ObjectPool](Projectile_Pooling_Architecture.md)
 
 [BossAttackHandler](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackHandler.cs) · [BossAttackSequenceSO](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackSequenceSO.cs) · [BossAttackSequenceRunner](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackSequenceRunner.cs)

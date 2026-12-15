@@ -17,7 +17,8 @@ namespace ProjectRE
 
         private BossAttackContext _attackContext;
 
-        protected BossFollowUpAttackSO FollowUpAttack => _followUpAttack;
+        private BossFollowUpAttackSO _runtimeFollowUp;
+        protected BossFollowUpAttackSO FollowUpAttack => _runtimeFollowUp ?? _followUpAttack;
         protected float AttackDirection { get; private set; }
         internal BossAttackResult Result { get; private set; }
         internal float FinishedAt { get; private set; }
@@ -26,11 +27,20 @@ namespace ProjectRE
         /// <summary>복제 전에 보스의 실행 구성과 호환되는지 확인한다.</summary>
         internal virtual bool CanEquip(BossAttackContext context) => true;
 
-        /// <summary>장착 원본에서 만든 개체별 실행 SO에 참조를 연결한다.</summary>
+        /// <summary>공격 참조를 연결하고 발사 경로를 기억하는 후속 전략만 개체별로 복제한다.</summary>
         internal void Initialize(BossAttackContext context)
         {
             _attackContext = context;
+            if (_followUpAttack is IBossFollowUpPathPreview)
+                _runtimeFollowUp = Instantiate(_followUpAttack);
             OnInitialize(context);
+        }
+
+        // 주 공격 실행본과 함께 개체 전용 후속 전략을 해제한다.
+        private void OnDestroy()
+        {
+            if (_runtimeFollowUp != null)
+                Destroy(_runtimeFollowUp);
         }
 
         private protected virtual void OnInitialize(BossAttackContext context) { }
@@ -49,7 +59,7 @@ namespace ProjectRE
         protected void ExecuteFollowUp()
         {
             if (!_attackContext.Health.IsDead.Value)
-                _followUpAttack?.Execute(_attackContext, AttackDirection);
+                FollowUpAttack?.Execute(_attackContext, AttackDirection);
         }
 
         /// <summary>실행당 한 번만 완료로 표시한다.</summary>

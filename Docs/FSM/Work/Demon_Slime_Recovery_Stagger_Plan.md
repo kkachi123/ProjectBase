@@ -40,7 +40,7 @@
 ### 직접 타격 경고 제거와 검기 3분할
 
 1. `GroundedBossSwordWaveSO.cs`의 내려찍기 경고와 `GroundedBossHowlingSO.cs`의 포효 경고를 제거한다. 두 SO의 `_warningDuration`과 전용 호출을 삭제한다. 실제 타격 범위·피해·넉백·애니메이션·타격 프레임은 유지한다.
-2. `GroundedBossBoxAttackSO.cs`의 `ShowHitWarning`·`HideHitWarning`, `BossAttackContext.cs`의 `RangeIndicator`, `DemonSlimeCombatSetup.cs`의 `_attackRangeIndicator`와 전달 경로를 제거한다. Prefab의 전용 표시 오브젝트와 SO 설정을 정리한다. `AttackRangeIndicator2D.cs`에서 `ShowProgressBox`와 전용 갱신 코드를 삭제하고 검기 경로의 `ShowFilledBox`와 해제 기능을 유지한다.
+2. `GroundedBossBoxAttackSO.cs`의 `ShowHitWarning`·`HideHitWarning`, `BossAttackContext.cs`의 `RangeIndicator`, `DemonSlimeCombatSetup.cs`의 `_attackRangeIndicator`와 전달 경로를 제거한다. Prefab의 전용 표시 오브젝트와 SO 설정을 정리한다. `AttackRangeIndicator2D.ShowPaths`에서 기존 `Visual/SwordWavePath`와 자식 `Fill`의 LineRenderer를 한 줄씩 사용한다.
 3. BigAttack 준비 시 전방의 세로 높이를 상·중·하로 나눈다. 매 타격마다 한 구간을 무작위로 비우고 나머지 두 구간에 검기 경로만 동시에 표시한다. 선택 결과는 보스별 실행 복제본에 보관한다.
 4. `BossSwordWaveFollowUpSO.cs`와 `IBossFollowUpPathPreview`의 단일 경로 처리를 두 경로로 확장한다. 경고와 발사에 동일한 방향·높이·판정 크기를 적용하고 장애물까지의 경로를 반영한다. 타격 프레임에 검기 두 개를 발사하며 발사·취소 시 표시를 모두 지운다.
 5. 검기 Sprite와 Collider를 구간에 맞게 함께 줄인다. Player 몸통 크기와 점프 높이로 세 안전 구간의 회피 가능성을 확인해 높이를 정한다.
@@ -87,8 +87,10 @@
 - [x] 2단계. 완전 진입 판정과 준비 시간, 보스방 장벽과 교전 해제를 연결했다. 구역 이탈에 따른 연계 중단을 제거했다.
 - [x] 2-1단계 구현. 전투 구역을 Scene의 `BossArena`로 옮기고 보스방을 기둥 사이로 확장한다. 장벽과 카메라 제한 추적을 연결하고 테스트용 `InGame` Scene을 삭제한다.
 - [x] 2-1단계 검증. 완전 진입 후 장벽 충돌·카메라 제한과 복구, 준비 시간과 원거리 접근을 확인한다.
-- [ ] 3단계. 직접 타격 경고와 전용 코드를 제거하고 BigAttack 검기를 3분할한다. 거리 분류를 적용해 양 끝에서도 검기가 닿고 패턴 선택이 이어지는지 확인한다.
-- [ ] 3단계 마무리. 원거리 대응을 확인한 뒤 `Approach`, `CanApproach`와 걷기 의존성을 제거한다. `Idle`에서 준비·회복을 기다리고 공격을 예약한다.
+- [x] 3-A 구현. 직접 타격 경고와 전용 코드를 제거하고 BigAttack 검기를 3분할한다.
+- [ ] 3-A 검증. 연속 발사와 취소를 확인했다. 세 구간 연속 무피격과 직접 타격·화면·사운드 검증이 남았다. [검증 기록](../Refactoring_Log/FSM_Refactoring_Source_Log.md#468-데몬-슬라임-검기-경고와-두-구간-발사)
+- [ ] 3-B 거리 선택. 거리 분류를 적용해 양 끝에서도 검기가 닿고 패턴 선택이 이어지는지 확인한다.
+- [ ] 3-B 마무리. 원거리 대응을 확인한 뒤 `Approach`, `CanApproach`와 걷기 의존성을 제거한다. `Idle`에서 준비·회복을 기다리고 공격을 예약한다.
 - [ ] 4단계. 신규 도약의 궤적과 연계를 확정하고 공격 SO·Prefab·Sequence에 연결한다.
 - [ ] 5단계. 그로기 전이와 남은 연계 종료, Hit 모션과 회복을 연결한다.
 - [ ] 6단계. 통합 검증 후 구조 문서·진행 현황·로그·결과 문서에 반영한다.
