@@ -8,9 +8,8 @@ namespace ProjectRE
         private static readonly int AttackType = Animator.StringToHash("AttackType");
         private static readonly int JumpAirborne = Animator.StringToHash("IsJumpAirborne");
 
-        /// <summary>현재 상태와 전이 목적지가 공격 그룹 밖인지 확인한다.</summary>
-        internal bool IsOutsideAttackGroup => !_anim.GetCurrentAnimatorStateInfo(0).IsTag("BossAttack") &&
-            (!_anim.IsInTransition(0) || !_anim.GetNextAnimatorStateInfo(0).IsTag("BossAttack"));
+        /// <summary>공격과 그로기 모션에서 대기로 완전히 복귀했는지 확인한다.</summary>
+        internal bool CanStartAttack => !_anim.IsInTransition(0) && _anim.GetCurrentAnimatorStateInfo(0).IsName("Idle");
 
         public void SetAttack(bool value) => _anim.SetBool(Attacking, value);
         public void SetAttackType(int type) => _anim.SetInteger(AttackType, type);
