@@ -125,6 +125,9 @@ namespace ProjectRE
                 CancelSequence();
         }
 
+        /// <summary>다른 행동이 끝난 시점부터 공통 회복을 적용한다.</summary>
+        internal void StartRecovery(float now) => _sequenceRunner.StartRecovery(now);
+
         /// <summary>현재 패턴과 아직 실행하지 않은 공격 예약을 취소한다.</summary>
         internal void CancelSequence()
         {

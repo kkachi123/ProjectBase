@@ -12,7 +12,12 @@ namespace ProjectRE
         [SerializeField, Tooltip("검기 발사 전 실제 투사체가 지나갈 구간을 표시합니다.")]
         private AttackRangeIndicator2D _projectilePathIndicator;
 
-        /// <summary>지상 모터를 공격과 이동 정지에 연결하고 교전 상태를 조립한다.</summary>
+        [Header("그로기")]
+        [SerializeField, Range(0f, 100f), InspectorName("Health Threshold Percent")]
+        private float _staggerHealthPercent = 50f;
+        [SerializeField, Min(0.1f)] private float _staggerDuration = 1f;
+
+        /// <summary>전투 부품과 그로기 발동 비율·지속 시간을 상태 구성에 전달한다.</summary>
         internal override BossCombatRuntime Build(Health health, IAnimationEventSource animationEvents)
         {
             var animator = GetComponent<DemonSlimeAnimator>();
@@ -34,6 +39,8 @@ namespace ProjectRE
                 Ground = ground,
                 Encounter = encounter,
                 Engagement = engagement,
+                StaggerHealthPercent = _staggerHealthPercent,
+                StaggerDuration = _staggerDuration,
                 Attack = attack,
                 Health = health,
                 AnimationEventSource = animationEvents

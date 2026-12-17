@@ -83,7 +83,10 @@ namespace ProjectRE
 
             _stepIndex++;
             if (result == BossAttackResult.LandingTimedOut || _stepIndex == _current.Steps.Length)
-                Finish(finishedAt);
+            {
+                Cancel();
+                StartRecovery(finishedAt);
+            }
         }
 
         /// <summary>직전 첫 공격과 공통 회복 시각을 유지하고 진행 정보만 비운다.</summary>
@@ -93,11 +96,7 @@ namespace ProjectRE
             _stepIndex = 0;
         }
 
-        /// <summary>공통 회복 종료 시각을 기록하고 패턴을 마친다.</summary>
-        private void Finish(float now)
-        {
-            _readyAt = now + _attackInterval;
-            Cancel();
-        }
+        /// <summary>패턴 또는 그로기 종료 시각을 기준으로 다음 공격 가능 시각을 정한다.</summary>
+        public void StartRecovery(float now) => _readyAt = now + _attackInterval;
     }
 }

@@ -100,7 +100,7 @@ Player: 입력 → AttackTransition → PlayerAttackHandler.TryStartAttack
 | 공격 유효 타격 | `OnAnimationOnFrame(intParameter)` | 현재 AttackState 계열에서 전략 타격. Monster 준비 중은 무시 |
 | Attack·Hit 종료 | `OnAnimationEnd()` | Monster 공격은 전략 완료·간격 기록, Hit·Player 공격은 기존 종료 Event/Rule |
 | Death 종료 | `OnAnimationEnd()` | `OnDeathFinished()` |
-| 데몬 슬라임 경직·사망 종료 | `OnAnimationOnFrame(3)` / `OnAnimationOnFrame(4)` | 현재 State와 일치할 때 공용 종료 경로로 전달 |
+| 데몬 슬라임 그로기·사망 종료 | `OnAnimationEnd()` | Hit 클립 종료 신호는 그로기를 끝내지 않는다. 그로기는 게임 시간으로 종료하며 사망은 `DeathState`에서 `OnDeathFinished()`로 전달한다. |
 
 ## 6. 완료 확인과 보고
 

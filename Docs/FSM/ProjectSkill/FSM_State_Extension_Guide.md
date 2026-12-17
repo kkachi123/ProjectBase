@@ -92,7 +92,7 @@ chase.AddTransition(new ConditionTransition(typeof(AttackState), data.Attack.Try
 | Player Attack·Hit 등 Event로 종료하는 행동 | `OnAnimationEnd()` → OnAnimationEnded → 해당 End Rule |
 | Monster Attack | `OnAnimationEnd()` → 현재 공격 State → 전략 완료·간격 기록 → 전용 종료 Rule |
 | Death 종료 | `OnAnimationEnd()` → OnDeathFinished |
-| 데몬 슬라임 경직·사망 종료 | `OnAnimationOnFrame(3)` / `OnAnimationOnFrame(4)` → 현재 State 검증 → 공용 종료 경로 |
+| 데몬 슬라임 그로기·사망 종료 | `OnAnimationEnd()` → Hit 클립 종료 신호는 그로기를 끝내지 않는다. 그로기는 게임 시간으로 종료하며 사망은 `DeathState`에서 `OnDeathFinished()`로 전달한다. |
 
 Override Clip의 Event는 자동 승계를 가정하지 말고 직접 확인한다. Has Exit Time·Duration·Interruption 때문에 End 전에 빠져나가거나, 중단된 Clip의 늦은 Event가 현재 행동에 영향을 주는지 검증한다. Handler 완료로 종료하는 행동에는 종료용 Event를 강제하지 않는다.
 

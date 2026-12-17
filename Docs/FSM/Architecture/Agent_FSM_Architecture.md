@@ -161,6 +161,7 @@ classDiagram
     DemonSlimeCombatSetup --> BossEncounter : 몸통 Collider 연결
     DemonSlimeCombatSetup --> GroundedBossAttackContext : 지상 공격 부품 주입
     DemonSlimeStateFactory --> BossAttackState : 공격 실행 상태
+    DemonSlimeStateFactory --> DemonSlimeStaggerState : 체력 기반 그로기
     BossAttackState --> BossAttackHandler : 물리 실행과 Cue 전달
     BossAttackHandler --> BossAttackSO : 공격 장착과 실행
 ```
@@ -169,7 +170,7 @@ classDiagram
 | --- | --- |
 | `BossController` · `BossCombatRuntime` | 교전 갱신 → 패턴 취소 판단 → FSM 전이 순서로 실행한다. 대상 교체·비활성화 때 교전과 예약을 정리한다. |
 | `BossEngagement` | `IsEngaged`로 장벽과 카메라에 교전 상태를 알린다. 최초 진입에만 `Engaged`를 발행한다. `IsReady`는 게임 시간 기준 준비 완료 여부다. |
-| `DemonSlimeCombatSetup` · `GroundedBossAttackContext` | 지상 Motor·접지·Collider·Animator·공격을 연결하고 Cue `3`·`4`를 경직·사망 종료로 해석한다. 공격 Context는 재사용 지상 전략에 이동·타격 부품과 공중 모션 콜백을 준다. |
+| `DemonSlimeCombatSetup` · `GroundedBossAttackContext` | 지상 Motor·접지·Collider·Animator·공격을 연결하고 그로기 설정을 Factory에 전달한다. 공격 Context는 재사용 지상 전략에 이동·타격 부품과 공중 모션 콜백을 준다. |
 | `BossEncounter` · `AgentDamageFlash` | Scene의 `BossArena.Bounds`가 전투 구역을 제공한다. `BossEncounter`가 Player의 생존·구역 진입과 도약 목표의 가로 경계를 판정한다. `AgentDamageFlash`는 비치명 피해의 색상 연출을 맡는다. |
 | `BossAttackHandler` | 패턴 단계의 예약·실행과 전이 전 취소 판단을 맡는다. [보스 공격](Attack_Strategy_Architecture.md#보스-공격) |
 
@@ -177,21 +178,25 @@ classDiagram
 
 살아 있는 Player의 위치가 전투 구역 안에 있고 몸통의 좌우 끝이 모두 경계 안에 들어오면 교전을 시작한다. [장벽과 카메라](../../Map/Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md)가 전환되는 동안 보스는 `Idle`에서 `Preparation Time`만큼 대기한다. Player의 조작은 유지한다.
 
-각 공격 단계가 끝나면 `Idle`에서 접지와 Animator 재진입을 기다린다. 남은 연계는 기존 순서대로 실행한다. 패턴을 마치면 0.8초 회복 후 수평 거리로 다시 선택한다. JumpAttack으로 직접 접근하고 원거리에서는 검기를 발사하거나 BounceAttack으로 횡단한다. 준비 도약과 반복 착지는 한 공격 단계다. 사망·비활성화 시 `GroundedMotor2D`가 수평 이동을 멈춘다.
+그로기 조건을 충족하지 않고 공격 단계가 끝나면 `Idle`에서 접지와 Animator 재진입을 기다린다. 남은 연계는 기존 순서대로 실행한다. 패턴을 마치면 0.8초 회복 후 수평 거리로 다시 선택한다. JumpAttack으로 직접 접근하고 원거리에서는 검기를 발사하거나 BounceAttack으로 횡단한다. 준비 도약과 반복 착지는 한 공격 단계다. 사망·비활성화 시 `GroundedMotor2D`가 수평 이동을 멈춘다.
 
 ```mermaid
 stateDiagram-v2
     [*] --> Idle
     Idle --> Attack : 교전 준비 완료 및 단계 예약
     Attack --> Idle : 단계 종료 또는 패턴 취소
-    Hit --> Idle : 경직 모션 종료
+    Idle --> Stagger : 교전 준비 완료 및 접지와 체력 조건 충족
+    Attack --> Stagger : 단계 완료 및 접지와 체력 조건 충족
+    Stagger --> Idle : 지정 시간 경과 또는 교전 종료
+    Stagger --> Death : 사망
 ```
 
-- 모든 생존 State에서 사망 전이를 먼저 평가한다. Hit 진입은 별도 경직 조건이 정의될 때 연결한다.
-- Animator의 `BossAttack` 태그를 현재 상태와 전이 목적지에서 확인한다. 공격 그룹을 빠져나온 뒤 `AttackType`으로 다음 모션에 진입한다.
+- 모든 생존 State에서 사망 전이를 먼저 평가한다. `DemonSlimeStaggerState`는 `HitState` 키로 등록한다. 준비가 끝난 교전에서 현재 체력이 설정 비율 이하이면 새 공격보다 그로기를 우선한다. 진입 시 남은 연계를 끊고 이동을 멈춘다. 같은 개체는 재활성화해도 두 번 발동하지 않는다.
+- `DemonSlimeCombatSetup`에서 Health Threshold Percent(0~100, 기본 50)와 Stagger Duration(초, 기본 1)을 설정한다. Hit 클립 종료 후에도 설정 시간이 남으면 마지막 자세를 유지한다. 추가 피해는 종료 시각을 바꾸지 않는다.
+- 정상 종료 시 공통 회복을 다시 시작한다. Animator가 `Idle`에 복귀하고 전이가 끝나야 다음 공격을 예약한다.
 - 패턴 선택·단계 결과·Animation Event 처리는 [보스 공격](Attack_Strategy_Architecture.md#보스-공격)에 있다.
 
-[BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [BossEncounter](../../../Assets/Scripts/FSM/Boss/Controller/BossEncounter.cs) · [BossEngagement](../../../Assets/Scripts/FSM/Boss/Controller/BossEngagement.cs) · [DemonSlimeCombatSetup](../../../Assets/Scripts/FSM/Boss/DemonSlime/Controller/DemonSlimeCombatSetup.cs) · [데몬 슬라임 Factory](../../../Assets/Scripts/FSM/Boss/DemonSlime/StateControl/DemonSlimeStateFactory.cs)
+[BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [BossEncounter](../../../Assets/Scripts/FSM/Boss/Controller/BossEncounter.cs) · [BossEngagement](../../../Assets/Scripts/FSM/Boss/Controller/BossEngagement.cs) · [DemonSlimeCombatSetup](../../../Assets/Scripts/FSM/Boss/DemonSlime/Controller/DemonSlimeCombatSetup.cs) · [그로기](../../../Assets/Scripts/FSM/Boss/DemonSlime/StateControl/States/DemonSlimeStaggerState.cs) · [데몬 슬라임 Factory](../../../Assets/Scripts/FSM/Boss/DemonSlime/StateControl/DemonSlimeStateFactory.cs)
 
 ## 실행 기준 비교
 
