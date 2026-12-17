@@ -106,7 +106,7 @@ ProjectBase로 만드는 2D 횡스크롤 탐험 액션 게임의 기획 기준�
 
 | 분야 | 항목 | 세부 문서 |
 | --- | --- | --- |
-| 기능 | 2단 점프, 스토리·퀘스트 아이템과 확인 화면, 데이터 테이블, 지도 UI, Addressables, 게임패드·모바일 입력 | — |
+| 기능 | 2단 점프, 내려찍기 능력(깨지는 바닥·범위 공격), 스토리·퀘스트 아이템과 확인 화면, 데이터 테이블, 지도 UI, Addressables, 게임패드·모바일 입력 | — |
 | 캐릭터 | Goblin·Skeleton·보스·NPC의 SPUM 교체, 장비 외형, 무기 종류별 공격, 정예 몬스터 변종 | [SPUM 캐릭터 교체 계획](../Character/Work/SPUM_Character_Replacement_Plan.md) 3~8단계 |
 | 캐릭터 | FlyingEye의 역할 교체 또는 삭제 | [캐릭터 진행 현황](../Character/Character_Progress.md) |
 | 맵 | 맵 미술 방향 결정과 문(Castle 아치)·랜드마크 교체. 숲 환경과 어울리지 않는다는 의견이 있다. 맵 3 표지판은 그레이박스다. | [4단계 결과](Work/Result/Replacement_Polish_Week4_Result.md) |
