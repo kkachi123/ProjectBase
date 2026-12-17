@@ -35,12 +35,10 @@ namespace ProjectRE
             _playerBody = player != null ? player.GetComponent<Collider2D>() : null;
         }
 
-        /// <summary>보스 몸통이 전투 구역 안에 남도록 접근·도약의 X 목표를 제한한다.</summary>
-        internal float ClampX(float x)
-        {
-            Rect arena = _arena.Bounds;
-            float halfWidth = _body.bounds.extents.x;
-            return Mathf.Clamp(x, arena.xMin + halfWidth, arena.xMax - halfWidth);
-        }
+        internal float MinX => _arena.Bounds.xMin + _body.bounds.extents.x;
+        internal float MaxX => _arena.Bounds.xMax - _body.bounds.extents.x;
+
+        // 몸통이 양쪽 장벽 안에 남도록 도약 목표를 제한한다.
+        internal float ClampX(float x) => Mathf.Clamp(x, MinX, MaxX);
     }
 }
