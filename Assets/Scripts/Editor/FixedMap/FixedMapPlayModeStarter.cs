@@ -14,7 +14,7 @@ public static class FixedMapPlayModeStarter
     private const string MenuPath = "Tools/Fixed Map/Play From Open Map";
     private const string EnabledKey = "ProjectRE.FixedMap.PlayFromOpenMap";
     private const string TitleScenePath = "Assets/Scenes/Build/Title.unity";
-    private const string PendingSceneKey = "ProjectRE.FixedMap.PendingScene";
+    private const string PendingScenePathKey = "ProjectRE.FixedMap.PendingScenePath";
     private const string PendingEntryKey = "ProjectRE.FixedMap.PendingEntry";
 
     static FixedMapPlayModeStarter()
@@ -46,12 +46,13 @@ public static class FixedMapPlayModeStarter
                 PrepareStart();
                 break;
             case PlayModeStateChange.EnteredPlayMode:
-                if (!string.IsNullOrEmpty(SessionState.GetString(PendingSceneKey, string.Empty)))
+                if (!string.IsNullOrEmpty(SessionState.GetString(PendingScenePathKey, string.Empty)))
                     EditorApplication.update += StartPendingRun;
                 break;
             case PlayModeStateChange.EnteredEditMode:
                 // 일반 Scene의 Play에 영향이 없도록 실행이 끝나면 시작 Scene 지정을 해제한다.
                 EditorSceneManager.playModeStartScene = null;
+                UnlistedMapSceneLoader.Disable();
                 ClearPending();
                 break;
         }
@@ -66,12 +67,6 @@ public static class FixedMapPlayModeStarter
         Scene scene = SceneManager.GetActiveScene();
         MapRoot mapRoot = FindMapRoot(scene);
         if (mapRoot == null) return;
-
-        if (SceneUtility.GetBuildIndexByScenePath(scene.path) < 0)
-        {
-            Debug.LogWarning($"[FixedMapPlayModeStarter] '{scene.name}' is not in Build Settings. Playing the open scene as is.");
-            return;
-        }
 
         string entryId = ResolveEntryId(mapRoot);
         if (string.IsNullOrEmpty(entryId))
@@ -95,7 +90,7 @@ public static class FixedMapPlayModeStarter
         }
 
         EditorSceneManager.playModeStartScene = titleScene;
-        SessionState.SetString(PendingSceneKey, scene.name);
+        SessionState.SetString(PendingScenePathKey, scene.path);
         SessionState.SetString(PendingEntryKey, entryId);
     }
 
@@ -113,9 +108,14 @@ public static class FixedMapPlayModeStarter
         if (managers.SceneFlow.State != SceneFlowManager.SceneFlowState.Title) return;
 
         EditorApplication.update -= StartPendingRun;
-        string sceneName = SessionState.GetString(PendingSceneKey, string.Empty);
+        string scenePath = SessionState.GetString(PendingScenePathKey, string.Empty);
+        string sceneName = System.IO.Path.GetFileNameWithoutExtension(scenePath);
         string entryId = SessionState.GetString(PendingEntryKey, string.Empty);
         ClearPending();
+
+        // 디자인 확인용 맵처럼 빌드 목록에 없는 Scene도 에디터에서는 실행할 수 있게 한다.
+        if (SceneUtility.GetBuildIndexByScenePath(scenePath) < 0)
+            UnlistedMapSceneLoader.Enable(scenePath);
 
         managers.Save.Disable();
         managers.AdventureRun.SetStartMap(sceneName, entryId);
@@ -155,7 +155,7 @@ public static class FixedMapPlayModeStarter
 
     private static void ClearPending()
     {
-        SessionState.EraseString(PendingSceneKey);
+        SessionState.EraseString(PendingScenePathKey);
         SessionState.EraseString(PendingEntryKey);
     }
 }

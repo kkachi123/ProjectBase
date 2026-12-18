@@ -70,6 +70,7 @@
 
 - [x] `FixedMapPlayModeStarter`(Editor)가 Active Scene에 `MapRoot`가 있으면 Play 시작 Scene을 Title로 지정하고, Managers 초기화 후 `AdventureRunManager.SetStartMap`과 `StartGame`으로 열린 맵에서 Run을 시작한다.
 - [x] 입장 위치는 Hierarchy에서 선택한 `MapEntryPoint`, 없으면 `MapRoot._entryPoints`의 첫 항목이다. `Tools > Fixed Map > Play From Open Map`으로 끌 수 있다.
+- [x] Build Settings에 없는 확인용 맵도 `UnlistedMapSceneLoader`(Editor)로 바로 Play한다.
 - [x] 선택 체크포인트·첫 입장 위치 진입, 진입 후 문 이동, 기능 끄기, Play 종료 후 시작 Scene 해제, Title 직접 Play를 확인했다.
 
 완료 기준: 열린 맵 Scene에서 Play해도 Managers·Player·UI가 정상 초기화된다.
