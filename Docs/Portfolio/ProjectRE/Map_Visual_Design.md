@@ -58,6 +58,8 @@ flowchart LR
 | 맵 | 의도 | 배치도 | 디자인 | 게임 화면 |
 | --- | --- | --- | --- | --- |
 | V1 마을 광장 | 보스를 이긴 뒤 만나는 따뜻하고 안전한 곳 | [보기](Images/Map_Design/V1_01_Layout.png) | [보기](Images/Map_Design/V1_06_Design.png) | [보기](Images/Map_Design/V1_08_InGame.png) |
+| V2 예배당 | 마을에 남은 마지막 따뜻한 실내. 처음에 본 어두운 제단과 잠긴 문이, 마을을 구한 뒤 밝아지고 열린다 | [보기](Images/Map_Design/V2_01_Layout.png) | [보기](Images/Map_Design/V2_02_Design.png) | [보기](Images/Map_Design/V2_03_InGame.png) |
 | V3 빈집 거리 | 광장 바로 옆인데 사람이 사라진 차가운 거리 | [보기](Images/Map_Design/V3_01_Layout.png) | [보기](Images/Map_Design/V3_02_Design.png) | [보기](Images/Map_Design/V3_03_InGame.png) |
+| V4 빈집 실내 | 사람이 떠난 차가운 집들 사이에, 누군가 숨어 지낸 따뜻한 방 하나. 새어 나온 빛이 그 방을 찾게 한다 | [보기](Images/Map_Design/V4_01_Layout.png) | [보기](Images/Map_Design/V4_02_Design.png) | [보기](Images/Map_Design/V4_03_InGame.png) |
 | V5 종탑 | 어두운 방에서 하늘이 열린 종루까지, 무너진 계단을 오르는 탑 | [보기](Images/Map_Design/V5_01_Layout.png) | [보기](Images/Map_Design/V5_02_Design.png) | [보기](Images/Map_Design/V5_03_InGame.png) |
 | V6 묘지 | 달빛만 남은 묘지 끝에서, 낯선 빛이 새는 납골당으로 이끌리는 길 | [보기](Images/Map_Design/V6_01_Layout.png) | [보기](Images/Map_Design/V6_02_Design.png) | [보기](Images/Map_Design/V6_03_InGame.png) |
