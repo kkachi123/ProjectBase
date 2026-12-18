@@ -106,10 +106,11 @@ flowchart LR
 
 `FixedMapPlayModeStarter`(Editor)는 맵 Scene을 연 상태의 Play를 "Title 시작 + 열린 맵 Run 시작"으로 바꾼다.
 
-1. Play 진입 때 Active Scene 루트에 `MapRoot`가 있고 Build Settings에 등록돼 있으면 `playModeStartScene`을 Title로 지정한다. 맵 Scene에 저장하지 않은 변경이 있으면 저장 여부를 묻고, 취소하면 Play를 취소한다.
-2. 입장 id는 선택한 `MapEntryPoint`, 없으면 `_entryPoints`의 첫 유효 항목이다. 맵 이름과 함께 `SessionState`에 둔다.
+1. Play 진입 때 Active Scene 루트에 `MapRoot`가 있으면 `playModeStartScene`을 Title로 지정한다. 맵 Scene에 저장하지 않은 변경이 있으면 저장 여부를 묻고, 취소하면 Play를 취소한다.
+2. 입장 id는 선택한 `MapEntryPoint`, 없으면 `_entryPoints`의 첫 유효 항목이다. 맵 Scene 경로와 함께 `SessionState`에 둔다.
 3. `Managers`가 준비되고 Title 상태가 되면 `Save.Disable()` → `SetStartMap(맵, 입장 id)` → `SceneFlow.StartGame()`. 이후는 Title에서 시작한 Run과 같다.
-4. Play가 끝나면 시작 Scene 지정과 대기 값을 지운다. Title의 `_startMapScene` 설정은 바뀌지 않는다.
+4. 열린 맵이 Build Settings에 없으면 시작 전에 `UnlistedMapSceneLoader`(Editor)를 켠다. `SceneManagerAPI`를 대신해 그 Scene 하나만 경로로 로드하고, 나머지 Scene은 원래 방식으로 로드한다. 런타임 코드는 바뀌지 않으며 빌드에는 포함되지 않는다.
+5. Play가 끝나면 시작 Scene 지정·대기 값·`UnlistedMapSceneLoader`를 해제한다. Title의 `_startMapScene` 설정은 바뀌지 않는다.
 
 ## 확장
 

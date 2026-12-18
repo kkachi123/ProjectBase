@@ -163,3 +163,23 @@
 - Play 종료 후 `playModeStartScene`이 해제되고 열린 Scene은 `Map_Second`로 유지됐다. 기능을 끄면 `Map_Second`만 로드되고 `Managers`가 없었다(기존 동작). Title을 열고 Play하면 자동 시작 없이 Title 상태였다.
 - 새 Console 오류는 없었다. 저장하지 않은 맵 Scene의 저장 확인 창은 대화 상자가 CLI 검증을 막으므로 확인하지 않았다.
 - 랜덤 맵은 프로젝트 범위 밖이므로 랜덤 맵 EditMode 테스트 98건(`Assets/Tests/EditMode/MapGeneration`)과 테스트에 내부 접근을 열던 `Assets/Scripts/Map/RoomTemplates/AssemblyInfo.cs`를 삭제했다. 삭제 후 컴파일 오류는 없었다.
+
+## 7. Build Settings에 없는 확인용 맵 Play
+
+기준 커밋 `d009d9455`. 2026-12-18.
+
+### 결정
+
+- 디자인 확인용 맵을 빌드에 넣지 않고 걸어 다녀 볼 수 있게, 에디터에서만 Scene 로드를 바꾼다. `MapSceneLoader`에는 에디터 분기를 넣지 않는다.
+- Build Settings에 없을 때 경고 후 열린 Scene을 그대로 Play하던 이전 결정을 대체한다.
+
+### 변경
+
+- 추가: `Assets/Scripts/Editor/FixedMap/UnlistedMapSceneLoader.cs`. 열린 맵 Scene 하나만 경로로 로드한다.
+- `FixedMapPlayModeStarter`: Build Settings 검사를 없애고, Scene 이름 대신 경로를 기억해 미등록 맵이면 위 로더를 켠다. Play가 끝나면 해제한다.
+
+### 검증
+
+- `Village_V1_DesignTest`(미등록)를 열고 Play → `FromCave`에서 시작, 방향키로 오른쪽 벽까지 갔다가 되돌아오는 이동과 카메라 범위, 패럴랙스 레이어 이동 확인.
+- `Map_01_Hub`(등록)를 열고 Play → 이전과 같이 `Start`에서 시작. 두 경우 모두 Console 오류 없음.
+- 미등록 맵에서 사망·체크포인트 부활과 문 이동은 확인하지 않았다.
