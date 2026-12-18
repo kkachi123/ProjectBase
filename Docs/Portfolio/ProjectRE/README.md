@@ -29,9 +29,11 @@ git 이력 기준이다. 포트폴리오에 쓸 구간은 정리할 때 고른�
 | 06 CombatEditor 제작과 현재 SO 구조 대응 | [Combat Editor 리팩토링](Combat_Editor_Refactoring.md) | 미지정 | [FSM 로그](../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md) 4.18·4.29절 |
 | (새 절 후보) | [보스 Controller 책임 분리·투사체 풀](Boss_Controller_Refactoring.md) | 미지정 | [데몬 슬라임 전투 확장 결과](../../FSM/Work/Result/Demon_Slime_Combat_Expansion_Result.md) · [FSM 로그](../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md) 4.21·4.32절 |
 | (새 절 후보) | 랜덤 맵에서 고정 맵 Additive로 전환 | 미지정 | [고정 맵 Additive 결과](../../Map/Fixed_Map/Work/Result/Fixed_Map_Additive_Result.md) · [그레이박스 지역 결과](../../Map/Fixed_Map/Work/Result/Greybox_Region_Week2_Result.md) |
+| (새 절 후보) | [맵 시각 디자인](Map_Visual_Design.md) | 방향·피드백은 직접, 그림·스크립트는 AI | [월드 설계서](../../GameDesign/World_Design.md) |
 
 - 주제 문서 형식: 요약 → 작업 구간·기준 커밋 → 작성 방식 → 이전 구조(그림·문제) → 개선 구조(그림·변경) → 효과 → 근거. 결과 문서 내용은 복사하지 않고 요약과 링크로 둔다.
 - 주제 문서가 없는 절은 필요할 때 같은 형식으로 추가한다.
+- 맵 시각 디자인은 제작 방식을 정한 과정과 맵 디자인 과정의 요약만 둔다. 맵을 승인하면 맵별 결과 표에 배치도와 디자인을 한 줄로 추가한다.
 
 ## 보관 자료
 
