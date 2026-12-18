@@ -10,7 +10,7 @@
 - 에셋 Import 설정: 채택한 팩만 아래 밀도 기준에 맞춘다.
 - `Assets/Art/Map/FixedMap/Backgrounds/`(신규): 확정한 원경 레이어. pixelcore로 만든 원경은 프로젝트 밖 작업 폴더(`E:\Unity\Project\PixelcoreWork`)에서 만들어 PNG만 복사한다.
 - `Assets/Art/Map/FixedMap/Village/`(신규): pixelcore로 만든 마을 집·소품 Sprite. 원본은 `PixelcoreWork`에서 만들고 PNG만 복사한다.
-- `Assets/Art/Map/FixedMap/Terrain/`: 지역 지형의 표시용 RuleTile(숲 Woods, 성 Pixel2DCastle, 마을은 pixelcore 타일 시험 결과에 따라 정한다).
+- `Assets/Art/Map/FixedMap/Terrain/`: 지역 지형의 표시용 RuleTile(숲 Woods, 성 Pixel2DCastle, 마을은 pixelcore 흙·잔디·포장 타일 `Village_Terrain`).
 - 예시 화면 렌더링 이미지는 작업 세션의 임시 폴더에 두고 사용자에게 전달한다. 프로젝트에는 추가하지 않는다.
 
 ## 매칭 기준
@@ -79,7 +79,8 @@
 - **성으로 가는 길:** V1 왼쪽 위 언덕길 대신 V2 예배당 뒷문에서 C1로 간다. 성문 조건을 마치면 사제가 뒷문을 열어 준다.
 - **먼 성:** 산 능선을 따라 성벽과 탑이 올라가고, 앞쪽 산비탈이 성벽 아래를 가리며, 예배당 뒤에서 시작한 굽은 길이 성문까지 이어진다. 마지막 목적지를 미리 보여 주는 배경이다.
 - **원경:** pixelcore 저녁 마을 원경(하늘·산과 먼 성·지붕선과 교회 첨탑·나무선)을 쓴다. 집은 원경에 굽지 않고 별도 Sprite로 둔다.
-- **지형:** 디자인 한 장은 pixelcore 지형으로 그린다. RuleTile용 타일 조각을 pixelcore로 이어지게 만들 수 있는지 부품 분해 단계에서 시험한다.
+- **원경 배치:** 원경은 패럴랙스 레이어로 나눈다. `MapParallaxLayer` `_factor`의 시작값(가로, 세로)은 하늘 (0.95, 0.4), 산맥 (0.85, 0.4), 먼 성 (0.6, 0.4), 언덕 (0.7, 0.32), 지붕선 (0.6, 0.25), 나무선 (0.4, 0.12)이다. 성은 동굴에서 나올 때 크게 보이도록 값을 낮췄다. 실제 움직임은 5단계 배치 때 Play Mode에서 확인하고 조정한다.
+- **지형:** 흙·잔디·광장 포장은 `Village_Terrain`의 32px 타일(밀도 32, Grid 셀 1)을 쓴다. 절벽 바위는 타일로 자르면 조각이 반복돼 어색하므로 큰 덩어리 Sprite로 둔다.
 
 ### 성
 
@@ -98,9 +99,11 @@
 - [x] Import 설정: Cave Platformer의 나머지 환경 시트 24장을 PPU 32로 바꿨다. 프로젝트 Scene·Prefab이 참조하지 않는 것을 확인했다. Medieval은 쓰지 않아 바꾸지 않는다.
 - [ ] 예시 화면 제작: 맵 하나씩 게임 카메라(Orthographic 5, 1920×1080)로 렌더링하고 사용자에게 보여 준다. 순서는 V1(원경 후보 비교) → 숲 → 성이다. 마을은 아래 마을 제작 단계에서 확인한다. 한 장씩 승인받은 뒤 다음 맵으로 넘어간다.
 - [x] 마을 방향 결정: V1 원경 후보 비교와 집·소품 시험 결과로 마을 전체를 pixelcore로 직접 만들기로 정했다.
-- [ ] 마을 제작: V1 디자인 한 장을 그려 승인받는다. 같은 장면 설정에서 원경 레이어와 집·소품 Sprite를 뽑고 지형 타일을 시험한다. 부품으로 V1을 미리보기 Scene에 재현해 디자인과 비교한 뒤, V3·V6·실내 맵으로 넓힌다. Sprite는 `Assets/Art/Map/FixedMap/Village/`에 넣는다.
-- [ ] 원경 제작: 확정한 pixelcore 원경(마을 원경, 숲의 먼 성 레이어, C1 내려다보는 원경)을 레이어별 가로 반복 PNG로 만들고 `Assets/Art/Map/FixedMap/Backgrounds/{지역}/`에 넣는다. 기존 팩에서 채택한 원경 레이어도 같은 폴더에 복사해 Import 설정을 맞춘다.
-- [ ] 지형 RuleTile: 지역별 표시용 RuleTile을 `Assets/Art/Map/FixedMap/Terrain/`에 만든다.
+- [x] 마을 V1 제작: 디자인 한 장을 승인받고 부품으로 나눠 미리보기 Scene에서 재현했다. 원경 5장과 먼 성은 `Backgrounds/Village/`, 집·소품·동굴 입구 20개는 `Village/`, 지형 타일은 `Terrain/Village_Terrain.png`, 숲 쪽 동굴 입구는 `Objects/Sprites/Forest_CaveEntrance.png`에 넣었다(모두 `Assets/Art/Map/FixedMap/` 아래).
+- [x] V1 디자인 확인용 Scene: `Assets/Scenes/Tests/Village_V1_DesignTest.unity`에 부품을 배치했다. 확인 전용이며 Build Settings에 넣지 않고, 실제 V1은 5단계에서 새로 배치한다.
+- [ ] 마을 나머지 맵 제작: V3·V6과 실내 맵(V2·V4·V5·V7)을 같은 방법으로 디자인하고, 새로 필요한 부품만 추가한다.
+- [ ] 원경 제작: 확정한 pixelcore 원경(마을 원경 완료, 숲의 먼 성 레이어, C1 내려다보는 원경)을 레이어별 가로 반복 PNG로 만들고 `Assets/Art/Map/FixedMap/Backgrounds/{지역}/`에 넣는다. 기존 팩에서 채택한 원경 레이어도 같은 폴더에 복사해 Import 설정을 맞춘다.
+- [ ] 지형 RuleTile: 지역별 표시용 RuleTile을 `Assets/Art/Map/FixedMap/Terrain/`에 만든다. 마을은 `Village_Ground`(흙·잔디)와 그 위에 겹쳐 칠하는 `Village_Plaza`(포장)를 만들었다.
 - [ ] 기록: 월드 설계서의 지역 시트 배경 에셋 행과 에셋 목록에 맵별 확정 에셋과 준비한 에셋 경로를 쓴다. 마일스톤 2단계 에셋 결정을 완료로 바꾸고 이 계획서는 삭제한다.
 
 **렌더링 방법:**
