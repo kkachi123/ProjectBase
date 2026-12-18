@@ -6,10 +6,11 @@
 
 ## 변경 범위
 
-- `Docs/GameDesign/World_Design.md`: 지역 시트의 배경 에셋 행, 에셋 목록에 맵별 확정 에셋을 기록한다. 마을 배경 에셋의 Skull Garden을 확정 에셋으로 바꾼다. 마을을 대체안으로 정하면 맵 목록의 해당 맵 역할·배치를 함께 고친다.
+- `Docs/GameDesign/World_Design.md`: 지역 시트의 배경 에셋 행, 에셋 목록에 맵별 확정 에셋을 기록한다. 마을 배경 에셋(Medieval 팩, Skull Garden)을 pixelcore 직접 제작으로 바꾼다.
 - 에셋 Import 설정: 채택한 팩만 아래 밀도 기준에 맞춘다.
 - `Assets/Art/Map/FixedMap/Backgrounds/`(신규): 확정한 원경 레이어. pixelcore로 만든 원경은 프로젝트 밖 작업 폴더(`E:\Unity\Project\PixelcoreWork`)에서 만들어 PNG만 복사한다.
-- `Assets/Art/Map/FixedMap/Terrain/`: 지역 지형의 표시용 RuleTile(Pixel2DCastle·Cainos, 원안이면 Medieval).
+- `Assets/Art/Map/FixedMap/Village/`(신규): pixelcore로 만든 마을 집·소품 Sprite. 원본은 `PixelcoreWork`에서 만들고 PNG만 복사한다.
+- `Assets/Art/Map/FixedMap/Terrain/`: 지역 지형의 표시용 RuleTile(숲 Woods, 성 Pixel2DCastle, 마을은 pixelcore 타일 시험 결과에 따라 정한다).
 - 예시 화면 렌더링 이미지는 작업 세션의 임시 폴더에 두고 사용자에게 전달한다. 프로젝트에는 추가하지 않는다.
 
 ## 매칭 기준
@@ -22,8 +23,9 @@
   - 소품은 구역(생활·거점·외곽·전투)을 먼저 정하고 묶어서 둔다. 화면 끝에 잘린 오브젝트는 맵 경계 바깥까지 이어지는 것만 허용한다.
 - **원경 규칙:** 원경은 지형·소품과 같은 팩이나 같은 화풍(채색 방식·명암 단계·채도)의 에셋을 쓴다. 다른 팩을 쓰면 색 보정만으로 맞추지 않고, 예시 화면에서 확인한다. 원경 레이어는 [맵 Scene 제작 Guide](../../Map/Fixed_Map/ProjectSkill/Fixed_Map_Scene_Creation_Guide.md#6-숲-배경) 6절처럼 배율 4/3으로 높이 12유닛을 덮고 가로로 이음매 없이 반복돼야 한다.
 - **pixelcore 원경:** 맞는 원경 에셋이 없을 때 pixelcore로 만든다. 원경 없이 렌더링한 해당 지역 예시 화면을 스타일 기준 이미지로 넣는다. 출력은 512×288(PPU 32, Point, 무압축, Mesh Type `Full Rect`)이고, 레이어별로 하늘을 투명하게 자르고 가로 반복 처리한다(`PixelcoreWork/tools/export-tiling-layers.sh`).
-- **Cainos 소품:** Sprite만 쓸지 Prefab을 그대로 쓸지 V1 예시 화면 전에 사용자가 정한다. Prefab에는 자체 스크립트(`BoundingPlatform`, `MovingPlatform`, `Elevator`, `Chest`)가 들어 있다.
-- **제외 에셋:** FeonY(애니메이션 배경), NovaDevs Skull Garden 타일, Mossy Cavern 타일, WeatherFXFree의 DemoArt. 모두 고해상도 채색이거나 연출용이라 지형과 화풍이 다르다. Mossy Cavern의 BlueWizard 몬스터는 캐릭터 에셋이라 제외하지 않는다.
+- **pixelcore 마을:** 마을은 에셋 팩을 쓰지 않고 pixelcore로 원경·지형·집·소품을 모두 직접 만든다. 맵 전체 디자인을 한 장으로 먼저 그려 확인하고, 같은 장면 설정(팔레트·조명)에서 원경 레이어와 집·소품 Sprite를 나눠 뽑는다. 집·소품은 밀도 32(PPU 32)로 그리고 바닥 중앙을 기준점으로 둔다. 빛(저녁빛·창 불빛·등불)은 그림에 굽고, 광장은 따뜻하게, 외곽·묘지는 차갑게 지역별로 굽는다. 6px 이하의 작은 디테일은 뭉개지므로 상자·자루·간판처럼 큰 형태로 디자인한다.
+- **Cainos 소품:** 숲에서만 쓴다. Prefab을 쓰지 않고 Sprite만 쓴다. Prefab의 자체 스크립트(`BoundingPlatform`, `MovingPlatform`, `Elevator`, `Chest`)와 Collider는 가져오지 않고, 표시는 자식 `Visual` SpriteRenderer, 동작은 프로젝트 컴포넌트가 맡는다.
+- **제외 에셋:** Medieval FREE(평면 채색·원색 팔레트라 다른 에셋과 화풍이 맞지 않는다), FeonY(애니메이션 배경), NovaDevs Skull Garden 타일, Mossy Cavern 타일, WeatherFXFree의 DemoArt. 모두 고해상도 채색이거나 연출용이라 지형과 화풍이 다르다. Mossy Cavern의 BlueWizard 몬스터는 캐릭터 에셋이라 제외하지 않는다.
 
 ## 에셋 팩
 
@@ -56,23 +58,28 @@
 | FT 나무 위 길 | Woods 원경, 발판은 Cainos Platform·Wooden Bridge | 발판은 나무 줄기에 붙인다 | 공중 발판의 지지 구조 |
 | F4 고블린 야영지 | Woods | Cainos Barricade·Fence·Weapon Rack·Archery Target·Ladder·Platform으로 망루, Medieval 레버를 2배로 | 망루가 Cainos 조각만으로 서는지 |
 | F5 숲 속 사당 | 실내: Pixel2DCastle `walls`·`ground` | 입구는 숲 테마(Cainos Statue·Torch와 돌 입구) | 사당 실내가 성과 구분되는지 |
-| F6 보스 공터 | Woods | 기존 맵 유지 | 없음 |
+| F6 보스 공터 | Woods + pixelcore 동굴 입구 | 기존 맵 유지. 오른쪽 끝에 마을로 이어지는 동굴 입구(이끼 낀 바위, 갱도 나무틀, 등불, 표지판)를 둔다 | 동굴 입구가 어두운 숲 화풍과 맞는지 |
 
 ### 사제들의 마을
 
-| 맵 | 원안 | 추천 대체안 |
-| --- | --- | --- |
-| V1 광장 | 집으로 둘러싼 광장. 집 외관은 Medieval 반목조 집(2배). 바닥·소품은 Cainos(우물, 좌판, 가로등, Stone of Recall) | 숲 가장자리 변두리 공터. Cainos 지형·소품만 쓰고 구역을 생활(우물·좌판)·거점(CP·사제)·외곽(밭·허수아비)으로 나눈다 |
-| V2 예배당 | 실내. Pixel2DCastle `walls`·`env_objects` | 원안과 같다. 입구는 V1 끝의 돌벽 아랫부분과 문 |
-| V3 빈집 거리 | 집 문 여러 개와 지붕 위 경로. Medieval 집 외벽·지붕(2배), 문은 Medieval 아치 문 | 변두리 숲길. Woods 지형 + Cainos 나무 발판·사다리·다리로 높은 길(벽 타기 선택 락). 집 문 대신 동굴 입구 |
-| V4 빈집 실내 | Medieval 실내 벽·바닥(2배) | Cave Platformer 작은 동굴 3~4개. 부서지는 벽 뒤 숨은 방 |
-| V5 종탑 | 실내 등반은 Pixel2DCastle. 바깥벽을 타고 Medieval 지붕길로 광장 귀환 | 실내 등반은 같다. 꼭대기에서 나와 Cainos 나무 발판길로 공터에 귀환 |
-| V6 묘지 | Cainos Gravestone·Statue·Fence + Cainos 지형 | 원안과 같다 |
-| V7 납골당·보스 | Pixel2DCastle 실내 + Cave Platformer 지하 | 원안과 같다 |
+마을은 모두 pixelcore로 직접 만든다. V1 원경 비교에서 pixelcore 저녁 마을 원경이 가장 맞았고, Medieval 집은 다른 에셋과 화풍이 맞지 않았다. Cainos 소품은 pixelcore 집 앞에서 어울렸지만, 마을의 화풍을 하나로 맞추기 위해 쓰지 않는다. 게임 구조(락·보상·체크포인트·연결)는 월드 설계서와 같게 유지한다.
 
-- **원안 확인 순서:** V3 빈집 거리 예시를 먼저 만든다. Medieval은 화풍(평면 채색, 보라·적색 팔레트)과 2배 Grid가 Cainos와 다르다. 이 맵이 어울리지 않으면 V1·V3·V4·V5를 대체안으로 바꾼다.
-- **원경:** 원안·대체안 모두 정해지지 않았다. Woods 원경은 Cainos와 화풍이 달라 쓰지 않는다. 후보는 pixelcore 따뜻한 저녁빛 마을 원경, Pixel2DCastle `background`(산맥, 높이 10유닛이라 경계 높이가 10을 넘는 맵에서는 위아래가 빈다), 하늘 그라데이션 + WeatherFX 안개다. 각 후보를 V1에서 비교한다.
-- **대체안을 쓸 때:** 마을이 숲과 분위기가 겹친다. 원경·조명 색(마을은 따뜻한 저녁빛, 숲은 청록 그늘)과 Cainos 소품으로 구분한다.
+| 맵 | 디자인 | 확인할 점 |
+| --- | --- | --- |
+| V1 광장 | 집으로 둘러싼 광장. 저녁 마을 원경(먼 성·지붕선), 반목조 집, 우물·좌판·가로등, 체크포인트, 사제 NPC 자리, 예배당 문, 위쪽 지붕길, 왼쪽 위 절벽의 동굴 입구(숲 F6과 연결) | 디자인 한 장과 부품으로 재현한 화면이 같은지 |
+| V2 예배당 | 실내. 예배당 벽·창·제단, 성으로 나가는 뒷문 | 실내가 성 내부와 구분되는지 |
+| V3 빈집 거리 | 빈집 외벽·문 여러 개, 지붕 위 경로, 종탑 문. 외곽이라 차가운 빛 | V1 집 부품을 다시 쓸 수 있는지 |
+| V4 빈집 실내 | 작은 방 3~4개, 부서지는 벽 뒤 숨은 방 | 방마다 구분되는지 |
+| V5 종탑 | 실내 세로 등반, 바깥벽과 지붕길로 광장 귀환 | 세로 3화면 반복감 |
+| V6 묘지 | 묘비·석상·울타리, 차가운 빛 | 묘지 가시가 배경과 구분되는지 |
+| V7 납골당·보스 | 지하 실내, 보스 방 | 보스 전투 구역 가독성 |
+
+- **디자인 순서:** V1 디자인 한 장(3×2화면 = 54×20유닛, 1728×640px)을 먼저 그린다. 배치는 디자인 확인용 초안이고, 실제 레벨 배치는 5단계에서 부품으로 다시 짠다.
+- **숲·마을 동굴 통로:** F6 오른쪽 끝과 V1 왼쪽 위 절벽을 동굴로 잇는다. 양쪽 입구는 같은 나무틀·등불·표지판을 써서 한 통로로 읽히게 한다. 나중에 두 입구 사이에 동굴 맵을 넣을 수 있다.
+- **성으로 가는 길:** V1 왼쪽 위 언덕길 대신 V2 예배당 뒷문에서 C1로 간다. 성문 조건을 마치면 사제가 뒷문을 열어 준다.
+- **먼 성:** 산 능선을 따라 성벽과 탑이 올라가고, 앞쪽 산비탈이 성벽 아래를 가리며, 예배당 뒤에서 시작한 굽은 길이 성문까지 이어진다. 마지막 목적지를 미리 보여 주는 배경이다.
+- **원경:** pixelcore 저녁 마을 원경(하늘·산과 먼 성·지붕선과 교회 첨탑·나무선)을 쓴다. 집은 원경에 굽지 않고 별도 Sprite로 둔다.
+- **지형:** 디자인 한 장은 pixelcore 지형으로 그린다. RuleTile용 타일 조각을 pixelcore로 이어지게 만들 수 있는지 부품 분해 단계에서 시험한다.
 
 ### 성
 
@@ -88,16 +95,17 @@
 
 ## 핵심 단계
 
-- [ ] Import 설정: Cave Platformer의 나머지 환경 시트를 PPU 32로 바꾼다. Medieval은 쓰기로 정한 뒤에만 PPU 48 → 24로 바꾼다(밀도 24, 타일 1칸 = 2유닛). 원안 예시 화면에서는 Import를 바꾸지 않고 Scale 2로 배치한다. 바꾸기 전에 프로젝트 Scene·Prefab이 참조하지 않는지 확인한다.
-- [ ] 예시 화면 제작: 맵 하나씩 게임 카메라(Orthographic 5, 1920×1080)로 렌더링하고 사용자에게 보여 준다. 순서는 V1(원경 후보 비교) → V3 원안 → 마을 나머지 → 숲 → 성이다. 한 장씩 승인받은 뒤 다음 맵으로 넘어간다.
-- [ ] 마을 방향 결정: V3 원안 결과로 원안 또는 대체안을 사용자가 정한다.
+- [x] Import 설정: Cave Platformer의 나머지 환경 시트 24장을 PPU 32로 바꿨다. 프로젝트 Scene·Prefab이 참조하지 않는 것을 확인했다. Medieval은 쓰지 않아 바꾸지 않는다.
+- [ ] 예시 화면 제작: 맵 하나씩 게임 카메라(Orthographic 5, 1920×1080)로 렌더링하고 사용자에게 보여 준다. 순서는 V1(원경 후보 비교) → 숲 → 성이다. 마을은 아래 마을 제작 단계에서 확인한다. 한 장씩 승인받은 뒤 다음 맵으로 넘어간다.
+- [x] 마을 방향 결정: V1 원경 후보 비교와 집·소품 시험 결과로 마을 전체를 pixelcore로 직접 만들기로 정했다.
+- [ ] 마을 제작: V1 디자인 한 장을 그려 승인받는다. 같은 장면 설정에서 원경 레이어와 집·소품 Sprite를 뽑고 지형 타일을 시험한다. 부품으로 V1을 미리보기 Scene에 재현해 디자인과 비교한 뒤, V3·V6·실내 맵으로 넓힌다. Sprite는 `Assets/Art/Map/FixedMap/Village/`에 넣는다.
 - [ ] 원경 제작: 확정한 pixelcore 원경(마을 원경, 숲의 먼 성 레이어, C1 내려다보는 원경)을 레이어별 가로 반복 PNG로 만들고 `Assets/Art/Map/FixedMap/Backgrounds/{지역}/`에 넣는다. 기존 팩에서 채택한 원경 레이어도 같은 폴더에 복사해 Import 설정을 맞춘다.
 - [ ] 지형 RuleTile: 지역별 표시용 RuleTile을 `Assets/Art/Map/FixedMap/Terrain/`에 만든다.
-- [ ] 기록: 월드 설계서의 지역 시트 배경 에셋 행과 에셋 목록에 맵별 확정 에셋과 준비한 에셋 경로를 쓴다. 대체안이면 맵 목록의 V1·V3·V4·V5 역할·배치도 고친다. 마일스톤 2단계 에셋 결정을 완료로 바꾸고 이 계획서는 삭제한다.
+- [ ] 기록: 월드 설계서의 지역 시트 배경 에셋 행과 에셋 목록에 맵별 확정 에셋과 준비한 에셋 경로를 쓴다. 마일스톤 2단계 에셋 결정을 완료로 바꾸고 이 계획서는 삭제한다.
 
 **렌더링 방법:**
 - Unity CLI eval로 Preview Scene(`EditorSceneManager.OpenPreviewScene`·`NewPreviewScene`)을 열어 조립한다. URP 2D Lit Sprite가 보이도록 Preview Scene에 Global Light 2D를 둔다. 카메라의 `scene`을 Preview Scene으로 두고 RenderTexture로 PNG를 저장한다.
-- Player(`Assets/Prefabs/Agent/Player/Player.prefab`)와 해당 맵의 몬스터를 Collider 아랫면이 지면에 닿게 세워 크기를 비교한다.
+- Player(`Assets/Prefabs/Agent/Player/Player.prefab`)와 해당 맵의 몬스터를 Collider 아랫면이 지면에 닿게 세워 크기를 비교한다. Player의 `SortingGroup`은 수동 렌더링에서 갱신되지 않으므로 렌더링 전에 `SortingGroup.UpdateAllSortingGroups()`를 부른다.
 - 프로젝트 Scene은 열거나 저장하지 않는다.
 
 ## 검증 기준
@@ -106,6 +114,7 @@
 - 공중에 뜬 구조물과 잘린 오브젝트가 없다. 사다리와 발판이 지형에 이어진다.
 - 원경과 지형·소품의 화풍이 한 화면 안에서 어긋나지 않는다.
 - 지역마다 원경·조명 색으로 숲·마을·성이 구분된다.
+- 마을 부품(원경 레이어·집·소품 Sprite)으로 재현한 V1이 승인받은 디자인 한 장과 같게 보인다.
 - 준비한 원경 레이어는 배율 4/3에서 밀도 24이고, 두 장을 이어 붙인 렌더링에서 이음매가 보이지 않는다.
 - 준비한 RuleTile을 칠한 렌더링에서 테두리·모서리·안쪽 칸이 끊기지 않는다.
 - 모든 맵에 확정 에셋이 기록되고, 맵의 락·보상·체크포인트·연결이 월드 설계서와 같다.
