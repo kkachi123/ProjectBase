@@ -11,7 +11,7 @@
 | 카메라 | 완료 | 맵별 `MapRoot._cameraBounds` 안으로 카메라를 제한하고, 맵 진입 시 경계 안 위치로 즉시 맞춘다. 배경은 `MapParallaxLayer`로 원경·중경을 다르게 움직인다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#4-카메라-경계와-패럴랙스) |
 | 체크포인트·리스폰 | 완료 | `MapCheckpoint`에 닿으면 기록하고, 사망 시 체크포인트 맵을 다시 로드해 새 Player로 시작한다. 맵 안 상태는 초기화되고 월드 상태(능력·기록·장비)는 유지된다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#5-체크포인트와-리스폰) |
 | 에디터 실행 보조 | 완료 | 맵 Scene을 연 상태에서 Play하면 Title을 거쳐 그 맵으로 Run을 시작한다. 선택한 `MapEntryPoint`, 없으면 첫 입장 위치에 선다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#6-에디터-실행-보조) |
-| 보스방 교전 | 구현 완료/검증 필요 | 기둥 사이로 구역을 넓혔다. 장벽 충돌·수평 추적·리스폰 후 복구를 확인했다. 처치 기록이 있는 맵 복귀 검증이 남았다. [교전 검증](../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#467-보스방-전투-구역과-카메라-수평-추적) |
+| 보스방 교전 | 완료 | 기둥 사이의 장벽 충돌·수평 추적·리스폰 후 복구와 처치 기록 복원 시 보스·장벽 비활성 및 맵 카메라 경계를 확인했다. [교전 검증](../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#467-보스방-전투-구역과-카메라-수평-추적) · [복귀 검증](../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#474-데몬-슬라임-전투-통합-검증) |
 | 그레이박스 지역(2주 차) | 완료 | 맵 6개(`Map_01_Hub`~`Map_06_BossRoom`)를 문으로 연결하고 Dash 간격, 지름길 문, 몬스터·함정, 보스·엔딩, 안내 NPC를 배치했다. 새 게임부터 엔딩까지 직접 플레이로 통과를 확인했다. [결과](Work/Result/Greybox_Region_Week2_Result.md) |
 | 에셋 교체(4주 차) | 완료 | 맵 6개의 지형을 표시용 `GroundArt`(WOODS)로, 배경을 숲 레이어 패럴랙스로, 문·체크포인트·획득 지점·NPC를 Sprite·Animator로 바꿨다. 충돌과 상호작용 범위는 그대로다. [결과](../../GameDesign/Work/Result/Replacement_Polish_Week4_Result.md) |
 
