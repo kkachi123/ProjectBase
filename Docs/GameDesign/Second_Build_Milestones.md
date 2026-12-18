@@ -31,7 +31,7 @@
 | 레버와 연동 오브젝트(목책 문·지름길 문·도개교, 한쪽만 열리는 지름길) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 | 부서지는 벽(숨은 길), 진행 조건 장벽(숲 → 마을 길, 성문, 콤보 전수 제단) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
 | 체력 강화 조각(2개마다 최대 체력 +1) | 미시작 | [진행 시스템](../Progression/Progression_Progress.md) |
-| 벽 타기(벽 붙기·벽 점프) Player State와 해금 | 미시작 | [FSM](../FSM/FSM_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
+| 벽 점프(벽 붙기 포함) Player State와 해금 | 미시작 | [FSM](../FSM/FSM_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
 | 콤보 단계 해금(전수 전후 콤보 단계 수는 구현할 때 정한다) | 미시작 | [FSM](../FSM/FSM_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
 
 ## 3단계 — 데이터 테이블
