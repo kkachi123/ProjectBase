@@ -6,11 +6,12 @@
 
 ## 변경 범위
 
-- `Docs/GameDesign/World_Design.md`: 지역 시트의 배경 에셋 행, 에셋 목록에 맵별 확정 에셋을 기록한다. 마을 배경 에셋(Medieval 팩, Skull Garden)을 pixelcore 직접 제작으로 바꾼다.
+- `Docs/GameDesign/World_Design.md`: 지역 시트의 배경 에셋 행, 에셋 목록에 맵별 확정 에셋을 기록한다. 마을 배경 에셋(Medieval 팩, Skull Garden)과 숲 배경 에셋(Woods)을 pixelcore 직접 제작으로 바꾼다.
 - 에셋 Import 설정: 채택한 팩만 아래 밀도 기준에 맞춘다.
 - `Assets/Art/Map/FixedMap/Backgrounds/`(신규): 확정한 원경 레이어. pixelcore로 만든 원경은 프로젝트 밖 작업 폴더(`E:\Unity\Project\PixelcoreWork`)에서 만들어 PNG만 복사한다.
 - `Assets/Art/Map/FixedMap/Village/`(신규): pixelcore로 만든 마을 집·소품 Sprite. 원본은 `PixelcoreWork`에서 만들고 PNG만 복사한다.
-- `Assets/Art/Map/FixedMap/Terrain/`: 지역 지형의 표시용 RuleTile(숲 Woods, 성 Pixel2DCastle, 마을은 pixelcore 흙·잔디·포장 타일 `Village_Terrain`).
+- `Assets/Art/Map/FixedMap/Forest/`(신규): pixelcore로 만든 숲 나무·덤불·소품 Sprite. 만드는 방식은 마을과 같다.
+- `Assets/Art/Map/FixedMap/Terrain/`: 지역 지형의 표시용 RuleTile(숲과 마을은 pixelcore로 만든 타일, 성은 Pixel2DCastle).
 - 예시 화면 렌더링 이미지는 작업 세션의 임시 폴더에 두고 사용자에게 전달한다. 프로젝트에는 추가하지 않는다.
 
 ## 매칭 기준
@@ -24,7 +25,8 @@
 - **원경 규칙:** 원경은 지형·소품과 같은 팩이나 같은 화풍(채색 방식·명암 단계·채도)의 에셋을 쓴다. 다른 팩을 쓰면 색 보정만으로 맞추지 않고, 예시 화면에서 확인한다. 원경 레이어는 [맵 Scene 제작 Guide](../../Map/Fixed_Map/ProjectSkill/Fixed_Map_Scene_Creation_Guide.md#6-숲-배경) 6절처럼 배율 4/3으로 높이 12유닛을 덮고 가로로 이음매 없이 반복돼야 한다.
 - **pixelcore 원경:** 맞는 원경 에셋이 없을 때 pixelcore로 만든다. 원경 없이 렌더링한 해당 지역 예시 화면을 스타일 기준 이미지로 넣는다. 출력은 512×288(PPU 32, Point, 무압축, Mesh Type `Full Rect`)이고, 레이어별로 하늘을 투명하게 자르고 가로 반복 처리한다(`PixelcoreWork/tools/export-tiling-layers.sh`).
 - **pixelcore 마을:** 마을은 에셋 팩을 쓰지 않고 pixelcore로 원경·지형·집·소품을 모두 직접 만든다. 맵 전체 디자인을 한 장으로 먼저 그려 확인하고, 같은 장면 설정(팔레트·조명)에서 원경 레이어와 집·소품 Sprite를 나눠 뽑는다. 집·소품은 밀도 32(PPU 32)로 그리고 바닥 중앙을 기준점으로 둔다. 빛(저녁빛·창 불빛·등불)은 그림에 굽고, 광장은 따뜻하게, 외곽·묘지는 차갑게 지역별로 굽는다. 6px 이하의 작은 디테일은 뭉개지므로 상자·자루·간판처럼 큰 형태로 디자인한다.
-- **Cainos 소품:** 숲에서만 쓴다. Prefab을 쓰지 않고 Sprite만 쓴다. Prefab의 자체 스크립트(`BoundingPlatform`, `MovingPlatform`, `Elevator`, `Chest`)와 Collider는 가져오지 않고, 표시는 자식 `Visual` SpriteRenderer, 동작은 프로젝트 컴포넌트가 맡는다.
+- **pixelcore 숲:** 숲도 마을과 같은 방식으로 모두 직접 만든다. 흙·잔디·나무·덤불·풀·버섯은 숲 공용 부품으로 한 번만 만들어 모든 숲 맵에서 쓰고, 맵마다 새로 그리는 것은 망루·사당처럼 그 맵에만 있는 특징물로 줄인다. 캐릭터 바로 뒤의 덤불은 무늬 없이 어두운 단색과 밝은 윗선만 두어 캐릭터가 잘 보이게 한다.
+- **Cainos 소품:** 쓰지 않는다. 숲에서만 쓸 예정이었지만 숲을 pixelcore로 만들기로 했다.
 - **제외 에셋:** Medieval FREE(평면 채색·원색 팔레트라 다른 에셋과 화풍이 맞지 않는다), FeonY(애니메이션 배경), NovaDevs Skull Garden 타일, Mossy Cavern 타일, WeatherFXFree의 DemoArt. 모두 고해상도 채색이거나 연출용이라 지형과 화풍이 다르다. Mossy Cavern의 BlueWizard 몬스터는 캐릭터 에셋이라 제외하지 않는다.
 
 ## 에셋 팩
@@ -48,17 +50,21 @@
 
 ### 숲
 
-원안을 그대로 쓴다. 지형·원경은 Woods다. 월드 설계서의 "숲 배경에 멀리 성이 보인다"는 pixelcore로 먼 성 실루엣 레이어를 만들어 Woods 원경 사이에 넣는다.
+숲은 모두 pixelcore로 직접 만든다. F2를 같은 배치로 Woods·Cainos 에셋판과 pixelcore판으로 만들어 비교했다. 에셋판은 캐릭터가 잘 보이고 만들기 빠르지만, 바로 이어지는 마을과 화풍이 다르고 가시덤불·금 간 벽에 맞는 그림이 없다. 게임 구조(락·보상·체크포인트·연결)는 월드 설계서와 같게 유지한다.
 
-| 맵 | 지형·원경 | 소품·입구 | 확인할 점 |
-| --- | --- | --- | --- |
-| F1 입구 야영지 | Woods | Cainos 야영지(Campfire, Log Bench, Wood Logs, Stall), CP는 Cainos Stone of Recall | 맵 끝을 막는 나무·바위가 Woods 장식으로 충분한지 |
-| F2 밝은 숲 | Woods | Woods 장식, 떨어지는 통나무 발판은 Cainos Wood Log | 금 간 벽이 Woods 지형과 어울리는지 |
-| F3 깊은 숲 | Woods(어둡게), 세로 통로는 Cave Platformer `trees-trunk-*` | 쉼터는 Cainos Campfire | 거대한 나무 줄기 표현 |
-| FT 나무 위 길 | Woods 원경, 발판은 Cainos Platform·Wooden Bridge | 발판은 나무 줄기에 붙인다 | 공중 발판의 지지 구조 |
-| F4 고블린 야영지 | Woods | Cainos Barricade·Fence·Weapon Rack·Archery Target·Ladder·Platform으로 망루, Medieval 레버를 2배로 | 망루가 Cainos 조각만으로 서는지 |
-| F5 숲 속 사당 | 실내: Pixel2DCastle `walls`·`ground` | 입구는 숲 테마(Cainos Statue·Torch와 돌 입구) | 사당 실내가 성과 구분되는지 |
-| F6 보스 공터 | Woods + pixelcore 동굴 입구 | 기존 맵 유지. 오른쪽 끝에 마을로 이어지는 동굴 입구(이끼 낀 바위, 갱도 나무틀, 등불, 표지판)를 둔다 | 동굴 입구가 어두운 숲 화풍과 맞는지 |
+| 맵 | 새로 그릴 특징물 | 확인할 점 |
+| --- | --- | --- |
+| F1 입구 야영지 | 야영지(모닥불, 통나무 의자, 천막), 체크포인트, 거대한 나무 줄기 | 맵 왼쪽 끝을 막는 나무·바위가 벽으로 읽히는지 |
+| F2 밝은 숲 | 밧줄에 매단 떨어지는 통나무, 버섯 발판, 부서지는 벽, 먼 성 | 캐릭터가 풀숲 앞에서 잘 보이는지 |
+| F3 깊은 숲 | 어두운 숲 색, 거대한 나무 안의 세로 통로, 쉼터 | 거대한 나무 줄기 표현, 어두운 색에서의 가독성 |
+| FT 나무 위 길 | 나뭇가지 길, 줄기에 붙은 발판, 밧줄 다리 | 발판의 지지 구조 |
+| F4 고블린 야영지 | 망루, 목책과 목책 문, 레버, 화살 함정 | 망루가 싸울 수 있는 구조로 읽히는지 |
+| F5 숲 속 사당 | 사당 실내와 입구, 체크포인트, Dash 획득물 | 사당 실내가 성·예배당과 구분되는지 |
+| F6 보스 공터 | 마을로 이어지는 동굴 입구(제작 완료), 공터를 둘러싼 나무 | 기존 보스 전투 구역을 그대로 쓰는지 |
+
+- **공용 신호:** 가시(붉은 줄기와 끝이 붉은 뼈색), 부서지는 벽(밝은 돌, 굵은 금, 새는 빛), 떨어지는 발판(붉은 끈), 벽 점프 벽은 마을과 같은 모양을 쓴다. 첫 지역인 숲에서 먼저 가르친다.
+- **색 흐름:** F1·F2는 아침빛 초록이고, F3부터 어두워져 F6이 가장 어둡다. F2 오른쪽 끝의 나무를 더 어둡고 빽빽하게 그려 F3을 예고한다.
+- **F2 경로:** 입구 → 첫 Goblin → 10유닛 구덩이를 통나무 두 개로 건너기 → 버섯 발판을 밟고 언덕 위 → 내려가 F3. 부서지는 벽은 언덕 아래쪽에 있고 그 뒤가 숨은 방이다.
 
 ### 사제들의 마을
 
@@ -77,7 +83,7 @@
 - **디자인 순서:** V1 디자인 한 장(3×2화면 = 54×20유닛, 1728×640px)을 먼저 그린다. 배치는 디자인 확인용 초안이고, 실제 레벨 배치는 5단계에서 부품으로 다시 짠다.
 - **숲·마을 동굴 통로:** F6 오른쪽 끝과 V1 왼쪽 위 절벽을 동굴로 잇는다. 양쪽 입구는 같은 나무틀·등불·표지판을 써서 한 통로로 읽히게 한다. 나중에 두 입구 사이에 동굴 맵을 넣을 수 있다.
 - **성으로 가는 길:** V1 왼쪽 위 언덕길 대신 V2 예배당 뒷문에서 C1로 간다. 성문 조건을 마치면 사제가 뒷문을 열어 준다.
-- **먼 성:** 산 능선을 따라 성벽과 탑이 올라가고, 앞쪽 산비탈이 성벽 아래를 가리며, 예배당 뒤에서 시작한 굽은 길이 성문까지 이어진다. 마지막 목적지를 미리 보여 주는 배경이다.
+- **먼 성:** 산 능선을 따라 성벽과 탑이 올라가고, 앞쪽 산비탈이 성벽 아래를 가리며, 예배당 뒤에서 시작한 굽은 길이 성문까지 이어진다. 마지막 목적지를 미리 보여 주는 배경이다. V1·V5·F2의 성은 모두 같은 건물이고, 시간은 색과 창문 불빛으로만 나타낸다. 가까이 보이는 맵일수록 자세히 그린다.
 - **V2 상태:** 첫 방문에는 제단 촛불이 꺼져 있고 뒷문은 밝은 나무 빗장으로 막혀 있다. 종탑과 납골당을 마치면 촛불이 켜지고, 제단에 콤보 획득물(금빛 검)이 나타나며, 문이 열려 성으로 가는 길이 보인다. 높낮이가 없고 의자·제단은 충돌이 없는 배경이다.
 - **V4 경로:** 두 집은 서로 이어지지 않고 V3 거리의 자기 문으로 드나든다. 집마다 바닥 구멍으로 지하실에 내려가며, 왼쪽은 벽 선반, 오른쪽은 돌무더기를 밟고 올라온다. 숨은 방은 오른쪽 지하실의 부서지는 벽으로만 들어간다. 왼쪽 지하실 벽 틈과 부서지는 벽의 금에서 새는 촛불 빛이 힌트다.
 - **부서지는 벽 표시:** 주변보다 밝은 돌, 위아래로 이어진 굵은 금, 금 사이의 빛으로 표시한다. 부서지지 않는 벽의 금은 가늘고 어둡게 그린다.
@@ -110,7 +116,7 @@
 ## 핵심 단계
 
 - [x] Import 설정: Cave Platformer의 나머지 환경 시트 24장을 PPU 32로 바꿨다. 프로젝트 Scene·Prefab이 참조하지 않는 것을 확인했다. Medieval은 쓰지 않아 바꾸지 않는다.
-- [ ] 예시 화면 제작: 맵 하나씩 게임 카메라(Orthographic 5, 1920×1080)로 렌더링하고 사용자에게 보여 준다. 순서는 V1(원경 후보 비교) → 숲 → 성이다. 마을은 아래 마을 제작 단계에서 확인한다. 한 장씩 승인받은 뒤 다음 맵으로 넘어간다.
+- [ ] 예시 화면 제작: 맵 하나씩 게임 카메라(Orthographic 5, 1920×1080)로 렌더링하고 사용자에게 보여 준다. 순서는 V1(원경 후보 비교) → 숲 → 성이다. 마을과 숲은 아래 제작 단계에서 확인한다. 한 장씩 승인받은 뒤 다음 맵으로 넘어간다.
 - [x] 마을 방향 결정: V1 원경 후보 비교와 집·소품 시험 결과로 마을 전체를 pixelcore로 직접 만들기로 정했다.
 - [x] 마을 V1 제작: 디자인 한 장을 승인받고 부품으로 나눠 미리보기 Scene에서 재현했다. 원경 5장과 먼 성은 `Backgrounds/Village/`, 집·소품·동굴 입구 20개는 `Village/`, 지형 타일은 `Terrain/Village_Terrain.png`, 숲 쪽 동굴 입구는 `Objects/Sprites/Forest_CaveEntrance.png`에 넣었다(모두 `Assets/Art/Map/FixedMap/` 아래).
 - [x] V1 디자인 확인용 Scene: `Assets/Scenes/Tests/Village_V1_DesignTest.unity`에 부품을 배치했다. 확인 전용이며 Build Settings에 넣지 않고, 실제 V1은 5단계에서 새로 배치한다.
@@ -135,8 +141,14 @@
 - [x] V7 불 애니메이션: `Village/Animations/`의 `Crypt_Ritual`(초록 불과 불빛)과 `Crypt_Candles`(촛불). `Crypt_Ritual`의 `Ended`를 켜면 불이 꺼지고 이긴 뒤 모습이 된다. 보스 처치와의 연결은 보스를 넣을 때 한다.
 - [x] V7 디자인 확인용 Scene: `Assets/Scenes/Tests/Village_V7_DesignTest.unity`(Build Settings 미등록). `State_BarsClosed`를 켜면 창살이 닫힌다. Play로 위층부터 보스 방을 지나 입구로 돌아오는 경로, 창살 막힘, 불 꺼짐을 확인했다. 가시 피해·체크포인트·적·보스는 없다.
 - [x] 마을 맵 7개(V1~V7) 디자인과 부품 제작을 마쳤다.
-- [ ] 원경 제작: 확정한 pixelcore 원경(마을 원경 완료, 숲의 먼 성 레이어, C1 내려다보는 원경)을 레이어별 가로 반복 PNG로 만들고 `Assets/Art/Map/FixedMap/Backgrounds/{지역}/`에 넣는다. 기존 팩에서 채택한 원경 레이어도 같은 폴더에 복사해 Import 설정을 맞춘다.
-- [ ] 지형 RuleTile: 지역별 표시용 RuleTile을 `Assets/Art/Map/FixedMap/Terrain/`에 만든다. 마을은 `Village_Ground`(흙·잔디)와 그 위에 겹쳐 칠하는 `Village_Plaza`(포장)를 만들었다.
+- [x] 숲 방향 결정: F2를 에셋판과 pixelcore판으로 비교해 숲 전체를 pixelcore로 직접 만들기로 정했다.
+- [x] F2 디자인 확정: 배치도와 디자인 두 장(벽을 부수기 전·후)을 만들었다([배치도](../../Portfolio/ProjectRE/Images/Map_Design/F2_01_Layout.png), [디자인](../../Portfolio/ProjectRE/Images/Map_Design/F2_02_Design.png)).
+- [x] 숲 공용 부품과 F2 부품 제작: 나무·나뭇잎·절벽 돌·풀·버섯·통나무·밧줄·가시·숨은 방 ·햇살 등 46개는 `Forest/`, 아침 원경 6장(`Forest_Morning_*`)과 먼 성은 `Backgrounds/Forest/`, 지형은 `Terrain/Forest_Terrain.png`와 마을 타일 규칙을 그대로 쓰는 `Forest_Ground`에 넣었다. 밧줄과 풀잎 띠(`Forest_GrassBlades`)는 Sprite Renderer의 `Tiled` 크기로 길이를 바꾸고, 햇살(`Forest_LightBeam*`)은 반투명 그림으로 나무 앞에 겹친다.
+- [x] 먼 성 통일: V1·V5의 성 그림(`Village_Castle`, `Village_Tower_Castle`, `Village_Tower_Hills`)을 F2와 같은 건물로 바꿨다. V5는 성이 바위산 위에 서 있도록 성과 언덕이 같이 움직이게 하고, 먼 산은 성 뒤로 낮췄다. 두 맵을 Play로 확인했다.
+- [x] F2 디자인 확인용 Scene: `Assets/Scenes/Tests/Forest_F2_DesignTest.unity`(Build Settings 미등록). `State_Closed` 오브젝트를 끄면 벽이 부서지고 숨은 방이 보인다. Play로 맵 양 끝 이동, 통나무 건너기와 낙하, 구덩이에서 나오기, 언덕 오르내리기, 숨은 방 출입을 확인했다. 통나무는 기존 `FallingPlatform` Prefab에 그림·크기만 바꾸고 `PlatformEffector2D`를 더했다. 가시 피해·벽 부수기·보상 획득·맵 이동 기능과 적은 없다.
+- [ ] 나머지 숲 맵 제작(F1, F3, FT, F4, F5, F6): 맵마다 배치도 → 디자인 한 장 → 부품 → 디자인 확인용 Scene 순서로 한다.
+- [ ] 원경 제작: 확정한 pixelcore 원경(마을 원경과 숲 아침 원경 완료, 어두운 숲 원경, C1 내려다보는 원경)을 레이어별 가로 반복 PNG로 만들고 `Assets/Art/Map/FixedMap/Backgrounds/{지역}/`에 넣는다. 기존 팩에서 채택한 원경 레이어도 같은 폴더에 복사해 Import 설정을 맞춘다.
+- [ ] 지형 RuleTile: 지역별 표시용 RuleTile을 `Assets/Art/Map/FixedMap/Terrain/`에 만든다. 마을은 `Village_Ground`(흙·잔디)와 그 위에 겹쳐 칠하는 `Village_Plaza`(포장)를, 숲은 `Forest_Ground`를 만들었다.
 - [ ] 기록: 월드 설계서의 지역 시트 배경 에셋 행과 에셋 목록에 맵별 확정 에셋과 준비한 에셋 경로를 쓴다. 마일스톤 2단계 에셋 결정을 완료로 바꾸고 이 계획서는 삭제한다.
 
 **렌더링 방법:**
