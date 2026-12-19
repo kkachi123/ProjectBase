@@ -59,6 +59,7 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | F1 입구 야영지 | 모닥불 옆에서 시작해 먼 성을 바라보는 첫 화면. 거대한 나무 아래를 지나 숲으로 들어간다 | [보기](Images/Map_Design/F1_01_Layout.png) | [보기](Images/Map_Design/F1_02_Design.png) | [보기](Images/Map_Design/F1_03_InGame.png) |
 | F2 밝은 숲 | 멀리 목적지인 성이 보이는 아침 숲. 처음 싸우고, 처음 떨어지고, 벽 틈의 빛을 따라 처음 숨은 방을 찾는다 | [보기](Images/Map_Design/F2_01_Layout.png) | [보기](Images/Map_Design/F2_02_Design.png) | [보기](Images/Map_Design/F2_03_InGame.png) |
+| F3 깊은 숲 | 햇빛이 드는 위에서 어두운 숲 바닥까지, 거대한 나무 하나를 감아 내려가는 길. 나무 속 쉼터의 등불과 바닥의 빛나는 버섯이 길을 알려 준다 | [보기](Images/Map_Design/F3_01_Layout.png) | [보기](Images/Map_Design/F3_02_Design.png) | [보기](Images/Map_Design/F3_03_InGame.png) |
 | V1 마을 광장 | 보스를 이긴 뒤 만나는 따뜻하고 안전한 곳 | [보기](Images/Map_Design/V1_01_Layout.png) | [보기](Images/Map_Design/V1_06_Design.png) | [보기](Images/Map_Design/V1_08_InGame.png) |
 | V2 예배당 | 마을에 남은 마지막 따뜻한 실내. 처음에 본 어두운 제단과 잠긴 문이, 마을을 구한 뒤 밝아지고 열린다 | [보기](Images/Map_Design/V2_01_Layout.png) | [보기](Images/Map_Design/V2_02_Design.png) | [보기](Images/Map_Design/V2_03_InGame.png) |
 | V3 빈집 거리 | 광장 바로 옆인데 사람이 사라진 차가운 거리 | [보기](Images/Map_Design/V3_01_Layout.png) | [보기](Images/Map_Design/V3_02_Design.png) | [보기](Images/Map_Design/V3_03_InGame.png) |
