@@ -64,6 +64,8 @@
 
 - **공용 신호:** 가시(붉은 줄기와 끝이 붉은 뼈색), 부서지는 벽(밝은 돌, 굵은 금, 새는 빛), 떨어지는 발판(붉은 끈), 벽 점프 벽은 마을과 같은 모양을 쓴다. 첫 지역인 숲에서 먼저 가르친다.
 - **색 흐름:** F1·F2는 아침빛 초록이고, F3부터 어두워져 F6이 가장 어둡다. F2 오른쪽 끝의 나무를 더 어둡고 빽빽하게 그려 F3을 예고한다.
+- **F1 경로:** 모닥불 옆에서 시작 → 체크포인트 → 거대한 나무의 뿌리 아치 → 개울 → F2. 나무 속 빈 통로는 벽 점프로 FT에 오르는 길이고, 마을 문과 고블린 문은 나중에 열리는 지름길이다.
+- **숲의 움직임:** 모닥불·개울·고블린 문의 천은 프레임 애니메이션, 풀·갈대·덩굴은 흔들림 셰이더, 나뭇잎·빛 먼지·연기·불티는 파티클을 쓴다. 나무 줄기와 먼 배경은 움직이지 않는다.
 - **F2 경로:** 입구 → 첫 Goblin → 10유닛 구덩이를 통나무 두 개로 건너기 → 버섯 발판을 밟고 언덕 위 → 내려가 F3. 부서지는 벽은 언덕 아래쪽에 있고 그 뒤가 숨은 방이다.
 
 ### 사제들의 마을
@@ -146,7 +148,11 @@
 - [x] 숲 공용 부품과 F2 부품 제작: 나무·나뭇잎·절벽 돌·풀·버섯·통나무·밧줄·가시·숨은 방 ·햇살 등 46개는 `Forest/`, 아침 원경 6장(`Forest_Morning_*`)과 먼 성은 `Backgrounds/Forest/`, 지형은 `Terrain/Forest_Terrain.png`와 마을 타일 규칙을 그대로 쓰는 `Forest_Ground`에 넣었다. 밧줄과 풀잎 띠(`Forest_GrassBlades`)는 Sprite Renderer의 `Tiled` 크기로 길이를 바꾸고, 햇살(`Forest_LightBeam*`)은 반투명 그림으로 나무 앞에 겹친다.
 - [x] 먼 성 통일: V1·V5의 성 그림(`Village_Castle`, `Village_Tower_Castle`, `Village_Tower_Hills`)을 F2와 같은 건물로 바꿨다. V5는 성이 바위산 위에 서 있도록 성과 언덕이 같이 움직이게 하고, 먼 산은 성 뒤로 낮췄다. 두 맵을 Play로 확인했다.
 - [x] F2 디자인 확인용 Scene: `Assets/Scenes/Tests/Forest_F2_DesignTest.unity`(Build Settings 미등록). `State_Closed` 오브젝트를 끄면 벽이 부서지고 숨은 방이 보인다. Play로 맵 양 끝 이동, 통나무 건너기와 낙하, 구덩이에서 나오기, 언덕 오르내리기, 숨은 방 출입을 확인했다. 통나무는 기존 `FallingPlatform` Prefab에 그림·크기만 바꾸고 `PlatformEffector2D`를 더했다. 가시 피해·벽 부수기·보상 획득·맵 이동 기능과 적은 없다.
-- [ ] 나머지 숲 맵 제작(F1, F3, FT, F4, F5, F6): 맵마다 배치도 → 디자인 한 장 → 부품 → 디자인 확인용 Scene 순서로 한다.
+- [x] F1 디자인 확정: 배치도와 디자인 한 장을 승인받았다([배치도](../../Portfolio/ProjectRE/Images/Map_Design/F1_01_Layout.png), [디자인](../../Portfolio/ProjectRE/Images/Map_Design/F1_02_Design.png)).
+- [x] F1 부품 제작: 천막·모닥불·통나무 의자·거대한 나무·샘·개울·지름길 문 두 개 등 22개를 `Forest/`에 넣었다. 흔들릴 때 잘리지 않도록 고사리·꽃·덩굴 6개는 좌우에 빈 픽셀을 더했고 F2에서 보이는 모습은 같다.
+- [x] 숲 움직임: 클립은 `Forest/Animations/`(`Forest_Campfire`, `Forest_Brook`, `Forest_GoblinBanner`), 흔들림 셰이더 `PixelSway`와 재질·입자 그림은 `Environment/`, 다른 숲 맵에도 놓을 수 있는 `Forest_Campfire`·`Forest_FallingLeaves`·`Forest_LightMotes` Prefab은 `Assets/Prefabs/Map/Environment/`에 넣었다. F2에도 흔들림·나뭇잎·빛 먼지를 넣고 Play로 확인했다.
+- [x] F1 디자인 확인용 Scene: `Assets/Scenes/Tests/Forest_F1_DesignTest.unity`(Build Settings 미등록). Play로 맵 양 끝 이동, 뿌리 아치 아래 점프, 개울 건너기, 카메라 범위, 움직임을 확인했다. 나무 속 벽은 충돌만 있고 벽 점프 능력이 없어 오르기는 확인하지 못했다. 문 열기·맵 이동·체크포인트 기능과 NPC는 없다.
+- [ ] 나머지 숲 맵 제작(F3, FT, F4, F5, F6): 맵마다 배치도 → 디자인 한 장 → 부품 → 디자인 확인용 Scene 순서로 한다.
 - [ ] 원경 제작: 확정한 pixelcore 원경(마을 원경과 숲 아침 원경 완료, 어두운 숲 원경, C1 내려다보는 원경)을 레이어별 가로 반복 PNG로 만들고 `Assets/Art/Map/FixedMap/Backgrounds/{지역}/`에 넣는다. 기존 팩에서 채택한 원경 레이어도 같은 폴더에 복사해 Import 설정을 맞춘다.
 - [ ] 지형 RuleTile: 지역별 표시용 RuleTile을 `Assets/Art/Map/FixedMap/Terrain/`에 만든다. 마을은 `Village_Ground`(흙·잔디)와 그 위에 겹쳐 칠하는 `Village_Plaza`(포장)를, 숲은 `Forest_Ground`를 만들었다.
 - [ ] 기록: 월드 설계서의 지역 시트 배경 에셋 행과 에셋 목록에 맵별 확정 에셋과 준비한 에셋 경로를 쓴다. 마일스톤 2단계 에셋 결정을 완료로 바꾸고 이 계획서는 삭제한다.
