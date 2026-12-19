@@ -63,3 +63,4 @@ flowchart LR
 | V4 빈집 실내 | 사람이 떠난 차가운 집들 사이에, 누군가 숨어 지낸 따뜻한 방 하나. 새어 나온 빛이 그 방을 찾게 한다 | [보기](Images/Map_Design/V4_01_Layout.png) | [보기](Images/Map_Design/V4_02_Design.png) | [보기](Images/Map_Design/V4_03_InGame.png) |
 | V5 종탑 | 어두운 방에서 하늘이 열린 종루까지, 무너진 계단을 오르는 탑 | [보기](Images/Map_Design/V5_01_Layout.png) | [보기](Images/Map_Design/V5_02_Design.png) | [보기](Images/Map_Design/V5_03_InGame.png) |
 | V6 묘지 | 달빛만 남은 묘지 끝에서, 낯선 빛이 새는 납골당으로 이끌리는 길 | [보기](Images/Map_Design/V6_01_Layout.png) | [보기](Images/Map_Design/V6_02_Design.png) | [보기](Images/Map_Design/V6_03_InGame.png) |
+| V7 납골당·보스 | 달빛이 닿는 입구에서 초록 불이 타는 의식의 방까지 내려가는 길. 이기면 불이 꺼지고 돌아갈 길이 열린다 | [보기](Images/Map_Design/V7_01_Layout.png) | [보기](Images/Map_Design/V7_02_Design.png) | [보기](Images/Map_Design/V7_03_InGame.png) |
