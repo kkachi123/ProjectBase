@@ -27,6 +27,7 @@
 | --- | --- | --- |
 | 에셋 결정: [에셋 목록](World_Design.md#에셋-목록)의 종류별로 지역 타일·배경·소품, 일반 적, 기믹 오브젝트, 음악을 고르고 사용자 준비 범위를 정한다. 신규 보스 외형은 6단계에서 정한다. 지역 배경·지형은 [맵-에셋 매칭 계획](Work/Map_Asset_Matching_Plan.md)으로 정하고 원경 레이어·지형 RuleTile까지 준비한다 | 진행 중 | [월드 설계서](World_Design.md#캐릭터-에셋-기준) |
 | 맵 가장자리 이동(좌우·상하) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
+| 가시 피해를 복귀 방식으로 교체(닿으면 피해 1, 마지막 복귀 지점으로 이동) | 미시작 | [가시 피해 복귀 계획](../Map/Fixed_Map/Work/Hazard_Return_Plan.md) |
 | 보스 처치 뒤 진행 연결(숲·마을 보스는 처치 기록으로 다음 길을 열고, 엔딩은 최종 보스에만 둔다) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 | 레버와 연동 오브젝트(목책 문·지름길 문·도개교, 한쪽만 열리는 지름길) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 | 부서지는 벽(숨은 길), 진행 조건 장벽(숲 → 마을 길, 성문, 콤보 전수 제단) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
