@@ -60,7 +60,7 @@
 | FT 나무 위 길 | 나뭇가지 길, 줄기에 붙은 발판, 밧줄 다리 | 발판의 지지 구조 |
 | F4 고블린 야영지 | 망루, 목책과 목책 문, 레버, 화살 함정 | 망루가 싸울 수 있는 구조로 읽히는지 |
 | F5 숲 속 사당 | 사당 실내와 입구, 체크포인트, Dash 획득물 | 사당 실내가 성·예배당과 구분되는지 |
-| F6 보스 공터 | 마을로 이어지는 동굴 입구(제작 완료), 공터를 둘러싼 나무 | 기존 보스 전투 구역을 그대로 쓰는지 |
+| F6 보스 공터 | 마을로 이어지는 동굴 입구, 공터를 둘러싼 불탄 나무 | 기존 보스 전투 구역을 그대로 쓰는지 |
 
 - **공용 신호:** 가시(붉은 줄기와 끝이 붉은 뼈색), 부서지는 벽(밝은 돌, 굵은 금, 새는 빛), 떨어지는 발판(붉은 끈), 벽 점프 벽은 마을과 같은 모양을 쓴다. 첫 지역인 숲에서 먼저 가르친다.
 - **색 흐름:** F1·F2는 아침빛 초록이고, F3부터 어두워져 F6이 가장 어둡다. F2 오른쪽 끝의 나무를 더 어둡고 빽빽하게 그려 F3을 예고한다.
@@ -74,6 +74,8 @@
 - **F4 밝기:** F3 숲 바닥보다 조금 어둡고 모닥불과 횃불 주변만 밝다. 함정·불·레버·밧줄은 어둡게 하지 않는다.
 - **F5 경로:** 28×15유닛 실내. 왼쪽 문 → 체크포인트 → 얕은 물이 고인 바닥으로 내려가 돌 선반으로 제단에 오르기 → 금빛 깃털에서 Dash 획득 → 폭 9유닛 틈을 Dash로 건너 문으로 나가기. 왼쪽 벽은 높이 5유닛이라 다시 오를 수 없고, 떨어지면 선반으로 다시 오른다. F4의 가시 틈과 폭이 같아 먼저 안전하게 연습한다.
 - **F5 밝기:** 무너진 지붕에서 드는 햇빛이 가운데를 밝히고 방 양끝은 어둡다. 바람 무늬의 청록빛과 깃털의 금빛은 어둡게 하지 않는다.
+- **F6 배치:** 54×12유닛. 왼쪽 턱(F4에서 들어옴) → 고블린의 해골 말뚝 → 불탄 큰 나무 사이의 전투 구역 → 표지판과 동굴 입구(V1). 전투 구역은 `Map_06_BossRoom`의 폭 24유닛 평지, 보스 자리, 카메라를 그대로 쓴다. 원래 좌표에서 X +8, Y +3 옮긴 위치다(X 14~38, 보스 X 28).
+- **F6 두 상태:** 전투 중에는 불붙은 뿌리 장벽이 양쪽을 막고, 이긴 뒤에는 장벽이 사라지고 동굴 등불이 켜진다. 주황색은 불과 보스에만 쓰고 전투 구역 뒤에는 낮은 물건만 둔다.
 
 ### 사제들의 마을
 
@@ -171,7 +173,9 @@
 - [x] F5 디자인 확정: 배치도와 디자인 한 장을 승인받았다([배치도](../../Portfolio/ProjectRE/Images/Map_Design/F5_01_Layout.png), [디자인](../../Portfolio/ProjectRE/Images/Map_Design/F5_02_Design.png)).
 - [x] F5 부품 제작: 벽과 부조(`Forest_ShrineWall`), 바닥·천장 돌(`Forest_ShrineShell`), 제단, 돌 선반, 덩굴 5개, 물과 물줄기, 햇빛, 바람 무늬 빛, 깃털 등 16개를 `Forest/`에 넣었다. 물·물줄기·햇빛·바람 무늬 빛·깃털 클립은 `Forest/Animations/`에 있다. Dash 획득물은 `AbilityPickup`의 Variant인 `Assets/Prefabs/Map/FixedMap/WindFeatherPickup.prefab`이다.
 - [x] F5 디자인 확인용 Scene: `Assets/Scenes/Tests/Forest_F5_DesignTest.unity`(Build Settings 미등록). Play로 Dash가 없을 때 틈과 왼쪽 벽을 넘지 못하는 것, 돌 선반으로 제단에 오르기, 깃털에서 Dash를 얻고 알림이 뜨는 것, 점프와 Dash로 틈을 건너 문 앞까지 돌아오기를 확인했다. 체크포인트와 맵 이동 기능은 없다.
-- [ ] 나머지 숲 맵 제작(F6): 맵마다 배치도 → 디자인 한 장 → 부품 → 디자인 확인용 Scene 순서로 한다.
+- [x] F6 디자인 확정: 배치도와 두 상태의 디자인을 승인받았다([배치도](../../Portfolio/ProjectRE/Images/Map_Design/F6_01_Layout.png), [디자인](../../Portfolio/ProjectRE/Images/Map_Design/F6_02_Design.png)).
+- [x] F6 부품 제작: 불탄 나무·그루터기·통나무·땅과 불씨(`Forest_Burnt*`), 동굴 입구·표지판·등불(`Forest_Cave*`), 장벽(`Forest_RootBarrier*`) 등 21개를 `Forest/`에, 원경 4장(`Forest_Clearing_*`)을 `Backgrounds/Forest/`에 넣었다. Prefab은 `Assets/Prefabs/Map/Environment/`의 `Forest_RootBarrier`(켜면 땅에서 솟은 뒤 계속 탄다), `Forest_CaveLantern`, `Forest_Embers`, `Forest_Smoke`다. 동굴 입구는 `Forest_CaveToVillage`를 쓰고, 먼저 만든 `Forest_CaveEntrance`는 쓰지 않는다.
+- [x] F6 디자인 확인용 Scene: `Assets/Scenes/Tests/Forest_F6_DesignTest.unity`(Build Settings 미등록). `State_Fight`와 `State_Won`을 켜고 꺼서 두 상태를 본다. Play로 왼쪽 턱에서 동굴까지 걷기, 턱으로 되돌아 오르기, 장벽이 솟는 움직임, 등불이 켜진 상태를 확인했다. 보스는 그림이고 장벽은 길을 막지 않는다. 검기 경고 표시가 배경에서 잘 보이는지, 보스 처치에 맞춘 장벽과 등불의 작동, 맵 이동은 확인하지 않았다.
 - [ ] 원경 제작: 확정한 pixelcore 원경(마을 원경과 숲 아침 원경 완료, 어두운 숲 원경, C1 내려다보는 원경)을 레이어별 가로 반복 PNG로 만들고 `Assets/Art/Map/FixedMap/Backgrounds/{지역}/`에 넣는다. 기존 팩에서 채택한 원경 레이어도 같은 폴더에 복사해 Import 설정을 맞춘다.
 - [ ] 지형 RuleTile: 지역별 표시용 RuleTile을 `Assets/Art/Map/FixedMap/Terrain/`에 만든다. 마을은 `Village_Ground`(흙·잔디)와 그 위에 겹쳐 칠하는 `Village_Plaza`(포장)를, 숲은 `Forest_Ground`를 만들었다.
 - [ ] 기록: 월드 설계서의 지역 시트 배경 에셋 행과 에셋 목록에 맵별 확정 에셋과 준비한 에셋 경로를 쓴다. 마일스톤 2단계 에셋 결정을 완료로 바꾸고 이 계획서는 삭제한다.
