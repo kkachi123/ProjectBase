@@ -62,6 +62,7 @@ flowchart LR
 | F3 깊은 숲 | 햇빛이 드는 위에서 어두운 숲 바닥까지, 거대한 나무 하나를 감아 내려가는 길. 나무 속 쉼터의 등불과 바닥의 빛나는 버섯이 길을 알려 준다 | [보기](Images/Map_Design/F3_01_Layout.png) | [보기](Images/Map_Design/F3_02_Design.png) | [보기](Images/Map_Design/F3_03_InGame.png) |
 | F4 고블린 야영지 | 망루 꼭대기의 레버가 밧줄로 이어진 목책 문을 연다. 모닥불이 밝힌 마당을 지나면 고블린의 나무 구조물과 다른 오래된 돌 사당이 나온다 | [보기](Images/Map_Design/F4_01_Layout.png) | [보기](Images/Map_Design/F4_02_Design.png) | [보기](Images/Map_Design/F4_03_InGame.png) |
 | F5 숲 속 사당 | 벽에 새긴 바람을 타는 기사가 Dash 쓰는 법을 글 없이 알려 준다. 깃털을 얻은 뒤에는 물이 고인 틈을 Dash로 건너야 나갈 수 있다 | [보기](Images/Map_Design/F5_01_Layout.png) | [보기](Images/Map_Design/F5_02_Design.png) | [보기](Images/Map_Design/F5_03_InGame.png) |
+| F6 보스 공터 | 데몬 슬라임이 태워 버린 숲의 한가운데. 어둡고 차가운 배경에서 불과 보스만 주황색으로 빛난다. 이기면 장벽이 사라지고 등불이 켜져 마을로 가는 동굴을 알려 준다 | [보기](Images/Map_Design/F6_01_Layout.png) | [보기](Images/Map_Design/F6_02_Design.png) | [보기](Images/Map_Design/F6_03_InGame.png) |
 | FT 나무 위 길 | 벽 점프를 얻은 뒤 열리는 숲 위의 길. 나뭇잎 바다 너머로 성을 보며 밧줄 다리와 통나무를 건넌다 | [보기](Images/Map_Design/FT_01_Layout.png) | [보기](Images/Map_Design/FT_02_Design.png) | [보기](Images/Map_Design/FT_03_InGame.png) |
 | V1 마을 광장 | 보스를 이긴 뒤 만나는 따뜻하고 안전한 곳 | [보기](Images/Map_Design/V1_01_Layout.png) | [보기](Images/Map_Design/V1_06_Design.png) | [보기](Images/Map_Design/V1_08_InGame.png) |
 | V2 예배당 | 마을에 남은 마지막 따뜻한 실내. 처음에 본 어두운 제단과 잠긴 문이, 마을을 구한 뒤 밝아지고 열린다 | [보기](Images/Map_Design/V2_01_Layout.png) | [보기](Images/Map_Design/V2_02_Design.png) | [보기](Images/Map_Design/V2_03_InGame.png) |
