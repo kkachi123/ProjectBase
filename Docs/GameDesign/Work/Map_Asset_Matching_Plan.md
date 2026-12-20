@@ -72,6 +72,8 @@
 - **FT 경로:** F1 거대한 나무의 통로로 올라와 부러진 꼭대기에서 시작 → 가지와 버섯 → 밧줄 다리 → 속 빈 나무 → 떨어지는 통나무 두 개 → F3 위층 가지. 떨어지면 낮은 가지가 받아 주고, 왼쪽 버섯이나 속 빈 나무의 통로(벽 점프)로 다시 오른다. 낮은 가지의 오른쪽 끝에 보상이 있다.
 - **F4 경로:** 왼쪽 입구 → 첫 망루에 올라 레버를 당기기 → 목책 문 → 안쪽 마당(모닥불, F1 지름길) → 두 번째 망루 → 사당 앞 언덕 → 사당에서 Dash를 얻고 9유닛 틈을 건너 F6. 틈에 떨어지면 왼쪽 선반을 밟고 사당 앞으로 되돌아온다. 레버와 문은 밧줄로 이어 관계를 보여 준다.
 - **F4 밝기:** F3 숲 바닥보다 조금 어둡고 모닥불과 횃불 주변만 밝다. 함정·불·레버·밧줄은 어둡게 하지 않는다.
+- **F5 경로:** 28×15유닛 실내. 왼쪽 문 → 체크포인트 → 얕은 물이 고인 바닥으로 내려가 돌 선반으로 제단에 오르기 → 금빛 깃털에서 Dash 획득 → 폭 9유닛 틈을 Dash로 건너 문으로 나가기. 왼쪽 벽은 높이 5유닛이라 다시 오를 수 없고, 떨어지면 선반으로 다시 오른다. F4의 가시 틈과 폭이 같아 먼저 안전하게 연습한다.
+- **F5 밝기:** 무너진 지붕에서 드는 햇빛이 가운데를 밝히고 방 양끝은 어둡다. 바람 무늬의 청록빛과 깃털의 금빛은 어둡게 하지 않는다.
 
 ### 사제들의 마을
 
@@ -165,8 +167,11 @@
 - [x] FT 디자인 확인용 Scene: `Assets/Scenes/Tests/Forest_FT_DesignTest.unity`(Build Settings 미등록). Play로 왼쪽 꼭대기에서 오른쪽 끝까지 건너기, 통나무가 떨어지고 되돌아오기, 낮은 가지에서 가시 넘기, 버섯을 밟고 다리로 되올라가기를 확인했다. 벽 점프 구간은 능력 구현 뒤에 확인한다. `Ground/ShaftCover_UntilF1`(왼쪽 통로 덮개)과 `Ground/EndWall_UntilF3`(오른쪽 끝 벽)은 맵을 연결할 때 지운다.
 - [x] F4 디자인 확정: 배치도와 디자인 한 장을 승인받았다([배치도](../../Portfolio/ProjectRE/Images/Map_Design/F4_01_Layout.png), [디자인](../../Portfolio/ProjectRE/Images/Map_Design/F4_02_Design.png)).
 - [x] F4 부품 제작: 망루(`Forest_CampWatchtower*`), 목책과 문(`Forest_CampPalisade`, `Forest_CampGate`, `Forest_CampFence`), 레버 전·후(`Forest_CampLeverOff`, `Forest_CampLeverOn`)와 밧줄, 화살 함정·화살·톱날, 사당 정면(`Forest_WindShrineFront`) 등 28개는 `Forest/`, 원경 4장(`Forest_Camp_*`)은 `Backgrounds/Forest/`에 넣었다. 횃불 불꽃(`Forest_Torch`)과 톱날 회전(`Forest_CampSaw`) 클립은 `Forest/Animations/`, 다른 맵에도 놓을 수 있는 `Forest_Torch` Prefab은 `Assets/Prefabs/Map/Environment/`에 넣었다.
-- [x] F4 디자인 확인용 Scene: `Assets/Scenes/Tests/Forest_F4_DesignTest.unity`(Build Settings 미등록). 레버를 당기고 문이 올라간 상태다. Play로 첫 망루 꼭대기까지 오르기, 꼭대기에서 목책을 넘지 못하게 막는 벽, 문 통과, 두 번째 망루를 거쳐 사당 앞까지 가기, 틈이 점프만으로는 안 되고 점프와 Dash로 건너지는 것, 선반으로 되돌아오기를 확인했다. 레버·문 작동, 화살 발사, 톱날 이동과 피해, 가시 피해, 맵 이동 기능과 적은 없다. 문을 닫힌 상태로 쓰려면 `Palisade/Gate_Open`과 `GateRope`를 3유닛 내리고 밧줄 길이를 5.28125로 바꾼다. `DashPickup_UntilF5`(사당 앞 Dash 획득물)는 F5를 만들면 지운다.
-- [ ] 나머지 숲 맵 제작(F5, F6): 맵마다 배치도 → 디자인 한 장 → 부품 → 디자인 확인용 Scene 순서로 한다.
+- [x] F4 디자인 확인용 Scene: `Assets/Scenes/Tests/Forest_F4_DesignTest.unity`(Build Settings 미등록). 레버를 당기고 문이 올라간 상태다. Play로 첫 망루 꼭대기까지 오르기, 꼭대기에서 목책을 넘지 못하게 막는 벽, 문 통과, 두 번째 망루를 거쳐 사당 앞까지 가기, 틈이 점프만으로는 안 되고 점프와 Dash로 건너지는 것, 선반으로 되돌아오기를 확인했다. 레버·문 작동, 화살 발사, 톱날 이동과 피해, 가시 피해, 맵 이동 기능과 적은 없다. 문을 닫힌 상태로 쓰려면 `Palisade/Gate_Open`과 `GateRope`를 3유닛 내리고 밧줄 길이를 5.28125로 바꾼다. `DashPickup_UntilF5`(사당 앞 Dash 획득물)는 이 맵만 열어 틈을 시험하기 위한 것으로, 실제 게임 맵에는 넣지 않는다.
+- [x] F5 디자인 확정: 배치도와 디자인 한 장을 승인받았다([배치도](../../Portfolio/ProjectRE/Images/Map_Design/F5_01_Layout.png), [디자인](../../Portfolio/ProjectRE/Images/Map_Design/F5_02_Design.png)).
+- [x] F5 부품 제작: 벽과 부조(`Forest_ShrineWall`), 바닥·천장 돌(`Forest_ShrineShell`), 제단, 돌 선반, 덩굴 5개, 물과 물줄기, 햇빛, 바람 무늬 빛, 깃털 등 16개를 `Forest/`에 넣었다. 물·물줄기·햇빛·바람 무늬 빛·깃털 클립은 `Forest/Animations/`에 있다. Dash 획득물은 `AbilityPickup`의 Variant인 `Assets/Prefabs/Map/FixedMap/WindFeatherPickup.prefab`이다.
+- [x] F5 디자인 확인용 Scene: `Assets/Scenes/Tests/Forest_F5_DesignTest.unity`(Build Settings 미등록). Play로 Dash가 없을 때 틈과 왼쪽 벽을 넘지 못하는 것, 돌 선반으로 제단에 오르기, 깃털에서 Dash를 얻고 알림이 뜨는 것, 점프와 Dash로 틈을 건너 문 앞까지 돌아오기를 확인했다. 체크포인트와 맵 이동 기능은 없다.
+- [ ] 나머지 숲 맵 제작(F6): 맵마다 배치도 → 디자인 한 장 → 부품 → 디자인 확인용 Scene 순서로 한다.
 - [ ] 원경 제작: 확정한 pixelcore 원경(마을 원경과 숲 아침 원경 완료, 어두운 숲 원경, C1 내려다보는 원경)을 레이어별 가로 반복 PNG로 만들고 `Assets/Art/Map/FixedMap/Backgrounds/{지역}/`에 넣는다. 기존 팩에서 채택한 원경 레이어도 같은 폴더에 복사해 Import 설정을 맞춘다.
 - [ ] 지형 RuleTile: 지역별 표시용 RuleTile을 `Assets/Art/Map/FixedMap/Terrain/`에 만든다. 마을은 `Village_Ground`(흙·잔디)와 그 위에 겹쳐 칠하는 `Village_Plaza`(포장)를, 숲은 `Forest_Ground`를 만들었다.
 - [ ] 기록: 월드 설계서의 지역 시트 배경 에셋 행과 에셋 목록에 맵별 확정 에셋과 준비한 에셋 경로를 쓴다. 마일스톤 2단계 에셋 결정을 완료로 바꾸고 이 계획서는 삭제한다.
