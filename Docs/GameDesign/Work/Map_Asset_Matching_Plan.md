@@ -69,6 +69,7 @@
 - **F2 경로:** 입구 → 첫 Goblin → 10유닛 구덩이를 통나무 두 개로 건너기 → 버섯 발판을 밟고 언덕 위 → 내려가 F3. 부서지는 벽은 언덕 아래쪽에 있고 그 뒤가 숨은 방이다.
 - **F3 경로:** 왼쪽 위 입구 → 거대한 나무 속을 지나 오른쪽 가지 → 선반 버섯·큰 버섯을 밟고 내려가기 → 나무 속 쉼터(체크포인트) → 왼쪽 발판 두 개 → 뿌리 아치 아래 숲 바닥 → F4. 단차가 모두 2.4유닛 이하라 되돌아 올라갈 수 있다. 쉼터 위의 빈 통로는 벽 점프로 나무 꼭대기(보상, FT 연결)에 오르는 길이다.
 - **F3 밝기:** 부품은 낮 색으로 그리고 높이에 따라 어둡게 한다. 위는 F2와 비슷하고 바닥이 가장 어둡다. 가시·등불·빛나는 버섯·체크포인트·보상은 어둡게 하지 않아 어두운 곳에서도 보인다.
+- **FT 경로:** F1 거대한 나무의 통로로 올라와 부러진 꼭대기에서 시작 → 가지와 버섯 → 밧줄 다리 → 속 빈 나무 → 떨어지는 통나무 두 개 → F3 위층 가지. 떨어지면 낮은 가지가 받아 주고, 왼쪽 버섯이나 속 빈 나무의 통로(벽 점프)로 다시 오른다. 낮은 가지의 오른쪽 끝에 보상이 있다.
 
 ### 사제들의 마을
 
@@ -157,7 +158,10 @@
 - [x] F3 디자인 확정: 배치도와 디자인 한 장을 승인받았다([배치도](../../Portfolio/ProjectRE/Images/Map_Design/F3_01_Layout.png), [디자인](../../Portfolio/ProjectRE/Images/Map_Design/F3_02_Design.png)).
 - [x] F3 부품 제작: 거대한 나무(`Forest_DeepTree*`)와 가지(`Forest_DeepBranch*`), 절벽 돌·흙, 큰 버섯, 가시, 빛 등 33개는 `Forest/`, 높이에 따라 어두워지는 원경 4장(`Forest_Deep_*`)은 `Backgrounds/Forest/`에 넣었다. `Forest_Deep*`은 F3 높이에 맞춘 어둠이 그림에 들어 있고, F1·F2 부품과 타일은 Renderer·Tilemap 색으로 어둡게 한다. 다른 숲 맵에도 놓을 수 있는 `Forest_Lantern`·`Forest_GlowMushrooms*`·`Forest_GroundFog` Prefab은 `Assets/Prefabs/Map/Environment/`에 넣었다.
 - [x] F3 디자인 확인용 Scene: `Assets/Scenes/Tests/Forest_F3_DesignTest.unity`(Build Settings 미등록). Play로 왼쪽 위에서 오른쪽 아래까지 내려가기, 바닥에서 쉼터와 위층 가지까지 되올라가기, 바닥 가시 뛰어넘기, 등불·빛나는 버섯·안개 움직임을 확인했다. 바닥의 옅은 안개(`Effects/Forest_GroundFog`)는 켠 화면과 끈 화면을 비교해 유지하기로 정했다. 벽 점프 능력이 없어 나무 꼭대기 오르기는 확인하지 못했다. 가시 피해·체크포인트·보상 획득·맵 이동 기능과 적은 없다.
-- [ ] 나머지 숲 맵 제작(FT, F4, F5, F6): 맵마다 배치도 → 디자인 한 장 → 부품 → 디자인 확인용 Scene 순서로 한다.
+- [x] FT 디자인 확정: 배치도와 디자인 한 장을 승인받았다([배치도](../../Portfolio/ProjectRE/Images/Map_Design/FT_01_Layout.png), [디자인](../../Portfolio/ProjectRE/Images/Map_Design/FT_02_Design.png)).
+- [x] FT 부품 제작: 나무 꼭대기(`Forest_Treetop*`), 속 빈 나무(`Forest_HollowTree*`), 가지(`Forest_Bough*`, `Forest_BridgeBough`), 밧줄 다리(`Forest_RopeBridge*`) 등 16개는 `Forest/`, 위에서 내려다본 나뭇잎 바다 3장(`Forest_Treetops_*`)은 `Backgrounds/Forest/`에 넣었다. 하늘·성·통나무·버섯 발판·식물과 나뭇잎·빛 먼지 효과는 F1·F2 것을 다시 쓴다.
+- [x] FT 디자인 확인용 Scene: `Assets/Scenes/Tests/Forest_FT_DesignTest.unity`(Build Settings 미등록). Play로 왼쪽 꼭대기에서 오른쪽 끝까지 건너기, 통나무가 떨어지고 되돌아오기, 낮은 가지에서 가시 넘기, 버섯을 밟고 다리로 되올라가기를 확인했다. 벽 점프 구간은 능력 구현 뒤에 확인한다. `Ground/ShaftCover_UntilF1`(왼쪽 통로 덮개)과 `Ground/EndWall_UntilF3`(오른쪽 끝 벽)은 맵을 연결할 때 지운다.
+- [ ] 나머지 숲 맵 제작(F4, F5, F6): 맵마다 배치도 → 디자인 한 장 → 부품 → 디자인 확인용 Scene 순서로 한다.
 - [ ] 원경 제작: 확정한 pixelcore 원경(마을 원경과 숲 아침 원경 완료, 어두운 숲 원경, C1 내려다보는 원경)을 레이어별 가로 반복 PNG로 만들고 `Assets/Art/Map/FixedMap/Backgrounds/{지역}/`에 넣는다. 기존 팩에서 채택한 원경 레이어도 같은 폴더에 복사해 Import 설정을 맞춘다.
 - [ ] 지형 RuleTile: 지역별 표시용 RuleTile을 `Assets/Art/Map/FixedMap/Terrain/`에 만든다. 마을은 `Village_Ground`(흙·잔디)와 그 위에 겹쳐 칠하는 `Village_Plaza`(포장)를, 숲은 `Forest_Ground`를 만들었다.
 - [ ] 기록: 월드 설계서의 지역 시트 배경 에셋 행과 에셋 목록에 맵별 확정 에셋과 준비한 에셋 경로를 쓴다. 마일스톤 2단계 에셋 결정을 완료로 바꾸고 이 계획서는 삭제한다.
