@@ -107,6 +107,7 @@
 - **종탑 안팎:** V3 종탑 바깥은 V5와 같은 문 아치·좁은 창·종을 쓴다. 바깥은 거리 카메라에 종이 보이도록 실제 비율보다 낮게 그렸다.
 - **V7 경로:** 위층을 왼쪽에서 오른쪽으로 지나 내려가면 체크포인트가 있고, 이어서 아래층 보스 방에 들어간다. 이기면 왼쪽 통로로 올라가 입구로 돌아온다. 통로 위 쇠격자는 아래에서만 올라올 수 있는 한쪽 방향 발판이라 보스를 건너뛸 수 없다.
 - **V7 상태:** 초록 불은 대사제를 이기면 꺼지고 돌이 푸른색으로 돌아온다. 창살은 교전 중에만 닫히며 기존 `BossArenaBarriers`를 쓴다. 보스 방의 관 두 개는 앞을 걸어 지나갈 수 있는 한쪽 방향 발판이다.
+- **마을의 움직임:** 촛불·등불·능력 획득물·새어 나오는 빛·굴뚝 연기·풀·묘지 안개만 움직인다. 굴뚝 연기는 사람이 사는 V1에만, 안개는 V6에만 둔다. 꺼진 가로등·빈집·마른 나무·가구·묘지 가시는 움직이지 않는다.
 - **묘지 가시 표시:** 붉은 줄기와 끝이 붉은 밝은 뼈색 가시로 그리고, 이 색은 배경 식물에 쓰지 않는다.
 - **원경:** pixelcore 저녁 마을 원경(하늘·산과 먼 성·지붕선과 교회 첨탑·나무선)을 쓴다. 집은 원경에 굽지 않고 별도 Sprite로 둔다.
 - **원경 배치:** 원경은 패럴랙스 레이어로 나눈다. `MapParallaxLayer` `_factor`의 시작값(가로, 세로)은 하늘 (0.95, 0.4), 산맥 (0.85, 0.4), 먼 성 (0.6, 0.4), 언덕 (0.7, 0.32), 지붕선 (0.6, 0.25), 나무선 (0.4, 0.12)이다. 성은 동굴에서 나올 때 크게 보이도록 값을 낮췄다. 실제 움직임은 5단계 배치 때 Play Mode에서 확인하고 조정한다.
@@ -152,6 +153,8 @@
 - [x] V7 불 애니메이션: `Village/Animations/`의 `Crypt_Ritual`(초록 불과 불빛)과 `Crypt_Candles`(촛불). `Crypt_Ritual`의 `Ended`를 켜면 불이 꺼지고 이긴 뒤 모습이 된다. 보스 처치와의 연결은 보스를 넣을 때 한다.
 - [x] V7 디자인 확인용 Scene: `Assets/Scenes/Tests/Village_V7_DesignTest.unity`(Build Settings 미등록). `State_BarsClosed`를 켜면 창살이 닫힌다. Play로 위층부터 보스 방을 지나 입구로 돌아오는 경로, 창살 막힘, 불 꺼짐을 확인했다. 가시 피해·체크포인트·적·보스는 없다.
 - [x] 마을 맵 7개(V1~V7) 디자인과 부품 제작을 마쳤다.
+- [x] 마을 움직임(V1~V6): 클립은 `Village/Animations/Village_*`, 여러 맵에 놓을 수 있는 `Village_CandleFlame`·`Village_LampGlow`·`Village_ChimneySmoke`·`Village_GoldenSword`(V2)·`Village_SmallBell`(V5) Prefab은 `Assets/Prefabs/Map/Environment/`에 넣었다. 풀과 안개는 숲의 `Sway_Plant` 재질과 `Forest_GroundFog`를 같이 쓴다. 두 획득물은 `Open` Trigger로 사라지며, 능력 획득 연결은 콤보·벽 점프를 구현할 때 한다. 맵마다 Play로 움직임을 확인했다.
+- [ ] 체크포인트 룬석과 떨어지는 널빤지의 움직임: 룬석은 기존 체크포인트 표시와 연결해야 하고 널빤지는 `FallingPlatform`을 고쳐야 하므로, 2차 마일스톤의 기능 작업에서 함께 만든다.
 - [x] 숲 방향 결정: F2를 에셋판과 pixelcore판으로 비교해 숲 전체를 pixelcore로 직접 만들기로 정했다.
 - [x] F2 디자인 확정: 배치도와 디자인 두 장(벽을 부수기 전·후)을 만들었다([배치도](../../Portfolio/ProjectRE/Images/Map_Design/F2_01_Layout.png), [디자인](../../Portfolio/ProjectRE/Images/Map_Design/F2_02_Design.png)).
 - [x] 숲 공용 부품과 F2 부품 제작: 나무·나뭇잎·절벽 돌·풀·버섯·통나무·밧줄·가시·숨은 방 ·햇살 등 46개는 `Forest/`, 아침 원경 6장(`Forest_Morning_*`)과 먼 성은 `Backgrounds/Forest/`, 지형은 `Terrain/Forest_Terrain.png`와 마을 타일 규칙을 그대로 쓰는 `Forest_Ground`에 넣었다. 밧줄과 풀잎 띠(`Forest_GrassBlades`)는 Sprite Renderer의 `Tiled` 크기로 길이를 바꾸고, 햇살(`Forest_LightBeam*`)은 반투명 그림으로 나무 앞에 겹친다.
