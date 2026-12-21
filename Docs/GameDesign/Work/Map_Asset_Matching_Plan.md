@@ -11,7 +11,8 @@
 - `Assets/Art/Map/FixedMap/Backgrounds/`(신규): 확정한 원경 레이어. pixelcore로 만든 원경은 프로젝트 밖 작업 폴더(`E:\Unity\Project\PixelcoreWork`)에서 만들어 PNG만 복사한다.
 - `Assets/Art/Map/FixedMap/Village/`(신규): pixelcore로 만든 마을 집·소품 Sprite. 원본은 `PixelcoreWork`에서 만들고 PNG만 복사한다.
 - `Assets/Art/Map/FixedMap/Forest/`(신규): pixelcore로 만든 숲 나무·덤불·소품 Sprite. 만드는 방식은 마을과 같다.
-- `Assets/Art/Map/FixedMap/Terrain/`: 지역 지형의 표시용 RuleTile(숲과 마을은 pixelcore로 만든 타일, 성은 Pixel2DCastle).
+- `Assets/Art/Map/FixedMap/Castle/`(신규): pixelcore로 만든 성 벽·문·석상·소품 Sprite. 만드는 방식은 마을과 같다.
+- `Assets/Art/Map/FixedMap/Terrain/`: 지역 지형의 표시용 RuleTile(숲과 마을은 pixelcore로 만든 타일).
 - 예시 화면 렌더링 이미지는 작업 세션의 임시 폴더에 두고 사용자에게 전달한다. 프로젝트에는 추가하지 않는다.
 
 ## 매칭 기준
@@ -26,6 +27,8 @@
 - **pixelcore 원경:** 맞는 원경 에셋이 없을 때 pixelcore로 만든다. 원경 없이 렌더링한 해당 지역 예시 화면을 스타일 기준 이미지로 넣는다. 출력은 512×288(PPU 32, Point, 무압축, Mesh Type `Full Rect`)이고, 레이어별로 하늘을 투명하게 자르고 가로 반복 처리한다(`PixelcoreWork/tools/export-tiling-layers.sh`).
 - **pixelcore 마을:** 마을은 에셋 팩을 쓰지 않고 pixelcore로 원경·지형·집·소품을 모두 직접 만든다. 맵 전체 디자인을 한 장으로 먼저 그려 확인하고, 같은 장면 설정(팔레트·조명)에서 원경 레이어와 집·소품 Sprite를 나눠 뽑는다. 집·소품은 밀도 32(PPU 32)로 그리고 바닥 중앙을 기준점으로 둔다. 빛(저녁빛·창 불빛·등불)은 그림에 굽고, 광장은 따뜻하게, 외곽·묘지는 차갑게 지역별로 굽는다. 6px 이하의 작은 디테일은 뭉개지므로 상자·자루·간판처럼 큰 형태로 디자인한다.
 - **pixelcore 숲:** 숲도 마을과 같은 방식으로 모두 직접 만든다. 흙·잔디·나무·덤불·풀·버섯은 숲 공용 부품으로 한 번만 만들어 모든 숲 맵에서 쓰고, 맵마다 새로 그리는 것은 망루·사당처럼 그 맵에만 있는 특징물로 줄인다. 캐릭터 바로 뒤의 덤불은 무늬 없이 어두운 단색과 밝은 윗선만 두어 캐릭터가 잘 보이게 한다.
+- **pixelcore 성:** 성도 모두 직접 만든다. 돌·아치·쇠창살·깃발·석상은 공용 그리기 코드(`PixelcoreWork/tools/castle_kit.py`)로 그려 모든 성 맵에서 쓴다.
+- **디테일 기준:** 모든 맵의 그림은 숲 맵(F1~F6) 수준에 맞춘다. 돌·기와·널빤지는 하나마다 밝은 면과 그늘진 면을 두고, 석상·문처럼 큰 물건은 무늬만 넣지 않고 형태를 나눠 그린다. 캐릭터 바로 뒤의 벽은 밟는 지형보다 차분하게 그린다. F2·F3 게임 화면과 나란히 놓고 확인한다. 마을 맵은 공용 그리기 코드(`PixelcoreWork/tools/rich_kit.py`)로 그린다.
 - **Cainos 소품:** 쓰지 않는다. 숲에서만 쓸 예정이었지만 숲을 pixelcore로 만들기로 했다.
 - **제외 에셋:** Medieval FREE(평면 채색·원색 팔레트라 다른 에셋과 화풍이 맞지 않는다), FeonY(애니메이션 배경), NovaDevs Skull Garden 타일, Mossy Cavern 타일, WeatherFXFree의 DemoArt. 모두 고해상도 채색이거나 연출용이라 지형과 화풍이 다르다. Mossy Cavern의 BlueWizard 몬스터는 캐릭터 에셋이라 제외하지 않는다.
 
@@ -115,15 +118,19 @@
 
 ### 성
 
-원안을 그대로 쓴다. 모든 맵은 Pixel2DCastle(밀도 32, Grid 셀 0.5)이다.
+성은 모두 pixelcore로 직접 만든다. C1을 같은 배치로 Pixel2DCastle 에셋판과 pixelcore판으로 만들어 비교했다. 에셋판은 캐릭터가 잘 보이고 빠르지만, 바로 이어지는 마을과 화풍이 다르고 기사 석상과 뾰족지붕 탑이 없다. 게임 구조(락·보상·체크포인트·연결)는 월드 설계서와 같게 유지한다.
 
-| 맵 | 지형·원경 | 확인할 점 |
+| 맵 | 특징물 | 확인할 점 |
 | --- | --- | --- |
-| C1 성문 다리 | `walls`·`terrain`, 원경은 `background` + pixelcore로 만든 내려다보이는 숲·마을 원경 | 내려다보는 원경이 성 지형과 화풍이 맞는지 |
-| C2 성벽 | `walls`·`walls_side_top`, 원경 `walls_far`·`background` | 벽 점프 벽면이 시각적으로 구분되는지 |
-| C3 내부 홀·회랑 | `walls`·`ground`·`env_objects`·`wood_env`, 도개교는 `wood_env` | 끊긴 회랑 표현 |
-| C4 탑 | `walls`·`walls_side_top` | 세로 4화면 반복감 |
-| C5 꼭대기 | `walls`·`terrain`, 원경 `background` | 보스 전투 구역 가독성 |
+| C1 성문 다리 | 기사 석상이 선 돌다리, 닫힌 성문, 벽 점프 틈, 내려다보이는 숲·마을과 저녁놀 원경 | 부품으로 재현한 화면이 디자인과 같은지 |
+| C2 성벽 | 성벽 위 길, 원경의 성 날개와 산 | 벽 점프 벽면이 시각적으로 구분되는지 |
+| C3 내부 홀·회랑 | 넓은 홀, 끊긴 회랑, 도개교, C1 성문을 여는 레버 | 끊긴 회랑 표현 |
+| C4 탑 | 세로로 긴 탑 내부 | 세로 4화면 반복감 |
+| C5 꼭대기 | 하늘이 열린 탑 꼭대기 | 보스 전투 구역 가독성 |
+
+- **C1 배치:** 40×14유닛. 왼쪽 벼랑길(V2 뒷문에서 들어옴, 체크포인트) → 기사 석상 사이 → 내려앉은 다리 → 성문 앞(적 소수) → 오른쪽 벽 점프 틈을 올라 C2로 간다.
+- **C1 성문:** 닫힌 성문은 C3 안쪽의 레버로 열며, 열리면 C3 → C1 지름길이 된다. 쇠창살은 통로와 벽 사이의 별도 Sprite라 위로 올리면 벽 뒤로 숨는다.
+- **C1 벽 점프 틈:** 왼쪽 벽은 바닥에서 3유닛 위부터 시작하고 틈 쪽에서만 막는다. 성문 앞을 뛰어다닐 때 걸리지 않는다.
 
 ## 핵심 단계
 
@@ -133,7 +140,7 @@
 - [x] 마을 V1 제작: 디자인 한 장을 승인받고 부품으로 나눠 미리보기 Scene에서 재현했다. 원경 5장과 먼 성은 `Backgrounds/Village/`, 집·소품·동굴 입구 20개는 `Village/`, 지형 타일은 `Terrain/Village_Terrain.png`, 숲 쪽 동굴 입구는 `Objects/Sprites/Forest_CaveEntrance.png`에 넣었다(모두 `Assets/Art/Map/FixedMap/` 아래).
 - [x] V1 디자인 확인용 Scene: `Assets/Scenes/Tests/Village_V1_DesignTest.unity`에 부품을 배치했다. 확인 전용이며 Build Settings에 넣지 않고, 실제 V1은 5단계에서 새로 배치한다.
 - [x] V3 디자인 확정: 배치도와 디자인 한 장을 승인받았다([배치도](../../Portfolio/ProjectRE/Images/Map_Design/V3_01_Layout.png), [디자인](../../Portfolio/ProjectRE/Images/Map_Design/V3_02_Design.png)).
-- [x] V3 부품 제작: 집·종탑·소품 20개는 `Village/`, 차가운 저녁 원경 5장은 `Backgrounds/Village/Village_Dusk_*`, 지형은 V1 타일을 V3 색으로 바꾼 `Terrain/Village_Dusk_Terrain.png`에 넣었다. 타일 규칙은 V1 RuleTile을 그대로 쓰는 `RuleOverrideTile`(`Village_Dusk_Ground`, `Village_Dusk_Plaza`)로 연결했다.
+- [x] V3 부품 제작: 집·종탑·소품 20개는 `Village/`, 차가운 저녁 원경 5장은 `Backgrounds/Village/Village_Dusk_*`, 지형은 `Terrain/Village_Dusk_Terrain.png`에 넣었다. 타일 규칙은 V1 RuleTile을 그대로 쓰는 `RuleOverrideTile`(`Village_Dusk_Ground`, `Village_Dusk_Plaza`)로 연결했다.
 - [x] V3 디자인 확인용 Scene: `Assets/Scenes/Tests/Village_V3_DesignTest.unity`(Build Settings 미등록). Play로 거리 양 끝 이동, 카메라 범위, 골목 벽 충돌, 지붕 걷기를 확인했다. 벽 점프 능력은 아직 없다.
 - [x] 월드 설계서에 V3 결정 반영: 지붕 귀환길 삭제, V3 크기, 능력 이름 "벽 점프" 통일.
 - [x] V6 디자인 확정: 배치도와 디자인 한 장을 승인받았다([배치도](../../Portfolio/ProjectRE/Images/Map_Design/V6_01_Layout.png), [디자인](../../Portfolio/ProjectRE/Images/Map_Design/V6_02_Design.png)).
@@ -179,7 +186,14 @@
 - [x] F6 디자인 확정: 배치도와 두 상태의 디자인을 승인받았다([배치도](../../Portfolio/ProjectRE/Images/Map_Design/F6_01_Layout.png), [디자인](../../Portfolio/ProjectRE/Images/Map_Design/F6_02_Design.png)).
 - [x] F6 부품 제작: 불탄 나무·그루터기·통나무·땅과 불씨(`Forest_Burnt*`), 동굴 입구·표지판·등불(`Forest_Cave*`), 장벽(`Forest_RootBarrier*`) 등 21개를 `Forest/`에, 원경 4장(`Forest_Clearing_*`)을 `Backgrounds/Forest/`에 넣었다. Prefab은 `Assets/Prefabs/Map/Environment/`의 `Forest_RootBarrier`(켜면 땅에서 솟은 뒤 계속 탄다), `Forest_CaveLantern`, `Forest_Embers`, `Forest_Smoke`다. 동굴 입구는 `Forest_CaveToVillage`를 쓰고, 먼저 만든 `Forest_CaveEntrance`는 쓰지 않는다.
 - [x] F6 디자인 확인용 Scene: `Assets/Scenes/Tests/Forest_F6_DesignTest.unity`(Build Settings 미등록). `State_Fight`와 `State_Won`을 켜고 꺼서 두 상태를 본다. Play로 왼쪽 턱에서 동굴까지 걷기, 턱으로 되돌아 오르기, 장벽이 솟는 움직임, 등불이 켜진 상태를 확인했다. 보스는 그림이고 장벽은 길을 막지 않는다. 검기 경고 표시가 배경에서 잘 보이는지, 보스 처치에 맞춘 장벽과 등불의 작동, 맵 이동은 확인하지 않았다.
-- [ ] 원경 제작: 확정한 pixelcore 원경(마을 원경과 숲 아침 원경 완료, 어두운 숲 원경, C1 내려다보는 원경)을 레이어별 가로 반복 PNG로 만들고 `Assets/Art/Map/FixedMap/Backgrounds/{지역}/`에 넣는다. 기존 팩에서 채택한 원경 레이어도 같은 폴더에 복사해 Import 설정을 맞춘다.
+- [x] 성 방향 결정: C1을 에셋판과 pixelcore판으로 비교해 성 전체를 pixelcore로 직접 만들기로 정했다.
+- [x] C1 디자인 확정: 배치도와 디자인 한 장을 승인받았다([배치도](../../Portfolio/ProjectRE/Images/Map_Design/C1_01_Layout.png), [디자인](../../Portfolio/ProjectRE/Images/Map_Design/C1_02_Design.png)).
+- [x] C1 부품 제작: 다리·절벽·성문·쇠창살·벽 점프 벽·석상·깃발·담쟁이 등 `Castle_*` 23개를 `Castle/`에, 원경 7장(`Castle_Gate_*`)을 `Backgrounds/Castle/`에 넣었다. 불꽃이 움직이는 화로는 `Assets/Prefabs/Map/Environment/Castle_FireBasket.prefab`이고, 깃발과 담쟁이는 `Sway_Vine` 재질로 흔들린다.
+- [x] C1 디자인 확인용 Scene: `Assets/Scenes/Tests/Castle_C1_DesignTest.unity`(Build Settings 미등록). Play로 다리 끝까지 걷기, 내려앉은 구간에서 점프로 올라오기, 성문 앞에서 벽에 걸리지 않고 뛰기, 틈 안에서 양쪽 벽에 막히는 것을 확인했다. 벽 점프 능력, 성문 레버, 체크포인트, 맵 이동 기능은 없다.
+- [ ] 마을 디테일 보강: V1~V7을 위 디테일 기준에 맞춰 다시 그린다. 그림은 같은 이름·기준점으로 바꿔 Scene 배치와 충돌을 유지하고, 맵마다 Play로 다시 확인한다.
+  - [x] V3: 집·종탑·소품 20개, 원경 5장, 땅 타일을 바꿨다. Play로 거리 걷기, 지붕 위에 서는 높이, 등불 위치가 그대로인 것을 확인했다.
+  - [ ] V1, V2, V4, V5, V6, V7: V5 안쪽의 문 아치·좁은 창·종·벽 점프 벽은 V3 종탑 바깥과 같게 그린다.
+- [ ] 원경 제작: 확정한 pixelcore 원경(마을 원경과 숲 아침 원경 완료, 어두운 숲 원경)을 레이어별 가로 반복 PNG로 만들고 `Assets/Art/Map/FixedMap/Backgrounds/{지역}/`에 넣는다. 기존 팩에서 채택한 원경 레이어도 같은 폴더에 복사해 Import 설정을 맞춘다.
 - [ ] 지형 RuleTile: 지역별 표시용 RuleTile을 `Assets/Art/Map/FixedMap/Terrain/`에 만든다. 마을은 `Village_Ground`(흙·잔디)와 그 위에 겹쳐 칠하는 `Village_Plaza`(포장)를, 숲은 `Forest_Ground`를 만들었다.
 - [ ] 기록: 월드 설계서의 지역 시트 배경 에셋 행과 에셋 목록에 맵별 확정 에셋과 준비한 에셋 경로를 쓴다. 마일스톤 2단계 에셋 결정을 완료로 바꾸고 이 계획서는 삭제한다.
 

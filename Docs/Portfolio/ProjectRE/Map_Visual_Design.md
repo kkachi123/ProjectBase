@@ -71,3 +71,4 @@ flowchart LR
 | V5 종탑 | 어두운 방에서 하늘이 열린 종루까지, 무너진 계단을 오르는 탑 | [보기](Images/Map_Design/V5_01_Layout.png) | [보기](Images/Map_Design/V5_02_Design.png) | [보기](Images/Map_Design/V5_03_InGame.png) |
 | V6 묘지 | 달빛만 남은 묘지 끝에서, 낯선 빛이 새는 납골당으로 이끌리는 길 | [보기](Images/Map_Design/V6_01_Layout.png) | [보기](Images/Map_Design/V6_02_Design.png) | [보기](Images/Map_Design/V6_03_InGame.png) |
 | V7 납골당·보스 | 달빛이 닿는 입구에서 초록 불이 타는 의식의 방까지 내려가는 길. 이기면 불이 꺼지고 돌아갈 길이 열린다 | [보기](Images/Map_Design/V7_01_Layout.png) | [보기](Images/Map_Design/V7_02_Design.png) | [보기](Images/Map_Design/V7_03_InGame.png) |
+| C1 성문 다리 | 지나온 숲과 마을이 저녁놀 아래 내려다보이는 다리. 닫힌 성문의 불빛과 깃발로 시선을 모으고, 오르는 길은 그 옆의 밝은 모서리 돌로 알려 준다 | [보기](Images/Map_Design/C1_01_Layout.png) | [보기](Images/Map_Design/C1_02_Design.png) | [보기](Images/Map_Design/C1_03_InGame.png) |
