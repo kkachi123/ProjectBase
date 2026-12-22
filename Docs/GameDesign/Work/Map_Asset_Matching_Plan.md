@@ -135,6 +135,8 @@
 - **C2 숨은 턱:** 탑에서 위로 오르지 않고 왼쪽 낮은 아치로 나가 내려선다. 아래 성벽길에서는 점프로 닿지 않는다. 보상은 담쟁이가 절반쯤 가린다.
 - **C3 배치:** 72×20유닛. 왼쪽 위 C2 문 → 홀 바닥 → 벽 점프로 회랑에 오름 → 끊긴 회랑(폭 9, Dash) → 무너지는 바닥 → 도개교 레버 → 내려온 도개교를 건너 C4로 간다. 회랑 위에는 화염, 홀 바닥에는 톱날이 있다. 오른쪽 위 옆방(폭 9, Dash)에 보상이 있다.
 - **C3 지름길:** 홀 왼쪽 끝의 레버로 C1 성문을 연다. 손잡이가 붉은 것은 조작하는 레버다. 도개교는 올라간 그림과 내려온 그림을 따로 두고 상태에 맞게 바꾼다.
+- **C4 배치:** 18×40유닛, 네 층. 왼쪽 아래 C3 문(체크포인트) → 오른쪽 벽 점프 → 스파이크 헤드 둘이 매달린 방 → 왼쪽 벽 점프 → 파란 마법사가 지키는 서재 → 오른쪽 벽 점프 → 폭 9(Dash) → 왼쪽 벽 점프 → 벽에서 Dash로 꼭대기 → C5 문. 건너지 못하면 서재 바닥에 내려선다. 보상은 없다.
+- **C4 층 구분:** 세로 반복감을 줄이려고 층마다 다른 방(파수 방·쇠사슬 방·서재·무너진 꼭대기)으로 꾸미고, 위로 갈수록 벽을 밝게 하고 하늘을 넓힌다. 푸른 불꽃은 서재에만 쓴다. 오를 수 없는 곳에는 계단처럼 보이는 그림을 두지 않는다.
 
 ## 핵심 단계
 
@@ -200,6 +202,10 @@
 - [x] C3 디자인 확정: 배치도와 디자인 한 장을 승인받았다([배치도](../../Portfolio/ProjectRE/Images/Map_Design/C3_01_Layout.png), [디자인](../../Portfolio/ProjectRE/Images/Map_Design/C3_02_Design.png)).
 - [x] C3 부품 제작: 벽·회랑·도개교 두 상태·레버·무너지는 바닥 판·현수막·달빛 등 `Castle_*` 44개를 `Castle/`에, 창밖 원경 8장(`Castle_Hall_*`)을 `Backgrounds/Castle/`에 넣었다. 화염과 톱날은 `Castle/Animations/`의 `Castle_FlameJet`, `Castle_SawDisc` 클립으로 움직인다. 화로는 `Castle_FireBasket`, 촛불은 `Village_CandleFlame`, 보상 자리는 `Village_HouseInReward`를 다시 쓴다.
 - [x] C3 디자인 확인용 Scene: `Assets/Scenes/Tests/Castle_C3_DesignTest.unity`(Build Settings 미등록, 도개교는 내려온 상태로 시작). Play로 홀에 내려가기, 회랑의 틈이 점프만으로는 안 되고 점프와 Dash로 건너지는 것, 옆방에 다녀오기, 도개교를 건너 C4 쪽 끝까지 가기, 도개교가 올라간 상태로 물길에서 나오기를 확인했다. 노란 발판으로 회랑에 오르는 구간은 사용자가 직접 플레이해 확인했다. `TEMP_ClimbSteps_UntilWallJump`(노란 발판), `DashPickup_ForTest`, `TEMP_WayToC4`(끝막이 벽)는 시험용이며 실제 게임 맵에는 넣지 않는다. 벽 점프 능력, 레버 작동, 바닥 무너짐, 화염·톱날 피해, 보상 획득, 맵 이동 기능과 적은 없다.
+- [x] C4 디자인 확정: 배치도와 디자인 한 장을 승인받았다([배치도](../../Portfolio/ProjectRE/Images/Map_Design/C4_01_Layout.png), [디자인](../../Portfolio/ProjectRE/Images/Map_Design/C4_02_Design.png)).
+- [x] C4 부품 제작: 탑 벽·바닥·벽 점프 벽·책장·갑옷 걸이·망원경·톱니·담쟁이·달빛 등 `Castle_*` 36개를 `Castle/`에, 창밖 원경 11장(`Castle_Tower_*`)을 `Backgrounds/Castle/`에 넣었다. 푸른 촛불은 `Castle_CandleFlameBlue` 클립과 Prefab으로 움직인다. 화로는 `Castle_FireBasket`, 체크포인트는 `Village_CheckpointRune`을 다시 쓴다. 현수막은 `Sway_Banner` Material로 물결이 끝쪽으로 흐르듯 흔들리며, C1~C3의 현수막 10장에도 같은 Material을 쓴다.
+- [x] C4 스파이크 헤드: `Assets/Prefabs/Trap/SpikeHead/Castle_SpikeHead.prefab`. 기존 `SpikeHead` Prefab에서 그림과 충돌 크기만 바꾸고 동작 코드(`SpikeHeadTrap`)는 그대로 쓴다. 사슬은 머리를 따라 내려오고, 천장 위로 올라간 부분은 Sprite Mask로 가린다.
+- [x] C4 디자인 확인용 Scene: `Assets/Scenes/Tests/Castle_C4_DesignTest.unity`(Build Settings 미등록). Play로 1층부터 꼭대기까지 노란 발판으로 오르기, Dash가 필요한 두 곳이 점프만으로는 안 되고 점프와 Dash로 건너지는 것, 실패하면 서재에 내려서는 것, 스파이크 헤드가 떨어져 피해를 주고 돌아가는 것, 멈추지 않고 지나가면 맞지 않는 것을 확인했다. `TEMP_ClimbSteps_UntilWallJump`(노란 발판), `DashPickup_ForTest`, `TEMP_WayToC3`·`TEMP_WayToC5`(끝막이 벽)는 시험용이며 실제 게임 맵에는 넣지 않는다. 벽 점프 능력, 체크포인트 작동, 맵 이동 기능과 적은 없다. 마지막 벽에서 Dash로 건너는 거리는 벽 점프 능력을 만든 뒤 다시 잰다.
 - [x] 마을 디테일 보강: V1~V7을 위 디테일 기준에 맞춰 다시 그렸다. 그림은 같은 이름·기준점으로 바꿔 Scene 배치와 충돌을 유지하고, 맵마다 Play로 다시 확인한다.
   - [x] V3: 집·종탑·소품 20개, 원경 5장, 땅 타일을 바꿨다. Play로 거리 걷기, 지붕 위에 서는 높이, 등불 위치가 그대로인 것을 확인했다.
   - [x] V1: 집·예배당·동굴·소품 20개, 원경 5장, 땅 타일을 바꿨다. 산 위의 성은 그대로 쓴다. 룬석(`Village_CheckpointRune`)은 C1·F1·F3·F5에도 함께 쓰이므로 네 맵에서도 바닥에 맞게 서는 것을 확인했다.
