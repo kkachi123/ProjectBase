@@ -27,11 +27,14 @@ flowchart LR
     Exit["MapExit<br>MapDoor · MapEdgeExit"] -- TravelTo --> ARM
     Death["PlayerController<br>사망 완료"] -- FailRun --> ARM
     ARM --> Travel[MapTravelFlow]
+    Hazard["ReturnHazard<br>가시 접촉"] -- ReturnFromHazard --> ARM
     ARM --> Resp[RespawnFlow]
+    ARM --> HR[HazardReturnFlow]
     ARM --> Spawner[RunPlayerSpawner]
     ARM --> Entry[MapEntryService]
     Travel --> ST[ScreenTransition]
     Resp --> ST
+    HR --> ST
     Travel --> Entry
     Resp --> Entry
     Resp --> Spawner
@@ -44,9 +47,9 @@ flowchart LR
 | --- | --- | --- |
 | `SceneFlowManager` | Title `Managers` | Title↔Play 전환과 페이드·로딩. Play 로드 후 `StartRun`을 기다리고, `Playing`이 아니면 Title로 돌아간다. |
 | `AdventureRunManager` | Title `Managers` | Run 상태와 시작·이동·종료 분기. 시작 맵(`_startMapScene`)·입장 id(`_startEntryId`)를 가지며, `Start`에서 아래 절차 객체를 조립한다. 공개 API는 `StartRun`·`TravelTo`·`EndRun`·`FailRun`·`ClearRun`. |
-| `MapEntryService` | Run 절차(C#) | 맵 Scene 교체, 입장 위치 확인(`EntryPosition`), 카메라 경계 지정. |
+| `MapEntryService` | Run 절차(C#) | 맵 Scene 교체, 입장 위치 확인(`EntryPosition`), 카메라 경계 지정. 가시 복귀 지점(`HazardReturnPosition`)을 보관하고 맵에 들어올 때 입장 위치로 초기화한다. |
 | `RunPlayerSpawner` | Run 절차(C#) | Player 생성, Play 씬 이동, 한 프레임 뒤 등록·카메라 연결. |
-| `MapTravelFlow`·`RespawnFlow` | Run 절차(C#) | 맵 이동 절차와 사망 복귀 절차. |
+| `MapTravelFlow`·`RespawnFlow`·`HazardReturnFlow` | Run 절차(C#) | 맵 이동, 사망 복귀, 가시 복귀 절차. |
 | `ScreenTransition` | Run 절차(C#) | 화면 가림(`Cover`: 페이드·일시정지)과 해제(`Reveal`). 암전은 `UIOverlayController`가 그린다. |
 | `MapSceneLoader` | Title `Managers` | 맵 Scene 하나의 Unload·Additive 로드와 Active Scene 지정. 등록된 `MapRoot`를 `CurrentMap`으로 둔다. |
 | `MapRoot`·`MapEntryPoint` | 맵 Scene | 맵 루트(입장 위치 목록 `_entryPoints`, 카메라 경계 `_cameraBounds`)와 입장 id·위치. |
@@ -55,6 +58,8 @@ flowchart LR
 | `MapExit` | 맵 Scene(추상) | 목적지(`_targetScene`·`_targetEntryId`)를 갖고 `TravelTo`로 이동을 요청한다. 언제 나갈지는 구현 클래스가 정한다. |
 | `MapDoor` | 맵 Scene | 상호작용하면 나가는 문. `_lock`(`DoorLock`)이 있으면 허용할 때만 이동하고 문소리를 낸다. |
 | `MapEdgeExit` | 맵 Scene | 살아 있는 Player가 닿으면 나가는 맵 가장자리. |
+| `HazardReturnPoint` | 맵 Scene | Player가 지나가면 자기 위치를 가시 복귀 지점으로 알린다. |
+| `ReturnHazard` | 맵 Scene | Player가 닿으면 피해를 주고, 살아 있으면 복귀를 요청하는 가시. |
 | `BossEndingTrigger` | 보스방 맵 Scene | 보스 사망 연출이 끝나 사라지면 지연 시간 뒤 `EndRun`을 호출한다. |
 | `BossArenaBarriers` | 보스방의 `BossArena` | 교전하면 장벽의 안쪽 면을 구역 양 끝에 맞추고 표시와 충돌을 함께 켠다. 교전 종료 시 둘 다 끈다. |
 | `BossArenaCamera` | 보스방의 `BossArena` | Player를 수평 추적하며 장벽 바깥 면까지 화면에 담는다. 교전 종료 시 `MapRoot.CameraBounds`로 복구한다. |
@@ -86,6 +91,20 @@ flowchart LR
 - `Playing`이 아니거나 이미 이동 중이면 무시한다.
 - Player는 새로 만들지 않고 `MoveCurrentPlayer`가 `Rigidbody2D` 위치와 Transform을 옮기고 속도를 0으로 만든다. 시작·이동·리스폰 모두 바닥에 닿은 위치에 세우므로 화면이 밝아질 때 떨어지지 않는다. 카메라는 `ResetCameraPosition`으로 즉시 맞춘다. 이동 중에도 방향키 입력은 유지돼, 누르고 있으면 도착한 뒤 이어서 걷는다.
 - 가장자리 영역은 카메라 경계 바깥에 있어 Player가 화면을 벗어난 뒤 페이드가 시작된다. 조건이 있는 길은 가장자리에 잠금을 두지 않고 앞을 막는 장벽으로 만든다.
+
+## 가시 복귀
+
+```mermaid
+flowchart LR
+    A["ReturnHazard 접촉<br>피해"] --> B{"체력 0"}
+    B -- 아니오 --> C["Cover<br>정지 후 페이드"] --> D["Player를 시작 상태로<br>복귀 지점으로 이동"] --> E["Reveal<br>재개 · 페이드 해제"]
+    B -- 예 --> F["사망 · 리스폰"]
+```
+
+- 맵을 다시 로드하지 않으므로 적과 발판의 상태가 유지된다. 복귀 지점은 저장하지 않는다.
+- 무적 중에 닿으면 피해 없이 복귀한다. 이때는 피격으로 Dash가 끊기지 않으므로, 복귀할 때 `PlayerController.ReturnToInitialState`로 진행 중인 동작을 끝낸다.
+- 맵 이동·리스폰 중(`IsTraveling`)에는 복귀 요청을 무시한다.
+- 톱날 등 다른 함정은 `TrapContactDamage`로 피해만 준다.
 
 ## 리스폰과 Run 종료
 
