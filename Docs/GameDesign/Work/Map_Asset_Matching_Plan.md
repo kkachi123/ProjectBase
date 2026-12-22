@@ -131,6 +131,8 @@
 - **C1 배치:** 40×14유닛. 왼쪽 벼랑길(V2 뒷문에서 들어옴, 체크포인트) → 기사 석상 사이 → 내려앉은 다리 → 성문 앞(적 소수) → 오른쪽 벽 점프 틈을 올라 C2로 간다.
 - **C1 성문:** 닫힌 성문은 C3 안쪽의 레버로 열며, 열리면 C3 → C1 지름길이 된다. 쇠창살은 통로와 벽 사이의 별도 Sprite라 위로 올리면 벽 뒤로 숨는다.
 - **C1 벽 점프 틈:** 왼쪽 벽은 바닥에서 3유닛 위부터 시작하고 틈 쪽에서만 막는다. 성문 앞을 뛰어다닐 때 걸리지 않는다.
+- **C2 배치:** 36×30유닛. C1의 틈으로 올라옴 → 아래 성벽길(Skeleton 기사) → 첫 벽 점프 → 무너진 성벽(폭 9, Dash) → 둘째 벽 점프 → 위 성벽길(화살 함정) → 파란 마법사가 지키는 단 → C3 문. 떨어지면 아래 성벽길에 내려선다.
+- **C2 숨은 턱:** 탑에서 위로 오르지 않고 왼쪽 낮은 아치로 나가 내려선다. 아래 성벽길에서는 점프로 닿지 않는다. 보상은 담쟁이가 절반쯤 가린다.
 
 ## 핵심 단계
 
@@ -190,6 +192,9 @@
 - [x] C1 디자인 확정: 배치도와 디자인 한 장을 승인받았다([배치도](../../Portfolio/ProjectRE/Images/Map_Design/C1_01_Layout.png), [디자인](../../Portfolio/ProjectRE/Images/Map_Design/C1_02_Design.png)).
 - [x] C1 부품 제작: 다리·절벽·성문·쇠창살·벽 점프 벽·석상·깃발·담쟁이 등 `Castle_*` 23개를 `Castle/`에, 원경 7장(`Castle_Gate_*`)을 `Backgrounds/Castle/`에 넣었다. 불꽃이 움직이는 화로는 `Assets/Prefabs/Map/Environment/Castle_FireBasket.prefab`이고, 깃발과 담쟁이는 `Sway_Vine` 재질로 흔들린다.
 - [x] C1 디자인 확인용 Scene: `Assets/Scenes/Tests/Castle_C1_DesignTest.unity`(Build Settings 미등록). Play로 다리 끝까지 걷기, 내려앉은 구간에서 점프로 올라오기, 성문 앞에서 벽에 걸리지 않고 뛰기, 틈 안에서 양쪽 벽에 막히는 것을 확인했다. 벽 점프 능력, 성문 레버, 체크포인트, 맵 이동 기능은 없다.
+- [x] C2 디자인 확정: 배치도와 디자인 한 장을 승인받았다([배치도](../../Portfolio/ProjectRE/Images/Map_Design/C2_01_Layout.png), [디자인](../../Portfolio/ProjectRE/Images/Map_Design/C2_02_Design.png)).
+- [x] C2 부품 제작: 성벽·탑·아치·벽 점프 벽·돌더미·문·깃발·담쟁이 등 `Castle_*` 25개를 `Castle/`에, 원경 7장(`Castle_Wall_*`)을 `Backgrounds/Castle/`에 넣었다. 탑 깃발은 `Castle/Animations/Castle_TowerFlag` 클립으로 펄럭인다. 화로는 `Castle_FireBasket`, 보상 자리는 `Village_HouseInReward`를 다시 쓴다.
+- [x] C2 디자인 확인용 Scene: `Assets/Scenes/Tests/Castle_C2_DesignTest.unity`(Build Settings 미등록). Play로 아래 성벽길, 두 오르막, 무너진 성벽이 점프만으로는 안 되고 점프와 Dash로 건너지는 것, 숨은 턱에 내려가고 돌아오는 것, C3 문 앞까지 가는 것을 확인했다. `TEMP_ClimbSteps_UntilWallJump`(노란 발판)와 `DashPickup_ForTest`는 시험용이며 실제 게임 맵에는 넣지 않는다. 벽 점프 능력, 화살 발사, 보상 획득, 맵 이동 기능과 적은 없다.
 - [x] 마을 디테일 보강: V1~V7을 위 디테일 기준에 맞춰 다시 그렸다. 그림은 같은 이름·기준점으로 바꿔 Scene 배치와 충돌을 유지하고, 맵마다 Play로 다시 확인한다.
   - [x] V3: 집·종탑·소품 20개, 원경 5장, 땅 타일을 바꿨다. Play로 거리 걷기, 지붕 위에 서는 높이, 등불 위치가 그대로인 것을 확인했다.
   - [x] V1: 집·예배당·동굴·소품 20개, 원경 5장, 땅 타일을 바꿨다. 산 위의 성은 그대로 쓴다. 룬석(`Village_CheckpointRune`)은 C1·F1·F3·F5에도 함께 쓰이므로 네 맵에서도 바닥에 맞게 서는 것을 확인했다.
