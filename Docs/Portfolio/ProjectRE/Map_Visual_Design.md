@@ -75,3 +75,4 @@ flowchart LR
 | C2 성벽 | 해가 진 하늘을 옆에 두고 성벽을 세 층 오르는 길. 아래에는 지나온 숲과 마을이, 무너진 성벽 사이에는 앞으로 오를 높은 탑이 보인다 | [보기](Images/Map_Design/C2_01_Layout.png) | [보기](Images/Map_Design/C2_02_Design.png) | [보기](Images/Map_Design/C2_03_InGame.png) |
 | C3 내부 홀·회랑 | 푸른 달빛이 드는 넓은 홀. 화로 주변만 따뜻하게 밝히고, 끊긴 회랑과 올라간 도개교로 돌아가야 할 길을 보여 준다. 창밖에는 다음에 오를 탑이 보인다 | [보기](Images/Map_Design/C3_01_Layout.png) | [보기](Images/Map_Design/C3_02_Design.png) | [보기](Images/Map_Design/C3_03_InGame.png) |
 | C4 탑 | 한 화면 폭으로 네 층을 오르는 탑. 파수 방, 쇠사슬 방, 마법사의 서재를 지나 무너진 꼭대기에서 하늘이 열린다. 위로 갈수록 밝아지고, 지나온 성의 지붕이 아래로 보인다 | [보기](Images/Map_Design/C4_01_Layout.png) | [보기](Images/Map_Design/C4_02_Design.png) | [보기](Images/Map_Design/C4_03_InGame.png) |
+| C5 왕좌 홀·보스 | 색유리 창의 달빛이 왕좌를 비추는 막힌 홀. 왕을 이기면 벽과 천장이 무너지고, 같은 자리에서 소용돌이치는 폭풍과 마주한다. 가장 밝은 폭풍의 눈을 보스 머리 뒤에 두어 윤곽을 살린다 | [보기](Images/Map_Design/C5_01_Layout.png) | [보기](Images/Map_Design/C5_02_Design.png) | [보기](Images/Map_Design/C5_03_InGame.png) |
