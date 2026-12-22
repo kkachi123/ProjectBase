@@ -133,6 +133,8 @@
 - **C1 벽 점프 틈:** 왼쪽 벽은 바닥에서 3유닛 위부터 시작하고 틈 쪽에서만 막는다. 성문 앞을 뛰어다닐 때 걸리지 않는다.
 - **C2 배치:** 36×30유닛. C1의 틈으로 올라옴 → 아래 성벽길(Skeleton 기사) → 첫 벽 점프 → 무너진 성벽(폭 9, Dash) → 둘째 벽 점프 → 위 성벽길(화살 함정) → 파란 마법사가 지키는 단 → C3 문. 떨어지면 아래 성벽길에 내려선다.
 - **C2 숨은 턱:** 탑에서 위로 오르지 않고 왼쪽 낮은 아치로 나가 내려선다. 아래 성벽길에서는 점프로 닿지 않는다. 보상은 담쟁이가 절반쯤 가린다.
+- **C3 배치:** 72×20유닛. 왼쪽 위 C2 문 → 홀 바닥 → 벽 점프로 회랑에 오름 → 끊긴 회랑(폭 9, Dash) → 무너지는 바닥 → 도개교 레버 → 내려온 도개교를 건너 C4로 간다. 회랑 위에는 화염, 홀 바닥에는 톱날이 있다. 오른쪽 위 옆방(폭 9, Dash)에 보상이 있다.
+- **C3 지름길:** 홀 왼쪽 끝의 레버로 C1 성문을 연다. 손잡이가 붉은 것은 조작하는 레버다. 도개교는 올라간 그림과 내려온 그림을 따로 두고 상태에 맞게 바꾼다.
 
 ## 핵심 단계
 
@@ -195,6 +197,9 @@
 - [x] C2 디자인 확정: 배치도와 디자인 한 장을 승인받았다([배치도](../../Portfolio/ProjectRE/Images/Map_Design/C2_01_Layout.png), [디자인](../../Portfolio/ProjectRE/Images/Map_Design/C2_02_Design.png)).
 - [x] C2 부품 제작: 성벽·탑·아치·벽 점프 벽·돌더미·문·깃발·담쟁이 등 `Castle_*` 25개를 `Castle/`에, 원경 7장(`Castle_Wall_*`)을 `Backgrounds/Castle/`에 넣었다. 탑 깃발은 `Castle/Animations/Castle_TowerFlag` 클립으로 펄럭인다. 화로는 `Castle_FireBasket`, 보상 자리는 `Village_HouseInReward`를 다시 쓴다.
 - [x] C2 디자인 확인용 Scene: `Assets/Scenes/Tests/Castle_C2_DesignTest.unity`(Build Settings 미등록). Play로 아래 성벽길, 두 오르막, 무너진 성벽이 점프만으로는 안 되고 점프와 Dash로 건너지는 것, 숨은 턱에 내려가고 돌아오는 것, C3 문 앞까지 가는 것을 확인했다. `TEMP_ClimbSteps_UntilWallJump`(노란 발판)와 `DashPickup_ForTest`는 시험용이며 실제 게임 맵에는 넣지 않는다. 벽 점프 능력, 화살 발사, 보상 획득, 맵 이동 기능과 적은 없다.
+- [x] C3 디자인 확정: 배치도와 디자인 한 장을 승인받았다([배치도](../../Portfolio/ProjectRE/Images/Map_Design/C3_01_Layout.png), [디자인](../../Portfolio/ProjectRE/Images/Map_Design/C3_02_Design.png)).
+- [x] C3 부품 제작: 벽·회랑·도개교 두 상태·레버·무너지는 바닥 판·현수막·달빛 등 `Castle_*` 44개를 `Castle/`에, 창밖 원경 8장(`Castle_Hall_*`)을 `Backgrounds/Castle/`에 넣었다. 화염과 톱날은 `Castle/Animations/`의 `Castle_FlameJet`, `Castle_SawDisc` 클립으로 움직인다. 화로는 `Castle_FireBasket`, 촛불은 `Village_CandleFlame`, 보상 자리는 `Village_HouseInReward`를 다시 쓴다.
+- [x] C3 디자인 확인용 Scene: `Assets/Scenes/Tests/Castle_C3_DesignTest.unity`(Build Settings 미등록, 도개교는 내려온 상태로 시작). Play로 홀에 내려가기, 회랑의 틈이 점프만으로는 안 되고 점프와 Dash로 건너지는 것, 옆방에 다녀오기, 도개교를 건너 C4 쪽 끝까지 가기, 도개교가 올라간 상태로 물길에서 나오기를 확인했다. 노란 발판으로 회랑에 오르는 구간은 사용자가 직접 플레이해 확인했다. `TEMP_ClimbSteps_UntilWallJump`(노란 발판), `DashPickup_ForTest`, `TEMP_WayToC4`(끝막이 벽)는 시험용이며 실제 게임 맵에는 넣지 않는다. 벽 점프 능력, 레버 작동, 바닥 무너짐, 화염·톱날 피해, 보상 획득, 맵 이동 기능과 적은 없다.
 - [x] 마을 디테일 보강: V1~V7을 위 디테일 기준에 맞춰 다시 그렸다. 그림은 같은 이름·기준점으로 바꿔 Scene 배치와 충돌을 유지하고, 맵마다 Play로 다시 확인한다.
   - [x] V3: 집·종탑·소품 20개, 원경 5장, 땅 타일을 바꿨다. Play로 거리 걷기, 지붕 위에 서는 높이, 등불 위치가 그대로인 것을 확인했다.
   - [x] V1: 집·예배당·동굴·소품 20개, 원경 5장, 땅 타일을 바꿨다. 산 위의 성은 그대로 쓴다. 룬석(`Village_CheckpointRune`)은 C1·F1·F3·F5에도 함께 쓰이므로 네 맵에서도 바닥에 맞게 서는 것을 확인했다.
