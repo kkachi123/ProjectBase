@@ -1,6 +1,6 @@
 # 고정 맵 Scene 로드 구조
 
-Run은 상주하는 Play 씬 위에 고정 맵 Scene 하나를 Additive로 로드한다. Player·카메라·UI는 Play 씬에, 지형·입장 위치·문·맵 오브젝트는 맵 Scene에 둔다. 시작·문 이동·리스폰은 모두 같은 맵 진입 경로(`MapEntryService`)를 쓴다.
+Run은 상주하는 Play 씬 위에 고정 맵 Scene 하나를 Additive로 로드한다. Player·카메라·UI는 Play 씬에, 지형·입장 위치·문·맵 오브젝트는 맵 Scene에 둔다. 시작·맵 이동·리스폰은 모두 같은 맵 진입 경로(`MapEntryService`)를 쓴다.
 
 ## 규칙
 
@@ -24,7 +24,7 @@ Title (Managers: DontDestroyOnLoad — SceneFlowManager, MapSceneLoader, Adventu
 ```mermaid
 flowchart LR
     SF[SceneFlowManager] -- "StartRun 대기" --> ARM[AdventureRunManager]
-    Door[MapDoor] -- TravelTo --> ARM
+    Exit["MapExit<br>MapDoor · MapEdgeExit"] -- TravelTo --> ARM
     Death["PlayerController<br>사망 완료"] -- FailRun --> ARM
     ARM --> Travel[MapTravelFlow]
     ARM --> Resp[RespawnFlow]
@@ -46,12 +46,15 @@ flowchart LR
 | `AdventureRunManager` | Title `Managers` | Run 상태와 시작·이동·종료 분기. 시작 맵(`_startMapScene`)·입장 id(`_startEntryId`)를 가지며, `Start`에서 아래 절차 객체를 조립한다. 공개 API는 `StartRun`·`TravelTo`·`EndRun`·`FailRun`·`ClearRun`. |
 | `MapEntryService` | Run 절차(C#) | 맵 Scene 교체, 입장 위치 확인(`EntryPosition`), 카메라 경계 지정. |
 | `RunPlayerSpawner` | Run 절차(C#) | Player 생성, Play 씬 이동, 한 프레임 뒤 등록·카메라 연결. |
-| `MapTravelFlow`·`RespawnFlow` | Run 절차(C#) | 문 이동 절차와 사망 복귀 절차. |
+| `MapTravelFlow`·`RespawnFlow` | Run 절차(C#) | 맵 이동 절차와 사망 복귀 절차. |
 | `ScreenTransition` | Run 절차(C#) | 화면 가림(`Cover`: 페이드·일시정지)과 해제(`Reveal`). 암전은 `UIOverlayController`가 그린다. |
 | `MapSceneLoader` | Title `Managers` | 맵 Scene 하나의 Unload·Additive 로드와 Active Scene 지정. 등록된 `MapRoot`를 `CurrentMap`으로 둔다. |
 | `MapRoot`·`MapEntryPoint` | 맵 Scene | 맵 루트(입장 위치 목록 `_entryPoints`, 카메라 경계 `_cameraBounds`)와 입장 id·위치. |
-| `PlayerSpawnManager` | Run 하위 | Player 생성·이동·등록·제거. |
-| `MapDoor` | 맵 Scene | 상호작용 시 `_targetScene`·`_targetEntryId`로 `TravelTo`를 호출한다. `_lock`(`DoorLock`)이 있으면 허용할 때만 이동한다. |
+| `PlayerSpawnManager` | Run 하위 | Player 생성·이동·등록·제거. 생성하거나 옮길 때 `GroundPlacement`가 계산한 위치에 세운다. |
+| `GroundPlacement` | Run 절차(C#) | 몸통 Collider를 입장 위치에서 아래로 내려 바닥에 닿는 위치를 계산한다. 1.5유닛 안에 바닥이 없으면 입장 위치를 그대로 쓴다. |
+| `MapExit` | 맵 Scene(추상) | 목적지(`_targetScene`·`_targetEntryId`)를 갖고 `TravelTo`로 이동을 요청한다. 언제 나갈지는 구현 클래스가 정한다. |
+| `MapDoor` | 맵 Scene | 상호작용하면 나가는 문. `_lock`(`DoorLock`)이 있으면 허용할 때만 이동하고 문소리를 낸다. |
+| `MapEdgeExit` | 맵 Scene | 살아 있는 Player가 닿으면 나가는 맵 가장자리. |
 | `BossEndingTrigger` | 보스방 맵 Scene | 보스 사망 연출이 끝나 사라지면 지연 시간 뒤 `EndRun`을 호출한다. |
 | `BossArenaBarriers` | 보스방의 `BossArena` | 교전하면 장벽의 안쪽 면을 구역 양 끝에 맞추고 표시와 충돌을 함께 켠다. 교전 종료 시 둘 다 끈다. |
 | `BossArenaCamera` | 보스방의 `BossArena` | Player를 수평 추적하며 장벽 바깥 면까지 화면에 담는다. 교전 종료 시 `MapRoot.CameraBounds`로 복구한다. |
@@ -77,11 +80,12 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A["MapDoor.Interact"] --> B["TravelTo<br>IsTraveling 켬"] --> C["Cover<br>정지 후 페이드"] --> D["Enter<br>맵 교체"] --> E["Player · 카메라<br>입장 위치로"] --> F["Reveal<br>재개 · 페이드 해제"]
+    A["MapDoor.Interact<br>MapEdgeExit 접촉"] --> B["TravelTo<br>IsTraveling 켬"] --> C["Cover<br>정지 후 페이드"] --> D["Enter<br>맵 교체"] --> E["Player · 카메라<br>입장 위치로"] --> F["Reveal<br>재개 · 페이드 해제"]
 ```
 
 - `Playing`이 아니거나 이미 이동 중이면 무시한다.
-- Player는 새로 만들지 않고 `MoveCurrentPlayer`가 `Rigidbody2D` 위치와 Transform을 옮기고 속도를 0으로 만든다. 카메라는 `ResetCameraPosition`으로 즉시 맞춘다.
+- Player는 새로 만들지 않고 `MoveCurrentPlayer`가 `Rigidbody2D` 위치와 Transform을 옮기고 속도를 0으로 만든다. 시작·이동·리스폰 모두 바닥에 닿은 위치에 세우므로 화면이 밝아질 때 떨어지지 않는다. 카메라는 `ResetCameraPosition`으로 즉시 맞춘다. 이동 중에도 방향키 입력은 유지돼, 누르고 있으면 도착한 뒤 이어서 걷는다.
+- 가장자리 영역은 카메라 경계 바깥에 있어 Player가 화면을 벗어난 뒤 페이드가 시작된다. 조건이 있는 길은 가장자리에 잠금을 두지 않고 앞을 막는 장벽으로 만든다.
 
 ## 리스폰과 Run 종료
 
@@ -109,14 +113,15 @@ flowchart LR
 1. Play 진입 때 Active Scene 루트에 `MapRoot`가 있으면 `playModeStartScene`을 Title로 지정한다. 맵 Scene에 저장하지 않은 변경이 있으면 저장 여부를 묻고, 취소하면 Play를 취소한다.
 2. 입장 id는 선택한 `MapEntryPoint`, 없으면 `_entryPoints`의 첫 유효 항목이다. 맵 Scene 경로와 함께 `SessionState`에 둔다.
 3. `Managers`가 준비되고 Title 상태가 되면 `Save.Disable()` → `SetStartMap(맵, 입장 id)` → `SceneFlow.StartGame()`. 이후는 Title에서 시작한 Run과 같다.
-4. 열린 맵이 Build Settings에 없으면 시작 전에 `UnlistedMapSceneLoader`(Editor)를 켠다. `SceneManagerAPI`를 대신해 그 Scene 하나만 경로로 로드하고, 나머지 Scene은 원래 방식으로 로드한다. 런타임 코드는 바뀌지 않으며 빌드에는 포함되지 않는다.
+4. 열린 맵이 Build Settings에 없으면 시작 전에 `UnlistedMapSceneLoader`(Editor)를 켠다. Play 중에는 Unity가 열린 Scene을 빌드 목록에 임시로 넣으므로 `EditorBuildSettings`로 판정한다. 로더는 `SceneManagerAPI`를 대신해 열린 맵과 같은 폴더의 Scene을 경로로 로드하고(확인용 맵끼리 이동 가능), 나머지 Scene은 원래 방식으로 로드한다. 런타임 코드는 바뀌지 않으며 빌드에는 포함되지 않는다.
 5. Play가 끝나면 시작 Scene 지정·대기 값·`UnlistedMapSceneLoader`를 해제한다. Title의 `_startMapScene` 설정은 바뀌지 않는다.
 
 ## 확장
 
 | 추가 대상 | 작업 |
 | --- | --- |
-| 새 맵 | [고정 맵 Scene 제작 가이드](../ProjectSkill/Fixed_Map_Scene_Creation_Guide.md)대로 만들고 Build Settings에 등록한다. 다른 맵의 `MapDoor`에서 Scene 이름과 입장 id로 연결한다. |
+| 새 맵 | [고정 맵 Scene 제작 가이드](../ProjectSkill/Fixed_Map_Scene_Creation_Guide.md)대로 만들고 Build Settings에 등록한다. 다른 맵의 `MapDoor`나 `MapEdgeExit`에서 Scene 이름과 입장 id로 연결한다. |
+| 새 출구 방식 | `MapExit`을 상속해 나가는 조건에서 `TryTravel`을 호출한다. |
 | 새 문 통과 조건 | `DoorLock`을 상속해 `TryPass`를 구현하고 `MapDoor._lock`에 연결한다. |
 | 새 맵 전환 절차 | `ScreenTransition`과 `MapEntryService`를 받아 쓰는 절차 클래스를 추가하고 `AdventureRunManager`에서 조립한다. |
 

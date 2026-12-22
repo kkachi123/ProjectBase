@@ -1,5 +1,6 @@
 namespace ProjectRE.EditorTools
 {
+using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -114,7 +115,8 @@ public static class FixedMapPlayModeStarter
         ClearPending();
 
         // 디자인 확인용 맵처럼 빌드 목록에 없는 Scene도 에디터에서는 실행할 수 있게 한다.
-        if (SceneUtility.GetBuildIndexByScenePath(scenePath) < 0)
+        // Play 중에는 Unity가 열린 Scene을 빌드 목록에 임시로 넣으므로 Build Settings를 직접 확인한다.
+        if (!EditorBuildSettings.scenes.Any(scene => scene.path == scenePath))
             UnlistedMapSceneLoader.Enable(scenePath);
 
         managers.Save.Disable();

@@ -53,6 +53,7 @@ Scene은 `Assets/Scenes/Tests/`에 있고 Build Settings에 넣지 않는다. **
 | `Castle_C4` | — | `TEMP_*`, `DashPickup_ForTest` | `Castle_*`, 원경 `Castle_Tower_*` |
 | `Castle_C5` | `Phase1_ThroneHall`, `Phase2_Storm`(하나만 켠다) | `TEMP_WayToC4` | `Castle_*`, 원경 `Castle_Throne_*` |
 
+- **이어진 맵:** F1↔F2, C1↔C2는 `EdgeExit_To_*`로 이어져 Play 중 걸어서 오갈 수 있다.
 - **F4 문을 닫힌 상태로 쓸 때:** `Palisade/Gate_Open`과 `GateRope`를 3유닛 내리고 밧줄 길이를 5.28125로 바꾼다.
 - **F6 동굴 입구:** `Forest_CaveToVillage`를 쓴다. 먼저 만든 `Forest_CaveEntrance`는 쓰지 않는다.
 - **떨어지는 발판:** `FallingPlatform` Prefab에 그림과 크기만 바꾸고 `PlatformEffector2D`를 더했다. 막힌 발판으로 두면 아래에서 건너뛸 때 머리가 걸린다.
