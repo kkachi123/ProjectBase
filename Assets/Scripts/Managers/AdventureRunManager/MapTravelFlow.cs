@@ -25,7 +25,7 @@ public class MapTravelFlow
         yield return _mapEntry.Enter(sceneName, entryId);
 
         _spawnManager.MoveCurrentPlayer(_mapEntry.EntryPosition);
-        _camera.ResetCameraPosition(_mapEntry.EntryPosition);
+        _camera.ResetCameraPosition(_spawnManager.CurrentPlayer.transform.position);
 
         _transition.Reveal();
     }

@@ -14,10 +14,11 @@
 | 오브젝트 | 구성 |
 | --- | --- |
 | `MapRoot` | Scene 루트에 하나만 둔다. `_entryPoints`에 Scene의 `MapEntryPoint`를 모두 할당하고, `_cameraBounds`를 지형 바깥 테두리(벽·바닥 타일 외곽)에 맞춘다. Scene 뷰의 노란 사각형으로 확인한다. |
-| `EntryPoint_{id}` | `MapEntryPoint` 컴포넌트와 고유 `_id`. 위치는 발이 닿는 지면 바로 위로 둔다. 시작 맵은 Run 설정 `_startEntryId`(기본 `Start`)와 같은 id가 있어야 한다. 문으로 들어오는 위치는 `From{출발 맵}`처럼 이름 짓는다. |
+| `EntryPoint_{id}` | `MapEntryPoint` 컴포넌트와 고유 `_id`. 위치는 지면에서 1칸 위로 둔다. Player는 아래 1.5칸 안의 바닥을 찾아 그 위에 선다. 떨어지며 도착해야 하는 곳은 바닥에서 1.5칸보다 높게 둔다. 시작 맵은 Run 설정 `_startEntryId`(기본 `Start`)와 같은 id가 있어야 한다. 문으로 들어오는 위치는 `From{출발 맵}`처럼 이름 짓는다. |
 | `Grid/Ground` | 충돌 지형 Tilemap. 렌더러는 끈다. 아래 규칙을 따른다. |
 | `Grid/GroundArt` | 표시용 지형 Tilemap. `Ground`와 같은 칸을 `WOODS_Ground`로 칠한다. 아래 규칙을 따른다. |
 | `Door_To_{대상 맵}` | `Assets/Prefabs/Map/FixedMap/MapDoor.prefab`. 바닥(지면 윗면)에 두고 `_targetScene`·`_targetEntryId`를 설정한다. 대상 맵에는 돌아오는 문과 입장 위치를 함께 둔다. |
+| `EdgeExit_To_{대상 맵}` | 바깥끼리 이어진 맵의 가장자리. `Assets/Prefabs/Map/FixedMap/MapEdgeExit.prefab`을 두고 `_targetScene`·`_targetEntryId`와 Collider 크기를 설정한다. 배치 규칙은 아래 [맵 가장자리](#맵-가장자리)를 따른다. |
 | `Background` | 하위에 레이어 오브젝트를 두고 `MapParallaxLayer`의 `_factor`를 원경일수록 크게 설정한다. 숲 배경 구성은 아래 6절을 따른다. |
 | `Checkpoint_{이름}` | 선택. `Assets/Prefabs/Map/FixedMap/MapCheckpoint.prefab`을 입장 위치처럼 지면 바로 위(y = 지면 + 1)에 두고, `MapEntryPoint._id`를 맵 안에서 고유하게 바꾼 뒤 `MapRoot._entryPoints`에 추가한다. 닿으면 체력이 회복되고, 현재 체크포인트는 `CheckpointAnimatorIndicator`가 파란 물 애니메이션으로 표시한다(나머지는 빨간 물). 리스폰은 이 맵을 다시 로드하므로 맵 안의 몬스터·문·아이템은 초기 상태가 된다. |
 | `{능력}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/AbilityPickup.prefab`(보물상자)을 문처럼 지면 높이(바닥 칸 윗면)에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 `_ability`(예: `@Data/Ability/Dash.asset`)를 설정한다. `E`로 열면 획득되고, 열린 모습을 0.6초 보인 뒤 알림과 함께 사라진다. 한 번 얻으면 월드 상태에 기록돼 다시 나타나지 않는다. |
@@ -40,8 +41,16 @@
 - 컴포넌트: Static `Rigidbody2D`, `TilemapCollider2D`(Composite Operation `Merge`), `CompositeCollider2D`
 - 충돌 타일: Grid 충돌 타일 `SampleSolid`를 칠한다.
 - `GridTileGround` RuleTile은 충돌 형식이 Sprite라 충돌 형상이 생기지 않는다. 그래픽용 Tilemap에만 사용한다.
-- 맵 가장자리는 벽 타일로 막아 Player가 맵 밖으로 나가지 않게 한다.
+- 다른 맵과 이어지지 않는 끝은 벽 타일로 막아 Player가 맵 밖으로 나가지 않게 한다.
 - `TilemapRenderer`는 끈다. 화면에는 `GroundArt`만 그린다.
+- 스크립트로 타일을 바꾸면 저장된 충돌 형상이 예전 그대로 남는다. `TilemapCollider2D`를 껐다 켜고 `RefreshAllTiles`·`ProcessTilemapChanges`·`GenerateGeometry`를 부른 뒤 저장하고, Raycast로 벽 위치를 확인한다.
+
+### 맵 가장자리
+
+- **좌우:** 바닥을 카메라 경계 밖으로 3칸 이상 잇고, 그 끝에 벽을 세운다. `MapEdgeExit`은 경계에서 1칸 바깥, 벽 안쪽에 두고 맵 높이를 모두 덮는다. 벽은 쫓아온 몬스터가 떨어지는 것도 막는다.
+- **상하:** 통로 폭에 맞춰 경계에서 2칸 바깥에 둔다. 아래에서 올라오는 맵의 입장 위치는 구멍 위가 아니라 옆 바닥에 둔다. 구멍 위에 두면 다시 떨어져 두 맵을 반복해서 오간다.
+- **입장 위치:** 경계에서 1.5칸 안쪽에 둔다.
+- **조건이 있는 길:** 가장자리 앞을 장벽으로 막는다.
 
 ### 표시 Tilemap(`GroundArt`)
 
@@ -106,10 +115,10 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 
 ## 8. 검증
 
-1. 작업 중인 맵 Scene을 열고 Play한다. Title을 거쳐 이 맵에서 Run이 바로 시작된다. 특정 입장 위치·체크포인트에서 시작하려면 Hierarchy에서 그 `MapEntryPoint` 오브젝트를 선택한 뒤 Play한다. 선택이 없으면 `MapRoot._entryPoints`의 첫 항목에서 시작한다. Build Settings에 없는 확인용 맵도 연 상태로 Play할 수 있지만, 게임에서 쓰는 맵은 등록해야 문으로 이동하고 빌드에 포함된다. 저장하지 않은 변경은 Play 전에 저장 여부를 묻는다. 이 기능은 `Tools > Fixed Map > Play From Open Map`으로 끌 수 있다. 처음부터 확인하려면 Title 씬을 열고 Play한다.
+1. 작업 중인 맵 Scene을 열고 Play한다. Title을 거쳐 이 맵에서 Run이 바로 시작된다. 특정 입장 위치·체크포인트에서 시작하려면 Hierarchy에서 그 `MapEntryPoint` 오브젝트를 선택한 뒤 Play한다. 선택이 없으면 `MapRoot._entryPoints`의 첫 항목에서 시작한다. Build Settings에 없는 확인용 맵도 연 상태로 Play하고 같은 폴더의 맵끼리 오갈 수 있지만, 게임에서 쓰는 맵은 등록해야 문으로 이동하고 빌드에 포함된다. 저장하지 않은 변경은 Play 전에 저장 여부를 묻는다. 이 기능은 `Tools > Fixed Map > Play From Open Map`으로 끌 수 있다. 처음부터 확인하려면 Title 씬을 열고 Play한다.
 2. Hierarchy에 Play 씬과 맵 Scene이 함께 로드되고 맵 Scene이 Active인지 확인한다.
 3. Player가 입장 위치에 낙하 없이 서고 좌우 이동·점프가 되는지 확인한다.
 4. 맵 양 끝으로 이동해 카메라가 경계 밖(빈 공간)을 비추지 않는지 확인한다.
-5. 문 앞에서 `E`로 상호작용해 대상 맵의 입장 위치에 서는지, 돌아오는 문으로 복귀하는지 확인한다.
+5. 문 앞에서 `E`로 상호작용해 대상 맵의 입장 위치에 서는지, 돌아오는 문으로 복귀하는지 확인한다. 가장자리는 화면을 벗어난 뒤 이동하는지, 도착 직후 되돌아가지 않는지 양방향으로 확인한다.
 6. 보스방이면 완전 진입 시 양 끝 장벽과 카메라 고정, 준비 중 Player 조작, 사망 시 해제를 확인한다. 처치 후 엔딩 메시지와 Title 복귀를 확인한다.
 7. Console에 새 오류가 없는지 확인한다.
