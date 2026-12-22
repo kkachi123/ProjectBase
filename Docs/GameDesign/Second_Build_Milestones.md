@@ -25,7 +25,8 @@
 
 | 작업 | 상태 | 분야 문서 |
 | --- | --- | --- |
-| 에셋 결정: [에셋 목록](World_Design.md#에셋-목록)의 종류별로 지역 타일·배경·소품, 일반 적, 기믹 오브젝트, 음악을 고르고 사용자 준비 범위를 정한다. 신규 보스 외형은 6단계에서 정한다. 지역 배경·지형은 [맵-에셋 매칭 계획](Work/Map_Asset_Matching_Plan.md)으로 정하고 원경 레이어·지형 RuleTile까지 준비한다 | 진행 중 | [월드 설계서](World_Design.md#캐릭터-에셋-기준) |
+| 맵 그림 결정·제작: 맵 19개의 배치·디자인을 정하고 원경·지형·소품·기믹 오브젝트 그림과 디자인 확인용 Scene을 만들었다 | 완료 | [월드 설계서](World_Design.md#맵-디자인) · [결과](Work/Result/Map_Design_Result.md) |
+| 나머지 에셋 결정: [에셋 목록](World_Design.md#에셋-목록)에서 일반 적, NPC, 음악, 효과음을 고르고 사용자 준비 범위를 정한다. 신규 보스 외형은 6단계에서 정한다 | 미시작 | [월드 설계서](World_Design.md#캐릭터-에셋-기준) |
 | 맵 가장자리 이동(좌우·상하) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 | 가시 피해를 복귀 방식으로 교체(닿으면 피해 1, 마지막 복귀 지점으로 이동) | 미시작 | [가시 피해 복귀 계획](../Map/Fixed_Map/Work/Hazard_Return_Plan.md) |
 | 보스 처치 뒤 진행 연결(숲·마을 보스는 처치 기록으로 다음 길을 열고, 엔딩은 최종 보스에만 둔다) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
@@ -33,6 +34,7 @@
 | 부서지는 벽(숨은 길), 진행 조건 장벽(숲 → 마을 길, 성문, 콤보 전수 제단) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
 | 체력 강화 조각(2개마다 최대 체력 +1) | 미시작 | [진행 시스템](../Progression/Progression_Progress.md) |
 | 벽 점프(벽 붙기 포함) Player State와 해금 | 미시작 | [FSM](../FSM/FSM_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
+| 체크포인트 룬석과 떨어지는 통나무·널빤지의 움직임(룬석은 체크포인트 표시와 연결하고, 발판은 `FallingPlatform`을 고친다) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 | 콤보 단계 해금(전수 전후 콤보 단계 수는 구현할 때 정한다) | 미시작 | [FSM](../FSM/FSM_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
 
 ## 3단계 — 데이터 테이블
@@ -51,7 +53,7 @@
 
 ## 5단계 — 레벨 제작
 
-맵 구성·크기·배치는 [월드 설계서 맵 목록](World_Design.md#맵-목록)을 따른다.
+맵 구성·크기는 [월드 설계서 맵 목록](World_Design.md#맵-목록), 경로와 배치는 [맵 디자인](World_Design.md#맵-디자인)을 따른다. 디자인 확인용 Scene의 부품 배치를 기준으로 쓰고, [시험용 오브젝트](Work/Result/Map_Design_Result.md#맵별-scene과-부품)는 옮기지 않는다.
 
 | 작업 | 상태 | 분야 문서 |
 | --- | --- | --- |
@@ -116,7 +118,7 @@
 
 ## 미정 사항
 
-- 지역별 구체 에셋(2단계 에셋 결정)
+- 일반 적·NPC·음악·효과음의 구체 에셋(2단계 나머지 에셋 결정)
 - 신규 보스 외형(6단계 보스 외형 결정)
 - 콤보 전수 전후 콤보 단계 수(2단계 구현)
 
