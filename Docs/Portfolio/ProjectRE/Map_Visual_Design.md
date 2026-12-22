@@ -73,3 +73,4 @@ flowchart LR
 | V7 납골당·보스 | 달빛이 닿는 입구에서 초록 불이 타는 의식의 방까지 내려가는 길. 이기면 불이 꺼지고 돌아갈 길이 열린다 | [보기](Images/Map_Design/V7_01_Layout.png) | [보기](Images/Map_Design/V7_02_Design.png) | [보기](Images/Map_Design/V7_03_InGame.png) |
 | C1 성문 다리 | 지나온 숲과 마을이 저녁놀 아래 내려다보이는 다리. 닫힌 성문의 불빛과 깃발로 시선을 모으고, 오르는 길은 그 옆의 밝은 모서리 돌로 알려 준다 | [보기](Images/Map_Design/C1_01_Layout.png) | [보기](Images/Map_Design/C1_02_Design.png) | [보기](Images/Map_Design/C1_03_InGame.png) |
 | C2 성벽 | 해가 진 하늘을 옆에 두고 성벽을 세 층 오르는 길. 아래에는 지나온 숲과 마을이, 무너진 성벽 사이에는 앞으로 오를 높은 탑이 보인다 | [보기](Images/Map_Design/C2_01_Layout.png) | [보기](Images/Map_Design/C2_02_Design.png) | [보기](Images/Map_Design/C2_03_InGame.png) |
+| C3 내부 홀·회랑 | 푸른 달빛이 드는 넓은 홀. 화로 주변만 따뜻하게 밝히고, 끊긴 회랑과 올라간 도개교로 돌아가야 할 길을 보여 준다. 창밖에는 다음에 오를 탑이 보인다 | [보기](Images/Map_Design/C3_01_Layout.png) | [보기](Images/Map_Design/C3_02_Design.png) | [보기](Images/Map_Design/C3_03_InGame.png) |
