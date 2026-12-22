@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 296670348719631353}
   - component: {fileID: 5108430146686060968}
   - component: {fileID: 8541194391814081216}
-  - component: {fileID: 1574227820999670275}
+  - component: {fileID: 6580608588143609405}
   m_Layer: 0
   m_Name: Spikes
   m_TagString: Untagged
@@ -140,7 +140,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.875, y: 0.4375}
   m_EdgeRadius: 0
---- !u!114 &1574227820999670275
+--- !u!114 &6580608588143609405
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -149,10 +149,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7945125645614588601}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 199b849b2c6a7f845bb502eb11eed232, type: 3}
+  m_Script: {fileID: 11500000, guid: bd15c7e3e35e5e34ca66f772fc8a94b8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.TrapContactDamage
-  damage: 1
-  targetLayers:
-    serializedVersion: 2
-    m_Bits: 256
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.ReturnHazard
+  _damage: 1

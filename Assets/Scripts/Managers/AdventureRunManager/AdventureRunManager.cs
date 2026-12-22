@@ -32,6 +32,7 @@ public class AdventureRunManager : MonoBehaviour
     private RunPlayerSpawner _playerSpawner;
     private MapTravelFlow _travelFlow;
     private RespawnFlow _respawnFlow;
+    private HazardReturnFlow _hazardReturnFlow;
 
     // 상주 Manager 참조가 모두 준비된 뒤 Run 절차 객체를 조립한다.
     private void Start()
@@ -42,6 +43,7 @@ public class AdventureRunManager : MonoBehaviour
         _playerSpawner = new RunPlayerSpawner(_playerSpawnManager, managers.Camera);
         _travelFlow = new MapTravelFlow(transition, _mapEntry, _playerSpawnManager, managers.Camera);
         _respawnFlow = new RespawnFlow(transition, _mapEntry, _playerSpawnManager, _playerSpawner);
+        _hazardReturnFlow = new HazardReturnFlow(transition, _mapEntry, _playerSpawnManager, managers.Camera);
     }
 
     // 다음 Run의 시작 맵과 입장 위치를 바꾼다. 에디터에서 연 맵 Scene으로 바로 시작할 때 사용한다.
@@ -87,6 +89,24 @@ public class AdventureRunManager : MonoBehaviour
     {
         IsTraveling = true;
         yield return _travelFlow.Travel(sceneName, entryId);
+        IsTraveling = false;
+    }
+
+    // 가시에 닿으면 돌아올 현재 맵의 위치를 바꾼다.
+    public void SetHazardReturn(Vector3 position) => _mapEntry.HazardReturnPosition = position;
+
+    // 가시에 닿은 Player를 복귀 지점으로 옮긴다. 이동 중이거나 플레이 중이 아니면 무시한다.
+    public void ReturnFromHazard()
+    {
+        if (State != RunState.Playing || IsTraveling) return;
+
+        StartCoroutine(HazardReturnRoutine());
+    }
+
+    private IEnumerator HazardReturnRoutine()
+    {
+        IsTraveling = true;
+        yield return _hazardReturnFlow.Return();
         IsTraveling = false;
     }
 

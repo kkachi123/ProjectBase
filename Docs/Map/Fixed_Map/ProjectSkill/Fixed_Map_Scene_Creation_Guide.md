@@ -25,7 +25,7 @@
 | `{장비}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/EquipmentPickup.prefab`(보물상자)을 지면 높이에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 장비 정의(`EquipmentDefinition`)를 설정한다. 정의는 `EquipmentCatalog`에 들어 있어야 이어하기 때 수치가 반영된다. `E`로 열면 바로 장착되고 다시 나타나지 않는다. 상자 색은 배치의 `Visual` Animator Controller로 정한다(7절). |
 | `ShortcutDoor_To_{대상 맵}` | 선택. 한쪽에서만 여는 지름길 문. `Assets/Prefabs/Map/FixedMap/ShortcutDoor.prefab`을 두 맵에 하나씩 두고 `MapDoor`의 대상 맵·입장 id와 `ShortcutDoorLock._shortcutId`(두 문이 같은 값, 배포 후 변경 금지)를 설정한다. 여는 쪽 문만 `_canOpenFromHere`를 켠다. 잠긴 동안은 `ShortcutDoorSpriteIndicator`가 쇠창살 아치 Sprite로 바꿔 보여 준다. 다른 통과 조건이 필요하면 `DoorLock` 구현 클래스를 추가해 `MapDoor._lock`에 연결한다. |
 | `Monsters` | 선택. 몬스터 Prefab(`Assets/Prefabs/Agent/Monster/...`)을 하위에 둔다. Player 연결은 자동이며, 순찰은 배치 위치 기준이다. 비행 몬스터는 감지 반경(5)이 몬스터 위 1칸에서 재므로 지면 위 3칸 이하에 둔다. 체크포인트·입장 위치 근처는 비운다. |
-| `Traps` | 선택. 함정 Prefab(`Assets/Prefabs/Trap/...`, `FallingPlatform`)을 하위에 둔다. 가시는 1칸 단위라 여러 개를 묶음 오브젝트 아래 나란히 둔다. |
+| `Traps` | 선택. 함정 Prefab(`Assets/Prefabs/Trap/...`, `FallingPlatform`)을 하위에 둔다. 가시(`Trap/Spikes/`)는 1칸 단위 `Spikes`를 나란히 두거나 숲·묘지·납골당 가시 Prefab을 쓰고, 복귀 지점을 함께 둔다([가시 복귀 지점](#가시-복귀-지점)). |
 | `Boss`·`BossArena` | 보스방에만 둔다. `Boss` 하위에 보스 Prefab을 바닥에 둔다. `MapRoot/BossArena`에 월드 경계를 설정하고 보스 인스턴스의 `BossEncounter`에 연결한다. `BossArena`에 `BossDefeatRecord`(`_id`, 보스 `Health`, 처치 후 체크포인트로 쓸 입장 위치)와 `BossEndingTrigger`(보스 `Health`)를 붙인다. 처치하면 기록 후 엔딩으로 Run이 끝나고, 이후에는 보스가 나타나지 않는다. |
 | `BossArena`의 장벽 | `BossArenaBarriers`에 `BossArena`·보스의 `BossEngagement`와 비활성 자식 `LeftBarrier`·`RightBarrier`의 일반 `BoxCollider2D`를 연결한다. 안쪽 면을 전투 구역 양 끝에 맞추고 두께는 바깥으로 둔다. 물리 레이어는 `Wall`, 표시 크기는 구역 높이와 충돌 범위에 맞춘다. |
 | `BossArena`의 카메라 | `BossArenaCamera`에 `BossEngagement`, `BossArena`, `BossArenaBarriers`, `MapRoot`를 연결한다. `Center Y`에 교전 중 화면 중심 높이를 지정한다. 보스방을 열어 Play하고 장벽 양 끝에서 Player 추적 범위를 확인한다. |
@@ -51,6 +51,13 @@
 - **상하:** 통로 폭에 맞춰 경계에서 2칸 바깥에 둔다. 아래에서 올라오는 맵의 입장 위치는 구멍 위가 아니라 옆 바닥에 둔다. 구멍 위에 두면 다시 떨어져 두 맵을 반복해서 오간다.
 - **입장 위치:** 경계에서 1.5칸 안쪽에 둔다.
 - **조건이 있는 길:** 가장자리 앞을 장벽으로 막는다.
+
+### 가시 복귀 지점
+
+- 가시 구간 양옆에 `Assets/Prefabs/Map/FixedMap/HazardReturnPoint.prefab`을 하나씩 두고 `HazardReturnPoints` 아래에 모은다. 지나간 쪽으로 돌아가므로 한쪽만 두면 건넌 뒤에 다시 앞으로 돌아간다.
+- 가시나 구덩이 끝에서 1칸 이상 떨어진 평평한 땅에, 바닥에서 1칸 위로 둔다. Trigger는 바닥에서 3칸 높이까지 덮는다.
+- 떨어지는 발판 위, 적의 순찰 경로, 다른 함정 옆에는 두지 않는다.
+- 복귀 지점을 지나지 않았으면 맵의 입장 위치로 돌아간다.
 
 ### 표시 Tilemap(`GroundArt`)
 
@@ -119,6 +126,6 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 2. Hierarchy에 Play 씬과 맵 Scene이 함께 로드되고 맵 Scene이 Active인지 확인한다.
 3. Player가 입장 위치에 낙하 없이 서고 좌우 이동·점프가 되는지 확인한다.
 4. 맵 양 끝으로 이동해 카메라가 경계 밖(빈 공간)을 비추지 않는지 확인한다.
-5. 문 앞에서 `E`로 상호작용해 대상 맵의 입장 위치에 서는지, 돌아오는 문으로 복귀하는지 확인한다. 가장자리는 화면을 벗어난 뒤 이동하는지, 도착 직후 되돌아가지 않는지 양방향으로 확인한다.
+5. 문 앞에서 `E`로 상호작용해 대상 맵의 입장 위치에 서는지, 돌아오는 문으로 복귀하는지 확인한다. 가장자리는 화면을 벗어난 뒤 이동하는지, 도착 직후 되돌아가지 않는지 양방향으로 확인한다. 가시는 양쪽에서 들어가 닿았을 때 지나온 쪽 복귀 지점에 서는지 확인한다.
 6. 보스방이면 완전 진입 시 양 끝 장벽과 카메라 고정, 준비 중 Player 조작, 사망 시 해제를 확인한다. 처치 후 엔딩 메시지와 Title 복귀를 확인한다.
 7. Console에 새 오류가 없는지 확인한다.
