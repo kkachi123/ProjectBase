@@ -20,7 +20,7 @@
 | --- | --- |
 | 실행·전환·구독 수명 | `Agent/Controller/AgentController.cs`, `Agent/StateControl/AgentStateBase.cs` |
 | 공통 Factory·DI | `Agent/StateControl/AgentStateFactory.cs`(StateFactoryData 포함) |
-| 대상 Factory | `Player/StateControl/`, `Monster/Grounded/StateControl/`, `Monster/Flying/StateControl/`, `Boss/DemonSlime/StateControl/` |
+| 대상 Factory | `Player/StateControl/`, `Monster/Grounded/StateControl/`, `Monster/Flying/StateControl/`, `Boss/Grounded/StateControl/` |
 | 입력·Rule 계약 | `Agent/Input/IAgentInput.cs`, `Agent/StateControl/TransitionRules/ITransitionRule.cs` |
 | Animator·Event 계약 | `Agent/Controller/AgentAnimator.cs`, `IAgentAnimator.cs`(같은 폴더), `Agent/Handler/AgentAnimationEventProxy.cs` |
 | 유사 행동·실제 연결 | 관련 공용/전용 State·Handler, 대상 Animator·AnimationDataSO·Prefab·Controller·Override·Clip |

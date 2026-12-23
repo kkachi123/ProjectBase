@@ -3,13 +3,13 @@ namespace ProjectRE
     using System;
     using UnityEngine;
 
-    /// <summary>데몬 슬라임의 지상 부품·전략·Factory를 공용 보스 실행에 연결한다.</summary>
-    [RequireComponent(typeof(DemonSlimeAnimator), typeof(GroundedMotor2D), typeof(GroundDetector))]
+    /// <summary>지상 보스의 이동 부품·전략·Factory를 공용 보스 실행에 연결한다.</summary>
+    [RequireComponent(typeof(GroundedBossAnimator), typeof(GroundedMotor2D), typeof(GroundDetector))]
     [RequireComponent(typeof(AgentMeleeHitHandler2D), typeof(Collider2D), typeof(BossEncounter))]
     [RequireComponent(typeof(BossAttackHandler), typeof(BossEngagement))]
-    public sealed class DemonSlimeCombatSetup : BossCombatSetup
+    public sealed class GroundedBossCombatSetup : BossCombatSetup
     {
-        [SerializeField, Tooltip("검기 발사 전 실제 투사체가 지나갈 구간을 표시합니다.")]
+        [SerializeField, Tooltip("발사 전 투사체가 지나갈 구간을 표시합니다.")]
         private AttackRangeIndicator2D _projectilePathIndicator;
 
         [Header("그로기")]
@@ -20,7 +20,7 @@ namespace ProjectRE
         /// <summary>전투 부품과 그로기 발동 비율·지속 시간을 상태 구성에 전달한다.</summary>
         internal override BossCombatRuntime Build(Health health, IAnimationEventSource animationEvents)
         {
-            var animator = GetComponent<DemonSlimeAnimator>();
+            var animator = GetComponent<GroundedBossAnimator>();
             var motor = GetComponent<GroundedMotor2D>();
             var ground = GetComponent<GroundDetector>();
             var body = GetComponent<Collider2D>();
@@ -33,7 +33,7 @@ namespace ProjectRE
             attack.Initialize(animator, new GroundedBossAttackContext(transform, encounter, health, motor, ground, body,
                 GetComponent<AgentMeleeHitHandler2D>(), animator.SetJumpAirborne, _projectilePathIndicator));
 
-            var states = new DemonSlimeStateFactory().CreateStates(new DemonSlimeStateData(animator, motor)
+            var states = new GroundedBossStateFactory().CreateStates(new GroundedBossStateData(animator, motor)
             {
                 Owner = transform,
                 Ground = ground,
@@ -49,7 +49,7 @@ namespace ProjectRE
             return new BossCombatRuntime
             {
                 States = states,
-                InitialState = typeof(DemonSlimeIdleState),
+                InitialState = typeof(BossIdleState),
                 Encounter = encounter,
                 Engagement = engagement,
                 DeathAnimation = animator,

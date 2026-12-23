@@ -26,7 +26,7 @@ classDiagram
     BossController --> BossCombatSetup : 전투 구성
     MonsterSetup <|-- GroundedMonsterSetup
     MonsterSetup <|-- FlyingMonsterSetup
-    BossCombatSetup <|-- DemonSlimeCombatSetup
+    BossCombatSetup <|-- GroundedBossCombatSetup
     AgentController --> AgentStateBase : 현재 State 실행
     AgentStateBase --> ITransitionRule : 등록 순서로 평가
     AgentStateFactory --> AgentStateBase : 생성과 규칙 연결
@@ -155,13 +155,13 @@ classDiagram
     BossController --> BossEngagement : 교전 갱신
     BossArenaBarriers --> BossEngagement : 교전 상태 구독
     BossArenaCamera --> BossEngagement : 교전 상태 구독
-    DemonSlimeStateFactory --> BossEngagement : 준비 완료 확인
-    BossCombatSetup <|-- DemonSlimeCombatSetup
-    DemonSlimeCombatSetup --> DemonSlimeStateFactory : 전이와 상태 구성
-    DemonSlimeCombatSetup --> BossEncounter : 몸통 Collider 연결
-    DemonSlimeCombatSetup --> GroundedBossAttackContext : 지상 공격 부품 주입
-    DemonSlimeStateFactory --> BossAttackState : 공격 실행 상태
-    DemonSlimeStateFactory --> DemonSlimeStaggerState : 체력 기반 그로기
+    GroundedBossStateFactory --> BossEngagement : 준비 완료 확인
+    BossCombatSetup <|-- GroundedBossCombatSetup
+    GroundedBossCombatSetup --> GroundedBossStateFactory : 전이와 상태 구성
+    GroundedBossCombatSetup --> BossEncounter : 몸통 Collider 연결
+    GroundedBossCombatSetup --> GroundedBossAttackContext : 지상 공격 부품 주입
+    GroundedBossStateFactory --> BossAttackState : 공격 실행 상태
+    GroundedBossStateFactory --> GroundedBossStaggerState : 체력 기반 그로기
     BossAttackState --> BossAttackHandler : 물리 실행과 Cue 전달
     BossAttackHandler --> BossAttackSO : 공격 장착과 실행
 ```
@@ -170,7 +170,7 @@ classDiagram
 | --- | --- |
 | `BossController` · `BossCombatRuntime` | 교전 갱신 → 패턴 취소 판단 → FSM 전이 순서로 실행한다. 대상 교체·비활성화 때 교전과 예약을 정리한다. |
 | `BossEngagement` | `IsEngaged`로 장벽과 카메라에 교전 상태를 알린다. 최초 진입에만 `Engaged`를 발행한다. `IsReady`는 게임 시간 기준 준비 완료 여부다. |
-| `DemonSlimeCombatSetup` · `GroundedBossAttackContext` | 지상 Motor·접지·Collider·Animator·공격을 연결하고 그로기 설정을 Factory에 전달한다. 공격 Context는 재사용 지상 전략에 이동·타격 부품과 공중 모션 콜백을 준다. |
+| `GroundedBossCombatSetup` · `GroundedBossAttackContext` | 지상 Motor·접지·Collider·Animator·공격을 연결하고 그로기 설정을 Factory에 전달한다. 공격 Context는 재사용 지상 전략에 이동·타격 부품과 공중 모션 콜백을 준다. |
 | `BossEncounter` · `AgentDamageFlash` | Scene의 `BossArena.Bounds`가 전투 구역을 제공한다. `BossEncounter`가 Player의 생존·구역 진입과 도약 목표의 가로 경계를 판정한다. `AgentDamageFlash`는 비치명 피해의 색상 연출을 맡는다. |
 | `BossAttackHandler` | 패턴 단계의 예약·실행과 전이 전 취소 판단을 맡는다. [보스 공격](Attack_Strategy_Architecture.md#보스-공격) |
 
@@ -191,12 +191,12 @@ stateDiagram-v2
     Stagger --> Death : 사망
 ```
 
-- 모든 생존 State에서 사망 전이를 먼저 평가한다. `DemonSlimeStaggerState`는 `HitState` 키로 등록한다. 준비가 끝난 교전에서 현재 체력이 설정 비율 이하이면 새 공격보다 그로기를 우선한다. 진입 시 남은 연계를 끊고 이동을 멈춘다. 같은 개체는 재활성화해도 두 번 발동하지 않는다.
-- `DemonSlimeCombatSetup`에서 Health Threshold Percent(0~100, 기본 50)와 Stagger Duration(초, 기본 1)을 설정한다. Hit 클립 종료 후에도 설정 시간이 남으면 마지막 자세를 유지한다. 추가 피해는 종료 시각을 바꾸지 않는다.
+- 모든 생존 State에서 사망 전이를 먼저 평가한다. `GroundedBossStaggerState`는 `HitState` 키로 등록한다. 준비가 끝난 교전에서 현재 체력이 설정 비율 이하이면 새 공격보다 그로기를 우선한다. 진입 시 남은 연계를 끊고 이동을 멈춘다. 같은 개체는 재활성화해도 두 번 발동하지 않는다.
+- `GroundedBossCombatSetup`에서 Health Threshold Percent(0~100, 기본 50)와 Stagger Duration(초, 기본 1)을 설정한다. Hit 클립 종료 후에도 설정 시간이 남으면 마지막 자세를 유지한다. 추가 피해는 종료 시각을 바꾸지 않는다.
 - 정상 종료 시 공통 회복을 다시 시작한다. Animator가 `Idle`에 복귀하고 전이가 끝나야 다음 공격을 예약한다.
 - 패턴 선택·단계 결과·Animation Event 처리는 [보스 공격](Attack_Strategy_Architecture.md#보스-공격)에 있다.
 
-[BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [BossEncounter](../../../Assets/Scripts/FSM/Boss/Controller/BossEncounter.cs) · [BossEngagement](../../../Assets/Scripts/FSM/Boss/Controller/BossEngagement.cs) · [DemonSlimeCombatSetup](../../../Assets/Scripts/FSM/Boss/DemonSlime/Controller/DemonSlimeCombatSetup.cs) · [그로기](../../../Assets/Scripts/FSM/Boss/DemonSlime/StateControl/States/DemonSlimeStaggerState.cs) · [데몬 슬라임 Factory](../../../Assets/Scripts/FSM/Boss/DemonSlime/StateControl/DemonSlimeStateFactory.cs)
+[BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [BossEncounter](../../../Assets/Scripts/FSM/Boss/Controller/BossEncounter.cs) · [BossEngagement](../../../Assets/Scripts/FSM/Boss/Controller/BossEngagement.cs) · [GroundedBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Grounded/Controller/GroundedBossCombatSetup.cs) · [그로기](../../../Assets/Scripts/FSM/Boss/Grounded/StateControl/States/GroundedBossStaggerState.cs) · [지상 보스 Factory](../../../Assets/Scripts/FSM/Boss/Grounded/StateControl/GroundedBossStateFactory.cs)
 
 ## 실행 기준 비교
 

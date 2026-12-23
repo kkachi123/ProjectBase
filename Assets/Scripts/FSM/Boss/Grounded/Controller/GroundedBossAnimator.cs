@@ -2,7 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    public sealed class DemonSlimeAnimator : AgentAnimator, ICombatAnimation
+    public sealed class GroundedBossAnimator : AgentAnimator, ICombatAnimation
     {
         private static readonly int Attacking = Animator.StringToHash("IsAttack");
         private static readonly int AttackType = Animator.StringToHash("AttackType");

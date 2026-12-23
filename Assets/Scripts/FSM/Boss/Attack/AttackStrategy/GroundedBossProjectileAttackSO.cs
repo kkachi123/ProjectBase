@@ -2,9 +2,9 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    /// <summary>내려찍기 타격과 검기 경고·발사 시점을 처리한다.</summary>
-    [CreateAssetMenu(menuName = "Boss/Grounded/Sword Wave")]
-    public sealed class GroundedBossSwordWaveSO : GroundedBossBoxAttackSO
+    /// <summary>발사 경로를 경고하고 발사 프레임에 후속 공격을 실행한다. 타격 목록이 있으면 근접 타격도 한다.</summary>
+    [CreateAssetMenu(menuName = "Boss/Grounded/Projectile")]
+    public sealed class GroundedBossProjectileAttackSO : GroundedBossBoxAttackSO
     {
         private AttackRangeIndicator2D _pathIndicator;
 
@@ -18,7 +18,7 @@ namespace ProjectRE
                 preview.PreparePaths(Motor.transform.position, AttackDirection, _pathIndicator);
         }
 
-        // 내려찍기와 함께 검기를 발사하고 두 경고를 거둔다.
+        // 근접 타격과 함께 투사체를 발사하고 두 경고를 거둔다.
         public override void OnFrame(int parameter)
         {
             if (!TryApplyHitOnce())

@@ -20,7 +20,7 @@
 | 입력·공격 시작 | `Agent/Input/IAgentInput.cs`, `Agent/Controller/IAgentController.cs` |
 | Animator·Clip Event·피해 | `Agent/Controller/AgentAnimator.cs`, `IAgentAnimator.cs`(같은 폴더), `Agent/Handler/AgentAnimationEventProxy.cs`, `AgentMeleeHitHandler2D.cs`(같은 폴더) |
 | 기본 Monster 재사용 사례 | `Monster/Grounded/Controller/`, `StateControl/`, `Attack/`, `Handler/`, `SOData/` |
-| 보스 실행·전투 구성 | `Boss/Controller/`, `Boss/DemonSlime/Controller/`, `Boss/DemonSlime/StateControl/` |
+| 보스 실행·전투 구성 | `Boss/Controller/`, `Boss/Grounded/Controller/`, `Boss/Grounded/StateControl/` |
 | 공용 이동과 센서 | `Agent/Move/2D/Grounded/`, `Agent/Move/2D/Flying/`. 이동 유형별 FactoryData는 `Agent/StateControl/` |
 | 능력치 | 공용 최대 체력은 `Agent/SOData/AgentStatData.cs`. Player 스태미나와 피격 무적 설정은 `Player/SOData/PlayerStatData.cs` |
 
@@ -83,7 +83,7 @@ Player: 입력 → AttackTransition → PlayerAttackHandler.TryStartAttack
 | 지상 완성 Variant | `Assets/Prefabs/Agent/Monster/Grounded/{AgentName}/{AgentName}.prefab` |
 | 지상 종별 Clip·Override·Stat·Motor·작업용 Sprite | `Assets/Prefabs/Agent/Monster/Grounded/{AgentName}/` 아래 `Animations/`, `ScriptableObjects/`, `Sprites/` |
 | 공중 Monster 에셋 | `Assets/Prefabs/Agent/Monster/Flying/{AgentName}/` 아래 종별 분류 |
-| 보스 전투 구성 예시 | `Assets/Prefabs/Agent/Boss/DemonSlime/DemonSlime.prefab`의 `BossController`, `DemonSlimeCombatSetup`, `BossEncounter`, `BossAttackHandler` |
+| 보스 전투 구성 예시 | `Assets/Prefabs/Agent/Boss/DemonSlime/DemonSlime.prefab`의 `BossController`, `GroundedBossCombatSetup`, `BossEncounter`, `BossAttackHandler` |
 
 - `BasicMonster.prefab`은 Stat·Motor 데이터가 비어 있는 템플릿이다. `Goblin.prefab`을 연결 사례로 삼고 Variant에 종별 참조를 채운다.
 - Root에는 Controller·Setup·Animator 어댑터·Motor·Rigidbody2D·Collider2D·Health와 대상에 필요한 타격·감지 부품을 둔다. 일반 몬스터의 행동은 Factory·State·전이 규칙으로 구성한다. Visual에는 SpriteRenderer·실제 Unity Animator·Proxy를 둔다.
