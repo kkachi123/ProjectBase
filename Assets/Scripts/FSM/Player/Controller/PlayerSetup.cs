@@ -15,6 +15,8 @@ namespace ProjectRE
         [SerializeField] private PlayerMotorData _motorData;
         [Tooltip("월드 상태에서 해금돼야 Dash 전이를 허용하는 능력입니다.")]
         [SerializeField] private AbilityDefinition _dashAbility;
+        [Tooltip("월드 상태에서 해금돼야 벽 붙기와 벽 점프를 허용하는 능력입니다.")]
+        [SerializeField] private AbilityDefinition _wallJumpAbility;
 
         internal PlayerRuntime Build(PlayerStatData stats, Health health, IAnimationEventSource animationEvents)
         {
@@ -30,7 +32,12 @@ namespace ProjectRE
 
             var input = GetComponent<PlayerInput>();
             var dash = GetComponent<PlayerDashHandler2D>();
-            dash.Initialize(_motorData, ground, GetComponent<WallDetector>());
+            var wallDetector = GetComponent<WallDetector>();
+            dash.Initialize(_motorData, ground, wallDetector);
+            var wallSlide = new WallSlideHandler2D(_motorData, motor, ground, wallDetector, input);
+            var wallJump = new WallJumpHandler2D(_motorData, motor, ground);
+            wallSlide.SlideStarted += wallJump.HandleSlideStarted;
+            wallSlide.SlideStarted += _ => dash.ResetAirDashCount();
             GetComponent<AgentImpactHandler>().Initialize(motor, _motorData.knockbackForce);
             attack.Initialize(ground, stamina, motor, input, animator, GetComponent<AgentMeleeHitHandler2D>());
 
@@ -46,12 +53,15 @@ namespace ProjectRE
                 JumpInput = input,
                 DashInput = input,
                 DashHandler = dash,
+                WallSlideHandler = wallSlide,
+                WallJumpHandler = wallJump,
                 AttackHandler = attack,
                 AnimationEventSource = animationEvents,
                 AttackStarter = attack,
                 // Managers 없이 실행한 Scene에는 월드 상태가 없어 모든 능력을 허용한다.
                 Abilities = Managers.Instance != null ? Managers.Instance.World : new AllAbilitiesUnlocked(),
-                DashAbility = _dashAbility
+                DashAbility = _dashAbility,
+                WallJumpAbility = _wallJumpAbility
             });
 
             return new PlayerRuntime

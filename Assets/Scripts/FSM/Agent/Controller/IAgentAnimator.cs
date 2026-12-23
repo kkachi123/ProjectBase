@@ -34,6 +34,11 @@ namespace ProjectRE
         void ResetComboTrigger();
     }
 
+    public interface IWallSlideAnimation
+    {
+        void SetWallSlide(bool value);
+    }
+
     public interface IDashAnimation
     {
         void SetDash(bool value);

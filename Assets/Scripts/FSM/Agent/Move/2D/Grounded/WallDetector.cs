@@ -32,10 +32,8 @@ public class WallDetector : MonoBehaviour
     {
         Vector2 direction = transform.localScale.x > 0 ? Vector2.right : Vector2.left;
 
-        int contactCount = _bodyCollider.GetContacts(_contactFilter, _contacts);
-        for (int i = 0; i < contactCount; i++)
-            if (IsBlockingNormal(_contacts[i].normal, direction))
-                return true;
+        if (HasBlockingContact(direction, float.NegativeInfinity, includePassable: true))
+            return true;
 
         int hitCount = _bodyCollider.Cast(direction, _contactFilter, _castHits, viewRange);
         for (int i = 0; i < hitCount; i++)
@@ -45,6 +43,25 @@ public class WallDetector : MonoBehaviour
             if (hit.distance > 0f && IsBlockingNormal(hit.normal, direction))
                 return true;
         }
+        return false;
+    }
+
+    /// <summary>몸통 중심 높이 이상에서 해당 방향의 벽에 실제로 닿아 있는지 확인. direction은 오른쪽 1, 왼쪽 -1.</summary>
+    public bool IsTouchingWall(float direction) =>
+        HasBlockingContact(new Vector2(direction, 0f), _bodyCollider.bounds.center.y, includePassable: false);
+
+    /// <summary>minHeight 이상의 높이에서 진행 방향을 향한 옆면 접촉 확인. 한쪽 방향 발판 옆면처럼 통과하는 접촉은 비활성 상태로 들어온다.</summary>
+    private bool HasBlockingContact(Vector2 direction, float minHeight, bool includePassable)
+    {
+        int contactCount = _bodyCollider.GetContacts(_contactFilter, _contacts);
+        for (int i = 0; i < contactCount; i++)
+        {
+            ContactPoint2D contact = _contacts[i];
+            if ((includePassable || contact.enabled)
+                && contact.point.y >= minHeight && IsBlockingNormal(contact.normal, direction))
+                return true;
+        }
+
         return false;
     }
 

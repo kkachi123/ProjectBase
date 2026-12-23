@@ -76,6 +76,7 @@ classDiagram
 | `PlayerInput` · `PlayerStateFactory` | 입력이 이동값과 공격·점프·Dash 요청을 제공하고, Factory가 이를 접지·수직 속도·모션 종료 조건과 함께 전이에 연결한다. |
 | `InputRequestTransition` | Attack·Dash·Jump 전이의 입력 구독과 요청 플래그를 공유한다. 공격 요청은 시작될 때까지 유지하고, Dash·Jump 요청은 한 번 평가 후 소비한다. |
 | `GroundedMovementHandler2D` · `GroundedMotor2D` · `PlayerDashHandler2D` | 지상 이동 판단, 실제 물리 이동, Dash 이동·종료 판정을 나눠 맡는다. |
+| `WallSlideHandler2D` · `WallJumpHandler2D` | 벽 붙기 판단과 미끄러짐, 벽 점프 실행과 같은 벽 제한을 나눠 맡는다. 붙는 순간의 `SlideStarted`를 `PlayerSetup`이 벽 점프 제한과 공중 Dash 횟수 회복에 연결한다. |
 | `PlayerAttackState` · `PlayerAttackHandler` · `Stamina` | State는 공격 시작·타격 프레임·종료를 전달한다. Handler는 접지 상태로 지상 콤보와 공중 공격을 고르고 진입 때 스태미나를 한 번 소비한다. |
 
 입력 차단에 쓰는 `PlayerInput`은 `TestPlayerManager.RegisterPlayer`가 Player와 함께 등록한다. Run의 Player 생성은 첫 State 진입 한 프레임 뒤에 Player를 등록하므로, 초기화 순서를 바꿀 때는 HUD가 쓰는 `Stamina`의 제공 시점과 첫 State 진입 시점을 함께 확인한다.

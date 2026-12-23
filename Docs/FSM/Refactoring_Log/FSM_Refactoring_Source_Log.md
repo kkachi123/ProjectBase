@@ -809,6 +809,15 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - `Boss/DemonSlime/` 에셋과 `GroundedBossHowlingSO`를 삭제했다. 삭제 전 GUID로 검색해 다른 Scene·Prefab·데이터의 참조가 없음을 확인했다.
 - 2026-12-23 삭제 후 컴파일 오류와 누락된 참조가 없었고, 보스방에서 교전부터 처치·엔딩까지 다시 확인했다. 자세한 근거는 [연결 결과](../../Character/Work/Result/Cinder_Unity_Connection_Result.md)에 있다.
 
+### 4.77 Player 벽 붙기와 벽 점프
+
+- `WallSlideHandler2D`·`WallJumpHandler2D`·`WallSlideState`·`WallJumpState`를 추가하고, `JumpState`의 뛰는 방식과 `JumpTransition`의 시작 조건·다음 State를 밖에서 정할 수 있게 했다.
+- `PlayerSoundEmitter`의 진입 효과음을 State별 목록으로 바꿨다. 착지음은 이전 State가 Fall이나 WallSlide일 때 낸다.
+- 첫 Play에서 V5의 한쪽 방향 발판 옆면에 붙는 문제가 있어 `WallDetector.IsTouchingWall`에서 통과하는 접촉을 뺐다. 기존 전방 검사의 판정은 그대로다.
+- 처음에는 떨어질 때만 벽에 붙게 했으나, 반대쪽 벽에 닿고도 정점까지 기다려 늦게 느껴져 닿는 즉시 붙게 바꿨다.
+- 기사 교체 때 최상위에 모인 `Knight_Anim`의 State를 `Airborne`·`WallSlide`·`Attack` 그룹으로 다시 나눴다. Play에서 콤보 3타, 1·2타 복귀, 공중 공격 뒤 착지·낙하, 피격·사망의 클립 전환을 확인했다.
+- Editor에서 맵을 직접 실행하면 `EditorStartAbilities`가 모든 능력을 켠다. 검증 범위와 남은 일은 [벽 점프 계획](../Work/Player_Wall_Jump_Plan.md)에 있다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.

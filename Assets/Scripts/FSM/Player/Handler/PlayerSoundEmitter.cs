@@ -1,6 +1,7 @@
 namespace ProjectRE
 {
     using System;
+    using System.Collections.Generic;
     using UniRx;
     using UnityEngine;
 
@@ -13,6 +14,7 @@ namespace ProjectRE
         [Tooltip("발 번호(이동 클립 Event의 정수 인자) 순서의 발걸음 Cue입니다.")]
         [SerializeField] private SoundCue[] _footsteps;
         [SerializeField] private SoundCue _dash;
+        [SerializeField] private SoundCue _wallSlide;
         [SerializeField] private SoundCue _attackSwing;
         [SerializeField] private SoundCue _damaged;
         [SerializeField] private SoundCue _death;
@@ -28,6 +30,7 @@ namespace ProjectRE
         private Rigidbody2D _body;
         private SoundManager _sound;
         private readonly CompositeDisposable _subscriptions = new();
+        private Dictionary<Type, SoundCue> _enterCues;
         private Type _currentState;
         private float _landedTime = float.NegativeInfinity;
 
@@ -42,6 +45,13 @@ namespace ProjectRE
 
             // 첫 State 진입(PlayerController.Start)도 받도록 Awake에서 구독한다.
             _sound = Managers.Instance.Sound;
+            _enterCues = new Dictionary<Type, SoundCue>
+            {
+                [typeof(JumpState)] = _jump,
+                [typeof(WallJumpState)] = _jump,
+                [typeof(WallSlideState)] = _wallSlide,
+                [typeof(DashState)] = _dash,
+            };
             _controller.StateChanged += OnStateChanged;
         }
 
@@ -75,9 +85,10 @@ namespace ProjectRE
 
         private void OnStateChanged(Type stateType)
         {
-            if (stateType == typeof(JumpState)) _sound.Play(_jump);
-            else if (stateType == typeof(DashState)) _sound.Play(_dash);
-            else if (stateType == typeof(GroundedState) && _currentState == typeof(FallState))
+            if (_enterCues.TryGetValue(stateType, out SoundCue cue)) _sound.Play(cue);
+
+            bool wasDescending = _currentState == typeof(FallState) || _currentState == typeof(WallSlideState);
+            if (stateType == typeof(GroundedState) && wasDescending)
             {
                 _sound.Play(_land);
                 _landedTime = Time.time;

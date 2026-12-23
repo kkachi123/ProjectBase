@@ -9,6 +9,7 @@ namespace ProjectRE
         Fall,
         Attack,
         Dash,
+        WallSlide,
     }
 
     public enum PlayerAnimationFloatType
@@ -26,7 +27,7 @@ namespace ProjectRE
         Combo,
     }
 
-    public class PlayerAnimator : AgentAnimator, IGroundedAnimation, IAirborneAnimation, IComboAnimation, IDashAnimation
+    public class PlayerAnimator : AgentAnimator, IGroundedAnimation, IAirborneAnimation, IComboAnimation, IDashAnimation, IWallSlideAnimation
     {
         private readonly Dictionary<PlayerAnimationBoolType, int> _boolParameters = new();
         private readonly Dictionary<PlayerAnimationFloatType, int> _floatParameters = new();
@@ -49,6 +50,7 @@ namespace ProjectRE
             Register(_boolParameters, PlayerAnimationBoolType.Fall, playerData.IsFallBool);
             Register(_boolParameters, PlayerAnimationBoolType.Attack, playerData.IsAttackBool);
             Register(_boolParameters, PlayerAnimationBoolType.Dash, playerData.IsDashBool);
+            Register(_boolParameters, PlayerAnimationBoolType.WallSlide, playerData.IsWallSlideBool);
             Register(_floatParameters, PlayerAnimationFloatType.MoveSpeed, playerData.MoveSpeedFloat);
             Register(_intParameters, PlayerAnimationIntType.AttackType, playerData.AttackTypeInt);
             Register(_triggerParameters, PlayerAnimationTriggerType.Combo, playerData.ComboTrigger);
@@ -64,5 +66,7 @@ namespace ProjectRE
         public void SetComboTrigger() => Trigger(_triggerParameters, PlayerAnimationTriggerType.Combo);
         public void ResetComboTrigger() => ResetTrigger(_triggerParameters, PlayerAnimationTriggerType.Combo);
         public void SetDash(bool value) => SetBool(_boolParameters, PlayerAnimationBoolType.Dash, value);
+
+        public void SetWallSlide(bool value) => SetBool(_boolParameters, PlayerAnimationBoolType.WallSlide, value);
     }
 }

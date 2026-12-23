@@ -19,9 +19,12 @@
         public IAgentJumpInput JumpInput { get; set; }
         public IAgentDashInput DashInput { get; set; }
         public PlayerDashHandler2D DashHandler { get; set; }
+        public WallSlideHandler2D WallSlideHandler { get; set; }
+        public WallJumpHandler2D WallJumpHandler { get; set; }
         public PlayerAttackHandler AttackHandler { get; set; }
         public IAbilityQuery Abilities { get; set; }
         public AbilityDefinition DashAbility { get; set; }
+        public AbilityDefinition WallJumpAbility { get; set; }
     }
 
     /// <summary>Player 전용 State를 생성하고 입력 이벤트·접지·모션 종료에 따른 전이를 구성한다.</summary>
@@ -32,6 +35,8 @@
             states.Add(typeof(GroundedState), new GroundedState(data.PlayerAnimator, data.MovementHandler, data.MovementInput));
             states.Add(typeof(JumpState), new JumpState(data.PlayerAnimator, data.PlayerAnimator, data.MovementHandler, data.MovementInput));
             states.Add(typeof(FallState), new FallState(data.PlayerAnimator, data.PlayerAnimator, data.MovementHandler, data.MovementInput));
+            states.Add(typeof(WallSlideState), new WallSlideState(data.PlayerAnimator, data.WallSlideHandler));
+            states.Add(typeof(WallJumpState), new WallJumpState(data.PlayerAnimator, data.PlayerAnimator, data.MovementHandler, data.MovementInput, data.WallJumpHandler));
             states.Add(typeof(DashState), new DashState(data.PlayerAnimator, data.DashHandler));
             states.Add(typeof(AttackState), new PlayerAttackState(data.PlayerAnimator, data.AttackHandler));
         }
@@ -42,20 +47,33 @@
             ITransitionRule Dash() =>
                 new AbilityGatedTransition(new DashTransition(data.DashInput, data.DashHandler), data.Abilities, data.DashAbility);
 
+            // 벽 점프는 벽에 붙은 상태에서만 시작하므로 벽 붙기만 해금 조건으로 막는다.
+            // 방향 입력을 무시하는 동안에는 방금 찬 벽에 다시 붙지 않는다.
+            ITransitionRule WallSlide() => new AbilityGatedTransition(
+                new ConditionTransition(typeof(WallSlideState), () => !data.WallJumpHandler.IsSteeringLocked && data.WallSlideHandler.CanSlide()),
+                data.Abilities, data.WallJumpAbility);
+
+            // 상승 중에는 뛴 방식과 관계없이 같은 규칙을 쓴다.
+            void AddRisingTransitions(AgentStateBase rising)
+            {
+                rising.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
+                rising.AddTransition(Dash());
+                rising.AddTransition(WallSlide());
+                rising.AddTransition(new ConditionTransition(typeof(FallState), () => data.Motor.VerticalVelocity <= 0f));
+                rising.AddTransition(new AttackTransition(data.CombatInput, data.AttackStarter));
+            }
+
             // 각 State에서는 먼저 등록한 규칙부터 평가한다. 지상에서는 피격을 행동 입력보다 우선한다.
             var grounded = states[typeof(GroundedState)];
             grounded.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
             grounded.AddTransition(Dash());
-            grounded.AddTransition(new JumpTransition(data.JumpInput, data.GroundDetector));
+            grounded.AddTransition(new JumpTransition(data.JumpInput, () => data.GroundDetector.IsGrounded, typeof(JumpState)));
             grounded.AddTransition(new AttackTransition(data.CombatInput, data.AttackStarter));
             grounded.AddTransition(new ConditionTransition(typeof(FallState),
                 () => !data.GroundDetector.IsGrounded && data.Motor.VerticalVelocity < 0f));
 
-            var jump = states[typeof(JumpState)];
-            jump.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
-            jump.AddTransition(Dash());
-            jump.AddTransition(new ConditionTransition(typeof(FallState), () => data.Motor.VerticalVelocity <= 0f));
-            jump.AddTransition(new AttackTransition(data.CombatInput, data.AttackStarter));
+            AddRisingTransitions(states[typeof(JumpState)]);
+            AddRisingTransitions(states[typeof(WallJumpState)]);
 
             var fall = states[typeof(FallState)];
             fall.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
@@ -63,7 +81,14 @@
             // 착지 시 수직 속도 오차 허용.
             fall.AddTransition(new ConditionTransition(typeof(GroundedState),
                 () => data.GroundDetector.IsGrounded && data.Motor.VerticalVelocity <= 0.01f));
+            fall.AddTransition(WallSlide());
             fall.AddTransition(new AttackTransition(data.CombatInput, data.AttackStarter));
+
+            var wallSlide = states[typeof(WallSlideState)];
+            wallSlide.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
+            wallSlide.AddTransition(new JumpTransition(data.JumpInput, data.WallJumpHandler.CanJump, typeof(WallJumpState)));
+            wallSlide.AddTransition(new ConditionTransition(typeof(GroundedState), () => data.GroundDetector.IsGrounded));
+            wallSlide.AddTransition(new ConditionTransition(typeof(FallState), () => !data.WallSlideHandler.CanSlide()));
 
             var attack = states[typeof(AttackState)];
             attack.AddTransition(new GetHitTransition(data.Health.CurrentHealth));

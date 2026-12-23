@@ -125,7 +125,8 @@ namespace ProjectRE
                 ResetAirDashCount();
         }
 
-        private void ResetAirDashCount()
+        /// <summary>공중 Dash 횟수 회복.</summary>
+        public void ResetAirDashCount()
         {
             _usedAirDashCount = 0;
         }
