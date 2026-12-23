@@ -31,7 +31,8 @@ public class UINotificationController : MonoBehaviour
         {
             _messageText.text = _queue.Dequeue();
             _panel.SetActive(true);
-            await UniTask.WaitForSeconds(_displayDuration);
+            // 표시 중 Title로 돌아가 화면이 파괴되면 대기도 끝낸다.
+            await UniTask.WaitForSeconds(_displayDuration, cancellationToken: destroyCancellationToken);
             _panel.SetActive(false);
         }
         _isPlaying = false;

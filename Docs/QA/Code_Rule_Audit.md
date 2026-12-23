@@ -1,6 +1,6 @@
 # 코드 규칙 점검 결과
 
-점검일 2026-12-23, 기준 커밋 `fbc9dffed`. 분석과 문서 작성만 했고 코드는 고치지 않았다. 제안은 모두 검토 대상이며 확정사항이 아니다.
+점검일 2026-12-23, 기준 커밋 `fbc9dffed`. 줄 번호와 설명은 이 커밋 기준이다. A 묶음은 고쳤고 나머지 제안은 검토 대상이다.
 
 ## 1. 한눈에 보기
 
@@ -8,8 +8,8 @@
 
 | 묶음 | 내용 | 건수 | 급한 정도 |
 | --- | --- | --- | --- |
-| A | 재현된 버그 | 3 | 먼저 고친다 |
-| B | 일어나지 않는 상황을 막는 코드, 의미 없는 코드 | 22 | A 다음 |
+| A | 재현된 버그 | 3 | 수정 완료 |
+| B | 일어나지 않는 상황을 막는 코드, 의미 없는 코드 | 22 | 다음 차례 |
 | C | `Managers`가 없을 때를 위한 검사 | 27곳(파일 23개) | 결정 필요 |
 | D | 런타임 탐색(Find 계열) | 4 | B와 함께 |
 | E | 중복과 확장에 걸리는 구조 | 11 | 관련 작업 직전 |
@@ -27,13 +27,13 @@
 
 ## 3. A. 재현된 버그
 
-| 번호 | 증상 | 원인 | 제안 |
+| 번호 | 증상 | 원인 | 수정 |
 | --- | --- | --- | --- |
-| A1 | **최종 보스를 잡고 엔딩이 뜨기 전에 나가면 그 세이브에서는 엔딩을 다시 볼 수 없다.** 사망 연출 2.2초와 지연 1초, 약 3.2초 동안 가능하다. | 처치 기록은 사망 즉시 남는다(`Map/FixedMap/BossDefeatRecord.cs:39`). 다시 들어오면 보스가 꺼져 있어 `BossEndingTrigger.cs:22`가 기다리는 사망 알림이 오지 않는다. | 최종 보스는 엔딩이 시작될 때 처치를 기록한다. 먼저 나가면 보스를 다시 싸운다. |
-| A2 | **쓰러진 Player가 상호작용할 수 있다.** 사망 연출 1.47초 동안 획득 지점이 열리고 기록도 남는다. | `FSM/Player/Handler/PlayerInteractionHandler.cs:54`는 게임 상태만 보고 사망은 보지 않는다. 사망해도 입력을 막지 않는다. | 사망하면 입력을 막는다. 리스폰은 새 Player를 만들므로 푸는 처리는 필요 없다. |
-| A3 | **획득 알림이 떠 있을 때 Title로 가면 `MissingReferenceException`이 난다.** | `Managers/UIManager/InGameUI/UINotificationController.cs:34`의 2초 대기가 화면이 파괴된 뒤에도 이어진다. | 대기에 `destroyCancellationToken`을 넘긴다. |
+| A1 | **최종 보스를 잡고 엔딩이 뜨기 전에 나가면 그 세이브에서는 엔딩을 다시 볼 수 없다.** 사망 연출 2.2초와 지연 1초, 약 3.2초 동안 가능하다. | 처치 기록은 사망 즉시 남는다(`Map/FixedMap/BossDefeatRecord.cs:39`). 다시 들어오면 보스가 꺼져 있어 `BossEndingTrigger.cs:22`가 기다리는 사망 알림이 오지 않는다. | C5에서 `BossDefeatRecord`를 뗐다. 최종 보스는 처치를 기록하지 않고, 엔딩 전에 나가거나 쓰러지면 다시 싸운다. |
+| A2 | **쓰러진 Player가 상호작용할 수 있다.** 사망 연출 1.47초 동안 획득 지점이 열리고 기록도 남는다. | `FSM/Player/Handler/PlayerInteractionHandler.cs:54`는 게임 상태만 보고 사망은 보지 않는다. 사망해도 입력을 막지 않는다. | 상호작용 요청을 받을 때 사망 여부를 확인한다. 입력 차단은 가시 복귀·대화·일시정지가 함께 써서 다른 쪽이 풀 수 있으므로 쓰지 않았다. |
+| A3 | **획득 알림이 떠 있을 때 Title로 가면 `MissingReferenceException`이 난다.** | `Managers/UIManager/InGameUI/UINotificationController.cs:34`의 2초 대기가 화면이 파괴된 뒤에도 이어진다. | 대기에 `destroyCancellationToken`을 넘겼다. |
 
-재현 방법은 다음과 같다.
+수정 전 재현 방법은 다음과 같다. 수정한 뒤 같은 방법으로 세 증상이 모두 사라진 것을 확인했다. A1의 자세한 결과는 [고정 맵 로그](../Map/Fixed_Map/Refactoring_Log/Fixed_Map_Refactoring_Log.md#16-최종-보스-처치-기록-제거)에 있다.
 
 - **A1:** `Castle_C5`에서 보스를 쓰러뜨리고 1초 뒤 `Castle_C4`로 나갔다가 돌아왔다. 6초 뒤에도 보스는 꺼져 있고 엔딩은 뜨지 않았다.
 - **A2:** `Village_V5`의 종 앞에서 Player를 쓰러뜨리고 상호작용을 요청했다. 사망 상태에서 획득 기록이 추가됐다.
@@ -118,7 +118,7 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 | E4 | `BossAttackSO.cs:34` | 후속 공격이 경로 미리보기를 구현했을 때만 복제한다. 미리보기 없이 상태를 가진 후속 공격을 만들면 원본 에셋이 바뀐다. | 후속 공격은 항상 복제한다. | 새 보스 전 |
 | E5 | `Managers/UIManager/InGameUI/HUD/HealthUI/`, `StaminaUI/` | View, ViewModel, Composition 6개가 이름과 시간만 다르다. | 비율 막대 View 하나와 연결 클래스 두 개로 줄인다. | 옵션 창·HUD 작업 때 |
 | E6 | `AdventureRunManager.cs:91`, `:109`, `:139` | `IsTraveling`을 켜고 절차를 실행한 뒤 끄는 코드가 세 번 나온다. | 절차를 받는 코루틴 하나로 합친다. | B와 함께 |
-| E7 | `BossDefeatRecord.cs` | 처치 기록, 체크포인트 등록, 처치한 보스 끄기를 함께 맡는다. | 보스 끄기는 `BossDefeatedCondition`과 `ProgressStateObjects`로 옮길 수 있다. | A1과 함께 |
+| E7 | `BossDefeatRecord.cs` | 처치 기록, 체크포인트 등록, 처치한 보스 끄기를 함께 맡는다. | 보스 끄기는 `BossDefeatedCondition`과 `ProgressStateObjects`로 옮길 수 있다. | 여유 있을 때 |
 | E8 | `InGameUI.cs:32` | `SetHUDActive`가 HUD 표시와 게임 정지를 함께 한다. 이름만 보고는 알 수 없다. | 정지는 대화창이 직접 요청한다. | B와 함께 |
 | E9 | `SawPatrol:27`, `SpikeHeadTrap:47`, `FallingPlatform:45` | 부모가 움직이는 경우를 위한 시작 위치 계산이 세 번 나온다. 랜덤 맵용이며 고정 맵에서는 필요 없다. | 랜덤 맵 보류가 확정이면 `transform.position`으로 바꾼다. | 여유 있을 때 |
 | E10 | `Managers/PlayerManager/PlayerManager.cs` | 실제 Player 관리 클래스 이름이 `TestPlayerManager`이고 파일 이름과도 다르다. | `PlayerManager`로 바꾼다. | B와 함께 |
@@ -135,7 +135,7 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 | 새 지상·비행 몬스터 | 없음. Prefab, 데이터, 필요하면 새 공격 SO만 만든다. | 좋음 |
 | 낭떠러지 회피 | 이동 State 세 곳. | E1을 먼저 하면 좋음 |
 | 서 있는 거인 보스 | 새 `BossCombatSetup`, Factory, 공격 SO. 공용 Controller는 그대로다. | 좋음 |
-| 2페이즈 최종 보스 | `BossDefeatRecord`와 `BossEndingTrigger`가 체력 하나만 본다. 페이즈마다 보스가 다르면 종료 조건을 새로 정해야 한다. | 설계 필요 |
+| 2페이즈 최종 보스 | `BossEndingTrigger`가 체력 하나만 본다. 페이즈마다 보스가 다르면 종료 조건을 새로 정해야 한다. | 설계 필요 |
 | 새 저장 항목 | `WorldState`, `WorldStateData`와 버전 번호. | 보통. G1 참고 |
 
 ## 8. F. 호출되지 않는 코드
@@ -189,7 +189,7 @@ G2와 G3은 코드로만 확인했다. 강제 종료 시험은 하지 않았다.
 
 ## 11. 권장 순서
 
-1. **A1~A3 버그.** 범위가 작고 플레이에 바로 영향을 준다. A1은 기록 시점을 정해야 한다.
+1. **A1~A3 버그.** 수정했다.
 2. **B, D, F1~F5와 E2, E6, E8, E10.** 삭제가 대부분이다. FSM과 Managers·UI로 나눠 진행한다.
 3. **C.** 시험 Scene을 어떻게 할지 정한 뒤 한 번에 지운다.
 4. **E1, E3.** 낭떠러지 회피 작업 바로 앞에서 한다.
