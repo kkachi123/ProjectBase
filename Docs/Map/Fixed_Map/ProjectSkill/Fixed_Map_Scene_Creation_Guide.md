@@ -118,7 +118,7 @@ Title 씬 `Managers`의 `AdventureRunManager`에서 `_startMapScene`에 Scene �
 
 ## 7. 오브젝트 표시
 
-2차 맵의 문은 그림 위에 `MapDoorway`를 둔다. 레버의 새 그림은 맵에 배치돼 있고, 기능을 배치할 때 아래 Prefab의 동작과 연결하며, 연결 방식은 그 작업에서 정해 이 절에 기록한다. 아래 표는 Prefab의 현재 표시다.
+2차 맵의 문은 그림 위에 `MapDoorway`를 둔다. 레버는 아래 [레버와 연동 대상](#레버와-연동-대상)을 따른다. 아래 표는 Prefab의 현재 표시다.
 
 Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, 루트의 Collider·스크립트는 표시와 상관없이 그대로 둔다. Sprite는 PPU 32·Point·무압축으로 가져와 정수 배율로만 키운다.
 
@@ -135,6 +135,16 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 - 애니메이션은 `Assets/Art/Map/FixedMap/Objects/Animations/`의 클립과 Animator Controller다. Animator는 `Visual`에 붙이고 Sprite만 바꾼다. 상자 색은 기본 `Chest` Controller(파랑)의 클립만 바꾼 Override Controller로 만든다.
 - 상자의 루트는 지면 높이에 두고, 그림(`Visual`)과 Collider는 0.5칸 위에 있다.
 - `@tempAssets/7_UI`의 팩은 교체 예정이라 맵 오브젝트에 쓰지 않는다.
+
+### 레버와 연동 대상
+
+예시는 F4 목책 문이다.
+
+- **레버:** 당기기 전 그림에 `Interact` 레이어 Trigger와 `Lever`를 붙이고 `_leverId`를 정한다. Id는 게임 전체에서 겹치지 않게 맵 이름으로 시작한다(예: `F4_PalisadeGate`). 당긴 뒤 그림은 꺼 둔다. Trigger는 손잡이 높이에 두어 아래 발판에서 당겨지지 않게 한다.
+- **조건:** `Progress_{조건}` 오브젝트에 같은 Id의 `LeverPulledCondition`을 붙인다. 다른 맵의 레버도 같은 방법으로 확인한다.
+- **켜고 끄기:** `ProgressStateObjects`의 만족 전에 당기기 전 그림과 막는 충돌을, 만족 후에 당긴 뒤 그림을 넣는다. 충돌은 그림과 따로 두며 당기는 순간 바뀐다.
+- **움직임:** `ProgressMover`에 움직일 그림과 닫힌·열린 자세의 빈 오브젝트를 연결한다. 맵에 들어올 때는 움직임 없이 맞춘다.
+- **밧줄처럼 길이가 변하는 그림:** 움직이는 그림의 자식으로 두고 가장 긴 길이로 고정한 뒤 `SpriteMask`로 넘치는 부분을 가린다.
 
 ## 8. 검증
 

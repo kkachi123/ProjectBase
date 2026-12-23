@@ -71,18 +71,18 @@ flowchart LR
     OTP -- 알림 문구 --> PN[ProgressNotifications] --> UN[UINotificationController]
     WS -- Changed --> Ind["표시<br>ShortcutDoorSpriteIndicator"]
     WS -- Changed --> PR["ProgressReaction<br>오브젝트 전환 · 배경음"]
-    PC["ProgressCondition<br>BossDefeatedCondition"] -- 만족 여부 --> PR
+    PC["ProgressCondition<br>BossDefeatedCondition<br>LeverPulledCondition"] -- 만족 여부 --> PR
 ```
 
 | 구성 | 위치 | 책임 |
 | --- | --- | --- |
-| `MapRecordKey` | `Progression/World` | 기록 키 생성. 맵 오브젝트는 `맵 Scene 이름/Id`, 두 맵이 함께 보는 지름길은 `Shortcut/Id`, 다른 맵에서도 확인하는 보스 처치는 `Boss/프로필 Id`. |
+| `MapRecordKey` | `Progression/World` | 기록 키 생성. 맵 오브젝트는 `맵 Scene 이름/Id`, 두 맵이 함께 보는 지름길은 `Shortcut/Id`, 다른 맵에서도 확인하는 보스 처치와 레버는 `Boss/프로필 Id`, `Lever/Id`. |
 | `OneTimePickup` | `Progression/Pickup` | 획득 지점 기반 클래스(`IInteractable`). 이미 얻었으면 시작할 때 꺼진다. 획득 처리는 `AbilityPickup`(능력 해금)·`UpgradePickup`(강화 조각 추가)이 구현한다. |
 | `ProgressNotifications` | `Progression` | `Managers.Notifications`. 획득 알림 문구를 HUD 알림에 전달한다. |
 | `ShortcutDoorLock`·`ShortcutDoorSpriteIndicator` | `Map/FixedMap` | 지름길 문 잠금(`DoorLock` 구현)과 개방 여부 Sprite. 여는 쪽 문을 처음 통과할 때 기록한다. |
 | `BossDefeatRecord` | `Map/FixedMap` | 보스가 죽으면 처치를 기록하고 지정 입장 위치를 체크포인트로 등록한다. 이미 처치했으면 `Awake`에서 보스를 끈다. 보스는 `BossProfile`로 구분한다. |
-| `ProgressCondition`·`BossDefeatedCondition` | `Progression/Condition` | 월드 상태로 판단하는 진행 조건과 보스 처치 조건. |
-| `ProgressReaction` | `Progression/Condition` | 맵이 시작될 때와 `Changed` 때 조건 결과를 구현 클래스에 넘긴다. `ProgressStateObjects`는 오브젝트를 켜고 끄고, `ProgressSceneBgm`은 배경음을 고른다. |
+| `ProgressCondition`·`BossDefeatedCondition`·`LeverPulledCondition` | `Progression/Condition` | 월드 상태로 판단하는 진행 조건과 보스 처치·레버 조건. |
+| `ProgressReaction` | `Progression/Condition` | 맵이 시작될 때와 `Changed` 때 조건 결과를 구현 클래스에 넘긴다. `ProgressStateObjects`는 오브젝트를 켜고 끄고, `ProgressMover`는 대상을 두 자세 사이에서 움직이고, `ProgressSceneBgm`은 배경음을 고른다. |
 | `MapCheckpoint` | `Map/FixedMap` | 닿으면 체력 회복과 체크포인트 등록. 현재 체크포인트 표시(`CheckpointAnimatorIndicator`)는 지금 Prefab에 붙어 있지 않다. |
 
 - **획득 순서:** 상호작용(E) → 기록 → 획득 처리 → 표시 Animator `Open` → `_revealDelay`(0.6초) 뒤 알림 문구 전송 후 꺼짐.
