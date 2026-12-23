@@ -50,7 +50,7 @@ flowchart LR
 | `MapEntryService` | Run 절차(C#) | 맵 Scene 교체, 입장 위치 확인(`EntryPosition`), 카메라 경계 지정. 가시 복귀 지점(`HazardReturnPosition`)을 보관하고 맵에 들어올 때 입장 위치로 초기화한다. |
 | `RunPlayerSpawner` | Run 절차(C#) | Player 생성, Play 씬 이동, 한 프레임 뒤 등록·카메라 연결. |
 | `MapTravelFlow`·`RespawnFlow`·`HazardReturnFlow` | Run 절차(C#) | 맵 이동, 사망 복귀, 가시 복귀 절차. |
-| `ScreenTransition` | Run 절차(C#) | 화면 가림(`Cover`: 페이드·일시정지)과 해제(`Reveal`). 암전은 `UIOverlayController`가 그린다. |
+| `ScreenTransition` | Run 절차(C#) | 화면 가림(`Cover`: 페이드·일시정지)과 해제(`Reveal`, 화면이 다 보일 때까지 기다리면 `RevealAndWait`). 암전은 `UIOverlayController`가 그린다. |
 | `MapSceneLoader` | Title `Managers` | 맵 Scene 하나의 Unload·Additive 로드와 Active Scene 지정. 등록된 `MapRoot`를 `CurrentMap`으로 둔다. |
 | `MapRoot`·`MapEntryPoint` | 맵 Scene | 맵 루트(입장 위치 목록 `_entryPoints`, 카메라 경계 `_cameraBounds`)와 입장 id·위치. |
 | `PlayerSpawnManager` | Run 하위 | Player 생성·이동·등록·제거. 생성하거나 옮길 때 `GroundPlacement`가 계산한 위치에 세운다. |
@@ -66,7 +66,7 @@ flowchart LR
 
 체크포인트·지름길 문·보스 처치 기록은 [월드 상태·저장 구조](../../../Progression/Architecture/Progression_Architecture.md#1회성-기록과-체크포인트)에 있다.
 
-장벽과 카메라는 [보스의 교전 상태](../../../FSM/Architecture/Agent_FSM_Architecture.md#지상-보스-행동)를 각각 구독한다. `BossArena.Bounds`는 진입과 이동에 쓰는 월드 영역(X 6~30, Y −1~5)이다. `CameraFollow2D.SetBounds()`에는 좌우 장벽 폭까지 더한 X 5.5~30.5와 고정 중심 Y 2.5를 전달한다.
+장벽과 카메라는 [보스의 교전 상태](../../../FSM/Architecture/Agent_FSM_Architecture.md#지상-보스-행동)를 각각 구독한다. `BossArena.Bounds`는 진입과 이동에 쓰는 월드 영역(F6은 X 14~38, Y 2~8)이다. `CameraFollow2D.SetBounds()`에는 좌우 장벽 폭까지 더한 X 13.5~38.5와 고정 중심 Y 5.5를 전달한다.
 
 [BossArenaBarriers](../../../../Assets/Scripts/Map/FixedMap/BossArenaBarriers.cs) · [BossArenaCamera](../../../../Assets/Scripts/Map/FixedMap/BossArenaCamera.cs)
 
@@ -97,12 +97,13 @@ flowchart LR
 ```mermaid
 flowchart LR
     A["ReturnHazard 접촉<br>피해"] --> B{"체력 0"}
-    B -- 아니오 --> C["Cover<br>정지 후 페이드"] --> D["Player를 시작 상태로<br>복귀 지점으로 이동"] --> E["Reveal<br>재개 · 페이드 해제"]
+    B -- 아니오 --> C["입력 차단<br>Cover: 정지 후 페이드"] --> D["Player를 시작 상태로<br>복귀 지점으로 이동"] --> E["RevealAndWait<br>재개 · 페이드 해제"] --> G["0.2초 뒤<br>입력 허용"]
     B -- 예 --> F["사망 · 리스폰"]
 ```
 
 - 맵을 다시 로드하지 않으므로 적과 발판의 상태가 유지된다. 복귀 지점은 저장하지 않는다.
 - 무적 중에 닿으면 피해 없이 복귀한다. 이때는 피격으로 Dash가 끊기지 않으므로, 복귀할 때 `PlayerController.ReturnToInitialState`로 진행 중인 동작을 끝낸다.
+- 입력은 닿는 순간부터 화면이 다 밝아지고 `AdventureRunManager._hazardInputLockTime`(0.2초)이 지날 때까지 막는다. 누르고 있던 이동키로 화면이 보이기 전에 다시 가시로 걸어가지 않게 하기 위해서다. 맵 이동은 달리던 움직임을 잇도록 입력을 막지 않는다.
 - 맵 이동·리스폰 중(`IsTraveling`)에는 복귀 요청을 무시한다.
 - 톱날 등 다른 함정은 `TrapContactDamage`로 피해만 준다.
 
