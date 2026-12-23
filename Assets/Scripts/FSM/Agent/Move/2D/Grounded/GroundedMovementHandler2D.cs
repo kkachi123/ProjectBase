@@ -2,7 +2,7 @@
 {
 using UnityEngine;
 /// <summary>
-/// 지상 이동·공중 수평 제어·점프 실행.
+/// 좌우 이동 실행과 정지.
 /// </summary>
 public class GroundedMovementHandler2D : IAgentMovementStop
 {
@@ -15,21 +15,10 @@ public class GroundedMovementHandler2D : IAgentMovementStop
         _data = data;
     }
 
-    /// <summary>지상 이동 속도로 입력 방향 이동 적용.</summary>
+    /// <summary>이동 속도로 입력 방향 이동 적용.</summary>
     public void HandleMove(Vector2 moveVec)
     {
         _motor.Move(moveVec, _data.moveSpeed);
-    }
-    /// <summary>공중 이동 속도로 입력 방향 이동 적용.</summary>
-    public void HandleAirMove(Vector2 moveVec)
-    {
-        _motor.Move(moveVec, _data.airMoveSpeed);
-    }
-
-    /// <summary>설정된 점프 힘 적용.</summary>
-    public void HandleJump()
-    {
-        _motor.Jump(_data.jumpForce);
     }
 
     // 수직 속도·중력 유지 후 수평 이동만 정지.

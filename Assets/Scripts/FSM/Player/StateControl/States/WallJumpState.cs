@@ -6,8 +6,8 @@ namespace ProjectRE
         private readonly WallJumpHandler2D _jumpHandler;
 
         public WallJumpState(IGroundedAnimation groundedAnimation, IAirborneAnimation airborneAnimation,
-            GroundedMovementHandler2D movementHandler, IAgentMovementInput moveInput, WallJumpHandler2D jumpHandler)
-            : base(groundedAnimation, airborneAnimation, movementHandler, moveInput)
+            GroundedMovementHandler2D movementHandler, IAgentMovementInput moveInput, PlayerJumpRise2D jumpRise, WallJumpHandler2D jumpHandler)
+            : base(groundedAnimation, airborneAnimation, movementHandler, moveInput, jumpRise)
         {
             _jumpHandler = jumpHandler;
         }

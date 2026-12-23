@@ -14,6 +14,7 @@ namespace ProjectRE
         public event System.Action OnInteractRequested;
 
         public bool IsInputBlocked { get; private set; }
+        public bool IsJumpHeld => !IsInputBlocked && inputActions.gamePlay.Jump.IsPressed();
 
         public void SetInputBlocked(bool blocked)
         {

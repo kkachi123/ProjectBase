@@ -9,6 +9,7 @@ namespace ProjectRE
 
         private readonly PlayerMotorData _motorData;
         private readonly GroundedMotor2D _motor;
+        private readonly PlayerJumpRise2D _jumpRise;
 
         // 벽의 방향은 오른쪽 1, 왼쪽 -1이다.
         private float _wallDirection;
@@ -20,10 +21,12 @@ namespace ProjectRE
         public bool IsSteeringLocked => Time.time < _steeringLockEndTime;
 
         // 감지기는 같은 Player에 있어 함께 사라진다.
-        public WallJumpHandler2D(PlayerMotorData motorData, GroundedMotor2D motor, GroundDetector groundDetector)
+        public WallJumpHandler2D(PlayerMotorData motorData, GroundedMotor2D motor, PlayerJumpRise2D jumpRise,
+            GroundDetector groundDetector)
         {
             _motorData = motorData;
             _motor = motor;
+            _jumpRise = jumpRise;
             groundDetector.OnGroundedChanged += HandleGroundedChanged;
         }
 
@@ -43,7 +46,7 @@ namespace ProjectRE
             _usedWallDirection = _wallDirection;
             _steeringLockEndTime = Time.time + _motorData.wallJumpSteeringLockTime;
             _motor.Move(new Vector2(-_wallDirection, 0f), _motorData.wallJumpHorizontalSpeed);
-            _motor.Jump(_motorData.wallJumpForce);
+            _jumpRise.Begin();
         }
 
         private void HandleGroundedChanged(bool isGrounded)

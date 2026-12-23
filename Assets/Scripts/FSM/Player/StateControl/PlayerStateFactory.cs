@@ -16,7 +16,9 @@
             set => Animator = value;
         }
         public GroundDetector GroundDetector { get; set; }
-        public IAgentJumpInput JumpInput { get; set; }
+        public PlayerJumpRise2D JumpRise { get; set; }
+        public JumpRequestBuffer JumpRequests { get; set; }
+        public LedgeJumpGrace LedgeJumpGrace { get; set; }
         public IAgentDashInput DashInput { get; set; }
         public PlayerDashHandler2D DashHandler { get; set; }
         public WallSlideHandler2D WallSlideHandler { get; set; }
@@ -33,10 +35,10 @@
         protected override void AddAgentStates(PlayerStateFactoryData data, Dictionary<Type, AgentStateBase> states)
         {
             states.Add(typeof(GroundedState), new GroundedState(data.PlayerAnimator, data.MovementHandler, data.MovementInput));
-            states.Add(typeof(JumpState), new JumpState(data.PlayerAnimator, data.PlayerAnimator, data.MovementHandler, data.MovementInput));
+            states.Add(typeof(JumpState), new JumpState(data.PlayerAnimator, data.PlayerAnimator, data.MovementHandler, data.MovementInput, data.JumpRise));
             states.Add(typeof(FallState), new FallState(data.PlayerAnimator, data.PlayerAnimator, data.MovementHandler, data.MovementInput));
             states.Add(typeof(WallSlideState), new WallSlideState(data.PlayerAnimator, data.WallSlideHandler));
-            states.Add(typeof(WallJumpState), new WallJumpState(data.PlayerAnimator, data.PlayerAnimator, data.MovementHandler, data.MovementInput, data.WallJumpHandler));
+            states.Add(typeof(WallJumpState), new WallJumpState(data.PlayerAnimator, data.PlayerAnimator, data.MovementHandler, data.MovementInput, data.JumpRise, data.WallJumpHandler));
             states.Add(typeof(DashState), new DashState(data.PlayerAnimator, data.DashHandler));
             states.Add(typeof(AttackState), new PlayerAttackState(data.PlayerAnimator, data.AttackHandler));
         }
@@ -67,7 +69,7 @@
             var grounded = states[typeof(GroundedState)];
             grounded.AddTransition(new GetHitTransition(data.Health));
             grounded.AddTransition(Dash());
-            grounded.AddTransition(new JumpTransition(data.JumpInput, () => data.GroundDetector.IsGrounded, typeof(JumpState)));
+            grounded.AddTransition(new JumpTransition(data.JumpRequests, () => data.GroundDetector.IsGrounded, typeof(JumpState)));
             grounded.AddTransition(new AttackTransition(data.CombatInput, data.AttackStarter));
             grounded.AddTransition(new ConditionTransition(typeof(FallState),
                 () => !data.GroundDetector.IsGrounded && data.Motor.VerticalVelocity < 0f));
@@ -78,6 +80,7 @@
             var fall = states[typeof(FallState)];
             fall.AddTransition(new GetHitTransition(data.Health));
             fall.AddTransition(Dash());
+            fall.AddTransition(new JumpTransition(data.JumpRequests, data.LedgeJumpGrace.IsActive, typeof(JumpState)));
             // 착지 시 수직 속도 오차 허용.
             fall.AddTransition(new ConditionTransition(typeof(GroundedState),
                 () => data.GroundDetector.IsGrounded && data.Motor.VerticalVelocity <= 0.01f));
@@ -86,7 +89,7 @@
 
             var wallSlide = states[typeof(WallSlideState)];
             wallSlide.AddTransition(new GetHitTransition(data.Health));
-            wallSlide.AddTransition(new JumpTransition(data.JumpInput, data.WallJumpHandler.CanJump, typeof(WallJumpState)));
+            wallSlide.AddTransition(new JumpTransition(data.JumpRequests, data.WallJumpHandler.CanJump, typeof(WallJumpState)));
             wallSlide.AddTransition(new ConditionTransition(typeof(GroundedState), () => data.GroundDetector.IsGrounded));
             wallSlide.AddTransition(new ConditionTransition(typeof(FallState), () => !data.WallSlideHandler.CanSlide()));
 

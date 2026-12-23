@@ -24,7 +24,7 @@ namespace ProjectRE
 
         protected override void OnExecute(float deltaTime)
         {
-            _movementHandler.HandleAirMove(_moveInput.GetMovementInput());
+            _movementHandler.HandleMove(_moveInput.GetMovementInput());
         }
         protected override void OnExit()
         {
