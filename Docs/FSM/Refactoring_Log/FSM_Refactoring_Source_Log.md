@@ -816,7 +816,7 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 첫 Play에서 V5의 한쪽 방향 발판 옆면에 붙는 문제가 있어 `WallDetector.IsTouchingWall`에서 통과하는 접촉을 뺐다. 기존 전방 검사의 판정은 그대로다.
 - 처음에는 떨어질 때만 벽에 붙게 했으나, 반대쪽 벽에 닿고도 정점까지 기다려 늦게 느껴져 닿는 즉시 붙게 바꿨다.
 - 기사 교체 때 최상위에 모인 `Knight_Anim`의 State를 `Airborne`·`WallSlide`·`Attack` 그룹으로 다시 나눴다. Play에서 콤보 3타, 1·2타 복귀, 공중 공격 뒤 착지·낙하, 피격·사망의 클립 전환을 확인했다.
-- Editor에서 맵을 직접 실행하면 `EditorStartAbilities`가 모든 능력을 켠다. 검증 범위와 남은 일은 [벽 점프 계획](../Work/Player_Wall_Jump_Plan.md)에 있다.
+- Editor에서 맵을 직접 실행하면 `EditorStartAbilities`가 모든 능력을 켠다. 검증 범위는 [벽 점프 결과](../Work/Result/Player_Wall_Jump_Result.md)에 있다.
 
 ## 5. 검증 상태
 
