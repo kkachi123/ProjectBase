@@ -1,6 +1,6 @@
 # 코드 규칙 점검 결과
 
-점검일 2026-12-23, 기준 커밋 `fbc9dffed`. 줄 번호와 설명은 이 커밋 기준이다. A 묶음과 불필요한 코드 정리(11절 2번)는 끝났고, 번호 옆에 **완료**로 표시했다. 나머지 제안은 검토 대상이다.
+점검일 2026-12-23, 기준 커밋 `fbc9dffed`. 줄 번호와 설명은 이 커밋 기준이다. A 묶음과 불필요한 코드 정리(11절 2번)는 끝났고, 번호 옆에 **완료**로 표시했다. 나머지는 [남은 정리 계획](Work/Code_Rule_Followup_Plan.md)대로 진행한다.
 
 ## 1. 한눈에 보기
 
@@ -10,11 +10,11 @@
 | --- | --- | --- | --- |
 | A | 재현된 버그 | 3 | 수정 완료 |
 | B | 일어나지 않는 상황을 막는 코드, 의미 없는 코드 | 22 | 완료(`ScenePlayerManager` 하나는 C와 함께) |
-| C | `Managers`가 없을 때를 위한 검사 | 27곳(파일 23개) | 결정 필요 |
+| C | `Managers`가 없을 때를 위한 검사 | 27곳(파일 23개) | 2단계 8번 뒤 |
 | D | 런타임 탐색(Find 계열) | 4 | 완료 |
 | E | 중복과 확장에 걸리는 구조 | 11 | E2·E6·E8·E10 완료, 나머지는 관련 작업 직전 |
-| F | 호출되지 않는 코드 | 9 | F1~F5 완료, 나머지는 유지 또는 결정 필요 |
-| G | 저장, 데이터 보호, 표기 | 5 | 여유 있을 때 |
+| F | 호출되지 않는 코드 | 9 | F1~F5 완료, `ParallaxLayer`는 C와 함께 삭제, 나머지는 유지 |
+| G | 저장, 데이터 보호, 표기 | 5 | 항목별로 관련 작업 직전 |
 
 ## 2. 범위와 기준
 
@@ -93,6 +93,8 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 | Player Prefab 것만 유지 | `PlayerSetup`, `PlayerSoundEmitter`, `PlayerHitFeedback`, `PlayerUpgradeApplier`만 남긴다. 시험 Scene은 계속 쓸 수 있다. |
 | 유지 | 새 컴포넌트를 만들 때마다 같은 검사를 계속 붙여야 한다. |
 
+모두 삭제하기로 했다. 다만 오브젝트가 꺼지거나 파괴될 때 실행되는 검사는 게임을 끌 때 필요할 수 있어, 종료 시험으로 남길 것을 가린다.
+
 `AgentPlayerConnection.cs:15-20`의 `ScenePlayerManager` 우선 연결도 같은 문제다. 이 컴포넌트는 `RoomTemplateMovementSample`에만 있다.
 
 ## 6. D. 런타임 탐색
@@ -116,11 +118,11 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 | E2 **완료** | `GetHitTransition:22`, `AgentDamageFlash:34`, `MonsterSoundEmitter:34`, `PlayerSoundEmitter:67`, `PlayerHitFeedback:28` | 체력 감소를 다섯 곳이 각자 계산한다. 치명타를 피격으로 볼지도 달라, 죽을 때 소리는 피격음과 사망음이 함께 난다. | `Health`에 피해와 사망 이벤트를 하나씩 둔다. | B와 함께 |
 | E3 | `GroundedMonsterAttackEndTransition:31`, `GroundedMonsterStateFactory:64` | 공격 뒤와 피격 뒤의 다음 State 규칙이 똑같이 두 번 있다. | Factory의 함수 하나를 함께 쓴다. | E1과 함께 |
 | E4 | `BossAttackSO.cs:34` | 후속 공격이 경로 미리보기를 구현했을 때만 복제한다. 미리보기 없이 상태를 가진 후속 공격을 만들면 원본 에셋이 바뀐다. | 후속 공격은 항상 복제한다. | 새 보스 전 |
-| E5 | `Managers/UIManager/InGameUI/HUD/HealthUI/`, `StaminaUI/` | View, ViewModel, Composition 6개가 이름과 시간만 다르다. | 비율 막대 View 하나와 연결 클래스 두 개로 줄인다. | 옵션 창·HUD 작업 때 |
+| E5 | `Managers/UIManager/InGameUI/HUD/HealthUI/`, `StaminaUI/` | View, ViewModel, Composition 6개가 이름과 시간만 다르다. | 비율 막대 View 하나와 연결 클래스 두 개로 줄인다. | 지도 UI 전 |
 | E6 **완료** | `AdventureRunManager.cs:91`, `:109`, `:139` | `IsTraveling`을 켜고 절차를 실행한 뒤 끄는 코드가 세 번 나온다. | 절차를 받는 코루틴 하나로 합친다. | B와 함께 |
-| E7 | `BossDefeatRecord.cs` | 처치 기록, 체크포인트 등록, 처치한 보스 끄기를 함께 맡는다. | 보스 끄기는 `BossDefeatedCondition`과 `ProgressStateObjects`로 옮길 수 있다. | 여유 있을 때 |
+| E7 | `BossDefeatRecord.cs` | 처치 기록, 체크포인트 등록, 처치한 보스 끄기를 함께 맡는다. | 보스 끄기를 새 클래스로 나눈다. `ProgressStateObjects`로 옮기면 처치를 기록하는 순간 보스가 꺼져 사망 연출이 끊긴다. | 새 보스 전 |
 | E8 **완료** | `InGameUI.cs:32` | `SetHUDActive`가 HUD 표시와 게임 정지를 함께 한다. 이름만 보고는 알 수 없다. | 정지는 대화창이 직접 요청한다. | B와 함께 |
-| E9 | `SawPatrol:27`, `SpikeHeadTrap:47`, `FallingPlatform:45` | 부모가 움직이는 경우를 위한 시작 위치 계산이 세 번 나온다. 랜덤 맵용이며 고정 맵에서는 필요 없다. | 랜덤 맵 보류가 확정이면 `transform.position`으로 바꾼다. | 여유 있을 때 |
+| E9 | `SawPatrol:27`, `SpikeHeadTrap:47`, `FallingPlatform:45` | 부모가 움직이는 경우를 위한 시작 위치 계산이 세 번 나온다. 랜덤 맵용이며 고정 맵에서는 필요 없다. | `transform.position`으로 바꾼다. | 떨어지는 발판 작업 전 |
 | E10 **완료** | `Managers/PlayerManager/PlayerManager.cs` | 실제 Player 관리 클래스 이름이 `TestPlayerManager`이고 파일 이름과도 다르다. | `PlayerManager`로 바꾼다. | B와 함께 |
 | E11 | `GroundedBossAnimator.cs:7-10` | 파라미터 이름을 상수로 둔다. 다른 Animator는 데이터 SO에서 읽는다. | 새 보스를 만들 때 한쪽으로 맞춘다. | 새 보스 전 |
 
@@ -158,7 +160,7 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 | --- | --- | --- |
 | G1 | 데이터 버전이 다르면 저장 전체를 버린다(`SaveService.cs:45`). 배포 뒤 항목을 더하면 이전 진행이 사라진다. | 개발 중에는 유지한다. 배포 전에 버전 변환이 필요한지 정한다. |
 | G2 | 저장 파일을 바로 덮어쓴다(`JsonFileSaveStorage.cs:38`). 쓰는 도중 꺼지면 파일이 깨져 이어하기가 사라진다. 실제로 일어날 수 있는 외부 실패다. | 임시 파일에 쓴 뒤 교체한다. |
-| G3 | 획득과 보스 처치가 저장을 두 번 한다. 기록이 먼저라 그 사이 꺼지면 물건은 없고 획득 지점만 사라진다(`OneTimePickup.cs:43-44`). | 획득 처리를 먼저 하고 기록을 나중에 한다. |
+| G3 | 획득과 보스 처치가 저장을 두 번 한다. 기록이 먼저라 그 사이 꺼지면 물건은 없고 획득 지점만 사라진다(`OneTimePickup.cs:43-44`). | 획득과 기록을 한 번에 저장한다. 순서만 바꾸면 강화 조각을 두 번 얻을 수 있다. |
 | G4 | 데이터 SO 19개의 수치가 public 필드라 실행 중에 에셋을 바꿀 수 있다. 바꾸는 코드는 없다. | 새 데이터는 `[SerializeField] private`와 읽기 속성으로 만든다. 기존 것은 고칠 때 함께 바꾼다. |
 | G5 | `namespace`가 없는 파일이 43개다. 필드 이름의 `_`, 접근 제한자, `#region`, 주석 위치도 파일마다 다르다. `MapCheckpoint.cs:6` 주석은 없는 클래스 `CheckpointIndicator`를 가리킨다. | 기능 수정과 섞지 않고 표기만 따로 정리한다. |
 
@@ -192,11 +194,7 @@ G2와 G3은 코드로만 확인했다. 강제 종료 시험은 하지 않았다.
 
 1. **A1~A3 버그.** 수정했다.
 2. **B, D, F1~F5와 E2, E6, E8, E10.** 끝났다. 변경과 검증은 [FSM·전투](../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#478-불필요한-코드-정리와-피해사망-이벤트), [Managers·카메라·UI](../Map/Fixed_Map/Refactoring_Log/Fixed_Map_Refactoring_Log.md#17-managers카메라ui-코드-정리)에 있다.
-3. **C.** 시험 Scene을 어떻게 할지 정한 뒤 한 번에 지운다.
-4. **E1, E3.** 낭떠러지 회피 작업 바로 앞에서 한다.
-5. **E4, E11.** 새 보스 작업 바로 앞에서 한다.
-6. **G2, G3.** 저장 관련 작업을 할 때 함께 한다.
-7. **G4, G5와 나머지.** 여유가 있을 때 한다.
+3. **남은 항목.** [남은 정리 계획](Work/Code_Rule_Followup_Plan.md)의 아홉 묶음으로 나눠, 마일스톤의 관련 작업 앞뒤에서 한다.
 
 ## 12. 확인하지 못한 점
 
