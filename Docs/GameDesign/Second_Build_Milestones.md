@@ -2,7 +2,7 @@
 
 [1차 완성본](First_Build_Milestones.md) 뒤 [기획서 다듬기 항목](Game_Design_Document.md#다듬기-기간으로-넘기는-항목) 중 일부를 가져와, 지역 3개(숲·사제들의 마을·성)로 이어진 레벨 디자인과 그에 필요한 기능을 만든다. 지역·능력·보스·맵 설계는 [월드 설계서](World_Design.md)를 따른다. 기능별 세부 진행과 검증 기록은 분야별 진행 현황 문서에 적고, 이 문서에는 단계 목표 달성 여부만 남긴다.
 
-상태는 **미시작·진행 중·완료·보류·이월**을 사용한다. 이월은 2차 완성본 뒤로 넘긴 작업이다. 단계 제목의 날짜는 실제 작업 날짜로 채운다.
+상태는 **미시작·진행 중·완료·보류·이월·제외**를 사용한다. 이월은 2차 완성본 뒤로 넘긴 작업이고, 제외는 하지 않기로 한 작업이다. 단계 제목의 날짜는 실제 작업 날짜로 채운다.
 
 ## 목표
 
@@ -36,6 +36,20 @@
 | 벽 점프(벽 붙기 포함) Player State와 해금 | 미시작 | [FSM](../FSM/FSM_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
 | 체크포인트 룬석과 떨어지는 통나무·널빤지의 움직임(룬석은 체크포인트 표시와 연결하고, 발판은 `FallingPlatform`을 고친다) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 | 콤보 단계 해금(전수 전후 콤보 단계 수는 구현할 때 정한다) | 미시작 | [FSM](../FSM/FSM_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
+
+## 캐릭터 외형 교체 (12-22 ~ 12-23)
+
+1차 완성본에서 SPUM 기사였던 Player와 기존 보스를 Pixelcore로 직접 만든 캐릭터로 바꿨다. 숲 맵 그림과 어울리게 하고, 공격이 보이는 궤적에서만 맞도록 판정을 다시 맞췄다. SPUM으로 몬스터·보스·NPC를 바꾸려던 계획은 취소했다.
+
+| 작업 | 상태 | 분야 문서 |
+| --- | --- | --- |
+| 숲 보스: 데몬 슬라임 → 잿불 악마. 동작 14개와 근거리 3콤보, 갈라지는 불덩이, 도약, 포효 | 완료 | [동작 제작](../Character/Work/Result/Cinder_Animation_Result.md) · [연결 결과](../Character/Work/Result/Cinder_Unity_Connection_Result.md) |
+| Player: SPUM 기사 → Pixelcore 기사. 이동·대시·지상 3타·공중 공격·피격·사망 | 완료 | [교체 결과](../Character/Work/Result/Knight_Player_Replacement_Result.md) |
+| Title: SPUM 기사 → 모닥불 옆에 앉아 쉬는 Pixelcore 기사 | 완료 | [캐릭터 진행 현황](../Character/Character_Progress.md) |
+| 기존 몬스터(Goblin·Skeleton) 외형 교체와 변종 | 보류 | [캐릭터 진행 현황](../Character/Character_Progress.md) |
+| 장비 외형, 무기 종류별 공격 | 제외 | [캐릭터 진행 현황](../Character/Character_Progress.md) |
+
+SPUM은 부위별 그림을 조합해 무기와 방어구만 바꿔 끼울 수 있었다. 새 캐릭터는 동작마다 몸 전체를 한 장으로 그린 시트라 부위만 바꿀 수 없으므로, 교체한 시점부터 장비 외형과 무기 종류별 공격은 지원하지 않는다. 장비는 공격력과 최대 체력만 올린다.
 
 ## 3단계 — 데이터 테이블
 
@@ -110,7 +124,7 @@
 [기획서 다듬기 항목](Game_Design_Document.md#다듬기-기간으로-넘기는-항목) 중 다음은 2차 완성본 뒤로 둔다.
 
 - 2단 점프, 내려찍기 능력
-- 기존 몬스터(Goblin·Skeleton)의 외형 교체, 장비 외형, 무기 종류별 공격, FlyingEye 처리. 새 NPC·적은 [캐릭터 에셋 기준](World_Design.md#캐릭터-에셋-기준)을 따른다
+- 기존 몬스터(Goblin·Skeleton)의 외형 교체와 변종, FlyingEye 처리(보류). 새 NPC·적은 [캐릭터 에셋 기준](World_Design.md#캐릭터-에셋-기준)을 따른다
 - Addressables(맵 Scene은 이미 Additive로 나눠 불러오고, 빌드 크기 원인은 미사용 `Resources` 에셋이다)
 - 스토리·퀘스트 아이템, 게임패드·모바일 입력과 모바일 빌드
 - 보스 처치 후 지역 변화, 픽셀 적 외곽선
