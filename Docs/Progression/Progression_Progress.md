@@ -22,7 +22,7 @@
 | 장비 | 완료 | `EquipmentPickup`이 획득 즉시 장착 장비 Id를 월드 상태에 기록하고(데이터 버전 3), `PlayerEquipmentApplier`가 공격력·최대 체력에 반영한다. 리스폰·이어하기 후에도 유지된다. 무기는 맵 2, 방어구는 맵 4에 있다. |
 | 획득 알림·저장 표시 | 완료 | 획득 지점이 `ProgressNotifications`로 알림 문구를 보내 HUD에 띄운다. `SaveService.Saved` 때 HUD 오른쪽 아래에 "저장됨"을 잠깐 표시한다. |
 | 상태별 NPC 대사 | 완료 | `NPCDialogue`가 `DialogueSelector` 구현이 고른 대사를 재생한다. 안내 NPC는 `AbilityDialogueSelector`로 Dash 해금 전후 대사를 바꾼다. |
-| 진행 조건 | 미시작 | 보스 처치·능력·모두 만족 조건으로 숲 → 마을 길, 성문, 콤보 전수 제단을 연다. |
+| 진행 조건 | 미시작 | 보스 처치·능력·모두 만족 조건으로 성문, 콤보 전수 제단을 연다. |
 | 벽 점프·콤보 단계 해금 | 미시작 | `AbilityDefinition`을 추가하고 `AbilityPickup`으로 해금한다. 동작은 [FSM 진행 현황](../FSM/FSM_Progress.md)에서 다룬다. |
 | 체력 강화 조각 | 미시작 | 조각 2개마다 최대 체력 +1. 월드 상태에서 다시 계산해 적용한다. |
 | 맵 방문 기록 | 미시작 | 지도 화면이 쓸 맵 연결 데이터와 방문 기록을 저장한다. |
