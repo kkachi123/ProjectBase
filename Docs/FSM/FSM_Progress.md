@@ -11,7 +11,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 동작(FSM) 상태와 남
 | Flying Monster | 구현 완료/검증 필요 | Flying Eye의 세 공격·후퇴 간격·넉백·투사체 수명을 확인했다. 중단 시점과 판정 경계 확인이 남았다. |
 | Boss 1종 | 완료 | 잿불 악마의 거리별 A~D 선택, 1회 그로기와 일어남, Player 사망 후 재도전, 처치 후 엔딩을 확인했다. [연결 결과](../Character/Work/Result/Cinder_Unity_Connection_Result.md) |
 | 보스전 연출 | 미시작 | 등장·공격·그로기·처치 연출을 단계별로 구현한다. [연출 계획과 이관한 검증](Work/Boss_Battle_Presentation_Plan.md#전투-개선에서-이관한-검증) |
-| Player 벽 점프 | 진행 중 | 벽 붙기·벽 점프 State와 해금 조건을 구현하고 확정했다. 맵 적용이 남았다. [계획](Work/Player_Wall_Jump_Plan.md) |
+| Player 벽 점프 | 구현 완료/검증 필요 | 벽 붙기·벽 점프 State와 해금 조건을 구현하고 V5 획득 지점과 벽 점프 통로에 적용했다. 실제 키로 오르는 난이도 확인이 남았다. [계획](Work/Player_Wall_Jump_Plan.md) |
 | 콤보 단계 해금 | 미시작 | 해금 여부로 마지막 콤보 단계 전이를 막는다. 전수 전후 단계 수는 구현할 때 정한다. |
 | 신규 일반 적 | 미시작 | Mushroom, 유령 계열, Skeleton 기사, 파란 마법사. 외형을 정한 뒤 2차 5단계에서 만든다. |
 | 지상 몬스터 낭떠러지 회피 | 미시작 | 순찰·추격·복귀 State에 발 앞 바닥 확인이 없어 구덩이로 떨어진다. 신규 일반 적과 함께 2차 5단계에서 만든다. |

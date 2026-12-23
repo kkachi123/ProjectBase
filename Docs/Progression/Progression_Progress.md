@@ -25,7 +25,8 @@
 | 획득 알림·저장 표시 | 완료 | 획득 지점이 `ProgressNotifications`로 알림 문구를 보내 HUD에 띄운다. `SaveService.Saved` 때 HUD 오른쪽 아래에 "저장됨"을 잠깐 표시한다. |
 | 상태별 NPC 대사 | 완료 | `NPCDialogue`가 `DialogueSelector` 구현이 고른 대사를 재생한다. 안내 NPC는 `AbilityDialogueSelector`로 Dash 해금 전후 대사를 바꾼다. |
 | 진행 조건 | 진행 중 | 보스 처치 조건(`BossDefeatedCondition`)으로 F6의 등불과 배경음을 바꾼다. 다음은 능력·모두 만족 조건과 성문, 콤보 전수 제단이다. |
-| 벽 점프·콤보 단계 해금 | 미시작 | `AbilityDefinition`을 추가하고 `AbilityPickup`으로 해금한다. 동작은 [FSM 진행 현황](../FSM/FSM_Progress.md)에서 다룬다. |
+| 벽 점프 해금 | 완료 | V5 통로의 작은 종(`AbilityPickup`)이 벽 점프를 해금하고 기록한다. 다시 들어가도 나타나지 않는다. |
+| 콤보 단계 해금 | 미시작 | `AbilityDefinition`을 추가하고 `AbilityPickup`으로 해금한다. 동작은 [FSM 진행 현황](../FSM/FSM_Progress.md)에서 다룬다. |
 | 맵 방문 기록 | 미시작 | 지도 화면이 쓸 맵 연결 데이터와 방문 기록을 저장한다. |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분한다.

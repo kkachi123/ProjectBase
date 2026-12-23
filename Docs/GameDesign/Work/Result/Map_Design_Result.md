@@ -29,7 +29,7 @@
 
 ## 맵별 Scene과 부품
 
-Scene은 게임 맵으로 바꿔 `Assets/Scenes/Build/Maps/`에 있고 Build Settings에 등록했다. 시험용 오브젝트 가운데 `TEMP_*`와 Dash 상자는 벽 점프를 만들 때 지운다.
+Scene은 게임 맵으로 바꿔 `Assets/Scenes/Build/Maps/`에 있고 Build Settings에 등록했다. 벽 점프를 대신하던 임시 발판과 시험용 Dash 상자는 벽 점프를 맵에 적용하며 지웠다.
 
 | Scene | 상태 전환 오브젝트 | 시험용 오브젝트 | 부품 이름 |
 | --- | --- | --- | --- |
@@ -44,13 +44,13 @@ Scene은 게임 맵으로 바꿔 `Assets/Scenes/Build/Maps/`에 있고 Build Set
 | `Village_V2` | `State_FirstVisit`, `State_After` | `TEMP_ChapelDoorOpen_UntilWallJump`(열린 뒷문 그림) | `Village_Chapel*` |
 | `Village_V3` | — | — | `Village_*`, 원경 `Village_Dusk_*` |
 | `Village_V4` | `State_Closed`(부서지는 벽) | — | `Village_HouseIn*` |
-| `Village_V5` | — | `TEMP_ShaftStep` | `Village_Tower*`, `Village_LooseBoard*` |
-| `Village_V6` | — | `DashPickup`(입구의 상자) | `Village_*`, 원경 `Village_Night_*` |
+| `Village_V5` | — | — | `Village_Tower*`, `Village_LooseBoard*` |
+| `Village_V6` | — | — | `Village_*`, 원경 `Village_Night_*` |
 | `Village_V7` | `State_BarsClosed`, `Crypt_Ritual`의 `Ended` | — | `Village_Crypt*` |
-| `Castle_C1` | — | `TEMP_*` | `Castle_*`, 원경 `Castle_Gate_*` |
-| `Castle_C2` | — | `TEMP_*`, `DashPickup_ForTest` | `Castle_*`, 원경 `Castle_Wall_*` |
-| `Castle_C3` | — (도개교가 내려온 상태) | `TEMP_*`, `DashPickup_ForTest` | `Castle_*`, 원경 `Castle_Hall_*` |
-| `Castle_C4` | — | `TEMP_*`, `DashPickup_ForTest` | `Castle_*`, 원경 `Castle_Tower_*` |
+| `Castle_C1` | — | — | `Castle_*`, 원경 `Castle_Gate_*` |
+| `Castle_C2` | — | — | `Castle_*`, 원경 `Castle_Wall_*` |
+| `Castle_C3` | — (도개교가 내려온 상태) | — | `Castle_*`, 원경 `Castle_Hall_*` |
+| `Castle_C4` | — | — | `Castle_*`, 원경 `Castle_Tower_*` |
 | `Castle_C5` | `Phase1_ThroneHall`, `Phase2_Storm`(하나만 켠다) | — | `Castle_*`, 원경 `Castle_Throne_*` |
 
 - **이어진 맵:** 가장자리는 `EdgeExit_To_*`, 문은 `Doorway_To_*`로 월드 연결도대로 이어져 있다. 지름길 3곳은 레버와 함께 연결한다.
@@ -61,7 +61,7 @@ Scene은 게임 맵으로 바꿔 `Assets/Scenes/Build/Maps/`에 있고 Build Set
 
 ## 검증 결과
 
-- 맵마다 Play로 입구에서 끝까지 걷기, 카메라 범위, 충돌, 움직임을 확인했다. 벽 점프 구간은 노란 임시 발판으로 대신 올랐거나 확인하지 못했다.
+- 맵마다 Play로 입구에서 끝까지 걷기, 카메라 범위, 충돌, 움직임을 확인했다. 벽 점프 구간은 벽 점프를 만든 뒤 따로 확인했다.
 - F4·F5·C2·C3·C4의 틈은 점프만으로는 건널 수 없고 점프와 Dash로 건너지는 것을 확인했다. V6의 틈은 Dash로 건너지는 것을 확인했다.
 - 디테일을 보강한 V1~V7은 그림을 바꾼 뒤 서는 높이와 등불 위치를 다시 확인했다.
 
@@ -69,8 +69,6 @@ Scene은 게임 맵으로 바꿔 `Assets/Scenes/Build/Maps/`에 있고 Build Set
 
 | 확인할 것 | 시기 |
 | --- | --- |
-| 벽 점프 구간 오르기: F1 나무 속, F3 나무 꼭대기, FT 속 빈 나무, V3 골목, V5 통로, C1~C4 | 2단계 벽 점프 구현 뒤 |
-| C4 마지막 벽에서 Dash로 건너는 거리, C5 양쪽 벽에 붙는 높이 | 2단계 벽 점프 구현 뒤 |
 | 레버·문·도개교, 부서지는 벽, 무너지는 바닥, 화살 발사 | 2단계 기능 구현 뒤 |
 | 체크포인트, 맵 이동, 적과 보상 배치, 원경 패럴랙스 속도 | 2단계 게임 맵 전환, 5단계 |
 | F6 불덩이 경고와 V7·C5의 보스 공격이 배경에서 잘 보이는지 | 보스 배치 뒤 |
