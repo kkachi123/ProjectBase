@@ -8,7 +8,7 @@
 
 - **기간:** 2026-12-16 ~ 2027-01-09
 - **완성 기준:** 숲·마을·성 3개 지역(맵 19개)이 가장자리 이동·루프·지름길·숨은 길로 이어지고, 보스 3체를 거쳐 성 꼭대기 엔딩까지 처음 하는 플레이어가 막힘 없이 통과하는 PC 빌드와 플레이 영상이 있다. 총 플레이 시간은 목표로 두지 않는다.
-- **방향:** 할로우 나이트·다크 소울의 레벨 디자인을 참고한다. 기믹 기능을 먼저 완성한 뒤 맵에 배치해, 배치를 다시 하는 일을 줄인다.
+- **방향:** 할로우 나이트·다크 소울의 레벨 디자인을 참고한다. 맵을 먼저 게임 흐름에 연결하고 기능을 만들 때마다 실제 맵에 배치해, 시험용 배치를 따로 만들지 않는다.
 - **보스:** 숲 보스를 [잿불 악마로 교체](../Character/Work/Result/Cinder_Unity_Connection_Result.md)했다. F6은 기존 보스방과 같은 크기의 전투 구역으로 만들었다. 마을·성의 신규 보스 두 체는 6단계에서 만든다.
 
 ## 1단계 — 레벨 디자인 기획 (12-16 ~ 12-17)
@@ -19,23 +19,31 @@
 | 지역 콘셉트, 능력·진행 그래프, 월드 연결도·맵 목록, 페이싱, 기능·보스·에셋 종류 목록 | 완료 | [월드 설계서](World_Design.md) |
 | 기획서 반영(2차 완성본 범위) | 완료 | [기획서](Game_Design_Document.md#2차-완성본) |
 
-## 2단계 — 에셋 결정·레벨 기믹
+## 2단계 — 게임 맵 전환·레벨 기믹
 
-기믹은 기존 확장 지점(`MapExit`·`AdventureRunManager.TravelTo`, `OneTimePickup`, `AbilityDefinition`·`AbilityGatedTransition`, `WorldState` 기록)에 구현 클래스를 추가하는 방식으로 만든다. 목록과 클래스 역할은 [월드 설계서 기능 목록](World_Design.md#기능-목록)을 따른다.
+디자인 확인용 Scene을 먼저 게임 맵으로 바꾸고 이어서, 새 기능을 만들 때마다 실제로 쓸 맵에 배치하고 확인한다. 기믹은 기존 확장 지점(`MapExit`·`AdventureRunManager.TravelTo`, `OneTimePickup`, `AbilityDefinition`·`AbilityGatedTransition`, `WorldState` 기록)에 구현 클래스를 추가하는 방식으로 만든다. 목록과 클래스 역할은 [월드 설계서 기능 목록](World_Design.md#기능-목록)을 따른다.
+
+끝난 작업:
 
 | 작업 | 상태 | 분야 문서 |
 | --- | --- | --- |
-| 맵 그림 결정·제작: 맵 19개의 배치·디자인을 정하고 원경·지형·소품·기믹 오브젝트 그림과 디자인 확인용 Scene을 만들었다 | 완료 | [월드 설계서](World_Design.md#맵-디자인) · [결과](Work/Result/Map_Design_Result.md) |
-| 나머지 에셋 결정: [에셋 목록](World_Design.md#에셋-목록)에서 일반 적, NPC, 음악, 효과음을 고르고 사용자 준비 범위를 정한다. 신규 보스 외형은 6단계에서 정한다 | 미시작 | [월드 설계서](World_Design.md#캐릭터-에셋-기준) |
+| 맵 그림 결정·제작: 맵 19개의 배치·디자인을 정하고 원경·지형·소품·기믹 오브젝트 그림과 디자인 확인용 Scene을 만들었다. 지형·충돌·입장 위치·카메라 범위·배경이 들어 있다 | 완료 | [월드 설계서](World_Design.md#맵-디자인) · [결과](Work/Result/Map_Design_Result.md) |
 | 맵 가장자리 이동(좌우·상하) | 완료 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 | 가시 피해를 복귀 방식으로 교체(닿으면 피해 1, 마지막 복귀 지점으로 이동) | 완료 | [결과](../Map/Fixed_Map/Work/Result/Hazard_Return_Result.md) |
-| 보스 처치 뒤 진행 연결(숲·마을 보스는 처치 기록으로 다음 길을 열고, 엔딩은 최종 보스에만 둔다) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
-| 레버와 연동 오브젝트(목책 문·지름길 문·도개교, 한쪽만 열리는 지름길) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
-| 부서지는 벽(숨은 길), 진행 조건 장벽(숲 → 마을 길, 성문, 콤보 전수 제단) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
-| 체력 강화 조각(2개마다 최대 체력 +1) | 미시작 | [진행 시스템](../Progression/Progression_Progress.md) |
-| 벽 점프(벽 붙기 포함) Player State와 해금 | 미시작 | [FSM](../FSM/FSM_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
-| 체크포인트 룬석과 떨어지는 통나무·널빤지의 움직임(룬석은 체크포인트 표시와 연결하고, 발판은 `FallingPlatform`을 고친다) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
-| 콤보 단계 해금(전수 전후 콤보 단계 수는 구현할 때 정한다) | 미시작 | [FSM](../FSM/FSM_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
+
+남은 작업은 아래 순서로 한다.
+
+| 순서 | 작업 | 상태 | 분야 문서 |
+| --- | --- | --- | --- |
+| 1 | 게임 맵 전환과 연결: 확인용 Scene 19개를 `Assets/Scenes/Build/Maps`로 옮겨 등록하고, 가장자리와 문을 [월드 연결도](World_Design.md#월드-연결도)대로 잇는다. 지름길은 5번에서 연결한다 | 진행 중 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
+| 2 | 숲 배치: 체크포인트, Dash, 안내 NPC, 장비, 기존 적·함정, 잿불 악마를 놓는다. F1에서 F6까지 통과하면 시작 맵을 F1로 바꾸고 기존 맵 6개를 지운다 | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
+| 3 | 보스 처치 뒤 진행 연결: 숲 보스를 이기면 엔딩 대신 마을로 이어진다. 성 꼭대기에는 잿불 악마를 임시 최종 보스로 두고 엔딩을 연결해, 새 게임부터 엔딩까지 통과한다. 성으로 가는 V2 뒷문은 6번까지 열어 둔다 | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
+| 4 | 벽 점프(벽 붙기 포함) Player State와 해금. V5에 획득 지점을 놓고 맵의 임시 발판을 지운다 | 미시작 | [FSM](../FSM/FSM_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
+| 5 | 레버와 연동 오브젝트(F4 목책 문, C3 도개교, 한쪽만 열리는 지름길 F4 → F1·V1 → F1·C3 → C1) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
+| 6 | 부서지는 벽(숨은 길)과 진행 조건 장벽(성문, 콤보 전수 제단). V2 뒷문에 벽 점프 조건을 걸고, 납골당 보스 조건은 6단계에서 더한다 | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
+| 7 | 콤보 단계 해금(전수 전후 콤보 단계 수는 구현할 때 정한다)과 체력 강화 조각(2개마다 최대 체력 +1, 탐험 보상 8곳) | 미시작 | [FSM](../FSM/FSM_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
+| 8 | 체크포인트 룬석과 떨어지는 통나무·널빤지의 움직임(룬석은 체크포인트 표시와 연결하고, 발판은 `FallingPlatform`을 고친다) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
+| — | 나머지 에셋 결정: [에셋 목록](World_Design.md#에셋-목록)에서 일반 적, NPC, 음악, 효과음을 고르고 사용자 준비 범위를 정한다. 다른 작업과 순서가 얽히지 않아 5단계 전까지 정한다. 신규 보스 외형은 6단계에서 정한다 | 미시작 | [월드 설계서](World_Design.md#캐릭터-에셋-기준) |
 
 ## 캐릭터 외형 교체 (12-22 ~ 12-23)
 
@@ -65,17 +73,15 @@ SPUM은 부위별 그림을 조합해 무기와 방어구만 바꿔 끼울 수 �
 | 맵 연결 데이터(지역·맵·가장자리·문 연결)와 방문 기록 저장 | 미시작 | [진행 시스템](../Progression/Progression_Progress.md) |
 | 지도 화면(방문한 맵, 현재 위치, 체크포인트) | 미시작 | [UI](../UI/UI_Progress.md) |
 
-## 5단계 — 레벨 제작
+## 5단계 — 레벨 제작 마무리
 
-디자인 확인용 Scene 19개를 게임 맵으로 쓴다. 지형·충돌·입장 위치·카메라 범위·배경이 이미 있으므로 새로 만들지 않고, 맵끼리 연결하고 콘텐츠를 배치한다. 맵 구성·크기는 [월드 설계서 맵 목록](World_Design.md#맵-목록), 경로와 배치는 [맵 디자인](World_Design.md#맵-디자인)을 따른다.
+맵 전환과 기믹 배치는 2단계에서 끝낸다. 이 단계에서는 남은 콘텐츠를 채운다. 배치는 [월드 설계서 맵 목록](World_Design.md#맵-목록)을 따른다.
 
 | 작업 | 상태 | 분야 문서 |
 | --- | --- | --- |
-| 숲 7개·마을 7개·성 5개 맵의 지형·충돌·입장 위치·카메라 범위·배경 | 완료 | [맵 디자인 결과](Work/Result/Map_Design_Result.md) |
-| 게임 맵 전환: 이름과 폴더(`Assets/Scenes/Build/Maps`)를 정하고 [시험용 오브젝트](Work/Result/Map_Design_Result.md#맵별-scene과-부품)를 지운 뒤 Build Settings에 등록한다. 시작 맵을 F1로 바꾸고 기존 맵 6개를 대체한다. 맵 이름이 바뀌어 기존 저장 파일은 쓸 수 없다 | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
-| 맵 연결: 가장자리·문·지름길을 [월드 연결도](World_Design.md#월드-연결도)대로 잇는다. F1↔F2, C1↔C2는 연결했다 | 진행 중 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
-| 레버·부서지는 벽·장벽·함정(화살·톱날·화염), 체크포인트 8곳, 탐험 보상 8곳, 장비, NPC 배치 | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 | 지역별 신규 일반 적(Mushroom, 유령 계열, Skeleton 기사, 파란 마법사) 제작과 배치 | 미시작 | [FSM](../FSM/FSM_Progress.md) |
+| 마을·성의 기존 적·함정(화살·톱날·화염·스파이크 헤드), 체크포인트, NPC 배치 | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
+| 맵별 배치 점검(체크포인트 8곳, 탐험 보상 8곳, 맵 목록과 비교) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 
 ## 6단계 — 신규 보스
 
@@ -85,8 +91,8 @@ SPUM은 부위별 그림을 조합해 무기와 방어구만 바꿔 끼울 수 �
 | --- | --- | --- |
 | 보스 외형 결정(직접 제작 또는 픽셀 보스 에셋) | 미시작 | [월드 설계서](World_Design.md#캐릭터-에셋-기준) |
 | 신규 공격 전략(순차 장판 공격, 순간이동, 돌진 공격) | 미시작 | [FSM](../FSM/FSM_Progress.md) |
-| 타락한 대사제(마을 납골당) 패턴 3개·2페이즈, 장벽·카메라 연결 | 미시작 | [FSM](../FSM/FSM_Progress.md) |
-| 타락한 왕(성 꼭대기) 패턴 3개·2페이즈 거인, 장벽·카메라 연결, 페이즈 전환·엔딩 연결 | 미시작 | [FSM](../FSM/FSM_Progress.md) |
+| 타락한 대사제(마을 납골당) 패턴 3개·2페이즈, 장벽·카메라 연결. V2 뒷문에 처치 조건을 더한다 | 미시작 | [FSM](../FSM/FSM_Progress.md) |
+| 타락한 왕(성 꼭대기, 임시로 둔 잿불 악마를 교체) 패턴 3개·2페이즈 거인, 장벽·카메라 연결, 페이즈 전환·엔딩 연결 | 미시작 | [FSM](../FSM/FSM_Progress.md) |
 | 처음부터 엔딩까지 통과 확인(마을 두 갈래를 양쪽 순서로) | 미시작 | — |
 
 ## 7단계 — 이펙트·사운드

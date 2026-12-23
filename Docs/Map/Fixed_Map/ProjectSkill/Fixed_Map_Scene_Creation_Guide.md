@@ -2,7 +2,7 @@
 
 새 고정 맵 Scene을 만들거나 수정할 때 사용하는 작업 지침이다. **맵 Scene에는 맵 데이터만 두고, Player·카메라·UI·상주 시스템은 Play 씬에 둔다.** 로드 흐름은 [고정 맵 Scene 로드 구조](../Architecture/Fixed_Map_Scene_Loading_Architecture.md)를 참고한다. 지형·배경 예시는 `Assets/Scenes/Tests/`의 디자인 확인용 Scene, 문·체크포인트·몬스터·보스방 예시는 `Assets/Scenes/Build/Maps/`의 `Map_01`~`06`이다.
 
-확인용 Scene 19개는 [2차 마일스톤](../../../GameDesign/Second_Build_Milestones.md) 5단계에서 게임 맵으로 바꾸고 `Map_01`~`06`을 대체한다. 아래에서 **기존 맵**은 `Map_01`~`06`을 뜻하며, 대체를 마치면 기존 맵 설명도 지운다.
+2차 맵 19개는 [2차 마일스톤](../../../GameDesign/Second_Build_Milestones.md) 2단계에서 숲 배치를 마치면 `Map_01`~`06`을 대체한다. 아래에서 **기존 맵**은 `Map_01`~`06`을 뜻하며, 대체를 마치면 기존 맵 설명도 지운다.
 
 ## 1. Scene 생성과 등록
 
@@ -20,6 +20,7 @@
 | `EntryPoint_{id}` | `MapEntryPoint` 컴포넌트와 고유 `_id`. 위치는 지면에서 1칸 위로 둔다. Player는 아래 1.5칸 안의 바닥을 찾아 그 위에 선다. 떨어지며 도착해야 하는 곳은 바닥에서 1.5칸보다 높게 둔다. 시작 맵은 Run 설정 `_startEntryId`(기본 `Start`)와 같은 id가 있어야 한다. 문으로 들어오는 위치는 `From{출발 맵}`처럼 이름 짓는다. |
 | 지형 | 타일 지형(`Grid/Ground`·`Grid/GroundArt`)이나 구조물 지형(`Solids`·`Structure`)으로 만든다. [3절](#3-지형)을 따른다. |
 | `Door_To_{대상 맵}` | `Assets/Prefabs/Map/FixedMap/MapDoor.prefab`. 바닥(지면 윗면)에 두고 `_targetScene`·`_targetEntryId`를 설정한다. 대상 맵에는 돌아오는 문과 입장 위치를 함께 둔다. |
+| `Doorway_To_{대상 맵}` | 맵에 문 그림이 이미 있을 때 쓰는 문. `MapDoor`에서 그림만 뺀 `Assets/Prefabs/Map/FixedMap/MapDoorway.prefab`을 문 그림의 가운데 바닥에 둔다. 설정은 `MapDoor`와 같다. |
 | `EdgeExit_To_{대상 맵}` | 바깥끼리 이어진 맵의 가장자리. `Assets/Prefabs/Map/FixedMap/MapEdgeExit.prefab`을 두고 `_targetScene`·`_targetEntryId`와 Collider 크기를 설정한다. 배치 규칙은 아래 [맵 가장자리](#맵-가장자리)를 따른다. |
 | `Background` | 하위에 레이어 오브젝트를 두고 `MapParallaxLayer`의 `_factor`를 원경일수록 크게 설정한다. [6절](#6-배경)을 따른다. |
 | `Checkpoint_{이름}` | 선택. `Assets/Prefabs/Map/FixedMap/MapCheckpoint.prefab`을 입장 위치처럼 지면 바로 위(y = 지면 + 1)에 두고, `MapEntryPoint._id`를 맵 안에서 고유하게 바꾼 뒤 `MapRoot._entryPoints`에 추가한다. 닿으면 체력이 회복되고, 현재 체크포인트는 `CheckpointAnimatorIndicator`가 파란 물 애니메이션으로 표시한다(나머지는 빨간 물). 리스폰은 이 맵을 다시 로드하므로 맵 안의 몬스터·문·아이템은 초기 상태가 된다. |
@@ -59,7 +60,8 @@
 
 - **좌우:** 바닥을 카메라 경계 밖으로 3칸 이상 잇고, 그 끝에 벽을 세운다. `MapEdgeExit`은 경계에서 1칸 바깥, 벽 안쪽에 두고 맵 높이를 모두 덮는다. 벽은 쫓아온 몬스터가 떨어지는 것도 막는다.
 - **상하:** 통로 폭에 맞춰 경계에서 2칸 바깥에 둔다. 아래에서 올라오는 맵의 입장 위치는 구멍 위가 아니라 옆 바닥에 둔다. 구멍 위에 두면 다시 떨어져 두 맵을 반복해서 오간다.
-- **입장 위치:** 경계에서 1.5칸 안쪽에 둔다.
+- **입장 위치:** 경계에서 1.5칸 안쪽에 두고, id는 `From{출발 맵}`(예: `FromF2`)으로 짓는다.
+- **타일 충돌:** 스크립트로 타일을 바꾸면 저장된 충돌 모양이 그대로 남는다. `TilemapCollider2D`를 껐다 켠 뒤 `ProcessTilemapChanges`와 `CompositeCollider2D.GenerateGeometry`를 부르고 저장한다.
 - **조건이 있는 길:** 가장자리 앞을 장벽으로 막는다.
 
 ### 가시 복귀 지점
@@ -134,7 +136,7 @@ Title 씬 `Managers`의 `AdventureRunManager`에서 `_startMapScene`에 Scene �
 
 ## 7. 오브젝트 표시
 
-문·레버·체크포인트의 새 그림은 확인용 Scene에 배치돼 있다. 게임 맵으로 바꿀 때 아래 Prefab의 동작과 연결하고, 연결 방식은 그 작업에서 정해 이 절에 기록한다. 아래 표는 Prefab의 현재 표시다.
+2차 맵의 문은 그림 위에 `MapDoorway`를 둔다. 레버·체크포인트의 새 그림은 맵에 배치돼 있고, 기능을 배치할 때 아래 Prefab의 동작과 연결하며, 연결 방식은 그 작업에서 정해 이 절에 기록한다. 아래 표는 Prefab의 현재 표시다.
 
 Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, 루트의 Collider·스크립트는 표시와 상관없이 그대로 둔다. Sprite는 PPU 32·Point·무압축으로 가져와 정수 배율로만 키운다.
 

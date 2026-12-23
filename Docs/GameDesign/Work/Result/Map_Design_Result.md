@@ -2,7 +2,7 @@
 
 ## 작업 의도
 
-2차 완성본의 맵 19개를 만들기 전에 맵마다 배치와 그림을 확정하고, 5단계 레벨 제작에서 바로 쓸 부품을 준비했다. 확정한 규칙과 맵별 경로는 [월드 설계서 맵 디자인](../../World_Design.md#맵-디자인), 배치도·디자인·게임 화면은 [맵 시각 디자인](../../../Portfolio/ProjectRE/Map_Visual_Design.md)에 있다.
+2차 완성본의 맵 19개를 만들기 전에 맵마다 배치와 그림을 확정하고, 레벨 제작에서 바로 쓸 부품을 준비했다. 확정한 규칙과 맵별 경로는 [월드 설계서 맵 디자인](../../World_Design.md#맵-디자인), 배치도·디자인·게임 화면은 [맵 시각 디자인](../../../Portfolio/ProjectRE/Map_Visual_Design.md)에 있다.
 
 ## 작업 전후
 
@@ -29,19 +29,19 @@
 
 ## 맵별 Scene과 부품
 
-Scene은 `Assets/Scenes/Tests/`에 있고 Build Settings에 넣지 않는다. **시험용 오브젝트는 게임 맵에 옮기지 않는다.**
+Scene은 게임 맵으로 바꿔 `Assets/Scenes/Build/Maps/`에 있고 Build Settings에 등록했다. 시험용 오브젝트 가운데 `TEMP_*`와 Dash 상자는 벽 점프를 만들 때 지운다.
 
 | Scene | 상태 전환 오브젝트 | 시험용 오브젝트 | 부품 이름 |
 | --- | --- | --- | --- |
 | `Forest_F1` | — | — | `Forest_*` |
 | `Forest_F2` | `State_Closed`(부서지는 벽) | — | `Forest_*`, 원경 `Forest_Morning_*` |
 | `Forest_F3` | — | — | `Forest_Deep*` |
-| `Forest_FT` | — | `ShaftCover_UntilF1`, `EndWall_UntilF3` | `Forest_Treetop*`, `Forest_HollowTree*`, `Forest_Bough*` |
-| `Forest_F4` | — (문이 열린 상태) | `DashPickup_UntilF5` | `Forest_Camp*`, `Forest_WindShrineFront` |
+| `Forest_FT` | — | — | `Forest_Treetop*`, `Forest_HollowTree*`, `Forest_Bough*` |
+| `Forest_F4` | — (문이 열린 상태) | — | `Forest_Camp*`, `Forest_WindShrineFront` |
 | `Forest_F5` | — | — | `Forest_Shrine*` |
 | `Forest_F6` | `State_Fight`, `State_Won` | — (보스는 그림) | `Forest_Burnt*`, `Forest_Cave*`, `Forest_RootBarrier*` |
 | `Village_V1` | — | — | `Village_*` |
-| `Village_V2` | `State_FirstVisit`, `State_After` | — | `Village_Chapel*` |
+| `Village_V2` | `State_FirstVisit`, `State_After` | `TEMP_ChapelDoorOpen_UntilWallJump`(열린 뒷문 그림) | `Village_Chapel*` |
 | `Village_V3` | — | — | `Village_*`, 원경 `Village_Dusk_*` |
 | `Village_V4` | `State_Closed`(부서지는 벽) | — | `Village_HouseIn*` |
 | `Village_V5` | — | `TEMP_ShaftStep` | `Village_Tower*`, `Village_LooseBoard*` |
@@ -51,9 +51,9 @@ Scene은 `Assets/Scenes/Tests/`에 있고 Build Settings에 넣지 않는다. **
 | `Castle_C2` | — | `TEMP_*`, `DashPickup_ForTest` | `Castle_*`, 원경 `Castle_Wall_*` |
 | `Castle_C3` | — (도개교가 내려온 상태) | `TEMP_*`, `DashPickup_ForTest` | `Castle_*`, 원경 `Castle_Hall_*` |
 | `Castle_C4` | — | `TEMP_*`, `DashPickup_ForTest` | `Castle_*`, 원경 `Castle_Tower_*` |
-| `Castle_C5` | `Phase1_ThroneHall`, `Phase2_Storm`(하나만 켠다) | `TEMP_WayToC4` | `Castle_*`, 원경 `Castle_Throne_*` |
+| `Castle_C5` | `Phase1_ThroneHall`, `Phase2_Storm`(하나만 켠다) | — | `Castle_*`, 원경 `Castle_Throne_*` |
 
-- **이어진 맵:** F1↔F2, C1↔C2는 `EdgeExit_To_*`로 이어져 Play 중 걸어서 오갈 수 있다.
+- **이어진 맵:** 가장자리는 `EdgeExit_To_*`, 문은 `Doorway_To_*`로 월드 연결도대로 이어져 있다. 지름길 3곳은 레버와 함께 연결한다.
 - **F4 문을 닫힌 상태로 쓸 때:** `Palisade/Gate_Open`과 `GateRope`를 3유닛 내리고 밧줄 길이를 5.28125로 바꾼다.
 - **F6 동굴 입구:** `Forest_CaveToVillage`를 쓴다. 먼저 만든 `Forest_CaveEntrance`는 쓰지 않는다.
 - **떨어지는 발판:** `FallingPlatform` Prefab에 그림과 크기만 바꾸고 `PlatformEffector2D`를 더했다. 막힌 발판으로 두면 아래에서 건너뛸 때 머리가 걸린다.
@@ -72,6 +72,6 @@ Scene은 `Assets/Scenes/Tests/`에 있고 Build Settings에 넣지 않는다. **
 | 벽 점프 구간 오르기: F1 나무 속, F3 나무 꼭대기, FT 속 빈 나무, V3 골목, V5 통로, C1~C4 | 2단계 벽 점프 구현 뒤 |
 | C4 마지막 벽에서 Dash로 건너는 거리, C5 양쪽 벽에 붙는 높이 | 2단계 벽 점프 구현 뒤 |
 | 레버·문·도개교, 부서지는 벽, 무너지는 바닥, 화살 발사 | 2단계 기능 구현 뒤 |
-| 체크포인트, 맵 이동, 적과 보상 배치, 원경 패럴랙스 속도 | 5단계 레벨 제작 |
+| 체크포인트, 맵 이동, 적과 보상 배치, 원경 패럴랙스 속도 | 2단계 게임 맵 전환, 5단계 |
 | F6 불덩이 경고와 V7·C5의 보스 공격이 배경에서 잘 보이는지 | 보스 배치 뒤 |
 | F6 장벽·등불, V7 초록 불을 보스 처치와 연결, C5 페이즈 전환 | 2단계 진행 연결, 6단계 |

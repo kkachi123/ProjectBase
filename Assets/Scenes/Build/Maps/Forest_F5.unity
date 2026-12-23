@@ -119,6 +119,76 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1001 &6240927
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 195438746}
+    m_Modifications:
+    - target: {fileID: 605767904713647079, guid: 66cd4e409d5402f47aa3e8a64897ff2d, type: 3}
+      propertyPath: m_Name
+      value: Doorway_To_F4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3938668042405029263, guid: 66cd4e409d5402f47aa3e8a64897ff2d, type: 3}
+      propertyPath: _targetScene
+      value: Forest_F4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3938668042405029263, guid: 66cd4e409d5402f47aa3e8a64897ff2d, type: 3}
+      propertyPath: _targetEntryId
+      value: FromF5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625254231317509256, guid: 66cd4e409d5402f47aa3e8a64897ff2d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625254231317509256, guid: 66cd4e409d5402f47aa3e8a64897ff2d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625254231317509256, guid: 66cd4e409d5402f47aa3e8a64897ff2d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625254231317509256, guid: 66cd4e409d5402f47aa3e8a64897ff2d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625254231317509256, guid: 66cd4e409d5402f47aa3e8a64897ff2d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625254231317509256, guid: 66cd4e409d5402f47aa3e8a64897ff2d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625254231317509256, guid: 66cd4e409d5402f47aa3e8a64897ff2d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625254231317509256, guid: 66cd4e409d5402f47aa3e8a64897ff2d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625254231317509256, guid: 66cd4e409d5402f47aa3e8a64897ff2d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5625254231317509256, guid: 66cd4e409d5402f47aa3e8a64897ff2d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 66cd4e409d5402f47aa3e8a64897ff2d, type: 3}
+--- !u!4 &6240928 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5625254231317509256, guid: 66cd4e409d5402f47aa3e8a64897ff2d, type: 3}
+  m_PrefabInstance: {fileID: 6240927}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &122094092
 GameObject:
   m_ObjectHideFlags: 0
@@ -364,6 +434,7 @@ Transform:
   - {fileID: 785560028}
   - {fileID: 598339115}
   - {fileID: 883905933}
+  - {fileID: 6240928}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &212588555
