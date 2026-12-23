@@ -178,7 +178,7 @@ classDiagram
 
 살아 있는 Player의 위치가 전투 구역 안에 있고 몸통의 좌우 끝이 모두 경계 안에 들어오면 교전을 시작한다. [장벽과 카메라](../../Map/Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md)가 전환되는 동안 보스는 `Idle`에서 `Preparation Time`만큼 대기한다. Player의 조작은 유지한다.
 
-그로기 조건을 충족하지 않고 공격 단계가 끝나면 `Idle`에서 접지와 Animator 재진입을 기다린다. 남은 연계는 기존 순서대로 실행한다. 패턴을 마치면 0.8초 회복 후 수평 거리로 다시 선택한다. JumpAttack으로 직접 접근하고 원거리에서는 검기를 발사하거나 BounceAttack으로 횡단한다. 준비 도약과 반복 착지는 한 공격 단계다. 사망·비활성화 시 `GroundedMotor2D`가 수평 이동을 멈춘다.
+그로기 조건을 충족하지 않고 공격 단계가 끝나면 `Idle`에서 접지와 Animator 재진입을 기다린다. 남은 연계는 기존 순서대로 실행한다. 패턴을 마치면 0.8초 회복 후 수평 거리로 다시 선택한다. JumpAttack으로 직접 접근하고 원거리에서는 불덩이를 던지거나 BounceAttack으로 횡단한다. 준비 도약과 반복 착지는 한 공격 단계다. 사망·비활성화 시 `GroundedMotor2D`가 수평 이동을 멈춘다.
 
 ```mermaid
 stateDiagram-v2
