@@ -80,7 +80,7 @@ classDiagram
 | `WallSlideHandler2D` · `WallJumpHandler2D` | 벽 붙기 판단과 미끄러짐, 벽 점프 실행과 같은 벽 제한을 나눠 맡는다. 붙는 순간의 `SlideStarted`를 `PlayerSetup`이 벽 점프 제한과 공중 Dash 횟수 회복에 연결한다. |
 | `PlayerAttackState` · `PlayerAttackHandler` · `Stamina` | State는 공격 시작·타격 프레임·종료를 전달한다. Handler는 접지 상태로 지상 콤보와 공중 공격을 고르고 진입 때 스태미나를 한 번 소비한다. |
 
-입력 차단에 쓰는 `PlayerInput`은 `TestPlayerManager.RegisterPlayer`가 Player와 함께 등록한다. Run의 Player 생성은 첫 State 진입 한 프레임 뒤에 Player를 등록하므로, 초기화 순서를 바꿀 때는 HUD가 쓰는 `Stamina`의 제공 시점과 첫 State 진입 시점을 함께 확인한다.
+입력 차단에 쓰는 `PlayerInput`은 `PlayerManager.RegisterPlayer`가 Player와 함께 등록한다. Run의 Player 생성은 첫 State 진입 한 프레임 뒤에 Player를 등록하므로, 초기화 순서를 바꿀 때는 HUD가 쓰는 `Stamina`의 제공 시점과 첫 State 진입 시점을 함께 확인한다.
 
 [PlayerController](../../../Assets/Scripts/FSM/Player/Controller/PlayerController.cs) · [PlayerStateFactory](../../../Assets/Scripts/FSM/Player/StateControl/PlayerStateFactory.cs) · [PlayerAttackHandler](../../../Assets/Scripts/FSM/Player/Attack/PlayerAttackHandler.cs)
 

@@ -15,7 +15,6 @@ public class SceneFlowManager : MonoBehaviour
     public SceneFlowState State { get; private set; } = SceneFlowState.Title;
 
     public void StartGame() => StartCoroutine(TransitionTo(_gameScene, SceneFlowState.InGame));
-    public void RestartGame() => StartCoroutine(TransitionTo(_gameScene, SceneFlowState.InGame));
     public void GoToTitle() => StartCoroutine(TransitionTo(_titleScene, SceneFlowState.Title));
 
     private IEnumerator TransitionTo(string sceneName, SceneFlowState nextState)

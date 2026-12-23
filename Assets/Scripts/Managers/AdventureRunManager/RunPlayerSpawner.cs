@@ -21,8 +21,7 @@ public class RunPlayerSpawner
         PlayerController player = _spawnManager.Spawn(position);
 
         // 맵 교체 시 함께 Unload되지 않도록 Player를 Play 씬에 둔다.
-        if (player.transform.parent == null)
-            SceneManager.MoveGameObjectToScene(player.gameObject, playScene);
+        SceneManager.MoveGameObjectToScene(player.gameObject, playScene);
 
         // 생성 프레임의 Start로 첫 State에 진입한 뒤 등록한다. 리스폰 중 timeScale 0이어도 프레임은 진행된다.
         yield return null;

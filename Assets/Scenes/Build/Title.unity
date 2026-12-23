@@ -2215,7 +2215,6 @@ MonoBehaviour:
   _sceneFlow: {fileID: 1135761944}
   _mapScene: {fileID: 718685769}
   _camera: {fileID: 1993116006}
-  _lighting: {fileID: 2138193811}
   _adventureRun: {fileID: 1818831842}
   _sound: {fileID: 1001297451}
   _hitStop: {fileID: 1270422439}
@@ -2236,7 +2235,6 @@ Transform:
   - {fileID: 1897680846}
   - {fileID: 1135761945}
   - {fileID: 1993116005}
-  - {fileID: 2138193812}
   - {fileID: 1818831841}
   - {fileID: 1001297452}
   - {fileID: 1270422440}
@@ -3376,51 +3374,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6696685570547709575, guid: e6866c2a784d7864794c440969c11fa4, type: 3}
   m_PrefabInstance: {fileID: 1222449419}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1232720705
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1232720706}
-  - component: {fileID: 1232720707}
-  m_Layer: 0
-  m_Name: NotifyDialogue
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1232720706
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1232720705}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1818831841}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1232720707
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1232720705}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70da9455f57c08b4395a0730d296aca3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _gameOverMessage: {fileID: 11400000, guid: 6c8bca0a2c3d878449e9f6b962a73287, type: 2}
 --- !u!1 &1270422438
 GameObject:
   m_ObjectHideFlags: 0
@@ -4394,7 +4347,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1906726618}
-  - {fileID: 1232720706}
   m_Father: {fileID: 718685768}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1818831842
@@ -4410,11 +4362,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _playerSpawnManager: {fileID: 1906726619}
-  _notifyDialogue: {fileID: 1232720707}
   _startMapScene: Forest_F1
   _startEntryId: GameStart
   _travelFadeTime: 0.3
-  _respawnOnDeath: 1
+  _hazardInputLockTime: 0.2
 --- !u!1 &1893474046
 GameObject:
   m_ObjectHideFlags: 0
@@ -5563,7 +5514,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _playerPrefab: {fileID: 7120852688989209731, guid: 4f34bba3e5999f94798c5894e520cf4b, type: 3}
-  _playerParent: {fileID: 0}
 --- !u!1 &1979173634
 GameObject:
   m_ObjectHideFlags: 0
@@ -5700,7 +5650,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fced31a695d8e743ac0b207f12f27b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cameraPrefab: {fileID: 559862272920388629, guid: e1425c9cd496e1c4c87f2c1a577c38a0, type: 3}
 --- !u!1 &2118834615
 GameObject:
   m_ObjectHideFlags: 0
@@ -5780,54 +5729,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2118834615}
   m_CullTransparentMesh: 1
---- !u!1 &2138193810
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2138193812}
-  - component: {fileID: 2138193811}
-  m_Layer: 0
-  m_Name: LightManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2138193811
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2138193810}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b920975b59793f45be2e40d9eafe73a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _ensureGlobalLightOnRun: 1
-  _globalLightColor: {r: 1, g: 1, b: 1, a: 1}
-  _globalLightIntensity: 1
-  _globalLightName: Global Light 2D
---- !u!4 &2138193812
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2138193810}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 718685768}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

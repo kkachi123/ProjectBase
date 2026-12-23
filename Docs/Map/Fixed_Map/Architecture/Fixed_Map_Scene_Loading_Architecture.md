@@ -5,7 +5,8 @@ Run은 상주하는 Play 씬 위에 고정 맵 Scene 하나를 Additive로 로�
 ## 규칙
 
 - **Scene 소속:** 맵 로드 후 Active Scene은 맵 Scene이다. Run 중 부모 없이 생성된 오브젝트는 맵 Scene에 속해 맵과 함께 정리되고, Player는 생성 직후 Play 씬으로 옮겨 맵 교체에도 유지된다.
-- **조명:** Global Light는 `StartRun`이 맵 로드 전에 `Managers.Lighting`으로 준비해 Play 씬에 둔다. 맵 Scene에는 Global Light를 넣지 않는다.
+- **조명:** Global Light 2D는 Play 씬에 하나만 배치한다. 맵 Scene에는 넣지 않는다.
+- **카메라:** Play 씬 `Main Camera`의 `PlayCamera`가 `Awake`에서 `CameraManager`에 자신을 등록한다. 추적·경계·흔들림 요청은 모두 `CameraManager`를 거친다.
 - **Scene 간 참조:** 직렬화할 수 없으므로 맵 Scene의 `MapRoot`가 `Awake`에서 상주 로더에 자신을 등록한다. 런타임 탐색(`Find`, `GetComponentsInChildren`)은 쓰지 않는다.
 - **실패 복구 없음:** 맵 제작 오류는 원인이 드러나게 남긴다. Build Settings에 없는 Scene은 Unity 로드 오류, 입장 id 오타는 `MapRoot.GetEntryPosition`의 오류 로그(위치는 `MapRoot` 위치로 대체)로 확인한다.
 
@@ -51,6 +52,7 @@ flowchart LR
 | `RunPlayerSpawner` | Run 절차(C#) | Player 생성, Play 씬 이동, 한 프레임 뒤 등록·카메라 연결. |
 | `MapTravelFlow`·`RespawnFlow`·`HazardReturnFlow` | Run 절차(C#) | 맵 이동, 사망 복귀, 가시 복귀 절차. |
 | `ScreenTransition` | Run 절차(C#) | 화면 가림(`Cover`: 페이드·일시정지)과 해제(`Reveal`, 화면이 다 보일 때까지 기다리면 `RevealAndWait`). 암전은 `UIOverlayController`가 그린다. |
+| `CameraManager`·`PlayCamera` | Title `Managers`·Play `Main Camera` | `PlayCamera`가 등록한 카메라에 추적 대상·경계·순간 이동·흔들림을 전달한다. |
 | `MapSceneLoader` | Title `Managers` | 맵 Scene 하나의 Unload·Additive 로드와 Active Scene 지정. 등록된 `MapRoot`를 `CurrentMap`으로 둔다. |
 | `MapRoot`·`MapEntryPoint` | 맵 Scene | 맵 루트(입장 위치 목록 `_entryPoints`, 카메라 경계 `_cameraBounds`)와 입장 id·위치. |
 | `PlayerSpawnManager` | Run 하위 | Player 생성·이동·등록·제거. 생성하거나 옮길 때 `GroundPlacement`가 계산한 위치에 세운다. |
@@ -74,7 +76,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A["Play Single 로드"] --> B["Global Light 준비<br>Play 씬 기록"] --> C["시작 위치 결정<br>체크포인트 또는 시작 맵"] --> D["MapEntryService.Enter<br>맵 로드 · 입장 위치 · 카메라 경계"] --> E["RunPlayerSpawner.Spawn<br>생성 · 한 프레임 뒤 등록"] --> F["대화 UI 연결<br>Playing"]
+    A["Play Single 로드"] --> B["Play 씬 기록"] --> C["시작 위치 결정<br>체크포인트 또는 시작 맵"] --> D["MapEntryService.Enter<br>맵 로드 · 입장 위치 · 카메라 경계"] --> E["RunPlayerSpawner.Spawn<br>생성 · 한 프레임 뒤 등록"] --> F[Playing]
 ```
 
 - 시작 위치는 `ResolveStartPoint`가 정한다. 월드 상태에 체크포인트가 있으면(이어하기) 그 맵·입장 id, 없으면 `_startMapScene`·`_startEntryId`. 리스폰도 같은 규칙을 쓴다.
@@ -111,14 +113,12 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A["사망 완료<br>FailRun"] --> B{"_respawnOnDeath"}
-    B -- 켜짐 --> C["Cover<br>페이드 후 정지"] --> D["이전 Player 제거<br>한 프레임 대기"] --> E["Enter<br>체크포인트 맵 재로드"] --> F["Spawn<br>새 Player"] --> G[Reveal]
-    B -- 꺼짐 --> H["게임 오버 → Title"]
+    A["사망 완료<br>FailRun"] --> C["Cover<br>페이드 후 정지"] --> D["이전 Player 제거<br>한 프레임 대기"] --> E["Enter<br>체크포인트 맵 재로드"] --> F["Spawn<br>새 Player"] --> G[Reveal]
 ```
 
-- 같은 맵이어도 다시 로드하므로 몬스터·문·맵 아이템은 초기 상태가 된다. 월드 상태(해금·기록·강화 조각)와 인벤토리(`TestPlayerManager`)는 상주라 유지된다.
+- 같은 맵이어도 다시 로드하므로 몬스터·문·맵 아이템은 초기 상태가 된다. 월드 상태(해금·기록·강화 조각)는 상주라 유지된다.
 - 이전 Player를 먼저 제거해 입력·HUD 등록 해제가 새 Player 등록과 겹치지 않는다. HUD와 몬스터는 `OnPlayerChanged`로 새 Player에 다시 연결된다.
-- **Run 종료:** 보스방 `BossEndingTrigger`가 `EndRun`을 호출하면 엔딩 화면 뒤 Title로 돌아간다. 일시정지 화면의 Title로는 `ClearRun` 뒤 이동하며 따로 저장하지 않는다. 정리(`ClearRunObjects`)는 대화 등록 해제, Player 제거, 로더 기록 초기화이고, 맵 Scene은 Title Single 로드로 함께 내려간다.
+- **Run 종료:** 보스방 `BossEndingTrigger`가 `EndRun`을 호출하면 엔딩 화면 뒤 Title로 돌아간다. 엔딩과 리스폰·이동은 먼저 시작된 쪽만 진행한다. 일시정지 화면의 Title로는 `ClearRun` 뒤 이동하며 따로 저장하지 않는다. 정리(`ClearRunObjects`)는 Player 제거, 로더 기록 초기화이고, 맵 Scene은 Title Single 로드로 함께 내려간다.
 
 ## 카메라 경계와 패럴랙스
 

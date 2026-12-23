@@ -14,12 +14,10 @@ namespace ProjectRE
             _path = path;
         }
 
-        public bool Exists => File.Exists(_path);
-
         public bool TryRead(out WorldStateData data)
         {
             data = null;
-            if (!Exists)
+            if (!File.Exists(_path))
                 return false;
 
             try
@@ -36,7 +34,5 @@ namespace ProjectRE
         }
 
         public void Write(WorldStateData data) => File.WriteAllText(_path, JsonUtility.ToJson(data, true));
-
-        public void Delete() => File.Delete(_path);
     }
 }

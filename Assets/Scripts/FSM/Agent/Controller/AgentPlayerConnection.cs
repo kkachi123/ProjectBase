@@ -6,7 +6,7 @@ namespace ProjectRE
     internal sealed class AgentPlayerConnection
     {
         private readonly Action<PlayerController> _bindPlayer;
-        private TestPlayerManager _playerManager;
+        private PlayerManager _playerManager;
 
         public AgentPlayerConnection(Action<PlayerController> bindPlayer) => _bindPlayer = bindPlayer;
 

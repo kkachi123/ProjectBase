@@ -14,7 +14,6 @@ public class Managers : MonoBehaviour
     [SerializeField] private SceneFlowManager _sceneFlow;
     [SerializeField] private MapSceneLoader _mapScene;
     [SerializeField] private CameraManager _camera;
-    [SerializeField] private LightingManager _lighting;
     [SerializeField] private AdventureRunManager _adventureRun;
     [SerializeField] private SoundManager _sound;
     [SerializeField] private HitStopService _hitStop;
@@ -24,11 +23,10 @@ public class Managers : MonoBehaviour
     public SceneFlowManager SceneFlow => _sceneFlow;
     public MapSceneLoader MapScene => _mapScene;
     public CameraManager Camera => _camera;
-    public LightingManager Lighting => _lighting;
     public AdventureRunManager AdventureRun => _adventureRun;
     public SoundManager Sound => _sound;
     public HitStopService HitStop => _hitStop;
-    public TestPlayerManager Player { get; private set; }
+    public PlayerManager Player { get; private set; }
     public WorldState World { get; private set; }
     public SaveService Save { get; private set; }
     public ProgressNotifications Notifications { get; private set; }
@@ -42,7 +40,7 @@ public class Managers : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        Player = new TestPlayerManager();
+        Player = new PlayerManager();
         World = new WorldState();
         Save = new SaveService(World, new JsonFileSaveStorage(Path.Combine(Application.persistentDataPath, SaveFileName)));
         Notifications = new ProgressNotifications();

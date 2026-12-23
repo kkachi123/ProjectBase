@@ -1,6 +1,6 @@
 # 코드 규칙 점검 결과
 
-점검일 2026-12-23, 기준 커밋 `fbc9dffed`. 줄 번호와 설명은 이 커밋 기준이다. A 묶음과 FSM·전투 쪽 정리는 끝났고, 번호 옆에 **완료**로 표시했다. 나머지 제안은 검토 대상이다.
+점검일 2026-12-23, 기준 커밋 `fbc9dffed`. 줄 번호와 설명은 이 커밋 기준이다. A 묶음과 불필요한 코드 정리(11절 2번)는 끝났고, 번호 옆에 **완료**로 표시했다. 나머지 제안은 검토 대상이다.
 
 ## 1. 한눈에 보기
 
@@ -9,11 +9,11 @@
 | 묶음 | 내용 | 건수 | 급한 정도 |
 | --- | --- | --- | --- |
 | A | 재현된 버그 | 3 | 수정 완료 |
-| B | 일어나지 않는 상황을 막는 코드, 의미 없는 코드 | 22 | FSM·전투 완료, Managers·UI는 다음 차례 |
+| B | 일어나지 않는 상황을 막는 코드, 의미 없는 코드 | 22 | 완료(`ScenePlayerManager` 하나는 C와 함께) |
 | C | `Managers`가 없을 때를 위한 검사 | 27곳(파일 23개) | 결정 필요 |
-| D | 런타임 탐색(Find 계열) | 4 | B와 함께 |
-| E | 중복과 확장에 걸리는 구조 | 11 | 관련 작업 직전 |
-| F | 호출되지 않는 코드 | 9 | B와 함께 |
+| D | 런타임 탐색(Find 계열) | 4 | 완료 |
+| E | 중복과 확장에 걸리는 구조 | 11 | E2·E6·E8·E10 완료, 나머지는 관련 작업 직전 |
+| F | 호출되지 않는 코드 | 9 | F1~F5 완료, 나머지는 유지 또는 결정 필요 |
 | G | 저장, 데이터 보호, 표기 | 5 | 여유 있을 때 |
 
 ## 2. 범위와 기준
@@ -52,8 +52,8 @@
 | B3 **완료** | 같은 파일 `:57`, `:65-73` | 단계가 비었거나 장착하지 않은 공격이 있으면 그 패턴 전체가 말없이 빠진다. 패턴이 안 나오는 원인을 찾기 어렵다. | 검사를 지우고 바로 등록한다. |
 | B4 **완료** | `FSM/Player/Attack/AttackStrategy/PlayerGroundComboAttackSO.cs:32` | 클립 Event의 단계 번호가 틀리면 타격이 조용히 사라진다. | 검사를 지운다. |
 | B5 **완료** | `FlyingContinuousRushAttackSO.cs:48`, `FlyingFrameRushAttackSO.cs:39`, `FlyingProjectileAttackSO.cs:24` | 타격 데이터가 없는 비행 공격을 피해 없이 넘긴다. | 타격이 반드시 있는 전략은 `Hits[0]`을 쓴다. |
-| B6 | `Managers/UIManager/UIScreenNavigator.cs:21`, `:34` | 등록하지 않은 화면을 열거나 빈 스택을 닫아도 넘어간다. | 검사를 지운다. |
-| B7 | `Managers/UIManager/InGameUI/Dialogue/DialogueSequencePlayer.cs:27`, `:52`, `:61`, `:81` | 대화창, 데이터, 문장의 빈 값을 네 군데서 검사한다. 대화창은 맵보다 먼저 준비된다. | 다른 대화가 열려 있는지(`:30`)와 재생 중인지(`:44`)만 남긴다. |
+| B6 **완료** | `Managers/UIManager/UIScreenNavigator.cs:21`, `:34` | 등록하지 않은 화면을 열거나 빈 스택을 닫아도 넘어간다. | 검사를 지운다. |
+| B7 **완료** | `Managers/UIManager/InGameUI/Dialogue/DialogueSequencePlayer.cs:27`, `:52`, `:61`, `:81` | 대화창, 데이터, 문장의 빈 값을 네 군데서 검사한다. 대화창은 맵보다 먼저 준비된다. | 다른 대화가 열려 있는지(`:30`)와 재생 중인지(`:44`)만 남긴다. 대화 중에 게임을 끄면 대화창이 먼저 파괴되므로 `Cancel`의 검사도 남겼다. |
 
 ### 4.2 도달하지 않거나 결과가 같은 코드
 
@@ -68,12 +68,12 @@
 | B14 **완료** | `HitState.cs:17`, `DeathState.cs:22` | 빈 함수의 `return;`. |
 | B15 **완료** | `PlayerAttackHandler.cs:90`, `MonsterAttackHandler.cs:55`, `BossAttackHandler.cs:151`, `EnemyAttackHandler.cs:63` 등 | 파괴 직전에 참조를 모두 비운다. 오브젝트와 함께 사라지므로 `ClearRuntimeReferences` 전체가 필요 없다. |
 | B16 **완료** | `AgentAnimationEventProxy.cs:20-21` | `_controller`는 Awake에서 항상 채워진다. |
-| B17 | `Managers/PlayerManager/PlayerSpawnManager.cs:32`, `:37`, `RunPlayerSpawner.cs:24` | Player가 있는 동안만 호출한다. `_playerParent`는 비어 있어 부모 검사도 늘 참이다. |
-| B18 | `UIDialogueController.cs:32-33`, `:46-47`, `HealthViewComposition.cs:23`, `:31`, `StaminaViewComposition.cs:23`, `:31`, `LoadingUI.cs:23-24` | Inspector로 연결했거나 항상 있는 대상에 `?.`와 null 검사를 붙였다. |
-| B19 | `CameraFollow2D.cs:66` | 필수 컴포넌트인 카메라와 직교 여부를 매번 확인한다. |
+| B17 **완료** | `Managers/PlayerManager/PlayerSpawnManager.cs:32`, `:37`, `RunPlayerSpawner.cs:24` | Player가 있는 동안만 호출한다. `_playerParent`는 비어 있어 부모 검사도 늘 참이다. |
+| B18 **완료** | `UIDialogueController.cs:32-33`, `:46-47`, `HealthViewComposition.cs:23`, `:31`, `StaminaViewComposition.cs:23`, `:31`, `LoadingUI.cs:23-24` | Inspector로 연결했거나 항상 있는 대상에 `?.`와 null 검사를 붙였다. |
+| B19 **완료** | `CameraFollow2D.cs:66` | 필수 컴포넌트인 카메라와 직교 여부를 매번 확인한다. |
 | B20 | `ScenePlayerManager.cs:16-21`, `ArrowTrapLauncher.cs:35-38` | 중복 배치와 빈 참조를 로그로 막는다. Unity 오류로 충분하다. `ArrowTrapLauncher`는 지웠고, `ScenePlayerManager`는 C 묶음과 함께 다룬다. |
 | B21 **완료** | `BossController.cs:21`, `:43`, `:88` | 피격 깜빡임을 따로 켜고 끈다. 오브젝트를 끄면 컴포넌트도 함께 꺼진다. Cinder Prefab에서 꺼져 있던 컴포넌트는 켜 두었다. |
-| B22 | `HealthView.cs:12`, `HealthViewComposition.cs:7`, `StaminaViewComposition.cs:7`, `BossAttackSO.cs:66` | 쓰지 않는 필드, 실행 중에만 쓰는데 Inspector에 드러난 필드, 아무도 받지 않는 반환값. `BossAttackSO`는 고쳤다. |
+| B22 **완료** | `HealthView.cs:12`, `HealthViewComposition.cs:7`, `StaminaViewComposition.cs:7`, `BossAttackSO.cs:66` | 쓰지 않는 필드, 실행 중에만 쓰는데 Inspector에 드러난 필드, 아무도 받지 않는 반환값. |
 
 ## 5. C. Managers가 없을 때를 위한 검사
 
@@ -99,8 +99,8 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 
 | 번호 | 위치 | 문제 | 제안 |
 | --- | --- | --- | --- |
-| D1 | `Managers/CameraManager/CameraManager.cs:50-72`, `:84-105` | `Camera.main` → Prefab 생성 → `FindFirstObjectByType` 순서로 찾고, 없는 컴포넌트는 붙인다. Play Scene에 필요한 것이 모두 있어 뒤 단계는 쓰이지 않는다. | 카메라가 Awake에서 스스로 등록한다. `MapRoot`와 같은 방식이다. 파일이 절반 이하로 준다. |
-| D2 | `Managers/LightingManager/LightingManager.cs:38-47` | Play Scene과 맵에 전역 조명이 없어 매번 찾다가 실패하고 새로 만든다. | Play Scene에 Global Light 2D를 하나 두고 `LightingManager`를 지운다. |
+| D1 **완료** | `Managers/CameraManager/CameraManager.cs:50-72`, `:84-105` | `Camera.main` → Prefab 생성 → `FindFirstObjectByType` 순서로 찾고, 없는 컴포넌트는 붙인다. Play Scene에 필요한 것이 모두 있어 뒤 단계는 쓰이지 않는다. | 카메라가 Awake에서 스스로 등록한다. `MapRoot`와 같은 방식이다. 파일이 절반 이하로 준다. |
+| D2 **완료** | `Managers/LightingManager/LightingManager.cs:38-47` | Play Scene과 맵에 전역 조명이 없어 매번 찾다가 실패하고 새로 만든다. | Play Scene에 Global Light 2D를 하나 두고 `LightingManager`를 지운다. |
 | D3 **완료** | `FSM/Boss/Controller/BossController.cs:21` | `GetComponentInChildren`으로 깜빡임 컴포넌트를 찾는다. | B21과 함께 지운다. |
 | D4 **완료** | `FSM/Agent/Handler/AgentDamageFlash.cs:25` | `GetComponentInParent`로 체력을 찾는다. | Inspector 참조로 바꾼다. |
 
@@ -117,11 +117,11 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 | E3 | `GroundedMonsterAttackEndTransition:31`, `GroundedMonsterStateFactory:64` | 공격 뒤와 피격 뒤의 다음 State 규칙이 똑같이 두 번 있다. | Factory의 함수 하나를 함께 쓴다. | E1과 함께 |
 | E4 | `BossAttackSO.cs:34` | 후속 공격이 경로 미리보기를 구현했을 때만 복제한다. 미리보기 없이 상태를 가진 후속 공격을 만들면 원본 에셋이 바뀐다. | 후속 공격은 항상 복제한다. | 새 보스 전 |
 | E5 | `Managers/UIManager/InGameUI/HUD/HealthUI/`, `StaminaUI/` | View, ViewModel, Composition 6개가 이름과 시간만 다르다. | 비율 막대 View 하나와 연결 클래스 두 개로 줄인다. | 옵션 창·HUD 작업 때 |
-| E6 | `AdventureRunManager.cs:91`, `:109`, `:139` | `IsTraveling`을 켜고 절차를 실행한 뒤 끄는 코드가 세 번 나온다. | 절차를 받는 코루틴 하나로 합친다. | B와 함께 |
+| E6 **완료** | `AdventureRunManager.cs:91`, `:109`, `:139` | `IsTraveling`을 켜고 절차를 실행한 뒤 끄는 코드가 세 번 나온다. | 절차를 받는 코루틴 하나로 합친다. | B와 함께 |
 | E7 | `BossDefeatRecord.cs` | 처치 기록, 체크포인트 등록, 처치한 보스 끄기를 함께 맡는다. | 보스 끄기는 `BossDefeatedCondition`과 `ProgressStateObjects`로 옮길 수 있다. | 여유 있을 때 |
-| E8 | `InGameUI.cs:32` | `SetHUDActive`가 HUD 표시와 게임 정지를 함께 한다. 이름만 보고는 알 수 없다. | 정지는 대화창이 직접 요청한다. | B와 함께 |
+| E8 **완료** | `InGameUI.cs:32` | `SetHUDActive`가 HUD 표시와 게임 정지를 함께 한다. 이름만 보고는 알 수 없다. | 정지는 대화창이 직접 요청한다. | B와 함께 |
 | E9 | `SawPatrol:27`, `SpikeHeadTrap:47`, `FallingPlatform:45` | 부모가 움직이는 경우를 위한 시작 위치 계산이 세 번 나온다. 랜덤 맵용이며 고정 맵에서는 필요 없다. | 랜덤 맵 보류가 확정이면 `transform.position`으로 바꾼다. | 여유 있을 때 |
-| E10 | `Managers/PlayerManager/PlayerManager.cs` | 실제 Player 관리 클래스 이름이 `TestPlayerManager`이고 파일 이름과도 다르다. | `PlayerManager`로 바꾼다. | B와 함께 |
+| E10 **완료** | `Managers/PlayerManager/PlayerManager.cs` | 실제 Player 관리 클래스 이름이 `TestPlayerManager`이고 파일 이름과도 다르다. | `PlayerManager`로 바꾼다. | B와 함께 |
 | E11 | `GroundedBossAnimator.cs:7-10` | 파라미터 이름을 상수로 둔다. 다른 Animator는 데이터 SO에서 읽는다. | 새 보스를 만들 때 한쪽으로 맞춘다. | 새 보스 전 |
 
 ### 7.2 앞으로 할 작업을 넣어 본 결과
@@ -142,11 +142,11 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 
 | 번호 | 대상 | 제안 |
 | --- | --- | --- |
-| F1 | 게임 오버 경로: `AdventureRunManager._respawnOnDeath`, `RunState.Failed`, `GameManager.TriggerGameOver`, `NotifyDialogue`, 게임 오버 문구 에셋 | 리스폰이 항상 켜져 있어 실행되지 않는다. 쓸 계획이 없으면 지운다. |
-| F2 | `SceneFlowManager.RestartGame` | 삭제 |
-| F3 | `CameraFollow2D.ClearBounds`, `Offset`, `Target` | 삭제 |
-| F4 | `ISaveStorage.Delete`, `ISaveStorage.Exists` | 인터페이스에서 뺀다. `Exists`는 구현 안에서만 쓴다. |
-| F5 | `InGameUI.Notification` | 삭제. 알림은 이벤트로 전달된다. |
+| F1 **완료** | 게임 오버 경로: `AdventureRunManager._respawnOnDeath`, `RunState.Failed`, `GameManager.TriggerGameOver`, `NotifyDialogue`, 게임 오버 문구 에셋 | 리스폰이 항상 켜져 있어 실행되지 않는다. 쓸 계획이 없으면 지운다. |
+| F2 **완료** | `SceneFlowManager.RestartGame` | 삭제 |
+| F3 **완료** | `CameraFollow2D.ClearBounds`, `Offset`, `Target` | 삭제 |
+| F4 **완료** | `ISaveStorage.Delete`, `ISaveStorage.Exists` | 인터페이스에서 뺀다. `Exists`는 구현 안에서만 쓴다. |
+| F5 **완료** | `InGameUI.Notification` | 삭제. 알림은 이벤트로 전달된다. |
 | F6 | `ParallaxLayer`, `TrapBullet*`, `PooledTrapBullet`, `GoalTrigger`, `SpikedBallSwing`, `FireTrap` | `ParallaxLayer`는 쓰는 곳이 없어 지워도 된다. `TrapBullet*`은 `SampleScene`에만 있고, 그 탄환 Prefab에 `PooledTrapBullet`이 붙어 있다. 나머지 셋은 Prefab에만 붙어 있고 빌드 맵에는 없어 랜덤 맵과 함께 둔다. |
 | F7 | `CheckpointAnimatorIndicator`, `ShortcutDoorLock`, `ShortcutDoorSpriteIndicator`, `MapDoor` | **유지.** 5단계 지름길과 8단계 룬석에서 쓴다. |
 | F8 | `SoundManager.SetVolume`, `GetVolume` | **유지.** 9단계 옵션 창에서 쓴다. |
@@ -186,11 +186,12 @@ G2와 G3은 코드로만 확인했다. 강제 종료 시험은 하지 않았다.
 | `HitStopService.cs:24` | 그사이 일시정지가 바꾼 시간 배속을 지킨다. |
 | `AgentAnimator.cs:30` | 빈 이름을 등록하지 않아야 사용할 때 오류로 드러난다. |
 | `GameManager.cs:13`, `:20` | 겹친 정지 요청에서 상태를 지킨다. |
+| `DialogueSequencePlayer.cs`의 `Cancel` | 대화 중에 게임을 끄면 대화창이 먼저 파괴된다. |
 
 ## 11. 권장 순서
 
 1. **A1~A3 버그.** 수정했다.
-2. **B, D, F1~F5와 E2, E6, E8, E10.** 삭제가 대부분이다. FSM·전투는 끝났다([변경과 검증](../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#478-불필요한-코드-정리와-피해사망-이벤트)). Managers·UI가 남았다.
+2. **B, D, F1~F5와 E2, E6, E8, E10.** 끝났다. 변경과 검증은 [FSM·전투](../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#478-불필요한-코드-정리와-피해사망-이벤트), [Managers·카메라·UI](../Map/Fixed_Map/Refactoring_Log/Fixed_Map_Refactoring_Log.md#17-managers카메라ui-코드-정리)에 있다.
 3. **C.** 시험 Scene을 어떻게 할지 정한 뒤 한 번에 지운다.
 4. **E1, E3.** 낭떠러지 회피 작업 바로 앞에서 한다.
 5. **E4, E11.** 새 보스 작업 바로 앞에서 한다.

@@ -24,9 +24,6 @@ public class DialogueSequencePlayer
 
     public bool Play(DialogueDataSO data, Action onFinished = null)
     {
-        if (_dialogue == null || data == null || data.Lines == null || data.Lines.Length == 0)
-            return false;
-
         if (_dialogue.IsOpen || IsPlaying)
             return false;
 
@@ -43,22 +40,15 @@ public class DialogueSequencePlayer
     {
         if (!IsPlaying) return;
 
-        CloseCurrentDialogue();
+        // 대화 중에 게임을 끄면 Play Scene의 대화창이 맵보다 먼저 파괴된다.
+        if (_dialogue != null) _dialogue.Close();
         ClearPlaybackState();
     }
 
     private void Advance()
     {
-        if (!IsPlaying || _currentData == null) return;
-
         _lineIndex++;
         if (_lineIndex >= _currentData.Lines.Length)
-        {
-            Finish();
-            return;
-        }
-
-        if (_dialogue == null)
         {
             Finish();
             return;
@@ -71,15 +61,9 @@ public class DialogueSequencePlayer
     {
         Action onFinished = _onFinished;
 
-        CloseCurrentDialogue();
+        _dialogue.Close();
         ClearPlaybackState();
         onFinished?.Invoke();
-    }
-
-    private void CloseCurrentDialogue()
-    {
-        if (_dialogue != null && _dialogue.IsOpen)
-            _dialogue.Close();
     }
 
     private void ClearPlaybackState()

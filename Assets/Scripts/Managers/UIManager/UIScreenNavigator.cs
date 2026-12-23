@@ -18,7 +18,7 @@ public class UIScreenNavigator
 
     public void Push<T>() where T : UIScreen
     {
-        if(_screenMap.TryGetValue(typeof(T) , out UIScreen next) == false) return;
+        UIScreen next = _screenMap[typeof(T)];
 
         if (_screenStack.Count > 0)
         {
@@ -31,10 +31,8 @@ public class UIScreenNavigator
 
     public void Pop()
     {
-        if (_screenStack.Count == 0) return;
-
-        UIScreen currrent = _screenStack.Pop();
-        currrent.OnExit();
+        UIScreen current = _screenStack.Pop();
+        current.OnExit();
 
         if (_screenStack.Count > 0)
         {

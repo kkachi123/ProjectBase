@@ -16,9 +16,6 @@ public class CameraFollow2D : MonoBehaviour
     // 흔들림 등 추적 뒤에 더해진 오프셋과 섞이지 않도록 추적 위치를 따로 보관한다.
     private Vector3 _followPosition;
 
-    public Vector3 Offset => _offset;
-    public Transform Target => _target;
-
     private void Awake()
     {
         _camera = GetComponent<Camera>();
@@ -58,12 +55,10 @@ public class CameraFollow2D : MonoBehaviour
         _hasBounds = true;
     }
 
-    public void ClearBounds() => _hasBounds = false;
-
     // 화면보다 좁은 축은 경계 중앙에 고정한다.
     private Vector3 ClampToBounds(Vector3 position)
     {
-        if (!_hasBounds || _camera == null || !_camera.orthographic) return position;
+        if (!_hasBounds) return position;
 
         float halfHeight = _camera.orthographicSize;
         float halfWidth = halfHeight * _camera.aspect;

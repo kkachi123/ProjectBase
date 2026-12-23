@@ -10,7 +10,7 @@ namespace ProjectRE
     {
         private void OnTriggerEnter2D(Collider2D other)
         {
-            TestPlayerManager player = Managers.Instance.Player;
+            PlayerManager player = Managers.Instance.Player;
             if (!player.IsCurrentPlayer(other)) return;
 
             // 쓰러진 Player가 아래쪽 가장자리로 떨어지면 맵을 옮기지 않고 리스폰을 기다린다.

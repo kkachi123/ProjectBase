@@ -9,7 +9,6 @@ public class HealthView : MonoBehaviour
 {
     [SerializeField] private Image hpBarImage;
 
-    private HealthViewModel _viewModel;
     private CompositeDisposable _bindings = new();
     private Tween _currentTween;
 
@@ -17,15 +16,13 @@ public class HealthView : MonoBehaviour
     {
         Unbind();
 
-        _viewModel = viewModel;
-        _viewModel.HpRatio.Subscribe(ActionHpChanged).AddTo(_bindings);
+        viewModel.HpRatio.Subscribe(ActionHpChanged).AddTo(_bindings);
     }
 
     public void Unbind()
     {
         _bindings.Dispose();
         _bindings = new CompositeDisposable();
-        _viewModel = null;
 
         _currentTween?.Kill();
         _currentTween = null;
