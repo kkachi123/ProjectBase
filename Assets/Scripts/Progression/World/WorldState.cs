@@ -9,6 +9,7 @@ namespace ProjectRE
         private readonly HashSet<string> _abilities = new();
         private readonly HashSet<string> _records = new();
         private readonly List<string> _upgrades = new();
+        private bool _isChangingTogether;
 
         /// <summary>상태가 바뀐 뒤 발행한다. 불러오기(Apply)에서는 발행하지 않는다.</summary>
         public event Action Changed;
@@ -25,7 +26,7 @@ namespace ProjectRE
         public void UnlockAbility(string abilityId)
         {
             if (_abilities.Add(abilityId))
-                Changed?.Invoke();
+                NotifyChanged();
         }
 
         /// <summary>key는 `MapRecordKey`로 만든다.</summary>
@@ -34,14 +35,14 @@ namespace ProjectRE
         public void AddRecord(string key)
         {
             if (_records.Add(key))
-                Changed?.Invoke();
+                NotifyChanged();
         }
 
         /// <summary>얻은 강화 조각을 목록에 더한다. 같은 조각도 얻을 때마다 더한다.</summary>
         public void AddUpgrade(string upgradeId)
         {
             _upgrades.Add(upgradeId);
-            Changed?.Invoke();
+            NotifyChanged();
         }
 
         public void SetCheckpoint(string sceneName, string entryId)
@@ -51,6 +52,15 @@ namespace ProjectRE
 
             CheckpointScene = sceneName;
             CheckpointEntryId = entryId;
+            NotifyChanged();
+        }
+
+        /// <summary>함께 저장돼야 하는 변경을 묶는다. 안에서 여러 값이 바뀌어도 끝난 뒤 한 번만 알린다.</summary>
+        public void ChangeTogether(Action change)
+        {
+            _isChangingTogether = true;
+            change();
+            _isChangingTogether = false;
             Changed?.Invoke();
         }
 
@@ -58,7 +68,7 @@ namespace ProjectRE
         public void Reset()
         {
             Clear();
-            Changed?.Invoke();
+            NotifyChanged();
         }
 
         public WorldStateData ToData() => new()
@@ -78,6 +88,12 @@ namespace ProjectRE
             _upgrades.AddRange(data.Upgrades);
             CheckpointScene = data.CheckpointScene;
             CheckpointEntryId = data.CheckpointEntryId;
+        }
+
+        private void NotifyChanged()
+        {
+            if (!_isChangingTogether)
+                Changed?.Invoke();
         }
 
         private void Clear()

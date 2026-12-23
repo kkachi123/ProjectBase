@@ -38,10 +38,13 @@ namespace ProjectRE
 
         public void Interact()
         {
-            // 여는 도중에 맵을 떠나도 획득이 남도록 기록과 획득 처리를 먼저 한다.
+            // 여는 도중에 맵을 떠나도 획득이 남도록 먼저 처리하고, 하나만 저장되지 않도록 묶는다.
             WorldState world = Managers.Instance.World;
-            world.AddRecord(RecordKey);
-            OnPickedUp(world);
+            world.ChangeTogether(() =>
+            {
+                world.AddRecord(RecordKey);
+                OnPickedUp(world);
+            });
             Managers.Instance.Sound.Play(_pickupSound);
 
             _collider.enabled = false;

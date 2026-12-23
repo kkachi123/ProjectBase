@@ -5,6 +5,7 @@ namespace ProjectRE
     {
         /// <summary>저장이 없거나 읽을 수 없으면 false.</summary>
         bool TryRead(out WorldStateData data);
-        void Write(WorldStateData data);
+        /// <summary>쓰지 못하면 false. 이전 저장은 그대로 남는다.</summary>
+        bool TryWrite(WorldStateData data);
     }
 }

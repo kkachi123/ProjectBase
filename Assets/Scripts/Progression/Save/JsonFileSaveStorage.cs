@@ -4,14 +4,19 @@ namespace ProjectRE
     using System.IO;
     using UnityEngine;
 
-    /// <summary>JSON 파일 1개에 월드 상태 데이터를 읽고 쓴다.</summary>
+    /// <summary>
+    /// JSON 파일 1개에 월드 상태 데이터를 읽고 쓴다.
+    /// 임시 파일에 다 쓴 뒤 교체하므로 쓰는 도중 꺼져도 이전 저장이 남는다.
+    /// </summary>
     public class JsonFileSaveStorage : ISaveStorage
     {
         private readonly string _path;
+        private readonly string _tempPath;
 
         public JsonFileSaveStorage(string path)
         {
             _path = path;
+            _tempPath = path + ".tmp";
         }
 
         public bool TryRead(out WorldStateData data)
@@ -33,6 +38,24 @@ namespace ProjectRE
             return data != null;
         }
 
-        public void Write(WorldStateData data) => File.WriteAllText(_path, JsonUtility.ToJson(data, true));
+        public bool TryWrite(WorldStateData data)
+        {
+            try
+            {
+                File.WriteAllText(_tempPath, JsonUtility.ToJson(data, true));
+
+                if (File.Exists(_path))
+                    File.Replace(_tempPath, _path, null);
+                else
+                    File.Move(_tempPath, _path);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"[JsonFileSaveStorage] Failed to write '{_path}': {e.Message}");
+                return false;
+            }
+
+            return true;
+        }
     }
 }
