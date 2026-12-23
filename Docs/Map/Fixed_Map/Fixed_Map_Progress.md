@@ -9,16 +9,16 @@
 | Play 씬과 최소 경로 | 완료 | Title에서 Run을 시작하면 Play 씬 위에 시작 맵을 Additive로 로드하고, Run이 끝나면 Title로 돌아간다. 재시작과 실패 복귀를 확인했다. [씬 로드 구조](Architecture/Fixed_Map_Scene_Loading_Architecture.md) |
 | 맵 이동 | 완료 | 문 상호작용으로 맵 사이를 왕복한다. Player·카메라·UI·Global Light가 같은 인스턴스로 유지된다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#3-맵-이동) |
 | 맵 가장자리 이동 | 완료 | `MapEdgeExit`에 닿으면 이웃 맵으로 이동한다. 통로를 막는 벽은 화면 밖에 둔다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#8-맵-가장자리-이동) |
-| 가시 피해 복귀 | 완료 | 가시에 닿으면 피해 1을 받고 마지막 복귀 지점으로 돌아간다. `Map_02`·`Map_05`와 가시가 있는 확인용 맵 6개에 배치했다. [결과](Work/Result/Hazard_Return_Result.md) |
+| 가시 피해 복귀 | 완료 | 가시에 닿으면 피해 1을 받고 마지막 복귀 지점으로 돌아간다. 가시가 있는 맵 6개에 배치했다. [결과](Work/Result/Hazard_Return_Result.md) |
 | 카메라 | 완료 | 맵별 `MapRoot._cameraBounds` 안으로 카메라를 제한하고, 맵 진입 시 경계 안 위치로 즉시 맞춘다. 배경은 `MapParallaxLayer`로 원경·중경을 다르게 움직인다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#4-카메라-경계와-패럴랙스) |
 | 체크포인트·리스폰 | 완료 | `MapCheckpoint`에 닿으면 기록하고, 사망 시 체크포인트 맵을 다시 로드해 새 Player로 시작한다. 맵 안 상태는 초기화되고 월드 상태(능력·기록·강화 조각)는 유지된다. `AdventureRunManager._respawnOnDeath`를 끄면 게임 오버 흐름을 쓴다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#5-체크포인트와-리스폰) |
 | 에디터 실행 보조 | 완료 | 맵 Scene을 연 상태에서 Play하면 Title을 거쳐 그 맵으로 Run을 시작한다. 선택한 `MapEntryPoint`, 없으면 첫 입장 위치에 선다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#6-에디터-실행-보조) |
 | 보스방 교전 | 완료 | 기둥 사이의 장벽 충돌·수평 추적·리스폰 후 복구와 처치 기록 복원 시 보스·장벽 비활성 및 맵 카메라 경계를 확인했다. [교전 검증](../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#467-보스방-전투-구역과-카메라-수평-추적) · [복귀 검증](../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#474-데몬-슬라임-전투-통합-검증) |
-| 그레이박스 지역(2주 차) | 완료 | 맵 6개(`Map_01_Hub`~`Map_06_BossRoom`)를 문으로 연결하고 Dash 간격, 지름길 문, 몬스터·함정, 보스·엔딩, 안내 NPC를 배치했다. 새 게임부터 엔딩까지 직접 플레이로 통과를 확인했다. [결과](Work/Result/Greybox_Region_Week2_Result.md) |
+| 그레이박스 지역(2주 차) | 완료 | 맵 6개(`Map_01_Hub`~`Map_06_BossRoom`)를 문으로 연결하고 Dash 간격, 지름길 문, 몬스터·함정, 보스·엔딩, 안내 NPC를 배치했다. 새 게임부터 엔딩까지 직접 플레이로 통과를 확인했다. 숲 맵으로 대체하며 삭제했다. [결과](Work/Result/Greybox_Region_Week2_Result.md) |
 | 에셋 교체(4주 차) | 완료 | 맵 6개의 지형을 표시용 `GroundArt`(WOODS)로, 배경을 숲 레이어 패럴랙스로, 문·체크포인트·획득 지점·NPC를 Sprite·Animator로 바꿨다. 충돌과 상호작용 범위는 그대로다. [결과](../../GameDesign/Work/Result/Replacement_Polish_Week4_Result.md) |
 | 2차 맵 디자인 | 완료 | 숲·마을·성 맵 19개의 그림과 Scene을 만들었다. 지형·충돌·입장 위치·카메라 범위·배경이 들어 있다. [결과](../../GameDesign/Work/Result/Map_Design_Result.md) |
-| 게임 맵 전환과 연결 | 완료 | 19개를 `Assets/Scenes/Build/Maps`에 등록하고 가장자리와 문을 이었다. 시작 맵은 아직 `Map_01_Hub`다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#10-게임-맵-전환과-연결) |
-| 숲 배치 | 진행 중 | 숲 맵 7개에 체크포인트, 안내 NPC, 몬스터, 함정, 무기·체력 조각, 배경음, 잿불 악마 전투를 놓았다. 다음은 시작 맵을 F1로 바꾸고 `Map_01`~`06`을 지우는 것이다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#11-숲-배치) |
+| 게임 맵 전환과 연결 | 완료 | 19개를 `Assets/Scenes/Build/Maps`에 등록하고 가장자리와 문을 이었다. 기존 맵 6개는 숲 배치를 마친 뒤 삭제했다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#10-게임-맵-전환과-연결) |
+| 숲 배치 | 구현 완료/검증 필요 | 숲 맵 7개에 체크포인트, 안내 NPC, 몬스터, 함정, 무기·체력 조각, 배경음, 잿불 악마 전투를 놓았다. 새 게임은 F1에서 시작하고 F6까지 실제 출구로 이어진다. 직접 조작해 통과하는 확인이 남았다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#11-숲-배치) |
 | 보스 처치 뒤 진행 연결 | 미시작 | 숲 보스를 이기면 마을로 이어지고, 엔딩은 성 꼭대기에만 둔다. 최종 보스를 만들 때까지 잿불 악마를 임시로 둔다. 데몬 슬라임을 가리키는 엔딩 문구도 이때 고친다. |
 | 레버와 연동 오브젝트 | 미시작 | 목책 문·지름길 문·도개교와 한쪽만 열리는 지름길. F1 지름길로 들어오는 F4 입장 위치(`FromF1`)는 Goblin 마당 안이라 들어오자마자 공격받으므로, 연결할 때 입장 위치나 Goblin 위치를 조정한다. |
 | 부서지는 벽, 진행 조건 장벽 | 미시작 | 숨은 길, 성문, 콤보 전수 제단. |
@@ -35,7 +35,7 @@
 - **조명 탐색:** `AdventureRunManager.PrepareLighting`과 `LightingManager`는 Run 시작 시 한 번 `FindFirstObjectByType`·`FindObjectsByType`로 기존 객체를 찾는다. 기존 코드이며 직접 할당 방식으로의 정리는 별도 작업이다.
 - **미사용 Goal:** `MapGoal` Prefab(`GoalTrigger`)은 보스 엔딩으로 대체돼 어느 맵에도 배치하지 않는다. 삭제 여부는 별도로 정한다.
 - **기존 패럴랙스:** `Assets/Scripts/Map/ParallaxLayer.cs`(`MapSystem`)는 어떤 Scene·프리팹에서도 사용하지 않는다. `Camera.main`과 이동량 누적 방식이라 맵 진입 시 카메라 순간 이동에 배경이 밀리므로 고정 맵에는 쓰지 않는다. 삭제 여부는 별도로 정한다.
-- **맵 미술:** 현재 게임 맵 6개는 문(Castle 아치)·랜드마크가 숲 환경과 어울리지 않고 맵 3 표지판은 그레이박스다. 새 맵은 그림이 준비돼 있고, 게임 맵 전환 때 함께 해결된다.
+- **쓰지 않게 된 에셋:** 기존 맵을 지우면서 `Assets/Art/Map/FixedMap/Objects/Sprites/`의 `Castle_PillarBroken`·`Castle_PillarIntact`·`Castle_PillarRune`·`Castle_RockHeap`을 쓰는 곳이 없어졌다. 삭제 여부는 별도로 정한다. `Skeleton`과 `ShortcutDoor` Prefab은 마을·성 배치와 지름길 작업에서 쓴다.
 
 ## 관련 문서와 갱신
 

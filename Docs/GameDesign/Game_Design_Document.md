@@ -124,7 +124,7 @@ ProjectBase로 만드는 2D 횡스크롤 탐험 액션 게임의 기획 기준�
 | 기능 | 2단 점프, 내려찍기 능력(깨지는 바닥·범위 공격), 스토리·퀘스트 아이템과 확인 화면, 데이터 테이블, 지도 UI, Addressables, 게임패드·모바일 입력 | — |
 | 캐릭터 | 안내 NPC의 외형 교체. Goblin·Skeleton의 외형 교체와 정예 몬스터 변종은 보류 | [캐릭터 진행 현황](../Character/Character_Progress.md) · [캐릭터 에셋 기준](World_Design.md#캐릭터-에셋-기준) |
 | 캐릭터 | FlyingEye의 역할 교체 또는 삭제 | [캐릭터 진행 현황](../Character/Character_Progress.md) |
-| 맵 | 맵 미술 방향 결정과 문·랜드마크 교체. 2차 완성본의 맵 그림으로 해결했고, 게임에는 2차 2단계에서 기존 맵을 대체할 때 반영된다. | [맵 디자인 결과](Work/Result/Map_Design_Result.md) |
+| 맵 | 맵 미술 방향 결정과 문·랜드마크 교체. 2차 완성본의 맵 그림으로 해결했고, 2차 2단계에서 기존 맵을 대체해 게임에 반영했다. | [맵 디자인 결과](Work/Result/Map_Design_Result.md) |
 | 사운드·UI | 옵션 창(음량·해상도 조절과 설정 저장), 톱날 회전음, 지름길 문 열림음(문 그래픽과 함께). 해상도는 Alt+Enter로 전체 화면에서 창 모드로 돌아올 때 전체 화면 크기가 남는 문제를 함께 다룬다. | [사운드 진행 현황](../Sound/Sound_Progress.md) · [UI 진행 현황](../UI/UI_Progress.md) |
 | 밸런스 | 세밀한 난이도 조정, 분량 대응(목표 15~20분, 제작자 통과 약 5분) | [마일스톤](First_Build_Milestones.md) |
 | 빌드 | 빌드 크기 줄이기(816MB 중 약 580MB가 `@tempAssets` 안 `Resources` 폴더의 미사용 에셋), 제품·회사 이름 결정(바꾸면 저장 파일 경로도 바뀜), 모바일 빌드 검토(화면 비율·터치 입력), 보스 첫 점프 공격의 프레임 드랍, 최종 소개 영상 | [4단계 결과](Work/Result/Replacement_Polish_Week4_Result.md) |

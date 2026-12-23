@@ -37,7 +37,7 @@
 | --- | --- | --- | --- |
 | 1 | 게임 맵 전환과 연결: 확인용 Scene 19개를 `Assets/Scenes/Build/Maps`로 옮겨 등록하고, 가장자리와 문을 [월드 연결도](World_Design.md#월드-연결도)대로 잇는다. 지름길은 5번에서 연결한다 | 완료 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 | — | 조각 강화: 장비를 없애고 [무기·체력 조각](Game_Design_Document.md#강화-조각)으로 바꾼다. 옛 장비를 놓았다가 지우지 않도록 숲 배치보다 먼저 한다. 마을과 성의 조각은 그 지역을 배치할 때 놓는다 | 완료 | [진행 시스템](../Progression/Progression_Progress.md) |
-| 2 | 숲 배치: 체크포인트, Dash, 안내 NPC, 무기·체력 조각, 기존 적·함정, 잿불 악마를 놓는다. F1에서 F6까지 통과하면 시작 맵을 F1로 바꾸고 기존 맵 6개를 지운다 | 진행 중 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
+| 2 | 숲 배치: 체크포인트, Dash, 안내 NPC, 무기·체력 조각, 기존 적·함정, 잿불 악마를 놓는다. 시작 맵을 F1로 바꾸고 기존 맵 6개를 지운다. F1에서 F6까지 직접 조작해 통과하는 확인이 남았다 | 구현 완료/검증 필요 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 | 3 | 보스 처치 뒤 진행 연결: 숲 보스를 이기면 엔딩 대신 마을로 이어진다. 성 꼭대기에는 잿불 악마를 임시 최종 보스로 두고 엔딩을 연결해, 새 게임부터 엔딩까지 통과한다. 성으로 가는 V2 뒷문은 6번까지 열어 둔다 | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 | 4 | 벽 점프(벽 붙기 포함) Player State와 해금. V5에 획득 지점을 놓고 맵의 임시 발판을 지운다 | 미시작 | [FSM](../FSM/FSM_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
 | 5 | 레버와 연동 오브젝트(F4 목책 문, C3 도개교, 한쪽만 열리는 지름길 F4 → F1·V1 → F1·C3 → C1) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |

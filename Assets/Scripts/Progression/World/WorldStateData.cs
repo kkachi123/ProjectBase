@@ -7,7 +7,7 @@ namespace ProjectRE
     [Serializable]
     public class WorldStateData
     {
-        public const int CurrentVersion = 4;
+        public const int CurrentVersion = 5;
 
         public int Version = CurrentVersion;
         public List<string> Abilities = new();
