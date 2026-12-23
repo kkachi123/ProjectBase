@@ -193,7 +193,7 @@ stateDiagram-v2
 
 - 모든 생존 State에서 사망 전이를 먼저 평가한다. `GroundedBossStaggerState`는 `HitState` 키로 등록한다. 준비가 끝난 교전에서 현재 체력이 설정 비율 이하이면 새 공격보다 그로기를 우선한다. 진입 시 남은 연계를 끊고 이동을 멈춘다. 같은 개체는 재활성화해도 두 번 발동하지 않는다.
 - `GroundedBossCombatSetup`에서 Health Threshold Percent(0~100, 기본 50)와 Stagger Duration(초, 기본 1)을 설정한다. Hit 클립 종료 후에도 설정 시간이 남으면 마지막 자세를 유지한다. 추가 피해는 종료 시각을 바꾸지 않는다.
-- 정상 종료 시 공통 회복을 다시 시작한다. Animator가 `Idle`에 복귀하고 전이가 끝나야 다음 공격을 예약한다.
+- 정상 종료 시 공통 회복을 다시 시작한다. 이때 State는 바로 `Idle`이 되고, Animator는 일어나는 모션(`Recover`, 0.46초)을 거쳐 `Idle`로 돌아간다. Animator가 `Idle`에 복귀하고 전이가 끝나야 다음 공격을 예약한다.
 - 패턴 선택·단계 결과·Animation Event 처리는 [보스 공격](Attack_Strategy_Architecture.md#보스-공격)에 있다.
 
 [BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [BossEncounter](../../../Assets/Scripts/FSM/Boss/Controller/BossEncounter.cs) · [BossEngagement](../../../Assets/Scripts/FSM/Boss/Controller/BossEngagement.cs) · [GroundedBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Grounded/Controller/GroundedBossCombatSetup.cs) · [그로기](../../../Assets/Scripts/FSM/Boss/Grounded/StateControl/States/GroundedBossStaggerState.cs) · [지상 보스 Factory](../../../Assets/Scripts/FSM/Boss/Grounded/StateControl/GroundedBossStateFactory.cs)
