@@ -66,7 +66,7 @@ flowchart LR
 
 체크포인트·지름길 문·보스 처치 기록은 [월드 상태·저장 구조](../../../Progression/Architecture/Progression_Architecture.md#1회성-기록과-체크포인트)에 있다.
 
-장벽과 카메라는 [보스의 교전 상태](../../../FSM/Architecture/Agent_FSM_Architecture.md#데몬-슬라임-행동)를 각각 구독한다. `BossArena.Bounds`는 진입과 이동에 쓰는 월드 영역(X 6~30, Y −1~5)이다. `CameraFollow2D.SetBounds()`에는 좌우 장벽 폭까지 더한 X 5.5~30.5와 고정 중심 Y 2.5를 전달한다.
+장벽과 카메라는 [보스의 교전 상태](../../../FSM/Architecture/Agent_FSM_Architecture.md#지상-보스-행동)를 각각 구독한다. `BossArena.Bounds`는 진입과 이동에 쓰는 월드 영역(X 6~30, Y −1~5)이다. `CameraFollow2D.SetBounds()`에는 좌우 장벽 폭까지 더한 X 5.5~30.5와 고정 중심 Y 2.5를 전달한다.
 
 [BossArenaBarriers](../../../../Assets/Scripts/Map/FixedMap/BossArenaBarriers.cs) · [BossArenaCamera](../../../../Assets/Scripts/Map/FixedMap/BossArenaCamera.cs)
 

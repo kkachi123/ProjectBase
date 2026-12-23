@@ -9,7 +9,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 동작(FSM) 상태와 남
 | Player | 구현 완료/검증 필요 | SPUM 기사 외형으로 이동·Dash·콤보·공중 공격·피격·사망을 확인했다. 세부 입력 경계와 공격 범위 비교가 남았다. |
 | 지상 Monster | 구현 완료/검증 필요 | Goblin·Skeleton의 순찰·추적·일반/배후 공격·상실 대기·복귀·피격·사망을 확인했다. 공격 범위와 밸런스 확인이 남았다. |
 | Flying Monster | 구현 완료/검증 필요 | Flying Eye의 세 공격·후퇴 간격·넉백·투사체 수명을 확인했다. 중단 시점과 판정 경계 확인이 남았다. |
-| Boss 1종 | 완료 | 데몬 슬라임의 거리별 A~D 선택, 1회 그로기, 재도전과 처치 후 복귀를 확인했다. [전투 개선 결과](Work/Result/Demon_Slime_Recovery_Stagger_Result.md) |
+| Boss 1종 | 완료 | 잿불 악마의 거리별 A~D 선택, 1회 그로기와 일어남, Player 사망 후 재도전, 처치 후 엔딩을 확인했다. [연결 결과](../Character/Work/Result/Cinder_Unity_Connection_Result.md) |
 | 보스전 연출 | 미시작 | 등장·공격·그로기·처치 연출을 단계별로 구현한다. [연출 계획과 이관한 검증](Work/Boss_Battle_Presentation_Plan.md#전투-개선에서-이관한-검증) |
 | 구조 리팩토링 | 완료 | 공용 Controller와 Setup 조립, 공격 SO 수명·선택 공용화, 입력 요청 전이·Player 연결 공용화를 마쳤다. [Agent FSM 결과](Work/Result/Agent_FSM_Refactoring_Result.md) · [Setup 통일 결과](Work/Result/Agent_Setup_Refactoring_Result.md) · [코드 규칙 정리 결과](Work/Result/FSM_Code_Rule_Cleanup_Result.md) |
 | 게임 연동 | 완료 | Dash 전이는 `AbilityGatedTransition`으로 해금됐을 때만 성립한다. 고정 맵에 몬스터 8마리와 보스를 배치했고, 처치 기록·엔딩은 맵 쪽이 `Health`를 구독한다. 타격감은 `AgentController.StateChanged`, `AgentMeleeHitHandler2D.Performed`·`HitLanded` 이벤트로 연결한다. [진행 시스템 구조](../Progression/Architecture/Progression_Architecture.md) · [2주 차 결과](../Map/Fixed_Map/Work/Result/Greybox_Region_Week2_Result.md) · [3주 차 결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) |
@@ -30,7 +30,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 동작(FSM) 상태와 남
 
 ### 지상 Monster
 
-Goblin·Skeleton은 SPUM 캐릭터로 교체할 예정이므로 범위·밸런스 조정은 교체 뒤에 한다.
+Goblin·Skeleton은 외형을 교체할 예정이므로 범위·밸런스 조정은 교체 뒤에 한다.
 
 - [ ] Goblin의 공격 범위와 두 종의 Collider·모션 속도·공격 간격을 확인한다.
 - [ ] 배후 준비 중 대상 상실·재인식과 비활성화·재활성화 뒤 정상 종료 간격을 확인한다.
@@ -41,10 +41,10 @@ Goblin·Skeleton은 SPUM 캐릭터로 교체할 예정이므로 범위·밸런�
 
 ## 보류
 
-- **보스 연속 BigAttack의 반격 여유:** 위치를 조정한 시험에서 첫 검기와 다음 공격 사이에 피해를 줬다. [연출 검증](Work/Boss_Battle_Presentation_Plan.md#전투-개선에서-이관한-검증)에서 자연스럽게 회피·접근한 결과를 보고 공격 간격 조정 여부를 정한다.
-- **Cleave 종료 후 조건 분기:** Cleave 정상 종료 시 Player와의 수평 거리를 한 번 평가해 가까우면 Howling, 그 외에는 BigAttack을 잇는 구성을 검토한다.
+- **보스 연속 던지기의 반격 여유:** 교체 전 보스로 위치를 조정한 시험에서 첫 투사체와 다음 공격 사이에 피해를 줬다. [연출 검증](Work/Boss_Battle_Presentation_Plan.md#전투-개선에서-이관한-검증)에서 자연스럽게 회피·접근한 결과를 보고 공격 간격 조정 여부를 정한다.
+- **스트레이트 종료 후 조건 분기:** 스트레이트 정상 종료 시 Player와의 수평 거리를 한 번 평가해 가까우면 포효, 그 외에는 불덩이 던지기를 잇는 구성을 검토한다.
 - **Agent 간 물리 실행 계약:** Player 접지 갱신, 비행 몬스터 공격·후퇴, 보스 센서·공격 갱신은 실행 조건이 달라 공통 계약을 두지 않았다. 같은 호출과 상태가 더 반복되면 고정 주기 갱신 순서와 피격·사망 중단 조건을 대조해 검토한다.
-- **Flying Eye 역할:** SPUM에 대신할 캐릭터가 없어 기존 Sprite로 둔다. 역할 교체·삭제는 [캐릭터 진행 현황](../Character/Character_Progress.md)에서 정한다.
+- **Flying Eye 역할:** 기존 Sprite로 둔다. 역할 교체·삭제는 [캐릭터 진행 현황](../Character/Character_Progress.md)에서 정한다.
 
 ## 관련 문서
 
