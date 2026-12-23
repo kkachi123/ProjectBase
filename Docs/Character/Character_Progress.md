@@ -15,7 +15,7 @@ Player·몬스터·보스·NPC의 외형과 애니메이션, 장비 외형 반�
 | Title 기사 | 완료 | Player와 같은 `Knight` Prefab이 모닥불 옆에 앉아 쉰다(`Title_Knight` Controller, `sit_idle`). |
 | Goblin·Skeleton | 미시작 | 단일 Sprite 애니메이션이다. 사람형 공용 Controller로 `MS_Orc`·`Undead` 캐릭터로 바꾼다. |
 | FlyingEye | 보류 | SPUM에 대신할 캐릭터가 없어 기존 Sprite로 둔다. 다른 교체를 마친 뒤 역할 교체·삭제 여부를 정한다. |
-| 보스 | 진행 중 | 잿불 악마를 보스방에 배치하고 스트레이트 판정을 맞췄다. 근거리 3콤보, 불덩이, 도약, 포효, 일어남을 차례로 연결한다([Unity 연결 계획](Work/Cinder_Unity_Connection_Plan.md)). 14개 동작의 제작 기록은 [동작 제작 결과](Work/Result/Cinder_Animation_Result.md)에 있다. |
+| 보스 | 진행 중 | 잿불 악마를 보스방에 배치하고 근거리 3콤보를 연결했다. 불덩이, 도약, 포효, 일어남을 차례로 연결한다([Unity 연결 계획](Work/Cinder_Unity_Connection_Plan.md)). 14개 동작의 제작 기록은 [동작 제작 결과](Work/Result/Cinder_Animation_Result.md)에 있다. |
 | 안내 NPC | 미시작 | Cave `ArmoredWarrior` Sprite 애니메이션이다. SPUM 캐릭터로 바꾼다. |
 | 장비 외형 | 미시작 | 장비는 수치와 아이콘만 있고 외형에는 반영되지 않는다. 장착하면 SPUM 부위 Sprite가 바뀌게 한다. |
 | 무기 종류 | 미시작 | 검·창·도끼마다 공격 동작·범위를 다르게 한다. 장비 범위는 외형 반영과 무기 종류까지다. |
