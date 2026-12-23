@@ -1,6 +1,9 @@
 namespace ProjectRE
 {
-    /// <summary>진입할 때 한 번 도약하고 상승 중 이동을 처리한다. 정점 이후 낙하 전이는 Factory가 판단한다.</summary>
+    /// <summary>
+    /// 진입할 때 한 번 도약하고 상승 중 이동을 처리한다. 정점 이후 낙하 전이는 Factory가 판단한다.
+    /// 도약 방식과 방향 입력 허용 여부는 파생 State에서 바꿀 수 있다.
+    /// </summary>
     public class JumpState : AgentStateBase
     {
         private readonly IGroundedAnimation _groundedAnimation;
@@ -21,17 +24,22 @@ namespace ProjectRE
             _groundedAnimation.SetGrounded(false);
             _airborneAnimation.SetFall(false);
             _airborneAnimation.SetJump(true);
-            _movementHandler.HandleJump();
+            Launch();
         }
 
         protected override void OnExecute(float deltaTime)
         {
-            _movementHandler.HandleMove(_moveInput.GetMovementInput());
+            if (CanSteer)
+                _movementHandler.HandleMove(_moveInput.GetMovementInput());
         }
 
         protected override void OnExit()
         {
             _airborneAnimation.SetJump(false);
         }
+
+        protected virtual bool CanSteer => true;
+
+        protected virtual void Launch() => _movementHandler.HandleJump();
     }
 }

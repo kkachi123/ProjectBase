@@ -138,7 +138,7 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 
 ## 8. 검증
 
-1. 작업 중인 맵 Scene을 열고 Play한다. Title을 거쳐 이 맵에서 Run이 바로 시작된다. 특정 입장 위치·체크포인트에서 시작하려면 Hierarchy에서 그 `MapEntryPoint` 오브젝트를 선택한 뒤 Play한다. 선택이 없으면 `MapRoot._entryPoints`의 첫 항목에서 시작한다. Build Settings에 없는 확인용 맵도 연 상태로 Play하고 같은 폴더의 맵끼리 오갈 수 있지만, 게임에서 쓰는 맵은 등록해야 문으로 이동하고 빌드에 포함된다. 저장하지 않은 변경은 Play 전에 저장 여부를 묻는다. 이 기능은 `Tools > Fixed Map > Play From Open Map`으로 끌 수 있다. 처음부터 확인하려면 Title 씬을 열고 Play한다.
+1. 작업 중인 맵 Scene을 열고 Play한다. Title을 거쳐 이 맵에서 Run이 바로 시작된다. 특정 입장 위치·체크포인트에서 시작하려면 Hierarchy에서 그 `MapEntryPoint` 오브젝트를 선택한 뒤 Play한다. 선택이 없으면 `MapRoot._entryPoints`의 첫 항목에서 시작한다. Build Settings에 없는 확인용 맵도 연 상태로 Play하고 같은 폴더의 맵끼리 오갈 수 있지만, 게임에서 쓰는 맵은 등록해야 문으로 이동하고 빌드에 포함된다. 저장하지 않은 변경은 Play 전에 저장 여부를 묻는다. 이 기능은 `Tools > Fixed Map > Play From Open Map`으로 끌 수 있다. 이렇게 시작하면 모든 능력이 해금되며, 해금 전 상태를 보려면 `Tools > Fixed Map > Start With All Abilities`를 끈다. 처음부터 확인하려면 Title 씬을 열고 Play한다.
 2. Hierarchy에 Play 씬과 맵 Scene이 함께 로드되고 맵 Scene이 Active인지 확인한다.
 3. Player가 입장 위치에 낙하 없이 서고 좌우 이동·점프가 되는지 확인한다.
 4. 맵 양 끝으로 이동해 카메라가 경계 밖(빈 공간)을 비추지 않는지 확인한다.

@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 
 // 고정 맵 Scene을 연 상태에서 Play하면 Title부터 실행하고 Run을 바로 시작해 열린 맵으로 진입시킨다.
 // 입장 위치는 선택한 MapEntryPoint, 없으면 MapRoot._entryPoints의 첫 항목을 쓴다.
-// 빈 월드 상태로 시작하고 저장을 꺼서 이어하기 저장 파일을 바꾸지 않는다.
+// 능력은 EditorStartAbilities 설정을 따르고 나머지는 빈 월드 상태로 시작하며, 저장을 꺼서 이어하기 저장 파일을 바꾸지 않는다.
 [InitializeOnLoad]
 public static class FixedMapPlayModeStarter
 {
@@ -120,6 +120,7 @@ public static class FixedMapPlayModeStarter
             UnlistedMapSceneLoader.Enable(scenePath);
 
         managers.Save.Disable();
+        EditorStartAbilities.Apply(managers.World);
         managers.AdventureRun.SetStartMap(sceneName, entryId);
         managers.SceneFlow.StartGame();
         Debug.Log($"[FixedMapPlayModeStarter] Starting run at {sceneName}/{entryId}.");

@@ -134,14 +134,14 @@ Clip End → OnAnimationEnded → AnimationEndTransition → State.Exit → 전�
 
 ### Attack 진입·배치
 
-현재 구조는 다음과 같다. Attack·GroundCombo는 별도 Animator Layer가 아니라 Sub State Machine이다. 별도 End State는 없다.
+현재 구조는 다음과 같다. Attack·GroundCombo는 별도 Animator Layer가 아니라 Sub State Machine이다.
 
 ```text
 Base Layer
 └─ Attack
    ├─ Entry: IsAttack=true, AttackType=1 → GroundCombo/Attack1
    ├─ Entry: IsAttack=true, AttackType=3 → AirAttack
-   ├─ GroundCombo: Attack1 → Attack2 → Attack3
+   ├─ GroundCombo: Attack1 → Attack2 → Attack3, 복귀 동작 AttackEnd1·AttackEnd2
    └─ AirAttack
 ```
 
@@ -156,7 +156,8 @@ Base Layer
 | --- | --- |
 | 콤보 공격 → 다음 공격 | `ComboTrigger` AND `AttackType == 콤보 진입값`, Has Exit Time 켬·Exit Time 0.9·Duration 0 |
 | 각 공격 → 내부 Exit | `IsAttack == false`, Has Exit Time 끔, Duration 0 |
-| 상위 Attack → 기본 행동 | 기존 `IsGrounded == true` / `IsFall == true` 공통 전이 재사용 |
+| 상위 Attack → 기본 행동 | 조건 없이 Base Layer의 Exit로 나가고, Base Layer의 Entry가 다음 동작을 고른다 |
+| AttackEnd1·2 → Idle, AirAttack → FallLoop | 그룹 밖 State로 바로 간다. 복귀 뒤 대기로 잇고, 공중 공격 뒤 낙하 시작 동작을 건너뛰기 위해서다 |
 
 - 모든 공격 Clip은 끝에 종료 Event를 둔다. 콤보 입력이 있으면 Clip 90% 시점에 다음 공격으로 넘어가 이전 Clip의 종료 Event는 발생하지 않고, 입력이 없으면 Clip 끝의 종료 Event로 공격이 끝난다. 그래서 콤보 입력은 공격 동작 중에만 받는다.
 - 다음 공격 전이를 즉시 전환(Has Exit Time 끔)으로 만들면 연속 입력에서 모션을 건너뛸 수 있다.

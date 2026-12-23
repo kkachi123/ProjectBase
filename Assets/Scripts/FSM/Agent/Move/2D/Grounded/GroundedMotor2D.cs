@@ -39,6 +39,9 @@
             _rb.AddForceY(jumpForce, ForceMode2D.Impulse);
         }
 
+        /// <summary>중력 대신 정해진 속도로 내려간다.</summary>
+        public void Descend(float speed) => _rb.linearVelocityY = -speed;
+
         public void Knockback(Vector3 horizontalInput, float knockForce)
         {
             // X축 속도를 초기화하고 넉백 힘을 적용
