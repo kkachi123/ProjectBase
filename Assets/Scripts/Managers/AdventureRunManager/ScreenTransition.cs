@@ -32,5 +32,12 @@ public class ScreenTransition
         _game.Resume();
         _overlay.FadeOut(_fadeTime);
     }
+
+    // 게임을 재개하고 화면이 완전히 보일 때까지 기다린다.
+    public IEnumerator RevealAndWait()
+    {
+        Reveal();
+        yield return new WaitForSecondsRealtime(_fadeTime);
+    }
 }
 }

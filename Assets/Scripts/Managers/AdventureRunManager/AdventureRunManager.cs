@@ -12,6 +12,8 @@ public class AdventureRunManager : MonoBehaviour
     [SerializeField] private string _startMapScene = "Forest_F1";
     [SerializeField] private string _startEntryId = "GameStart";
     [SerializeField] private float _travelFadeTime = 0.3f;
+    [Tooltip("가시에서 복귀해 화면이 다 밝아진 뒤 입력을 더 막는 시간(초)입니다.")]
+    [SerializeField, Min(0f)] private float _hazardInputLockTime = 0.2f;
     [Tooltip("켜면 사망 시 마지막 체크포인트에서 다시 시작하고, 끄면 게임 오버 후 Title로 돌아간다.")]
     [SerializeField] private bool _respawnOnDeath = true;
 
@@ -43,7 +45,8 @@ public class AdventureRunManager : MonoBehaviour
         _playerSpawner = new RunPlayerSpawner(_playerSpawnManager, managers.Camera);
         _travelFlow = new MapTravelFlow(transition, _mapEntry, _playerSpawnManager, managers.Camera);
         _respawnFlow = new RespawnFlow(transition, _mapEntry, _playerSpawnManager, _playerSpawner);
-        _hazardReturnFlow = new HazardReturnFlow(transition, _mapEntry, _playerSpawnManager, managers.Camera);
+        _hazardReturnFlow = new HazardReturnFlow(transition, _mapEntry, _playerSpawnManager, managers.Camera,
+            managers.Player, _hazardInputLockTime);
     }
 
     // 다음 Run의 시작 맵과 입장 위치를 바꾼다. 에디터에서 연 맵 Scene으로 바로 시작할 때 사용한다.
