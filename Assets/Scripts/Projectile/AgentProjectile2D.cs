@@ -27,7 +27,7 @@ namespace ProjectRE
         }
 
         // 독립 수명을 초기화하고 동시 발사 시 첫 투사체만 발사음을 재생할 수 있게 한다.
-        public void Initialize(ProjectileDataSO data, Vector2 direction, float damage, LayerMask targetMask,
+        public virtual void Initialize(ProjectileDataSO data, Vector2 direction, float damage, LayerMask targetMask,
             Vector2 origin, bool playLaunchSound = true)
         {
             _data = data;
@@ -44,14 +44,19 @@ namespace ProjectRE
 
         private void FixedUpdate()
         {
-            if (!_active) return;
+            if (_active) Advance(Time.fixedDeltaTime);
+        }
+
+        /// <summary>비행 중 물리 갱신마다 정해진 방향으로 직진하고 수명이 끝나면 소멸을 시작한다.</summary>
+        protected virtual void Advance(float deltaTime)
+        {
             if (_remaining <= 0f)
             {
                 BeginDeath();
                 return;
             }
 
-            float step = Mathf.Min(Time.fixedDeltaTime, _remaining);
+            float step = Mathf.Min(deltaTime, _remaining);
             _body.MovePosition(_body.position + _direction * (_data.Speed * step));
             _remaining -= step;
         }

@@ -62,7 +62,7 @@ Assets/Prefabs/Agent/Boss/
 | 파일 | 역할과 변경 |
 | --- | --- |
 | `Assets/Scripts/Projectile/SplitProjectile2D.cs` (신규) | `AgentProjectile2D`를 상속한다. 손 위치에서 생성 위치까지 벌어지며 이동하고, 도착하면 판정을 켜고 직진한다. 손 위치와 갈라지는 시간은 Prefab에 둔다. |
-| `AgentProjectile2D.cs` | 초기화와 이동을 하위 클래스가 바꿀 수 있게 한다. 기존 투사체의 동작은 같다. |
+| `AgentProjectile2D.cs` | 초기화(`Initialize`)와 이동(`Advance`)을 하위 클래스가 바꿀 수 있게 한다. 기존 투사체의 동작은 같다. |
 | `GroundedBossLeapAttackSO.cs` | 착지할 때 공격 착지인지 이동 착지인지 알린다. 기본은 공격 착지다. |
 | `GroundedBossBounceAttackSO.cs` | 시작 벽으로 가는 도약을 이동 착지로 지정한다. |
 | `BossAttackContext.cs`, `GroundedBossAnimator.cs`, `GroundedBossCombatSetup.cs` | 착지 종류를 Animator 값으로 연결한다. |
@@ -124,7 +124,7 @@ Assets/Prefabs/Agent/Boss/
 - [x] **0. 공용 이름 정리.** 보스 스크립트의 이름과 폴더를 정리하고 `GroundedBossStrikeSO`에 넉백 설정을 더한다. 보스방의 DemonSlime이 정리 전과 같게 싸우는지 확인하고 구조 문서와 Guide의 이름을 맞춘다.
 - [x] **1. Cinder Prefab과 보스방 배치.** 시트를 가져와 클립과 Controller를 만들고, 복사한 Prefab과 데이터에 연결해 보스방에 놓는다. 공격 구조는 기존과 같게 두고, 스트레이트 하나로 예고·판정·회복을 먼저 맞춘다.
 - [x] **2. 근거리 3콤보.** 반대 손 스트레이트와 내려찍기를 추가하고 패턴 A·B, 공격별 판정, 근거리 기준을 바꾼다.
-- [ ] **3. 불덩이.** `SplitProjectile2D`와 투사체 Prefab을 만들고, 던지기와 후속 공격 데이터를 새 투사체에 연결한다.
+- [x] **3. 불덩이.** `SplitProjectile2D`와 투사체 Prefab을 만들고, 던지기와 후속 공격 데이터를 새 투사체에 연결한다.
 - [ ] **4. 도약.** 두 착지를 구분하고 도약 판정을 용암 범위에 맞춘다.
 - [ ] **5. 포효.** 앞뒤 불길을 붙이고 판정을 맞춘다.
 - [ ] **6. 그로기, 일어남, 사망.** 일어남 상태를 추가하고 그로기와 사망 흐름을 확인한다.
