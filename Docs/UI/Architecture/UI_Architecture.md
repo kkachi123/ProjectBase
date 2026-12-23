@@ -35,7 +35,7 @@ flowchart LR
     PC["PauseController<br>Esc 입력"] --> Nav[UIScreenNavigator]
     Nav -- "열기 · 닫기" --> Scr[UIScreen]
     Scr --- PS[PauseScreen]
-    Scr --- ES[EquipmentScreen]
+    Scr --- US[UpgradeScreen]
     Scr --- TS[TitleScreen]
     Scr --- End[EndingScreen]
     TS --> CP[ConfirmPopup]
@@ -45,10 +45,10 @@ flowchart LR
 | --- | --- | --- |
 | `UIScreen`·`UIScreenNavigator` | `Managers/UIManager` | 화면 기반 클래스(열기·닫기·가리기·되돌리기, 첫 버튼 `Select`)와 화면 쌓기 스택. |
 | `TitleScreen`·`ConfirmPopup`·`VersionLabel` | `UIManager/Title`, Title `TitleCanvas` | 이어하기(저장이 있을 때만)·새 게임·종료. 저장이 있을 때 새 게임은 확인 창을 띄운다(취소 먼저 선택, 두 버튼만 오가는 명시 탐색). 버전은 `v1.0` 형식. |
-| `PauseController`·`PauseScreen`·`EquipmentScreen` | Play `PauseCanvas`(정렬 50) | Run 진행 중이고 이동·대화·사망 중이 아닐 때만 연다. 장비 화면은 장착 장비 이름·아이콘과 실제 적용된 공격력 보너스·최대 체력을 보여 준다. |
+| `PauseController`·`PauseScreen`·`UpgradeScreen` | Play `PauseCanvas`(정렬 50) | Run 진행 중이고 이동·대화·사망 중이 아닐 때만 연다. 강화 화면은 실제 적용된 공격력 보너스와 최대 체력을 보여 준다. |
 | `EndingScreen` | Play `EndingCanvas`(정렬 60) | `EndRun` 뒤 열린다. 입력을 막고 엔딩 배경음을 재생하며 Title로 버튼을 선택한다. 불투명 검정 바탕이라 HUD가 보이지 않는다. |
 
-- **일시정지:** 일시정지 → 장비 순서로 쌓인다. Esc와 돌아가기는 한 화면씩 닫고 이전 화면의 버튼을 다시 선택하며, 마지막 Esc는 게임을 재개한다.
+- **일시정지:** 일시정지 → 강화 순서로 쌓인다. Esc와 돌아가기는 한 화면씩 닫고 이전 화면의 버튼을 다시 선택하며, 마지막 Esc는 게임을 재개한다.
 
 ## HUD 표시
 
@@ -93,10 +93,10 @@ flowchart LR
 
 ## 외형 규칙
 
-- **에셋:** 판·바·밑줄은 `Artsystack - Fantasy RPG GUI`, 아이콘은 `RPG Icons Pixel Art`만 쓴다. 쓰는 Sprite는 `Assets/Art/UI/`(`Artsystack`·`Icons`·`Title`)로 복사해 참조한다. 팩 원본은 `Resources/` 안이라 직접 참조하지 않는다.
+- **에셋:** 판·바·밑줄은 `Artsystack - Fantasy RPG GUI`, 아이콘은 `RPG Icons Pixel Art`를 쓴다. 강화 화면의 하트만 Artsystack 아이콘이다. 쓰는 Sprite는 `Assets/Art/UI/`(`Artsystack`·`Icons`·`Title`)로 복사해 참조한다. 팩 원본은 `Resources/` 안이라 직접 참조하지 않는다.
 - **Import:** 그림체 판은 Bilinear·무압축, 판 테두리는 9-slice. 픽셀 아이콘은 Point·무압축이고 정수 배율(96px)로 표시한다.
 - **메뉴 버튼:** `Assets/Prefabs/UI/MenuButton.prefab`. 상자 없이 글자만 있고, 평소 흰 글자, 선택·마우스 올림은 금색 글자와 `selected_line` 밑줄이다. `UIButtonSound`(`UI_Move`·`UI_Confirm`, 취소 계열은 `UI_Cancel`)와 `UISelectionMarker`(선택된 동안 밑줄, 다시 켜질 때 선택 여부로 맞춤)가 들어 있다.
-- **판:** 확인 창·일시정지·장비는 화면 가운데 `pop_up` 판과 `placeholder` 명판이다. 일시정지·장비는 아래 가운데에 조작 키 안내(↑↓·Enter·Esc)를 둔다.
+- **판:** 확인 창·일시정지·강화는 화면 가운데 `pop_up` 판과 `placeholder` 명판이다. 일시정지·강화는 아래 가운데에 조작 키 안내(↑↓·Enter·Esc)를 둔다.
 - **HUD:** 화면 가장자리에서 3% 안쪽. 왼쪽 위 체력 바(숫자 없음)와 그 아래 짧은 스태미나 바, 왼쪽 아래 획득 알림 띠, 오른쪽 아래 저장 표시, 하단 중앙(알림 위) 보스 체력 바. 바는 어두운 바탕, 채움(`red`·`green`, Filled), `rank_bar_bg` 금테 순서로 겹친다.
 - **글꼴:** `NotoSansKR-Regular SDF`. TMP Settings의 한글 줄바꿈 규칙을 켜 띄어쓰기 단위로 줄을 바꾼다.
 - **해상도:** Canvas Scaler는 1920×1080 기준 Scale With Screen Size다. 1280×720에서도 겹치지 않아야 한다.
@@ -109,4 +109,4 @@ flowchart LR
 | 게임 안 화면 열기 입력 | 화면 관리 쪽 컴포넌트가 `InputAction`을 직접 가진다(`PauseController` 방식). |
 | 새 보스 | `BossProfile` 에셋을 만들고 보스 Prefab에 `BossEngagement`·`BossHealthBarSource`를 붙여 연결한다. 표 형식 관리가 필요하면 Editor에서 표를 읽어 이 에셋을 채우는 가져오기 도구를 붙이고, 실행 코드는 계속 SO를 참조한다. |
 | 새 HUD 알림 | 문구는 `ProgressNotifications`로 보낸다. 알림은 한 줄로 차례대로 나온다. |
-| 새 장비 아이콘 | `RPG Icons Pixel Art`에서 `Assets/Art/UI/Icons/`로 복사해 Point·무압축으로 Import하고 `EquipmentDefinition._icon`에 지정한다. |
+| 새 강화 수치 | `UpgradeScreen`에 글자를 더하고 `Play.unity`의 화면에 칸을 추가한다. 아이콘은 `Assets/Art/UI/Icons/`로 복사해 쓴다. |

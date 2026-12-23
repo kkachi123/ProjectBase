@@ -1,11 +1,11 @@
 # 월드 상태·저장·능력 해금 구조
 
-해금 능력, 1회성 기록, 장착 장비, 마지막 체크포인트는 Player·맵과 분리된 상주 `WorldState`에 둔다. 상태가 바뀌면 `SaveService`가 JSON 파일 하나에 저장한다.
+해금 능력, 1회성 기록, 강화 조각, 마지막 체크포인트는 Player·맵과 분리된 상주 `WorldState`에 둔다. 상태가 바뀌면 `SaveService`가 JSON 파일 하나에 저장한다.
 
 ## 규칙
 
 - Player 전이와 맵 오브젝트는 `WorldState`를 조회하거나 기록만 한다. 저장 파일은 `SaveService`만 다룬다.
-- 저장 키(`_id`, `AbilityDefinition.Id`, `EquipmentDefinition.Id`)는 배포 후 바꾸지 않는다.
+- 저장 키(`_id`, `AbilityDefinition.Id`, `UpgradeDefinition.Id`)는 배포 후 바꾸지 않는다.
 - `Changed`는 바뀐 내용을 전달하지 않는다. 획득 내용이 필요한 HUD 알림은 획득 지점이 `ProgressNotifications`로 직접 보낸다.
 - Managers 없이 실행한 Scene에서는 모든 능력이 해금된 것으로 보고, 맵 오브젝트는 아무것도 하지 않는다.
 
@@ -23,7 +23,7 @@ flowchart LR
 
 | 구성 | 위치 | 책임 |
 | --- | --- | --- |
-| `WorldState` | `Progression/World` | `Managers.World`. 능력 Id·기록 키·장착 장비 Id·체크포인트를 보관·조회하고, 바뀌면 `Changed`를 알린다. |
+| `WorldState` | `Progression/World` | `Managers.World`. 능력 Id·기록 키·강화 조각 Id·체크포인트를 보관·조회하고, 바뀌면 `Changed`를 알린다. |
 | `WorldStateData` | `Progression/World` | 저장 값 묶음. `JsonUtility`로 직렬화한다. |
 | `SaveService` | `Progression/Save` | `Managers.Save`. `Changed` 때마다 저장하고 `Saved`를 알린다. |
 | `ISaveStorage`·`JsonFileSaveStorage` | `Progression/Save` | 저장 위치 계약과 `persistentDataPath/save.json` 구현. |
@@ -57,7 +57,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     subgraph Map["맵 Scene 오브젝트"]
-        OTP["OneTimePickup<br>AbilityPickup · EquipmentPickup"]
+        OTP["OneTimePickup<br>AbilityPickup · UpgradePickup"]
         SDL[ShortcutDoorLock]
         BDR[BossDefeatRecord]
         MC[MapCheckpoint]
@@ -73,7 +73,7 @@ flowchart LR
 | 구성 | 위치 | 책임 |
 | --- | --- | --- |
 | `MapRecordKey` | `Progression/World` | 기록 키 생성. 맵 오브젝트는 `맵 Scene 이름/Id`, 두 맵이 함께 보는 지름길은 `Shortcut/Id`. |
-| `OneTimePickup` | `Progression/Pickup` | 획득 지점 기반 클래스(`IInteractable`). 이미 얻었으면 시작할 때 꺼진다. 획득 처리는 `AbilityPickup`(능력 해금)·`EquipmentPickup`(장비 장착)이 구현한다. |
+| `OneTimePickup` | `Progression/Pickup` | 획득 지점 기반 클래스(`IInteractable`). 이미 얻었으면 시작할 때 꺼진다. 획득 처리는 `AbilityPickup`(능력 해금)·`UpgradePickup`(강화 조각 추가)이 구현한다. |
 | `ProgressNotifications` | `Progression` | `Managers.Notifications`. 획득 알림 문구를 HUD 알림에 전달한다. |
 | `ShortcutDoorLock`·`ShortcutDoorSpriteIndicator` | `Map/FixedMap` | 지름길 문 잠금(`DoorLock` 구현)과 개방 여부 Sprite. 여는 쪽 문을 처음 통과할 때 기록한다. |
 | `BossDefeatRecord` | `Map/FixedMap` | 보스가 죽으면 처치를 기록하고 지정 입장 위치를 체크포인트로 등록한다. 이미 처치했으면 `Awake`에서 보스를 끈다. |
@@ -83,28 +83,28 @@ flowchart LR
 - **리스폰·이어하기:** 맵을 다시 로드해도 월드 상태는 상주하므로 얻은 획득 지점은 다시 나타나지 않고, 열린 지름길은 열린 채로, 처치한 보스는 없는 채로 로드된다. 시작·리스폰 위치는 `AdventureRunManager.ResolveStartPoint`가 체크포인트(없으면 시작 맵)로 정한다.
 - **보스 처치:** 기록과 체크포인트 저장 뒤 보스가 사라지고 엔딩으로 Run이 끝난다. 이어하기는 보스가 없는 보스방에서 시작한다.
 
-## 장비 적용
+## 강화 조각 적용
 
 ```mermaid
 flowchart LR
-    EP[EquipmentPickup] -- Equip --> WS[WorldState]
-    WS -- "Changed · 시작" --> PEA["PlayerEquipmentApplier<br>Player Prefab"]
-    PEA -- Id 조회 --> EC[EquipmentCatalog] --> ED[EquipmentDefinition]
-    PEA --> HP["Health 최대치"]
-    PEA --> AT["AgentMeleeHitHandler2D 피해 보정"]
+    UP[UpgradePickup] -- AddUpgrade --> WS[WorldState]
+    WS -- "Changed · 시작" --> PUA["PlayerUpgradeApplier<br>Player Prefab"]
+    PUA -- Id 조회 --> UC[UpgradeCatalog] --> UD[UpgradeDefinition]
+    PUA --> HP["Health 최대치"]
+    PUA --> AT["AgentMeleeHitHandler2D 피해 보정"]
 ```
 
 | 구성 | 위치 | 책임 |
 | --- | --- | --- |
-| `EquipmentDefinition`·`EquipmentCatalog` | `Progression/Equipment` | 장비 Id·슬롯·표시 이름·공격력·최대 체력 보너스 SO와 Id 조회 목록. |
-| `PlayerEquipmentApplier` | `Progression/Equipment` | 시작과 `Changed` 때 장착 장비 수치를 반영한다. 이미 더한 최대 체력 보너스는 다시 더하지 않는다. 리스폰으로 새로 생긴 Player도 시작할 때 반영한다. |
+| `UpgradeDefinition`·`UpgradeCatalog` | `Progression/Upgrade` | 조각 Id·표시 이름·하나당 공격력·최대 체력 보너스 SO와 Id 조회 목록. |
+| `PlayerUpgradeApplier` | `Progression/Upgrade` | 시작과 `Changed` 때 얻은 조각 수치를 합쳐 반영한다. 이미 더한 최대 체력 보너스는 다시 더하지 않는다. 리스폰으로 새로 생긴 Player도 시작할 때 반영한다. |
 
 ## 확장
 
 | 추가 대상 | 작업 |
 | --- | --- |
 | 새 능력 | `AbilityDefinition` 에셋을 만들어 `PlayerSetup`에 연결하고, 여는 전이를 `PlayerStateFactory`에서 `AbilityGatedTransition`으로 감싼다. 전이와 무관한 능력은 해당 Handler가 `IAbilityQuery`를 조건으로 쓴다. 획득 지점은 `AbilityPickup`. |
-| 새 장비 | `EquipmentDefinition`을 만들어 `EquipmentCatalog`에 넣고 `EquipmentPickup`을 배치한다. 새 수치 종류는 정의와 `PlayerEquipmentApplier`에 추가한다. |
+| 새 강화 조각 | `UpgradeDefinition`을 만들어 `UpgradeCatalog`에 넣고 `UpgradePickup`을 배치한다. 새 수치 종류는 정의와 `PlayerUpgradeApplier`에 추가한다. |
 | 새 1회성 오브젝트 | `OneTimePickup`을 상속해 `OnPickedUp`과 알림 문구를 구현한다. 루트는 `Interact` 레이어 Trigger, 표시 Animator에는 `Open` 트리거로 가는 상태가 필요하다. |
 | 새 문 통과 조건 | `DoorLock`을 상속해 `TryPass`를 구현하고 `MapDoor._lock`에 연결한다. |
 | 새 NPC 대사 조건 | `DialogueSelector`를 상속해 `Select`를 구현하고 `NPCDialogue._selector`에 연결한다. |

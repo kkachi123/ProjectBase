@@ -10,7 +10,7 @@ namespace ProjectRE
         [Tooltip("일시정지 동안 게임 화면을 어둡게 가리는 배경입니다.")]
         [SerializeField] private GameObject _background;
         [SerializeField] private PauseScreen _pauseScreen;
-        [SerializeField] private EquipmentScreen _equipmentScreen;
+        [SerializeField] private UpgradeScreen _upgradeScreen;
         [SerializeField] private SoundCue _openSound;
         [Tooltip("Esc로 화면을 하나 닫거나 게임을 재개할 때 재생합니다.")]
         [SerializeField] private SoundCue _backSound;
@@ -22,14 +22,14 @@ namespace ProjectRE
         private void Awake()
         {
             _navigator.Register(_pauseScreen);
-            _navigator.Register(_equipmentScreen);
+            _navigator.Register(_upgradeScreen);
             _background.SetActive(false);
 
             _pauseAction.performed += _ => OnPausePressed();
             _pauseScreen.ContinueRequested += Resume;
-            _pauseScreen.EquipmentRequested += _navigator.Push<EquipmentScreen>;
+            _pauseScreen.UpgradeRequested += _navigator.Push<UpgradeScreen>;
             _pauseScreen.TitleRequested += ReturnToTitle;
-            _equipmentScreen.BackRequested += _navigator.Pop;
+            _upgradeScreen.BackRequested += _navigator.Pop;
         }
 
         private void OnEnable() => _pauseAction.Enable();
