@@ -1,34 +1,27 @@
 namespace ProjectRE
 {
     using System;
-    using UniRx;
+
+    /// <summary>State가 활성인 동안 받은 피해로 피격 State 전이를 판정한다.</summary>
     public class GetHitTransition : IEventTransitionRule
     {
         public Type NextStateType => typeof(HitState);
-        private readonly IReadOnlyReactiveProperty<float> _currentHealth;
-        private IDisposable _subscription;
+        private readonly Health _health;
         private bool _shouldTransition;
 
-        public GetHitTransition(IReadOnlyReactiveProperty<float> currentHealth)
+        public GetHitTransition(Health health)
         {
-            _currentHealth = currentHealth;
+            _health = health;
         }
 
         public void Subscribe()
         {
-            if (_subscription != null)
-                return;
-
-            _subscription = _currentHealth
-                .Pairwise()
-                .Where(pair => pair.Current < pair.Previous)
-                .Subscribe(_ => TriggerTransition());
+            _health.Damaged += TriggerTransition;
         }
 
         public void Unsubscribe()
         {
-            _subscription?.Dispose();
-            _subscription = null;
+            _health.Damaged -= TriggerTransition;
             _shouldTransition = false;
         }
 

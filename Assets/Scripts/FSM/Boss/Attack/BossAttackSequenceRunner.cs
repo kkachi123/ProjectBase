@@ -8,11 +8,11 @@ namespace ProjectRE
     {
         private sealed class Sequence
         {
-            public readonly BossAttackSO[] Steps;
+            public readonly IReadOnlyList<BossAttackSO> Steps;
             public readonly BossAttackRange Ranges;
 
             /// <summary>패턴의 단계 순서와 시작 거리 구간을 담는다.</summary>
-            public Sequence(BossAttackSO[] steps, BossAttackRange ranges)
+            public Sequence(IReadOnlyList<BossAttackSO> steps, BossAttackRange ranges)
             {
                 Steps = steps;
                 Ranges = ranges;
@@ -33,7 +33,7 @@ namespace ProjectRE
         public bool HasSequence => _current != null;
 
         /// <summary>패턴의 공격 순서와 시작 가능한 거리 구간을 등록한다.</summary>
-        public void Add(BossAttackSO[] steps, BossAttackRange ranges)
+        public void Add(IReadOnlyList<BossAttackSO> steps, BossAttackRange ranges)
         {
             _sequences.Add(new Sequence(steps, ranges));
         }
@@ -82,7 +82,7 @@ namespace ProjectRE
                 return;
 
             _stepIndex++;
-            if (result == BossAttackResult.LandingTimedOut || _stepIndex == _current.Steps.Length)
+            if (result == BossAttackResult.LandingTimedOut || _stepIndex == _current.Steps.Count)
             {
                 Cancel();
                 StartRecovery(finishedAt);

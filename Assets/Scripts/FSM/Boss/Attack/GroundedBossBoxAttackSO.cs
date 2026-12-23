@@ -14,8 +14,6 @@ namespace ProjectRE
         protected GroundedMotor2D Motor { get; private set; }
         private bool _hitApplied;
 
-        internal sealed override bool CanEquip(BossAttackContext context) => context is GroundedBossAttackContext;
-
         // 지상 이동과 타격 부품을 연결한 뒤 개별 공격을 초기화한다.
         private protected sealed override void OnInitialize(BossAttackContext context)
         {

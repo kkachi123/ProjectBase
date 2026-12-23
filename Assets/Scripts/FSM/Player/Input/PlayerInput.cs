@@ -54,25 +54,25 @@ namespace ProjectRE
 
         public void JumpInput(InputAction.CallbackContext context)
         {
-            if (!IsInputBlocked && context.performed)
+            if (!IsInputBlocked)
                 OnJumpRequested?.Invoke();
         }
 
         private void AttackInput(InputAction.CallbackContext context)
         {
-            if (!IsInputBlocked && context.performed)
+            if (!IsInputBlocked)
                 OnAttackRequested?.Invoke();
         }
 
         private void DashInput(InputAction.CallbackContext context)
         {
-            if (!IsInputBlocked && context.performed)
+            if (!IsInputBlocked)
                 OnDashRequested?.Invoke();
         }
 
         private void InteractInput(InputAction.CallbackContext context)
         {
-            if (!IsInputBlocked && context.performed)
+            if (!IsInputBlocked)
                 OnInteractRequested?.Invoke();
         }
 

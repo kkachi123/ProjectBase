@@ -86,14 +86,5 @@ namespace ProjectRE
             _selectedAttack.Strategy.End();
             _selectedAttack = default;
         }
-
-        protected override void ClearRuntimeReferences()
-        {
-            _strategies.Clear();
-            _selectedAttack = default;
-            _groundDetector = null;
-            _stamina = null;
-            _animator = null;
-        }
     }
 }

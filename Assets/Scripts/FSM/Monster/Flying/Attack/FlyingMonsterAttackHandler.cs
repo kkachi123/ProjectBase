@@ -85,13 +85,5 @@ namespace ProjectRE
         public void StartCooldown() => StartCooldown(_cooldown, _completedInterval, Time.time);
 
         public float WallDistance(Vector2 direction, float distance) => _context.WallDistance(direction, distance);
-
-        protected override void ClearRuntimeReferences()
-        {
-            base.ClearRuntimeReferences();
-            _retreatAttacks.Clear();
-            _context = null;
-            _target = null;
-        }
     }
 }

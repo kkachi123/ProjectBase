@@ -39,10 +39,6 @@ namespace ProjectRE
             _groundDetector = groundDetector;
             _wallDetector = wallDetector;
             _groundDetector.OnGroundedChanged += HandleGroundedChanged;
-
-            // 초기화 시 이미 지상이면 공중 Dash 횟수 초기화.
-            if (_groundDetector.IsGrounded)
-                ResetAirDashCount();
         }
         /// <summary>지면 상태·남은 공중 Dash 횟수 기반 시작 가능 여부 반환.</summary>
         public bool CanStartDash()
@@ -76,9 +72,6 @@ namespace ProjectRE
         /// </summary>
         public void ExecuteDash()
         {
-            if ( _isCompleted)
-                return;
-
             // 전방 벽 감지 시 Dash 완료.
             if (_wallDetector.IsWallInFront())
             {

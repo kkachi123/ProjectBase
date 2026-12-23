@@ -1,7 +1,5 @@
 namespace ProjectRE
 {
-    using System;
-    using UniRx;
     using UnityEngine;
 
     /// <summary>
@@ -15,8 +13,6 @@ namespace ProjectRE
         [SerializeField] private Health _bossHealth;
         [Tooltip("처치 후 이어하기·리스폰 위치로 등록할 입장 위치입니다.")]
         [SerializeField] private MapEntryPoint _checkpointEntry;
-
-        private IDisposable _deathSubscription;
 
         private string RecordKey => MapRecordKey.ForBoss(_boss);
 
@@ -33,7 +29,7 @@ namespace ProjectRE
         {
             if (Managers.Instance == null) return;
 
-            _deathSubscription = _bossHealth.IsDead.Where(isDead => isDead).First().Subscribe(_ => Record());
+            _bossHealth.Died += Record;
         }
 
         private void Record()
@@ -43,6 +39,6 @@ namespace ProjectRE
             world.SetCheckpoint(gameObject.scene.name, _checkpointEntry.Id);
         }
 
-        private void OnDestroy() => _deathSubscription?.Dispose();
+        private void OnDestroy() => _bossHealth.Died -= Record;
     }
 }

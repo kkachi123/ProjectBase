@@ -14,7 +14,6 @@ namespace ProjectRE
     {
         private readonly IAnimationEventSource _eventSource;
         private readonly Func<Type> _resolveNextState;
-        private bool _isSubscribed;
         private bool _animationEnded;
 
         public Type NextStateType { get; private set; }
@@ -32,20 +31,12 @@ namespace ProjectRE
 
         public void Subscribe()
         {
-            if (_isSubscribed)
-                return;
-
             _eventSource.OnAnimationEnded += MarkAnimationEnded;
-            _isSubscribed = true;
         }
 
         public void Unsubscribe()
         {
-            if (_isSubscribed)
-            {
-                _eventSource.OnAnimationEnded -= MarkAnimationEnded;
-                _isSubscribed = false;
-            }
+            _eventSource.OnAnimationEnded -= MarkAnimationEnded;
 
             // 피격 등으로 먼저 전이한 경우 보류된 신호가 다음 진입에 남지 않게 한다.
             _animationEnded = false;

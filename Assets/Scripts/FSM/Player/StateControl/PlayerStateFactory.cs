@@ -56,7 +56,7 @@
             // 상승 중에는 뛴 방식과 관계없이 같은 규칙을 쓴다.
             void AddRisingTransitions(AgentStateBase rising)
             {
-                rising.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
+                rising.AddTransition(new GetHitTransition(data.Health));
                 rising.AddTransition(Dash());
                 rising.AddTransition(WallSlide());
                 rising.AddTransition(new ConditionTransition(typeof(FallState), () => data.Motor.VerticalVelocity <= 0f));
@@ -65,7 +65,7 @@
 
             // 각 State에서는 먼저 등록한 규칙부터 평가한다. 지상에서는 피격을 행동 입력보다 우선한다.
             var grounded = states[typeof(GroundedState)];
-            grounded.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
+            grounded.AddTransition(new GetHitTransition(data.Health));
             grounded.AddTransition(Dash());
             grounded.AddTransition(new JumpTransition(data.JumpInput, () => data.GroundDetector.IsGrounded, typeof(JumpState)));
             grounded.AddTransition(new AttackTransition(data.CombatInput, data.AttackStarter));
@@ -76,7 +76,7 @@
             AddRisingTransitions(states[typeof(WallJumpState)]);
 
             var fall = states[typeof(FallState)];
-            fall.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
+            fall.AddTransition(new GetHitTransition(data.Health));
             fall.AddTransition(Dash());
             // 착지 시 수직 속도 오차 허용.
             fall.AddTransition(new ConditionTransition(typeof(GroundedState),
@@ -85,19 +85,19 @@
             fall.AddTransition(new AttackTransition(data.CombatInput, data.AttackStarter));
 
             var wallSlide = states[typeof(WallSlideState)];
-            wallSlide.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
+            wallSlide.AddTransition(new GetHitTransition(data.Health));
             wallSlide.AddTransition(new JumpTransition(data.JumpInput, data.WallJumpHandler.CanJump, typeof(WallJumpState)));
             wallSlide.AddTransition(new ConditionTransition(typeof(GroundedState), () => data.GroundDetector.IsGrounded));
             wallSlide.AddTransition(new ConditionTransition(typeof(FallState), () => !data.WallSlideHandler.CanSlide()));
 
             var attack = states[typeof(AttackState)];
-            attack.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
+            attack.AddTransition(new GetHitTransition(data.Health));
             // 공격 시작 위치와 상관없이 종료 신호를 소비하는 순간의 접지 상태로 복귀한다.
             attack.AddTransition(new AnimationEndTransition(data.AnimationEventSource,
                 () => data.GroundDetector.IsGrounded ? typeof(GroundedState) : typeof(FallState)));
 
             var dash = states[typeof(DashState)];
-            dash.AddTransition(new GetHitTransition(data.Health.CurrentHealth));
+            dash.AddTransition(new GetHitTransition(data.Health));
             dash.AddTransition(new ConditionTransition(typeof(GroundedState),
                 () => data.DashHandler.IsCompleted && data.GroundDetector.IsGrounded));
             dash.AddTransition(new ConditionTransition(typeof(FallState),

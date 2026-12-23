@@ -1,7 +1,5 @@
 namespace ProjectRE
 {
-    using System;
-    using UniRx;
     using UnityEngine;
 
     /// <summary>Player 적중을 히트 스톱으로, 피격을 화면 흔들림으로 연결한다.</summary>
@@ -11,11 +9,12 @@ namespace ProjectRE
         [SerializeField] private HitFeedbackSettings _settings;
 
         private AgentMeleeHitHandler2D _hitHandler;
-        private IDisposable _damagedSubscription;
+        private PlayerController _controller;
 
         private void Awake()
         {
             _hitHandler = GetComponent<AgentMeleeHitHandler2D>();
+            _controller = GetComponent<PlayerController>();
         }
 
         // Health 초기화(AgentController.Awake)가 끝난 뒤 구독한다.
@@ -25,17 +24,20 @@ namespace ProjectRE
             if (Managers.Instance == null) return;
 
             _hitHandler.HitLanded += OnHitLanded;
-            _damagedSubscription = GetComponent<PlayerController>().Health.CurrentHealth.Pairwise()
-                .Where(change => change.Current < change.Previous && change.Current > 0f)
-                .Subscribe(_ => Managers.Instance.Camera.Shake(_settings.PlayerDamagedShake));
+            _controller.Health.Damaged += OnDamaged;
         }
 
         private void OnDestroy()
         {
-            if (_damagedSubscription == null) return;
-
             _hitHandler.HitLanded -= OnHitLanded;
-            _damagedSubscription.Dispose();
+            _controller.Health.Damaged -= OnDamaged;
+        }
+
+        // 쓰러지는 피해에서는 흔들지 않는다.
+        private void OnDamaged()
+        {
+            if (_controller.Health.CurrentHealth.Value > 0f)
+                Managers.Instance.Camera.Shake(_settings.PlayerDamagedShake);
         }
 
         private void OnHitLanded() =>

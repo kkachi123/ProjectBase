@@ -26,11 +26,9 @@ namespace ProjectRE
             _combatInput.OnAttackRequested += HandleComboInput;
         }
 
-        /// <summary>Animation Event의 유효한 1부터 시작하는 단계로 타격.</summary>
+        /// <summary>Animation Event가 1부터 센 단계로 보내는 타격.</summary>
         public override void OnAttackFrame(int attackStep)
         {
-            if (attackStep <= 0 || attackStep > Hits.Count)
-                return;
             AttackHitData hit = Hits[attackStep - 1];
             _hitHandler.SetPreviewData(hit);
             _hitHandler.PerformAttack(hit);

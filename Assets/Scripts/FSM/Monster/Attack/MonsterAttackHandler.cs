@@ -50,13 +50,5 @@ namespace ProjectRE
         /// <summary>같은 간격을 쓰는 공격의 다음 사용 가능 시각을 기록한다.</summary>
         protected static void StartCooldown(AttackCooldown cooldown, float interval, float now) =>
             cooldown.ReadyAt = now + interval;
-
-        /// <summary>공통 실행 참조와 자동 선택 후보를 비운다.</summary>
-        protected override void ClearRuntimeReferences()
-        {
-            base.ClearRuntimeReferences();
-            _attacks.Clear();
-            _eligible.Clear();
-        }
     }
 }

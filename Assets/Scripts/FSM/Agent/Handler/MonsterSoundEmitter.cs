@@ -1,6 +1,5 @@
 namespace ProjectRE
 {
-    using UniRx;
     using UnityEngine;
 
     /// <summary>몬스터·보스의 공격 시작·피격·사망을 효과음으로 연결한다. 공격음은 공격 SO, 피격·사망 Cue는 Prefab에서 지정한다.</summary>
@@ -13,7 +12,6 @@ namespace ProjectRE
         private AgentController _controller;
         private IEnemyAttackEvents _attack;
         private SoundManager _sound;
-        private readonly CompositeDisposable _subscriptions = new();
 
         private void Awake()
         {
@@ -29,15 +27,8 @@ namespace ProjectRE
 
             _sound = Managers.Instance.Sound;
             _attack.AttackBegan += OnAttackBegan;
-
-            Health health = _controller.Health;
-            health.CurrentHealth.Pairwise()
-                .Where(change => change.Current < change.Previous)
-                .Subscribe(_ => _sound.Play(_hurt))
-                .AddTo(_subscriptions);
-            health.IsDead.Where(isDead => isDead)
-                .Subscribe(_ => _sound.Play(_death))
-                .AddTo(_subscriptions);
+            _controller.Health.Damaged += OnDamaged;
+            _controller.Health.Died += OnDied;
         }
 
         private void OnDestroy()
@@ -45,9 +36,12 @@ namespace ProjectRE
             if (_sound == null) return;
 
             _attack.AttackBegan -= OnAttackBegan;
-            _subscriptions.Dispose();
+            _controller.Health.Damaged -= OnDamaged;
+            _controller.Health.Died -= OnDied;
         }
 
         private void OnAttackBegan(EnemyAttackSO attack) => _sound.Play(attack.StartSound);
+        private void OnDamaged() => _sound.Play(_hurt);
+        private void OnDied() => _sound.Play(_death);
     }
 }

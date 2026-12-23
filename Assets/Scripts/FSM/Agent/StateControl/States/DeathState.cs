@@ -19,7 +19,6 @@ namespace ProjectRE
 
         protected override void OnExecute(float deltaTime)
         {
-            return;
         }
     }
 }
