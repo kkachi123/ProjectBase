@@ -83,7 +83,7 @@ Player: 입력 → AttackTransition → PlayerAttackHandler.TryStartAttack
 | 지상 완성 Variant | `Assets/Prefabs/Agent/Monster/Grounded/{AgentName}/{AgentName}.prefab` |
 | 지상 종별 Clip·Override·Stat·Motor·작업용 Sprite | `Assets/Prefabs/Agent/Monster/Grounded/{AgentName}/` 아래 `Animations/`, `ScriptableObjects/`, `Sprites/` |
 | 공중 Monster 에셋 | `Assets/Prefabs/Agent/Monster/Flying/{AgentName}/` 아래 종별 분류 |
-| 보스 전투 구성 예시 | `Assets/Prefabs/Agent/Boss/DemonSlime/DemonSlime.prefab`의 `BossController`, `GroundedBossCombatSetup`, `BossEncounter`, `BossAttackHandler` |
+| 보스 전투 구성 예시 | `Assets/Prefabs/Agent/Boss/Cinder/Cinder.prefab`의 `BossController`, `GroundedBossCombatSetup`, `BossEncounter`, `BossAttackHandler` |
 
 - `BasicMonster.prefab`은 Stat·Motor 데이터가 비어 있는 템플릿이다. `Goblin.prefab`을 연결 사례로 삼고 Variant에 종별 참조를 채운다.
 - Root에는 Controller·Setup·Animator 어댑터·Motor·Rigidbody2D·Collider2D·Health와 대상에 필요한 타격·감지 부품을 둔다. 일반 몬스터의 행동은 Factory·State·전이 규칙으로 구성한다. Visual에는 SpriteRenderer·실제 Unity Animator·Proxy를 둔다.
@@ -100,7 +100,7 @@ Player: 입력 → AttackTransition → PlayerAttackHandler.TryStartAttack
 | 공격 유효 타격 | `OnAnimationOnFrame(intParameter)` | 현재 AttackState 계열에서 전략 타격. Monster 준비 중은 무시 |
 | Attack·Hit 종료 | `OnAnimationEnd()` | Monster 공격은 전략 완료·간격 기록, Hit·Player 공격은 기존 종료 Event/Rule |
 | Death 종료 | `OnAnimationEnd()` | `OnDeathFinished()` |
-| 데몬 슬라임 그로기·사망 종료 | `OnAnimationEnd()` | Hit 클립 종료 신호는 그로기를 끝내지 않는다. 그로기는 게임 시간으로 종료하며 사망은 `DeathState`에서 `OnDeathFinished()`로 전달한다. |
+| 지상 보스 그로기·사망 종료 | `OnAnimationEnd()` | Hit 클립 종료 신호는 그로기를 끝내지 않는다. 그로기는 게임 시간으로 종료하며 사망은 `DeathState`에서 `OnDeathFinished()`로 전달한다. |
 
 ## 6. 완료 확인과 보고
 

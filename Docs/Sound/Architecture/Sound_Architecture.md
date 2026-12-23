@@ -51,8 +51,8 @@ flowchart LR
 | Emitter | 위치·부착 | 내는 소리 |
 | --- | --- | --- |
 | `PlayerSoundEmitter` | `FSM/Player/Handler`, Player Prefab | 점프·Dash 진입, 낙하 후 착지, 발걸음, 공격 휘두르기(`Performed`), 피격·사망 |
-| `MonsterSoundEmitter` | `FSM/Agent/Handler`, `BasicMonster`·`BasicFlyingMonster`·`DemonSlime` | 공격 시작(`IEnemyAttackEvents.AttackBegan`), 피격, 사망. 공격음은 공격 SO의 `_startSound`, 피격·사망 Cue는 변형 Prefab에서 지정한다. |
-| `BossEngageSoundEmitter` | `FSM/Boss/Controller`, `DemonSlime` | 교전 시작 때 등장음 1회 |
+| `MonsterSoundEmitter` | `FSM/Agent/Handler`, `BasicMonster`·`BasicFlyingMonster`·`Cinder` | 공격 시작(`IEnemyAttackEvents.AttackBegan`), 피격, 사망. 공격음은 공격 SO의 `_startSound`, 피격·사망 Cue는 변형 Prefab에서 지정한다. |
+| `BossEngageSoundEmitter` | `FSM/Boss/Controller`, `Cinder` | 교전 시작 때 등장음 1회 |
 
 - 공격음은 Attack State 진입 때 `EnemyAttackHandler.BeginAttack`이 시작한 공격의 Cue를 낸다. 공격마다 Cue가 달라 같은 대상도 공격별 소리가 다르다. 보스 연계 공격은 단계마다 State에 다시 들어가므로 단계마다 낸다. 후속 공격(불덩이·어깨 탄환)은 투사체가 소리를 낸다.
 - 보스 공격은 시작음과 별도로 타격 순간 소리를 낸다. 공용 기반 `GroundedBossBoxAttackSO`의 `_impactSound`를 타격 적용(`ApplyHit`·`TryApplyHitOnce`) 때 재생하며, 적중 여부와 관계없이 난다. 콤보·던지기·포효는 타격 프레임, 도약은 실제 착지 순간이다. 착지 없이 시간 초과로 끝나면 내지 않는다.

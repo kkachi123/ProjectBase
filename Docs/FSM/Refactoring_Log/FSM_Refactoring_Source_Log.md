@@ -801,6 +801,14 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 2026-12-23 Unity 컴파일 오류가 없었고 데몬 슬라임 SO 17개와 Prefab에서 누락된 스크립트가 없었다. 보스방에서 정리 전후 전투를 각각 게임 시간 약 155초씩 기록했다. 공격 5종의 타격·착지·종료 시점, 검기 높이와 경고 띠, 체력 50% 그로기 1초, 사망 처리가 일치했고 새 Console 오류는 없었다.
 - Player 위치를 옮기고 체력을 채우며 자동으로 기록했다. 실제 입력으로 싸운 확인은 하지 않았다.
 
+### 4.76 잿불 악마 연결과 데몬 슬라임 삭제
+
+- 새 보스는 공용 지상 보스 스크립트를 그대로 쓰고, 근거리 3콤보·포효·일어남은 데이터와 Animator로 만들었다. 코드는 그림만으로 표현할 수 없는 두 곳만 바꿨다.
+- `SplitProjectile2D`를 추가하고 `AgentProjectile2D`의 `Initialize`와 `Advance`를 재정의할 수 있게 했다. 벌어지는 동안 판정을 끄고 직진 시작점에서 켜 경고 띠와 피해 구간을 맞췄다.
+- `GroundedBossLeapAttackSO.IsTravelLeap`을 추가해 연속 도약 전 벽으로 가는 도약만 이동 착지로 구분했다. 값은 `BossAttackContext`를 거쳐 Animator의 `IsTravelLanding`으로 전달한다.
+- `Boss/DemonSlime/` 에셋과 `GroundedBossHowlingSO`를 삭제했다. 삭제 전 GUID로 검색해 다른 Scene·Prefab·데이터의 참조가 없음을 확인했다.
+- 2026-12-23 삭제 후 컴파일 오류와 누락된 참조가 없었고, 보스방에서 교전부터 처치·엔딩까지 다시 확인했다. 자세한 근거는 [연결 결과](../../Character/Work/Result/Cinder_Unity_Connection_Result.md)에 있다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.
