@@ -6,7 +6,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 동작(FSM) 상태와 남
 
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
-| Player | 구현 완료/검증 필요 | SPUM 기사 외형으로 이동·Dash·콤보·공중 공격·피격·사망을 확인했다. 세부 입력 경계와 공격 범위 비교가 남았다. |
+| Player | 구현 완료/검증 필요 | Pixelcore 기사 외형으로 이동·Dash·콤보·공중 공격·피격·사망과 공격 범위를 확인했다. 세부 입력 경계 확인이 남았다. |
 | 지상 Monster | 구현 완료/검증 필요 | Goblin·Skeleton의 순찰·추적·일반/배후 공격·상실 대기·복귀·피격·사망을 확인했다. 공격 범위와 밸런스 확인이 남았다. |
 | Flying Monster | 구현 완료/검증 필요 | Flying Eye의 세 공격·후퇴 간격·넉백·투사체 수명을 확인했다. 중단 시점과 판정 경계 확인이 남았다. |
 | Boss 1종 | 완료 | 잿불 악마의 거리별 A~D 선택, 1회 그로기와 일어남, Player 사망 후 재도전, 처치 후 엔딩을 확인했다. [연결 결과](../Character/Work/Result/Cinder_Unity_Connection_Result.md) |
@@ -20,13 +20,11 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 동작(FSM) 상태와 남
 
 ### Player
 
-현재 Player는 SPUM 기사(`Player_SPUM`)이고, 지상 콤보에는 끝 동작이 없으며 공중 공격은 공중에서 한 번만 쓴다.
+현재 Player는 Pixelcore 기사(`Knight_Anim`)이고, 지상 1타·2타 뒤에는 복귀 동작이 있으며 공중 공격은 공중에서 한 번만 쓴다. 공격별 판정은 [Player 기사 교체 결과](../Character/Work/Result/Knight_Player_Replacement_Result.md#최종-공격)에 있다.
 
 - [ ] 지상 콤보 1→2→3에서 빠른 연타와 다음 타 분기 직전·직후 입력이 다음 타를 한 번만 잇고, 최종타 뒤 입력이 새 공격으로 새지 않는다.
-- [ ] 공중 공격의 1회 제한, 공격 중 착지, 공격 후 이동·점프 재개 시점이 자연스럽다.
 - [ ] 공격·Dash 중 피격과 사망, Hit 종료 후 복귀에서 스태미나·속도·Trigger가 정리된다.
 - [ ] Jump·Fall·착지, Dash 반복·벽 접촉·공중 Dash 뒤 착지 초기화가 맞다.
-- [ ] 바뀐 외형(배율 1.6)에 맞춰 단계별 타격 범위를 Combat Editor 표시와 실제 판정으로 비교하고 조정한다.
 
 ### 지상 Monster
 

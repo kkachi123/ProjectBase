@@ -28,7 +28,7 @@
 | 입력·선택 정책 | `Player/Input/PlayerInput.cs`, `PlayerInputCommands.inputactions`, `Player/Attack/PlayerAttackHandler.cs` |
 | 범위 편집 | `Assets/Editor/AgentCombat/`의 `AgentCombatEditor.cs`, `AgentAttackHandlerEditor.cs` |
 
-Animator·Clip은 `Assets/Art/Character/Controllers/Player/Player_SPUM.controller`와 `Assets/Art/Character/Animations/Player/`의 `ATTACK*.anim`을 기준으로 확인한다. 이름이 같은 지상 3타·공중 State는 계층 경로로 구분한다.
+Animator·Clip은 `Assets/Prefabs/Agent/Player/Animations/`의 `Knight_Anim.controller`와 `Knight_Attack*.anim`, `Knight_AirAttack.anim`을 기준으로 확인한다. 지상 1타·2타 뒤에는 `AttackEnd1`·`AttackEnd2` State가 복귀 동작을 재생한다.
 
 ## 2. 지정 모션에서 시작하는 작업 순서
 
@@ -37,7 +37,7 @@ Animator·Clip은 `Assets/Art/Character/Controllers/Player/Player_SPUM.controlle
 | 1. 모션·요구 확인 | 지정 Clip의 공격·회복 구간, 사용할 역할·발동 방식·타격 시점 결정 |
 | 2. 설정·전략 구성 | 실행 방식에 맞는 공격 SO를 생성하고 내부 단계별 수치 설정. AttackDefinition에 모션 선택값·SO 등록 |
 | 3. 선택 경로 연결 | 기존 역할은 SO 교체만 수행. 새 발동 조건·역할이 필요할 때만 TryStartAttack의 선택 정책 확장 |
-| 4. Animator 연결 | Attack 내부의 진입점·모션·콤보/종료 분기·공통 출구 연결 |
+| 4. Animator 연결 | Base Layer의 진입 조건·모션·콤보/종료 분기·Exit 연결 |
 | 5. Event·Prefab 연결 | 타격·종료 Event와 실제 Animator·Proxy·Handler·SO 참조 연결 |
 | 6. 검증 | 컴파일·설정 확인 후 CLI `eval`과 가상 입력으로 진입·타격·종료·중단 확인 |
 
@@ -146,7 +146,7 @@ Base Layer
 ```
 
 1. 기존 외부 상태의 `IsAttack == true` 진입 경로를 재사용한다. 새 모션마다 Base Layer에 직접 진입 전이를 복제하지 않는다.
-2. 기존 모션 교체는 대응 State의 Motion을 변경하고 진입값을 유지한다. 독립 공격은 Attack 내부에 State 또는 필요한 Sub State Machine을 추가한다.
+2. 기존 모션 교체는 대응 State의 Motion을 변경하고 진입값을 유지한다. 독립 공격은 Base Layer에 State 또는 필요한 Sub State Machine을 추가한다.
 3. 독립 공격의 Entry 조건은 `IsAttack == true` AND `AttackType == 해당 모션값`으로 연결한다. 콤보는 첫 공격으로 진입한다. Entry 조건 누락·값 중복·의도하지 않은 Default State 진입을 확인한다.
 4. Handler의 SetAttackType이 공용 SetAttack(true)보다 먼저 호출되는 현재 순서를 유지한다. 전략과 모션값은 시작 판정에서 함께 고정한다.
 
@@ -179,7 +179,7 @@ Base Layer
 - Proxy·Controller의 `intParameter`는 일반 정수 전달용이며, 공격 경로에서만 `attackStep`으로 해석한다. 현재 OnFrame 처리 대상은 AttackState 계열이다.
 - 실제 Unity Animator와 Proxy는 같은 GameObject에 연결한다. 기존 함수 이름·Event 시점을 임의로 바꾸지 않는다.
 - 타격 Handler의 `_targetLayer`, 기존 SO 값·GUID·Prefab Override를 보존한다. 역할별 Attack과 AnimatorAttackType은 Player 루트의 `PlayerAttackHandler`에 설정한다.
-- 지정·신규 Clip은 `Assets/Art/Character/Animations/Player/`(원본 동작은 SPUM `CustomAnimation/`), 공격 SO는 `Assets/Prefabs/Agent/Player/ScriptableObjects/Attacks/`, 전용 SO 전략 클래스는 `Assets/Scripts/FSM/Player/Attack/AttackStrategy/`에 배치한다. 기존 사용자 경로·공유 에셋은 필요 없이 이동하지 않는다.
+- 지정·신규 Clip은 `Assets/Prefabs/Agent/Player/Animations/`(그림 원본은 `PixelcoreWork`의 `Knight`), 공격 SO는 `Assets/Prefabs/Agent/Player/ScriptableObjects/Attacks/`, 전용 SO 전략 클래스는 `Assets/Scripts/FSM/Player/Attack/AttackStrategy/`에 배치한다. 기존 사용자 경로·공유 에셋은 필요 없이 이동하지 않는다.
 - Scene·Prefab·Animator·Clip·SO는 Unity Editor API로 변경한다. CLI는 샌드박스 밖에서 실행한다. 미저장 Scene을 자동 저장·재로드하지 않으며, 연결 불가 시 수동 설정 위치·값을 안내한다.
 - 코드 주석은 짧은 단답형으로 작성한다. 과도한 throw 검증·중복 null 체크·임시 Migration·Verification 스크립트를 추가하지 않는다.
 
