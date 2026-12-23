@@ -8,6 +8,7 @@ public class PlayerInteractionHandler : MonoBehaviour
     [SerializeField] private LayerMask _interactLayer;
 
     private PlayerInput _playerInput;
+    private Health _health;
 
     private readonly Collider2D[] _hitBuffer = new Collider2D[8];
     private ContactFilter2D _contactFilter;
@@ -16,6 +17,7 @@ public class PlayerInteractionHandler : MonoBehaviour
     private void Awake()
     {
         _playerInput = GetComponent<PlayerInput>();
+        _health = GetComponent<Health>();
 
         _contactFilter = new ContactFilter2D();
         _contactFilter.SetLayerMask(_interactLayer);
@@ -54,6 +56,8 @@ public class PlayerInteractionHandler : MonoBehaviour
     private void TryInteract()
     {
         if (Managers.Instance.Game.State != GameManager.GameState.Playing) return;
+        // 쓰러진 뒤 리스폰을 기다리는 동안에는 상호작용하지 않는다.
+        if (_health.IsDead.Value) return;
         if (_nearbyTarget == null) return;
         _nearbyTarget.Interact();
     }

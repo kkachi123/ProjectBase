@@ -3523,7 +3523,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1380312541}
   - component: {fileID: 1380312546}
-  - component: {fileID: 1380312545}
   - component: {fileID: 1380312544}
   - component: {fileID: 1380312543}
   - component: {fileID: 1380312542}
@@ -3598,21 +3597,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossEndingTrigger
   _bossHealth: {fileID: 2069990546}
   _delayAfterDeath: 1
---- !u!114 &1380312545
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1380312540}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a5874005da7ce441992b113399d802f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossDefeatRecord
-  _boss: {fileID: 11400000, guid: d9fbfc8f0a253ea4080200839474df5a, type: 2}
-  _bossHealth: {fileID: 2069990546}
-  _checkpointEntry: {fileID: 90963556}
 --- !u!114 &1380312546
 MonoBehaviour:
   m_ObjectHideFlags: 0
