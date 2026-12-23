@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    public enum GameState { Playing, Paused, GameOver }
+    public enum GameState { Playing, Paused }
 
     public GameState State { get; private set; } = GameState.Playing;
 
@@ -25,12 +25,6 @@ public class GameManager : MonoBehaviour
     public void Reset()
     {
         State = GameState.Playing;
-    }
-
-    public void TriggerGameOver()
-    {
-        State = GameState.GameOver;
-        Time.timeScale = 0f;
     }
 }
 }

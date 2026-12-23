@@ -2,7 +2,8 @@ namespace ProjectRE
 {
     using System;
 
-    public class TestPlayerManager
+    /// <summary>현재 Player와 그 입력을 보관하고 교체를 알린다.</summary>
+    public class PlayerManager
     {
         public event Action<PlayerController> OnPlayerChanged;
 

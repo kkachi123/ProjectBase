@@ -10,11 +10,11 @@ public class HazardReturnFlow
     private readonly MapEntryService _mapEntry;
     private readonly PlayerSpawnManager _spawnManager;
     private readonly CameraManager _camera;
-    private readonly TestPlayerManager _player;
+    private readonly PlayerManager _player;
     private readonly float _inputLockTime;
 
     public HazardReturnFlow(ScreenTransition transition, MapEntryService mapEntry,
-        PlayerSpawnManager spawnManager, CameraManager camera, TestPlayerManager player, float inputLockTime)
+        PlayerSpawnManager spawnManager, CameraManager camera, PlayerManager player, float inputLockTime)
     {
         _transition = transition;
         _mapEntry = mapEntry;

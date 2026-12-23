@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class StaminaViewComposition : MonoBehaviour
 {
-    [SerializeField] private Stamina model;
     [SerializeField] private StaminaView view;
 
     private void OnEnable()
@@ -20,20 +19,18 @@ public class StaminaViewComposition : MonoBehaviour
         if (Managers.Instance == null) return;
 
         Managers.Instance.Player.OnPlayerChanged -= BindPlayer;
-        view?.Unbind();
+        view.Unbind();
     }
 
     private void BindPlayer(PlayerController player)
     {
         if (player == null)
         {
-            model = null;
-            view?.Unbind();
+            view.Unbind();
             return;
         }
 
-        model = player.Stamina;
-        view.Bind(new StaminaViewModel(model));
+        view.Bind(new StaminaViewModel(player.Stamina));
     }
 }
 }

@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class HealthViewComposition : MonoBehaviour
 {
-    [SerializeField] private Health model;
     [SerializeField] private HealthView view;
 
     private void OnEnable()
@@ -20,20 +19,18 @@ public class HealthViewComposition : MonoBehaviour
         if (Managers.Instance == null) return;
 
         Managers.Instance.Player.OnPlayerChanged -= BindPlayer;
-        view?.Unbind();
+        view.Unbind();
     }
 
     private void BindPlayer(PlayerController player)
     {
         if (player == null)
         {
-            model = null;
-            view?.Unbind();
+            view.Unbind();
             return;
         }
 
-        model = player.Health;
-        view.Bind(new HealthViewModel(model));
+        view.Bind(new HealthViewModel(player.Health));
     }
 }
 }

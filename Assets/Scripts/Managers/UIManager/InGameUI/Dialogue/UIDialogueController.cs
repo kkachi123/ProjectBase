@@ -29,8 +29,9 @@ public class UIDialogueController : MonoBehaviour
         _contentText.text = content;
         _panel.SetActive(true);
         IsOpen = true;
-        Managers.Instance.Player.Input?.SetInputBlocked(true);
-        Managers.Instance.UI.InGameUI?.SetHUDActive(false);
+        Managers.Instance.Player.Input.SetInputBlocked(true);
+        Managers.Instance.Game.Pause();
+        Managers.Instance.UI.InGameUI.SetHUDActive(false);
     }
 
     public void UpdateContent(string content)
@@ -43,8 +44,9 @@ public class UIDialogueController : MonoBehaviour
         _onAdvance = null;
         _panel.SetActive(false);
         IsOpen = false;
-        Managers.Instance.Player.Input?.SetInputBlocked(false);
-        Managers.Instance.UI.InGameUI?.SetHUDActive(true);
+        Managers.Instance.Player.Input.SetInputBlocked(false);
+        Managers.Instance.Game.Resume();
+        Managers.Instance.UI.InGameUI.SetHUDActive(true);
     }
 
     private void OnEnable() => _advanceAction.Enable();

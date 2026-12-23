@@ -11,7 +11,7 @@
 | 맵 가장자리 이동 | 완료 | `MapEdgeExit`에 닿으면 이웃 맵으로 이동한다. 통로를 막는 벽은 화면 밖에 둔다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#8-맵-가장자리-이동) |
 | 가시 피해 복귀 | 완료 | 가시에 닿으면 피해 1을 받고 마지막 복귀 지점으로 돌아간다. 화면이 다 밝아지고 0.2초가 지날 때까지 입력을 막는다. 가시가 있는 맵 6개에 배치했다. [결과](Work/Result/Hazard_Return_Result.md) |
 | 카메라 | 완료 | 맵별 `MapRoot._cameraBounds` 안으로 카메라를 제한하고, 맵 진입 시 경계 안 위치로 즉시 맞춘다. 배경은 `MapParallaxLayer`로 원경·중경을 다르게 움직인다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#4-카메라-경계와-패럴랙스) |
-| 체크포인트·리스폰 | 완료 | `MapCheckpoint`에 닿으면 기록하고, 사망 시 체크포인트 맵을 다시 로드해 새 Player로 시작한다. 맵 안 상태는 초기화되고 월드 상태(능력·기록·강화 조각)는 유지된다. `AdventureRunManager._respawnOnDeath`를 끄면 게임 오버 흐름을 쓴다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#5-체크포인트와-리스폰) |
+| 체크포인트·리스폰 | 완료 | `MapCheckpoint`에 닿으면 기록하고, 사망 시 체크포인트 맵을 다시 로드해 새 Player로 시작한다. 맵 안 상태는 초기화되고 월드 상태(능력·기록·강화 조각)는 유지된다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#5-체크포인트와-리스폰) |
 | 에디터 실행 보조 | 완료 | 맵 Scene을 연 상태에서 Play하면 Title을 거쳐 그 맵으로 Run을 시작한다. 선택한 `MapEntryPoint`, 없으면 첫 입장 위치에 선다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#6-에디터-실행-보조) |
 | 보스방 교전 | 완료 | 기둥 사이의 장벽 충돌·수평 추적·리스폰 후 복구와 처치 기록 복원 시 보스·장벽 비활성 및 맵 카메라 경계를 확인했다. [교전 검증](../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#467-보스방-전투-구역과-카메라-수평-추적) · [복귀 검증](../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#474-데몬-슬라임-전투-통합-검증) |
 | 그레이박스 지역(2주 차) | 완료 | 맵 6개(`Map_01_Hub`~`Map_06_BossRoom`)를 문으로 연결하고 Dash 간격, 지름길 문, 몬스터·함정, 보스·엔딩, 안내 NPC를 배치했다. 새 게임부터 엔딩까지 직접 플레이로 통과를 확인했다. 숲 맵으로 대체하며 삭제했다. [결과](Work/Result/Greybox_Region_Week2_Result.md) |
@@ -33,7 +33,6 @@
 
 - **랜덤 맵:** 프로젝트 범위에 포함하지 않는다. `MapManager`, `RoomMapFactory`, `MapGenerator`, RoomTemplate 카탈로그, `RoomMapGeneratorWindow`는 코드·데이터만 보존하고 Run에서 분리했다. 랜덤 맵 EditMode 테스트(`Assets/Tests/EditMode/MapGeneration`)와 테스트 전용 `AssemblyInfo.cs`는 삭제했다.
 - **Title 복귀 메뉴:** `AdventureRunManager`가 `Playing` 상태면 `StartRun`을 건너뛰므로, Run 종료 경로 밖에서 Title로 돌아가는 기능은 `ClearRun`을 먼저 호출해야 한다. 일시정지 화면의 Title로가 이 순서를 따른다.
-- **조명 탐색:** `AdventureRunManager.PrepareLighting`과 `LightingManager`는 Run 시작 시 한 번 `FindFirstObjectByType`·`FindObjectsByType`로 기존 객체를 찾는다. 기존 코드이며 직접 할당 방식으로의 정리는 별도 작업이다.
 - **미사용 Goal:** `MapGoal` Prefab(`GoalTrigger`)은 보스 엔딩으로 대체돼 어느 맵에도 배치하지 않는다. 삭제 여부는 별도로 정한다.
 - **기존 패럴랙스:** `Assets/Scripts/Map/ParallaxLayer.cs`(`MapSystem`)는 어떤 Scene·프리팹에서도 사용하지 않는다. `Camera.main`과 이동량 누적 방식이라 맵 진입 시 카메라 순간 이동에 배경이 밀리므로 고정 맵에는 쓰지 않는다. 삭제 여부는 별도로 정한다.
 - **쓰지 않게 된 에셋:** 기존 맵을 지우면서 `Assets/Art/Map/FixedMap/Objects/Sprites/`의 `Castle_PillarBroken`·`Castle_PillarIntact`·`Castle_PillarRune`·`Castle_RockHeap`을 쓰는 곳이 없어졌다. 삭제 여부는 별도로 정한다. `Skeleton`과 `ShortcutDoor` Prefab은 마을·성 배치와 지름길 작업에서 쓴다.

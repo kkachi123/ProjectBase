@@ -20,8 +20,8 @@ public class LoadingUI : MonoBehaviour
     public void SetProgress(float value)
     {
         value = Mathf.Clamp01(value);
-        if (_progressBar != null) _progressBar.value = value;
-        if (_progressText != null) _progressText.text = $"{Mathf.RoundToInt(value * 100)}%";
+        _progressBar.value = value;
+        _progressText.text = $"{Mathf.RoundToInt(value * 100)}%";
     }
 }
 }

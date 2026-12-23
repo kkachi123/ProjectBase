@@ -10,7 +10,7 @@ namespace ProjectRE
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            TestPlayerManager player = Managers.Instance.Player;
+            PlayerManager player = Managers.Instance.Player;
             if (!player.IsCurrentPlayer(other)) return;
 
             // 무적 중이면 피해 없이 복귀만 한다. 쓰러졌으면 복귀하지 않고 리스폰을 기다린다.
