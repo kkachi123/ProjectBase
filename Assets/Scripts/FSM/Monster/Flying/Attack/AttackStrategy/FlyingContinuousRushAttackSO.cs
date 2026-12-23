@@ -45,8 +45,8 @@ namespace ProjectRE
             float move = hitTarget ? target.distance : wallDistance;
             if (move > 0f) Context.Move(Direction, move);
             _remaining -= move;
-            if (hitTarget && FirstHit is AttackHitData hit)
-                AgentAttackHitUtility2D.Apply(target.collider, hit.damage, Context.Owner.position);
+            if (hitTarget)
+                AgentAttackHitUtility2D.Apply(target.collider, Hits[0].damage, Context.Owner.position);
             if (hitTarget || wallDistance < step || _remaining <= 0.001f)
             {
                 _rushing = false;

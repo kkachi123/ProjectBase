@@ -1,8 +1,6 @@
 namespace ProjectRE
 {
-    using System;
     using System.Collections;
-    using UniRx;
     using UnityEngine;
 
     /// <summary>교전 시작에 보스 이름·체력을 보스 체력 바에 띄우고, 사망·비활성화 때 내린다.</summary>
@@ -16,7 +14,6 @@ namespace ProjectRE
         private BossEngagement _engagement;
         private Health _health;
         private BossHealthBar _bar;
-        private IDisposable _deathSubscription;
         private Coroutine _hideRoutine;
 
         private void Awake()
@@ -27,6 +24,7 @@ namespace ProjectRE
             _health = GetComponent<Health>();
             _engagement = GetComponent<BossEngagement>();
             _engagement.Engaged += ShowBar;
+            _health.Died += OnDied;
         }
 
         private void OnDestroy()
@@ -34,6 +32,7 @@ namespace ProjectRE
             if (_engagement == null) return;
 
             _engagement.Engaged -= ShowBar;
+            _health.Died -= OnDied;
         }
 
         // 리스폰·맵 이동으로 보스가 내려가면 체력 바도 바로 내린다.
@@ -43,11 +42,9 @@ namespace ProjectRE
         {
             _bar = Managers.Instance.UI.InGameUI.BossHealthBar;
             _bar.Show(_profile.DisplayName, _health);
-            _deathSubscription = _health.IsDead
-                .Where(isDead => isDead)
-                .First()
-                .Subscribe(_ => _hideRoutine = StartCoroutine(HideAfterDeath()));
         }
+
+        private void OnDied() => _hideRoutine = StartCoroutine(HideAfterDeath());
 
         private IEnumerator HideAfterDeath()
         {
@@ -58,8 +55,6 @@ namespace ProjectRE
 
         private void HideBar()
         {
-            _deathSubscription?.Dispose();
-            _deathSubscription = null;
             if (_hideRoutine != null)
             {
                 StopCoroutine(_hideRoutine);

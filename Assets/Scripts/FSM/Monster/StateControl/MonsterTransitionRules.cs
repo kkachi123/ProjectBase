@@ -15,7 +15,7 @@ namespace ProjectRE
 
                 state.Value.AddTransition(new DeathTransition(health.IsDead));
                 if (state.Key != typeof(HitState))
-                    state.Value.AddTransition(new GetHitTransition(health.CurrentHealth));
+                    state.Value.AddTransition(new GetHitTransition(health));
             }
         }
 

@@ -40,11 +40,6 @@ namespace ProjectRE
             base.Initialize();
             var playerData = (PlayerAnimationDataSO)_animationData;
 
-            _boolParameters.Clear();
-            _floatParameters.Clear();
-            _intParameters.Clear();
-            _triggerParameters.Clear();
-
             Register(_boolParameters, PlayerAnimationBoolType.Grounded, playerData.IsGroundedBool);
             Register(_boolParameters, PlayerAnimationBoolType.Jump, playerData.IsJumpBool);
             Register(_boolParameters, PlayerAnimationBoolType.Fall, playerData.IsFallBool);

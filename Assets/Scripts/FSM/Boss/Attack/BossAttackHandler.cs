@@ -30,52 +30,21 @@ namespace ProjectRE
         internal bool HasSequence => _sequenceRunner.HasSequence;
         internal bool IsComplete => ActiveAttack.IsComplete;
 
-        /// <summary>공격 원본마다 실행 슬롯을 준비하고 유효한 패턴을 개체에 등록한다.</summary>
+        /// <summary>공격 원본마다 실행 슬롯을 준비하고 패턴을 개체에 등록한다.</summary>
         internal void Initialize(ICombatAnimation animation, BossAttackContext context)
         {
             _animation = animation;
             _sequenceRunner = new BossAttackSequenceRunner(_attackInterval);
 
-            var configuredSources = new HashSet<BossAttackSO>();
-            var duplicateSources = new HashSet<BossAttackSO>();
-            foreach (var definition in _attackDefinitions)
-                if (definition.Attack != null && !configuredSources.Add(definition.Attack))
-                    duplicateSources.Add(definition.Attack);
-
             foreach (var definition in _attackDefinitions)
             {
-                var source = definition.Attack;
-                if (source == null || duplicateSources.Contains(source) || !source.CanEquip(context))
-                    continue;
-
-                var slot = RegisterAttackSlot(source, definition.AnimatorAttackType);
-                _slots.Add(source, slot);
+                var slot = RegisterAttackSlot(definition.Attack, definition.AnimatorAttackType);
+                _slots.Add(definition.Attack, slot);
                 slot.Attack.Initialize(context);
             }
 
             foreach (var sequence in _attackSequences)
-                if (sequence != null)
-                    RegisterSequence(sequence);
-        }
-
-        /// <summary>장착된 공격의 단계 순서와 패턴 시작 구간을 등록한다.</summary>
-        private void RegisterSequence(BossAttackSequenceSO sequence)
-        {
-            var sources = sequence.Steps;
-            if (sources.Count == 0)
-                return;
-
-            var steps = new BossAttackSO[sources.Count];
-            for (int i = 0; i < steps.Length; i++)
-            {
-                var source = sources[i];
-                if (source == null || !_slots.ContainsKey(source))
-                    return;
-
-                steps[i] = source;
-            }
-
-            _sequenceRunner.Add(steps, sequence.Ranges);
+                _sequenceRunner.Add(sequence.Steps, sequence.Ranges);
         }
 
         IEnumerable<(AgentAttackSO Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
@@ -146,14 +115,5 @@ namespace ProjectRE
         /// <summary>공격의 결과와 종료 시각을 Runner에 전달한다.</summary>
         protected override void OnEndAttack(EquippedAttack attack) =>
             _sequenceRunner.EndStep(attack.Attack.Result, attack.Attack.FinishedAt);
-
-        /// <summary>복제본을 정리한 뒤 슬롯과 패턴의 실행 참조를 비운다.</summary>
-        protected override void ClearRuntimeReferences()
-        {
-            base.ClearRuntimeReferences();
-            _animation = null;
-            _slots.Clear();
-            _sequenceRunner = null;
-        }
     }
 }

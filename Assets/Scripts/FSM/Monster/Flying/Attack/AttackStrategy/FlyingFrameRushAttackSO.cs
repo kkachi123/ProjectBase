@@ -36,7 +36,7 @@ namespace ProjectRE
             }
             if (parameter != 2 || _hitConsumed) return;
             _hitConsumed = true;
-            if (FirstHit is not AttackHitData hit) return;
+            AttackHitData hit = Hits[0];
 
             _hitTargets.Clear();
             GetRange(hit, out Vector2 center, out float angle);

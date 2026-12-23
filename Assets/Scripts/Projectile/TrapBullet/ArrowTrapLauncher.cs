@@ -32,12 +32,6 @@ namespace ProjectRE
 
         private void OnEnable()
         {
-            if (projectilePrefab == null || firePoint == null)
-            {
-                Debug.LogError("화살 함정에 투사체 또는 발사 위치가 지정되지 않았습니다.", this);
-                return;
-            }
-
             StartCoroutine(FireRepeatedly());
         }
 

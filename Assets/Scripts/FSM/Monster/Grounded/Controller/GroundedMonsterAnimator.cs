@@ -19,9 +19,6 @@ namespace ProjectRE
             var data = (GroundedMonsterAnimationDataSO)_animationData;
 
             base.Initialize();
-            _boolParameters.Clear();
-            _floatParameters.Clear();
-            _intParameters.Clear();
             Register(_boolParameters, GroundedMonsterAnimationBoolType.Grounded, data.IsGroundedBool);
             Register(_boolParameters, GroundedMonsterAnimationBoolType.Attack, data.IsAttackBool);
             Register(_floatParameters, GroundedMonsterAnimationFloatType.MoveSpeed, data.MoveSpeedFloat);

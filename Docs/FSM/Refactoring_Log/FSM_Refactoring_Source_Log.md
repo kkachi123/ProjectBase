@@ -818,6 +818,15 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 기사 교체 때 최상위에 모인 `Knight_Anim`의 State를 `Airborne`·`WallSlide`·`Attack` 그룹으로 다시 나눴다. Play에서 콤보 3타, 1·2타 복귀, 공중 공격 뒤 착지·낙하, 피격·사망의 클립 전환을 확인했다.
 - Editor에서 맵을 직접 실행하면 `EditorStartAbilities`가 모든 능력을 켠다. 검증 범위는 [벽 점프 결과](../Work/Result/Player_Wall_Jump_Result.md)에 있다.
 
+### 4.78 불필요한 코드 정리와 피해·사망 이벤트
+
+- [코드 규칙 점검](../../QA/Code_Rule_Audit.md)의 FSM·전투 항목을 정리했다. 작성 실수를 숨기는 검사, 결과가 같은 재검사, 파괴 직전에 참조를 비우는 코드를 지웠다. 새 클래스는 없다.
+- `Health`에 `Damaged`·`Died` 이벤트를 두고, 체력 감소를 각자 계산하던 다섯 곳과 사망을 구독하던 곳이 함께 쓰게 했다. 쓰러지는 피해에서 피격음과 사망음이 함께 나는 동작은 그대로다.
+- `AgentDamageFlash`는 체력을 Inspector로 받는다. `Player`·`BasicMonster`·`BasicFlyingMonster`·`Cinder` Prefab에 연결했다.
+- 검증 중 Cinder의 깜빡임이 사라진 것을 찾았다. Prefab에서는 꺼져 있고 `BossController`가 실행 때마다 켜고 있었다. 켜는 코드를 지웠으므로 Prefab에서 켜 두었다.
+- 2026-12-23 Play에서 실제 키로 Player의 이동·점프·공중 공격·콤보 3타·지상과 공중 Dash·벽 붙기·벽 점프를 확인했다. 피격·무적·깜빡임·사망·리스폰, Goblin·Flying Eye의 공격·피격·사망, Cinder의 공격 7종·그로기·처치, C5 엔딩, F6 처치 기록과 재입장도 확인했다. 새 Console 오류는 없었다.
+- 효과음과 화면 흔들림은 이벤트 연결만 확인했고 직접 듣거나 보지는 않았다. Skeleton은 현재 맵에 없어 실행하지 않았다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.

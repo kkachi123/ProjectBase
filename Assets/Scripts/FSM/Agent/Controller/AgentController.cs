@@ -64,13 +64,11 @@ namespace ProjectRE
         /// <summary>등록된 상태 타입으로 전환. 이전 State 종료 후 새 State 진입.</summary>
         public virtual void ChangeState(Type stateType)
         {
-            if (_states.TryGetValue(stateType, out AgentStateBase newState))
-            {
-                _currentState?.Exit();
-                _currentState = newState;
-                _currentState.Enter();
-                StateChanged?.Invoke(stateType);
-            }
+            AgentStateBase newState = _states[stateType];
+            _currentState?.Exit();
+            _currentState = newState;
+            _currentState.Enter();
+            StateChanged?.Invoke(stateType);
         }
     
         /// <summary>Animation Event를 현재 State 동작 또는 공용 종료 이벤트로 전달.</summary>

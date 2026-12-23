@@ -58,12 +58,5 @@ namespace ProjectRE
         }
 
         protected virtual void OnEndAttack(EquippedAttack attack) { }
-
-        /// <summary>해제된 공격의 예약과 실행 슬롯 참조를 비운다.</summary>
-        protected override void ClearRuntimeReferences()
-        {
-            _prepared = null;
-            _active = null;
-        }
     }
 }

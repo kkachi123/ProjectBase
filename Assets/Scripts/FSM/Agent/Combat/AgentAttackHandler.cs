@@ -22,13 +22,9 @@ namespace ProjectRE
         /// <summary>Controller가 개체 파괴 과정에서 현재 State를 종료한 뒤 호출한다.</summary>
         public void Dispose()
         {
-            ClearRuntimeReferences();
             foreach (AgentAttackSO attack in _runtimeAttacks)
                 Destroy(attack);
             _runtimeAttacks.Clear();
         }
-
-        /// <summary>복제본을 파괴하기 전에 파생 Handler의 전략·예약·실행 참조를 비운다.</summary>
-        protected abstract void ClearRuntimeReferences();
     }
 }

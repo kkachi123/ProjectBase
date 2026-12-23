@@ -86,7 +86,7 @@ Player: 입력 → AttackTransition → PlayerAttackHandler.TryStartAttack
 | 보스 전투 구성 예시 | `Assets/Prefabs/Agent/Boss/Cinder/Cinder.prefab`의 `BossController`, `GroundedBossCombatSetup`, `BossEncounter`, `BossAttackHandler` |
 
 - `BasicMonster.prefab`은 Stat·Motor 데이터가 비어 있는 템플릿이다. `Goblin.prefab`을 연결 사례로 삼고 Variant에 종별 참조를 채운다.
-- Root에는 Controller·Setup·Animator 어댑터·Motor·Rigidbody2D·Collider2D·Health와 대상에 필요한 타격·감지 부품을 둔다. 일반 몬스터의 행동은 Factory·State·전이 규칙으로 구성한다. Visual에는 SpriteRenderer·실제 Unity Animator·Proxy를 둔다.
+- Root에는 Controller·Setup·Animator 어댑터·Motor·Rigidbody2D·Collider2D·Health와 대상에 필요한 타격·감지 부품을 둔다. 일반 몬스터의 행동은 Factory·State·전이 규칙으로 구성한다. Visual에는 SpriteRenderer·실제 Unity Animator·Proxy를 둔다. 피격 깜빡임이 필요하면 `AgentDamageFlash`도 켠 상태로 두고 `Health`에 Root의 체력을 연결한다.
 - 같은 행동이면 Override로 Idle·Move·Attack·Hit·Death Clip을 교체한다. 새 State·parameter·분기는 기반 Animator Controller를 확장해야 한다.
 - Collider의 피해 수신 컴포넌트와 CombatHandler의 `TryGetComponent` 판정, 대상 LayerMask·공격 범위·방향을 확인한다. PPU·pivot·Visual scale·Collider를 함께 조정한다. 현재 Motor는 Root scale을 x=±1, y=z=1로 설정하므로 외형 크기는 Visual에서 조절한다.
 - 원본 에셋·기존 GUID를 보존한다. Scene·Prefab·Animator·Clip·SO 편집은 연결된 Unity Editor의 CLI/MCP·Editor API로 수행하고 YAML 참조를 직접 수정하지 않는다. 사용자 Scene의 dirty·Play 상태와 기존 배치를 보존한다.

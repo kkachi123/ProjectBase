@@ -13,13 +13,6 @@ namespace ProjectRE
         private BossCombatRuntime _combat;
         private AgentPlayerConnection _playerConnection;
         private PlayerController _boundPlayer;
-        private AgentDamageFlash _damageFlash;
-
-        protected override void Awake()
-        {
-            base.Awake();
-            _damageFlash = GetComponentInChildren<AgentDamageFlash>(true);
-        }
 
         protected override void Start()
         {
@@ -40,9 +33,6 @@ namespace ProjectRE
         private void Activate()
         {
             _playerConnection.Connect();
-            if (_damageFlash != null)
-                _damageFlash.enabled = true;
-
             _combat.DeathAnimation.SetDeath(false);
             ChangeState(Health.IsDead.Value ? typeof(DeathState) : _combat.InitialState);
         }
@@ -85,8 +75,6 @@ namespace ProjectRE
             BindPlayer(null);
             ExitCurrentState();
             _combat.MovementStop.Stop();
-            if (_damageFlash != null)
-                _damageFlash.enabled = false;
         }
 
         protected override void OnDestroy()

@@ -6,7 +6,6 @@ namespace ProjectRE
     public abstract class InputRequestTransition : IEventTransitionRule
     {
         private readonly bool _keepRequestUntilStart;
-        private bool _isSubscribed;
         private bool _requested;
 
         /// <param name="keepRequestUntilStart">true면 시작 조건이 충족될 때까지 요청을 유지하고, false면 한 번 평가한 뒤 소비한다.</param>
@@ -26,21 +25,12 @@ namespace ProjectRE
 
         public void Subscribe()
         {
-            if (_isSubscribed)
-                return;
-
             AddRequestListener(OnRequested);
-            _isSubscribed = true;
         }
 
         public void Unsubscribe()
         {
-            if (_isSubscribed)
-            {
-                RemoveRequestListener(OnRequested);
-                _isSubscribed = false;
-            }
-
+            RemoveRequestListener(OnRequested);
             _requested = false;
         }
 

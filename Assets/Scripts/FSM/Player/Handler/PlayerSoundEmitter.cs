@@ -2,7 +2,6 @@ namespace ProjectRE
 {
     using System;
     using System.Collections.Generic;
-    using UniRx;
     using UnityEngine;
 
     /// <summary>Player의 상태 진입·이동·공격·피격·사망을 효과음으로 연결한다.</summary>
@@ -29,7 +28,6 @@ namespace ProjectRE
         private AgentMeleeHitHandler2D _hitHandler;
         private Rigidbody2D _body;
         private SoundManager _sound;
-        private readonly CompositeDisposable _subscriptions = new();
         private Dictionary<Type, SoundCue> _enterCues;
         private Type _currentState;
         private float _landedTime = float.NegativeInfinity;
@@ -62,15 +60,8 @@ namespace ProjectRE
 
             _hitHandler.Performed += OnAttackPerformed;
             _footstepRelay.Stepped += OnFootstep;
-
-            Health health = _controller.Health;
-            health.CurrentHealth.Pairwise()
-                .Where(change => change.Current < change.Previous)
-                .Subscribe(_ => _sound.Play(_damaged))
-                .AddTo(_subscriptions);
-            health.IsDead.Where(isDead => isDead)
-                .Subscribe(_ => _sound.Play(_death))
-                .AddTo(_subscriptions);
+            _controller.Health.Damaged += OnDamaged;
+            _controller.Health.Died += OnDied;
         }
 
         private void OnDestroy()
@@ -80,7 +71,8 @@ namespace ProjectRE
             _controller.StateChanged -= OnStateChanged;
             _hitHandler.Performed -= OnAttackPerformed;
             _footstepRelay.Stepped -= OnFootstep;
-            _subscriptions.Dispose();
+            _controller.Health.Damaged -= OnDamaged;
+            _controller.Health.Died -= OnDied;
         }
 
         private void OnStateChanged(Type stateType)
@@ -108,5 +100,7 @@ namespace ProjectRE
         }
 
         private void OnAttackPerformed() => _sound.Play(_attackSwing);
+        private void OnDamaged() => _sound.Play(_damaged);
+        private void OnDied() => _sound.Play(_death);
     }
 }

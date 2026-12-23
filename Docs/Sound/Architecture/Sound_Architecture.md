@@ -35,12 +35,12 @@ flowchart LR
     subgraph P["Player"]
         PC["PlayerController<br>StateChanged"] --> PSE[PlayerSoundEmitter]
         PH["AgentMeleeHitHandler2D<br>Performed"] --> PSE
-        PHP["Health<br>감소 · 사망"] --> PSE
+        PHP["Health<br>Damaged · Died"] --> PSE
         FR["AnimationFootstepRelay<br>Stepped"] --> PSE
     end
     subgraph MB["Monster·Boss"]
         AH["EnemyAttackHandler<br>AttackBegan"] --> MSE[MonsterSoundEmitter]
-        AC["AgentController<br>Health"] --> MSE
+        AC["Health<br>Damaged · Died"] --> MSE
         BE["BossEngagement<br>Engaged"] --> BSE[BossEngageSoundEmitter]
     end
     PSE --> SM[SoundManager]

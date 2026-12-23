@@ -1,5 +1,6 @@
 namespace ProjectRE
 {
+using System;
 using UnityEngine;
 using UniRx;
 
@@ -18,6 +19,11 @@ public class Health : MonoBehaviour, IDamageable
 
     private BoolReactiveProperty _isDead = new BoolReactiveProperty();
     public IReadOnlyReactiveProperty<bool> IsDead => _isDead;
+
+    /// <summary>피해로 체력이 줄어든 직후 알립니다. 쓰러지는 피해에서도 `Died`보다 먼저 알립니다.</summary>
+    public event Action Damaged;
+    /// <summary>체력이 0이 되어 쓰러진 순간 알립니다.</summary>
+    public event Action Died;
 
     private float _hitInvulnerabilityDuration;
     private float _invulnerableUntil;
@@ -55,18 +61,19 @@ public class Health : MonoBehaviour, IDamageable
     {
         // Unity가 갱신하는 게임 시각을 피해 요청 시 읽어 무적 종료 시각과 비교한다.
         float now = Time.time;
-        if (_isDead.Value || damageAmount <= 0f || (_hitInvulnerabilityDuration > 0f && now < _invulnerableUntil))
-            return false;
-
-        float currentHealth = _currentHealth.Value;
-        float nextHealth = Mathf.Max(currentHealth - damageAmount, 0f);
-        if (nextHealth >= currentHealth)
+        if (_isDead.Value || damageAmount <= 0f || now < _invulnerableUntil)
             return false;
 
         // 체력 변경 알림은 즉시 전달된다. 구독 중에 들어오는 후속 피해도 막도록 무적 종료 시각을 먼저 기록한다.
         _invulnerableUntil = now + _hitInvulnerabilityDuration;
-        _currentHealth.Value = nextHealth;
-        if (_currentHealth.Value <= 0) _isDead.Value = true;
+        _currentHealth.Value = Mathf.Max(_currentHealth.Value - damageAmount, 0f);
+        Damaged?.Invoke();
+        if (_currentHealth.Value <= 0f)
+        {
+            _isDead.Value = true;
+            Died?.Invoke();
+        }
+
         return true;
     }
 }

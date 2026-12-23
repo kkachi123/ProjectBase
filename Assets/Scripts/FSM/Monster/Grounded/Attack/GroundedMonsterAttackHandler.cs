@@ -58,11 +58,5 @@ namespace ProjectRE
             if (ActiveAttack.Status == GroundedMonsterAttackStatus.Completed)
                 StartCooldown(_cooldown, ActiveAttack.AttackInterval, Time.time);
         }
-
-        protected override void ClearRuntimeReferences()
-        {
-            base.ClearRuntimeReferences();
-            _target = null;
-        }
     }
 }
