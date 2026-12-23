@@ -28,7 +28,7 @@ namespace ProjectRE
                 Changed?.Invoke();
         }
 
-        /// <summary>key는 `맵 Scene 이름/고유 Id` 형식이다.</summary>
+        /// <summary>key는 `MapRecordKey`로 만든다.</summary>
         public bool HasRecord(string key) => _records.Contains(key);
 
         public void AddRecord(string key)

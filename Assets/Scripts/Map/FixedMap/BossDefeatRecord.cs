@@ -10,15 +10,15 @@ namespace ProjectRE
     /// </summary>
     public class BossDefeatRecord : MonoBehaviour
     {
-        [Tooltip("맵 Scene 안에서 고유한 Id입니다. 저장 파일의 기록 키가 되므로 배포 후 바꾸지 않습니다.")]
-        [SerializeField] private string _id;
+        [Tooltip("처치를 기록할 보스입니다. 프로필의 Id가 저장 파일의 기록 키가 됩니다.")]
+        [SerializeField] private BossProfile _boss;
         [SerializeField] private Health _bossHealth;
         [Tooltip("처치 후 이어하기·리스폰 위치로 등록할 입장 위치입니다.")]
         [SerializeField] private MapEntryPoint _checkpointEntry;
 
         private IDisposable _deathSubscription;
 
-        private string RecordKey => MapRecordKey.ForMapObject(this, _id);
+        private string RecordKey => MapRecordKey.ForBoss(_boss);
 
         private void Awake()
         {
