@@ -1,6 +1,6 @@
 # 진행 시스템 개발 진행 현황
 
-월드 상태·저장·능력 해금처럼 플레이 진행을 기록하고 이어 주는 시스템의 개발·검증 상태를 정리한다. 동작 기준은 [게임 기획서 5절](../GameDesign/Game_Design_Document.md#5-시스템), 주차 일정은 [1차 완성본 제작 마일스톤](../GameDesign/First_Build_Milestones.md)을 따른다.
+월드 상태·저장·능력 해금처럼 플레이 진행을 기록하고 이어 주는 시스템의 개발·검증 상태를 정리한다. 동작 기준은 [게임 기획서 5절](../GameDesign/Game_Design_Document.md#5-시스템), 단계 일정은 [2차 완성본 제작 마일스톤](../GameDesign/Second_Build_Milestones.md)을 따른다.
 
 ## 현재 상태
 
@@ -22,8 +22,14 @@
 | 장비 | 완료 | `EquipmentPickup`이 획득 즉시 장착 장비 Id를 월드 상태에 기록하고(데이터 버전 3), `PlayerEquipmentApplier`가 공격력·최대 체력에 반영한다. 리스폰·이어하기 후에도 유지된다. 무기는 맵 2, 방어구는 맵 4에 있다. |
 | 획득 알림·저장 표시 | 완료 | 획득 지점이 `ProgressNotifications`로 알림 문구를 보내 HUD에 띄운다. `SaveService.Saved` 때 HUD 오른쪽 아래에 "저장됨"을 잠깐 표시한다. |
 | 상태별 NPC 대사 | 완료 | `NPCDialogue`가 `DialogueSelector` 구현이 고른 대사를 재생한다. 안내 NPC는 `AbilityDialogueSelector`로 Dash 해금 전후 대사를 바꾼다. |
+| 진행 조건 | 미시작 | 보스 처치·능력·모두 만족 조건으로 숲 → 마을 길, 성문, 콤보 전수 제단을 연다. |
+| 벽 점프·콤보 단계 해금 | 미시작 | `AbilityDefinition`을 추가하고 `AbilityPickup`으로 해금한다. 동작은 [FSM 진행 현황](../FSM/FSM_Progress.md)에서 다룬다. |
+| 체력 강화 조각 | 미시작 | 조각 2개마다 최대 체력 +1. 월드 상태에서 다시 계산해 적용한다. |
+| 맵 방문 기록 | 미시작 | 지도 화면이 쓸 맵 연결 데이터와 방문 기록을 저장한다. |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분한다.
+
+월드 상태는 맵 Scene 이름으로 기록하므로, 게임 맵을 새 맵으로 대체하면 기존 저장 파일은 쓸 수 없다. 대체할 때 데이터 버전을 올린다.
 
 ## 문서 운영
 

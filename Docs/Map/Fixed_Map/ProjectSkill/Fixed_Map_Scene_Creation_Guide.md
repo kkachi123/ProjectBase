@@ -1,13 +1,16 @@
 # 고정 맵 Scene 제작 가이드
 
-새 고정 맵 Scene을 만들거나 수정할 때 사용하는 작업 지침이다. **맵 Scene에는 맵 데이터만 두고, Player·카메라·UI·상주 시스템은 Play 씬에 둔다.** 로드 흐름은 [고정 맵 Scene 로드 구조](../Architecture/Fixed_Map_Scene_Loading_Architecture.md)를 참고한다. 예시는 `Assets/Scenes/Build/Maps/Map_01_Hub.unity`다.
+새 고정 맵 Scene을 만들거나 수정할 때 사용하는 작업 지침이다. **맵 Scene에는 맵 데이터만 두고, Player·카메라·UI·상주 시스템은 Play 씬에 둔다.** 로드 흐름은 [고정 맵 Scene 로드 구조](../Architecture/Fixed_Map_Scene_Loading_Architecture.md)를 참고한다. 지형·배경 예시는 `Assets/Scenes/Tests/`의 디자인 확인용 Scene, 문·체크포인트·몬스터·보스방 예시는 `Assets/Scenes/Build/Maps/`의 `Map_01`~`06`이다.
+
+확인용 Scene 19개는 [2차 마일스톤](../../../GameDesign/Second_Build_Milestones.md) 5단계에서 게임 맵으로 바꾸고 `Map_01`~`06`을 대체한다. 아래에서 **기존 맵**은 `Map_01`~`06`을 뜻하며, 대체를 마치면 기존 맵 설명도 지운다.
 
 ## 1. Scene 생성과 등록
 
 - `Assets/Scenes/Build/Maps/`에 `Map_{이름}.unity`로 만든다.
 - Build Settings에 등록한다. 등록되지 않은 Scene은 Unity 로드 오류가 난다. 문·체크포인트의 입장 id가 `MapRoot._entryPoints`에 없으면 `MapRoot` 오류 로그가 남는다.
 - 카메라, Global Light, EventSystem, Player, `Managers`를 넣지 않는다. 새 Scene 기본 템플릿에 포함된 카메라·조명은 삭제한다.
-- 지형은 karsiori WOODS 타일, 배경은 karsiori 배경 레이어로 표시한다. 문·체크포인트·획득 지점·NPC와 랜드마크는 Castle·Cave 시트의 Sprite로 표시한다(7절). 기존 환경·장식 프리팹은 사용하지 않는다.
+- 지형·배경·소품은 `Assets/Art/Map/FixedMap/`의 직접 만든 그림을 쓴다. 그림 규칙과 공용 신호는 [월드 설계서](../../../GameDesign/World_Design.md#맵-디자인), 맵별 부품 이름은 [맵 디자인 결과](../../../GameDesign/Work/Result/Map_Design_Result.md#맵별-scene과-부품)를 따른다.
+- 불·등불·안개처럼 여러 맵에 놓는 소품은 `Assets/Prefabs/Map/Environment/`의 `Forest_*`·`Village_*`·`Castle_*` Prefab을 쓴다.
 
 ## 2. 필수 구성
 
@@ -15,11 +18,10 @@
 | --- | --- |
 | `MapRoot` | Scene 루트에 하나만 둔다. `_entryPoints`에 Scene의 `MapEntryPoint`를 모두 할당하고, `_cameraBounds`를 지형 바깥 테두리(벽·바닥 타일 외곽)에 맞춘다. Scene 뷰의 노란 사각형으로 확인한다. |
 | `EntryPoint_{id}` | `MapEntryPoint` 컴포넌트와 고유 `_id`. 위치는 지면에서 1칸 위로 둔다. Player는 아래 1.5칸 안의 바닥을 찾아 그 위에 선다. 떨어지며 도착해야 하는 곳은 바닥에서 1.5칸보다 높게 둔다. 시작 맵은 Run 설정 `_startEntryId`(기본 `Start`)와 같은 id가 있어야 한다. 문으로 들어오는 위치는 `From{출발 맵}`처럼 이름 짓는다. |
-| `Grid/Ground` | 충돌 지형 Tilemap. 렌더러는 끈다. 아래 규칙을 따른다. |
-| `Grid/GroundArt` | 표시용 지형 Tilemap. `Ground`와 같은 칸을 `WOODS_Ground`로 칠한다. 아래 규칙을 따른다. |
+| 지형 | 타일 지형(`Grid/Ground`·`Grid/GroundArt`)이나 구조물 지형(`Solids`·`Structure`)으로 만든다. [3절](#3-지형)을 따른다. |
 | `Door_To_{대상 맵}` | `Assets/Prefabs/Map/FixedMap/MapDoor.prefab`. 바닥(지면 윗면)에 두고 `_targetScene`·`_targetEntryId`를 설정한다. 대상 맵에는 돌아오는 문과 입장 위치를 함께 둔다. |
 | `EdgeExit_To_{대상 맵}` | 바깥끼리 이어진 맵의 가장자리. `Assets/Prefabs/Map/FixedMap/MapEdgeExit.prefab`을 두고 `_targetScene`·`_targetEntryId`와 Collider 크기를 설정한다. 배치 규칙은 아래 [맵 가장자리](#맵-가장자리)를 따른다. |
-| `Background` | 하위에 레이어 오브젝트를 두고 `MapParallaxLayer`의 `_factor`를 원경일수록 크게 설정한다. 숲 배경 구성은 아래 6절을 따른다. |
+| `Background` | 하위에 레이어 오브젝트를 두고 `MapParallaxLayer`의 `_factor`를 원경일수록 크게 설정한다. [6절](#6-배경)을 따른다. |
 | `Checkpoint_{이름}` | 선택. `Assets/Prefabs/Map/FixedMap/MapCheckpoint.prefab`을 입장 위치처럼 지면 바로 위(y = 지면 + 1)에 두고, `MapEntryPoint._id`를 맵 안에서 고유하게 바꾼 뒤 `MapRoot._entryPoints`에 추가한다. 닿으면 체력이 회복되고, 현재 체크포인트는 `CheckpointAnimatorIndicator`가 파란 물 애니메이션으로 표시한다(나머지는 빨간 물). 리스폰은 이 맵을 다시 로드하므로 맵 안의 몬스터·문·아이템은 초기 상태가 된다. |
 | `{능력}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/AbilityPickup.prefab`(보물상자)을 문처럼 지면 높이(바닥 칸 윗면)에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 `_ability`(예: `@Data/Ability/Dash.asset`)를 설정한다. `E`로 열면 획득되고, 열린 모습을 0.6초 보인 뒤 알림과 함께 사라진다. 한 번 얻으면 월드 상태에 기록돼 다시 나타나지 않는다. |
 | `{장비}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/EquipmentPickup.prefab`(보물상자)을 지면 높이에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 장비 정의(`EquipmentDefinition`)를 설정한다. 정의는 `EquipmentCatalog`에 들어 있어야 이어하기 때 수치가 반영된다. `E`로 열면 바로 장착되고 다시 나타나지 않는다. 상자 색은 배치의 `Visual` Animator Controller로 정한다(7절). |
@@ -35,13 +37,21 @@
 
 맵 오브젝트끼리의 참조는 Inspector로 할당하고, Player는 `Managers.Instance.Player.CurrentPlayer`로 참조한다. `Find`·`GetComponentsInChildren` 같은 런타임 탐색은 쓰지 않는다. 상주 객체의 이벤트를 구독하면 `OnDisable`에서 해제한다.
 
-## 3. 충돌 지형 Tilemap
+## 3. 지형
+
+| 방식 | 쓰는 맵 | 충돌 | 표시 |
+| --- | --- | --- | --- |
+| 타일 지형 | F1~F4, F6, V1, V3, V6, 기존 맵 | `Grid/Ground` Tilemap | `Grid/GroundArt` Tilemap |
+| 구조물 지형 | F5, FT, V2, V4, V5, V7, 성 전체 | `BoxCollider2D` 묶음 | 벽·바닥을 그린 큰 Sprite |
+
+타일 지형 맵에서도 나무 줄기·목책처럼 타일이 아닌 벽은 구조물 지형처럼 상자로 막는다. 다른 맵과 이어지지 않는 끝은 지형으로 막아 Player가 맵 밖으로 나가지 않게 한다.
+
+### 충돌 Tilemap(`Ground`)
 
 - 레이어: `Ground`
 - 컴포넌트: Static `Rigidbody2D`, `TilemapCollider2D`(Composite Operation `Merge`), `CompositeCollider2D`
 - 충돌 타일: Grid 충돌 타일 `SampleSolid`를 칠한다.
 - `GridTileGround` RuleTile은 충돌 형식이 Sprite라 충돌 형상이 생기지 않는다. 그래픽용 Tilemap에만 사용한다.
-- 다른 맵과 이어지지 않는 끝은 벽 타일로 막아 Player가 맵 밖으로 나가지 않게 한다.
 - `TilemapRenderer`는 끈다. 화면에는 `GroundArt`만 그린다.
 - 스크립트로 타일을 바꾸면 저장된 충돌 형상이 예전 그대로 남는다. `TilemapCollider2D`를 껐다 켜고 `RefreshAllTiles`·`ProcessTilemapChanges`·`GenerateGeometry`를 부른 뒤 저장하고, Raycast로 벽 위치를 확인한다.
 
@@ -62,8 +72,15 @@
 ### 표시 Tilemap(`GroundArt`)
 
 - `Grid` 아래에 `Tilemap`·`TilemapRenderer`만 둔다. 레이어 `Default`, 정렬 레이어 `Ground`, 충돌 컴포넌트 없음.
-- `Ground`와 같은 칸을 `Assets/Art/Map/FixedMap/Terrain/WOODS_Ground.asset`으로 칠한다. 지형을 고칠 때는 두 Tilemap을 함께 고치고 칸이 같은지 확인한다. 규칙은 [WOODS Ground RuleTile 규칙](../../../BackGround/WOODS_Ground_RuleTile_Draft.md)을 참고한다.
-- 픽셀 크기: 셀 크기 1, WOODS PPU 32로 타일 1개가 1 단위다. 캐릭터 Sprite는 PPU 20이라 픽셀 밀도가 다르지만 그대로 둔다. Pixel Perfect Camera는 쓰지 않는다.
+- `Ground`와 같은 칸을 `Assets/Art/Map/FixedMap/Terrain/`의 RuleTile로 칠한다. 지형을 고칠 때는 두 Tilemap을 함께 고치고 칸이 같은지 확인한다.
+- 숲은 `Forest_Ground`, 마을은 `Village_Ground`(V1)·`Village_Dusk_Ground`(V3)·`Village_Night_Ground`(V6)를 쓴다. 마을의 돌바닥은 `PlazaArt` Tilemap에 같은 시간대의 `*_Plaza`로 칠한다. 기존 맵은 `WOODS_Ground`를 쓴다([규칙](../../../BackGround/WOODS_Ground_RuleTile_Draft.md)).
+- 픽셀 크기: 셀 크기 1, PPU 32로 타일 1개가 1 단위다. Pixel Perfect Camera는 쓰지 않는다.
+
+### 구조물 지형(`Solids`·`Structure`)
+
+- 충돌은 `Solids` 아래 `BoxCollider2D`로 두고 레이어는 `Ground`로 한다. 크기는 그림의 밟는 면과 벽면에 맞춘다. F5와 FT는 묶음 이름이 `Ground`다.
+- 아래에서 통과하는 발판은 `Platforms`에 두고 `PlatformEffector2D`를 쓴다. 위에서만 밟히는 지붕과 한쪽에서만 막는 벽도 같은 방식이다.
+- 벽과 바닥 그림은 `Structure`, 캐릭터 뒤의 벽은 `Walls`에 둔다. 그림에는 Collider를 붙이지 않는다.
 
 ## 4. 정렬 레이어
 
@@ -74,17 +91,31 @@
 | `BG_Far` | 원경 패럴랙스 레이어 |
 | `BG_Mid` | 중경 패럴랙스 레이어 |
 | `Landmark` | 충돌 없는 랜드마크·장식 |
-| `Ground` | 지형 Tilemap(`TilemapRenderer`) |
+| `Ground` | 지형 Tilemap(`TilemapRenderer`), 구조물 지형 Sprite |
 | `MapObject` | 문·체크포인트·획득 지점·NPC·함정·보스 전투 장벽 |
+| `BackGround_Front` | 캐릭터 뒤이지만 다른 맵 오브젝트보다 앞에 보이는 장식(FT의 나뭇잎) |
 | `Monster`·`Boss`·`Player` | 각 Agent Prefab(이미 설정됨) |
 
-`MapDoor`·`MapCheckpoint`·`AbilityPickup`·`EquipmentPickup` Prefab은 `MapObject`로 설정돼 있다. `BackGround_Front`는 기존 환경 Prefab용이라 고정 맵에서 쓰지 않는다.
+`MapDoor`·`MapCheckpoint`·`AbilityPickup`·`EquipmentPickup` Prefab은 `MapObject`로 설정돼 있다.
 
 ## 5. 시작 맵 지정
 
 Title 씬 `Managers`의 `AdventureRunManager`에서 `_startMapScene`에 Scene 이름, `_startEntryId`에 입장 id를 설정한다.
 
-## 6. 숲 배경
+## 6. 배경
+
+`Background` 아래 레이어마다 오브젝트 하나에 `MapParallaxLayer`를 두고, 원경 Sprite는 `Assets/Art/Map/FixedMap/Backgrounds/{지역}/`에서 고른다. 하늘은 `_factor`를 가장 크게, 가까운 숲이나 지붕은 작게 둔다. 값과 배치는 분위기가 같은 확인용 Scene에서 가져온다.
+
+| 배경 | 예시 Scene |
+| --- | --- |
+| 밝은 숲 / 어두운 숲 | F1 / F3 |
+| 마을 저녁 / 해질녘 / 밤 | V1 / V3 / V6 |
+| 성 저녁놀 / 성벽 밤 / 창밖 | C1 / C2 / C4 |
+
+- 창밖만 보이는 실내는 `_factor`를 작게 둔다. 크게 두면 원경이 창틀 밖으로 밀려난다.
+- 창이 없는 실내(F5, V2, V4, V7)는 원경 레이어를 두지 않는다.
+
+### 기존 맵의 숲 배경
 
 `Assets/@tempAssets/1_BackGrounds/karsiori/TileMap/Backgrounds/`의 레이어(512×288px, PPU 32, Mesh Type `Full Rect`)를 쓴다. `Background` 아래 레이어마다 오브젝트 하나에 `MapParallaxLayer`(`_factor` y는 0)와 SpriteRenderer를 둔다.
 
@@ -103,6 +134,8 @@ Title 씬 `Managers`의 `AdventureRunManager`에서 `_startMapScene`에 Scene �
 
 ## 7. 오브젝트 표시
 
+문·레버·체크포인트의 새 그림은 확인용 Scene에 배치돼 있다. 게임 맵으로 바꿀 때 아래 Prefab의 동작과 연결하고, 연결 방식은 그 작업에서 정해 이 절에 기록한다. 아래 표는 Prefab의 현재 표시다.
+
 Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, 루트의 Collider·스크립트는 표시와 상관없이 그대로 둔다. Sprite는 PPU 32·Point·무압축으로 가져와 정수 배율로만 키운다.
 
 | 대상 | Sprite | 배율 | 애니메이션 |
@@ -117,7 +150,7 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 - Castle Sprite는 `Assets/Art/Map/FixedMap/Objects/Sprites/`에 잘라 둔 PNG이고 피벗이 아래 가운데라 바닥 높이에 그대로 둔다. 원본은 `@tempAssets/1_BackGrounds/Pixel2DCastleTileset/Sprites/Sliced/env_objects.png`이다.
 - 애니메이션은 `Assets/Art/Map/FixedMap/Objects/Animations/`의 클립과 Animator Controller다. Animator는 `Visual`에 붙이고 Sprite만 바꾼다. 상자 색은 기본 `Chest` Controller(파랑)의 클립만 바꾼 Override Controller로 만든다.
 - 상자의 루트는 지면 높이에 두고, 그림(`Visual`)과 Collider는 0.5칸 위에 있다.
-- 랜드마크는 `Landmark_{이름}` 아래 SpriteRenderer(정렬 `Landmark`)로 둔다. 큰 나무는 Cave `trees-trunk-dark_1` ×4, 바위는 `Castle_RockHeap` ×2, 사당 기둥은 `Castle_PillarRune` ×1, 보스방 기둥은 `Castle_PillarIntact`·`Castle_PillarBroken` ×2다. 지역 색을 입힌 맵은 랜드마크에도 지형과 같은 색을 곱한다.
+- 기존 맵의 랜드마크는 `Landmark_{이름}` 아래 SpriteRenderer(정렬 `Landmark`)로 둔다. 큰 나무는 Cave `trees-trunk-dark_1` ×4, 바위는 `Castle_RockHeap` ×2, 사당 기둥은 `Castle_PillarRune` ×1, 보스방 기둥은 `Castle_PillarIntact`·`Castle_PillarBroken` ×2다. 지역 색을 입힌 맵은 랜드마크에도 지형과 같은 색을 곱한다.
 - `@tempAssets/7_UI`의 팩은 교체 예정이라 맵 오브젝트에 쓰지 않는다.
 
 ## 8. 검증

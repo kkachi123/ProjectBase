@@ -1,6 +1,6 @@
 # FSM 개발 진행 현황
 
-Player, 지상 Monster, Flying Monster와 Boss 1종의 동작(FSM) 상태와 남은 검증을 정리한다. 외형·애니메이션 교체는 [캐릭터 진행 현황](../Character/Character_Progress.md)에서, 상세 변경·검증 이력은 [리팩토링 로그](Refactoring_Log/FSM_Refactoring_Source_Log.md)에서 관리한다.
+Player, 지상 Monster, Flying Monster와 Boss 1종의 동작(FSM) 상태와 남은 검증을 정리한다. 외형·애니메이션 교체는 [캐릭터 진행 현황](../Character/Character_Progress.md)에서, 상세 변경·검증 이력은 [리팩토링 로그](Refactoring_Log/FSM_Refactoring_Source_Log.md)에서 관리한다. 단계 일정은 [2차 완성본 제작 마일스톤](../GameDesign/Second_Build_Milestones.md)을 따른다.
 
 ## 현재 상태
 
@@ -11,6 +11,10 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 동작(FSM) 상태와 남
 | Flying Monster | 구현 완료/검증 필요 | Flying Eye의 세 공격·후퇴 간격·넉백·투사체 수명을 확인했다. 중단 시점과 판정 경계 확인이 남았다. |
 | Boss 1종 | 완료 | 잿불 악마의 거리별 A~D 선택, 1회 그로기와 일어남, Player 사망 후 재도전, 처치 후 엔딩을 확인했다. [연결 결과](../Character/Work/Result/Cinder_Unity_Connection_Result.md) |
 | 보스전 연출 | 미시작 | 등장·공격·그로기·처치 연출을 단계별로 구현한다. [연출 계획과 이관한 검증](Work/Boss_Battle_Presentation_Plan.md#전투-개선에서-이관한-검증) |
+| Player 벽 점프 | 미시작 | 벽 붙기와 벽 점프 State를 추가하고 해금됐을 때만 쓴다. |
+| 콤보 단계 해금 | 미시작 | 해금 여부로 마지막 콤보 단계 전이를 막는다. 전수 전후 단계 수는 구현할 때 정한다. |
+| 신규 일반 적 | 미시작 | Mushroom, 유령 계열, Skeleton 기사, 파란 마법사. 외형을 정한 뒤 2차 5단계에서 만든다. |
+| 신규 보스 2체 | 미시작 | 타락한 대사제와 타락한 왕을 2차 6단계에서 만든다. [패턴](../GameDesign/World_Design.md#보스) |
 | 구조 리팩토링 | 완료 | 공용 Controller와 Setup 조립, 공격 SO 수명·선택 공용화, 입력 요청 전이·Player 연결 공용화를 마쳤다. [Agent FSM 결과](Work/Result/Agent_FSM_Refactoring_Result.md) · [Setup 통일 결과](Work/Result/Agent_Setup_Refactoring_Result.md) · [코드 규칙 정리 결과](Work/Result/FSM_Code_Rule_Cleanup_Result.md) |
 | 게임 연동 | 완료 | Dash 전이는 `AbilityGatedTransition`으로 해금됐을 때만 성립한다. 고정 맵에 몬스터 8마리와 보스를 배치했고, 처치 기록·엔딩은 맵 쪽이 `Health`를 구독한다. 타격감은 `AgentController.StateChanged`, `AgentMeleeHitHandler2D.Performed`·`HitLanded` 이벤트로 연결한다. [진행 시스템 구조](../Progression/Architecture/Progression_Architecture.md) · [2주 차 결과](../Map/Fixed_Map/Work/Result/Greybox_Region_Week2_Result.md) · [3주 차 결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) |
 
@@ -28,7 +32,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 동작(FSM) 상태와 남
 
 ### 지상 Monster
 
-Goblin·Skeleton은 외형을 교체할 예정이므로 범위·밸런스 조정은 교체 뒤에 한다.
+Goblin·Skeleton의 외형 교체는 보류했다. 현재 그림을 기준으로 범위와 밸런스를 확인한다.
 
 - [ ] Goblin의 공격 범위와 두 종의 Collider·모션 속도·공격 간격을 확인한다.
 - [ ] 배후 준비 중 대상 상실·재인식과 비활성화·재활성화 뒤 정상 종료 간격을 확인한다.
