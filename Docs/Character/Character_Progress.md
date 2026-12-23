@@ -15,7 +15,7 @@ Player·몬스터·보스·NPC의 외형과 애니메이션, 장비 외형 반�
 | Title 기사 | 완료 | Player와 같은 `Knight` Prefab이 모닥불 옆에 앉아 쉰다(`Title_Knight` Controller, `sit_idle`). |
 | Goblin·Skeleton | 미시작 | 단일 Sprite 애니메이션이다. 사람형 공용 Controller로 `MS_Orc`·`Undead` 캐릭터로 바꾼다. |
 | FlyingEye | 보류 | SPUM에 대신할 캐릭터가 없어 기존 Sprite로 둔다. 다른 교체를 마친 뒤 역할 교체·삭제 여부를 정한다. |
-| 보스 | 미시작 | DemonSlime(슬라임)이다. 왕좌를 지키는 사람형 보스로 바꾸며, 패턴은 그 단계 시작 전에 설계한다. |
+| 보스 | 진행 중 | 게임에는 DemonSlime(슬라임)이 있다. 교체할 잿불 악마의 14개 동작 시트를 완성했다([동작 제작 계획](Work/Cinder_Animation_Plan.md)). 다음은 DemonSlime Prefab 연결이다. |
 | 안내 NPC | 미시작 | Cave `ArmoredWarrior` Sprite 애니메이션이다. SPUM 캐릭터로 바꾼다. |
 | 장비 외형 | 미시작 | 장비는 수치와 아이콘만 있고 외형에는 반영되지 않는다. 장착하면 SPUM 부위 Sprite가 바뀌게 한다. |
 | 무기 종류 | 미시작 | 검·창·도끼마다 공격 동작·범위를 다르게 한다. 장비 범위는 외형 반영과 무기 종류까지다. |
@@ -27,7 +27,12 @@ Player·몬스터·보스·NPC의 외형과 애니메이션, 장비 외형 반�
 
 - SPUM(`@tempAssets/6_Tools/SPUM`) 코드는 수정하지 않는다. 예외로 빌드 오류 때문에 스프라이트 편집기(Beta)의 `SPUM_SpriteEditManager.cs` 한 줄을 고쳤다([4주 차 결과](../GameDesign/Work/Result/Replacement_Polish_Week4_Result.md#검증-결과)).
 - 새 동작 애니메이션은 SPUM의 idle 클립을 복사해 부위 Transform 키를 조정해 만들고, SPUM `Resources/CustomAnimation/`에 둔다(작업 원본).
-- 게임에 쓰는 클립은 git이 추적하는 `Assets/Art/Character/Animations/`의 역할 폴더(`Player/`·`Monster/`·`Boss/`·`NPC/`·`Title/`)로 복사하고, 게임용 설정(Loop Time·판정 Event)은 복사본에만 한다. 캐릭터 Prefab·Controller도 `Assets/Art/Character/` 아래에 둔다. SPUM 원본 Sprite는 복사하지 않고 참조한다.
+- 캐릭터 파일은 쓰는 대상을 기준으로 나눈다.
+  - 한 캐릭터만 쓰는 그림·클립·Controller·투사체·데이터는 `Assets/Prefabs/Agent/` 아래 그 캐릭터 폴더의 `Sprites/`·`Animations/`·`Projectile/`·`ScriptableObjects/`에 둔다. 새 NPC는 `NPC/이름/`에 둔다.
+  - 같은 종류가 함께 쓰는 파일은 상위 폴더에 둔다(예: `Monster/Grounded/Animations/`).
+  - 맵과 UI처럼 여러 곳에서 쓰는 그림은 `Assets/Art/`에 둔다.
+  - `Assets/Art/Character/`의 Player·Title용 SPUM 클립·Controller·`Knight` Prefab은 새 그림으로 교체할 때까지 그대로 둔다.
+- SPUM 클립의 게임용 설정(Loop Time·판정 Event)은 복사본에만 한다. SPUM 원본 Sprite는 복사하지 않고 참조한다.
 
 ## 문서 운영
 
