@@ -25,7 +25,7 @@
 | `Background` | 하위에 레이어 오브젝트를 두고 `MapParallaxLayer`의 `_factor`를 원경일수록 크게 설정한다. [6절](#6-배경)을 따른다. |
 | `Checkpoint_{이름}` | 선택. `Assets/Prefabs/Map/FixedMap/MapCheckpoint.prefab`을 입장 위치처럼 지면 바로 위(y = 지면 + 1)에 두고, `MapEntryPoint._id`를 맵 안에서 고유하게 바꾼 뒤 `MapRoot._entryPoints`에 추가한다. 닿으면 체력이 회복되고, 현재 체크포인트는 `CheckpointAnimatorIndicator`가 파란 물 애니메이션으로 표시한다(나머지는 빨간 물). 리스폰은 이 맵을 다시 로드하므로 맵 안의 몬스터·문·아이템은 초기 상태가 된다. |
 | `{능력}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/AbilityPickup.prefab`(보물상자)을 문처럼 지면 높이(바닥 칸 윗면)에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 `_ability`(예: `@Data/Ability/Dash.asset`)를 설정한다. `E`로 열면 획득되고, 열린 모습을 0.6초 보인 뒤 알림과 함께 사라진다. 한 번 얻으면 월드 상태에 기록돼 다시 나타나지 않는다. |
-| `{장비}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/EquipmentPickup.prefab`(보물상자)을 지면 높이에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 장비 정의(`EquipmentDefinition`)를 설정한다. 정의는 `EquipmentCatalog`에 들어 있어야 이어하기 때 수치가 반영된다. `E`로 열면 바로 장착되고 다시 나타나지 않는다. 상자 색은 배치의 `Visual` Animator Controller로 정한다(7절). |
+| `{조각}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/UpgradePickup.prefab`(보물상자)을 지면 높이에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 조각 정의(`@Data/Upgrade/Upgrade_Weapon`·`Upgrade_Health`)를 설정한다. `E`로 열면 바로 강해지고 다시 나타나지 않는다. 상자 색은 배치의 `Visual` Animator Controller로 정한다(7절). |
 | `ShortcutDoor_To_{대상 맵}` | 선택. 한쪽에서만 여는 지름길 문. `Assets/Prefabs/Map/FixedMap/ShortcutDoor.prefab`을 두 맵에 하나씩 두고 `MapDoor`의 대상 맵·입장 id와 `ShortcutDoorLock._shortcutId`(두 문이 같은 값, 배포 후 변경 금지)를 설정한다. 여는 쪽 문만 `_canOpenFromHere`를 켠다. 잠긴 동안은 `ShortcutDoorSpriteIndicator`가 쇠창살 아치 Sprite로 바꿔 보여 준다. 다른 통과 조건이 필요하면 `DoorLock` 구현 클래스를 추가해 `MapDoor._lock`에 연결한다. |
 | `Monsters` | 선택. 몬스터 Prefab(`Assets/Prefabs/Agent/Monster/...`)을 하위에 둔다. Player 연결은 자동이며, 순찰은 배치 위치 기준이다. 비행 몬스터는 감지 반경(5)이 몬스터 위 1칸에서 재므로 지면 위 3칸 이하에 둔다. 체크포인트·입장 위치 근처는 비운다. |
 | `Traps` | 선택. 함정 Prefab(`Assets/Prefabs/Trap/...`, `FallingPlatform`)을 하위에 둔다. 가시(`Trap/Spikes/`)는 1칸 단위 `Spikes`를 나란히 두거나 숲·묘지·납골당 가시 Prefab을 쓰고, 복귀 지점을 함께 둔다([가시 복귀 지점](#가시-복귀-지점)). |
@@ -98,7 +98,7 @@
 | `BackGround_Front` | 캐릭터 뒤이지만 다른 맵 오브젝트보다 앞에 보이는 장식(FT의 나뭇잎) |
 | `Monster`·`Boss`·`Player` | 각 Agent Prefab(이미 설정됨) |
 
-`MapDoor`·`MapCheckpoint`·`AbilityPickup`·`EquipmentPickup` Prefab은 `MapObject`로 설정돼 있다.
+`MapDoor`·`MapCheckpoint`·`AbilityPickup`·`UpgradePickup` Prefab은 `MapObject`로 설정돼 있다.
 
 ## 5. 시작 맵 지정
 
@@ -146,7 +146,7 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 | `ShortcutDoor` | 열림 `Castle_ArchOpen`, 잠김 `Castle_ArchBarred` | 1 | 없음 |
 | `MapCheckpoint` | Cave `objects_fountain_animated`. 빨간 물 `fountain_5~8`, 파란 물 `fountain_1~4` | 1 | `Checkpoint_Fountain`(`IsCurrent`로 두 상태 전환) |
 | `AbilityPickup` | Cave `objects_misc_animated`의 파랑 상자 | 2 | `Chest`(반짝임 반복 → `Open` 트리거로 열기) |
-| `EquipmentPickup` | 같은 시트의 빨강 상자(무기), 금색 상자(방어구) | 2 | `Chest_Red`·`Chest_Gold` Override Controller(배치에서 지정) |
+| `UpgradePickup` | 같은 시트의 빨강 상자(무기 조각), 금색 상자(체력 조각) | 2 | `Chest_Red`·`Chest_Gold` Override Controller(배치에서 지정) |
 | `GuideNPC` | `2_Player/ArmoredWarrior`의 idle 시트 | 1(PPU 20) | `GuideNpc_Idle` |
 
 - Castle Sprite는 `Assets/Art/Map/FixedMap/Objects/Sprites/`에 잘라 둔 PNG이고 피벗이 아래 가운데라 바닥 높이에 그대로 둔다. 원본은 `@tempAssets/1_BackGrounds/Pixel2DCastleTileset/Sprites/Sliced/env_objects.png`이다.

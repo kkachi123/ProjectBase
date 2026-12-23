@@ -115,7 +115,7 @@ flowchart LR
     B -- 꺼짐 --> H["게임 오버 → Title"]
 ```
 
-- 같은 맵이어도 다시 로드하므로 몬스터·문·맵 아이템은 초기 상태가 된다. 월드 상태(해금·기록·장비)와 인벤토리(`TestPlayerManager`)는 상주라 유지된다.
+- 같은 맵이어도 다시 로드하므로 몬스터·문·맵 아이템은 초기 상태가 된다. 월드 상태(해금·기록·강화 조각)와 인벤토리(`TestPlayerManager`)는 상주라 유지된다.
 - 이전 Player를 먼저 제거해 입력·HUD 등록 해제가 새 Player 등록과 겹치지 않는다. HUD와 몬스터는 `OnPlayerChanged`로 새 Player에 다시 연결된다.
 - **Run 종료:** 보스방 `BossEndingTrigger`가 `EndRun`을 호출하면 엔딩 화면 뒤 Title로 돌아간다. 일시정지 화면의 Title로는 `ClearRun` 뒤 이동하며 따로 저장하지 않는다. 정리(`ClearRunObjects`)는 대화 등록 해제, Player 제거, 로더 기록 초기화이고, 맵 Scene은 Title Single 로드로 함께 내려간다.
 

@@ -2,11 +2,11 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    /// <summary>월드 상태의 장착 장비 수치를 Player 최대 체력과 근접 피해 보정값에 반영한다.</summary>
+    /// <summary>월드 상태의 강화 조각 수치를 합쳐 Player 최대 체력과 근접 피해 보정값에 반영한다.</summary>
     [RequireComponent(typeof(Health), typeof(AgentMeleeHitHandler2D))]
-    public class PlayerEquipmentApplier : MonoBehaviour
+    public class PlayerUpgradeApplier : MonoBehaviour
     {
-        [SerializeField] private EquipmentCatalog _catalog;
+        [SerializeField] private UpgradeCatalog _catalog;
 
         private Health _health;
         private AgentMeleeHitHandler2D _hitHandler;
@@ -40,16 +40,16 @@ namespace ProjectRE
         {
             float attackBonus = 0f;
             float maxHealthBonus = 0f;
-            foreach (string id in _world.Equipment)
+            foreach (string id in _world.Upgrades)
             {
-                EquipmentDefinition definition = _catalog.Find(id);
+                UpgradeDefinition definition = _catalog.Find(id);
                 attackBonus += definition.AttackBonus;
                 maxHealthBonus += definition.MaxHealthBonus;
             }
 
             _hitHandler.DamageBonus = attackBonus;
 
-            // 장비는 해제되지 않으므로 늘어난 보너스만 더한다.
+            // 조각은 잃지 않으므로 늘어난 보너스만 더한다.
             if (maxHealthBonus > _appliedMaxHealthBonus)
             {
                 _health.IncreaseMaxHealth(maxHealthBonus - _appliedMaxHealthBonus);

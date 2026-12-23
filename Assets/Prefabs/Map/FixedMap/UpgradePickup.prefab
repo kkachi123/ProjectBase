@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 306125459813075958}
   - component: {fileID: 1648896743627279620}
   m_Layer: 10
-  m_Name: EquipmentPickup
+  m_Name: UpgradePickup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -91,12 +91,12 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bec8298192d04054b99c692fa2007c20, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.EquipmentPickup
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.UpgradePickup
   _id: 
   _pickupSound: {fileID: 11400000, guid: b854143dbad38594d8fa6c7236cf750b, type: 2}
   _animator: {fileID: 5244436245452917247}
   _revealDelay: 0.6
-  _equipment: {fileID: 0}
+  _upgrade: {fileID: 0}
 --- !u!1 &8444666213579208796
 GameObject:
   m_ObjectHideFlags: 0

@@ -3,19 +3,20 @@ namespace ProjectRE
     using System;
     using System.Collections.Generic;
 
-    /// <summary>해금 능력·1회성 기록·장착 장비·마지막 체크포인트를 보관하고 변경을 알린다.</summary>
+    /// <summary>해금 능력·1회성 기록·강화 조각·마지막 체크포인트를 보관하고 변경을 알린다.</summary>
     public class WorldState : IAbilityQuery
     {
         private readonly HashSet<string> _abilities = new();
         private readonly HashSet<string> _records = new();
-        private readonly HashSet<string> _equipment = new();
+        private readonly List<string> _upgrades = new();
 
         /// <summary>상태가 바뀐 뒤 발행한다. 불러오기(Apply)에서는 발행하지 않는다.</summary>
         public event Action Changed;
 
         public string CheckpointScene { get; private set; }
         public string CheckpointEntryId { get; private set; }
-        public IReadOnlyCollection<string> Equipment => _equipment;
+        /// <summary>얻은 강화 조각 Id 목록. 같은 조각을 여러 개 얻으면 그 수만큼 들어 있다.</summary>
+        public IReadOnlyList<string> Upgrades => _upgrades;
 
         public bool HasAbility(string abilityId) => _abilities.Contains(abilityId);
 
@@ -36,11 +37,11 @@ namespace ProjectRE
                 Changed?.Invoke();
         }
 
-        /// <summary>장비 Id를 장착 목록에 더한다. 교체·해제는 없다.</summary>
-        public void Equip(string equipmentId)
+        /// <summary>얻은 강화 조각을 목록에 더한다. 같은 조각도 얻을 때마다 더한다.</summary>
+        public void AddUpgrade(string upgradeId)
         {
-            if (_equipment.Add(equipmentId))
-                Changed?.Invoke();
+            _upgrades.Add(upgradeId);
+            Changed?.Invoke();
         }
 
         public void SetCheckpoint(string sceneName, string entryId)
@@ -64,7 +65,7 @@ namespace ProjectRE
         {
             Abilities = new List<string>(_abilities),
             Records = new List<string>(_records),
-            Equipment = new List<string>(_equipment),
+            Upgrades = new List<string>(_upgrades),
             CheckpointScene = CheckpointScene,
             CheckpointEntryId = CheckpointEntryId,
         };
@@ -74,7 +75,7 @@ namespace ProjectRE
             Clear();
             _abilities.UnionWith(data.Abilities);
             _records.UnionWith(data.Records);
-            _equipment.UnionWith(data.Equipment);
+            _upgrades.AddRange(data.Upgrades);
             CheckpointScene = data.CheckpointScene;
             CheckpointEntryId = data.CheckpointEntryId;
         }
@@ -83,7 +84,7 @@ namespace ProjectRE
         {
             _abilities.Clear();
             _records.Clear();
-            _equipment.Clear();
+            _upgrades.Clear();
             CheckpointScene = null;
             CheckpointEntryId = null;
         }
