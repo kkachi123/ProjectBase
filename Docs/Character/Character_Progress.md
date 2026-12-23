@@ -12,7 +12,7 @@ Player·몬스터·보스·NPC의 외형과 애니메이션, 장비 외형 반�
 | --- | --- | --- |
 | 연결 방식 | 완료 | 시험 Scene(`Assets/Scenes/Tests/SPUM_Player_Test.unity`)에서 SPUM 클립을 우리 Animator Controller에서 재생해 FSM 동작을 확인했다. 배율 1.6, 정렬은 기존 정렬 레이어의 Sorting Group으로 확정했다. |
 | Player | 완료 | Player Prefab의 표시 자식이 SPUM 기사(`Knight`, Controller `Player_SPUM`)다. 콤보는 끝 동작 없이 약 0.9초, 공중 공격은 칼 3회전(`ATTACK_AIR`, 공중에서 1회)이고 Rigidbody2D 보간을 켰다. 기존 Hero 클립·Controller는 지웠다. |
-| Player 새 외형 | 진행 중 | SPUM 기사를 대신할 Pixelcore 기사의 시트를 만들고 있다. 대기·이동·점프·낙하·대시·지상 3타·공중 공격·피격을 완성했고 사망이 남았다. Unity에는 아직 넣지 않았다. 원본과 규격은 `E:\Unity\Project\PixelcoreWork\ProjectBase\Character\Knight\`의 `DECISIONS.md`에 있다. |
+| Player 새 외형 | 진행 중 | SPUM 기사를 대신할 Pixelcore 기사의 시트를 모두 만들었다. 대기·이동·점프·낙하·대시·지상 3타·공중 공격·피격·사망이 있다. Unity에는 아직 넣지 않았다. 원본과 규격은 `E:\Unity\Project\PixelcoreWork\ProjectBase\Character\Knight\`의 `DECISIONS.md`에 있다. |
 | Title 기사 | 완료 | Player와 같은 `Knight` Prefab이 모닥불 옆에 앉아 쉰다(`Title_Knight` Controller, `sit_idle`). |
 | Goblin·Skeleton | 미시작 | 단일 Sprite 애니메이션이다. 사람형 공용 Controller로 `MS_Orc`·`Undead` 캐릭터로 바꾼다. |
 | FlyingEye | 보류 | SPUM에 대신할 캐릭터가 없어 기존 Sprite로 둔다. 다른 교체를 마친 뒤 역할 교체·삭제 여부를 정한다. |
