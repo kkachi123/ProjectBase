@@ -12,7 +12,7 @@ Player·몬스터·보스·NPC의 외형과 애니메이션, 장비 외형 반�
 | --- | --- | --- |
 | 연결 방식 | 완료 | 시험 Scene(`Assets/Scenes/Tests/SPUM_Player_Test.unity`)에서 SPUM 클립을 우리 Animator Controller에서 재생해 FSM 동작을 확인했다. 배율 1.6, 정렬은 기존 정렬 레이어의 Sorting Group으로 확정했다. |
 | Player | 완료 | Pixelcore로 직접 만든 기사다. `Player.prefab`의 `Visual` 자식이 `Knight_Anim` Controller로 표시한다. 공격별 판정과 가져오기 기준은 [교체 결과](Work/Result/Knight_Player_Replacement_Result.md)에 있다. |
-| Title 기사 | 완료 | SPUM `Knight` Prefab이 모닥불 옆에 앉아 쉰다(`Title_Knight` Controller, `sit_idle`). |
+| Title 기사 | 완료 | Player와 같은 Pixelcore 기사가 모닥불 옆에 앉아 쉰다. `Title.unity`의 `Knight` 오브젝트가 `Knight_Title` Controller로 `Knight_Sit` 클립(8장, 2.4초)을 반복한다. 자세와 규격은 `PixelcoreWork`의 `Knight/DECISIONS.md`에 있다. |
 | Goblin·Skeleton | 미시작 | 단일 Sprite 애니메이션이다. 새 외형은 직접 제작과 픽셀 에셋을 먼저 검토한다. |
 | FlyingEye | 보류 | 기존 Sprite로 둔다. 다른 교체를 마친 뒤 역할 교체·삭제 여부를 정한다. |
 | 보스 | 완료 | 보스방의 보스가 잿불 악마(`Boss/Cinder/Cinder.prefab`)다. 근거리 3콤보, 갈라지는 불덩이, 도약, 포효, 그로기, 일어남, 사망을 새 그림과 판정으로 연결했다([연결 결과](Work/Result/Cinder_Unity_Connection_Result.md), [동작 제작 결과](Work/Result/Cinder_Animation_Result.md)). 전투 연출은 [보스 전투 연출 계획](../FSM/Work/Boss_Battle_Presentation_Plan.md)에서 다룬다. |
@@ -31,7 +31,6 @@ Player·몬스터·보스·NPC의 외형과 애니메이션, 장비 외형 반�
   - 한 캐릭터만 쓰는 그림·클립·Controller·투사체·데이터는 `Assets/Prefabs/Agent/` 아래 그 캐릭터 폴더의 `Sprites/`·`Animations/`·`Projectile/`·`ScriptableObjects/`에 둔다. 새 NPC는 `NPC/이름/`에 둔다.
   - 같은 종류가 함께 쓰는 파일은 상위 폴더에 둔다(예: `Monster/Grounded/Animations/`).
   - 맵과 UI처럼 여러 곳에서 쓰는 그림은 `Assets/Art/`에 둔다.
-  - `Assets/Art/Character/`의 Title용 SPUM 클립·Controller·`Knight` Prefab은 새 그림으로 교체할 때까지 그대로 둔다.
 - SPUM 클립의 게임용 설정(Loop Time·판정 Event)은 복사본에만 한다. SPUM 원본 Sprite는 복사하지 않고 참조한다.
 
 ## 문서 운영
