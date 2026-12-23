@@ -35,8 +35,11 @@ namespace ProjectRE
         private void Record()
         {
             WorldState world = Managers.Instance.World;
-            world.AddRecord(RecordKey);
-            world.SetCheckpoint(gameObject.scene.name, _checkpointEntry.Id);
+            world.ChangeTogether(() =>
+            {
+                world.AddRecord(RecordKey);
+                world.SetCheckpoint(gameObject.scene.name, _checkpointEntry.Id);
+            });
         }
 
         private void OnDestroy() => _bossHealth.Died -= Record;

@@ -6,6 +6,7 @@
 
 - Player 전이와 맵 오브젝트는 `WorldState`를 조회하거나 기록만 한다. 저장 파일은 `SaveService`만 다룬다.
 - 저장 키(`_id`, `AbilityDefinition.Id`, `UpgradeDefinition.Id`)는 배포 후 바꾸지 않는다.
+- 함께 저장돼야 하는 변경은 `WorldState.ChangeTogether`로 묶는다. 획득과 기록, 보스 처치와 체크포인트가 해당한다.
 - `Changed`는 바뀐 내용을 전달하지 않는다. 획득 내용이 필요한 HUD 알림은 획득 지점이 `ProgressNotifications`로 직접 보낸다.
 - Managers 없이 실행한 Scene에서는 모든 능력이 해금된 것으로 보고, 맵 오브젝트는 아무것도 하지 않는다.
 
@@ -23,14 +24,15 @@ flowchart LR
 
 | 구성 | 위치 | 책임 |
 | --- | --- | --- |
-| `WorldState` | `Progression/World` | `Managers.World`. 능력 Id·기록 키·강화 조각 Id·체크포인트를 보관·조회하고, 바뀌면 `Changed`를 알린다. |
+| `WorldState` | `Progression/World` | `Managers.World`. 능력 Id·기록 키·강화 조각 Id·체크포인트를 보관·조회하고, 바뀌면 `Changed`를 알린다. `ChangeTogether`로 묶은 변경은 끝난 뒤 한 번만 알린다. |
 | `WorldStateData` | `Progression/World` | 저장 값 묶음. `JsonUtility`로 직렬화한다. |
-| `SaveService` | `Progression/Save` | `Managers.Save`. `Changed` 때마다 저장하고 `Saved`를 알린다. |
+| `SaveService` | `Progression/Save` | `Managers.Save`. `Changed` 때마다 저장하고, 성공하면 `Saved`를 알린다. |
 | `ISaveStorage`·`JsonFileSaveStorage` | `Progression/Save` | 저장 위치 계약과 `persistentDataPath/save.json` 구현. |
 | `GameStartService` | `Progression` | `Managers.GameStart`. 새 게임·이어하기 준비 후 `SceneFlow.StartGame()`. |
 
 - **알림 규칙:** 같은 값으로 바꾸면 알리지 않는다. `Apply`(불러오기)는 알리지 않고 `Reset`(새 게임)은 알린다.
-- **불러오기:** 데이터 버전(현재 3)이 같은 저장만 불러온다. 파일이 없거나 읽지 못하거나 버전이 다르면 저장 없음으로 본다.
+- **쓰기:** 임시 파일(`save.json.tmp`)에 다 쓴 뒤 `save.json`과 교체한다. 쓰는 도중 게임이 꺼져도 이전 저장이 남는다. 쓰지 못하면 경고를 남기고 게임은 계속하며, 다음 변경 때 전체 상태를 다시 쓴다.
+- **불러오기:** 데이터 버전(`WorldStateData.CurrentVersion`)이 같은 저장만 불러온다. 파일이 없거나 읽지 못하거나 버전이 다르면 저장 없음으로 본다.
 - **시작:** Title은 유효한 저장이 있을 때만 이어하기를 보인다. 새 게임은 `Reset`, 이어하기는 `TryLoad` 후 시작한다.
 - **에디터 맵 바로 Play:** `FixedMapPlayModeStarter`가 `Save.Disable()`을 호출해 빈 월드 상태로 시작하고 저장 파일을 바꾸지 않는다.
 

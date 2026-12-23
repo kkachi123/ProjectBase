@@ -38,8 +38,8 @@ namespace ProjectRE
         {
             if (!IsEnabled) return;
 
-            _storage.Write(_world.ToData());
-            Saved?.Invoke();
+            if (_storage.TryWrite(_world.ToData()))
+                Saved?.Invoke();
         }
 
         private bool TryReadCurrent(out WorldStateData data) =>
