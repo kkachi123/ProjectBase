@@ -23,11 +23,11 @@
 | `Doorway_To_{대상 맵}` | 맵에 문 그림이 이미 있을 때 쓰는 문. `MapDoor`에서 그림만 뺀 `Assets/Prefabs/Map/FixedMap/MapDoorway.prefab`을 문 그림의 가운데 바닥에 둔다. 설정은 `MapDoor`와 같다. |
 | `EdgeExit_To_{대상 맵}` | 바깥끼리 이어진 맵의 가장자리. `Assets/Prefabs/Map/FixedMap/MapEdgeExit.prefab`을 두고 `_targetScene`·`_targetEntryId`와 Collider 크기를 설정한다. 배치 규칙은 아래 [맵 가장자리](#맵-가장자리)를 따른다. |
 | `Background` | 하위에 레이어 오브젝트를 두고 `MapParallaxLayer`의 `_factor`를 원경일수록 크게 설정한다. [6절](#6-배경)을 따른다. |
-| `Checkpoint_{이름}` | 선택. `Assets/Prefabs/Map/FixedMap/MapCheckpoint.prefab`을 입장 위치처럼 지면 바로 위(y = 지면 + 1)에 두고, `MapEntryPoint._id`를 맵 안에서 고유하게 바꾼 뒤 `MapRoot._entryPoints`에 추가한다. 닿으면 체력이 회복되고, 현재 체크포인트는 `CheckpointAnimatorIndicator`가 파란 물 애니메이션으로 표시한다(나머지는 빨간 물). 리스폰은 이 맵을 다시 로드하므로 맵 안의 몬스터·문·아이템은 초기 상태가 된다. |
+| `Checkpoint_{이름}` | 선택. `Assets/Prefabs/Map/FixedMap/MapCheckpoint.prefab`을 입장 위치처럼 지면 바로 위(y = 지면 + 1)에 두고, `MapEntryPoint._id`를 맵 안에서 고유하게 바꾼 뒤 `MapRoot._entryPoints`에 추가한다. 맵에 그려 둔 룬석 그림(`CheckpointRune`)은 지운다. 닿으면 체력이 회복된다. 현재 체크포인트를 구분하는 표시는 룬석 움직임 작업에서 만든다. 리스폰은 이 맵을 다시 로드하므로 맵 안의 몬스터·문·아이템은 초기 상태가 된다. |
 | `{능력}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/AbilityPickup.prefab`(보물상자)을 문처럼 지면 높이(바닥 칸 윗면)에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 `_ability`(예: `@Data/Ability/Dash.asset`)를 설정한다. `E`로 열면 획득되고, 열린 모습을 0.6초 보인 뒤 알림과 함께 사라진다. 한 번 얻으면 월드 상태에 기록돼 다시 나타나지 않는다. |
 | `{조각}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/UpgradePickup.prefab`(보물상자)을 지면 높이에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 조각 정의(`@Data/Upgrade/Upgrade_Weapon`·`Upgrade_Health`)를 설정한다. `E`로 열면 바로 강해지고 다시 나타나지 않는다. 상자 색은 배치의 `Visual` Animator Controller로 정한다(7절). |
 | `ShortcutDoor_To_{대상 맵}` | 선택. 한쪽에서만 여는 지름길 문. `Assets/Prefabs/Map/FixedMap/ShortcutDoor.prefab`을 두 맵에 하나씩 두고 `MapDoor`의 대상 맵·입장 id와 `ShortcutDoorLock._shortcutId`(두 문이 같은 값, 배포 후 변경 금지)를 설정한다. 여는 쪽 문만 `_canOpenFromHere`를 켠다. 잠긴 동안은 `ShortcutDoorSpriteIndicator`가 쇠창살 아치 Sprite로 바꿔 보여 준다. 다른 통과 조건이 필요하면 `DoorLock` 구현 클래스를 추가해 `MapDoor._lock`에 연결한다. |
-| `Monsters` | 선택. 몬스터 Prefab(`Assets/Prefabs/Agent/Monster/...`)을 하위에 둔다. Player 연결은 자동이며, 순찰은 배치 위치 기준이다. 비행 몬스터는 감지 반경(5)이 몬스터 위 1칸에서 재므로 지면 위 3칸 이하에 둔다. 체크포인트·입장 위치 근처는 비운다. |
+| `Monsters` | 선택. 몬스터 Prefab(`Assets/Prefabs/Agent/Monster/...`)을 하위에 둔다. Player 연결은 자동이며, 순찰은 배치 위치 기준이다. 지상 몬스터는 몸통 Collider 바닥이 지면에 닿는 높이(Goblin은 지면 + 0.045)에 둔다. 더 높이 두면 맵에 들어갈 때 떨어지는 모습이 보인다. 비행 몬스터는 감지 반경(5)이 몬스터 위 1칸에서 재므로 지면 위 3칸 이하에 둔다. 체크포인트·입장 위치 근처는 비운다. |
 | `Traps` | 선택. 함정 Prefab(`Assets/Prefabs/Trap/...`, `FallingPlatform`)을 하위에 둔다. 가시(`Trap/Spikes/`)는 1칸 단위 `Spikes`를 나란히 두거나 숲·묘지·납골당 가시 Prefab을 쓰고, 복귀 지점을 함께 둔다([가시 복귀 지점](#가시-복귀-지점)). |
 | `Boss`·`BossArena` | 보스방에만 둔다. `Boss` 하위에 보스 Prefab을 바닥에 둔다. `MapRoot/BossArena`에 월드 경계를 설정하고 보스 인스턴스의 `BossEncounter`에 연결한다. `BossArena`에 `BossDefeatRecord`(`_id`, 보스 `Health`, 처치 후 체크포인트로 쓸 입장 위치)와 `BossEndingTrigger`(보스 `Health`)를 붙인다. 처치하면 기록 후 엔딩으로 Run이 끝나고, 이후에는 보스가 나타나지 않는다. |
 | `BossArena`의 장벽 | `BossArenaBarriers`에 `BossArena`·보스의 `BossEngagement`와 비활성 자식 `LeftBarrier`·`RightBarrier`의 일반 `BoxCollider2D`를 연결한다. 안쪽 면을 전투 구역 양 끝에 맞추고 두께는 바깥으로 둔다. 물리 레이어는 `Wall`, 표시 크기는 구역 높이와 충돌 범위에 맞춘다. |
@@ -136,7 +136,7 @@ Title 씬 `Managers`의 `AdventureRunManager`에서 `_startMapScene`에 Scene �
 
 ## 7. 오브젝트 표시
 
-2차 맵의 문은 그림 위에 `MapDoorway`를 둔다. 레버·체크포인트의 새 그림은 맵에 배치돼 있고, 기능을 배치할 때 아래 Prefab의 동작과 연결하며, 연결 방식은 그 작업에서 정해 이 절에 기록한다. 아래 표는 Prefab의 현재 표시다.
+2차 맵의 문은 그림 위에 `MapDoorway`를 둔다. 레버의 새 그림은 맵에 배치돼 있고, 기능을 배치할 때 아래 Prefab의 동작과 연결하며, 연결 방식은 그 작업에서 정해 이 절에 기록한다. 아래 표는 Prefab의 현재 표시다.
 
 Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, 루트의 Collider·스크립트는 표시와 상관없이 그대로 둔다. Sprite는 PPU 32·Point·무압축으로 가져와 정수 배율로만 키운다.
 
@@ -144,7 +144,7 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 | --- | --- | --- | --- |
 | `MapDoor` | `Castle_ArchOpen` | 1 | 없음 |
 | `ShortcutDoor` | 열림 `Castle_ArchOpen`, 잠김 `Castle_ArchBarred` | 1 | 없음 |
-| `MapCheckpoint` | Cave `objects_fountain_animated`. 빨간 물 `fountain_5~8`, 파란 물 `fountain_1~4` | 1 | `Checkpoint_Fountain`(`IsCurrent`로 두 상태 전환) |
+| `MapCheckpoint` | 룬석 `Village_CheckpointRune` | 1 | 없음 |
 | `AbilityPickup` | Cave `objects_misc_animated`의 파랑 상자 | 2 | `Chest`(반짝임 반복 → `Open` 트리거로 열기) |
 | `UpgradePickup` | 같은 시트의 빨강 상자(무기 조각), 금색 상자(체력 조각) | 2 | `Chest_Red`·`Chest_Gold` Override Controller(배치에서 지정) |
 | `GuideNPC` | `2_Player/ArmoredWarrior`의 idle 시트 | 1(PPU 20) | `GuideNpc_Idle` |

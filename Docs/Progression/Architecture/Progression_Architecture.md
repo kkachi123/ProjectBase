@@ -67,7 +67,7 @@ flowchart LR
     BDR -- "AddRecord · SetCheckpoint" --> WS
     MC -- SetCheckpoint --> WS
     OTP -- 알림 문구 --> PN[ProgressNotifications] --> UN[UINotificationController]
-    WS -- Changed --> Ind["표시<br>ShortcutDoorSpriteIndicator · CheckpointAnimatorIndicator"]
+    WS -- Changed --> Ind["표시<br>ShortcutDoorSpriteIndicator"]
 ```
 
 | 구성 | 위치 | 책임 |
@@ -77,7 +77,7 @@ flowchart LR
 | `ProgressNotifications` | `Progression` | `Managers.Notifications`. 획득 알림 문구를 HUD 알림에 전달한다. |
 | `ShortcutDoorLock`·`ShortcutDoorSpriteIndicator` | `Map/FixedMap` | 지름길 문 잠금(`DoorLock` 구현)과 개방 여부 Sprite. 여는 쪽 문을 처음 통과할 때 기록한다. |
 | `BossDefeatRecord` | `Map/FixedMap` | 보스가 죽으면 처치를 기록하고 지정 입장 위치를 체크포인트로 등록한다. 이미 처치했으면 `Awake`에서 보스를 끈다. |
-| `MapCheckpoint`·`CheckpointAnimatorIndicator` | `Map/FixedMap` | 닿으면 체력 회복과 체크포인트 등록. 현재 체크포인트 여부를 Animator `IsCurrent`로 표시한다. |
+| `MapCheckpoint` | `Map/FixedMap` | 닿으면 체력 회복과 체크포인트 등록. 현재 체크포인트 표시(`CheckpointAnimatorIndicator`)는 지금 Prefab에 붙어 있지 않다. |
 
 - **획득 순서:** 상호작용(E) → 기록 → 획득 처리 → 표시 Animator `Open` → `_revealDelay`(0.6초) 뒤 알림 문구 전송 후 꺼짐.
 - **리스폰·이어하기:** 맵을 다시 로드해도 월드 상태는 상주하므로 얻은 획득 지점은 다시 나타나지 않고, 열린 지름길은 열린 채로, 처치한 보스는 없는 채로 로드된다. 시작·리스폰 위치는 `AdventureRunManager.ResolveStartPoint`가 체크포인트(없으면 시작 맵)로 정한다.

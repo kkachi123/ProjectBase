@@ -14,6 +14,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 동작(FSM) 상태와 남
 | Player 벽 점프 | 미시작 | 벽 붙기와 벽 점프 State를 추가하고 해금됐을 때만 쓴다. |
 | 콤보 단계 해금 | 미시작 | 해금 여부로 마지막 콤보 단계 전이를 막는다. 전수 전후 단계 수는 구현할 때 정한다. |
 | 신규 일반 적 | 미시작 | Mushroom, 유령 계열, Skeleton 기사, 파란 마법사. 외형을 정한 뒤 2차 5단계에서 만든다. |
+| 지상 몬스터 낭떠러지 회피 | 미시작 | 순찰·추격·복귀 State에 발 앞 바닥 확인이 없어 구덩이로 떨어진다. 신규 일반 적과 함께 2차 5단계에서 만든다. |
 | 신규 보스 2체 | 미시작 | 타락한 대사제와 타락한 왕을 2차 6단계에서 만든다. [패턴](../GameDesign/World_Design.md#보스) |
 | 구조 리팩토링 | 완료 | 공용 Controller와 Setup 조립, 공격 SO 수명·선택 공용화, 입력 요청 전이·Player 연결 공용화를 마쳤다. [Agent FSM 결과](Work/Result/Agent_FSM_Refactoring_Result.md) · [Setup 통일 결과](Work/Result/Agent_Setup_Refactoring_Result.md) · [코드 규칙 정리 결과](Work/Result/FSM_Code_Rule_Cleanup_Result.md) |
 | 게임 연동 | 완료 | Dash 전이는 `AbilityGatedTransition`으로 해금됐을 때만 성립한다. 고정 맵에 몬스터 8마리와 보스를 배치했고, 처치 기록·엔딩은 맵 쪽이 `Health`를 구독한다. 타격감은 `AgentController.StateChanged`, `AgentMeleeHitHandler2D.Performed`·`HitLanded` 이벤트로 연결한다. [진행 시스템 구조](../Progression/Architecture/Progression_Architecture.md) · [2주 차 결과](../Map/Fixed_Map/Work/Result/Greybox_Region_Week2_Result.md) · [3주 차 결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) |
