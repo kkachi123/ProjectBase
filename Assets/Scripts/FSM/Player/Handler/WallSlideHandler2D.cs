@@ -46,7 +46,7 @@ namespace ProjectRE
         /// <summary>벽 쪽으로 밀어 접촉을 유지하며 일정한 속도로 내려간다.</summary>
         public void ExecuteSlide()
         {
-            _motor.Move(new Vector2(_wallDirection, 0f), _motorData.airMoveSpeed);
+            _motor.Move(new Vector2(_wallDirection, 0f), _motorData.moveSpeed);
             _motor.Descend(_motorData.wallSlideSpeed);
         }
     }

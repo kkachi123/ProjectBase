@@ -13,13 +13,16 @@ MonoBehaviour:
   m_Name: PlayerMotorData
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.PlayerMotorData
   knockbackForce: 3
-  moveSpeed: 5
-  airMoveSpeed: 4
-  jumpForce: 8
+  moveSpeed: 6.5
+  jumpSpeed: 8.75
+  minJumpRiseTime: 0.06
+  maxJumpRiseTime: 0.23
+  maxFallSpeed: 15
+  jumpBufferTime: 0.1
+  ledgeJumpGraceTime: 0.1
   dashSpeed: 12
   dashDistance: 5
   maxAirDashCount: 1
   wallSlideSpeed: 2
-  wallJumpForce: 8
   wallJumpHorizontalSpeed: 5
   wallJumpSteeringLockTime: 0.2

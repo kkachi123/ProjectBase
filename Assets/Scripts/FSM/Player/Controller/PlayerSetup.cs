@@ -8,7 +8,7 @@ namespace ProjectRE
     [DisallowMultipleComponent]
     [RequireComponent(typeof(AgentImpactHandler), typeof(PlayerAnimator), typeof(PlayerInput))]
     [RequireComponent(typeof(AgentMeleeHitHandler2D), typeof(Stamina), typeof(PlayerDashHandler2D))]
-    [RequireComponent(typeof(WallDetector))]
+    [RequireComponent(typeof(WallDetector), typeof(PlayerJumpRise2D), typeof(FallSpeedLimiter2D))]
     [RequireComponent(typeof(GroundDetector), typeof(GroundedMotor2D), typeof(PlayerAttackHandler))]
     public sealed class PlayerSetup : MonoBehaviour
     {
@@ -34,8 +34,12 @@ namespace ProjectRE
             var dash = GetComponent<PlayerDashHandler2D>();
             var wallDetector = GetComponent<WallDetector>();
             dash.Initialize(_motorData, ground, wallDetector);
+            GetComponent<FallSpeedLimiter2D>().Initialize(_motorData);
+            var jumpRise = GetComponent<PlayerJumpRise2D>();
+            jumpRise.Initialize(_motorData, input);
+            health.Damaged += jumpRise.Stop;
             var wallSlide = new WallSlideHandler2D(_motorData, motor, ground, wallDetector, input);
-            var wallJump = new WallJumpHandler2D(_motorData, motor, ground);
+            var wallJump = new WallJumpHandler2D(_motorData, motor, jumpRise, ground);
             wallSlide.SlideStarted += wallJump.HandleSlideStarted;
             wallSlide.SlideStarted += _ => dash.ResetAirDashCount();
             GetComponent<AgentImpactHandler>().Initialize(motor, _motorData.knockbackForce);
@@ -50,7 +54,9 @@ namespace ProjectRE
                 CombatInput = input,
                 Health = health,
                 GroundDetector = ground,
-                JumpInput = input,
+                JumpRise = jumpRise,
+                JumpRequests = new JumpRequestBuffer(_motorData, input),
+                LedgeJumpGrace = new LedgeJumpGrace(_motorData, ground, jumpRise),
                 DashInput = input,
                 DashHandler = dash,
                 WallSlideHandler = wallSlide,

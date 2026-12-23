@@ -102,7 +102,8 @@ Override Clip의 Event는 자동 승계를 가정하지 말고 직접 확인한�
 - **Dash 의존성**: PlayerDashHandler2D는 현재 PlayerMotorData·GroundDetector·WallDetector를 요구한다. Execute에서 사용하는 시간과 물리 갱신 위치를 확인하고 다른 Agent에 그대로 복사하지 않는다. PlayerDashState·MonsterDashState·IDashExecution은 현재 구현이 아니다.
 - **벽 붙기·벽 점프**: 해금 조건은 Jump·WallJump·Fall에서 WallSlide로 가는 전이에 건다. 세 전이는 Factory의 함수 하나로 만든다. 벽 점프는 WallSlide에서만 시작하므로 따로 막지 않는다. `WallJumpState`는 `JumpState`를 상속해 뛰는 방식(`Launch`)과 방향 입력 허용(`CanSteer`)만 바꾸고, 상승 중 전이는 Factory의 함수 하나로 함께 등록한다.
 - **벽 접촉 검사**: 전방 벽 확인은 `WallDetector`의 기존 전방 검사를, 벽에 실제로 닿았는지는 `IsTouchingWall`을 쓴다. `GetContacts`는 한쪽 방향 발판 옆면처럼 통과하는 접촉도 돌려주므로 `IsTouchingWall`은 `ContactPoint2D.enabled`가 꺼진 접촉을 뺀다.
-- **요청 소비**: `InputRequestTransition` 생성자 인자로 정한다. Dash·Jump는 평가 시 요청을 소비하고, Attack은 시작 조건이 충족될 때까지 요청을 유지하다 Unsubscribe에서 정리한다. 두 정책이 같다고 가정하지 않는다.
+- **요청 소비**: `InputRequestTransition` 생성자 인자로 정한다. Dash는 평가 시 요청을 소비하고, Attack은 시작 조건이 충족될 때까지 요청을 유지하다 Unsubscribe에서 정리한다. 두 정책이 같다고 가정하지 않는다. Jump는 `JumpRequestBuffer`가 State와 관계없이 입력을 잠시 기억하고, 전이할 때 한 번만 쓴다.
+- **점프 상승**: `PlayerJumpRise2D`가 State와 따로 실행한다. 상승 중 다른 State로 바뀌어도 이어지며, 위로 가는 속도가 사라지거나 피격되면 끝난다. 상승을 끊어야 하는 새 동작은 세로 속도를 0 이하로 바꾸거나 `Stop()`을 부른다.
 - **Player 콤보**: 같은 Attack FSM State 안에서 Animator의 ComboTrigger로 세부 모션을 진행한다. 삭제된 Combo Handler 구조를 재도입하지 않는다.
 - **Monster 전략 준비**: 배후 접근은 GroundedMonsterAttackState 내부 단계이며 별도 HFSM이 아니다. 준비 중에는 공용 AttackState.OnEnter로 공격 Bool을 먼저 켜지 않는다. 이동은 전략 Execute, 전환은 Rule에서만 처리한다.
 
