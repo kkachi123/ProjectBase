@@ -52,7 +52,7 @@
 ### 2단계. 교전 시작
 
 - `BossEngagement.IsEngaged`로 장벽과 카메라 경계를 전환한다. 최초 1회 신호인 `Engaged`에 연결된 `BossEngageSoundEmitter`와 `BossHealthBarSource`를 통해 등장음과 이름·체력 바를 표시한다.
-- `Map_06_BossRoom`의 `SceneBgm`은 현재 맵 시작 시 `BGM_Boss`를 재생한다. 교전 시작으로 옮길 경우 기존 재생 지점을 교체해 맵 시작과 교전 시점에 중복 요청하지 않는다.
+- `Forest_F6`의 `SceneBgm`은 현재 맵 시작 시 `BGM_Boss`를 재생한다. 교전 시작으로 옮길 경우 기존 재생 지점을 교체해 맵 시작과 교전 시점에 중복 요청하지 않는다.
 - `BossArenaCamera`가 전환하는 전투 경계와 Player 수평 추적을 보존한다. 등장 중 교전이 끝나면 남은 등장 연출을 취소하고 맵 경계로 복귀한다.
 - **완료 기준**은 일부 진입 시 전투 연출이 없고 완전 진입 시 한 번만 시작하며, 첫 공격 전에 Player와 공격 준비 모션을 볼 수 있는 것이다.
 

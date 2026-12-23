@@ -12,7 +12,7 @@
 - [x] **체크포인트·리스폰:** 사망 시 마지막 체크포인트 맵을 다시 로드해 새 Player로 시작한다.
 - [x] **에디터 실행 보조:** 맵 Scene을 연 상태에서 Play하면 그 맵에서 Run을 시작한다. 고정 맵 Additive 계획을 완료했다. [결과](Fixed_Map/Work/Result/Fixed_Map_Additive_Result.md)
 - [x] **2차 맵 디자인:** 숲·마을·성 맵 19개의 그림과 확인용 Scene을 만들었다. [결과](../GameDesign/Work/Result/Map_Design_Result.md)
-- [ ] **게임 맵 전환:** 19개 맵을 등록하고 이었다. 숲을 배치해 기존 맵 6개를 대체한다. [고정 맵 진행 현황](Fixed_Map/Fixed_Map_Progress.md)
+- [x] **게임 맵 전환:** 19개 맵을 등록하고 이었다. 숲을 배치하고 기존 맵 6개를 삭제했다. [고정 맵 진행 현황](Fixed_Map/Fixed_Map_Progress.md)
 
 ## Map Assembly — 맵 조합
 
