@@ -32,6 +32,8 @@ namespace ProjectRE
         private float _wait;
         private protected BossEncounter Encounter => _context.Encounter;
         protected float JumpImpulse => _jumpImpulse;
+        // 피해 없이 자리만 옮기는 도약인지 나타낸다.
+        protected virtual bool IsTravelLeap => false;
         private float _direction;
         private float _horizontalSpeed;
         private float _elapsed;
@@ -137,6 +139,7 @@ namespace ProjectRE
             {
                 _phase = JumpPhase.Landed;
                 Motor.StopHorizontal();
+                _context.SetTravelLanding(IsTravelLeap);
                 _context.SetJumpAirborne(false);
                 OnLanded();
                 return;

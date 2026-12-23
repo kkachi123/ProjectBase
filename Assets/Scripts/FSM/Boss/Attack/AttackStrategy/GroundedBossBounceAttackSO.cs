@@ -13,6 +13,9 @@ namespace ProjectRE
         private float _endX;
         private int _step;
 
+        // 시작 벽으로 가는 준비 도약만 이동 착지로 끝낸다.
+        protected override bool IsTravelLeap => _step == 0;
+
         // 시작 벽을 무작위로 고르고 이미 벽에 붙어 있으면 준비 도약을 생략한다.
         protected override void PrepareLeap()
         {
@@ -33,7 +36,7 @@ namespace ProjectRE
         // 준비 착지는 건너뛰고 마지막 착지에서만 모션 종료를 기다린다.
         protected override void OnLanded()
         {
-            if (_step > 0)
+            if (!IsTravelLeap)
                 StrikeOnLanding();
 
             if (_step < _bounceCount)
