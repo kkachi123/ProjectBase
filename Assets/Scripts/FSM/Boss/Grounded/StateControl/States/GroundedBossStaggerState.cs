@@ -3,16 +3,16 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>개체당 한 번 연계를 끊고 지정 시간 동안 피격 자세를 유지한다.</summary>
-    internal sealed class DemonSlimeStaggerState : HitState
+    internal sealed class GroundedBossStaggerState : HitState
     {
-        private readonly DemonSlimeStateData _data;
+        private readonly GroundedBossStateData _data;
         private float _endsAt;
 
         internal bool HasStaggered { get; private set; }
         internal bool IsFinished => Time.time >= _endsAt;
 
         // 공용 피격 모션과 그로기 실행에 필요한 전투 구성을 연결한다.
-        internal DemonSlimeStaggerState(DemonSlimeStateData data) : base(data.BossAnimator)
+        internal GroundedBossStaggerState(GroundedBossStateData data) : base(data.BossAnimator)
         {
             _data = data;
         }

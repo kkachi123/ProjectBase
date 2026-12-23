@@ -28,7 +28,7 @@ namespace ProjectRE
         public Action<bool> SetJumpAirborne { get; }
         public AttackRangeIndicator2D ProjectilePathIndicator { get; }
 
-        // 지상 공격에 필요한 부품과 검기 경로 표시기를 연결한다.
+        // 지상 공격에 필요한 부품과 투사체 경로 표시기를 연결한다.
         public GroundedBossAttackContext(Transform owner, BossEncounter encounter, Health health, GroundedMotor2D motor,
             GroundDetector ground, Collider2D body, AgentMeleeHitHandler2D hitHandler, Action<bool> setJumpAirborne,
             AttackRangeIndicator2D projectilePathIndicator)

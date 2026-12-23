@@ -792,6 +792,15 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 
 - 전투 동작 검증을 마치고 [결과](../Work/Result/Demon_Slime_Recovery_Stagger_Result.md)를 정리했다. 거리 Gizmo·검기 픽셀 품질·발사음·실전 반격 여유는 [보스전 연출 계획](../Work/Boss_Battle_Presentation_Plan.md#전투-개선에서-이관한-검증)으로 이관했다.
 
+### 4.75 지상 보스 스크립트 공용 이름 정리
+
+- 데몬 슬라임을 잿불 악마로 교체하면 데몬 슬라임 에셋은 삭제하고 스크립트는 다음 보스들이 이어서 쓴다. 특정 보스와 무기 이름을 교체 전에 정리해 기존 전투를 비교 기준으로 삼았다.
+- `Boss/DemonSlime/` 스크립트 폴더를 `Boss/Grounded/`로 옮기고 Animator·CombatSetup·StateFactory·StaggerState에 `GroundedBoss`를, 대기 State에 `BossIdleState`를 붙였다. 공격은 `GroundedBossStrikeSO`, `GroundedBossProjectileAttackSO`, `BossLaneProjectileFollowUpSO`로 바꿨다. `.meta`를 유지해 Prefab과 SO 연결을 보존했다.
+- `GroundedBossStrikeSO`에 넉백 배율과 수평 밀기를 추가해 포효도 처리할 수 있게 했다. 기본값은 기존 동작과 같다. `GroundedBossHowlingSO`는 데몬 슬라임이 쓰고 있어 에셋을 삭제할 때 함께 지운다.
+- 투사체 공격의 부모 클래스는 만들지 않았다. 근접 타격 유무만 다르고 타격 목록으로 구분되기 때문이다.
+- 2026-12-23 Unity 컴파일 오류가 없었고 데몬 슬라임 SO 17개와 Prefab에서 누락된 스크립트가 없었다. 보스방에서 정리 전후 전투를 각각 게임 시간 약 155초씩 기록했다. 공격 5종의 타격·착지·종료 시점, 검기 높이와 경고 띠, 체력 50% 그로기 1초, 사망 처리가 일치했고 새 Console 오류는 없었다.
+- Player 위치를 옮기고 체력을 채우며 자동으로 기록했다. 실제 입력으로 싸운 확인은 하지 않았다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.

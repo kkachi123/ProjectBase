@@ -139,11 +139,11 @@ flowchart LR
 
 ### 전략 실행
 
-- **지상 전략 공유:** Cleave·JumpAttack은 방향 정렬·정지·타격 표시를 공유한다. JumpAttack은 보스가 준 콜백으로 공중 모션을 바꾸고, 바닥 접촉과 벽 감지는 `BodyTerrainProbe2D`에 맡긴다. Flying Eye 돌진·후퇴의 벽 거리 검사도 같은 Probe를 쓴다.
+- **지상 전략 공유:** Strike·JumpAttack은 방향 정렬·정지·타격 표시를 공유한다. JumpAttack은 보스가 준 콜백으로 공중 모션을 바꾸고, 바닥 접촉과 벽 감지는 `BodyTerrainProbe2D`에 맡긴다. Flying Eye 돌진·후퇴의 벽 거리 검사도 같은 Probe를 쓴다.
 - **도약** `GroundedBossLeapAttackSO`가 이륙·수평 이동·바닥 접촉·시간 초과를 관리한다. `GroundedBossJumpAttackSO`는 이륙 시점의 Player X를 목표로 한다. `GroundedBossBounceAttackSO`는 무작위로 고른 시작 벽까지 피해 없이 이동한 뒤 반대편까지 같은 간격으로 도약한다. 시작 벽에 있으면 준비 도약을 생략한다.
 - **Animation Event** 두 도약은 AttackType 2를 공유한다. 준비 모션의 `OnFrame`에서 이륙하고 중간 착지 후 `IsJumpAirborne`으로 Jump Air에 재진입한다. 마지막 착지 모션의 종료 이벤트만 단계를 완료한다.
-- **단발 타격** Cleave·Howling·SwordWave는 `GroundedBossBoxAttackSO.TryApplyHitOnce`로 실행당 한 번만 타격한다. Howling은 넉백 배율과 수평 밀기를 넘긴다. 직접 타격은 경고 없이 타격 프레임에 처리하며 착지 타격을 포함해 SO의 `_impactSound`를 재생한다.
-- **검기 경고** `BossAttackSO`는 경로를 준비하는 후속 전략을 개체별로 복제하고 주 공격과 함께 해제한다. `BossSwordWaveFollowUpSO`는 하단·중단·상단 중 한 곳을 비우고 두 발사 위치를 저장한다. `BoxCast`로 장애물까지 계산한 두 경로를 `AttackRangeIndicator2D` 한 개로 표시한다. 발사와 취소 때 두 경고를 함께 지운다.
+- **단발 타격** `GroundedBossStrikeSO`·`GroundedBossHowlingSO`·`GroundedBossProjectileAttackSO`는 `GroundedBossBoxAttackSO.TryApplyHitOnce`로 실행당 한 번만 타격한다. Strike는 설정한 넉백 배율과 수평 밀기를, Howling은 넉백 배율과 항상 수평 밀기를 넘긴다. 투사체 공격은 타격 목록을 비우면 근접 피해 없이 발사만 한다. 직접 타격은 경고 없이 타격 프레임에 처리하며 착지 타격을 포함해 SO의 `_impactSound`를 재생한다.
+- **검기 경고** `BossAttackSO`는 경로를 준비하는 후속 전략을 개체별로 복제하고 주 공격과 함께 해제한다. `BossLaneProjectileFollowUpSO`는 하단·중단·상단 중 한 곳을 비우고 두 발사 위치를 저장한다. `BoxCast`로 장애물까지 계산한 두 경로를 `AttackRangeIndicator2D` 한 개로 표시한다. 발사와 취소 때 두 경고를 함께 지운다.
 - **검기 발사** 검기 높이는 1.4다. 하단을 비울 때는 보스 원점 기준 높이 2.1부터, 상단을 비울 때는 0.05부터 두 검기를 붙인다. 중단을 비울 때는 0.05~1.45와 4.2~5.6에 발사한다. 공중 Dash로 몸통을 두 검기 사이에 유지해 통과할 수 있다. 발사음은 한 쌍당 한 번 재생한다. 각 검기는 속도 10으로 최대 2.4초간 이동하며 보스의 공격 종료와 독립적으로 충돌을 처리한다.
 - **후속 공격:** 주 전략이 타격 판정 직후 `ExecuteFollowUp()`으로 `BossFollowUpAttackSO`를 실행한다. 데몬 슬라임은 내려찍기 직후 검기를, 실제 착지 타격 직후 어깨 탄환을 시작한다. 탄환 전략은 체력 구간을 고르고 `PooledBulletEmitter2D`에 발사를 요청한다. [투사체 ObjectPool](Projectile_Pooling_Architecture.md)
 

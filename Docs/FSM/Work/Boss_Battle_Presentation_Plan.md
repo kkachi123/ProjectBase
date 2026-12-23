@@ -73,7 +73,7 @@
 
 ~~~mermaid
 flowchart LR
-    A["현재 공격 단계 완료 또는 접지한 Idle"] --> B["DemonSlimeStaggerState 진입"]
+    A["현재 공격 단계 완료 또는 접지한 Idle"] --> B["GroundedBossStaggerState 진입"]
     B --> C["StateChanged · HitState"]
     C --> D["DemonSlimeStaggerFeedback"]
     D --> E["히트 스톱 · 흔들림 · 충격음"]

@@ -2,7 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    /// <summary>두 검기의 이동 경로를 서로 분리된 띠로 표시한다.</summary>
+    /// <summary>두 투사체의 이동 경로를 서로 분리된 띠로 표시한다.</summary>
     [RequireComponent(typeof(LineRenderer))]
     public class AttackRangeIndicator2D : MonoBehaviour
     {
