@@ -16,7 +16,7 @@ Player·몬스터·보스·NPC의 외형과 애니메이션의 개발·검증 �
 | FlyingEye | 보류 | 기존 Sprite로 둔다. 다른 교체를 마친 뒤 역할 교체·삭제 여부를 정한다. |
 | 보스 | 완료 | 보스방의 보스가 잿불 악마(`Boss/Cinder/Cinder.prefab`)다. 근거리 3콤보, 갈라지는 불덩이, 도약, 포효, 그로기, 일어남, 사망을 새 그림과 판정으로 연결했다([연결 결과](Work/Result/Cinder_Unity_Connection_Result.md), [동작 제작 결과](Work/Result/Cinder_Animation_Result.md)). 전투 연출은 [보스 전투 연출 계획](../FSM/Work/Boss_Battle_Presentation_Plan.md)에서 다룬다. |
 | 안내 NPC | 완료 | Pixelcore로 직접 만든 사제다. 몸은 Player처럼 비스듬한 정면이다. `GuideNPC.prefab`의 `Visual`이 `Priest_Anim` Controller로 `Priest_Idle` 클립(8장, 2.4초)을 반복한다. 원본은 오른쪽을 보고 Prefab에서 좌우를 뒤집어 왼쪽을 본다. 에셋은 `NPC/Priest/`에 있고, 규격은 `PixelcoreWork`의 `Priest/DECISIONS.md`에 있다. V1·V2 배치는 마일스톤 5단계에서 한다. |
-| 신규 일반 적 | 미시작 | 유령, 파란 마법사, Skeleton 기사는 pixelcore로 만들고 Mushroom은 가진 픽셀 에셋을 쓴다. [제작 계획](Work/Enemy_And_NPC_Asset_Plan.md) |
+| 신규 일반 적 | 진행 중 | 유령, 파란 마법사, 흑기사는 Pixelcore로 외형과 모든 동작, 투사체 그림을 확정했다. 원본은 `PixelcoreWork`의 `Ghost`, `BlueWizard`, `BlackKnight`에 있다. Unity 연결과 Prefab 제작이 남았다. Mushroom은 가진 픽셀 에셋을 쓰며 아직 가져오지 않았다. [제작 계획](Work/Enemy_And_NPC_Asset_Plan.md) |
 | 장비 외형 | 제외 | 직접 만든 캐릭터는 몸 전체를 한 장으로 그린 시트라 투구나 무기만 바꿔 끼울 수 없다. 무기 조각은 공격력만 올린다. |
 | 무기 종류별 공격 | 제외 | 장비 외형과 같은 이유로 무기마다 공격 동작을 바꾸지 않는다. Player는 기사의 검 공격만 쓴다. |
 | 몬스터 변종 | 보류 | 색·수치 등이 다른 정예 몬스터다. 기존 몬스터의 외형을 정한 뒤 다시 검토한다. |
