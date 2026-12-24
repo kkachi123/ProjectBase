@@ -10,6 +10,7 @@ namespace ProjectRE
         Attack,
         Dash,
         WallSlide,
+        FinisherUnlocked,
     }
 
     public enum PlayerAnimationFloatType
@@ -47,6 +48,7 @@ namespace ProjectRE
             Register(_boolParameters, PlayerAnimationBoolType.Attack, playerData.IsAttackBool);
             Register(_boolParameters, PlayerAnimationBoolType.Dash, playerData.IsDashBool);
             Register(_boolParameters, PlayerAnimationBoolType.WallSlide, playerData.IsWallSlideBool);
+            Register(_boolParameters, PlayerAnimationBoolType.FinisherUnlocked, playerData.IsFinisherUnlockedBool);
             Register(_floatParameters, PlayerAnimationFloatType.MoveSpeed, playerData.MoveSpeedFloat);
             Register(_intParameters, PlayerAnimationIntType.AttackType, playerData.AttackTypeInt);
             Register(_intParameters, PlayerAnimationIntType.ComboStep, playerData.ComboStepInt);
@@ -61,6 +63,7 @@ namespace ProjectRE
         public void SetAttackType(int attackType) => SetInteger(_intParameters, PlayerAnimationIntType.AttackType, attackType);
 
         public void SetComboStep(int step) => SetInteger(_intParameters, PlayerAnimationIntType.ComboStep, step);
+        public void SetFinisherUnlocked(bool value) => SetBool(_boolParameters, PlayerAnimationBoolType.FinisherUnlocked, value);
         public void SetComboTrigger() => Trigger(_triggerParameters, PlayerAnimationTriggerType.Combo);
         public void ResetComboTrigger() => ResetTrigger(_triggerParameters, PlayerAnimationTriggerType.Combo);
         public void SetDash(bool value) => SetBool(_boolParameters, PlayerAnimationBoolType.Dash, value);

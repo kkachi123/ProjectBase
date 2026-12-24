@@ -31,5 +31,7 @@ public class PlayerAnimationDataSO : AgentAnimationDataSO
     public string IsDashBool = "IsDash";
     // 벽 붙기 모션 진입·종료 제어.
     public string IsWallSlideBool = "IsWallSlide";
+    // 지상 콤보의 마지막 타 연결 허용.
+    public string IsFinisherUnlockedBool = "IsFinisherUnlocked";
 }
 }

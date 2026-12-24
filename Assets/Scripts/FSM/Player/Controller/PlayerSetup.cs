@@ -43,7 +43,9 @@ namespace ProjectRE
             wallSlide.SlideStarted += wallJump.HandleSlideStarted;
             wallSlide.SlideStarted += _ => dash.ResetAirDashCount();
             GetComponent<AgentImpactHandler>().Initialize(motor, _motorData.knockbackForce);
-            attack.Initialize(ground, stamina, motor, input, animator, GetComponent<AgentMeleeHitHandler2D>());
+            // Managers 없이 실행한 Scene에는 월드 상태가 없어 모든 능력을 허용한다.
+            IAbilityQuery abilities = Managers.Instance != null ? Managers.Instance.World : new AllAbilitiesUnlocked();
+            attack.Initialize(ground, stamina, motor, input, animator, GetComponent<AgentMeleeHitHandler2D>(), abilities);
 
             var states = new PlayerStateFactory().CreateStates(new PlayerStateFactoryData
             {
@@ -64,8 +66,7 @@ namespace ProjectRE
                 AttackHandler = attack,
                 AnimationEventSource = animationEvents,
                 AttackStarter = attack,
-                // Managers 없이 실행한 Scene에는 월드 상태가 없어 모든 능력을 허용한다.
-                Abilities = Managers.Instance != null ? Managers.Instance.World : new AllAbilitiesUnlocked(),
+                Abilities = abilities,
                 DashAbility = _dashAbility,
                 WallJumpAbility = _wallJumpAbility
             });

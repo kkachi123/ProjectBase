@@ -32,6 +32,8 @@ namespace ProjectRE
     {
         /// <summary>공격을 시작할 콤보 타(1부터)를 정한다.</summary>
         void SetComboStep(int step);
+        /// <summary>콤보의 마지막 타로 넘어갈 수 있는지 정한다.</summary>
+        void SetFinisherUnlocked(bool value);
         void SetComboTrigger();
         void ResetComboTrigger();
     }
