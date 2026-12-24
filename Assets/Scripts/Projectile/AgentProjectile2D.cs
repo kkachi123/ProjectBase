@@ -38,7 +38,8 @@ namespace ProjectRE
             _remaining = data.Lifetime;
             _body.simulated = true;
             _active = true;
-            if (playLaunchSound)
+            // 공격 준비음이 발사까지 이어지는 투사체는 발사음을 비워 둔다.
+            if (playLaunchSound && data.LaunchSound != null)
                 PlaySound(data.LaunchSound);
         }
 
