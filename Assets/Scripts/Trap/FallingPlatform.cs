@@ -23,7 +23,6 @@ namespace ProjectRE
         private Rigidbody2D body;
         private BoxCollider2D platform;
         private SpriteRenderer visual;
-        private Vector3 originLocal;
         private Vector2 origin;
         private Color originalColor;
         private ContactFilter2D groundFilter;
@@ -36,21 +35,10 @@ namespace ProjectRE
             body = GetComponent<Rigidbody2D>();
             platform = GetComponent<BoxCollider2D>();
             visual = GetComponent<SpriteRenderer>();
-            originLocal = transform.localPosition;
+            origin = transform.position;
             originalColor = visual.color;
-        }
-
-        private void OnEnable()
-        {
-            origin = transform.parent != null ? transform.parent.TransformPoint(originLocal) : originLocal;
-            body.position = origin;
-            body.linearVelocity = Vector2.zero;
             groundFilter = new ContactFilter2D { useLayerMask = true, layerMask = groundLayers, useTriggers = false };
             playerFilter = new ContactFilter2D { useLayerMask = true, layerMask = playerLayers, useTriggers = false };
-            platform.enabled = true;
-            visual.enabled = true;
-            visual.color = originalColor;
-            phase = Phase.Ready;
         }
 
         private void OnCollisionEnter2D(Collision2D collision)

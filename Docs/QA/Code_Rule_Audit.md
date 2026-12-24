@@ -12,7 +12,7 @@
 | B | 일어나지 않는 상황을 막는 코드, 의미 없는 코드 | 22 | 완료(`ScenePlayerManager` 하나는 C와 함께) |
 | C | `Managers`가 없을 때를 위한 검사 | 27곳(파일 23개) | 2단계 8번 뒤 |
 | D | 런타임 탐색(Find 계열) | 4 | 완료 |
-| E | 중복과 확장에 걸리는 구조 | 11 | E2·E6·E8·E10 완료, 나머지는 관련 작업 직전 |
+| E | 중복과 확장에 걸리는 구조 | 11 | E2·E6·E8·E9·E10 완료, 나머지는 관련 작업 직전 |
 | F | 호출되지 않는 코드 | 9 | F1~F5 완료, `ParallaxLayer`는 C와 함께 삭제, 나머지는 유지 |
 | G | 저장, 데이터 보호, 표기 | 5 | G2·G3 완료, 나머지는 관련 작업 직전 |
 
@@ -122,7 +122,7 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 | E6 **완료** | `AdventureRunManager.cs:91`, `:109`, `:139` | `IsTraveling`을 켜고 절차를 실행한 뒤 끄는 코드가 세 번 나온다. | 절차를 받는 코루틴 하나로 합친다. | B와 함께 |
 | E7 | `BossDefeatRecord.cs` | 처치 기록, 체크포인트 등록, 처치한 보스 끄기를 함께 맡는다. | 보스 끄기를 새 클래스로 나눈다. `ProgressStateObjects`로 옮기면 처치를 기록하는 순간 보스가 꺼져 사망 연출이 끊긴다. | 새 보스 전 |
 | E8 **완료** | `InGameUI.cs:32` | `SetHUDActive`가 HUD 표시와 게임 정지를 함께 한다. 이름만 보고는 알 수 없다. | 정지는 대화창이 직접 요청한다. | B와 함께 |
-| E9 | `SawPatrol:27`, `SpikeHeadTrap:47`, `FallingPlatform:45` | 부모가 움직이는 경우를 위한 시작 위치 계산이 세 번 나온다. 랜덤 맵용이며 고정 맵에서는 필요 없다. | `transform.position`으로 바꾼다. | 떨어지는 발판 작업 전 |
+| E9 **완료** | `SawPatrol:27`, `SpikeHeadTrap:47`, `FallingPlatform:45` | 부모가 움직이는 경우를 위한 시작 위치 계산이 세 번 나온다. 랜덤 맵용이며 고정 맵에서는 필요 없다. | `transform.position`으로 바꾼다. | 떨어지는 발판 작업 전 |
 | E10 **완료** | `Managers/PlayerManager/PlayerManager.cs` | 실제 Player 관리 클래스 이름이 `TestPlayerManager`이고 파일 이름과도 다르다. | `PlayerManager`로 바꾼다. | B와 함께 |
 | E11 | `GroundedBossAnimator.cs:7-10` | 파라미터 이름을 상수로 둔다. 다른 Animator는 데이터 SO에서 읽는다. | 새 보스를 만들 때 한쪽으로 맞춘다. | 새 보스 전 |
 
