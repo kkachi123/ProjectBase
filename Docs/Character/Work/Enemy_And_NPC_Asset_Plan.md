@@ -37,7 +37,7 @@
 - **동작 틀:** 지상 적은 `BasicMonster`, 유령은 `BasicFlyingMonster`의 Animator에 맞춘다. 대기·이동·공격·피격·사망 클립을 바꿔 끼운다.
 - **제작 규칙:** 원본은 `E:\Unity\Project\PixelcoreWork\ProjectBase\Character\{이름}`에 두고 [공통 제작 규칙](../../../../PixelcoreWork/README.md)을 따른다.
 - **게임 폴더:** 적은 `Assets/Prefabs/Agent/Monster/`, 사제는 `Assets/Prefabs/Agent/NPC/Priest/`에 둔다.
-- **출처 표기:** 마법 구슬의 그림법은 Sprite Fusion의 energy orb(MIT, Copyright (c) 2026 Hugo Duprez)에서 왔다. 게임에 넣을 때 출처를 함께 남긴다.
+- **출처 표기:** 마법 구슬의 그림법은 Sprite Fusion의 energy orb(MIT, Copyright (c) 2026 Hugo Duprez)에서 왔다. 유령의 에너지 볼은 pixelfx의 `fire/fireball`(MIT, Copyright (c) 2026 Patch, Hugo Duprez)을 다시 칠한 것이다. 게임에 넣을 때 출처를 함께 남긴다.
 
 ## Unity 적용
 
@@ -45,13 +45,13 @@
 
 ### 유령
 
-`BasicFlyingMonster`의 Variant인 `Monster/Flying/Ghost/Ghost.prefab`과 에너지 볼 Prefab을 만든다.
+`BasicFlyingMonster`의 Variant인 [Ghost.prefab](../../../Assets/Prefabs/Agent/Monster/Flying/Ghost/Ghost.prefab)과 에너지 볼 Prefab을 만들었다. 수치와 판정 크기는 Prefab과 `ScriptableObjects/`에 있다.
 
 | 클래스 | 구분 | 역할 |
 | --- | --- | --- |
-| `FlyingRushAttackSO` | 추가(추상) | 준비 뒤 벽이나 최대 거리까지 돌진한다 |
-| `FlyingPierceRushAttackSO` | 추가 | 돌진하며 지나가는 대상에게 한 번씩 피해를 준다 |
-| `FlyingContinuousRushAttackSO` | 수정 | 공통 돌진은 위 추상 클래스로 옮기고, 처음 맞은 대상 앞에서 멈추는 처리만 맡는다 |
+| `FlyingRushAttackSO` | 추가(추상) | 준비 뒤 벽이나 최대 거리까지 돌진하며 처음 닿은 대상에게 한 번 피해를 준다 |
+| `FlyingPierceRushAttackSO` | 추가 | 맞은 대상을 뚫고 지나간다. 바닥에 닿으면 남은 거리를 수평으로 이어 간다 |
+| `FlyingContinuousRushAttackSO` | 수정 | 처음 맞은 대상 앞에서 멈춘다. 공통 돌진은 위 추상 클래스가 맡는다 |
 | `FlyingProjectileAttackSO` | 재사용 | 에너지 볼 한 발을 쏜다 |
 
 ### 파란 마법사
@@ -86,7 +86,7 @@
 
 | 적 | 체력 | 피해 | 이동 속도(유닛/초) |
 | --- | --- | --- | --- |
-| 유령 | 8 | 관통 돌진 2, 에너지 볼 2 | Play에서 정한다 |
+| 유령 | 8 | 관통 돌진 2, 에너지 볼 2 | 순찰 2, 추적 3.5, 돌진 10 |
 | 파란 마법사 | 8 | 마법 구슬 3 | 1.9(걸음 그림 기준) |
 | 흑기사 | 20 | 횡베기 2, 내려찍기 3, 돌진 베기 3 | 1.7(걸음 그림 기준) |
 
@@ -127,13 +127,13 @@
 
 - [x] **1. 사제 NPC:** 두건을 내린 백발 사제로 확정했다. 처음의 옆모습은 Player와 같은 비스듬한 정면으로 바꿨다. `GuideNPC` Prefab의 그림과 Animator를 바꿨고, F1에서 반복·발 위치·크기·대화를 확인했다. V1·V2 배치는 마일스톤 5단계에서 한다.
 - [x] **2. 적 시안:** 유령, 파란 마법사, 흑기사의 외형을 하나씩 확정했다.
-- [x] **3. 적 동작:** 세 적의 동작과 투사체 그림을 모두 확정했다. Unity에는 아직 가져오지 않았다.
-- [ ] **4. 유령 적용:** 관통 돌진 코드, 그림과 클립, Prefab을 만들고 FlyingEye의 돌진을 다시 확인한다.
+- [x] **3. 적 동작:** 세 적의 동작과 투사체 그림을 모두 확정했다.
+- [x] **4. 유령 적용:** 관통 돌진 코드, 그림과 클립, Prefab을 만들었다. F1에서 두 공격, 벽과 바닥, 피격, 사망, 대상 상실, 복귀, 소리 재생을 확인했다. FlyingEye의 돌진은 거리와 피해가 이전과 같다. 소리의 느낌과 난이도는 맵에 놓은 뒤 판단한다.
 - [ ] **5. 파란 마법사 적용:** 발사 코드, 그림과 클립, Prefab을 만들고 Goblin과 Skeleton의 공격을 다시 확인한다.
 - [ ] **6. 흑기사 적용:** 2연타, 돌진 베기, 공격 중 버티기, 클립 소리 재생 코드와 그림, 클립, Prefab을 만들고 Goblin과 Skeleton을 다시 확인한다.
 - [ ] **7. Mushroom 적용:** 쓰는 시트만 `Monster/Grounded/Mushroom/Sprites/`로 복사하고 클립과 Prefab을 만든다. 공격 방식은 시작 전에 정한다.
 
-맵 배치와 낭떠러지 회피는 마일스톤 5단계에서 한다. 회피를 넣기 전에는 지상 적이 추적이나 돌진 중에 구덩이로 떨어질 수 있다.
+맵 배치와 낭떠러지 회피는 마일스톤 5단계에서 한다. 회피를 넣기 전에는 지상 적이 추적이나 돌진 중에 구덩이로 떨어질 수 있다. 유령은 바닥에서 2.7유닛 이상 띄워 놓는다. 더 낮으면 순찰 목적지가 바닥 속에 잡혀 바닥을 계속 밀 수 있다.
 
 ## 검증 기준
 
