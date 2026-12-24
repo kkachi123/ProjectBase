@@ -35,7 +35,7 @@
 
 | 대상 | 위치 |
 | --- | --- |
-| Cue | `Assets/Prefabs/@Data/Sound/` — 배경음 9(`BGM_*`), Player·월드 효과음 30(`SFX_*`), UI 5(`UI_*`), 몬스터·보스 38(적 이름 또는 `Boss_*`), 함정 5(`Trap_*`). 이 중 37개는 소리를 고르는 중이라 비어 있고 게임에 연결하지 않았다 |
+| Cue | `Assets/Prefabs/@Data/Sound/` — 배경음 9(`BGM_*`), Player·월드 효과음 30(`SFX_*`), UI 5(`UI_*`), 몬스터·보스 38(적 이름 또는 `Boss_*`), 함정 5(`Trap_*`). 이 중 37개는 1차로 고른 소리이며, 사용자 확인 전이라 게임에 연결하지 않았다 |
 | Cue별 설명·후보·확인 | `Assets/Editor/Sound/SoundCueReview.asset` — `Window/Custom/Sound Cue Auditor`에서 보고 고친다 |
 | 클립 | `Assets/@tempAssets/9_Sound/` — Fantasy Music Suite(배경음), Ancient Game·Empire Game(효과음·UI), Footsteps Pack Expanded(점프·착지·발걸음) |
 
