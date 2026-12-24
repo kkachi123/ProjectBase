@@ -93,32 +93,31 @@
 
 ## 필요한 사운드
 
-시각은 동작을 시작한 때부터 잰다. **음원 없음**은 소리 항목만 있고 음원이 비어 있는 상태, **항목 없음**은 소리 항목부터 새로 등록해야 하는 상태다. 항목이 없는 소리의 이름은 제안이다.
+시각은 동작을 시작한 때부터 잰다. 모든 항목의 소리를 골랐으므로 표의 항목을 바로 연결한다.
 
-| 적 | 소리가 나는 순간 | 소리 항목 | 상태 | 그동안 쓸 소리 |
-| --- | --- | --- | --- | --- |
-| 유령 | 관통 돌진 시작. 몸을 웅크리고 0.42초 뒤 튀어 나간다 | `Ghost_Attack` | **음원 없음** | `FlyingEye_Attack_Dash` |
-| 유령 | 에너지를 모으기 시작 | `Ghost_Cast` | **항목 없음** | `FlyingEye_Attack_Dash` |
-| 유령 | 에너지 볼 발사(0.45초) | `Ghost_Projectile_Launch` | **항목 없음** | `Boss_Fireball_Launch` |
-| 유령 | 에너지 볼이 Player나 벽에 명중 | `Ghost_Projectile_Hit` | **항목 없음** | `Boss_Fireball_Hit` |
-| 유령 | 피격, 사망 | `Ghost_Hurt`, `Ghost_Death` | 있음 | — |
-| 파란 마법사 | 지팡이에 마력을 모으기 시작 | `BlueMage_Cast` | **음원 없음** | `FlyingEye_Attack_Dash` |
-| 파란 마법사 | 마법 구슬 발사(0.46초) | `BlueMage_Projectile_Launch` | **항목 없음** | `Boss_Fireball_Launch` |
-| 파란 마법사 | 마법 구슬이 Player나 벽에 명중 | `BlueMage_Projectile_Hit` | **음원 없음** | `Boss_Fireball_Hit` |
-| 파란 마법사 | 피격, 사망 | `BlueMage_Hurt`, `BlueMage_Death` | 있음. 피격음은 [재선정](../../Sound/Work/Sound_Reselection_Plan.md) 대상 | — |
-| 흑기사 | 일반 베기 시작. 칼을 당겨 힘을 모은다 | `SkeletonKnight_Attack` | **음원 없음** | `Boss_Attack_Cleave` |
-| 흑기사 | 횡베기 타격(0.61초) | `SkeletonKnight_Slash` | **항목 없음, 재생 코드 필요** | `Skeleton_Attack_Front` |
-| 흑기사 | 양손 내려찍기 타격(1.14초) | `SkeletonKnight_Slam` | **항목 없음, 재생 코드 필요** | `Boss_Impact_Cleave` |
-| 흑기사 | 돌진 베기 시작. 웅크리고 0.61초 뒤 달려든다 | `SkeletonKnight_Rush` | **항목 없음** | `Boss_Attack_Cleave` |
-| 흑기사 | 돌진 도착 베기. 멈추는 순간 | `SkeletonKnight_Slash` 함께 사용 | **항목 없음, 재생 코드 필요** | `Skeleton_Attack_Front` |
-| 흑기사 | 피격 | `SkeletonKnight_Hurt` | 있음 | — |
-| 흑기사 | 사망. 0.33초에 대검이 바닥에 떨어진다 | `SkeletonKnight_Death` | 있음. 칼이 떨어지는 때와 맞는지 확인 | — |
+| 적 | 소리가 나는 순간 | 소리 항목 | 할 일 |
+| --- | --- | --- | --- |
+| 유령 | 관통 돌진 시작. 몸을 웅크리고 0.42초 뒤 튀어 나간다 | `Ghost_Attack` | — |
+| 유령 | 에너지를 모으기 시작 | `Ghost_Cast` | — |
+| 유령 | 에너지 볼 발사(0.45초) | `Ghost_Projectile_Launch` | — |
+| 유령 | 에너지 볼이 Player나 벽에 명중 | `Ghost_Projectile_Hit` | — |
+| 유령 | 피격, 사망 | `Ghost_Hurt`, `Ghost_Death` | — |
+| 파란 마법사 | 지팡이에 마력을 모으기 시작 | `BlueMage_Cast` | — |
+| 파란 마법사 | 마법 구슬 발사(0.46초) | `BlueMage_Projectile_Launch` | — |
+| 파란 마법사 | 마법 구슬이 Player나 벽에 명중 | `BlueMage_Projectile_Hit` | — |
+| 파란 마법사 | 피격, 사망 | `BlueMage_Hurt`, `BlueMage_Death` | — |
+| 흑기사 | 일반 베기 시작. 칼을 당겨 힘을 모은다 | `BlackKnight_Attack` | — |
+| 흑기사 | 횡베기 타격(0.61초) | `BlackKnight_Slash` | 재생 코드 필요 |
+| 흑기사 | 양손 내려찍기 타격(1.14초) | `BlackKnight_Slam` | 재생 코드 필요 |
+| 흑기사 | 돌진 베기 시작. 웅크리고 0.61초 뒤 달려든다 | `BlackKnight_Rush` | — |
+| 흑기사 | 돌진 도착 베기. 멈추는 순간 | `BlackKnight_Slash` 함께 사용 | 재생 코드 필요 |
+| 흑기사 | 피격 | `BlackKnight_Hurt` | — |
+| 흑기사 | 사망. 0.33초에 대검이 바닥에 떨어진다 | `BlackKnight_Death` | 칼이 떨어지는 때와 맞는지 확인 |
 
-- **음원이 빈 항목은 연결하지 않는다.** 재생할 때 오류가 난다. 음원이 정해질 때까지 오른쪽 칸의 소리를 연결하고, 정해지면 바꾼다.
 - **재생 위치:** 공격 시작은 공격 SO의 `_startSound`, 발사와 명중은 투사체 데이터의 `LaunchSound`·`HitSound`, 피격과 사망은 Prefab의 `MonsterSoundEmitter`에 연결한다.
 - **확인할 것:** 일반 적은 공격 시작음만 내고 타격 순간의 소리를 내지 못한다. 흑기사의 세 타격에는 보스의 `_impactSound`처럼 타격 때 재생하는 처리가 필요하다. 추가 여부는 흑기사 단계를 시작하기 전에 정한다.
 - 걷는 소리는 만들지 않는다. 지금 일반 적은 모두 발걸음 소리를 내지 않는다.
-- 소리 항목 등록과 음원 선정은 [사운드 계획](../../Sound/Work/Sound_Effect_Plan.md#신규-적과-보스)에서 한다.
+- 고른 소리는 점검 창에서 보고, 연결 기준은 [사운드 계획](../../Sound/Work/Sound_Effect_Plan.md#신규-적과-보스)을 따른다.
 
 ## 핵심 단계
 

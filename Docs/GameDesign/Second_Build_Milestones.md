@@ -50,7 +50,7 @@
 | — | **코드 정리:** 함정의 시작 위치 계산을 줄인다. 8번에서 `FallingPlatform`을 고치기 직전에 한다 | 완료 | [남은 정리 계획](../QA/Work/Code_Rule_Followup_Plan.md#묶음-2-함정-시작-위치) |
 | 8 | 체크포인트 룬석과 떨어지는 통나무·널빤지의 움직임. 룬석은 현재 체크포인트일 때만 켜지고, 발판은 세 번 떨린 뒤 떨어진다 | 완료 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 | — | **코드 정리:** `Managers`가 없을 때를 위한 검사를 지운다. 5~8번이 같은 파일을 고치므로 모두 끝난 뒤에 한다 | 완료 | [남은 정리 계획](../QA/Work/Code_Rule_Followup_Plan.md#묶음-3-managers-검사) |
-| — | 나머지 에셋 결정: [에셋 목록](World_Design.md#에셋-목록)에서 일반 적, NPC, 음악, 효과음을 고르고 사용자 준비 범위를 정한다. 다른 작업과 순서가 얽히지 않아 5단계 전까지 정한다. 신규 보스 외형은 6단계에서 정한다 | 진행 중 | [적·NPC 계획](../Character/Work/Enemy_And_NPC_Asset_Plan.md) · [전체 사운드 재선정](../Sound/Work/Sound_Reselection_Plan.md) |
+| — | 나머지 에셋 결정: [에셋 목록](World_Design.md#에셋-목록)에서 일반 적, NPC, 음악, 효과음을 고르고 사용자 준비 범위를 정한다. 다른 작업과 순서가 얽히지 않아 5단계 전까지 정한다. 신규 보스 외형은 6단계에서 정한다 | 진행 중 | [적·NPC 계획](../Character/Work/Enemy_And_NPC_Asset_Plan.md) · [전체 사운드 재선정 결과](../Sound/Work/Result/Sound_Reselection_Result.md) |
 
 ## 캐릭터 외형 교체 (12-22 ~ 12-23)
 

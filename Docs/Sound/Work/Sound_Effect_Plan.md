@@ -1,6 +1,6 @@
 # 효과음 구현·연결 계획
 
-[전체 사운드 재선정 계획](Sound_Reselection_Plan.md)에서 확정한 Cue를 실제 동작에 연결한다. 기믹·함정·대화·전투의 재생 지점을 보완하고 밟은 바닥에 따라 발걸음과 착지음을 바꾼다.
+[전체 사운드 재선정](Result/Sound_Reselection_Result.md)에서 고른 Cue를 실제 동작에 연결한다. 기믹·함정·대화·전투의 재생 지점을 보완하고 밟은 바닥에 따라 발걸음과 착지음을 바꾼다.
 
 ## 구현 순서
 
@@ -27,12 +27,11 @@
 
 ## 신규 적과 보스
 
-신규 적 4종의 `Hurt`·`Death`는 각 Prefab의 `MonsterSoundEmitter`에 연결한다. 아래 24개는 점검 창에 등록해 미리 고르며, 동작과 타격 시점이 정해지면 [기존 재생 구조](../Architecture/Sound_Architecture.md#agent-소리)에 맞춰 조정한다.
+신규 적 4종의 `Hurt`·`Death`는 각 Prefab의 `MonsterSoundEmitter`에 연결한다. 유령·파란 마법사·흑기사는 [소리가 나는 순간 표](../../Character/Work/Enemy_And_NPC_Asset_Plan.md#필요한-사운드)를 따른다. 보스와 Mushroom의 소리는 미리 고른 것이므로 동작과 타격 시점이 정해지면 [기존 재생 구조](../Architecture/Sound_Architecture.md#agent-소리)에 맞춰 조정한다.
 
 | 대상 | 연결할 Cue |
 | --- | --- |
-| 일반 적 공격 | `Mushroom_Attack`, `Ghost_Attack`, `SkeletonKnight_Attack` |
-| 파란 마법사 시전·적중 | `BlueMage_Cast`, `BlueMage_Projectile_Hit` |
+| Mushroom 공격 | `Mushroom_Attack` |
 | 대사제 등장·피격·사망 | `HighPriest_Engage`, `HighPriest_Hurt`, `HighPriest_Death` |
 | 대사제 패턴 | `HighPriest_HolyFire_Launch`, `HighPriest_HolyFire_Hit`, `HighPriest_FirePillar`, `HighPriest_Teleport`, `HighPriest_Slam` |
 | 왕 등장·피격·쓰러짐 | `FallenKing_Engage`, `FallenKing_Hurt`, `FallenKing_Death` |
@@ -58,12 +57,13 @@
 | 흙 | `SFX_Footstep_Dirt_1·2`, `SFX_Land_Dirt` | V1·V3·V6의 땅 |
 | 돌 | `SFX_Footstep_Stone_1·2`, `SFX_Land_Stone` | F5 사당, V2 예배당, V5 종탑, V7 납골당, 성 전체, V6 석조 무덤 위 |
 | 나무 | `SFX_Footstep_Wood_1·2`, `SFX_Land_Wood` | V4 빈집, FT 나무 위 길, F3 가지, F4 망루, V1 통로, V3 지붕, V5 발판, C3 도개교, 떨어지는 통나무·널빤지 |
+| 얕은 물 | `SFX_Footstep_Water_1·2`, `SFX_Land_Water` | F1 개울, F5 사당 물, C3 도개교 아래 물길 |
 
-맵의 실제 바닥 그림에 맞춰 배정을 확정한다. 나무 발걸음은 임시 연속 녹음을 한 걸음짜리 클립으로 교체한 뒤 연결한다.
+맵의 실제 바닥 그림에 맞춰 배정을 확정한다. F1과 F5는 물 바닥과 땅의 Collider가 하나로 합쳐져 있어 Collider만으로 물을 구별할 수 없다. 물이 있는 자리에 별도 구역을 두며, 자세한 방식은 7단계 구현 전에 정한다. 나무 발걸음은 임시 연속 녹음을 한 걸음짜리 클립으로 교체한 뒤 연결한다.
 
 ## 검증 기준
 
-- 네 바닥에서 발걸음·착지음이 맞고, 점프 없이 바닥을 바꾸면 다음 걸음부터 바뀐다. 맵 이동 후 이전 바닥 소리가 남지 않는다.
+- 모든 바닥에서 발걸음·착지음이 맞고, 점프 없이 바닥을 바꾸면 다음 걸음부터 바뀐다. 맵 이동 후 이전 바닥 소리가 남지 않는다.
 - 레버와 연동 장치가 각 동작에 맞춰 울린다. 이미 열린 문이나 내려간 다리는 재입장·저장 복원 때 다시 울리지 않는다.
 - 연결한 Cue에 확정된 클립이 있고, 공격 시작·타격·투사체 발사·충돌·피격·사망이 의도한 순간에 재생된다.
 - 점프·공격·콤보·벽 붙기 동작이 유지되고 Console에 오류가 없다.

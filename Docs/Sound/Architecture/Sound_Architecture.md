@@ -55,7 +55,7 @@ flowchart LR
 
 - 공격음은 Attack State 진입 때 `EnemyAttackHandler.BeginAttack`이 시작한 공격의 Cue를 낸다. 공격마다 Cue가 달라 같은 대상도 공격별 소리가 다르다. 보스 연계 공격은 단계마다 State에 다시 들어가므로 단계마다 낸다. 후속 공격(불덩이·어깨 탄환)은 투사체가 소리를 낸다.
 - 보스 공격은 시작음과 별도로 타격 순간 소리를 낸다. 공용 기반 `GroundedBossBoxAttackSO`의 `_impactSound`를 타격 적용(`ApplyHit`·`TryApplyHitOnce`) 때 재생하며, 적중 여부와 관계없이 난다. 콤보·던지기·포효는 타격 프레임, 도약은 실제 착지 순간이다. 착지 없이 시간 초과로 끝나면 내지 않는다.
-- 투사체(`AgentProjectile2D`)는 `ProjectileDataSO`의 `LaunchSound`를 발사(`Initialize`) 때, `HitSound`를 대상이나 장애물에 부딪힐 때 낸다. 수명이 다해 사라질 때는 내지 않는다. 보스 불덩이·어깨 탄환(한 발마다)과 FlyingEye 원거리 탄이 같은 경로를 쓴다.
+- 투사체(`AgentProjectile2D`)는 `ProjectileDataSO`의 `LaunchSound`를 발사(`Initialize`) 때, `HitSound`를 대상이나 장애물에 부딪힐 때 낸다. `LaunchSound`가 비어 있거나 수명이 다해 사라질 때는 내지 않는다. 보스 불덩이·어깨 탄환(한 발마다)과 FlyingEye 원거리 탄이 같은 경로를 쓰며, FlyingEye 탄은 준비음만 쓰려고 `LaunchSound`를 비워 둔다.
 - 적중 소리는 맞은 쪽이 낸다. 때린 쪽은 휘두르기 소리만 내고, 맞은 쪽 Emitter가 자기 피격 Cue(타격음)를 낸다. 피격 목소리는 따로 두지 않는다.
 - 피격음은 체력이 줄 때마다 내며 처치·사망 타격도 포함한다. 사망은 `IsDead`가 될 때 내므로 처치 타격에서는 피격음과 사망음이 함께 난다.
 
@@ -93,7 +93,7 @@ flowchart LR
 | 새 Agent 소리 | 해당 Agent 이벤트를 구독하는 Emitter에 추가한다. |
 | 발 동작에 맞춘 소리 | 클립의 발 닿는 프레임에 `OnFootstep` Event(정수 인자는 발 번호)를 넣고, Animator 오브젝트에 `AnimationFootstepRelay`를 붙여 Emitter가 `Stepped`를 구독한다. 발 번호마다 Emitter의 Cue 배열에 Cue를 둔다. |
 | 적 공격음 | 공격 SO의 `_startSound`에 Cue를 지정한다. Emitter·Prefab은 고치지 않는다. 보스 지상 공격의 타격음은 `_impactSound`에 지정한다. |
-| 투사체 소리 | 투사체 설정(`ProjectileDataSO`)의 `LaunchSound`·`HitSound`에 Cue를 지정한다. 두 칸 모두 채워야 한다. |
+| 투사체 소리 | 투사체 설정(`ProjectileDataSO`)의 `LaunchSound`·`HitSound`에 Cue를 지정한다. 준비음이 발사까지 이어지면 `LaunchSound`는 비워 둔다. `HitSound`는 반드시 채운다. |
 | 계속 나는 소리 | `Play`는 한 번 재생만 한다. 대상이 자기 AudioSource로 반복 재생하는 컴포넌트를 둔다. |
 | 음량 설정 저장 | 저장을 맡는 클래스를 따로 두고 `SoundManager.SetVolume`을 호출한다. |
 
