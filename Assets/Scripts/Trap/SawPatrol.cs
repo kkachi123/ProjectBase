@@ -10,25 +10,15 @@ namespace ProjectRE
         [SerializeField, Min(0.01f)] private float speed = 2f;
 
         private Rigidbody2D body;
-        private Vector3 originLocal;
         private Vector2 start;
         private Vector2 end;
-        private bool movingToEnd;
+        private bool movingToEnd = true;
 
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
-            originLocal = transform.localPosition;
-        }
-
-        private void OnEnable()
-        {
-            Transform parent = transform.parent;
-            start = parent != null ? parent.TransformPoint(originLocal) : originLocal;
-            Vector3 endLocal = originLocal + Vector3.right * travelDistance;
-            end = parent != null ? parent.TransformPoint(endLocal) : endLocal;
-            body.position = start;
-            movingToEnd = true;
+            start = transform.position;
+            end = start + Vector2.right * travelDistance;
         }
 
         private void FixedUpdate()

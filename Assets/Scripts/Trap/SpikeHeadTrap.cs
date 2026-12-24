@@ -25,7 +25,6 @@ namespace ProjectRE
         private Rigidbody2D body;
         private BoxCollider2D damageCollider;
         private SpriteRenderer spriteRenderer;
-        private Vector3 originLocal;
         private Vector2 start;
         private Color originalColor;
         private ContactFilter2D detectionFilter;
@@ -38,25 +37,10 @@ namespace ProjectRE
             body = GetComponent<Rigidbody2D>();
             damageCollider = GetComponent<BoxCollider2D>();
             spriteRenderer = GetComponent<SpriteRenderer>();
-            originLocal = transform.localPosition;
+            start = transform.position;
             originalColor = spriteRenderer.color;
-        }
-
-        private void OnEnable()
-        {
-            Transform parent = transform.parent;
-            start = parent != null ? parent.TransformPoint(originLocal) : originLocal;
-            body.position = start;
             detectionFilter = new ContactFilter2D { useLayerMask = true, layerMask = targetLayers, useTriggers = false };
             groundFilter = new ContactFilter2D { useLayerMask = true, layerMask = groundLayers, useTriggers = false };
-            remaining = 0f;
-            phase = Phase.Waiting;
-            spriteRenderer.color = originalColor;
-        }
-
-        private void OnDisable()
-        {
-            spriteRenderer.color = originalColor;
         }
 
         private void FixedUpdate()

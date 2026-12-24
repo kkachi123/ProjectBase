@@ -12,28 +12,15 @@ namespace ProjectRE
         [SerializeField] private Transform chain;
 
         private Rigidbody2D body;
-        private SpriteRenderer chainRenderer;
-        private Vector3 originLocal;
         private Vector2 center;
         private float elapsed;
 
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
-            chainRenderer = chain.GetComponent<SpriteRenderer>();
-            originLocal = transform.localPosition;
-        }
-
-        private void OnEnable()
-        {
-            Transform parent = transform.parent;
-            Vector3 start = parent != null ? parent.TransformPoint(originLocal) : originLocal;
-            Vector3 pivotLocal = originLocal + Vector3.up * radius;
-            center = parent != null ? parent.TransformPoint(pivotLocal) : pivotLocal;
-            elapsed = 0f;
-            body.position = start;
+            center = (Vector2)transform.position + Vector2.up * radius;
+            SpriteRenderer chainRenderer = chain.GetComponent<SpriteRenderer>();
             chainRenderer.size = new Vector2(chainRenderer.size.x, radius);
-            UpdateChain(start);
         }
 
         private void FixedUpdate()
