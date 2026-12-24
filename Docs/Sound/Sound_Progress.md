@@ -24,8 +24,9 @@
 | Cue 점검 창 | 완료 | `Window/Custom/Sound Cue Auditor`. [결과](Work/Result/Sound_Clip_Matching_Result.md) · [사용법](Architecture/Sound_Architecture.md#사용법) |
 | 피격 소리 정리 | 완료 | 맞은 쪽이 피격 타격음을 내고 처치 타격에도 낸다. [결과](Work/Result/Sound_Clip_Matching_Result.md) |
 | 추가 재생 지점 | 보류 | 톱날 회전음(맞는 클립 없음), 지름길 문 열림음. 2차 완성본 뒤로 미뤘다. |
-| 지역·신규 보스 배경음 | 미시작 | 숲·마을·성 탐색 배경음 3개와 신규 보스 배경음 2개를 골라 2차 7단계에서 연결한다. |
-| 신규 기믹·보스 효과음 | 미시작 | [월드 설계서 에셋 목록](../GameDesign/World_Design.md#에셋-목록)의 효과음을 골라 2차 7단계에서 연결한다. |
+| 지역·신규 보스 배경음 | 미시작 | 숲·마을·성 탐색 배경음 3개와 신규 보스 배경음 2개를 골라 2차 7단계에서 연결한다. [선정 계획](Work/Music_Selection_Plan.md) |
+| 신규 기믹·보스 효과음 | 미시작 | [월드 설계서 에셋 목록](../GameDesign/World_Design.md#에셋-목록)의 효과음을 골라 2차 7단계에서 연결한다. [효과음 계획](Work/Sound_Effect_Plan.md) |
+| 바닥별 발걸음 | 미시작 | 지금은 모든 맵에서 풀 밟는 소리가 난다. 풀·흙·돌·나무로 나눈다. [효과음 계획](Work/Sound_Effect_Plan.md#바닥별-발걸음-구성) |
 | 음량 조절 화면 | 미시작 | 2차 9단계에 옵션 창에서 음량 저장과 함께 만든다. [UI 진행 현황](../UI/UI_Progress.md) |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 최종 클립으로 재생을 확인하기 전까지 배경음·효과음은 검증 필요로 둔다.

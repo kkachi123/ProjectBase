@@ -15,7 +15,8 @@ Player·몬스터·보스·NPC의 외형과 애니메이션의 개발·검증 �
 | Goblin·Skeleton | 보류 | 기존 Sprite 애니메이션을 그대로 쓴다. |
 | FlyingEye | 보류 | 기존 Sprite로 둔다. 다른 교체를 마친 뒤 역할 교체·삭제 여부를 정한다. |
 | 보스 | 완료 | 보스방의 보스가 잿불 악마(`Boss/Cinder/Cinder.prefab`)다. 근거리 3콤보, 갈라지는 불덩이, 도약, 포효, 그로기, 일어남, 사망을 새 그림과 판정으로 연결했다([연결 결과](Work/Result/Cinder_Unity_Connection_Result.md), [동작 제작 결과](Work/Result/Cinder_Animation_Result.md)). 전투 연출은 [보스 전투 연출 계획](../FSM/Work/Boss_Battle_Presentation_Plan.md)에서 다룬다. |
-| 안내 NPC | 미시작 | Cave `ArmoredWarrior` Sprite 애니메이션이다. 새 외형은 직접 제작과 픽셀 에셋을 먼저 검토한다. |
+| 안내 NPC | 미시작 | Cave `ArmoredWarrior` Sprite 애니메이션이다. pixelcore로 만든 사제로 바꾼다. [제작 계획](Work/Enemy_And_NPC_Asset_Plan.md) |
+| 신규 일반 적 | 미시작 | 유령, 파란 마법사, Skeleton 기사는 pixelcore로 만들고 Mushroom은 가진 픽셀 에셋을 쓴다. [제작 계획](Work/Enemy_And_NPC_Asset_Plan.md) |
 | 장비 외형 | 제외 | 직접 만든 캐릭터는 몸 전체를 한 장으로 그린 시트라 투구나 무기만 바꿔 끼울 수 없다. 무기 조각은 공격력만 올린다. |
 | 무기 종류별 공격 | 제외 | 장비 외형과 같은 이유로 무기마다 공격 동작을 바꾸지 않는다. Player는 기사의 검 공격만 쓴다. |
 | 몬스터 변종 | 보류 | 색·수치 등이 다른 정예 몬스터다. 기존 몬스터의 외형을 정한 뒤 다시 검토한다. |
