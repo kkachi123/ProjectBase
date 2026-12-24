@@ -46,7 +46,7 @@
 | — | 점프 개선: 누르는 길이로 높이를 조절하고 빠르게 떨어지는 점프로 바꾼다. 맵의 틈과 발판을 확인하는 기준이 되므로 레버보다 먼저 한다. 점프를 바꾸고 전체 맵을 가상 키 입력으로 확인했다. 실제 키 확인이 남았다 | 구현 완료/검증 필요 | [점프·레버 계획](Work/Jump_And_Lever_Plan.md) · [FSM](../FSM/FSM_Progress.md) |
 | 5 | 레버와 연동 오브젝트(F4 목책 문, C3 도개교, 한쪽만 열리는 지름길 F4 → F1·V1 → F1·C3 → C1). 모두 연결하고 가상 키 입력으로 확인했다. 실제 세이브 파일로 이어하기 확인이 남았다 | 구현 완료/검증 필요 | [점프·레버 계획](Work/Jump_And_Lever_Plan.md) · [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 | 6 | 부서지는 벽(숨은 길)과 진행 조건 장벽(성문, 콤보 전수 제단). V2 뒷문에 벽 점프 조건을 걸고, 납골당 보스 조건은 6단계에서 더한다. 부서지는 벽은 F2와 V4에 넣었고, V2 뒷문은 벽 점프를 얻으면 열린다. 제단은 7번에서 콤보 획득물과 함께 연결한다. 실제 세이브 파일로 이어하기 확인이 남았다 | 구현 완료/검증 필요 | [부서지는 벽·진행 조건 계획](Work/Breakable_Wall_And_Condition_Plan.md) · [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
-| 7 | 콤보 단계 해금(전수 전후 콤보 단계 수는 구현할 때 정한다) | 미시작 | [FSM](../FSM/FSM_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
+| 7 | 콤보 단계 해금(전수 전 2타, 전수 후 3타). 3타 잠금을 마쳤고 V2 제단의 금빛 검 연결이 남았다 | 진행 중 | [FSM](../FSM/FSM_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
 | — | **코드 정리:** 함정의 시작 위치 계산을 줄인다. 8번에서 `FallingPlatform`을 고치기 직전에 한다 | 미시작 | [남은 정리 계획](../QA/Work/Code_Rule_Followup_Plan.md#묶음-2-함정-시작-위치) |
 | 8 | 체크포인트 룬석과 떨어지는 통나무·널빤지의 움직임(룬석은 체크포인트 표시와 연결하고, 발판은 `FallingPlatform`을 고친다) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 | — | **코드 정리:** `Managers`가 없을 때를 위한 검사를 지운다. 5~8번이 같은 파일을 고치므로 모두 끝난 뒤에 한다 | 미시작 | [남은 정리 계획](../QA/Work/Code_Rule_Followup_Plan.md#묶음-3-managers-검사) |
@@ -155,7 +155,6 @@ SPUM은 부위별 그림을 조합해 무기와 방어구만 바꿔 끼울 수 �
 
 - 일반 적·NPC·음악·효과음의 구체 에셋(2단계 나머지 에셋 결정)
 - 신규 보스 외형(6단계 보스 외형 결정)
-- 콤보 전수 전후 콤보 단계 수(2단계 구현)
 
 ## 관련 문서
 

@@ -60,7 +60,7 @@ flowchart LR
     PState --> PSO["PlayerAttackSO<br>타격 단계 실행"]
 ```
 
-- 접지 상태에 따라 지상 3단 콤보 또는 공중 공격을 선택한다. 지상 콤보는 공격이 끝나도 유지 시간 안에는 다음 타부터 잇는다.
+- 접지 상태에 따라 지상 3단 콤보 또는 공중 공격을 선택한다. 지상 콤보는 공격이 끝나도 유지 시간 안에는 다음 타부터 잇는다. 마지막 타는 능력(`ComboFinisher`)을 해금해야 나간다.
 - State는 Animation Event의 타격 단계를 전략에 보낸다.
 
 [AttackTransition](../../../Assets/Scripts/FSM/Agent/StateControl/TransitionRules/Attack/AttackTransition.cs) · [PlayerAttackHandler](../../../Assets/Scripts/FSM/Player/Attack/PlayerAttackHandler.cs)
