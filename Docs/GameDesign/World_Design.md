@@ -267,7 +267,7 @@ flowchart LR
 | 벽 점프 벽 | 드러난 큰 모서리 돌. 앞을 지나는 길이 있으면 바닥에서 3유닛 위부터 시작하고, 오르는 틈 쪽에서만 막는다(`PlatformEffector2D`) |
 | 조작하는 레버 | 붉은 손잡이 |
 | 체크포인트 | 룬석(`Village_CheckpointRune`) |
-| 능력 획득물 | 금빛. 종과 능력 획득물에만 쓴다 |
+| 능력 획득물 | 금빛. 종과 능력 획득물에만 쓴다. 획득물에는 금빛 오라와 반짝임(`AbilityAura`)을 두른다 |
 | 보스 공격 예고 | 붉은색. 보스 전투 구역의 배경에는 쓰지 않는다 |
 | 타락한 의식 | 초록 불빛. V7과 C5 2페이즈에 쓴다 |
 
@@ -351,7 +351,7 @@ F1·F2는 아침빛 초록이고 F3부터 어두워져 F6이 가장 어둡다. �
 | 부서지는 벽 | Player 공격을 받으면 부서지고 상태를 기록한다 | `IDamageable`을 구현해 맞은 횟수만 센다. 금 간 벽 한 종류로 숨은 길을 표시하고, 새 숨은 길은 `BreakableWall` Prefab을 놓아 만든다 |
 | 진행 조건 장벽 | 월드 상태 조건을 만족하면 길을 열거나 오브젝트를 드러낸다 | 조건을 추상 타입으로 두고 기록·능력·모두 만족 조건을 구현한다. 성문, 콤보 전수 제단에 쓰고 같은 조건으로 `DoorLock`·`DialogueSelector` 구현을 추가할 수 있다 |
 | 벽 점프 | 벽 붙기·벽 점프 Player State | `AbilityGatedTransition`으로 해금 여부를 막고 `WallDetector`를 쓴다 |
-| 콤보 단계 해금 | 해금 여부를 Animator 파라미터로 넘겨 마지막 콤보 단계 전이를 막는다 | `AbilityDefinition`·`IAbilityQuery`. 예배당 제단의 `AbilityPickup`으로 해금한다 |
+| 콤보 단계 해금 | 해금 여부를 Animator 파라미터로 넘겨 마지막 콤보 단계 전이를 막는다 | `AbilityDefinition`·`IAbilityQuery`. 예배당 제단의 금빛 검(`GoldenSwordPickup`)으로 해금한다 |
 
 새 몬스터·보스는 [보스](#보스)와 에셋 목록에서 다루고, 지도 UI는 [2차 완성본 마일스톤](Second_Build_Milestones.md) 4단계를 따른다.
 

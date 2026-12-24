@@ -25,6 +25,8 @@
 | 지형 | `Assets/Art/Map/FixedMap/Terrain/` | `Forest_Ground`, `Village_Ground`·`Village_Plaza`와 저녁(`Dusk`)·밤(`Night`) 판 |
 | 움직이는 소품 | `Assets/Prefabs/Map/Environment/` | 불·등불·안개·나뭇잎 등 여러 맵에 놓는 Prefab |
 | 전용 Prefab | `Prefabs/Map/FixedMap/WindFeatherPickup`, `Prefabs/Trap/SpikeHead/Castle_SpikeHead` | 기존 `AbilityPickup`, `SpikeHead`에서 그림과 크기만 바꿨다 |
+| 전용 Prefab | `Prefabs/Map/FixedMap/GoldenSwordPickup` | `Village_GoldenSword`에 획득 기능을 붙였다 |
+| 공용 Prefab | `Prefabs/Map/FixedMap/AbilityAura` | 능력 획득물의 금빛 오라와 반짝임. `WindFeatherPickup`, `Village_SmallBell`, `Village_GoldenSword`가 `Glow`로 함께 쓴다 |
 | 원본 | `E:\Unity\Project\PixelcoreWork\ProjectBase\` | 그림을 다시 만드는 코드와 결정 기록. 규칙은 [공통 제작 규칙](../../../../../PixelcoreWork/README.md) |
 
 ## 맵별 Scene과 부품
