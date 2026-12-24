@@ -149,6 +149,7 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 - **밧줄처럼 길이가 변하는 그림:** 움직이는 그림의 자식으로 두고 가장 긴 길이로 고정한 뒤 `SpriteMask`로 넘치는 부분을 가린다.
 
 - **레버로 열리는 문:** 레버가 있는 쪽은 `MapDoorway`를 만족 후에 넣어 열린 뒤에만 켠다. 반대쪽은 `MapDoorway`에 `ConditionDoorLock`을 붙이고 조건과 안내 대사를 연결한 뒤 `MapDoor._lock`에 넣는다. 예시는 C3와 C1의 성문이다.
+- **능력으로 열리는 문:** `Progress_{조건}`에 `AbilityUnlockedCondition`을 붙이고 문에는 `ConditionDoorLock`을 붙인다. 예시는 V2 뒷문이다. 맵을 바로 Play하면 모든 능력을 가진 채 시작하므로 열린 상태로 보인다.
 
 ### 부서지는 벽
 

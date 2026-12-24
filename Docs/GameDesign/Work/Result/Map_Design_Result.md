@@ -41,7 +41,7 @@ Scene은 게임 맵으로 바꿔 `Assets/Scenes/Build/Maps/`에 있고 Build Set
 | `Forest_F5` | — | — | `Forest_Shrine*` |
 | `Forest_F6` | `State_Fight`, `State_Won` | — (보스는 그림) | `Forest_Burnt*`, `Forest_Cave*`, `Forest_RootBarrier*` |
 | `Village_V1` | — | — | `Village_*` |
-| `Village_V2` | `State_FirstVisit`, `State_After` | `TEMP_ChapelDoorOpen_UntilWallJump`(열린 뒷문 그림) | `Village_Chapel*` |
+| `Village_V2` | `State_FirstVisit`, `State_After` | — | `Village_Chapel*` |
 | `Village_V3` | — | — | `Village_*`, 원경 `Village_Dusk_*` |
 | `Village_V4` | `State_Closed`(부서지는 벽) | — | `Village_HouseIn*` |
 | `Village_V5` | — | — | `Village_Tower*`, `Village_LooseBoard*` |
