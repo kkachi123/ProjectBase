@@ -24,9 +24,9 @@
 | Cue 점검 창 | 완료 | `Window/Custom/Sound Cue Auditor`. [결과](Work/Result/Sound_Clip_Matching_Result.md) · [사용법](Architecture/Sound_Architecture.md#사용법) |
 | 피격 소리 정리 | 완료 | 맞은 쪽이 피격 타격음을 내고 처치 타격에도 낸다. [결과](Work/Result/Sound_Clip_Matching_Result.md) |
 | 추가 재생 지점 | 보류 | 톱날 회전음(맞는 클립 없음). 2차 완성본 뒤로 미뤘다. |
-| 지역·신규 보스 배경음 | 진행 중 | 숲·마을·성 탐색 배경음 3개와 신규 보스 배경음 2개를 골라 2차 7단계에서 연결한다. [선정 계획](Work/Music_Selection_Plan.md) |
-| 신규 기믹·적·보스 효과음 | 진행 중 | [월드 설계서 에셋 목록](../GameDesign/World_Design.md#에셋-목록)의 효과음을 골라 2차 7단계에서 연결한다. [효과음 계획](Work/Sound_Effect_Plan.md) |
-| 바닥별 발걸음 | 미시작 | 지금은 모든 맵에서 풀 밟는 소리가 난다. 풀·흙·돌·나무로 나눈다. [효과음 계획](Work/Sound_Effect_Plan.md#바닥별-발걸음-구성) |
+| 지역·신규 보스 배경음 | 진행 중 | [음악 선정 기준](Work/Sound_Reselection_Plan.md#음악-선정-기준)에 따라 재검토한다. 숲은 이미 연결돼 교체 즉시 반영된다. 마을·성·대사제·타락한 왕은 2차 7단계에 연결한다. 신규 보스 두 곡은 전투 박자가 약한 임시곡이다. |
+| 신규 기믹·적·보스 효과음 | 진행 중 | [전체 사운드 재선정](Work/Sound_Reselection_Plan.md)에서 확정한 Cue를 [효과음 구현·연결 계획](Work/Sound_Effect_Plan.md)에 따라 연결한다. |
+| 바닥별 발걸음 | 미시작 | 지금은 모든 맵에서 풀 밟는 소리가 난다. [바닥별 발걸음 구성](Work/Sound_Effect_Plan.md#바닥별-발걸음-구성)에 따라 풀·흙·돌·나무로 나눈다. |
 | 음량 조절 화면 | 미시작 | 2차 9단계에 옵션 창에서 음량 저장과 함께 만든다. [UI 진행 현황](../UI/UI_Progress.md) |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 최종 클립으로 재생을 확인하기 전까지 배경음·효과음은 검증 필요로 둔다.
@@ -35,7 +35,7 @@
 
 | 대상 | 위치 |
 | --- | --- |
-| Cue | `Assets/Prefabs/@Data/Sound/` — 배경음 9(`BGM_*`), Player·월드 효과음 30(`SFX_*`), UI 5(`UI_*`), 몬스터·보스 38(적 이름 또는 `Boss_*`), 함정 5(`Trap_*`). 이 중 37개는 1차로 고른 소리이며, 사용자 확인 전이라 게임에 연결하지 않았다 |
+| Cue | `Assets/Prefabs/@Data/Sound/` — 배경음 9(`BGM_*`), Player·월드 효과음 30(`SFX_*`), UI 5(`UI_*`), 몬스터·보스 62(적 이름 또는 `Boss_*`), 함정 5(`Trap_*`). 이 중 37개는 1차로 고른 소리이고 24개는 아직 비어 있다. 이 61개는 사용자 확인 전이라 게임에 연결하지 않았다 |
 | Cue별 설명·후보·확인 | `Assets/Editor/Sound/SoundCueReview.asset` — `Window/Custom/Sound Cue Auditor`에서 보고 고친다 |
 | 클립 | `Assets/@tempAssets/9_Sound/` — Fantasy Music Suite(배경음), Ancient Game·Empire Game(효과음·UI), Footsteps Pack Expanded(점프·착지·발걸음) |
 
