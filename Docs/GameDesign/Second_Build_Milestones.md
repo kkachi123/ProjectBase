@@ -45,7 +45,7 @@
 | — | **코드 정리:** 획득과 저장이 도중에 끊겨도 진행을 잃지 않게 한다. 레버가 새 기록을 더하기 전에 한다 | 완료 | [남은 정리 계획](../QA/Work/Code_Rule_Followup_Plan.md#묶음-1-저장-보호) |
 | — | 점프 개선: 누르는 길이로 높이를 조절하고 빠르게 떨어지는 점프로 바꾼다. 맵의 틈과 발판을 확인하는 기준이 되므로 레버보다 먼저 한다. 점프를 바꾸고 전체 맵을 가상 키 입력으로 확인했다. 실제 키 확인이 남았다 | 구현 완료/검증 필요 | [점프·레버 계획](Work/Jump_And_Lever_Plan.md) · [FSM](../FSM/FSM_Progress.md) |
 | 5 | 레버와 연동 오브젝트(F4 목책 문, C3 도개교, 한쪽만 열리는 지름길 F4 → F1·V1 → F1·C3 → C1). 모두 연결하고 가상 키 입력으로 확인했다. 실제 세이브 파일로 이어하기 확인이 남았다 | 구현 완료/검증 필요 | [점프·레버 계획](Work/Jump_And_Lever_Plan.md) · [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
-| 6 | 부서지는 벽(숨은 길)과 진행 조건 장벽(성문, 콤보 전수 제단). V2 뒷문에 벽 점프 조건을 걸고, 납골당 보스 조건은 6단계에서 더한다 | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
+| 6 | 부서지는 벽(숨은 길)과 진행 조건 장벽(성문, 콤보 전수 제단). V2 뒷문에 벽 점프 조건을 걸고, 납골당 보스 조건은 6단계에서 더한다. 부서지는 벽은 F2와 V4에 넣었고 V2 뒷문이 남았다 | 진행 중 | [부서지는 벽·진행 조건 계획](Work/Breakable_Wall_And_Condition_Plan.md) · [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
 | 7 | 콤보 단계 해금(전수 전후 콤보 단계 수는 구현할 때 정한다) | 미시작 | [FSM](../FSM/FSM_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
 | — | **코드 정리:** 함정의 시작 위치 계산을 줄인다. 8번에서 `FallingPlatform`을 고치기 직전에 한다 | 미시작 | [남은 정리 계획](../QA/Work/Code_Rule_Followup_Plan.md#묶음-2-함정-시작-위치) |
 | 8 | 체크포인트 룬석과 떨어지는 통나무·널빤지의 움직임(룬석은 체크포인트 표시와 연결하고, 발판은 `FallingPlatform`을 고친다) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
@@ -91,7 +91,7 @@ SPUM은 부위별 그림을 조합해 무기와 방어구만 바꿔 끼울 수 �
 | **코드 정리:** 순찰·복귀 State와 다음 State 규칙을 합친다. 신규 적과 낭떠러지 회피가 이 State를 쓴다 | 미시작 | [남은 정리 계획](../QA/Work/Code_Rule_Followup_Plan.md#묶음-6-몬스터-이동-state) |
 | 지역별 신규 일반 적(Mushroom, 유령 계열, Skeleton 기사, 파란 마법사) 제작과 배치 | 미시작 | [FSM](../FSM/FSM_Progress.md) |
 | 지상 몬스터의 낭떠러지 회피: 순찰·추격·복귀 중 발 앞에 바닥이 없으면 끝에서 멈춘다 | 미시작 | [FSM](../FSM/FSM_Progress.md) |
-| 마을·성의 기존 적·함정(화살·톱날·화염·스파이크 헤드), 체크포인트, NPC 배치 | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
+| 마을·성의 기존 적·함정(화살·톱날·화염·스파이크 헤드), 체크포인트, NPC 배치. 체크포인트는 [지름길 체감 기준과 성 배치안](World_Design.md#페이싱)에 맞춰 두고 직접 해 보며 정한다 | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 | 맵별 배치 점검(체크포인트 8곳, 탐험 보상 8곳, 맵 목록과 비교) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 
 ## 6단계 — 신규 보스
