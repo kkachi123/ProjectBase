@@ -18,9 +18,6 @@ namespace ProjectRE
 
         private void Awake()
         {
-            // Managers 없이 실행한 Scene에는 체력 바 UI가 없다.
-            if (Managers.Instance == null) return;
-
             _health = GetComponent<Health>();
             _engagement = GetComponent<BossEngagement>();
             _engagement.Engaged += ShowBar;
@@ -29,8 +26,6 @@ namespace ProjectRE
 
         private void OnDestroy()
         {
-            if (_engagement == null) return;
-
             _engagement.Engaged -= ShowBar;
             _health.Died -= OnDied;
         }

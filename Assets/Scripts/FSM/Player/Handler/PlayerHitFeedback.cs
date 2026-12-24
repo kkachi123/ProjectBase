@@ -20,9 +20,6 @@ namespace ProjectRE
         // Health 초기화(AgentController.Awake)가 끝난 뒤 구독한다.
         private void Start()
         {
-            // Managers 없이 실행한 Scene에는 히트 스톱·카메라 관리자가 없다.
-            if (Managers.Instance == null) return;
-
             _hitHandler.HitLanded += OnHitLanded;
             _controller.Health.Damaged += OnDamaged;
         }

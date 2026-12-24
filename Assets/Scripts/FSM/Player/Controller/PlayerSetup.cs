@@ -43,8 +43,7 @@ namespace ProjectRE
             wallSlide.SlideStarted += wallJump.HandleSlideStarted;
             wallSlide.SlideStarted += _ => dash.ResetAirDashCount();
             GetComponent<AgentImpactHandler>().Initialize(motor, _motorData.knockbackForce);
-            // Managers 없이 실행한 Scene에는 월드 상태가 없어 모든 능력을 허용한다.
-            IAbilityQuery abilities = Managers.Instance != null ? Managers.Instance.World : new AllAbilitiesUnlocked();
+            IAbilityQuery abilities = Managers.Instance.World;
             attack.Initialize(ground, stamina, motor, input, animator, GetComponent<AgentMeleeHitHandler2D>(), abilities);
 
             var states = new PlayerStateFactory().CreateStates(new PlayerStateFactoryData

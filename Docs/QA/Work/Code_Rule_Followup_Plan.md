@@ -66,9 +66,9 @@ F6의 나머지와 F7~F9는 유지하기로 한 코드라 포함하지 않는다
 - 시험 Scene `SPUM_Player_Test`, `RoomTemplateMovementSample`, `SampleScene`은 남기지만 단독 실행은 지원하지 않는다. `RoomTemplateMovementSample`에서는 `ScenePlayerManager` 컴포넌트를 뗀다.
 - 제약: `OnDisable`과 `OnDestroy`의 검사는 게임을 끌 때 필요할 수 있다. 하나씩 지우며 확인하고, 필요한 것은 이유를 주석으로 남긴다.
 
-- [ ] 시작할 때 실행되는 검사를 지운다.
-- [ ] 끌 때 실행되는 검사를 지우고 종료 시험으로 남길 것을 가린다.
-- [ ] `ScenePlayerManager`, `AllAbilitiesUnlocked`, `ParallaxLayer`를 지운다.
+- [x] 시작할 때 실행되는 검사를 지운다.
+- [x] 끌 때 실행되는 검사를 지우고 종료 시험으로 남길 것을 가린다.
+- [x] `ScenePlayerManager`, `AllAbilitiesUnlocked`, `ParallaxLayer`를 지운다.
 
 **검증**
 

@@ -18,17 +18,12 @@ namespace ProjectRE
 
         private void Awake()
         {
-            // 맵 Scene을 Run 없이 그대로 Play하면 Managers가 없다.
-            if (Managers.Instance == null) return;
-
             if (Managers.Instance.World.HasRecord(RecordKey))
                 _bossHealth.gameObject.SetActive(false);
         }
 
         private void Start()
         {
-            if (Managers.Instance == null) return;
-
             _bossHealth.Died += Record;
         }
 

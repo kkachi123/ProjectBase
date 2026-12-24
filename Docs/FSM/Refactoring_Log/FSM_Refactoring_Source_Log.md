@@ -954,7 +954,6 @@ ScenePlayerManager가 실제 Player를 참조하는 InGame에서 사용자가 Pl
 - Goblin 시각·공격 타이밍·밸런스 수동 검증과 필요한 수치 조정
 - 추가 공격 동작 확장. Goblin은 일반·배후 전략에 같은 모션을 사용하고 Skeleton은 공용 Animator의 타입 1·2 모션을 사용함
 - 자체 FSM의 최신 순찰·추적·상실 대기·복귀·일반/배후 공격과 Player 회귀 수동 검증
-- ScenePlayerManager 우선 연결과 Player Manager 등록 대체 흐름의 전체 회귀 검증
 - 비행·낙하·공중 공격·콤보 등 다른 행동 프로필과 다른 Monster 계열의 이행
 - Player prefab의 기존 AgentDashHandler2D 누락과 전체 수동 회귀 확인
 - Player 공격·End 클립 분리 후 실제 종료 이벤트·콤보 분기·잔여 Trigger·피격 중단·공중 복귀 및 종료 포즈 수동 확인. End 추가에 따른 이동·점프 재개 타이밍 조정

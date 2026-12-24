@@ -10,7 +10,7 @@ public class NPCDialogue : MonoBehaviour, IInteractable
 
     private void OnEnable()
     {
-        _sequencePlayer.RegisterDialogue(Managers.Instance?.UI?.InGameUI?.Dialogue);
+        _sequencePlayer.RegisterDialogue(Managers.Instance.UI.InGameUI.Dialogue);
     }
     
     private void OnDisable()

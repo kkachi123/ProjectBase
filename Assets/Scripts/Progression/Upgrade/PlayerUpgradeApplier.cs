@@ -10,7 +10,6 @@ namespace ProjectRE
 
         private Health _health;
         private AgentMeleeHitHandler2D _hitHandler;
-        private WorldState _world;
         private float _appliedMaxHealthBonus;
 
         private void Awake()
@@ -22,25 +21,20 @@ namespace ProjectRE
         // 체력 초기화(AgentController.Awake)가 끝난 뒤 반영한다.
         private void Start()
         {
-            // Managers 없이 실행한 Scene에는 월드 상태가 없다.
-            if (Managers.Instance == null) return;
-
-            _world = Managers.Instance.World;
-            _world.Changed += Apply;
+            Managers.Instance.World.Changed += Apply;
             Apply();
         }
 
         private void OnDestroy()
         {
-            if (_world != null)
-                _world.Changed -= Apply;
+            Managers.Instance.World.Changed -= Apply;
         }
 
         private void Apply()
         {
             float attackBonus = 0f;
             float maxHealthBonus = 0f;
-            foreach (string id in _world.Upgrades)
+            foreach (string id in Managers.Instance.World.Upgrades)
             {
                 UpgradeDefinition definition = _catalog.Find(id);
                 attackBonus += definition.AttackBonus;

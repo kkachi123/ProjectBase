@@ -9,11 +9,11 @@
 | 묶음 | 내용 | 건수 | 급한 정도 |
 | --- | --- | --- | --- |
 | A | 재현된 버그 | 3 | 수정 완료 |
-| B | 일어나지 않는 상황을 막는 코드, 의미 없는 코드 | 22 | 완료(`ScenePlayerManager` 하나는 C와 함께) |
-| C | `Managers`가 없을 때를 위한 검사 | 27곳(파일 23개) | 2단계 8번 뒤 |
+| B | 일어나지 않는 상황을 막는 코드, 의미 없는 코드 | 22 | 완료 |
+| C | `Managers`가 없을 때를 위한 검사 | 27곳(파일 23개) | 완료 |
 | D | 런타임 탐색(Find 계열) | 4 | 완료 |
 | E | 중복과 확장에 걸리는 구조 | 11 | E2·E6·E8·E9·E10 완료, 나머지는 관련 작업 직전 |
-| F | 호출되지 않는 코드 | 9 | F1~F5 완료, `ParallaxLayer`는 C와 함께 삭제, 나머지는 유지 |
+| F | 호출되지 않는 코드 | 9 | F1~F5와 `ParallaxLayer` 완료, 나머지는 유지 |
 | G | 저장, 데이터 보호, 표기 | 5 | G2·G3 완료, 나머지는 관련 작업 직전 |
 
 ## 2. 범위와 기준
@@ -71,7 +71,7 @@
 | B17 **완료** | `Managers/PlayerManager/PlayerSpawnManager.cs:32`, `:37`, `RunPlayerSpawner.cs:24` | Player가 있는 동안만 호출한다. `_playerParent`는 비어 있어 부모 검사도 늘 참이다. |
 | B18 **완료** | `UIDialogueController.cs:32-33`, `:46-47`, `HealthViewComposition.cs:23`, `:31`, `StaminaViewComposition.cs:23`, `:31`, `LoadingUI.cs:23-24` | Inspector로 연결했거나 항상 있는 대상에 `?.`와 null 검사를 붙였다. |
 | B19 **완료** | `CameraFollow2D.cs:66` | 필수 컴포넌트인 카메라와 직교 여부를 매번 확인한다. |
-| B20 | `ScenePlayerManager.cs:16-21`, `ArrowTrapLauncher.cs:35-38` | 중복 배치와 빈 참조를 로그로 막는다. Unity 오류로 충분하다. `ArrowTrapLauncher`는 지웠고, `ScenePlayerManager`는 C 묶음과 함께 다룬다. |
+| B20 **완료** | `ScenePlayerManager.cs:16-21`, `ArrowTrapLauncher.cs:35-38` | 중복 배치와 빈 참조를 로그로 막는다. Unity 오류로 충분하다. 둘 다 지웠다. |
 | B21 **완료** | `BossController.cs:21`, `:43`, `:88` | 피격 깜빡임을 따로 켜고 끈다. 오브젝트를 끄면 컴포넌트도 함께 꺼진다. Cinder Prefab에서 꺼져 있던 컴포넌트는 켜 두었다. |
 | B22 **완료** | `HealthView.cs:12`, `HealthViewComposition.cs:7`, `StaminaViewComposition.cs:7`, `BossAttackSO.cs:66` | 쓰지 않는 필드, 실행 중에만 쓰는데 Inspector에 드러난 필드, 아무도 받지 않는 반환값. |
 
@@ -93,7 +93,7 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 | Player Prefab 것만 유지 | `PlayerSetup`, `PlayerSoundEmitter`, `PlayerHitFeedback`, `PlayerUpgradeApplier`만 남긴다. 시험 Scene은 계속 쓸 수 있다. |
 | 유지 | 새 컴포넌트를 만들 때마다 같은 검사를 계속 붙여야 한다. |
 
-모두 삭제하기로 했다. 다만 오브젝트가 꺼지거나 파괴될 때 실행되는 검사는 게임을 끌 때 필요할 수 있어, 종료 시험으로 남길 것을 가린다.
+**완료.** 모두 삭제했다. 끌 때 실행되는 검사도 종료 시험에서 필요한 것이 없어 함께 지웠다. 변경과 검증은 [고정 맵 로그](../Map/Fixed_Map/Refactoring_Log/Fixed_Map_Refactoring_Log.md#29-managers-검사-삭제)에 있다.
 
 `AgentPlayerConnection.cs:15-20`의 `ScenePlayerManager` 우선 연결도 같은 문제다. 이 컴포넌트는 `RoomTemplateMovementSample`에만 있다.
 
@@ -149,7 +149,7 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 | F3 **완료** | `CameraFollow2D.ClearBounds`, `Offset`, `Target` | 삭제 |
 | F4 **완료** | `ISaveStorage.Delete`, `ISaveStorage.Exists` | 인터페이스에서 뺀다. `Exists`는 구현 안에서만 쓴다. |
 | F5 **완료** | `InGameUI.Notification` | 삭제. 알림은 이벤트로 전달된다. |
-| F6 | `ParallaxLayer`, `TrapBullet*`, `PooledTrapBullet`, `GoalTrigger`, `SpikedBallSwing`, `FireTrap` | `ParallaxLayer`는 쓰는 곳이 없어 지워도 된다. `TrapBullet*`은 `SampleScene`에만 있고, 그 탄환 Prefab에 `PooledTrapBullet`이 붙어 있다. 나머지 셋은 Prefab에만 붙어 있고 빌드 맵에는 없어 랜덤 맵과 함께 둔다. |
+| F6 | `ParallaxLayer`, `TrapBullet*`, `PooledTrapBullet`, `GoalTrigger`, `SpikedBallSwing`, `FireTrap` | `ParallaxLayer`는 쓰는 곳이 없어 지웠다. `TrapBullet*`은 `SampleScene`에만 있고, 그 탄환 Prefab에 `PooledTrapBullet`이 붙어 있다. 나머지 셋은 Prefab에만 붙어 있고 빌드 맵에는 없어 랜덤 맵과 함께 둔다. |
 | F7 | `CheckpointAnimatorIndicator`, `ShortcutDoorLock`, `ShortcutDoorSpriteIndicator`, `MapDoor` | **유지.** 5단계 지름길과 8단계 룬석에서 쓴다. |
 | F8 | `SoundManager.SetVolume`, `GetVolume` | **유지.** 9단계 옵션 창에서 쓴다. |
 | F9 | `Map/MapRuntime/`, `Map/RoomTemplates/`, `MapManager` | **유지.** 랜덤 맵은 보류 상태로 보존한다. |

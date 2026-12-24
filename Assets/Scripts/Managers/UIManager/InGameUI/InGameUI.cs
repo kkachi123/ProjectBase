@@ -20,7 +20,6 @@ public class InGameUI : MonoBehaviour
 
     void OnDestroy()
     {
-        if (!Managers.Instance) return;
         Managers.Instance.UI.Unregister();
     }
 

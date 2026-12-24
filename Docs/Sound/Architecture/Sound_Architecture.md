@@ -5,7 +5,6 @@
 ## 규칙
 
 - Agent의 소리는 Agent 이벤트를 구독하는 전용 Emitter가 낸다. FSM State에는 재생 코드를 넣지 않는다.
-- Managers 없이 실행한 Scene(`InGame`, 시험 Scene)에서는 Agent Emitter와 `SceneBgm`이 재생하지 않는다.
 - 효과음은 위치와 상관없이 같은 크기로 들린다. 화면 밖에서 작동할 수 있는 오브젝트에 효과음을 붙이면 화면에 보일 때만 재생한다.
 
 ## 재생 핵심

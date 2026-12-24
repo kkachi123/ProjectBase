@@ -12,17 +12,12 @@ namespace ProjectRE
 
         private void Awake()
         {
-            // Managers 없이 실행한 Scene에는 SoundManager가 없다.
-            if (Managers.Instance == null) return;
-
             _engagement = GetComponent<BossEngagement>();
             _engagement.Engaged += PlayEngage;
         }
 
         private void OnDestroy()
         {
-            if (_engagement == null) return;
-
             _engagement.Engaged -= PlayEngage;
         }
 

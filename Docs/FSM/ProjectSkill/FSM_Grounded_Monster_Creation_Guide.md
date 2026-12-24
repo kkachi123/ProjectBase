@@ -17,7 +17,7 @@
 - State: PatrolWait·Patrol·Chase·LostTargetWait·Return·Attack·Hit·Death. 시작 PatrolWait.
 - Factory 순서: 공통 State → 전용 State → Death/Hit/행동 Rule. 실제 전이는 ITransitionRule만 결정.
 - MonsterInput·MonsterBehaviorContext·Blackboard·BT는 추가하지 않음.
-- 시작·재활성화 시 유효한 ScenePlayerManager의 Player를 우선 주입한다. 없으면 Managers.Instance.Player의 현재 Player와 등록 이벤트를 사용한다. 어느 쪽도 없으면 대상을 연결하지 않는다.
+- 시작·재활성화 시 `Managers.Instance.Player`의 현재 Player를 연결하고 등록·교체 이벤트를 구독한다. 등록된 Player가 없으면 대상을 비운다.
 - HomeX는 최초 Start 위치. 초기 위치와의 거리로 추적을 중단하지 않음.
 
 ## 3. 공격 장착·확장

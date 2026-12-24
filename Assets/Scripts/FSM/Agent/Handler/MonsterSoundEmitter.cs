@@ -22,9 +22,6 @@ namespace ProjectRE
         // Health 초기화(AgentController.Awake)가 끝난 뒤 구독한다.
         private void Start()
         {
-            // Managers 없이 실행한 Scene에는 SoundManager가 없다.
-            if (Managers.Instance == null) return;
-
             _sound = Managers.Instance.Sound;
             _attack.AttackBegan += OnAttackBegan;
             _controller.Health.Damaged += OnDamaged;
@@ -33,8 +30,6 @@ namespace ProjectRE
 
         private void OnDestroy()
         {
-            if (_sound == null) return;
-
             _attack.AttackBegan -= OnAttackBegan;
             _controller.Health.Damaged -= OnDamaged;
             _controller.Health.Died -= OnDied;

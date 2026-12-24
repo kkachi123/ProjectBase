@@ -46,8 +46,6 @@ public class GoalTrigger : MonoBehaviour, IInteractable
         if (_isReached) return;
 
         _isReached = true;
-        if (Managers.Instance == null || Managers.Instance.AdventureRun == null) return;
-
         Managers.Instance.AdventureRun.EndRun();
     }
 }

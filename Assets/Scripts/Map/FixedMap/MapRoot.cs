@@ -12,17 +12,9 @@ public class MapRoot : MonoBehaviour
     public Rect CameraBounds => _cameraBounds;
 
     // Scene 간 참조는 직렬화할 수 없으므로 로드된 맵이 상주 로더에 자신을 등록한다.
-    private void Awake()
-    {
-        MapSceneLoader loader = Managers.Instance != null ? Managers.Instance.MapScene : null;
-        if (loader != null) loader.Register(this);
-    }
+    private void Awake() => Managers.Instance.MapScene.Register(this);
 
-    private void OnDestroy()
-    {
-        MapSceneLoader loader = Managers.Instance != null ? Managers.Instance.MapScene : null;
-        if (loader != null) loader.Unregister(this);
-    }
+    private void OnDestroy() => Managers.Instance.MapScene.Unregister(this);
 
     // 문·체크포인트의 입장 id 오타는 맵 제작 중 생길 수 있어 찾지 못하면 오류를 남긴다.
     public Vector3 GetEntryPosition(string id)

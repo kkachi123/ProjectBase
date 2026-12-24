@@ -54,11 +54,8 @@ namespace ProjectRE
             return true;
         }
 
-        // 보스방 Scene을 Managers 없이 직접 Play하면 사운드 관리자가 없다.
         private void PlayImpactSound()
         {
-            if (Managers.Instance == null) return;
-
             Managers.Instance.Sound.Play(_impactSound);
         }
 

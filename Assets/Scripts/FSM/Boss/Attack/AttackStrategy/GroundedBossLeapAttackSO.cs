@@ -103,11 +103,8 @@ namespace ProjectRE
             ShakeCameraOnLanding();
         }
 
-        // 보스방 Scene을 Managers 없이 직접 Play하면 카메라 관리자가 없다.
         private void ShakeCameraOnLanding()
         {
-            if (Managers.Instance == null) return;
-
             Managers.Instance.Camera.Shake(_hitFeedback.BossLandingShake);
         }
 
