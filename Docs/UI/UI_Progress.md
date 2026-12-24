@@ -21,7 +21,7 @@ Title·HUD·일시정지·강화·대화·엔딩 화면의 개발·검증 상태
 | 강화 단계 표시 | 미시작 | 우선순위는 낮다. 강화 화면에 검과 체력 그림을 두고, 조각을 얻을수록 검이 좋아지고 체력이 늘어나는 모습을 보여 준다. 할로우 나이트 인벤토리의 대못 강화와 가면 조각 구성을 참고한다. 무기 조각 3개(검 4단계), 체력 조각 8개가 기준이다. |
 | 옵션 창 | 미시작 | 2차 9단계에서 음량·해상도 조절과 설정 저장을 만든다. 음량 적용은 `SoundManager.SetVolume`으로 할 수 있다. 해상도는 Alt+Enter로 창 모드로 돌아올 때 전체 화면 크기가 남는 문제를 함께 다룬다. |
 | UI 디자인 수정 | 완료 | 4주 차 4단계. Title·HUD·일시정지·장비·대화·엔딩·로딩을 기사 컨셉의 배치·외형(Artsystack, `MenuButton`)으로 바꾸고 보스 체력 바를 추가했다. 1920×1080·1280×720에서 전체 흐름을 확인했다. [결과](Work/Result/UI_Design_Revision_Result.md) |
-| 방별 목표 UI | 보류 | 랜덤 맵(`RoomObjectiveController`) 전용 계획이다. 랜덤 맵이 프로젝트 범위에서 빠져 진행하지 않는다. [방별 진행 조건 계획](../Map/Chunk_Generation/Work/Room_Progression_Plan.md) |
+| 방별 목표 UI | 보류 | 랜덤 맵(`RoomObjectiveController`) 전용 계획이다. 랜덤 맵이 프로젝트 범위에서 빠져 진행하지 않는다. [방별 진행 목표 설정](../Map/Chunk_Generation/Room_Content_User_Guide.md#방별-진행-목표-설정) |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다.
 

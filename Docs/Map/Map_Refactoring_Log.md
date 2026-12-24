@@ -44,7 +44,7 @@
 
 ## Claude Code 검토 준비
 
-- 프로젝트 루트의 `CLAUDE.md`에서 기존 `AGENTS.md`를 가져오고, Chunk 콘텐츠 리팩토링의 [독립 검토 요청문](Chunk_Generation/Work/Claude_Chunk_Review_Prompt.md)을 작성했다. 검토 기준 커밋과 현재 소스·에셋, 기존 사용자 변경을 구분해 확인하도록 했다. 실제 검토는 실행하지 않았다.
+- 프로젝트 루트의 `CLAUDE.md`에서 기존 `AGENTS.md`를 가져오고, Chunk 콘텐츠 리팩토링의 독립 검토 요청문(`Claude_Chunk_Review_Prompt.md`)을 작성했다. 검토 기준 커밋과 현재 소스·에셋, 기존 사용자 변경을 구분해 확인하도록 했다. 실제 검토는 실행하지 않았다.
 
 ## Variant 콘텐츠 설정 이전
 
