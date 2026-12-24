@@ -2,29 +2,52 @@
 
 ## 목표
 
-- **기믹 소리:** 임시 소리를 쓰거나 소리가 없는 기믹에 맞는 효과음을 넣는다.
+- **빈 소리 채우기:** 임시 소리를 쓰거나 소리가 없는 기믹·함정·적에 맞는 효과음을 넣는다.
 - **바닥별 발걸음:** 모든 맵에서 풀 밟는 소리가 나는 문제를 고쳐, 밟은 바닥에 맞는 발걸음과 착지음을 낸다.
-- **신규 적·보스 소리:** 동작이 완성되면 길이와 타격 시점에 맞춰 고른다.
 
-기믹 소리와 발걸음은 Codex가 가진 음원 전체를 분석해 고르고, 사용자가 `Sound Cue Auditor`에서 들어 보고 확정한다. 결과는 Codex가 `Docs/Sound/Research/Sound_Effect_Candidate_Analysis.md`에 쓴다.
+Codex가 실제 음원을 분석해 원본 그대로 쓸 수 있는 효과음만 Cue에 적용한다. 비교할 후보는 `Sound Cue Auditor`에 추가하고 차이를 메모한다. 편집이 필요한 원본은 후보로만 남긴다. 사용자가 들어 보고 "확인"을 켜서 확정한다.
 
-## 기믹 소리 후보
+효과음은 1단계를 모두 확인한 뒤 2단계를 등록한다. "미확인만"에 함께 보이는 음악은 [음악 선정 계획](Music_Selection_Plan.md)에서 다룬다.
 
-이름과 길이로 추린 참고 후보다. Codex는 여기에 매이지 않고 전체에서 고른다. 파일은 모두 `Assets/@tempAssets/9_Sound/Ancient Game/`에 있고, 이름 앞의 `Ancient_Game_`은 줄였다.
+## 1단계 항목
 
-| 소리 | 지금 | 참고 후보(길이) | 연결 |
+효과음 33개를 등록했다. 항목의 재생 시점 설명을 기준으로 소리를 고른다. 파일명으로 추린 기존 후보는 참고용이다.
+
+| 구분 | 항목 | 지금 소리 | 연결할 곳 |
 | --- | --- | --- | --- |
-| 레버 | `SFX_Door`(문 소리) | `Lever_Switch_1`(1.1초), `Lever_Switch_3`(1.6초), `Designed_Crank_or_Lever`(0.9초) | F4·C3 Scene의 `Lever` `_pullSound` |
-| 목책 문·지름길 문 열림 | 없음 | `Stone_Door_Slide_1`(3.1초), `Epic_Gate_Open`(6.8초, 앞부분만) | 재생 지점 추가 |
-| 도개교 내려옴 | 없음 | `Heavy_Metal_Crank_Chain_Movement_2`(1.0초), `Heavy_Door_Close`(1.5초, 닿는 순간) | 재생 지점 추가 |
-| 금 간 벽 타격 | `Boss_SwordWave_Hit` | `Stone_Rubble_Movement_1`(0.8초) | `BreakableWall` Prefab의 `_crackSound` |
-| 금 간 벽 부서짐 | `Trap_PlatformCrumble` | `Open_Stone_Debris_Pour_1`(2.6초), `Fantasy_Object_Hit_4~6_Break`(2.1~2.2초) | `BreakableWall` Prefab의 `_breakSound` |
-| 벽 붙기 | `SFX_Land` | `Elemental_Concrete_Light_Object_Slide`(0.7초) | `PlayerSoundEmitter`의 `_wallSlide` |
-| 벽 점프 | `SFX_Jump` | 그대로 쓴다 | — |
-| 체력 조각 획득 | `SFX_Pickup`(상자 여는 소리) | `Crystal_Item_Aquire`(2.3초), `Fantasy_Heal_Essence_2`(3.8초) | `HealthShardPickup` Prefab의 `_pickupSound` |
+| 레버 | `SFX_Lever` | `SFX_Door` | F4·C3 Scene의 `Lever` `_pullSound` |
+| 문·도개교 | `SFX_Gate`, `SFX_Drawbridge` | 없음 | 재생 지점 추가 |
+| 금 간 벽 | `SFX_WallCrack`, `SFX_WallBreak` | `Boss_SwordWave_Hit`, `Trap_PlatformCrumble` | `BreakableWall` Prefab |
+| 벽 붙기 | `SFX_WallSlide` | `SFX_Land` | `PlayerSoundEmitter`의 `_wallSlide` |
+| 획득 | `SFX_HealthShard`, `SFX_AbilityPickup` | `SFX_Pickup`(상자 여는 소리) | 체력 조각과 능력 획득물 Prefab의 `_pickupSound` |
+| 잠긴 문 | `SFX_Locked` | 없음 | 재생 지점 추가 |
+| 보스전 | `SFX_BossBarrier`, `Boss_Stagger` | 없음 | 재생 지점 추가. 그로기는 [보스전 연출 계획](../../FSM/Work/Boss_Battle_Presentation_Plan.md)에서 연결한다 |
+| 함정 | `Trap_ArrowLaunch`, `Trap_ArrowHit`, `Trap_FireJet`, `Trap_SpikeHeadSlam` | 없음 | 재생 지점 추가 |
+| 발걸음·착지 | 흙·돌·나무마다 `SFX_Footstep_*_1·2`, `SFX_Land_*` | 풀 소리 | [바닥별 발걸음 구성](#바닥별-발걸음-구성) |
+| 신규 적 | `Mushroom_*`, `Ghost_*`, `BlueMage_*`, `SkeletonKnight_*`의 `Hurt`·`Death` | 없음 | 적을 만들 때 `MonsterSoundEmitter` |
+| 대화 | `UI_Dialogue` | 없음 | 재생 지점 추가 |
 
 - 문과 도개교 소리는 레버를 당겨 움직일 때만 낸다. 이미 열린 맵에 들어올 때는 내지 않는다.
-- 능력 획득과 무기 조각은 지금 소리(`SFX_Pickup`)를 유지한다.
+- 벽 점프는 `SFX_Jump`, 무기 조각은 `SFX_Pickup`을 그대로 쓴다.
+
+## 2단계 항목
+
+동작이 없는 신규 적의 공격과 신규 보스의 소리 24개다. **미리 골라 두는 것이며 나중에 바뀔 수 있다.** 공격 종류와 타격 시점이 정해지면 마일스톤 5~6단계에서 다시 확인하고, 항목을 늘리거나 줄인다. 등록할 때 재생 시점 설명 앞에 "[변경 가능]"을 붙인다.
+
+| 대상 | 항목 | 참고 후보 |
+| --- | --- | --- |
+| Mushroom | `Mushroom_Attack` | `Suction_Bubble_Poof_Pop_UI_8`, `Fast_Whoosh_Hit_1` |
+| 유령 | `Ghost_Attack` | `Dark_Magic_Whoosh_Spell`, `Horror_Spell_Cast_1_Scary` |
+| 파란 마법사 | `BlueMage_Cast`, `BlueMage_Projectile_Hit` | `Fantasy_Spell_Cast_3`, `Fantasy_Cast_Spell_Whoosh_1` / `Magic_Spell_Cast_Hit_1`, `Magic_Fire_Hit_1` |
+| Skeleton 기사 | `SkeletonKnight_Attack` | `Sword_Weapon_Swing_Ring_4`, `Weapon_Whoosh_Swing_Passby_Sword_Arrow_8_Deep_Slow` |
+| 대사제 등장·피격·사망 | `HighPriest_Engage`, `HighPriest_Hurt`, `HighPriest_Death` | `Tribal_Voice_Alert_1` / `Creature_Groan_3` / `Black_Magic_Burn_1` |
+| 대사제 패턴 | `HighPriest_HolyFire_Launch`, `HighPriest_HolyFire_Hit`, `HighPriest_FirePillar`, `HighPriest_Teleport`, `HighPriest_Slam` | `Magic_FireBall_Cast` / `Fire_Bomb_Hit_3` / `Fire_Strike_Spell_1` / `Dark_Magic_Transition_1` / `Bell_Spell_Shun_Lee_Attack` |
+| 왕 등장·피격·쓰러짐 | `FallenKing_Engage`, `FallenKing_Hurt`, `FallenKing_Death` | `Sword_Unsheathe` / `Metal_Game_Sword_Impact_Armour_Accent` / `Monster_Voice_Death_Grunt` |
+| 왕 패턴 | `FallenKing_Slash`, `FallenKing_Charge`, `FallenKing_Leap`, `FallenKing_Slam` | `Sword_Attack_1` / `Weapon_Whoosh_…_4_Deep` / `Weapon_Whoosh_…_5_Deep` / `Slam_Element` |
+| 페이즈 전환 | `FallenKing_PhaseChange`(홀이 무너짐) | `Settlement_Alert_Disaster_Earthquake_…` |
+| 거인 등장·피격·사망 | `FallenGiant_Engage`, `FallenGiant_Hurt`, `FallenGiant_Death` | `Monster_Voice_Roar` / `Monster_Voice_Hit_3` / `Monster_Voice_Death_2_Grunt` |
+
+왕의 검기는 지금 보스가 쓰지 않는 `Boss_SwordWave_Launch`, `Boss_SwordWave_Hit`를 다시 쓴다. 거인의 공격 소리는 패턴을 정한 뒤 추가한다.
 
 ## 바닥별 발걸음 구성
 
@@ -35,9 +58,9 @@
 | 풀(기본값) | 숲 야외 | 지금 소리(`GrassSteps01`, `GrassSteps04`) |
 | 흙 | V1, V3, V6의 땅 | `Footsteps Pack Expanded`의 `EarthGroundSteps` |
 | 돌 | F5 사당, V2 예배당, V5 종탑, V7 납골당, 성 전체, V6 석조 무덤 위 | `Footsteps Pack Expanded`의 `ConcreteSingelSteps` |
-| 나무 | V4 빈집, FT 나무 위 길, F3 가지, F4 망루, V1 통로, V3 지붕, V5 발판, C3 도개교, 떨어지는 통나무·널빤지 | `Empire_Game_Footsteps_Single_Wood…`(4초 연속 녹음)에서 한 걸음씩 두 개를 잘라 쓴다 |
+| 나무 | V4 빈집, FT 나무 위 길, F3 가지, F4 망루, V1 통로, V3 지붕, V5 발판, C3 도개교, 떨어지는 통나무·널빤지 | 한 걸음짜리 원본을 찾는다. `Empire_Game_Footsteps_Single_Wood…` 등 연속 녹음은 `[편집 필요]`로 표시한다 |
 
-자른 나무 발소리는 새 파일로 `Assets/Art/Sound/Footstep/`에 두고 원본은 고치지 않는다. 바닥마다 왼발·오른발 소리와 착지음을 하나씩 정한다. 흙과 돌의 착지음은 `Loops/EarthGround`, `Loops/Concrete`의 `…Jump` 파일도 후보로 본다. 맵별 배정은 실제 화면의 바닥 그림을 보고 확정한다.
+흙·돌·나무마다 `SFX_Footstep_{바닥}_1·2`와 `SFX_Land_{바닥}`을 정한다. 흙과 돌의 착지음은 `Loops/EarthGround`, `Loops/Concrete`의 `…Jump` 파일도 비교한다. 맵별 배정은 실제 화면의 바닥 그림을 보고 확정한다.
 
 ### 구조
 
@@ -53,91 +76,128 @@
 - **지정이 없는 곳:** Player Prefab에 넣은 풀 소리를 쓴다. 숲 야외와 보류 중인 랜덤 맵이 해당한다.
 - **확장:** 새 바닥은 `GroundSoundSet` 에셋을 추가해 붙인다. 코드는 고치지 않는다.
 
-## 신규 적·보스 소리
-
-동작이 완성된 뒤 고른다. 적은 공격·피격·사망음을 각각 정하고, 투사체가 있으면 발사·적중음도 정한다.
-
-| 대상 | 고르는 시점 | 먼저 들어 볼 후보 |
-| --- | --- | --- |
-| 유령 | 5단계 | `Horror_Whoosh_Howl_1`, `Cinematic_Ghost_Drone_Whoosh_1`(둘 다 길어 일부만 쓴다) |
-| 파란 마법사 | 5단계 | `Fantasy_Spell_Cast_1~6` |
-| Skeleton 기사, Mushroom | 5단계 | 기존 Skeleton, Goblin Cue를 먼저 맞춰 보고 새로 찾는다 |
-| 대사제 | 6단계 | `Fire_Spell_Cast_1~5`, `Dark_Magic_Transition_1`, `Bell_Spell_Shun_Lee_Attack` |
-| 타락한 왕 | 6단계 | `Slam_Element`, `Deep_Magic_Hit_with_Bass` |
-
 ## 핵심 단계
 
-단계마다 확인받고 커밋한다. 1~3단계는 지금 할 수 있고, 4~5단계는 마일스톤 7단계에서 한다.
+1~5단계는 지금 할 수 있고, 6~7단계는 마일스톤 7단계에서 한다.
 
-- [ ] **1. Codex 분석:** 이 프로젝트를 연 Codex에 [프롬프트](#codex-프롬프트)를 보낸다. 결과 문서가 만들어진다.
-- [ ] **2. 결과 확인과 후보 등록:** 추천한 파일이 실제로 있는지, 근거 없는 평가가 없는지 확인한다. 새 `SoundCue`를 만들고 소리마다 1~3순위와 이유를 `Sound Cue Auditor`에 등록한다. 나무 발소리는 정해진 시각으로 잘라 등록한다.
-- [ ] **3. 사용자 선택:** 창에서 후보를 듣고 "교체"로 고른 뒤 "확인"을 켠다. 맞는 소리가 없으면 메모에 이유를 적는다.
-- [ ] **4. 바닥별 발걸음:** 구조를 만들고 바닥 네 종류의 에셋을 맵에 배정한다. 배치가 끝나는 5단계 뒤에 해서 맵을 두 번 고치지 않는다.
-- [ ] **5. 기믹 소리 연결:** Prefab과 Scene의 Cue를 바꾸고, 문과 도개교에 재생 지점을 추가한다.
-- [ ] **6. 신규 적·보스 소리:** 5단계와 6단계에서 만든 동작에 맞춰 고르고 연결한다.
+- [x] **1. 1단계 등록:** 효과음 33개를 만들고 설명과 참고 후보를 넣는다.
+- [ ] **2. Codex 선택(1단계):** `Sound Cue Auditor` 창을 닫고 Codex에 [프롬프트](#codex-프롬프트)를 보낸다. 미확인 효과음 목록과 개수를 알리고, 원본을 선택하거나 보류 이유를 남긴다.
+- [ ] **3. 사용자 확인(1단계):** 창에서 "미확인만"을 켜고 들어 본다. 마음에 들면 "확인"을 켜고, 아니면 다른 후보로 "교체"하거나 메모에 이유를 적는다.
+- [ ] **4. 2단계 등록:** 24개를 만들고 "[변경 가능]" 설명과 참고 후보를 넣는다.
+- [ ] **5. 2단계 선택과 확인:** 같은 프롬프트를 다시 보내고, 같은 방법으로 확인한다.
+- [ ] **6. 바닥별 발걸음:** 구조를 만들고 바닥 네 종류의 에셋을 맵에 배정한다. 배치가 끝나는 마일스톤 5단계 뒤에 해서 맵을 두 번 고치지 않는다.
+- [ ] **7. 연결:** Prefab과 Scene의 Cue를 바꾸고, 소리가 없던 곳에 재생 지점을 추가한다. 신규 적과 보스는 만들 때 연결하고 소리를 다시 확인한다.
 
 ## Codex 프롬프트
 
-```text
-2D 픽셀아트 액션 탐험 게임의 효과음을 고르는 작업이다. Assets/@tempAssets/9_Sound/ 아래의 음원을 분석해 소리마다 맞는 파일을 골라 줘.
+1단계와 2단계에 같은 프롬프트를 쓴다. 확인이 꺼진 항목만 고르므로 이번 단계의 항목만 대상이 된다.
 
-[작업 범위]
-- 이 작업은 승인된 상태이니 계획 승인을 다시 묻지 말고 진행해 줘.
-- 먼저 Docs/Sound/Work/Sound_Effect_Plan.md를 읽어 줘. 이번에는 핵심 단계의 1번만 한다.
-- 만드는 파일은 Docs/Sound/Research/Sound_Effect_Candidate_Analysis.md 하나뿐이다.
-- 음원, .meta, SoundCue, Scene, Prefab, 코드, 다른 문서는 고치지 마. 음원을 자르지도 마. 커밋도 하지 마.
-- 분석용 스크립트와 중간 파일은 프로젝트 밖의 임시 폴더에 두고, 끝나면 네가 만든 것만 지워 줘.
-- 새 패키지가 필요하면 설치하기 전에 물어봐 줘. 지금 Python에는 numpy와 matplotlib이 있다.
-- 음원을 외부 서비스에 올리지 마.
+```text
+2D 픽셀아트 액션 탐험 게임의 효과음을 고르는 작업이다. 음원을 분석해 Unity의 Sound Cue Auditor 기록에 소리를 직접 선택해 줘. 이 작업은 승인된 상태이니 계획 승인을 다시 묻지 말고 진행해 줘.
+
+[대상] Assets/Editor/Sound/SoundCueReview.asset에서 "확인"(Reviewed)이 꺼진 항목 전부. 이름이 BGM_으로 시작하는 항목은 뺀다. 고르기 전에 대상 목록과 개수를 먼저 알려 줘.
+[음원] Assets/@tempAssets/9_Sound/ 아래의 WAV 전체
+[참고] Docs/Sound/Work/Sound_Effect_Plan.md
 
 [분석 방식]
-1. 네가 오디오를 직접 들을 수 있는지 먼저 밝혀 줘. 들을 수 없으면 들은 것처럼 쓰지 말고 파형 분석으로 진행해 줘.
-2. 전체 WAV는 5,027개 안팎이다. 파일마다 길이, 최대 음량, 평균 음량(RMS), 앞쪽 무음, 타격이 시작되는 시각, 저음·중음·고음의 비율을 측정해 줘. 오래 걸리면 폴더별로 나눠 줘.
-3. 파일 이름과 측정값으로 소리마다 후보를 10개 안팎으로 추린 뒤 1~3순위를 정해 줘.
-4. 결과마다 "측정", "이름에서 추정", "직접 들음" 중 무엇이 근거인지 구분해 줘. 측정 수치만으로 재질이나 느낌을 단정하지 마.
-5. 앞쪽 무음이 0.05초보다 길면 표시해 줘. 버튼을 누른 순간과 소리가 어긋난다.
+1. 네가 오디오를 직접 들을 수 있는지 먼저 밝혀 줘. 들을 수 없으면 들은 것처럼 쓰지 말고, 파형 측정과 파일 이름으로 골라 줘.
+2. 전체 WAV는 5,027개 안팎이다. 파일마다 길이, 최대 음량, 평균 음량, 앞쪽 무음, 타격이 시작되는 시각, 저음·중음·고음의 비율을 측정해 줘. 오래 걸리면 폴더별로 나눠 줘.
+3. 항목의 재생 시점 설명(Description)에 맞춰 전체 WAV에서 후보를 추려 줘. 실제 청취 결과와 측정한 타격 시점, 음량, 주파수 분포, 잔향 길이를 우선해 줘. 파일명과 기존 후보는 참고만 해 줘.
+4. 측정 수치만으로 재질이나 느낌을 단정하지 마. 확신이 없으면 메모에 "[확인 필요]"를 남겨 줘.
 
 [게임]
 - 어두운 중세 판타지다. 은빛 판금 갑옷을 입은 기사가 숲, 버려진 마을, 무너진 성을 탐험한다.
-- 배경음과 전투 소리가 함께 나므로, 짧고 시작이 분명한 소리가 좋다.
-- 현대적인 기계음, 전자음, 사람 목소리는 맞지 않는다.
+- 배경음과 전투 소리가 함께 나므로 짧고 시작이 분명한 소리가 좋다. 앞쪽 무음은 0.05초 이하가 좋다.
+- 현대적인 기계음과 전자음은 맞지 않는다. 사람 목소리는 적과 보스에만 쓴다.
 
-[A. 기믹 소리] Ancient Game과 Empire Game 폴더에서 찾아 줘.
-1. 레버 당김: 나무와 쇠로 된 오래된 레버. 1.5초 이하.
-2. 목책 문·지름길 문 열림: 무거운 나무 문이나 성문이 움직이는 소리. 3초 이하이거나 앞부분만 잘라 쓸 수 있는 것.
-3. 도개교 내려옴: 쇠사슬이 풀리는 소리와 바닥에 닿는 묵직한 소리. 한 파일로 안 되면 두 파일의 조합.
-4. 금 간 벽 타격: 칼로 돌벽을 때려 돌가루가 떨어지는 소리. 1초 이하. 세 번 연달아 들어도 거슬리지 않아야 한다.
-5. 금 간 벽 부서짐: 돌벽이 무너지는 소리. 타격 소리보다 확실히 크고 묵직하며 2.5초 이하.
-6. 벽 붙기: 갑옷 입은 기사가 벽에 붙어 미끄러지기 시작하는 소리. 0.7초 이하. 자주 나므로 작고 부드러워야 한다.
-7. 체력 조각 획득: 붉은 보석을 얻는 밝고 신비로운 소리. 2.5초 이하. 상자 여는 소리는 맞지 않는다.
+[길이와 느낌]
+- 레버 1.5초 이하 / 문 3초 이하 / 도개교는 쇠사슬과 바닥에 닿는 묵직한 소리
+- 벽 타격 1초 이하, 세 번 연달아 들어도 거슬리지 않게 / 벽 부서짐은 타격보다 크고 묵직하게 2.5초 이하
+- 벽 붙기 0.7초 이하, 자주 나므로 작고 부드럽게
+- 체력 조각과 능력 획득은 밝고 신비롭게. 능력 획득이 더 특별하게 들려야 한다. 상자 여는 소리는 맞지 않는다
+- 함정 1초 안팎. 화살 발사와 부딪힘이 구분되게
+- 피격 0.7초 이하, 자주 나므로 가볍게 / 사망 2초 이하, 피격보다 분명하게 / 대화 넘김 0.5초 이하, 작게
+- 설명이 "[변경 가능]"으로 시작하는 항목은 동작이 아직 없다. 우선 고르되 메모는 필요할 때만 남겨 줘
 
-[B. 발걸음과 착지음] Footsteps Pack Expanded와 Empire Game/Empire Game/Group_Footsteps에서 찾아 줘.
-- 지금 쓰는 소리는 SingleSteps/GrassSteps의 GrassSteps01(왼발), GrassSteps04(오른발)와 Loops/Jumps/Jump03(착지)이다. 음량과 길이의 비교 기준으로 써 줘.
-- 달릴 때 약 0.17초마다 한 걸음씩 나므로 길고 울리는 소리는 피해 줘.
-1. 흙: SingleSteps/EarthgroundSteps에서 음량과 길이가 비슷하지만 똑같이 들리지 않을 왼발·오른발 짝 3개.
-2. 돌: SingleSteps/ConcreteSteps에서 같은 기준으로 짝 3개.
-3. 나무: Empire_Game_Footsteps_Single_Wood로 시작하는 약 4초 녹음에서 잘라 쓸 걸음 2개. 걸음마다 시작과 끝 시각을 0.01초 단위로 적고, 다음 걸음이 섞이지 않는지 확인해 줘.
-4. 착지음: 흙·돌·나무마다 하나씩. 흙과 돌은 Loops/EarthGround와 Loops/Concrete의 이름에 Jump가 든 파일을 먼저 보고, 나무는 전체에서 찾아 줘. 발걸음보다 묵직해야 한다. 한 파일에 도약과 착지가 함께 들어 있으면 착지 부분의 시각을 적어 줘.
+[발걸음과 착지음]
+- 비교 기준은 지금 쓰는 풀 소리다. SFX_Footstep_1(왼발), SFX_Footstep_2(오른발), SFX_Land(착지)와 음량·길이를 비슷하게 맞춰 줘.
+- 달릴 때 약 0.17초마다 한 걸음씩 나므로 길고 울리는 소리는 피하고, 왼발과 오른발은 조금 다르게 들리는 짝으로 골라 줘.
+- 흙은 SingleSteps/EarthgroundSteps, 돌은 SingleSteps/ConcreteSteps, 착지음은 Loops/EarthGround와 Loops/Concrete의 Jump 파일도 비교해 줘. 착지음은 발걸음보다 묵직해야 한다.
+- 나무도 한 걸음씩 재생할 수 있는 원본을 찾아 줘. 여러 걸음이 이어지는 녹음이나 도약과 착지가 함께 든 파일은 통째로 적용하지 말고 후보와 "[편집 필요]" 메모만 남겨 줘.
 
-[선정 기준]
-- 계획서의 참고 후보에 매이지 말고 전체에서 골라 줘.
-- 신규 적과 보스의 소리는 이번에 고르지 마.
-- 맞는 파일이 없으면 억지로 고르지 말고 "적합한 소리 없음"이라고 적어 줘.
+[선택과 후보 등록]
+- 원본 그대로 쓸 수 있는 1순위만 Cue에 적용해 줘. 현재 클립이 가장 적합하거나 적용할 원본이 없으면 클립을 그대로 둬.
+- 비교할 가치가 있는 원본은 기존 후보를 유지하면서 중복 없이 추가해 줘. 개수를 채우려고 부적합한 후보를 넣지 마.
+- 모든 WAV는 그대로 둬. 자르기, 편집, 새 음원 생성은 보류해 줘. 편집이 필요한 원본은 비교 후보와 메모로만 남겨 줘.
 
-[결과 문서 구성]
-1. 분석 방식: 직접 들었는지, 쓴 도구, 한계
-2. 기믹 선정표: 소리 | 1순위 | 2순위 | 3순위 | 길이 | 고른 이유 | 걱정되는 점. 파일은 Assets부터 시작하는 전체 경로로 적기
-3. 발걸음·착지 선정표: 바닥 | 왼발 | 오른발 | 착지 | 지금 소리와의 음량 차이(dB) | 고른 이유
-4. 잘라 써야 하는 파일: 경로 | 시작 시각 | 끝 시각 | 이유
-5. 없는 소리: 새로 찾을 소리의 설명과 영어 검색어 5개
-6. 소리마다 추린 후보의 측정표. 전체 파일의 측정값은 넣지 않기
+[메모 규칙]
+- 추천할 후보가 여럿이면 파일명으로 구분해 추천 순서와 차이를 짧게 적어 줘. 기존 후보 목록의 표시 순서에 의존하지 마.
+- "[확인 필요]"에는 재질이나 타격감처럼 판단이 어려운 부분과 직접 비교해 들을 지점을 적어 줘.
+- "[편집 필요]"에는 원본 파일명과 그대로 쓸 수 없는 이유를 적어 줘. 자를 구간을 정할 필요는 없어.
+- "[없음]"은 편집 후보까지 포함해 맞는 소리가 없을 때 써 줘. 이유와 새로 찾을 영어 검색어를 적어 줘.
+- 기존 사용자 메모는 보존해 줘. 기록할 내용이 없으면 빈 문자열을 넣어 줘.
 
-문서는 한국어로 짧고 쉽게 써 줘. 끝나면 소리별 1순위와 자신 없는 항목만 요약해 줘.
+[Unity에 기록하는 방법]
+- 이 프로젝트를 연 Unity Editor가 켜져 있다. Play 중이면 기록하지 말고 알려 줘.
+- 기록 파일(.asset)을 글자로 직접 고치지 마. 아래 코드를 프로젝트 밖의 임시 .cs 파일로 저장하고, 프로젝트 폴더에서 실행해 줘.
+  unity command script eval --file <임시 파일 경로> --timeout 30
+- Choose 호출 예시는 실제 분석 결과와 Assets부터 시작하는 경로로 바꿔 줘. 세 번째 인자는 적용할 원본 경로이고, 기존 클립을 유지할 때는 null을 넣어 줘. 이후 경로는 비교 후보로만 추가돼.
+- 한 번에 10개 이하씩 나눠 실행하고, 출력된 결과를 확인해 줘.
+- 명령이 실패하면 다른 방법으로 우회하지 말고 멈춘 뒤 오류를 알려 줘.
+
+using UnityEditor; using UnityEngine; using ProjectRE;
+var review = AssetDatabase.LoadAssetAtPath<SoundCueReview>(SoundCueReview.AssetPath);
+string log = "";
+void Choose(string cueName, string memo, string selected, params string[] candidates)
+{
+    var cue = AssetDatabase.LoadAssetAtPath<SoundCue>("Assets/Prefabs/@Data/Sound/" + cueName + ".asset");
+    if (!cue) throw new System.Exception("Cue 없음 " + cueName);
+    var entry = review.GetOrAdd(cue);
+    if (entry.Reviewed) { log += cueName + " 확인 완료, 건너뜀\n"; return; }
+    AudioClip Load(string path) => AssetDatabase.LoadAssetAtPath<AudioClip>(path)
+        ?? throw new System.Exception("파일 없음 " + path);
+    var clips = System.Array.ConvertAll(candidates, Load);
+    if (selected != null)
+    {
+        var chosen = Load(selected);
+        SoundCueClipApplier.ReplaceClips(cue, chosen);
+        if (!entry.Candidates.Contains(chosen)) entry.Candidates.Add(chosen);
+    }
+    foreach (var clip in clips)
+        if (!entry.Candidates.Contains(clip)) entry.Candidates.Add(clip);
+    if (!string.IsNullOrEmpty(memo) && !(entry.Memo ?? "").Contains(memo))
+        entry.Memo = string.IsNullOrEmpty(entry.Memo) ? memo : entry.Memo + "\n" + memo;
+    log += cueName + " → " + (selected ?? "기존 클립 유지") + " / 후보 " + entry.Candidates.Count + " / " + entry.Memo + "\n";
+}
+
+Choose("SFX_Lever", "1순위 A는 시작이 빠르고 2순위 B는 잔향이 김", "Assets/…/A.wav", "Assets/…/B.wav");
+Choose("SFX_Footstep_Wood_1", "[편집 필요] C.wav 여러 걸음이 이어짐", null, "Assets/…/C.wav");
+Choose("SFX_Gate", "[없음] 이유와 검색어", null);
+
+EditorUtility.SetDirty(review);
+AssetDatabase.SaveAssetIfDirty(review);
+return log;
+
+[하지 말 것]
+- "확인" 체크는 켜지 마. 사용자가 들어 본 뒤 켠다.
+- "확인"이 이미 켜진 항목, 재생 시점 설명, 음량은 바꾸지 마.
+- Scene, Prefab, 코드, 문서는 고치지 마. 커밋도 하지 마.
+- 선택한 음원의 .meta가 바뀌는 것은 정상이다. Import 규칙이 자동으로 적용된 것이니 되돌리지 마.
+- 음원을 외부 서비스에 올리지 마. 새 패키지가 필요하면 설치하기 전에 물어봐 줘. 지금 Python에는 numpy와 matplotlib이 있다.
+
+끝나면 고른 항목 수와, 메모를 남긴 항목의 이름과 이유만 한국어로 짧게 알려 줘. 임시 파일은 네가 만든 것만 지워 줘.
 ```
 
 ## 검증 기준
 
-- Codex가 추천한 경로에 실제 파일이 있고, 기믹 7종과 흙·돌·나무 바닥에 후보가 있거나 "적합한 소리 없음"이 적혀 있다.
+**음원 선정 후**
+
+- 대상마다 원본 그대로 쓸 소리를 선택했거나, 기존 클립을 유지하고 `[편집 필요]` 또는 `[없음]` 사유를 남겼다.
+- 비교 후보가 여럿이면 메모에서 추천 순서와 차이를 알 수 있다. 연속 발걸음 등 편집이 필요한 소리를 새로 적용하거나 WAV를 수정·생성하지 않았다.
+- Codex 작업 뒤에도 "확인"은 꺼져 있고, 이미 확인한 항목은 바뀌지 않았다.
+
+**사용자 확정 및 게임 연결 후**
+
 - 풀·흙·돌·나무 바닥에서 걸을 때와 착지할 때 각각 맞는 소리가 난다.
 - 돌바닥에서 나무 발판으로 점프 없이 걸어가도 다음 걸음부터 소리가 바뀐다.
 - 맵을 옮겨도 이전 맵의 발걸음이 남지 않는다.
