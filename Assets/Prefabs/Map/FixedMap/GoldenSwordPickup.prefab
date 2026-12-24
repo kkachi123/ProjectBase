@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2988614072099815575
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 633957876363967453, guid: 9d49ca201926f0546962a0bec05ae0f6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 633957876363967453, guid: 9d49ca201926f0546962a0bec05ae0f6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 633957876363967453, guid: 9d49ca201926f0546962a0bec05ae0f6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 633957876363967453, guid: 9d49ca201926f0546962a0bec05ae0f6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 633957876363967453, guid: 9d49ca201926f0546962a0bec05ae0f6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 633957876363967453, guid: 9d49ca201926f0546962a0bec05ae0f6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 633957876363967453, guid: 9d49ca201926f0546962a0bec05ae0f6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 633957876363967453, guid: 9d49ca201926f0546962a0bec05ae0f6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 633957876363967453, guid: 9d49ca201926f0546962a0bec05ae0f6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 633957876363967453, guid: 9d49ca201926f0546962a0bec05ae0f6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3295480584541244329, guid: 9d49ca201926f0546962a0bec05ae0f6, type: 3}
+      propertyPath: m_Name
+      value: GoldenSwordPickup
+      objectReference: {fileID: 0}
+    - target: {fileID: 3295480584541244329, guid: 9d49ca201926f0546962a0bec05ae0f6, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3295480584541244329, guid: 9d49ca201926f0546962a0bec05ae0f6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6956419549904571822}
+    - targetCorrespondingSourceObject: {fileID: 3295480584541244329, guid: 9d49ca201926f0546962a0bec05ae0f6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1090356781459932200}
+  m_SourcePrefab: {fileID: 100100000, guid: 9d49ca201926f0546962a0bec05ae0f6, type: 3}
+--- !u!1 &342931679586372414 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3295480584541244329, guid: 9d49ca201926f0546962a0bec05ae0f6, type: 3}
+  m_PrefabInstance: {fileID: 2988614072099815575}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &6956419549904571822
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 342931679586372414}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: -0.4}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1.6, y: 2.4}
+  m_EdgeRadius: 0
+--- !u!114 &1090356781459932200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 342931679586372414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65ad8f497e1f4904b88b2eaaab730ae6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.AbilityPickup
+  _id: 
+  _pickupSound: {fileID: 11400000, guid: b854143dbad38594d8fa6c7236cf750b, type: 2}
+  _animator: {fileID: 4376904412233058352}
+  _revealDelay: 0.6
+  _ability: {fileID: 11400000, guid: 3650c77978eeaf64a94b931a406a9ccd, type: 2}
+--- !u!95 &4376904412233058352 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 1568470884258384039, guid: 9d49ca201926f0546962a0bec05ae0f6, type: 3}
+  m_PrefabInstance: {fileID: 2988614072099815575}
+  m_PrefabAsset: {fileID: 0}

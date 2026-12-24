@@ -26,9 +26,9 @@
 | 강화 조각 | 완료 | `UpgradePickup`이 얻은 조각 Id를 월드 상태에 더하고(같은 조각은 얻은 수만큼 기록), `PlayerUpgradeApplier`가 공격력·최대 체력에 반영한다. 무기 조각과 체력 조각 모두 하나당 +1이다. 숲에는 무기 조각 1개와 체력 조각 3개, 마을 V4에는 체력 조각 1개를 놓았다. 나머지는 마을·성 배치 때 놓는다. |
 | 획득 알림·저장 표시 | 완료 | 획득 지점이 `ProgressNotifications`로 알림 문구를 보내 HUD에 띄운다. `SaveService.Saved` 때 HUD 오른쪽 아래에 "저장됨"을 잠깐 표시한다. |
 | 상태별 NPC 대사 | 완료 | `NPCDialogue`가 `DialogueSelector` 구현이 고른 대사를 재생한다. 안내 NPC는 `AbilityDialogueSelector`로 Dash 해금 전후 대사를 바꾼다. |
-| 진행 조건 | 진행 중 | 보스 처치 조건(`BossDefeatedCondition`)으로 F6의 등불과 배경음을 바꾸고, 레버 조건(`LeverPulledCondition`)으로 F4 목책 문, C3 도개교, C3 → C1 성문을 연다. 지름길 조건(`ShortcutOpenCondition`)은 문 그림을, 벽 조건(`WallBrokenCondition`)은 숨은 방의 벽과 가림막을 바꾼다. 능력 조건(`AbilityUnlockedCondition`)은 V2 뒷문을 연다. 다음은 콤보 전수 제단이고, 여러 조건을 묶는 조건은 납골당 보스를 만들 때 더한다. |
+| 진행 조건 | 진행 중 | 보스 처치 조건(`BossDefeatedCondition`)으로 F6의 등불과 배경음을 바꾸고, 레버 조건(`LeverPulledCondition`)으로 F4 목책 문, C3 도개교, C3 → C1 성문을 연다. 지름길 조건(`ShortcutOpenCondition`)은 문 그림을, 벽 조건(`WallBrokenCondition`)은 숨은 방의 벽과 가림막을 바꾼다. 능력 조건(`AbilityUnlockedCondition`)은 V2 뒷문을 열고 제단의 금빛 검을 드러낸다. 여러 조건을 묶는 조건은 납골당 보스를 만들 때 더한다. |
 | 벽 점프 해금 | 완료 | V5 통로의 작은 종(`AbilityPickup`)이 벽 점프를 해금하고 기록한다. 다시 들어가도 나타나지 않는다. |
-| 콤보 단계 해금 | 진행 중 | 능력 `ComboFinisher`(3단 베기)가 지상 콤보의 3타를 연다. 다음은 V2 제단의 금빛 검(`AbilityPickup`)이다. 동작은 [FSM 진행 현황](../FSM/FSM_Progress.md)에서 다룬다. |
+| 콤보 단계 해금 | 구현 완료/검증 필요 | V2 제단의 금빛 검(`GoldenSwordPickup`)이 능력 `ComboFinisher`(3단 베기)를 해금해 지상 콤보의 3타를 연다. 실제 세이브 파일로 이어하기 확인이 남았다. 동작은 [FSM 진행 현황](../FSM/FSM_Progress.md)에서 다룬다. |
 | 맵 방문 기록 | 미시작 | 지도 화면이 쓸 맵 연결 데이터와 방문 기록을 저장한다. |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분한다.
