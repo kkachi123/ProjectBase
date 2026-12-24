@@ -11,6 +11,8 @@ public class PlayerAnimationDataSO : AgentAnimationDataSO
     [Header("Player Animation Int")]
     // 현재 실행할 Player 공격 애니메이션 종류 선택.
     public string AttackTypeInt = "AttackType";
+    // 지상 콤보를 시작할 타(1부터) 선택.
+    public string ComboStepInt = "ComboStep";
 
     [Header("Player Animation Float")]
     // Grounded Blend Tree의 Idle·Move 보간에 사용할 이동 입력 크기.

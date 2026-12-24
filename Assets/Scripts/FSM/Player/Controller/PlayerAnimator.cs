@@ -20,6 +20,7 @@ namespace ProjectRE
     public enum PlayerAnimationIntType
     {
         AttackType,
+        ComboStep,
     }
 
     public enum PlayerAnimationTriggerType
@@ -48,6 +49,7 @@ namespace ProjectRE
             Register(_boolParameters, PlayerAnimationBoolType.WallSlide, playerData.IsWallSlideBool);
             Register(_floatParameters, PlayerAnimationFloatType.MoveSpeed, playerData.MoveSpeedFloat);
             Register(_intParameters, PlayerAnimationIntType.AttackType, playerData.AttackTypeInt);
+            Register(_intParameters, PlayerAnimationIntType.ComboStep, playerData.ComboStepInt);
             Register(_triggerParameters, PlayerAnimationTriggerType.Combo, playerData.ComboTrigger);
         }
 
@@ -58,6 +60,7 @@ namespace ProjectRE
         public void SetAttack(bool value) => SetBool(_boolParameters, PlayerAnimationBoolType.Attack, value);
         public void SetAttackType(int attackType) => SetInteger(_intParameters, PlayerAnimationIntType.AttackType, attackType);
 
+        public void SetComboStep(int step) => SetInteger(_intParameters, PlayerAnimationIntType.ComboStep, step);
         public void SetComboTrigger() => Trigger(_triggerParameters, PlayerAnimationTriggerType.Combo);
         public void ResetComboTrigger() => ResetTrigger(_triggerParameters, PlayerAnimationTriggerType.Combo);
         public void SetDash(bool value) => SetBool(_boolParameters, PlayerAnimationBoolType.Dash, value);

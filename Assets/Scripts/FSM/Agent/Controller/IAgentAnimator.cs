@@ -30,6 +30,8 @@ namespace ProjectRE
 
     public interface IComboAnimation : ICombatAnimation
     {
+        /// <summary>공격을 시작할 콤보 타(1부터)를 정한다.</summary>
+        void SetComboStep(int step);
         void SetComboTrigger();
         void ResetComboTrigger();
     }

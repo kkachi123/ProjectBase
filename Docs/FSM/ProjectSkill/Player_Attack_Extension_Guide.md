@@ -81,7 +81,7 @@ Clip End → OnAnimationEnded → AnimationEndTransition → State.Exit → 전�
 
 | 역할 | 설정 | 실행 |
 | --- | --- | --- |
-| GroundCombo | PlayerGroundComboAttackSO의 타격 배열 3개, 모션 선택값 1 | 진입 시 수평 정지, 공격 중 입력으로 ComboTrigger 설정, 단계별 타격 |
+| GroundCombo | PlayerGroundComboAttackSO의 타격 배열 3개, 모션 선택값 1 | 진입 시 수평 정지, 공격 중 입력으로 ComboTrigger 설정, 단계별 타격. 공격이 끝나고 `Combo Keep Time` 안에 다시 공격하면 다음 타부터 시작 |
 | AirAttack | PlayerAirAttackSO의 타격 배열 1개, 모션 선택값 3 | 이동·중력 유지, 각 타격 Event에서 같은 데이터 적용, 콤보 입력 구독 없음 |
 
 - 역할 목록 순서는 선택에 영향을 주지 않는다. **지상 SO 내부의 타격 배열 순서는 콤보 단계와 대응**하므로 임의로 바꾸지 않는다.
@@ -101,7 +101,7 @@ Clip End → OnAnimationEnded → AnimationEndTransition → State.Exit → 전�
 ### 지상 콤보 단계 추가
 
 1. GroundCombo에 장착한 SO의 타격 배열에 새 단계 `AttackHitData`를 추가한다. 별도 단계 SO는 생성하지 않는다.
-2. 해당 Clip과 콤보 전이를 Animator에 연결하고, 타격 Event에 새 단계 번호, Clip 끝에 종료 Event를 넣는다.
+2. 해당 Clip, 콤보 전이, `ComboStep` Entry 전이를 Animator에 연결하고, 타격 Event에 새 단계 번호, Clip 끝에 종료 Event를 넣는다.
 3. 지상 전략은 `1..Hits.Count`만 처리한다. **0·음수·범위 초과는 무시**하며 인자 0을 첫 공격으로 해석하지 않는다.
 4. 같은 단계에서 여러 타격 Event가 필요하면 모두 같은 단계 번호를 사용한다. 단계별 Stamina 추가 소비는 현재 정책에 포함되지 않는다.
 
@@ -125,6 +125,7 @@ Clip End → OnAnimationEnded → AnimationEndTransition → State.Exit → 전�
 | `IsAttack` | Bool | 공용 AttackState 진입 true·종료 false |
 | `AttackType` | Int | Handler.BeginAttack에서 AttackDefinition.AnimatorAttackType 적용. Exit에서 0 초기화 |
 | `ComboTrigger` | Trigger | 콤보 전략의 공격 입력으로 설정, 전이에서 소비·End에서 잔여 Trigger 초기화 |
+| `ComboStep` | Int | 지상 전략의 Begin이 시작할 타(1부터)를 적용. GroundCombo의 Entry가 2·3이면 `Attack2`·`Attack3`, 그 밖은 `Attack1`을 고름 |
 | `IsGrounded`, `IsFall` | Bool | Attack 상위의 지상·낙하 복귀 분기 |
 | `IsHit`, `IsDeath` | Bool | 기존 상위 Any State 중단 경로 |
 
@@ -159,7 +160,8 @@ Base Layer
 | 상위 Attack → 기본 행동 | 조건 없이 Base Layer의 Exit로 나가고, Base Layer의 Entry가 다음 동작을 고른다 |
 | AttackEnd1·2 → Idle, AirAttack → FallLoop | 그룹 밖 State로 바로 간다. 복귀 뒤 대기로 잇고, 공중 공격 뒤 낙하 시작 동작을 건너뛰기 위해서다 |
 
-- 모든 공격 Clip은 끝에 종료 Event를 둔다. 콤보 입력이 있으면 Clip 90% 시점에 다음 공격으로 넘어가 이전 Clip의 종료 Event는 발생하지 않고, 입력이 없으면 Clip 끝의 종료 Event로 공격이 끝난다. 그래서 콤보 입력은 공격 동작 중에만 받는다.
+- 모든 공격 Clip은 끝에 종료 Event를 둔다. 콤보 입력이 있으면 Clip 90% 시점에 다음 공격으로 넘어가 이전 Clip의 종료 Event는 발생하지 않고, 입력이 없으면 Clip 끝의 종료 Event로 공격이 끝난다. 전이 시점과 Clip 끝 사이(약 0.04초)에 들어온 입력은 버려진다. 전이 시점을 96%로 늦추면 이전 Clip의 종료 Event가 함께 발생해 다음 타가 타격 없이 끝나므로 90%를 유지한다.
+- 공격이 끝난 뒤의 입력은 새 공격으로 시작하고, 유지 시간 안이면 `ComboStep`이 다음 타를 고른다. 마지막 타 뒤에는 1타부터 시작한다.
 - 다음 공격 전이를 즉시 전환(Has Exit Time 끔)으로 만들면 연속 입력에서 모션을 건너뛸 수 있다.
 - GroundCombo 내부 공격은 IsAttack false에서 내부 Exit로 나가고, Attack에 등록된 조건 없는 Sub State Machine 출구로 Attack Exit까지 전달된다. 새로 중첩한 그룹도 내부 Exit만 만들고 상위 출구 연결을 빠뜨리지 않는다.
 - 새 공격의 최종 State도 IsAttack false에서 해당 그룹의 Exit로 나가게 한다. AttackType 0으로 바뀐 것만으로 Animator가 자동 종료되지는 않는다.
