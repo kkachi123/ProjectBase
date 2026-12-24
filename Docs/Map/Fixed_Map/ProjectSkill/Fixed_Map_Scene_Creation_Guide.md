@@ -21,7 +21,7 @@
 | `Doorway_To_{대상 맵}` | 맵에 문 그림이 이미 있을 때 쓰는 문. `MapDoor`에서 그림만 뺀 `Assets/Prefabs/Map/FixedMap/MapDoorway.prefab`을 문 그림의 가운데 바닥에 둔다. 설정은 `MapDoor`와 같다. |
 | `EdgeExit_To_{대상 맵}` | 바깥끼리 이어진 맵의 가장자리. `Assets/Prefabs/Map/FixedMap/MapEdgeExit.prefab`을 두고 `_targetScene`·`_targetEntryId`와 Collider 크기를 설정한다. 배치 규칙은 아래 [맵 가장자리](#맵-가장자리)를 따른다. |
 | `Background` | 하위에 레이어 오브젝트를 두고 `MapParallaxLayer`의 `_factor`를 원경일수록 크게 설정한다. [6절](#6-배경)을 따른다. |
-| `Checkpoint_{이름}` | 선택. `Assets/Prefabs/Map/FixedMap/MapCheckpoint.prefab`을 입장 위치처럼 지면 바로 위(y = 지면 + 1)에 두고, `MapEntryPoint._id`를 맵 안에서 고유하게 바꾼 뒤 `MapRoot._entryPoints`에 추가한다. 맵에 그려 둔 룬석 그림(`CheckpointRune`)은 지운다. 닿으면 체력이 회복된다. 현재 체크포인트를 구분하는 표시는 룬석 움직임 작업에서 만든다. 리스폰은 이 맵을 다시 로드하므로 맵 안의 몬스터·문·아이템은 초기 상태가 된다. |
+| `Checkpoint_{이름}` | 선택. `Assets/Prefabs/Map/FixedMap/MapCheckpoint.prefab`을 입장 위치처럼 지면 바로 위(y = 지면 + 1)에 두고, `MapEntryPoint._id`를 맵 안에서 고유하게 바꾼 뒤 `MapRoot._entryPoints`에 추가한다. 맵에 그려 둔 룬석 그림(`CheckpointRune`)은 지운다. 닿으면 체력이 회복된다. 룬석은 현재 체크포인트일 때만 켜진다. 리스폰은 이 맵을 다시 로드하므로 맵 안의 몬스터·문·아이템은 초기 상태가 된다. |
 | `{능력}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/AbilityPickup.prefab`(보물상자)을 문처럼 지면 높이(바닥 칸 윗면)에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 `_ability`(예: `@Data/Ability/Dash.asset`)를 설정한다. `E`로 열면 획득되고, 열린 모습을 0.6초 보인 뒤 알림과 함께 사라진다. 한 번 얻으면 월드 상태에 기록돼 다시 나타나지 않는다. |
 | `{조각}Pickup` | 선택. 체력 조각은 `HealthShardPickup.prefab`(붉은 보석), 무기 조각은 `UpgradePickup.prefab`(보물상자)을 둔다. `_id`(맵 안에서 고유, 배포 후 변경 금지)를 정하고, `UpgradePickup`은 조각 정의(`@Data/Upgrade/Upgrade_Weapon`)도 설정한다. `E`로 열면 바로 강해지고 다시 나타나지 않는다. 상자 색은 배치의 `Visual` Animator Controller로 정한다(7절). |
 | `Doorway_To_{대상 맵}`(지름길) | 선택. 한쪽에서만 처음 여는 문. `Assets/Prefabs/Map/FixedMap/ShortcutDoor.prefab`을 두 맵에 하나씩 두고 `MapDoor`의 대상 맵·입장 id와 `ShortcutDoorLock._shortcutId`(두 문이 같은 값, 배포 후 변경 금지)를 설정한다. 여는 쪽 문만 `_canOpenFromHere`를 켠다. 문의 그림은 맵에 따로 놓고, Prefab의 `ProgressStateObjects`에서 열리기 전에 보일 그림과 열린 뒤에 보일 그림을 연결한다. |
@@ -126,7 +126,7 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 | --- | --- | --- | --- |
 | `MapDoor` | `Castle_ArchOpen` | 1 | 없음 |
 | `ShortcutDoor` | 없음. 맵에 놓은 문 그림을 쓴다 | — | 없음 |
-| `MapCheckpoint` | 룬석 `Village_CheckpointRune` | 1 | 없음 |
+| `MapCheckpoint` | 룬석 `Checkpoint_RuneStone`, 빛 `Checkpoint_RuneLight` | 1 | 없음 |
 | `AbilityPickup` | Cave `objects_misc_animated`의 파랑 상자 | 2 | `Chest`(반짝임 반복 → `Open` 트리거로 열기) |
 | `UpgradePickup` | 같은 시트의 빨강 상자(무기 조각) | 2 | `Chest_Red` Override Controller(배치에서 지정) |
 | `HealthShardPickup` | 붉은 보석(`Village_HouseInReward`)과 오라(`HealthShard_Aura`) | 1 | `Village_Relic` Controller를 쓰고 보석 밑면이 루트 위치다. 바닥에서는 0.4 위에, 받침 위에서는 받침 높이에 둔다. 그리기 순서는 벽·가림막보다 뒤로 맞춘다 |
