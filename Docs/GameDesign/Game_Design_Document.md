@@ -235,7 +235,7 @@ MVP 시스템의 동작 기준이다. 구현 방식은 각 분야 작업 계획�
 | 지형·배경·소품 | karsiori `WOODS` 타일과 숲 배경, Castle·Cave 시트 | 직접 제작 완료. 게임에는 2단계에서 적용 |
 | 문·지름길 문·체크포인트 | Castle·Cave 시트 | 지역별 그림 직접 제작 완료 |
 | 능력·조각 획득 지점 | Cave 시트의 보물상자 | 능력 획득 오브젝트와 무기·체력 조각 그림은 직접 제작 |
-| 안내 NPC | Cave `ArmoredWarrior` | 선택 필요 |
+| 안내 NPC | Cave `ArmoredWarrior` | 직접 제작한 사제로 교체 완료 |
 | 함정 | 기존 Prefab | 가시와 성 함정 그림은 직접 제작. 나머지는 유지 |
 | UI | Artsystack, RPG Icons, Noto Sans KR | 유지 |
 | 배경음·효과음 | [사운드 진행 현황](../Sound/Sound_Progress.md#에셋-위치) | 지역·신규 보스 배경음과 기믹 효과음은 선택 필요 |
