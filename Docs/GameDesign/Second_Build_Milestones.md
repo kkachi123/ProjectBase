@@ -44,7 +44,7 @@
 | 4 | 벽 점프(벽 붙기 포함) Player State와 해금. V5에 획득 지점을 놓고 맵의 임시 발판을 지운다. 실제 키로 통로를 오르는 확인이 남았다 | 구현 완료/검증 필요 | [벽 점프 결과](../FSM/Work/Result/Player_Wall_Jump_Result.md) · [FSM](../FSM/FSM_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
 | — | **코드 정리:** 획득과 저장이 도중에 끊겨도 진행을 잃지 않게 한다. 레버가 새 기록을 더하기 전에 한다 | 완료 | [남은 정리 계획](../QA/Work/Code_Rule_Followup_Plan.md#묶음-1-저장-보호) |
 | — | 점프 개선: 누르는 길이로 높이를 조절하고 빠르게 떨어지는 점프로 바꾼다. 맵의 틈과 발판을 확인하는 기준이 되므로 레버보다 먼저 한다. 점프를 바꾸고 전체 맵을 가상 키 입력으로 확인했다. 실제 키 확인이 남았다 | 구현 완료/검증 필요 | [점프·레버 계획](Work/Jump_And_Lever_Plan.md) · [FSM](../FSM/FSM_Progress.md) |
-| 5 | 레버와 연동 오브젝트(F4 목책 문, C3 도개교, 한쪽만 열리는 지름길 F4 → F1·V1 → F1·C3 → C1). F4 목책 문을 끝냈다 | 진행 중 | [점프·레버 계획](Work/Jump_And_Lever_Plan.md) · [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
+| 5 | 레버와 연동 오브젝트(F4 목책 문, C3 도개교, 한쪽만 열리는 지름길 F4 → F1·V1 → F1·C3 → C1). F4 목책 문과 C3 도개교를 끝냈다 | 진행 중 | [점프·레버 계획](Work/Jump_And_Lever_Plan.md) · [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 | 6 | 부서지는 벽(숨은 길)과 진행 조건 장벽(성문, 콤보 전수 제단). V2 뒷문에 벽 점프 조건을 걸고, 납골당 보스 조건은 6단계에서 더한다 | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
 | 7 | 콤보 단계 해금(전수 전후 콤보 단계 수는 구현할 때 정한다) | 미시작 | [FSM](../FSM/FSM_Progress.md) · [진행 시스템](../Progression/Progression_Progress.md) |
 | — | **코드 정리:** 함정의 시작 위치 계산을 줄인다. 8번에서 `FallingPlatform`을 고치기 직전에 한다 | 미시작 | [남은 정리 계획](../QA/Work/Code_Rule_Followup_Plan.md#묶음-2-함정-시작-위치) |
