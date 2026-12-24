@@ -8,7 +8,7 @@
 - 저장 키(`_id`, `AbilityDefinition.Id`, `UpgradeDefinition.Id`)는 배포 후 바꾸지 않는다.
 - 함께 저장돼야 하는 변경은 `WorldState.ChangeTogether`로 묶는다. 획득과 기록, 보스 처치와 체크포인트가 해당한다.
 - `Changed`는 바뀐 내용을 전달하지 않는다. 획득 내용이 필요한 HUD 알림은 획득 지점이 `ProgressNotifications`로 직접 보낸다.
-- Managers 없이 실행한 Scene에서는 모든 능력이 해금된 것으로 보고, 맵 오브젝트는 아무것도 하지 않는다.
+- 맵 오브젝트와 Player는 `Managers`가 있는 실행(Title부터 시작)을 전제로 한다. 맵을 바로 Play해도 Title부터 실행된다.
 
 ## 저장 핵심
 
@@ -42,7 +42,6 @@ flowchart LR
 flowchart LR
     AP[AbilityPickup] -- UnlockAbility --> WS[WorldState]
     WS -. IAbilityQuery .-> AGT[AbilityGatedTransition]
-    All["AllAbilitiesUnlocked<br>Managers 없을 때"] -. IAbilityQuery .-> AGT
     AGT --> Rule["감싼 전이 규칙<br>PlayerStateFactory"]
     WS -. IAbilityQuery .-> ADS[AbilityDialogueSelector]
 ```
@@ -50,7 +49,7 @@ flowchart LR
 | 구성 | 위치 | 책임 |
 | --- | --- | --- |
 | `AbilityDefinition` | `Progression/Ability` | 능력 Id·표시 이름 SO. Id가 저장 키다. |
-| `IAbilityQuery`·`AllAbilitiesUnlocked` | `Progression/Ability` | 해금 조회 계약과 Managers 없는 Scene용 전부 허용 구현. `PlayerSetup`이 둘 중 하나를 넘긴다. |
+| `IAbilityQuery` | `Progression/Ability` | 해금 조회 계약. `WorldState`가 구현하고 `PlayerSetup`이 전이와 공격에 넘긴다. |
 | `AbilityGatedTransition` | `FSM/Agent/StateControl/TransitionRules` | 감싼 전이에 해금 조건을 더한다. 잠긴 동안에도 감싼 규칙을 평가해 입력 요청을 소비한다. |
 | `AbilityDialogueSelector` | `Interaction/Dialogue` | `NPCDialogue`가 해금 여부에 따라 대사를 고르는 `DialogueSelector` 구현. |
 

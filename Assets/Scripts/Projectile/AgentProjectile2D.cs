@@ -82,11 +82,8 @@ namespace ProjectRE
             BeginDeath();
         }
 
-        // Managers 없이 직접 Play한 Scene에는 사운드 관리자가 없다.
         private static void PlaySound(SoundCue cue)
         {
-            if (Managers.Instance == null) return;
-
             Managers.Instance.Sound.Play(cue);
         }
 

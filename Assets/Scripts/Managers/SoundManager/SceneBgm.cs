@@ -9,9 +9,6 @@ namespace ProjectRE
 
         private void Start()
         {
-            // 맵 Scene을 Run 없이 그대로 Play하면 Managers가 없다.
-            if (Managers.Instance == null) return;
-
             Managers.Instance.Sound.PlayBgm(_bgm);
         }
     }

@@ -38,9 +38,6 @@ namespace ProjectRE
             _hitHandler = GetComponent<AgentMeleeHitHandler2D>();
             _body = GetComponent<Rigidbody2D>();
 
-            // Managers 없이 실행한 Scene에는 SoundManager가 없다.
-            if (Managers.Instance == null) return;
-
             // 첫 State 진입(PlayerController.Start)도 받도록 Awake에서 구독한다.
             _sound = Managers.Instance.Sound;
             _enterCues = new Dictionary<Type, SoundCue>
@@ -56,8 +53,6 @@ namespace ProjectRE
         // Health 초기화(AgentController.Awake)가 끝난 뒤 구독한다.
         private void Start()
         {
-            if (_sound == null) return;
-
             _hitHandler.Performed += OnAttackPerformed;
             _footstepRelay.Stepped += OnFootstep;
             _controller.Health.Damaged += OnDamaged;
@@ -66,8 +61,6 @@ namespace ProjectRE
 
         private void OnDestroy()
         {
-            if (_sound == null) return;
-
             _controller.StateChanged -= OnStateChanged;
             _hitHandler.Performed -= OnAttackPerformed;
             _footstepRelay.Stepped -= OnFootstep;

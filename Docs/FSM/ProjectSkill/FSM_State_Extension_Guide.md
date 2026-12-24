@@ -98,7 +98,7 @@ Override Clip의 Event는 자동 승계를 가정하지 말고 직접 확인한�
 
 ## 6. 현재 구현에서 주의할 사례
 
-- **Dash**는 `DashTransition`으로 시작하며, Factory가 `AbilityGatedTransition`으로 감싸 월드 상태에서 해금됐을 때만 전이한다(잠긴 동안 입력은 소비만 한다). 해금 능력을 추가할 때는 `AbilityDefinition` 에셋을 만들고 해당 전이를 같은 방식으로 감싼다. Managers가 없는 Scene은 `AllAbilitiesUnlocked`로 모두 허용한다. `DashState`가 Handler 실행 수명을 관리한다. 거리 도달이나 벽 감지로 Handler가 완료되면 `PlayerStateFactory`의 두 `ConditionTransition`이 접지 여부에 따라 Grounded 또는 Fall로 전환한다.
+- **Dash**는 `DashTransition`으로 시작하며, Factory가 `AbilityGatedTransition`으로 감싸 월드 상태에서 해금됐을 때만 전이한다(잠긴 동안 입력은 소비만 한다). 해금 능력을 추가할 때는 `AbilityDefinition` 에셋을 만들고 해당 전이를 같은 방식으로 감싼다. `DashState`가 Handler 실행 수명을 관리한다. 거리 도달이나 벽 감지로 Handler가 완료되면 `PlayerStateFactory`의 두 `ConditionTransition`이 접지 여부에 따라 Grounded 또는 Fall로 전환한다.
 - **Dash 의존성**: PlayerDashHandler2D는 현재 PlayerMotorData·GroundDetector·WallDetector를 요구한다. Execute에서 사용하는 시간과 물리 갱신 위치를 확인하고 다른 Agent에 그대로 복사하지 않는다. PlayerDashState·MonsterDashState·IDashExecution은 현재 구현이 아니다.
 - **벽 붙기·벽 점프**: 해금 조건은 Jump·WallJump·Fall에서 WallSlide로 가는 전이에 건다. 세 전이는 Factory의 함수 하나로 만든다. 벽 점프는 WallSlide에서만 시작하므로 따로 막지 않는다. `WallJumpState`는 `JumpState`를 상속해 뛰는 방식(`Launch`)과 방향 입력 허용(`CanSteer`)만 바꾸고, 상승 중 전이는 Factory의 함수 하나로 함께 등록한다.
 - **벽 접촉 검사**: 전방 벽 확인은 `WallDetector`의 기존 전방 검사를, 벽에 실제로 닿았는지는 `IsTouchingWall`을 쓴다. `GetContacts`는 한쪽 방향 발판 옆면처럼 통과하는 접촉도 돌려주므로 `IsTouchingWall`은 `ContactPoint2D.enabled`가 꺼진 접촉을 뺀다.

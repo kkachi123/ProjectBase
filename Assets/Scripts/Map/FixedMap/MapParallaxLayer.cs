@@ -19,12 +19,8 @@ public class MapParallaxLayer : MonoBehaviour
 
     private void LateUpdate()
     {
-        CameraManager cameraManager = Managers.Instance != null ? Managers.Instance.Camera : null;
-        Camera camera = cameraManager != null ? cameraManager.CurrentCamera : null;
-        if (camera == null) return;
-
         // 카메라가 배치 위치를 비출 때 배치한 그대로 보이고, 멀어질수록 factor만큼 따라간다.
-        Vector3 cameraPosition = camera.transform.position;
+        Vector3 cameraPosition = Managers.Instance.Camera.CurrentCamera.transform.position;
         transform.position = new Vector3(
             _origin.x + (cameraPosition.x - _origin.x) * _factor.x,
             _origin.y + (cameraPosition.y - _origin.y) * _factor.y,

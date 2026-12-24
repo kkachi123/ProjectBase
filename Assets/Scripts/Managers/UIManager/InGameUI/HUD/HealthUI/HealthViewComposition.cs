@@ -8,16 +8,12 @@ public class HealthViewComposition : MonoBehaviour
 
     private void OnEnable()
     {
-        if (Managers.Instance == null) return;
-
         Managers.Instance.Player.OnPlayerChanged += BindPlayer;
         BindPlayer(Managers.Instance.Player.CurrentPlayer);
     }
 
     private void OnDisable()
     {
-        if (Managers.Instance == null) return;
-
         Managers.Instance.Player.OnPlayerChanged -= BindPlayer;
         view.Unbind();
     }

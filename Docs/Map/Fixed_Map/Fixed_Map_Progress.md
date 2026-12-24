@@ -35,7 +35,6 @@
 - **랜덤 맵:** 프로젝트 범위에 포함하지 않는다. `MapManager`, `RoomMapFactory`, `MapGenerator`, RoomTemplate 카탈로그, `RoomMapGeneratorWindow`는 코드·데이터만 보존하고 Run에서 분리했다. 랜덤 맵 EditMode 테스트(`Assets/Tests/EditMode/MapGeneration`)와 테스트 전용 `AssemblyInfo.cs`는 삭제했다.
 - **Title 복귀 메뉴:** `AdventureRunManager`가 `Playing` 상태면 `StartRun`을 건너뛰므로, Run 종료 경로 밖에서 Title로 돌아가는 기능은 `ClearRun`을 먼저 호출해야 한다. 일시정지 화면의 Title로가 이 순서를 따른다.
 - **미사용 Goal:** `MapGoal` Prefab(`GoalTrigger`)은 보스 엔딩으로 대체돼 어느 맵에도 배치하지 않는다. 삭제 여부는 별도로 정한다.
-- **기존 패럴랙스:** `Assets/Scripts/Map/ParallaxLayer.cs`(`MapSystem`)는 어떤 Scene·프리팹에서도 사용하지 않는다. `Camera.main`과 이동량 누적 방식이라 맵 진입 시 카메라 순간 이동에 배경이 밀리므로 고정 맵에는 쓰지 않는다. 삭제 여부는 별도로 정한다.
 - **쓰지 않게 된 에셋:** 기존 맵을 지우면서 `Assets/Art/Map/FixedMap/Objects/Sprites/`의 `Castle_PillarBroken`·`Castle_PillarIntact`·`Castle_PillarRune`·`Castle_RockHeap`을 쓰는 곳이 없어졌다. 지름길 문의 표시를 맵 그림으로 바꾸면서 `Castle_ArchBarred`도 쓰지 않는다. 삭제 여부는 별도로 정한다. `Skeleton` Prefab은 마을·성 배치에서 쓴다.
 
 ## 관련 문서와 갱신

@@ -6,7 +6,6 @@
 
 - 맵 Scene 오브젝트는 Play Scene UI를 Inspector로 이을 수 없으므로 `Managers.Instance.UI.InGameUI`를 거쳐 값을 넘긴다.
 - 게임 안 화면을 여는 입력은 Player 입력이 아니라 화면 관리 쪽(`PauseController`)이 `InputAction`으로 직접 가진다. Player 입력은 일시정지 중 막히고 리스폰마다 새로 만들어진다.
-- Managers 없이 실행한 Scene에서는 보스 체력 바와 효과음이 동작하지 않는다.
 
 ## 화면 관리
 

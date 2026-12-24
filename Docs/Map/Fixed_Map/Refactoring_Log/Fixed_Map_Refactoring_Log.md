@@ -584,3 +584,19 @@ F2와 FT의 통나무, V5의 널빤지가 떨어지기 전에 떨리고 부스�
 - 가상 키 입력으로 밟은 지 0.4초쯤 뛰었을 때 F2와 FT의 통나무 두 개를 이어서 건넜고, V5의 널빤지 세 개에서도 다음 발판으로 건너갔다.
 - 발판은 시작 위치로 돌아왔다. 랜덤 맵용 기본 Prefab은 F2에 잠시 띄워 떨림과 낙하까지 확인했다. Console 오류는 없었다.
 - 랜덤 맵 방 안에서의 동작은 확인하지 않았다.
+
+## 29. Managers 검사 삭제
+
+`Managers`가 없을 때를 위한 검사 29곳(파일 25개)과 짝을 맞추던 두 번째 검사를 지웠다. 맵을 바로 Play해도 Title부터 실행되므로 `Managers`는 항상 있다.
+
+- **구독 해제:** `ProgressReaction`, `CheckpointAnimatorIndicator`, `PlayerUpgradeApplier`, `AgentPlayerConnection`은 참조를 필드에 담아 두지 않고 `Managers.Instance`에서 바로 구독하고 해제한다. 시작 전에 꺼진 채 맵을 떠나도 해제할 때 빈 참조가 생기지 않는다.
+- **Player 연결:** 몬스터와 보스는 `Managers.Player`만 쓴다.
+- **삭제:** `ScenePlayerManager`, `AllAbilitiesUnlocked`, 쓰는 곳이 없던 `ParallaxLayer`. 시험 Scene `RoomTemplateMovementSample`에서 `ScenePlayerManager` 오브젝트도 지웠다.
+- **남긴 검사:** 대화창과 보스 체력 바는 맵보다 먼저 파괴될 수 있어 `DialogueSequencePlayer.Cancel`과 `BossHealthBarSource.HideBar`의 검사는 그대로 둔다.
+- **제약:** `SPUM_Player_Test`, `RoomTemplateMovementSample`, `SampleScene`은 단독으로 Play하면 오류가 난다.
+
+### 검증
+
+- 2026-12-24 Play에서 F6 보스 처치와 재입장, F1 룬석과 사망 뒤 부활, NPC 대화, F5 획득물, C5 엔딩, Title 복귀가 정상이었다.
+- Title, 맵, 보스 교전, 대화, 일시정지 중에 각각 Play를 껐고 Console 오류는 없었다.
+- 보스 처치, 대화 열기, 획득은 코드로 일으켰다. 실제 세이브 파일로 새 게임과 이어하기, 빌드한 게임은 확인하지 않았다.

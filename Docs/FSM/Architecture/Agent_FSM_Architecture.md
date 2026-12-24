@@ -38,7 +38,7 @@ classDiagram
 | `Health` | 체력과 피격 무적을 판정한다. 체력이 줄면 `Damaged`, 쓰러지면 이어서 `Died`를 알린다. 피격 전이·효과음·깜빡임·화면 흔들림과 보스 기록·엔딩·체력 바가 이 이벤트를 쓴다. |
 | `AgentStateFactory<TData>` | 공통 `HitState`·`DeathState`를 만든 뒤 Agent별 State를 추가하거나 교체하고 전이 규칙을 연결한다. |
 | `AgentStateBase` · `ITransitionRule` | 등록 순서대로 평가해 처음 성립한 전이를 쓰고, 그 프레임에는 `OnExecute`를 건너뛴다. 이벤트형 규칙은 진입 때 구독하고 종료 때 해제한다. 전이는 `AddTransition`으로만 추가하고, 전환 알림은 `OnTransition` event로 받는다. |
-| `AgentPlayerConnection` | 일반 몬스터와 보스가 공유한다. Scene 배치 Player를 먼저 쓰고, 없으면 `Managers.Player`의 등록·교체 이벤트를 구독한다. 구독은 Controller가 활성인 동안만 유지한다. |
+| `AgentPlayerConnection` | 일반 몬스터와 보스가 공유한다. `Managers.Player`의 현재 Player를 연결하고 등록·교체 이벤트를 구독한다. 구독은 Controller가 활성인 동안만 유지한다. |
 
 ### Animation Event 전달
 

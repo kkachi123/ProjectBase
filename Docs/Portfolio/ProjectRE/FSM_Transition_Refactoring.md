@@ -108,7 +108,7 @@ classDiagram
 | 일반 몬스터 실행기 통합 | 하나의 `MonsterController`가 Player 연결·감지 갱신·공격 종료 신호·실행 SO 해제를 맡는다. 지상 접지 갱신과 비행 전환 후 넉백은 각 Setup이 실행 시점을 받는다. |
 | 조립을 Setup으로 이동 | Player는 `PlayerSetup`(`Awake`), 일반 몬스터는 이동 방식별 `MonsterSetup`(`Awake` 확보, `Start` 확정), 보스는 `BossCombatSetup`(`Start`)에서 부품과 State를 받는다. |
 | 전이 정책 공용화 | 사망·피격 우선순위와 재인식 시 추적 전환을 `MonsterTransitionRules`에서 한 번 정의한다. |
-| Player 연결 공용화 | 몬스터만 쓰던 `MonsterPlayerConnection`을 `AgentPlayerConnection`으로 바꿔 보스도 함께 쓴다. Scene 배치 Player를 먼저 쓰고, 없으면 `Managers.Player`를 쓴다. 고정 맵 Run에서 보스가 Player를 인식하지 못하던 문제가 해결됐다. |
+| Player 연결 공용화 | 몬스터만 쓰던 `MonsterPlayerConnection`을 `AgentPlayerConnection`으로 바꿔 보스도 함께 쓴다. `Managers.Player`의 현재 Player를 연결한다. 고정 맵 Run에서 보스가 Player를 인식하지 못하던 문제가 해결됐다. |
 | 입력 요청 전이 공용화 | Attack·Dash·Jump 전이가 각각 구현하던 구독·해제·요청 플래그를 `InputRequestTransition`이 맡는다. 파생 클래스는 시작 조건과 요청 유지 여부만 정한다. |
 | 캡슐화 | `AgentStateBase`의 public 전이 목록과 전환 콜백을 private 목록·`AddTransition`·`OnTransition` event로 바꿨다. |
 

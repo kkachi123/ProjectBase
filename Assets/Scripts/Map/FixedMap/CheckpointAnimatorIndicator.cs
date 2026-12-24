@@ -10,29 +10,21 @@ namespace ProjectRE
         [SerializeField] private MapEntryPoint _entry;
         [SerializeField] private Animator _animator;
 
-        private WorldState _world;
-
         private void OnEnable()
         {
-            // 맵 Scene을 Run 없이 그대로 Play하면 Managers가 없다.
-            if (Managers.Instance == null) return;
-
-            _world = Managers.Instance.World;
-            _world.Changed += Refresh;
+            Managers.Instance.World.Changed += Refresh;
             Refresh();
         }
 
         private void OnDisable()
         {
-            if (_world == null) return;
-
-            _world.Changed -= Refresh;
-            _world = null;
+            Managers.Instance.World.Changed -= Refresh;
         }
 
         private void Refresh()
         {
-            bool isCurrent = _world.CheckpointScene == gameObject.scene.name && _world.CheckpointEntryId == _entry.Id;
+            WorldState world = Managers.Instance.World;
+            bool isCurrent = world.CheckpointScene == gameObject.scene.name && world.CheckpointEntryId == _entry.Id;
             _animator.SetBool(IsCurrentParam, isCurrent);
         }
 
