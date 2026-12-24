@@ -89,7 +89,7 @@ SPUM은 부위별 그림을 조합해 무기와 방어구만 바꿔 끼울 수 �
 | 작업 | 상태 | 분야 문서 |
 | --- | --- | --- |
 | **코드 정리:** 순찰·복귀 State와 다음 State 규칙을 합친다. 신규 적과 낭떠러지 회피가 이 State를 쓴다 | 미시작 | [남은 정리 계획](../QA/Work/Code_Rule_Followup_Plan.md#묶음-6-몬스터-이동-state) |
-| 지역별 신규 일반 적(Mushroom, 유령, 흑기사, 파란 마법사) 제작과 배치 | 진행 중. 유령·흑기사·파란 마법사의 그림을 확정했다 | [FSM](../FSM/FSM_Progress.md), [캐릭터](../Character/Character_Progress.md) |
+| 지역별 신규 일반 적(Mushroom, 유령, 흑기사, 파란 마법사) 제작과 배치 | 진행 중. 유령을 만들었고, 흑기사·파란 마법사는 그림을 확정했다 | [FSM](../FSM/FSM_Progress.md), [캐릭터](../Character/Character_Progress.md) |
 | 지상 몬스터의 낭떠러지 회피: 순찰·추격·복귀 중 발 앞에 바닥이 없으면 끝에서 멈춘다 | 미시작 | [FSM](../FSM/FSM_Progress.md) |
 | 마을·성의 기존 적·함정(화살·톱날·화염·스파이크 헤드), 체크포인트, NPC 배치. 체크포인트는 [지름길 체감 기준과 성 배치안](World_Design.md#페이싱)에 맞춰 두고 직접 해 보며 정한다 | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 | 맵별 배치 점검(체크포인트 8곳, 탐험 보상 8곳, 맵 목록과 비교) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |

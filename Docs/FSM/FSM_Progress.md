@@ -14,7 +14,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 동작(FSM) 상태와 남
 | Player 벽 점프 | 구현 완료/검증 필요 | 벽 붙기·벽 점프 State와 해금 조건을 구현하고 V5 획득 지점과 벽 점프 통로에 적용했다. 실제 키로 오르는 난이도 확인이 남았다. [결과](Work/Result/Player_Wall_Jump_Result.md) |
 | Player 점프 개선 | 구현 완료/검증 필요 | 누르는 길이로 높이를 조절하고 빠르게 떨어지는 점프로 바꿨다. 맵의 틈·턱·벽 점프 통로와 잿불 악마 공격 회피를 가상 키 입력으로 확인했다. 실제 키 확인이 남았다. [결과](../GameDesign/Work/Result/Jump_And_Lever_Result.md) |
 | 콤보 단계 해금 | 구현 완료/검증 필요 | 해금 전에는 2타까지, 해금 뒤에는 3타까지 나간다. 3타 피해는 6이다. V2 제단의 금빛 검으로 해금한다. 실제 키로 3타의 느낌 확인이 남았다. |
-| 신규 일반 적 | 미시작 | Mushroom, 유령, 흑기사, 파란 마법사. 2차 5단계에서 만든다. 외형과 공격 동작은 정했다. 새 공격 코드와 전투 규칙은 [Unity 적용 계획](../Character/Work/Enemy_And_NPC_Asset_Plan.md#unity-적용)에 있다. |
+| 신규 일반 적 | 진행 중 | Mushroom, 유령, 흑기사, 파란 마법사. 2차 5단계에서 만든다. 유령은 관통 돌진과 에너지 볼까지 구현하고 F1에서 확인했다. 맵 배치가 남았다. 나머지 셋은 외형과 공격 동작을 정했다. 새 공격 코드와 전투 규칙은 [Unity 적용 계획](../Character/Work/Enemy_And_NPC_Asset_Plan.md#unity-적용)에 있다. |
 | 지상 몬스터 낭떠러지 회피 | 미시작 | 순찰·추격·복귀 State에 발 앞 바닥 확인이 없어 구덩이로 떨어진다. 신규 일반 적과 함께 2차 5단계에서 만든다. |
 | 신규 보스 2체 | 미시작 | 타락한 대사제와 타락한 왕을 2차 6단계에서 만든다. [패턴](../GameDesign/World_Design.md#보스) |
 | 구조 리팩토링 | 완료 | 공용 Controller와 Setup 조립, 공격 SO 수명·선택 공용화, 입력 요청 전이·Player 연결 공용화를 마쳤다. [Agent FSM 결과](Work/Result/Agent_FSM_Refactoring_Result.md) · [Setup 통일 결과](Work/Result/Agent_Setup_Refactoring_Result.md) · [코드 규칙 정리 결과](Work/Result/FSM_Code_Rule_Cleanup_Result.md) |

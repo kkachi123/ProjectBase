@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4974edf12e421d243938a6a8ca281db0, type: 3}
+  m_Name: GhostProjectileAttack
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.FlyingProjectileAttackSO
+  _data:
+    _hits:
+    - damage: 2
+      offset: {x: 0, y: 0}
+      size: {x: 0, y: 0}
+  _startSound: {fileID: 11400000, guid: 3f8c8b9f0a31f9645b0467fd9814054c, type: 2}
+  AttackDistance: 5.5
+  AttackInterval: 2
+  Projectile: {fileID: 11400000, guid: 2c6cc7f33df8a9b4ba44840b28f39406, type: 2}
+  SpawnOffset: 1.3

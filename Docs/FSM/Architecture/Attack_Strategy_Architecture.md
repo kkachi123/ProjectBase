@@ -92,6 +92,7 @@ flowchart LR
 | --- | --- | --- |
 | Goblin·Skeleton | 수평 거리로 후보를 고른다. 배후 공격은 배후 도착 후 일반 근접 타격을 재사용한다. | 정상 공격 모션 종료 |
 | Flying Eye | XY 거리로 후보를 고른다. Attack1은 몸통 돌진, Attack2는 돌진 중 사각형 타격, Attack3은 투사체다. | Attack1·2는 후퇴 종료, Attack3은 모션 종료. 후퇴 예정 공격 완료 시 대상이 없으면 상실 대기 전환 |
+| 유령 | XY 거리로 후보를 고른다. 관통 돌진은 맞은 대상을 뚫고 지나가고, 에너지 발사는 투사체다. | 모두 모션 종료. 후퇴하지 않는다 |
 
 [EnemyAttackHandler](../../../Assets/Scripts/FSM/Agent/Combat/EnemyAttackHandler.cs) · [MonsterAttackHandler](../../../Assets/Scripts/FSM/Monster/Attack/MonsterAttackHandler.cs)
 
@@ -146,7 +147,8 @@ flowchart LR
 
 ### 전략 실행
 
-- **지상 전략 공유:** Strike·JumpAttack은 방향 정렬·정지·타격 표시를 공유한다. JumpAttack은 보스가 준 콜백으로 공중 모션을 바꾸고, 바닥 접촉과 벽 감지는 `BodyTerrainProbe2D`에 맡긴다. Flying Eye 돌진·후퇴의 벽 거리 검사도 같은 Probe를 쓴다.
+- **지상 전략 공유:** Strike·JumpAttack은 방향 정렬·정지·타격 표시를 공유한다. JumpAttack은 보스가 준 콜백으로 공중 모션을 바꾸고, 바닥 접촉과 벽 감지는 `BodyTerrainProbe2D`에 맡긴다. 비행 몬스터 돌진·후퇴의 벽 거리 검사도 같은 Probe를 쓴다.
+- **비행 돌진 공유:** `FlyingRushAttackSO`가 준비 Event 뒤의 돌진, 벽과 최대 거리 종료, 한 번의 피해를 맡는다. 자식은 맞으면 멈추는지(`StopsOnHit`)와 막혔을 때 이어 가는지(`TryContinueWhenBlocked`)만 정한다. `FlyingContinuousRushAttackSO`는 대상 앞에서 멈추고, `FlyingPierceRushAttackSO`는 대상을 뚫고 바닥을 따라 이어 간다.
 - **도약** `GroundedBossLeapAttackSO`가 이륙·수평 이동·바닥 접촉·시간 초과를 관리한다. `GroundedBossJumpAttackSO`는 이륙 시점의 Player X를 목표로 한다. `GroundedBossBounceAttackSO`는 무작위로 고른 시작 벽까지 피해 없이 이동한 뒤 반대편까지 같은 간격으로 도약한다. 시작 벽에 있으면 준비 도약을 생략한다.
 - **Animation Event** 두 도약은 AttackType 2를 공유한다. 준비 모션의 `OnFrame`에서 이륙하고 중간 착지 후 `IsJumpAirborne`으로 Jump Air에 재진입한다. 마지막 착지 모션의 종료 이벤트만 단계를 완료한다.
 - **착지 구분** `GroundedBossLeapAttackSO`는 착지할 때 `IsTravelLeap`을 Animator의 `IsTravelLanding`으로 알린다. 기본은 공격 착지(`Jump Landing`)이고, `GroundedBossBounceAttackSO`가 시작 벽으로 가는 준비 도약만 이동 착지(`Jump Touchdown`)로 지정한다. 이동 착지에는 타격, 후속 탄환, 화면 흔들림이 없다. 두 도약의 타격 범위는 용암에 맞춘 앞 3.9, 뒤 3.4, 높이 2.1이며 점프로 피할 수 있다.
