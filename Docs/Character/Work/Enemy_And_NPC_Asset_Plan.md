@@ -2,7 +2,7 @@
 
 ## 목표
 
-마을과 성의 신규 적, 두 거점에 서는 사제 NPC의 그림을 준비한다. 가진 에셋이 다른 캐릭터와 어울리면 그대로 쓰고, 나머지는 pixelcore로 만든다.
+마을과 성의 신규 적, 두 거점에 서는 사제 NPC의 그림을 준비하고 게임에서 움직이는 Prefab으로 만든다. 가진 에셋이 다른 캐릭터와 어울리면 그대로 쓰고, 나머지는 pixelcore로 만든다.
 
 ## 대상과 방식
 
@@ -37,25 +37,109 @@
 - **동작 틀:** 지상 적은 `BasicMonster`, 유령은 `BasicFlyingMonster`의 Animator에 맞춘다. 대기·이동·공격·피격·사망 클립을 바꿔 끼운다.
 - **제작 규칙:** 원본은 `E:\Unity\Project\PixelcoreWork\ProjectBase\Character\{이름}`에 두고 [공통 제작 규칙](../../../../PixelcoreWork/README.md)을 따른다.
 - **게임 폴더:** 적은 `Assets/Prefabs/Agent/Monster/`, 사제는 `Assets/Prefabs/Agent/NPC/Priest/`에 둔다.
-- **소리:** 흑기사의 소리 항목 이름은 `SkeletonKnight_Attack`·`Hurt`·`Death`다.
 - **출처 표기:** 마법 구슬의 그림법은 Sprite Fusion의 energy orb(MIT, Copyright (c) 2026 Hugo Duprez)에서 왔다. 게임에 넣을 때 출처를 함께 남긴다.
+
+## Unity 적용
+
+기존 적의 Prefab 틀과 State 흐름을 그대로 쓰고, 없는 공격만 새 공격 SO로 추가한다. 만드는 절차는 [지상 Monster 제작 Guide](../../FSM/ProjectSkill/FSM_Grounded_Monster_Creation_Guide.md)를 따른다. 그림은 32 PPU, Point 필터, 무압축으로 가져오고 기준점은 `DECISIONS.md`를 따른다.
+
+### 유령
+
+`BasicFlyingMonster`의 Variant인 `Monster/Flying/Ghost/Ghost.prefab`과 에너지 볼 Prefab을 만든다.
+
+| 클래스 | 구분 | 역할 |
+| --- | --- | --- |
+| `FlyingRushAttackSO` | 추가(추상) | 준비 뒤 벽이나 최대 거리까지 돌진한다 |
+| `FlyingPierceRushAttackSO` | 추가 | 돌진하며 지나가는 대상에게 한 번씩 피해를 준다 |
+| `FlyingContinuousRushAttackSO` | 수정 | 공통 돌진은 위 추상 클래스로 옮기고, 처음 맞은 대상 앞에서 멈추는 처리만 맡는다 |
+| `FlyingProjectileAttackSO` | 재사용 | 에너지 볼 한 발을 쏜다 |
+
+### 파란 마법사
+
+`BasicMonster`의 Variant인 `Monster/Grounded/BlueWizard/BlueWizard.prefab`과 마법 구슬 Prefab을 만든다.
+
+| 클래스 | 구분 | 역할 |
+| --- | --- | --- |
+| `GroundedMonsterMotionAttackSO` | 추가(추상) | 대상을 향해 돌고 공격 모션을 켜고 끈다 |
+| `GroundedMonsterProjectileAttackSO` | 추가 | 지팡이 끝에서 구슬 한 발을 쏜다 |
+| `GroundedMonsterMeleeAttackSO` | 수정 | 공통 모션 처리를 위 추상 클래스로 옮긴다 |
+| `GroundedMonsterAttackHandler`, `GroundedMonsterAttackContext` | 수정 | 피해 대상 레이어와 벽 레이어를 공격에 넘긴다 |
+
+### 흑기사
+
+`BasicMonster`의 Variant인 `Monster/Grounded/BlackKnight/BlackKnight.prefab`을 만든다.
+
+| 클래스 | 구분 | 역할 |
+| --- | --- | --- |
+| `GroundedMonsterRushAttackSO` | 추가 | 준비 → 돌진 → 도착 베기를 실행한다. Player 앞, 벽, 최대 거리 중 먼저 닿는 곳에서 멈춘다 |
+| `GroundedMonsterMeleeAttackSO` | 수정 | 타격 Event 번호에 해당하는 타격 항목을 써서 2연타를 낸다. 기존 적의 Event는 모두 0번이라 동작이 같다 |
+| `GroundedMonsterAnimator`, `GroundedMonsterAnimationDataSO`, `BasicMonster_Anim` | 수정 | 돌진 구간을 나누는 `AttackPhase`와 State 2개(돌진, 마무리)를 추가한다 |
+| `GroundedMonsterBehaviorDataSO`, `GroundedMonsterStateFactory`, `MonsterTransitionRules` | 수정 | 공격 중에는 피격으로 끊기지 않는 설정을 추가한다 |
+
+### 전투 규칙과 처음 수치
+
+- **흑기사는 공격 중에 맞아도 멈추지 않는다.** 첫 타격까지 0.61초라 끊기면 Player의 연속 공격에 한 번도 베지 못한다. 붉은 깜박임은 그대로 나온다.
+- **흑기사의 2연타는 두 번 모두 피해를 준다.** 두 타격의 간격은 0.53초, Player의 피격 무적은 0.5초다. 판정은 앞쪽만 잡는다.
+- **흑기사의 돌진은 도착 베기만 피해를 준다.** 달려드는 몸은 피해를 주지 않는다. 유령의 관통 돌진은 지나가며 몸으로 피해를 준다.
+- **마법 구슬의 방향은 시전을 시작할 때의 Player 위치로 고정한다.** 유령의 에너지 볼과 같은 규칙이다.
+
+| 적 | 체력 | 피해 | 이동 속도(유닛/초) |
+| --- | --- | --- | --- |
+| 유령 | 8 | 관통 돌진 2, 에너지 볼 2 | Play에서 정한다 |
+| 파란 마법사 | 8 | 마법 구슬 3 | 1.9(걸음 그림 기준) |
+| 흑기사 | 20 | 횡베기 2, 내려찍기 3, 돌진 베기 3 | 1.7(걸음 그림 기준) |
+
+밸런스는 마일스톤 8단계에서 맞춘다.
+
+## 필요한 사운드
+
+시각은 동작을 시작한 때부터 잰다. **음원 없음**은 소리 항목만 있고 음원이 비어 있는 상태, **항목 없음**은 소리 항목부터 새로 등록해야 하는 상태다. 항목이 없는 소리의 이름은 제안이다.
+
+| 적 | 소리가 나는 순간 | 소리 항목 | 상태 | 그동안 쓸 소리 |
+| --- | --- | --- | --- | --- |
+| 유령 | 관통 돌진 시작. 몸을 웅크리고 0.42초 뒤 튀어 나간다 | `Ghost_Attack` | **음원 없음** | `FlyingEye_Attack_Dash` |
+| 유령 | 에너지를 모으기 시작 | `Ghost_Cast` | **항목 없음** | `FlyingEye_Attack_Dash` |
+| 유령 | 에너지 볼 발사(0.45초) | `Ghost_Projectile_Launch` | **항목 없음** | `Boss_Fireball_Launch` |
+| 유령 | 에너지 볼이 Player나 벽에 명중 | `Ghost_Projectile_Hit` | **항목 없음** | `Boss_Fireball_Hit` |
+| 유령 | 피격, 사망 | `Ghost_Hurt`, `Ghost_Death` | 있음 | — |
+| 파란 마법사 | 지팡이에 마력을 모으기 시작 | `BlueMage_Cast` | **음원 없음** | `FlyingEye_Attack_Dash` |
+| 파란 마법사 | 마법 구슬 발사(0.46초) | `BlueMage_Projectile_Launch` | **항목 없음** | `Boss_Fireball_Launch` |
+| 파란 마법사 | 마법 구슬이 Player나 벽에 명중 | `BlueMage_Projectile_Hit` | **음원 없음** | `Boss_Fireball_Hit` |
+| 파란 마법사 | 피격, 사망 | `BlueMage_Hurt`, `BlueMage_Death` | 있음. 피격음은 [재선정](../../Sound/Work/Sound_Reselection_Plan.md) 대상 | — |
+| 흑기사 | 일반 베기 시작. 칼을 당겨 힘을 모은다 | `SkeletonKnight_Attack` | **음원 없음** | `Boss_Attack_Cleave` |
+| 흑기사 | 횡베기 타격(0.61초) | `SkeletonKnight_Slash` | **항목 없음, 재생 코드 필요** | `Skeleton_Attack_Front` |
+| 흑기사 | 양손 내려찍기 타격(1.14초) | `SkeletonKnight_Slam` | **항목 없음, 재생 코드 필요** | `Boss_Impact_Cleave` |
+| 흑기사 | 돌진 베기 시작. 웅크리고 0.61초 뒤 달려든다 | `SkeletonKnight_Rush` | **항목 없음** | `Boss_Attack_Cleave` |
+| 흑기사 | 돌진 도착 베기. 멈추는 순간 | `SkeletonKnight_Slash` 함께 사용 | **항목 없음, 재생 코드 필요** | `Skeleton_Attack_Front` |
+| 흑기사 | 피격 | `SkeletonKnight_Hurt` | 있음 | — |
+| 흑기사 | 사망. 0.33초에 대검이 바닥에 떨어진다 | `SkeletonKnight_Death` | 있음. 칼이 떨어지는 때와 맞는지 확인 | — |
+
+- **음원이 빈 항목은 연결하지 않는다.** 재생할 때 오류가 난다. 음원이 정해질 때까지 오른쪽 칸의 소리를 연결하고, 정해지면 바꾼다.
+- **재생 위치:** 공격 시작은 공격 SO의 `_startSound`, 발사와 명중은 투사체 데이터의 `LaunchSound`·`HitSound`, 피격과 사망은 Prefab의 `MonsterSoundEmitter`에 연결한다.
+- **확인할 것:** 일반 적은 공격 시작음만 내고 타격 순간의 소리를 내지 못한다. 흑기사의 세 타격에는 보스의 `_impactSound`처럼 타격 때 재생하는 처리가 필요하다. 추가 여부는 흑기사 단계를 시작하기 전에 정한다.
+- 걷는 소리는 만들지 않는다. 지금 일반 적은 모두 발걸음 소리를 내지 않는다.
+- 소리 항목 등록과 음원 선정은 [사운드 계획](../../Sound/Work/Sound_Effect_Plan.md#신규-적과-보스)에서 한다.
 
 ## 핵심 단계
 
-단계마다 확인받고 커밋한 뒤 다음 단계를 시작한다. 4~5단계는 마일스톤 5단계의 적 제작과 함께 진행한다.
+단계마다 확인받고 커밋한 뒤 다음 단계를 시작한다.
 
 - [x] **1. 사제 NPC:** 두건을 내린 백발 사제로 확정했다. 처음의 옆모습은 Player와 같은 비스듬한 정면으로 바꿨다. `GuideNPC` Prefab의 그림과 Animator를 바꿨고, F1에서 반복·발 위치·크기·대화를 확인했다. V1·V2 배치는 마일스톤 5단계에서 한다.
 - [x] **2. 적 시안:** 유령, 파란 마법사, 흑기사의 외형을 하나씩 확정했다.
-- [x] **3. 적 동작:** 세 적의 동작과 투사체 그림을 모두 확정했다. Unity에는 아직 가져오지 않았고 5단계에서 연결한다.
-- [ ] **4. Mushroom 가져오기:** 쓰는 시트만 `Monster/Grounded/Mushroom/Sprites/`로 복사하고 클립을 만든다.
-- [ ] **5. 적 Prefab:** AI, 공격, 배치는 [지상 Monster 제작 Guide](../../FSM/ProjectSkill/FSM_Grounded_Monster_Creation_Guide.md)에 따라 마일스톤 5단계 계획에서 정한다. 그림에 맞춰 함께 정할 것은 다음과 같다.
-  - 유령의 돌진: 기존 `FlyingContinuousRushAttackSO`는 처음 맞은 대상 앞에서 멈춘다. 뚫고 지나가려면 새 공격 클래스가 필요하다.
-  - 흑기사의 일반 베기: 한 번의 공격에서 두 번 피해를 줄지 정한다. 두 타격 모두 앞쪽만 판정한다.
-  - 흑기사의 돌진 베기: 돌진 거리와, 돌진하는 몸에 닿았을 때 피해를 줄지 정한다.
+- [x] **3. 적 동작:** 세 적의 동작과 투사체 그림을 모두 확정했다. Unity에는 아직 가져오지 않았다.
+- [ ] **4. 유령 적용:** 관통 돌진 코드, 그림과 클립, Prefab을 만들고 FlyingEye의 돌진을 다시 확인한다.
+- [ ] **5. 파란 마법사 적용:** 발사 코드, 그림과 클립, Prefab을 만들고 Goblin과 Skeleton의 공격을 다시 확인한다.
+- [ ] **6. 흑기사 적용:** 2연타, 돌진 베기, 공격 중 버티기 코드와 그림, 클립, Prefab을 만들고 Goblin과 Skeleton을 다시 확인한다.
+- [ ] **7. Mushroom 적용:** 쓰는 시트만 `Monster/Grounded/Mushroom/Sprites/`로 복사하고 클립과 Prefab을 만든다. 공격 방식은 시작 전에 정한다.
+
+맵 배치와 낭떠러지 회피는 마일스톤 5단계에서 한다. 회피를 넣기 전에는 지상 적이 추적이나 돌진 중에 구덩이로 떨어질 수 있다.
 
 ## 검증 기준
 
 - 게임 화면에서 네 캐릭터가 Player와 같은 픽셀 크기로 보이고, 배경에 묻히지 않는다.
 - F1에서 사제의 대기 동작이 끊기지 않고 반복되며 대화가 이전처럼 열린다.
 - 적마다 필요한 동작이 모두 있고, 동작이 바뀔 때 발 위치가 튀지 않는다. 유령은 몸 중심이 튀지 않는다.
-- 공격 동작만 보고도 언제 맞는지 알 수 있다.
+- 공격 동작만 보고도 언제 맞는지 알 수 있고, 피해가 들어가는 순간이 그림과 맞는다.
+- 새 적이 순찰, 인식, 추적, 공격, 피격, 대상 상실, 복귀, 사망을 정상으로 거친다. F1에서 Play 중에만 임시로 놓고 확인하며 Scene은 고치지 않는다.
+- 공통 코드를 고친 뒤에도 FlyingEye, Goblin, Skeleton의 공격이 이전과 같다.
+- 표의 모든 순간에 소리가 나고 Console 오류가 없다. 임시로 연결한 소리는 목록으로 남긴다.
