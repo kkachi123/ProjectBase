@@ -26,7 +26,7 @@
 | `{조각}Pickup` | 선택. 체력 조각은 `HealthShardPickup.prefab`(붉은 보석), 무기 조각은 `UpgradePickup.prefab`(보물상자)을 둔다. `_id`(맵 안에서 고유, 배포 후 변경 금지)를 정하고, `UpgradePickup`은 조각 정의(`@Data/Upgrade/Upgrade_Weapon`)도 설정한다. `E`로 열면 바로 강해지고 다시 나타나지 않는다. 상자 색은 배치의 `Visual` Animator Controller로 정한다(7절). |
 | `Doorway_To_{대상 맵}`(지름길) | 선택. 한쪽에서만 처음 여는 문. `Assets/Prefabs/Map/FixedMap/ShortcutDoor.prefab`을 두 맵에 하나씩 두고 `MapDoor`의 대상 맵·입장 id와 `ShortcutDoorLock._shortcutId`(두 문이 같은 값, 배포 후 변경 금지)를 설정한다. 여는 쪽 문만 `_canOpenFromHere`를 켠다. 문의 그림은 맵에 따로 놓고, Prefab의 `ProgressStateObjects`에서 열리기 전에 보일 그림과 열린 뒤에 보일 그림을 연결한다. |
 | `Monsters` | 선택. 몬스터 Prefab(`Assets/Prefabs/Agent/Monster/...`)을 하위에 둔다. Player 연결은 자동이며, 순찰은 배치 위치 기준이다. 지상 몬스터는 몸통 Collider 바닥이 지면에 닿는 높이(Goblin은 지면 + 0.045)에 둔다. 더 높이 두면 맵에 들어갈 때 떨어지는 모습이 보인다. 비행 몬스터는 감지 반경(5)이 몬스터 위 1칸에서 재므로 지면 위 3칸 이하에 둔다. 체크포인트·입장 위치 근처는 비운다. |
-| `Traps` | 선택. 함정 Prefab(`Assets/Prefabs/Trap/...`, `FallingPlatform`)을 하위에 둔다. 가시(`Trap/Spikes/`)는 1칸 단위 `Spikes`를 나란히 두거나 숲·묘지·납골당 가시 Prefab을 쓰고, 복귀 지점을 함께 둔다([가시 복귀 지점](#가시-복귀-지점)). 숲 톱날·화살은 `Forest_CampSaw`·`Forest_CampArrowLauncher`를 쓴다. 톱날은 놓은 자리에서 오른쪽으로 `Travel Distance`만큼 왕복한다. 화살은 `Projectile Speed` × `Projectile Lifetime`만큼 날아가므로 입장 위치까지 닿지 않게 수명을 줄인다. |
+| `Traps` | 선택. 함정 Prefab(`Assets/Prefabs/Trap/...`)과 떨어지는 발판(`Prefabs/Map/Platforms/FallingPlatform/`의 `Forest_FallingLog`, `Village_FallingBoard`)을 하위에 둔다. 새 모양의 발판은 `FallingPlatform`의 Variant로 만든다. 가시(`Trap/Spikes/`)는 1칸 단위 `Spikes`를 나란히 두거나 숲·묘지·납골당 가시 Prefab을 쓰고, 복귀 지점을 함께 둔다([가시 복귀 지점](#가시-복귀-지점)). 숲 톱날·화살은 `Forest_CampSaw`·`Forest_CampArrowLauncher`를 쓴다. 톱날은 놓은 자리에서 오른쪽으로 `Travel Distance`만큼 왕복한다. 화살은 `Projectile Speed` × `Projectile Lifetime`만큼 날아가므로 입장 위치까지 닿지 않게 수명을 줄인다. |
 | `Boss`·`BossArena` | 보스방에만 둔다. `Boss` 하위에 보스 Prefab을 바닥에 둔다. `MapRoot/BossArena`에 월드 경계를 설정하고 보스 인스턴스의 `BossEncounter`에 연결한다. `BossArena`에 `BossDefeatRecord`(`BossProfile`, 보스 `Health`, 처치 후 체크포인트로 쓸 입장 위치)를 붙인다. 처치하면 기록하고 이후에는 보스가 나타나지 않는다. 엔딩으로 끝나는 최종 보스에는 `BossDefeatRecord` 대신 `BossEndingTrigger`(보스 `Health`)를 붙이고, 보스 앞에 체크포인트를 둔다. 둘을 함께 붙이면 엔딩 전에 나갔을 때 엔딩을 다시 볼 수 없다. 같은 보스 Prefab을 다른 보스로 쓰면 `BossHealthBarSource`와 `BossDefeatRecord`의 `BossProfile`을 함께 바꾼다. |
 | `Progress_{조건}` | 선택. 진행에 따라 맵이 달라질 때 둔다. `ProgressCondition` 구현(예: `BossDefeatedCondition`)과 `ProgressStateObjects`(만족 전·후에 켤 오브젝트)를 붙인다. 배경음도 달라지면 `SceneBgm` 대신 `ProgressSceneBgm`을 쓴다. 예시는 F6이다. |
 | `BossArena`의 장벽 | `BossArenaBarriers`에 `BossArena`·보스의 `BossEngagement`와 비활성 자식 `LeftBarrier`·`RightBarrier`의 일반 `BoxCollider2D`를 연결한다. 안쪽 면을 전투 구역 양 끝에 맞추고 두께는 바깥으로 둔다. 물리 레이어는 `Wall`, 표시 크기는 구역 높이와 충돌 범위에 맞춘다. |
@@ -126,7 +126,7 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 | --- | --- | --- | --- |
 | `MapDoor` | `Castle_ArchOpen` | 1 | 없음 |
 | `ShortcutDoor` | 없음. 맵에 놓은 문 그림을 쓴다 | — | 없음 |
-| `MapCheckpoint` | 룬석 `Checkpoint_RuneStone`, 빛 `Checkpoint_RuneLight` | 1 | 없음 |
+| `MapCheckpoint` | 룬석 `Checkpoint_RuneStone`, 빛 `Checkpoint_RuneLight` | 1 | `Checkpoint_Rune` |
 | `AbilityPickup` | Cave `objects_misc_animated`의 파랑 상자 | 2 | `Chest`(반짝임 반복 → `Open` 트리거로 열기) |
 | `UpgradePickup` | 같은 시트의 빨강 상자(무기 조각) | 2 | `Chest_Red` Override Controller(배치에서 지정) |
 | `HealthShardPickup` | 붉은 보석(`Village_HouseInReward`)과 오라(`HealthShard_Aura`) | 1 | `Village_Relic` Controller를 쓰고 보석 밑면이 루트 위치다. 바닥에서는 0.4 위에, 받침 위에서는 받침 높이에 둔다. 그리기 순서는 벽·가림막보다 뒤로 맞춘다 |

@@ -58,7 +58,7 @@ Scene은 게임 맵으로 바꿔 `Assets/Scenes/Build/Maps/`에 있고 Build Set
 - **이어진 맵:** 가장자리는 `EdgeExit_To_*`, 문은 `Doorway_To_*`로 월드 연결도대로 이어져 있다. 지름길 3곳은 레버와 함께 연결한다.
 - **F4 문을 닫힌 상태로 쓸 때:** `Palisade/Gate_Open`과 `GateRope`를 3유닛 내리고 밧줄 길이를 5.28125로 바꾼다.
 - **F6 동굴 입구:** `Forest_CaveToVillage`를 쓴다. 먼저 만든 `Forest_CaveEntrance`는 쓰지 않는다.
-- **떨어지는 발판:** `FallingPlatform` Prefab에 그림과 크기만 바꾸고 `PlatformEffector2D`를 더했다. 막힌 발판으로 두면 아래에서 건너뛸 때 머리가 걸린다.
+- **떨어지는 발판:** `Forest_FallingLog`와 `Village_FallingBoard`를 쓴다. 둘은 `FallingPlatform`의 Variant로 그림, 크기, 부스러기 색이 다르고 `PlatformEffector2D`가 있다. 막힌 발판으로 두면 아래에서 건너뛸 때 머리가 걸린다.
 - **F3 밝기:** `Forest_Deep*` 부품은 높이에 따른 어둠이 그림에 들어 있다. F1·F2 부품과 타일은 Renderer·Tilemap 색으로 어둡게 한다.
 
 ## 검증 결과

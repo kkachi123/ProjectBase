@@ -1,42 +1,49 @@
 namespace ProjectRE
 {
+    using System;
     using UnityEngine;
 
-    /// <summary>Player가 밟으면 예고 후 낙하하고 시작 위치가 비었을 때 복구한다.</summary>
-    [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D), typeof(SpriteRenderer))]
+    /// <summary>Player가 밟으면 예고 후 낙하하고 시작 위치가 비었을 때 복구한다. 보이고 들리는 연출은 이벤트를 받는 쪽이 맡는다.</summary>
+    [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D))]
     public sealed class FallingPlatform : MonoBehaviour
     {
         private enum Phase { Ready, Warning, Falling, WaitingToRestore }
 
-        [SerializeField, Min(0f)] private float warningDuration = 0.8f;
-        [SerializeField, Min(0.01f)] private float fallSpeed = 5f;
+        [SerializeField, Min(0f)] private float warningDuration = 0.5f;
+        [SerializeField, Min(0.1f)] private float fallAcceleration = 15f;
+        [SerializeField, Min(0.01f)] private float maxFallSpeed = 12f;
         [SerializeField, Min(0.1f)] private float fallDistance = 4f;
         [SerializeField, Min(0f)] private float restoreDelay = 3f;
         [SerializeField] private LayerMask playerLayers;
         [SerializeField] private LayerMask groundLayers;
-        [SerializeField] private Color warningColor = new Color(1f, 0.55f, 0.35f, 1f);
-        [Tooltip("Player가 밟아 무너지기 시작할 때 재생합니다.")]
-        [SerializeField] private SoundCue crumbleSound;
 
         private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
         private readonly Collider2D[] occupants = new Collider2D[8];
         private Rigidbody2D body;
         private BoxCollider2D platform;
-        private SpriteRenderer visual;
         private Vector2 origin;
-        private Color originalColor;
         private ContactFilter2D groundFilter;
         private ContactFilter2D playerFilter;
         private Phase phase;
         private float remaining;
+        private float currentFallSpeed;
+
+        public float WarningDuration => warningDuration;
+
+        /// <summary>밟혀서 예고가 시작될 때 알린다.</summary>
+        public event Action WarningStarted;
+        /// <summary>떨어지기 시작할 때 알린다.</summary>
+        public event Action FallStarted;
+        /// <summary>다 떨어져 밟을 수 없게 될 때 알린다.</summary>
+        public event Action Vanished;
+        /// <summary>시작 위치로 돌아와 다시 밟을 수 있을 때 알린다.</summary>
+        public event Action Restored;
 
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
             platform = GetComponent<BoxCollider2D>();
-            visual = GetComponent<SpriteRenderer>();
             origin = transform.position;
-            originalColor = visual.color;
             groundFilter = new ContactFilter2D { useLayerMask = true, layerMask = groundLayers, useTriggers = false };
             playerFilter = new ContactFilter2D { useLayerMask = true, layerMask = playerLayers, useTriggers = false };
         }
@@ -47,8 +54,7 @@ namespace ProjectRE
             if (collision.collider.bounds.min.y < platform.bounds.max.y - 0.1f) return;
             phase = Phase.Warning;
             remaining = warningDuration;
-            visual.color = warningColor;
-            Managers.Instance.Sound.Play(crumbleSound);
+            WarningStarted?.Invoke();
         }
 
         private void FixedUpdate()
@@ -57,7 +63,7 @@ namespace ProjectRE
             {
                 case Phase.Warning:
                     remaining -= Time.fixedDeltaTime;
-                    if (remaining <= 0f) phase = Phase.Falling;
+                    if (remaining <= 0f) StartFall();
                     break;
                 case Phase.Falling:
                     Fall();
@@ -69,10 +75,18 @@ namespace ProjectRE
             }
         }
 
+        private void StartFall()
+        {
+            currentFallSpeed = 0f;
+            phase = Phase.Falling;
+            FallStarted?.Invoke();
+        }
+
         private void Fall()
         {
             const float skin = 0.02f;
-            float distance = Mathf.Min(fallSpeed * Time.fixedDeltaTime, fallDistance - (origin.y - body.position.y));
+            currentFallSpeed = Mathf.Min(currentFallSpeed + fallAcceleration * Time.fixedDeltaTime, maxFallSpeed);
+            float distance = Mathf.Min(currentFallSpeed * Time.fixedDeltaTime, fallDistance - (origin.y - body.position.y));
             if (distance <= 0f) { Hide(); return; }
             int count = platform.Cast(Vector2.down, groundFilter, groundHits, distance + skin);
             float move = count > 0 ? Mathf.Max(0f, groundHits[0].distance - skin) : distance;
@@ -83,9 +97,9 @@ namespace ProjectRE
         private void Hide()
         {
             platform.enabled = false;
-            visual.enabled = false;
             remaining = restoreDelay;
             phase = Phase.WaitingToRestore;
+            Vanished?.Invoke();
         }
 
         private bool OriginIsFree()
@@ -101,10 +115,9 @@ namespace ProjectRE
         private void Restore()
         {
             body.position = origin;
-            visual.color = originalColor;
             platform.enabled = true;
-            visual.enabled = true;
             phase = Phase.Ready;
+            Restored?.Invoke();
         }
     }
 }
