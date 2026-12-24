@@ -24,7 +24,7 @@
 | 레버와 연동 오브젝트 | 구현 완료/검증 필요 | F4 목책 문, C3 도개교, C3 → C1 성문을 레버로 열고, F4 → F1과 V1 → F1 지름길은 여는 쪽 문에서 처음 연다. 실제 세이브 파일로 이어하기와 빌드 확인이 남았다. 레버 소리는 문 소리(`SFX_Door`)를 임시로 쓴다. 검증 기록: [F4](Refactoring_Log/Fixed_Map_Refactoring_Log.md#18-f4-레버와-목책-문), [C3](Refactoring_Log/Fixed_Map_Refactoring_Log.md#19-c3-도개교), [지름길](Refactoring_Log/Fixed_Map_Refactoring_Log.md#20-지름길-3곳) · [계획](../../GameDesign/Work/Jump_And_Lever_Plan.md) |
 | 부서지는 벽 | 구현 완료/검증 필요 | F2와 V4의 금 간 벽을 공격 3번으로 부수면 숨은 방이 열리고 다시 막히지 않는다. V4 숨은 방에 체력 조각을 놓았다. 가상 키 입력으로 확인했고 실제 세이브 파일로 이어하기 확인이 남았다. 파편과 소리는 임시다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#21-부서지는-벽) |
 | 진행 조건 장벽 | 진행 중 | C3 → C1 성문과 V2 뒷문을 연결했다. 벽 점프를 얻으면 V2 뒷문이 열리고, 예배당 촛불이 켜지며, 제단에 금빛 검이 나타난다. 뒷문과 제단의 납골당 보스 조건이 남았다. 검증 기록: [뒷문](Refactoring_Log/Fixed_Map_Refactoring_Log.md#22-v2-뒷문), [금빛 검](Refactoring_Log/Fixed_Map_Refactoring_Log.md#24-v2-금빛-검) |
-| 룬석과 떨어지는 발판의 움직임 | 진행 중 | 룬석은 현재 체크포인트일 때만 켜지고, 켜지는 동작을 따로 보여 준다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#27-체크포인트-룬석). 통나무·널빤지의 움직임이 남았다. |
+| 룬석과 떨어지는 발판의 움직임 | 완료 | 룬석은 현재 체크포인트일 때만 켜진다([검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#27-체크포인트-룬석)). 통나무·널빤지는 세 번 떨린 뒤 점점 빨라지며 떨어진다([검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#28-떨어지는-발판)). |
 
 순서는 [2차 마일스톤 2단계](../../GameDesign/Second_Build_Milestones.md#2단계--게임-맵-전환레벨-기믹)를 따른다. 기믹의 역할과 확장 지점은 [월드 설계서 기능 목록](../../GameDesign/World_Design.md#새로-만드는-것)을 따른다.
 

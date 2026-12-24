@@ -71,7 +71,7 @@ flowchart LR
 |  | `EndingScreen`(`Managers/UIManager/InGameUI`) | 엔딩 표시 |
 | UI | `UIButtonSound`(`Managers/UIManager`) | 버튼 선택 이동·결정. 취소·뒤로 버튼은 결정 Cue가 `UI_Cancel`이다. |
 |  | `PauseController`(`Managers/UIManager/InGameUI/Pause`) | 일시정지 열기, `Esc`로 닫기 |
-| 맵·함정 | `MapCheckpoint`·`MapDoor`(`Map/FixedMap`), `OneTimePickup`(`Progression/Pickup`), `FallingPlatform`(`Trap`) | 체크포인트 등록, 문 이동, 획득, 발판 붕괴 |
+| 맵·함정 | `MapCheckpoint`·`MapDoor`(`Map/FixedMap`), `OneTimePickup`(`Progression/Pickup`), `FallingPlatformFeedback`(`Trap`) | 체크포인트 등록, 문 이동, 획득, 발판 붕괴 |
 
 ## 발걸음 경로
 
