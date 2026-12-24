@@ -24,7 +24,7 @@
 | `Checkpoint_{이름}` | 선택. `Assets/Prefabs/Map/FixedMap/MapCheckpoint.prefab`을 입장 위치처럼 지면 바로 위(y = 지면 + 1)에 두고, `MapEntryPoint._id`를 맵 안에서 고유하게 바꾼 뒤 `MapRoot._entryPoints`에 추가한다. 맵에 그려 둔 룬석 그림(`CheckpointRune`)은 지운다. 닿으면 체력이 회복된다. 현재 체크포인트를 구분하는 표시는 룬석 움직임 작업에서 만든다. 리스폰은 이 맵을 다시 로드하므로 맵 안의 몬스터·문·아이템은 초기 상태가 된다. |
 | `{능력}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/AbilityPickup.prefab`(보물상자)을 문처럼 지면 높이(바닥 칸 윗면)에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 `_ability`(예: `@Data/Ability/Dash.asset`)를 설정한다. `E`로 열면 획득되고, 열린 모습을 0.6초 보인 뒤 알림과 함께 사라진다. 한 번 얻으면 월드 상태에 기록돼 다시 나타나지 않는다. |
 | `{조각}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/UpgradePickup.prefab`(보물상자)을 지면 높이에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 조각 정의(`@Data/Upgrade/Upgrade_Weapon`·`Upgrade_Health`)를 설정한다. `E`로 열면 바로 강해지고 다시 나타나지 않는다. 상자 색은 배치의 `Visual` Animator Controller로 정한다(7절). |
-| `ShortcutDoor_To_{대상 맵}` | 선택. 한쪽에서만 여는 지름길 문. `Assets/Prefabs/Map/FixedMap/ShortcutDoor.prefab`을 두 맵에 하나씩 두고 `MapDoor`의 대상 맵·입장 id와 `ShortcutDoorLock._shortcutId`(두 문이 같은 값, 배포 후 변경 금지)를 설정한다. 여는 쪽 문만 `_canOpenFromHere`를 켠다. 잠긴 동안은 `ShortcutDoorSpriteIndicator`가 쇠창살 아치 Sprite로 바꿔 보여 준다. 다른 통과 조건이 필요하면 `DoorLock` 구현 클래스를 추가해 `MapDoor._lock`에 연결한다. |
+| `Doorway_To_{대상 맵}`(지름길) | 선택. 한쪽에서만 처음 여는 문. `Assets/Prefabs/Map/FixedMap/ShortcutDoor.prefab`을 두 맵에 하나씩 두고 `MapDoor`의 대상 맵·입장 id와 `ShortcutDoorLock._shortcutId`(두 문이 같은 값, 배포 후 변경 금지)를 설정한다. 여는 쪽 문만 `_canOpenFromHere`를 켠다. 문의 그림은 맵에 따로 놓고, Prefab의 `ProgressStateObjects`에서 열리기 전에 보일 그림과 열린 뒤에 보일 그림을 연결한다. |
 | `Monsters` | 선택. 몬스터 Prefab(`Assets/Prefabs/Agent/Monster/...`)을 하위에 둔다. Player 연결은 자동이며, 순찰은 배치 위치 기준이다. 지상 몬스터는 몸통 Collider 바닥이 지면에 닿는 높이(Goblin은 지면 + 0.045)에 둔다. 더 높이 두면 맵에 들어갈 때 떨어지는 모습이 보인다. 비행 몬스터는 감지 반경(5)이 몬스터 위 1칸에서 재므로 지면 위 3칸 이하에 둔다. 체크포인트·입장 위치 근처는 비운다. |
 | `Traps` | 선택. 함정 Prefab(`Assets/Prefabs/Trap/...`, `FallingPlatform`)을 하위에 둔다. 가시(`Trap/Spikes/`)는 1칸 단위 `Spikes`를 나란히 두거나 숲·묘지·납골당 가시 Prefab을 쓰고, 복귀 지점을 함께 둔다([가시 복귀 지점](#가시-복귀-지점)). 숲 톱날·화살은 `Forest_CampSaw`·`Forest_CampArrowLauncher`를 쓴다. 톱날은 놓은 자리에서 오른쪽으로 `Travel Distance`만큼 왕복한다. 화살은 `Projectile Speed` × `Projectile Lifetime`만큼 날아가므로 입장 위치까지 닿지 않게 수명을 줄인다. |
 | `Boss`·`BossArena` | 보스방에만 둔다. `Boss` 하위에 보스 Prefab을 바닥에 둔다. `MapRoot/BossArena`에 월드 경계를 설정하고 보스 인스턴스의 `BossEncounter`에 연결한다. `BossArena`에 `BossDefeatRecord`(`BossProfile`, 보스 `Health`, 처치 후 체크포인트로 쓸 입장 위치)를 붙인다. 처치하면 기록하고 이후에는 보스가 나타나지 않는다. 엔딩으로 끝나는 최종 보스에는 `BossDefeatRecord` 대신 `BossEndingTrigger`(보스 `Health`)를 붙이고, 보스 앞에 체크포인트를 둔다. 둘을 함께 붙이면 엔딩 전에 나갔을 때 엔딩을 다시 볼 수 없다. 같은 보스 Prefab을 다른 보스로 쓰면 `BossHealthBarSource`와 `BossDefeatRecord`의 `BossProfile`을 함께 바꾼다. |
@@ -125,7 +125,7 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 | 대상 | Sprite | 배율 | 애니메이션 |
 | --- | --- | --- | --- |
 | `MapDoor` | `Castle_ArchOpen` | 1 | 없음 |
-| `ShortcutDoor` | 열림 `Castle_ArchOpen`, 잠김 `Castle_ArchBarred` | 1 | 없음 |
+| `ShortcutDoor` | 없음. 맵에 놓은 문 그림을 쓴다 | — | 없음 |
 | `MapCheckpoint` | 룬석 `Village_CheckpointRune` | 1 | 없음 |
 | `AbilityPickup` | Cave `objects_misc_animated`의 파랑 상자 | 2 | `Chest`(반짝임 반복 → `Open` 트리거로 열기) |
 | `UpgradePickup` | 같은 시트의 빨강 상자(무기 조각), 금색 상자(체력 조각) | 2 | `Chest_Red`·`Chest_Gold` Override Controller(배치에서 지정) |
@@ -146,6 +146,8 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 - **움직임:** `ProgressMover`에 움직일 그림과 닫힌·열린 자세의 빈 오브젝트를 연결한다. 부모 기준 값을 쓰므로 빈 오브젝트는 대상과 같은 부모 아래에 둔다. 맵에 들어올 때는 움직임 없이 맞춘다.
 - **회전:** 회전축에 빈 오브젝트를 두고 그림을 그 자식으로 넣는다. 함께 움직이는 부품은 회전축의 자식으로 두고 `ProgressMover`를 하나 더 붙인다. 시간과 `Ease`는 같게 한다.
 - **밧줄처럼 길이가 변하는 그림:** 움직이는 그림의 자식으로 두고 가장 긴 길이로 고정한 뒤 `SpriteMask`로 넘치는 부분을 가린다.
+
+- **레버로 열리는 문:** 레버가 있는 쪽은 `MapDoorway`를 만족 후에 넣어 열린 뒤에만 켠다. 반대쪽은 `MapDoorway`에 `ConditionDoorLock`을 붙이고 조건과 안내 대사를 연결한 뒤 `MapDoor._lock`에 넣는다. 예시는 C3와 C1의 성문이다.
 
 ## 8. 검증
 

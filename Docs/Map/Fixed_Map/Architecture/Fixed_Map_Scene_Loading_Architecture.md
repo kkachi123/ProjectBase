@@ -142,7 +142,7 @@ flowchart LR
 | --- | --- |
 | 새 맵 | [고정 맵 Scene 제작 가이드](../ProjectSkill/Fixed_Map_Scene_Creation_Guide.md)대로 만들고 Build Settings에 등록한다. 다른 맵의 `MapDoor`나 `MapEdgeExit`에서 Scene 이름과 입장 id로 연결한다. |
 | 새 출구 방식 | `MapExit`을 상속해 나가는 조건에서 `TryTravel`을 호출한다. |
-| 새 문 통과 조건 | `DoorLock`을 상속해 `TryPass`를 구현하고 `MapDoor._lock`에 연결한다. |
+| 새 문 통과 조건 | 진행 조건이면 `ConditionDoorLock`에 연결하고, 아니면 `DoorLock`을 상속해 `TryUnlock`을 구현한다. 잠금은 `MapDoor._lock`에 연결한다. |
 | 새 맵 전환 절차 | `ScreenTransition`과 `MapEntryService`를 받아 쓰는 절차 클래스를 추가하고 `AdventureRunManager`에서 조립한다. |
 
 작업 의도·전후 비교·검증은 [고정 맵 Additive 구성 결과](../Work/Result/Fixed_Map_Additive_Result.md), 단계별 판단과 수치는 [고정 맵 로그](../Refactoring_Log/Fixed_Map_Refactoring_Log.md), Run 절차 분리는 [진행 시스템 1주 차 결과](../../../Progression/Work/Result/Progression_System_Week1_Result.md)에 있다.
