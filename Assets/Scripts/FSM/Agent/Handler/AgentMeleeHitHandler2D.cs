@@ -9,6 +9,9 @@ public class AgentMeleeHitHandler2D : MonoBehaviour
     [SerializeField] private LayerMask _targetLayer;
     private AttackHitData? _previewData;
 
+    /// <summary>피해·넉백 대상 레이어. 투사체처럼 판정을 따로 하는 공격이 같은 대상을 쓰게 한다.</summary>
+    public LayerMask TargetLayer => _targetLayer;
+
     /// <summary>공격 데이터의 피해에 더하는 값. Player 장비가 설정하며 기본은 0이다.</summary>
     public float DamageBonus { get; set; }
 

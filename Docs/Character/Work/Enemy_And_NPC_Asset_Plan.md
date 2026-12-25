@@ -37,7 +37,7 @@
 - **동작 틀:** 지상 적은 `BasicMonster`, 유령은 `BasicFlyingMonster`의 Animator에 맞춘다. 대기·이동·공격·피격·사망 클립을 바꿔 끼운다.
 - **제작 규칙:** 원본은 `E:\Unity\Project\PixelcoreWork\ProjectBase\Character\{이름}`에 두고 [공통 제작 규칙](../../../../PixelcoreWork/README.md)을 따른다.
 - **게임 폴더:** 적은 `Assets/Prefabs/Agent/Monster/`, 사제는 `Assets/Prefabs/Agent/NPC/Priest/`에 둔다.
-- **출처 표기:** 마법 구슬의 그림법은 Sprite Fusion의 energy orb(MIT, Copyright (c) 2026 Hugo Duprez)에서 왔다. 유령의 에너지 볼은 pixelfx의 `fire/fireball`(MIT, Copyright (c) 2026 Patch, Hugo Duprez)을 다시 칠한 것이다. 게임에 넣을 때 출처를 함께 남긴다.
+- **출처 표기:** 마법 구슬의 그림법은 Sprite Fusion의 energy orb(MIT, Copyright (c) 2026 Hugo Duprez)에서 왔다. 유령의 에너지 볼은 pixelfx의 `fire/fireball`(MIT, Copyright (c) 2026 Patch, Hugo Duprez)을 다시 칠한 것이다. 둘 다 [외부 저작물 출처 표기](../../Third_Party_Notices.md)에 적었다.
 
 ## Unity 적용
 
@@ -56,14 +56,14 @@
 
 ### 파란 마법사
 
-`BasicMonster`의 Variant인 `Monster/Grounded/BlueWizard/BlueWizard.prefab`과 마법 구슬 Prefab을 만든다.
+`BasicMonster`의 Variant인 [BlueWizard.prefab](../../../Assets/Prefabs/Agent/Monster/Grounded/BlueWizard/BlueWizard.prefab)과 마법 구슬 Prefab을 만들었다. 수치와 판정 크기는 Prefab과 `ScriptableObjects/`에 있다.
 
 | 클래스 | 구분 | 역할 |
 | --- | --- | --- |
-| `GroundedMonsterMotionAttackSO` | 추가(추상) | 대상을 향해 돌고 공격 모션을 켜고 끈다 |
-| `GroundedMonsterProjectileAttackSO` | 추가 | 지팡이 끝에서 구슬 한 발을 쏜다 |
-| `GroundedMonsterMeleeAttackSO` | 수정 | 공통 모션 처리를 위 추상 클래스로 옮긴다 |
-| `GroundedMonsterAttackHandler`, `GroundedMonsterAttackContext` | 수정 | 피해 대상 레이어와 벽 레이어를 공격에 넘긴다 |
+| `GroundedMonsterMotionAttackSO` | 추가(추상) | 제자리에서 대상을 향해 돌고 공격 모션을 켜고 끈다 |
+| `GroundedMonsterProjectileAttackSO` | 추가 | 시전을 시작할 때 방향을 정하고 지팡이 끝에서 구슬 한 발을 쏜다 |
+| `GroundedMonsterMeleeAttackSO` | 수정 | 근접 타격과 범위 표시만 한다. 공통 모션은 위 추상 클래스가 맡는다 |
+| `AgentMeleeHitHandler2D` | 수정 | 가진 피해 대상 레이어를 투사체 공격도 읽게 한다 |
 
 ### 흑기사
 
@@ -73,6 +73,7 @@
 | --- | --- | --- |
 | `GroundedMonsterRushAttackSO` | 추가 | 준비 → 돌진 → 도착 베기를 실행한다. Player 앞, 벽, 최대 거리 중 먼저 닿는 곳에서 멈춘다 |
 | `AnimationSoundRelay` | 추가 | 클립 Event에 지정한 소리를 그 프레임에 재생한다. Animator가 있는 오브젝트에 붙인다 |
+| `GroundedMonsterAttackHandler`, `GroundedMonsterAttackContext` | 수정 | 돌진이 벽 앞에서 멈추도록 벽 검사에 필요한 값을 공격에 넘긴다 |
 | `GroundedMonsterMeleeAttackSO` | 수정 | 타격 Event 번호에 해당하는 타격 항목을 써서 2연타를 낸다. 기존 적의 Event는 모두 0번이라 동작이 같다 |
 | `GroundedMonsterAnimator`, `GroundedMonsterAnimationDataSO`, `BasicMonster_Anim` | 수정 | 돌진 구간을 나누는 `AttackPhase`와 State 2개(돌진, 마무리)를 추가한다 |
 | `GroundedMonsterBehaviorDataSO`, `GroundedMonsterStateFactory`, `MonsterTransitionRules` | 수정 | 공격 중에는 피격으로 끊기지 않는 설정을 추가한다 |
@@ -82,7 +83,7 @@
 - **흑기사는 공격 중에 맞아도 멈추지 않는다.** 첫 타격까지 0.61초라 끊기면 Player의 연속 공격에 한 번도 베지 못한다. 붉은 깜박임은 그대로 나온다.
 - **흑기사의 2연타는 두 번 모두 피해를 준다.** 두 타격의 간격은 0.53초, Player의 피격 무적은 0.5초다. 판정은 앞쪽만 잡는다.
 - **흑기사의 돌진은 도착 베기만 피해를 준다.** 달려드는 몸은 피해를 주지 않는다. 유령의 관통 돌진은 지나가며 몸으로 피해를 준다.
-- **마법 구슬의 방향은 시전을 시작할 때의 Player 위치로 고정한다.** 유령의 에너지 볼과 같은 규칙이다.
+- **마법 구슬의 방향은 시전을 시작할 때의 Player 위치로 고정한다.** 유령의 에너지 볼과 같은 규칙이다. Player가 지팡이 끝보다 안쪽에 있으면 바라보는 쪽으로 수평 발사한다.
 
 | 적 | 체력 | 피해 | 이동 속도(유닛/초) |
 | --- | --- | --- | --- |
@@ -129,11 +130,11 @@
 - [x] **2. 적 시안:** 유령, 파란 마법사, 흑기사의 외형을 하나씩 확정했다.
 - [x] **3. 적 동작:** 세 적의 동작과 투사체 그림을 모두 확정했다.
 - [x] **4. 유령 적용:** 관통 돌진 코드, 그림과 클립, Prefab을 만들었다. F1에서 두 공격, 벽과 바닥, 피격, 사망, 대상 상실, 복귀, 소리 재생을 확인했다. FlyingEye의 돌진은 거리와 피해가 이전과 같다. 소리의 느낌과 난이도는 맵에 놓은 뒤 판단한다.
-- [ ] **5. 파란 마법사 적용:** 발사 코드, 그림과 클립, Prefab을 만들고 Goblin과 Skeleton의 공격을 다시 확인한다.
+- [x] **5. 파란 마법사 적용:** 발사 코드, 그림과 클립, Prefab을 만들었다. F1에서 구슬의 명중과 조준 고정, 벽, 시전 중 피격과 사망, 추적과 복귀, 두 마리 동시, 소리 재생을 확인했다. Goblin과 Skeleton의 일반·후방 공격은 순서와 피해가 이전과 같다. 소리의 느낌과 난이도는 맵에 놓은 뒤 판단한다.
 - [ ] **6. 흑기사 적용:** 2연타, 돌진 베기, 공격 중 버티기, 클립 소리 재생 코드와 그림, 클립, Prefab을 만들고 Goblin과 Skeleton을 다시 확인한다.
 - [ ] **7. Mushroom 적용:** 쓰는 시트만 `Monster/Grounded/Mushroom/Sprites/`로 복사하고 클립과 Prefab을 만든다. 공격 방식은 시작 전에 정한다.
 
-맵 배치와 낭떠러지 회피는 마일스톤 5단계에서 한다. 회피를 넣기 전에는 지상 적이 추적이나 돌진 중에 구덩이로 떨어질 수 있다. 유령은 바닥에서 2.7유닛 이상 띄워 놓는다. 더 낮으면 순찰 목적지가 바닥 속에 잡혀 바닥을 계속 밀 수 있다.
+맵 배치와 낭떠러지 회피는 마일스톤 5단계에서 한다. 회피를 넣기 전에는 지상 적이 추적이나 돌진 중에 구덩이로 떨어질 수 있다. 유령은 바닥에서 2.7유닛 이상 띄워 놓는다. 더 낮으면 순찰 목적지가 바닥 속에 잡혀 바닥을 계속 밀 수 있다. 파란 마법사와 Player가 약 0.7유닛 안으로 겹치면 구슬이 Player 뒤에서 생겨 맞지 않는다.
 
 ## 검증 기준
 

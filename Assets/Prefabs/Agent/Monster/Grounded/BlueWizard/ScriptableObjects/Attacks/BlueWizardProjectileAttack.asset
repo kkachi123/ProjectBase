@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6690a358259591444ab31394f50deb2e, type: 3}
+  m_Name: BlueWizardProjectileAttack
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundedMonsterProjectileAttackSO
+  _data:
+    _hits:
+    - damage: 3
+      offset: {x: 0, y: 0}
+      size: {x: 0, y: 0}
+  _startSound: {fileID: 11400000, guid: 1585a55bb6caa724b8247ed4601230ea, type: 2}
+  AttackDistance: 6
+  AttackInterval: 2
+  Projectile: {fileID: 11400000, guid: 92d98b70f2404a349ad00ef9060a8070, type: 2}
+  SpawnOffset: {x: 1.53, y: 1.19}
