@@ -15,7 +15,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 동작(FSM) 상태와 남
 | Player 점프 개선 | 구현 완료/검증 필요 | 누르는 길이로 높이를 조절하고 빠르게 떨어지는 점프로 바꿨다. 맵의 틈·턱·벽 점프 통로와 잿불 악마 공격 회피를 가상 키 입력으로 확인했다. 실제 키 확인이 남았다. [결과](../GameDesign/Work/Result/Jump_And_Lever_Result.md) |
 | 콤보 단계 해금 | 구현 완료/검증 필요 | 해금 전에는 2타까지, 해금 뒤에는 3타까지 나간다. 3타 피해는 6이다. V2 제단의 금빛 검으로 해금한다. 실제 키로 3타의 느낌 확인이 남았다. |
 | 신규 일반 적 | 진행 중 | Mushroom, 유령, 흑기사, 파란 마법사. 2차 3단계에서 만든다. 유령의 관통 돌진과 에너지 볼, 파란 마법사의 마법 구슬을 구현하고 F1에서 확인했다. 두 적은 맵 배치가 남았다. 흑기사는 외형과 공격 동작을, Mushroom은 공격 방식을 정했고 둘 다 Unity 적용이 남았다. 새 공격 코드와 전투 규칙은 [Unity 적용 계획](../Character/Work/Enemy_And_NPC_Asset_Plan.md#unity-적용)에 있다. |
-| 지상 몬스터 낭떠러지 회피 | 미시작 | 순찰·추격·복귀 State에 발 앞 바닥 확인이 없어 구덩이로 떨어진다. 2차 3단계의 다음 작업으로, 흑기사보다 먼저 만든다. 걷기 코드는 `GroundedMonsterWalkState`로 모아 두었다. 흑기사의 돌진도 같은 바닥 확인을 쓴다. |
+| 지상 몬스터 낭떠러지 회피 | 구현 완료/검증 필요 | 순찰·추적·복귀·배후 접근 중 앞에 바닥이 없거나 0.5유닛 넘게 낮으면 멈춘다. F2의 구덩이와 턱, F4의 높은 발판에서 확인했다. 순찰 범위가 끝에 닿는 배치는 아직 없어, 맵 배치 때 순찰 중에 멈추는지 확인한다. |
 | 신규 보스 2체 | 미시작 | 타락한 대사제와 타락한 왕을 2차 4단계에서 만든다. [패턴](../GameDesign/World_Design.md#보스) |
 | 구조 리팩토링 | 완료 | 공용 Controller와 Setup 조립, 공격 SO 수명·선택 공용화, 입력 요청 전이·Player 연결 공용화를 마쳤다. [Agent FSM 결과](Work/Result/Agent_FSM_Refactoring_Result.md) · [Setup 통일 결과](Work/Result/Agent_Setup_Refactoring_Result.md) · [코드 규칙 정리 결과](Work/Result/FSM_Code_Rule_Cleanup_Result.md) |
 | 게임 연동 | 완료 | Dash 전이는 `AbilityGatedTransition`으로 해금됐을 때만 성립한다. 숲 맵에 몬스터와 보스를 배치했고, 처치 기록·엔딩은 맵 쪽이 `Health.Died`를 구독한다. 타격감은 `AgentController.StateChanged`, `AgentMeleeHitHandler2D.Performed`·`HitLanded` 이벤트로 연결한다. [진행 시스템 구조](../Progression/Architecture/Progression_Architecture.md) · [2주 차 결과](../Map/Fixed_Map/Work/Result/Greybox_Region_Week2_Result.md) · [3주 차 결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) |

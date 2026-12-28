@@ -15,10 +15,11 @@ public class GroundedMovementHandler2D : IAgentMovementStop
         _data = data;
     }
 
-    /// <summary>이동 속도로 입력 방향 이동 적용.</summary>
-    public void HandleMove(Vector2 moveVec)
+    /// <summary>이동 속도로 입력 방향 이동 적용. 지형에 막혀 이동하지 않았으면 false.</summary>
+    public virtual bool HandleMove(Vector2 moveVec)
     {
         _motor.Move(moveVec, _data.moveSpeed);
+        return true;
     }
 
     // 수직 속도·중력 유지 후 수평 이동만 정지.

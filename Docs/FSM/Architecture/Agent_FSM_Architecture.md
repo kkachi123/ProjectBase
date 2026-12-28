@@ -97,7 +97,9 @@ classDiagram
     MonsterSetup <|-- FlyingMonsterSetup
     GroundedMonsterSetup --> GroundedMonsterStateFactory
     GroundedMonsterSetup --> GroundedMonsterTargetHandler : 높이 조건
-    GroundedMonsterSetup --> GroundedMovementHandler2D
+    GroundedMonsterSetup --> GroundedMonsterMovementHandler2D
+    GroundedMovementHandler2D <|-- GroundedMonsterMovementHandler2D
+    GroundedMonsterMovementHandler2D --> LedgeDetector : 앞 바닥 확인
     FlyingMonsterSetup --> FlyingMonsterStateFactory
     FlyingMonsterSetup --> FlyingMonsterTargetHandler
     FlyingMonsterSetup --> FlyingMovementHandler2D
@@ -110,10 +112,11 @@ classDiagram
 | 감지 | `GroundedMonsterTargetHandler`가 거리·시야에 Collider 하단 높이 차이를 더해 검사하고 수평 거리 `DeltaX`를 제공한다. | `FlyingMonsterTargetHandler`가 거리·시야와 대상 Collider를 제공한다. |
 | 복귀 기준 | 최초 X 좌표 | 최초 XY 좌표. 순찰 목적지는 원형 영역에서 고른다. |
 | 추적 정지 | 장착 공격 하나라도 수평 사거리 안이면 멈춘다. | 장착 공격 중 최단 사거리까지 접근한다. |
+| 이동 제한 | `GroundedMonsterMovementHandler2D`가 앞에 디딜 바닥이 없으면 방향만 돌리고 멈춘다. 순찰·추적·복귀·배후 접근이 모두 이 이동을 쓴다. | 없음 |
 | 물리 갱신 | 물리 주기에 Setup을 통해 접지를 갱신한다. | 넉백 요청이 있으면 공격·후퇴 갱신을 건너뛰고 State 전환 후 넉백을 적용한다. |
 | 공격 종료 | `GroundedMonsterAttackEndTransition`: 배후 준비 중 대상을 잃으면 상실 대기, 정상 종료 후 대상이 없으면 복귀, 유효하면 재공격 또는 추적 | `FlyingMonsterAttackEndTransition`: 후퇴형 공격은 후퇴 후 추적, 그 밖은 추적, 대상을 잃었으면 상실 대기 |
 
-`IMonsterTarget`은 대상 갱신과 유효성의 공통 계약이고, 공용 `MonsterTargetHandler`가 생존·거리·시야를 확인한다. 사망·피격 우선순위와 순찰·대기·복귀 중 재인식 → 추적 등록은 `MonsterTransitionRules`에서 한 번 정의하고, 대기 타이머는 `MonsterWaitState`가 공유한다. 지상 순찰과 복귀는 `GroundedMonsterWalkState`를 상속해 목적지만 정하고, 걷기와 도착 판정은 부모가 맡는다. Hit 종료와 공격 종료 전이는 각 Factory가 정한다. 지상 Factory는 두 종료 뒤의 다음 State를 `ResolveNextCombatState` 하나로 고른다.
+`IMonsterTarget`은 대상 갱신과 유효성의 공통 계약이고, 공용 `MonsterTargetHandler`가 생존·거리·시야를 확인한다. 사망·피격 우선순위와 순찰·대기·복귀 중 재인식 → 추적 등록은 `MonsterTransitionRules`에서 한 번 정의하고, 대기 타이머는 `MonsterWaitState`가 공유한다. 지상 순찰과 복귀는 `GroundedMonsterWalkState`를 상속해 목적지만 정하고, 걷기와 도착 판정은 부모가 맡는다. 길이 끊기면 그 자리를 도착으로 본다. 추적은 끊긴 자리에서 대상을 바라보며 기다리고, 배후 접근은 실패로 끝나 다음 행동을 다시 고른다. Hit 종료와 공격 종료 전이는 각 Factory가 정한다. 지상 Factory는 두 종료 뒤의 다음 State를 `ResolveNextCombatState` 하나로 고른다.
 
 ### 행동 전이
 

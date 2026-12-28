@@ -29,7 +29,7 @@ namespace ProjectRE
             Status = GroundedMonsterAttackStatus.Preparing;
         }
 
-        /// <summary>배후 도착 시 근접 공격 시작. 상실·시간 초과는 전이용 결과 기록.</summary>
+        /// <summary>배후 도착 시 근접 공격 시작. 상실·시간 초과·끊긴 길은 전이용 결과 기록.</summary>
         public override void Execute(float deltaTime)
         {
             if (Status != GroundedMonsterAttackStatus.Preparing)
@@ -49,7 +49,7 @@ namespace ProjectRE
                 base.Begin();
                 return;
             }
-            if (Time.time >= _endTime)
+            if (Time.time >= _endTime || !_movement.HandleMove(new Vector2(Mathf.Sign(deltaX), 0f)))
             {
                 Status = GroundedMonsterAttackStatus.Failed;
                 _movement.Stop();
@@ -57,7 +57,6 @@ namespace ProjectRE
                 return;
             }
 
-            _movement.HandleMove(new Vector2(Mathf.Sign(deltaX), 0f));
             Animator.SetMoveSpeed(1f);
         }
 

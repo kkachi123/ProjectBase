@@ -4,6 +4,7 @@ namespace ProjectRE
 
     [RequireComponent(typeof(GroundedMonsterAnimator), typeof(AgentMeleeHitHandler2D), typeof(GroundedMonsterAttackHandler))]
     [RequireComponent(typeof(GroundDetector), typeof(GroundedMotor2D), typeof(PlayerDetector))]
+    [RequireComponent(typeof(LedgeDetector))]
     /// <summary>지상 부품과 Factory를 연결하고 접지 상태를 갱신한다.</summary>
     public sealed class GroundedMonsterSetup : MonsterSetup
     {
@@ -26,7 +27,7 @@ namespace ProjectRE
             _monsterAnimator.Initialize();
             _groundDetector = GetComponent<GroundDetector>();
             _motor = GetComponent<GroundedMotor2D>();
-            _movement = new GroundedMovementHandler2D(_motor, _motorData);
+            _movement = new GroundedMonsterMovementHandler2D(_motor, _motorData, GetComponent<LedgeDetector>());
             _combatHandler = GetComponent<AgentMeleeHitHandler2D>();
             _detector = GetComponent<PlayerDetector>();
             _bodyCollider = GetComponent<Collider2D>();

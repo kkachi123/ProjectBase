@@ -135,7 +135,6 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 | 부서지는 벽 | 없음. `IDamageable`을 구현하고 공격 대상 레이어에 더한다. | 좋음 |
 | 콤보 단계 해금 | `PlayerAttackContext`에 능력 조회를 더하고 콤보 공격의 입력 처리에 조건을 건다. | 보통 |
 | 새 지상·비행 몬스터 | 없음. Prefab, 데이터, 필요하면 새 공격 SO만 만든다. | 좋음 |
-| 낭떠러지 회피 | 걷기 부모 State와 추격 State 두 곳. | 보통 |
 | 서 있는 거인 보스 | 새 `BossCombatSetup`, Factory, 공격 SO. 공용 Controller는 그대로다. | 좋음 |
 | 2페이즈 최종 보스 | `BossEndingTrigger`가 체력 하나만 본다. 페이즈마다 보스가 다르면 종료 조건을 새로 정해야 한다. | 설계 필요 |
 | 새 저장 항목 | `WorldState`, `WorldStateData`와 버전 번호. | 보통. G1 참고 |

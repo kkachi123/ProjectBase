@@ -2,7 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    /// <summary>실행 가능한 공격 거리까지 접근. 간격 대기 중에는 정지.</summary>
+    /// <summary>실행 가능한 공격 거리까지 접근. 간격 대기 중이거나 길이 끊기면 정지.</summary>
     public class GroundedMonsterChaseState : AgentStateBase
     {
         private readonly GroundedMovementHandler2D _movement;
@@ -24,8 +24,8 @@ namespace ProjectRE
         protected override void OnExecute(float deltaTime)
         {
             float direction = _attack.IsInAttackRange(_target.DeltaX) ? 0f : Mathf.Sign(_target.DeltaX);
-            _movement.HandleMove(new Vector2(direction, 0f));
-            _animator.SetMoveSpeed(Mathf.Abs(direction));
+            bool hasMoved = _movement.HandleMove(new Vector2(direction, 0f));
+            _animator.SetMoveSpeed(hasMoved ? Mathf.Abs(direction) : 0f);
         }
 
         protected override void OnExit()
