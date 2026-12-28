@@ -100,6 +100,7 @@ classDiagram
     GroundedMonsterSetup --> GroundedMonsterMovementHandler2D
     GroundedMovementHandler2D <|-- GroundedMonsterMovementHandler2D
     GroundedMonsterMovementHandler2D --> LedgeDetector : 앞 바닥 확인
+    GroundedMonsterMovementHandler2D --> WallDetector : 앞 벽 확인
     FlyingMonsterSetup --> FlyingMonsterStateFactory
     FlyingMonsterSetup --> FlyingMonsterTargetHandler
     FlyingMonsterSetup --> FlyingMovementHandler2D
@@ -112,7 +113,7 @@ classDiagram
 | 감지 | `GroundedMonsterTargetHandler`가 거리·시야에 Collider 하단 높이 차이를 더해 검사하고 수평 거리 `DeltaX`를 제공한다. | `FlyingMonsterTargetHandler`가 거리·시야와 대상 Collider를 제공한다. |
 | 복귀 기준 | 최초 X 좌표 | 최초 XY 좌표. 순찰 목적지는 원형 영역에서 고른다. |
 | 추적 정지 | 장착 공격 하나라도 수평 사거리 안이면 멈춘다. | 장착 공격 중 최단 사거리까지 접근한다. |
-| 이동 제한 | `GroundedMonsterMovementHandler2D`가 앞에 디딜 바닥이 없으면 방향만 돌리고 멈춘다. 순찰·추적·복귀·배후 접근이 모두 이 이동을 쓴다. | 없음 |
+| 이동 제한 | `GroundedMonsterMovementHandler2D`가 앞에 디딜 바닥이 없거나 벽이 있으면 방향만 돌리고 멈춘다. 순찰·추적·복귀·배후 접근·돌진이 모두 이 이동을 쓴다. | 없음 |
 | 물리 갱신 | 물리 주기에 Setup을 통해 접지를 갱신한다. | 넉백 요청이 있으면 공격·후퇴 갱신을 건너뛰고 State 전환 후 넉백을 적용한다. |
 | 공격 종료 | `GroundedMonsterAttackEndTransition`: 배후 준비 중 대상을 잃으면 상실 대기, 정상 종료 후 대상이 없으면 복귀, 유효하면 재공격 또는 추적 | `FlyingMonsterAttackEndTransition`: 후퇴형 공격은 후퇴 후 추적, 그 밖은 추적, 대상을 잃었으면 상실 대기 |
 
@@ -120,7 +121,7 @@ classDiagram
 
 ### 행동 전이
 
-각 Factory는 사망 → 피격 → 일반 행동 순서로 평가하도록 등록한다. 대기 종료와 재인식이 겹치면 추적이 우선한다.
+각 Factory는 사망 → 피격 → 일반 행동 순서로 평가하도록 등록한다. 지상 행동 SO의 `KeepsAttackingWhenHit`를 켜면 공격 State에만 피격 전이를 등록하지 않는다. 흑기사가 쓰며, 사망 전이는 그대로 둔다. 대기 종료와 재인식이 겹치면 추적이 우선한다.
 
 ```mermaid
 stateDiagram-v2

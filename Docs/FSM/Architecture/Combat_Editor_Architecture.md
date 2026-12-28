@@ -33,7 +33,7 @@ flowchart LR
 | `BoxAttackRangeEditor` | 입력란과 Scene의 사각형·중심 이동·크기 조절 Handle을 그린다. |
 | `BossAttackRangeGizmo` | 보스를 선택하면 `BossAttackHandler`의 공격별 발동 거리를 Scene에 선으로 표시한다. 편집 기능은 없다. |
 
-현재 편집 항목은 Player 4, Goblin·Skeleton 각 2, 파란 마법사 1, Flying Eye 1(Attack2), 잿불 악마 6(스트레이트·반대 손 스트레이트·내려찍기·포효·도약·연속 도약)개다. 타격 목록이 빈 던지기와 사각형 편집을 지원하지 않는 유령의 공격은 항목에 나오지 않는다.
+현재 편집 항목은 Player 4, Goblin·Skeleton 각 2, 파란 마법사 1, 흑기사 3(횡베기·내려찍기·돌진 베기), Flying Eye 1(Attack2), 잿불 악마 6(스트레이트·반대 손 스트레이트·내려찍기·포효·도약·연속 도약)개다. 타격 목록이 빈 던지기와 사각형 편집을 지원하지 않는 유령의 공격은 항목에 나오지 않는다.
 
 ## 사용법
 

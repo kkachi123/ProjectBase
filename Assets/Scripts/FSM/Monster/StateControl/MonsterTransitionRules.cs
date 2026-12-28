@@ -6,7 +6,9 @@ namespace ProjectRE
     internal static class MonsterTransitionRules
     {
         // 먼저 등록한 사망·피격 전이가 행동 전이보다 우선한다. 피격 구독은 State별로 독립적이다.
-        internal static void AddDamagePriority(Dictionary<Type, AgentStateBase> states, Health health)
+        // hitImmuneStates는 맞아도 피격으로 끊기지 않는 State다.
+        internal static void AddDamagePriority(Dictionary<Type, AgentStateBase> states, Health health,
+            params Type[] hitImmuneStates)
         {
             foreach (var state in states)
             {
@@ -14,7 +16,7 @@ namespace ProjectRE
                     continue;
 
                 state.Value.AddTransition(new DeathTransition(health.IsDead));
-                if (state.Key != typeof(HitState))
+                if (state.Key != typeof(HitState) && Array.IndexOf(hitImmuneStates, state.Key) < 0)
                     state.Value.AddTransition(new GetHitTransition(health));
             }
         }

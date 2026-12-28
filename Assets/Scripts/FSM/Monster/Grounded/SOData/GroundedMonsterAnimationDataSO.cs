@@ -19,5 +19,7 @@ namespace ProjectRE
         [Header("Monster Animation Int")]
         // 공용 공격 계약의 공격 타입. 기본 Monster는 1번 사용.
         public string AttackTypeInt = "AttackType";
+        // 돌진 공격의 준비 0, 돌진 1, 마무리 2.
+        public string AttackPhaseInt = "AttackPhase";
     }
 }

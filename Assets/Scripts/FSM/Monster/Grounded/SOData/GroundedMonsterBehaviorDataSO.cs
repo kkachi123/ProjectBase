@@ -2,7 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    /// <summary>지상 일반 Monster의 순찰·대상 상실·도착·높이 설정.</summary>
+    /// <summary>지상 일반 Monster의 순찰·대상 상실·도착·높이·버티기 설정.</summary>
     [CreateAssetMenu(fileName = "MonsterBehaviorData", menuName = "ProjectRE/Monster/Behavior Data")]
     public class GroundedMonsterBehaviorDataSO : ScriptableObject
     {
@@ -18,5 +18,8 @@ namespace ProjectRE
         public float ArrivalDistance = 0.15f;
         [Tooltip("추적을 허용하는 몬스터와 플레이어 몸통 Collider 하단의 최대 높이 차이입니다.")]
         public float MaxTargetHeightDifference = 1f;
+        [Header("전투")]
+        [Tooltip("켜면 공격 중에 맞아도 피격 모션으로 끊기지 않습니다. 사망은 그대로 적용됩니다.")]
+        public bool KeepsAttackingWhenHit;
     }
 }

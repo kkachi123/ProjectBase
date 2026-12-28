@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81c7c1e3ec59ba94eacb69cc83fff0cd, type: 3}
+  m_Name: BlackKnightRushAttack
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundedMonsterRushAttackSO
+  _data:
+    _hits:
+    - damage: 3
+      offset: {x: 1.75, y: 0.9}
+      size: {x: 3.5, y: 1.8}
+  _startSound: {fileID: 11400000, guid: d813fc275562ee24c9df7a5a70a7bff5, type: 2}
+  AttackDistance: 6
+  AttackInterval: 1.5
+  RushSpeed: 11
+  RushDistance: 7
+  StopDistance: 2.2

@@ -32,7 +32,8 @@ namespace ProjectRE
 
         protected override void ConfigureTransitions(GroundedMonsterStateFactoryData data, Dictionary<Type, AgentStateBase> states)
         {
-            MonsterTransitionRules.AddDamagePriority(states, data.Health);
+            Type[] hitImmuneStates = data.BehaviorData.KeepsAttackingWhenHit ? new[] { typeof(AttackState) } : Type.EmptyTypes;
+            MonsterTransitionRules.AddDamagePriority(states, data.Health, hitImmuneStates);
             MonsterTransitionRules.AddTargetReacquired(states, data.Target, typeof(GroundedMonsterChaseState),
                 typeof(GroundedMonsterPatrolState), typeof(GroundedMonsterPatrolWaitState),
                 typeof(GroundedMonsterLostTargetWaitState), typeof(GroundedMonsterReturnState));

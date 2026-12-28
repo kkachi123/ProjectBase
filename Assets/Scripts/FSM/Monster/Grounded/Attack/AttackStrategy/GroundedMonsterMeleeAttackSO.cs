@@ -2,7 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    /// <summary>공격 모션의 Animation Event에 맞춘 단발 근접 타격과 범위 표시.</summary>
+    /// <summary>공격 모션의 Animation Event에 맞춘 근접 타격과 범위 표시. Event 번호가 타격 항목의 순서다.</summary>
     [CreateAssetMenu(fileName = "MonsterMeleeAttack", menuName = "ProjectRE/Monster/Attack/Melee")]
     public class GroundedMonsterMeleeAttackSO : GroundedMonsterMotionAttackSO
     {
@@ -21,11 +21,14 @@ namespace ProjectRE
             _hitHandler.SetPreviewData(FirstHit);
         }
 
-        /// <summary>공격 모션의 타격 Event에서 설정 데이터 적용.</summary>
+        /// <summary>공격 모션의 타격 Event 번호에 해당하는 항목으로 타격.</summary>
         public override void OnFrame(int intParameter)
         {
-            if (Status == GroundedMonsterAttackStatus.Attacking)
-                _hitHandler.PerformAttack(FirstHit);
+            if (Status != GroundedMonsterAttackStatus.Attacking)
+                return;
+
+            _hitHandler.SetPreviewData(Hits[intParameter]);
+            _hitHandler.PerformAttack(Hits[intParameter]);
         }
 
         /// <summary>모션 정리와 함께 범위 표시 해제.</summary>
