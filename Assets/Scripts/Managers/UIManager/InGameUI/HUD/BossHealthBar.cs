@@ -8,6 +8,7 @@ namespace ProjectRE
     {
         [SerializeField] private TextMeshProUGUI _nameText;
         [SerializeField] private HealthView _healthView;
+        [field: SerializeField] public BossIntroCaption IntroCaption { get; private set; }
 
         public void Show(string displayName, Health health)
         {

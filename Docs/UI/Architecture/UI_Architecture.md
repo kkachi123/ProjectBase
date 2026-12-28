@@ -60,6 +60,7 @@ flowchart LR
     subgraph BossBar["보스 바"]
         BE["BossEngagement<br>Engaged"] --> BHS["BossHealthBarSource<br>보스 Prefab"]
         BHS -- "Show · Hide" --> BHB[BossHealthBar] --> HV2["HealthView 재사용"]
+        BHS -- "ShowIntroCaption 사용" --> BC[BossIntroCaption]
         BHS --> BP[BossProfile]
     end
 ```
@@ -70,6 +71,7 @@ flowchart LR
 | `BossEngagement` | `FSM/Boss/Controller`, 보스 Prefab | Player가 구역에 완전히 진입해 교전 준비가 시작될 때 `Engaged`를 보스 개체당 한 번 알린다. |
 | `BossProfile` | `FSM/Boss/SOData` | 보스 표시 정보(이름) SO. |
 | `BossHealthBarSource` | `FSM/Boss/Controller`, 보스 Prefab | `Engaged` 때 `InGameUI.BossHealthBar`에 이름과 `Health`를 넘긴다. 사망 1초(실제 시간) 뒤와 보스 비활성화(리스폰·맵 이동) 때 숨긴다. |
+| `BossIntroCaption` | Play `HUD/BossIntroCaption` | `BossHealthBarSource`에서 자막을 켠 인스턴스만 체력 바와 같은 이름을 하단에 표시한다. 0.6초부터 1초까지 서서히 지우고 교전 종료 시 바로 숨긴다. |
 | `BossHealthBar` | Play `HUD/BossHealthBar` | 이름 글자와 `HealthView`를 켜고 끈다. `HUD` 아래라 대화 중에는 함께 숨겨진다. |
 
 - **리스폰:** 새 Player가 생기면 체력·스태미나 바가 새 Player에 다시 연결된다.

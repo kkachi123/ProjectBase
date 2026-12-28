@@ -64,7 +64,7 @@ flowchart LR
 | `ReturnHazard` | 맵 Scene | Player가 닿으면 피해를 주고, 살아 있으면 복귀를 요청하는 가시. |
 | `BossEndingTrigger` | 보스방 맵 Scene | 보스 사망 연출이 끝나 사라지면 지연 시간 뒤 `EndRun`을 호출한다. |
 | `BossArenaBarriers` | 보스방의 `BossArena` | 교전하면 장벽의 안쪽 면을 구역 양 끝에 맞추고 표시와 충돌을 함께 켠다. 교전 종료 시 둘 다 끈다. |
-| `BossArenaCamera` | 보스방의 `BossArena` | Player를 수평 추적하며 장벽 바깥 면까지 화면에 담는다. 교전 종료 시 `MapRoot.CameraBounds`로 복구한다. |
+| `BossArenaCamera` | 보스방의 `BossArena` | 최초 교전 때 F6은 0.45초 동안 경계를 중심 X 21.8로 좁힌 뒤 장벽 외곽까지 수평 추적한다. 추적 대상과 확대율은 유지한다. 교전 종료 시 `MapRoot.CameraBounds`로 복구한다. |
 
 체크포인트·지름길 문·보스 처치 기록은 [월드 상태·저장 구조](../../../Progression/Architecture/Progression_Architecture.md#1회성-기록과-체크포인트)에 있다.
 

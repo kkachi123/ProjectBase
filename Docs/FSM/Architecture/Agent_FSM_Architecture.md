@@ -176,7 +176,7 @@ classDiagram
 | 클래스 | 역할 |
 | --- | --- |
 | `BossController` · `BossCombatRuntime` | 교전 갱신 → 패턴 취소 판단 → FSM 전이 순서로 실행한다. 대상 교체·비활성화 때 교전과 예약을 정리한다. |
-| `BossEngagement` | `IsEngaged`로 장벽과 카메라에 교전 상태를 알린다. 최초 진입에만 `Engaged`를 발행한다. `IsReady`는 게임 시간 기준 준비 완료 여부다. |
+| `BossEngagement` | `IsEngaged`로 장벽·카메라·전투 배경음에 교전 상태를 알린다. 최초 진입에만 `Engaged`로 등장음·체력 바와 선택한 등장 구도·자막을 시작한다. `IsReady`는 게임 시간 기준 준비 완료 여부다. |
 | `GroundedBossCombatSetup` · `GroundedBossAttackContext` | 지상 Motor·접지·Collider·Animator·공격을 연결하고 그로기 설정을 Factory에 전달한다. 공격 Context는 재사용 지상 전략에 이동·타격 부품과 공중 모션 콜백을 준다. |
 | `BossEncounter` · `AgentDamageFlash` | Scene의 `BossArena.Bounds`가 전투 구역을 제공한다. `BossEncounter`가 Player의 생존·구역 진입과 도약 목표의 가로 경계를 판정한다. `AgentDamageFlash`는 비치명 피해의 색상 연출을 맡는다. |
 | `BossAttackHandler` | 패턴 단계의 예약·실행과 전이 전 취소 판단을 맡는다. [보스 공격](Attack_Strategy_Architecture.md#보스-공격) |

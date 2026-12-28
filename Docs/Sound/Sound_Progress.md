@@ -7,7 +7,7 @@
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
 | 재생 구조 | 완료 | `SoundCue`를 `Managers.Sound`가 재생한다. [구조](Architecture/Sound_Architecture.md) · [결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) |
-| 배경음 | 구현 완료/검증 필요 | Title, 숲(F1~F4, FT, 보스 처치 뒤 F6), 사당(F5), 보스전(F6, C5), 엔딩. 사용자가 듣고 확인한다. |
+| 배경음 | 구현 완료/검증 필요 | Title, 숲(F1~F4, FT, 교전 전과 처치 뒤 F6), 사당(F5), 보스전(F6, C5), 엔딩. 사용자가 듣고 확인한다. |
 | 효과음 | 구현 완료/검증 필요 | Player·몬스터·보스·함정·맵 오브젝트·UI 재생 지점 연결. 사용자가 듣고 확인한다. |
 | 발걸음 | 구현 완료/검증 필요 | 달리기 클립의 발 닿는 프레임에 발 번호별 Cue(`SFX_Footstep_1`·`_2`)를 재생. 빈도는 사용자가 듣고 확인한다. [구조](Architecture/Sound_Architecture.md#발걸음-경로) |
 | 클립 교체 | 완료 | 모든 Cue의 클립을 골랐다. Mushroom은 제작 전이라 `Mushroom_Attack`만 확인을 미뤘다. [결과](Work/Result/Sound_Reselection_Result.md) · [1차 교체 결과](../GameDesign/Work/Result/Replacement_Polish_Week4_Result.md) |

@@ -8,6 +8,7 @@ namespace ProjectRE
     public sealed class BossHealthBarSource : MonoBehaviour
     {
         [SerializeField] private BossProfile _profile;
+        [SerializeField] private bool _showIntroCaption;
         [Tooltip("보스가 죽은 뒤 체력 바를 숨기기까지의 실제 시간(초)입니다.")]
         [SerializeField, Min(0f)] private float _hideDelayAfterDeath = 1f;
 
@@ -33,10 +34,13 @@ namespace ProjectRE
         // 리스폰·맵 이동으로 보스가 내려가면 체력 바도 바로 내린다.
         private void OnDisable() => HideBar();
 
+        /// <summary>최초 교전에 체력 바와 해당 맵에서 사용할 등장 자막을 표시한다.</summary>
         private void ShowBar()
         {
             _bar = Managers.Instance.UI.InGameUI.BossHealthBar;
             _bar.Show(_profile.DisplayName, _health);
+            if (_showIntroCaption)
+                _bar.IntroCaption.Show(_profile.DisplayName, _engagement);
         }
 
         private void OnDied() => _hideRoutine = StartCoroutine(HideAfterDeath());

@@ -10,6 +10,7 @@ Title·HUD·일시정지·강화·대화·엔딩 화면의 개발·검증 상태
 | HUD | 완료 | 체력 바(숫자 없음, `HealthView`·`HealthViewModel`), 스태미나 바, 획득 알림(`UINotificationController`), "저장됨" 표시(`UISaveIndicator`). 미니맵과 `UIHUD`는 삭제했다. |
 | 일시정지·강화 | 완료 | `Play.unity` `UIRoot/PauseCanvas`(정렬 50). `PauseController`가 Esc 입력을 직접 가지며 Run 진행 중이고 이동·대화·사망 중이 아닐 때만 연다. `PauseScreen`(계속·강화·Title로), `UpgradeScreen`(실제 적용된 공격력 보너스·최대 체력). 전환은 `UIScreenNavigator`, 첫 버튼 선택은 `UIScreen.Select`. |
 | 대화 | 완료 | 기존 `UIDialogueController`(시간 정지·HUD 숨김·Enter 진행)를 유지했다. |
+| 보스 등장 자막 | 구현 완료/검증 필요 | F6에서 이름 표시와 소멸을 확인했다. [남은 화면 검증](../FSM/FSM_Progress.md#boss) |
 | 보스 체력 바 | 완료 | 보스 Prefab의 `BossEngagement`가 교전 시작을 알리면 `BossHealthBarSource`가 `InGameUI.BossHealthBar`에 `BossProfile`의 이름과 `Health`를 넘긴다. 사망 1초 뒤와 보스 비활성화 때 숨긴다. |
 | 엔딩 | 완료 | `Play.unity` `UIRoot/EndingCanvas`(정렬 60, 불투명 검정 바탕). `EndRun` 뒤 `EndingScreen`이 입력을 막고 엔딩 배경음을 재생하며 Title로 버튼을 선택한다. |
 | 버튼 효과음 | 완료 | `UIButtonSound`가 선택 이동·결정에 `UI_Move`·`UI_Confirm`을 재생한다. 열 때 `UI_Pause`, `Esc`로 닫을 때와 강화 화면 뒤로 버튼은 `UI_Cancel`. Title 새 게임 확인 창 `Deny` 버튼도 `UI_Cancel`이다. |

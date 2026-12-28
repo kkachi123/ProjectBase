@@ -81,7 +81,7 @@
 
 ## 4단계 — 신규 보스
 
-패턴과 전투 구역은 [월드 설계서 보스](World_Design.md#보스)를 따른다. [보스 전투 및 연출 통합 계획](../FSM/Work/Boss_Combat_And_Presentation_Plan.md)에 따라 7단계의 보스 연출·사운드를 앞당긴다. 공용 구조 정리 후 F6에서 기본 연출을 완성하고 V7·C5에 보스별 공격 전략과 연출을 함께 연결한다.
+패턴과 전투 구역은 [월드 설계서 보스](World_Design.md#보스)를 따른다. [보스 전투 및 연출 통합 계획](../FSM/Work/Boss_Combat_And_Presentation_Plan.md)에 따라 7단계의 보스 연출·사운드를 앞당긴다. 공용 구조와 F6 등장 연출을 연결했다. 타격·그로기·처치 연출을 완성하고 V7·C5에 보스별 공격 전략과 연출을 함께 연결한다.
 
 | 작업 | 상태 | 분야 문서 |
 | --- | --- | --- |
@@ -121,7 +121,7 @@
 | 지역별 지형·배경·소품·기믹 오브젝트 그림, 숲 실내 입구·랜드마크 교체 | 완료 | [맵 디자인 결과](Work/Result/Map_Design_Result.md) |
 | Title 배경 교체: 외부 에셋 배경과 모닥불을 F1 야영지의 밤 그림으로 바꾼다. UI는 그대로 둔다 | 완료 | [교체 계획](Work/Title_Background_Plan.md) |
 | 신규 기믹·보스 이펙트 | 진행 중. 신규 보스 이펙트 그림을 확정했고 4단계에서 연결한다 | [월드 설계서](World_Design.md#에셋-목록) |
-| 잿불 악마 기본 연출과 신규 보스별 연출·배경음·효과음 연결(4단계에서 먼저 진행) | 미시작 | [통합 계획](../FSM/Work/Boss_Combat_And_Presentation_Plan.md) · [기본 연출](../FSM/Work/Boss_Battle_Presentation_Plan.md) |
+| 잿불 악마 기본 연출과 신규 보스별 연출·배경음·효과음 연결(4단계에서 먼저 진행) | 진행 중 | [통합 계획](../FSM/Work/Boss_Combat_And_Presentation_Plan.md) · [기본 연출](../FSM/Work/Boss_Battle_Presentation_Plan.md) |
 | 지역별 배경음·나머지 효과음 연결, 바닥별 발걸음 | 미시작 | [사운드 진행 현황](../Sound/Sound_Progress.md) · [효과음 구현·연결](../Sound/Work/Sound_Effect_Plan.md) |
 
 ## 8단계 — 페이싱·밸런스

@@ -11,7 +11,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 동작(FSM) 상태와 남
 | Flying Monster | 구현 완료/검증 필요 | Flying Eye의 세 공격·후퇴 간격·넉백·투사체 수명을 확인했다. 중단 시점과 판정 경계 확인이 남았다. |
 | Boss 1종 | 완료 | 잿불 악마의 거리별 A~D 선택, 1회 그로기와 일어남, Player 사망 후 재도전, 처치 후 진행(F6은 마을로, C5는 임시 엔딩으로)을 확인했다. [연결 결과](../Character/Work/Result/Cinder_Unity_Connection_Result.md) |
 | 보스 공용 구조 | 완료 | Setup이 공격·그로기 조건을 전달하고 새 패턴을 페이즈와 거리로 선택한다. [검증 기록](Refactoring_Log/FSM_Refactoring_Source_Log.md#486-보스-공용-구조-정리) |
-| 보스전 연출 | 미시작 | [통합 계획](Work/Boss_Combat_And_Presentation_Plan.md)에 따라 공용 구조 정리 후 F6에서 기본 연출을 구현하고 신규 보스에 맞춰 확장한다. [연출 계획과 이관한 검증](Work/Boss_Battle_Presentation_Plan.md#전투-개선에서-이관한-검증) |
+| 보스전 연출 | 진행 중 | [통합 계획](Work/Boss_Combat_And_Presentation_Plan.md) 2-1에서 F6 등장 연출을 연결했다. 다음은 [전투 중 피드백](Work/Boss_Battle_Presentation_Plan.md#3단계-전투-중-피드백)이다. |
 | Player 벽 점프 | 구현 완료/검증 필요 | 벽 붙기·벽 점프 State와 해금 조건을 구현하고 V5 획득 지점과 벽 점프 통로에 적용했다. 실제 키로 오르는 난이도 확인이 남았다. [결과](Work/Result/Player_Wall_Jump_Result.md) |
 | Player 점프 개선 | 구현 완료/검증 필요 | 누르는 길이로 높이를 조절하고 빠르게 떨어지는 점프로 바꿨다. 맵의 틈·턱·벽 점프 통로와 잿불 악마 공격 회피를 가상 키 입력으로 확인했다. 실제 키 확인이 남았다. [결과](../GameDesign/Work/Result/Jump_And_Lever_Result.md) |
 | 콤보 단계 해금 | 구현 완료/검증 필요 | 해금 전에는 2타까지, 해금 뒤에는 3타까지 나간다. 3타 피해는 6이다. V2 제단의 금빛 검으로 해금한다. 실제 키로 3타의 느낌 확인이 남았다. |
@@ -24,6 +24,10 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 동작(FSM) 상태와 남
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분하며, 필요한 검증이 남아 있으면 완료로 표시하지 않는다.
 
 ## 남은 검증
+
+### Boss
+
+- F6의 16:10 구도, 첫 공격 가시성·자막·음량, 준비 중 점프·공격과 교전 중단은 통합 검증에서 확인한다. [등장 검증 기록](Refactoring_Log/FSM_Refactoring_Source_Log.md#487-f6-잿불-악마-등장-연출)
 
 ### Player
 

@@ -66,7 +66,7 @@ flowchart LR
 | 분류 | 컴포넌트 | 재생 시점 |
 | --- | --- | --- |
 | 배경음 | `SceneBgm`(`Managers/SoundManager`) | Title·맵 Scene 시작 |
-| 진행에 따라 바뀌는 배경음 | `ProgressSceneBgm`(`Progression/Condition`) | 맵 Scene 시작, 진행 조건을 만족한 순간(F6 보스 처치) |
+| 진행에 따라 바뀌는 배경음 | `ProgressSceneBgm`(`Progression/Condition`) | 맵 시작과 진행 조건 변경, 연결된 보스의 교전 시작·종료 때 갱신한다. F6은 진입 전 숲 음악, 교전 중 전투 음악을 재생한다. 처치 조건을 만족하면 숲 음악이 우선한다. |
 |  | `EndingScreen`(`Managers/UIManager/InGameUI`) | 엔딩 표시 |
 | UI | `UIButtonSound`(`Managers/UIManager`) | 버튼 선택 이동·결정. 취소·뒤로 버튼은 결정 Cue가 `UI_Cancel`이다. |
 |  | `PauseController`(`Managers/UIManager/InGameUI/Pause`) | 일시정지 열기, `Esc`로 닫기 |

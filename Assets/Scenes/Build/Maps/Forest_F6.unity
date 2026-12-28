@@ -6833,6 +6833,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1477575513}
     m_Modifications:
+    - target: {fileID: 262005326105718785, guid: b733bece4c6197b4abdceac0adf2362f, type: 3}
+      propertyPath: _showIntroCaption
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1468069388218046285, guid: b733bece4c6197b4abdceac0adf2362f, type: 3}
       propertyPath: _arena
       value: 
@@ -12826,8 +12830,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.ProgressSceneBgm
   _condition: {fileID: 2127877509}
-  _beforeMet: {fileID: 11400000, guid: 8552c9860023d954e83abe19acd34a7d, type: 2}
+  _beforeMet: {fileID: 11400000, guid: 2fe841d5e538c6f4b868cc244c531bfa, type: 2}
   _afterMet: {fileID: 11400000, guid: 2fe841d5e538c6f4b868cc244c531bfa, type: 2}
+  _engagement: {fileID: 800820922}
+  _battle: {fileID: 11400000, guid: 8552c9860023d954e83abe19acd34a7d, type: 2}
 --- !u!1 &1584312972
 GameObject:
   m_ObjectHideFlags: 0
@@ -14382,6 +14388,8 @@ MonoBehaviour:
   _barriers: {fileID: 2033353393}
   _map: {fileID: 432820154}
   _centerY: 5.5
+  _introDuration: 0.45
+  _introCenterX: 21.8
 --- !u!114 &2033353393
 MonoBehaviour:
   m_ObjectHideFlags: 0
