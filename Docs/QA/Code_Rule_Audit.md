@@ -150,7 +150,7 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 | F4 **완료** | `ISaveStorage.Delete`, `ISaveStorage.Exists` | 인터페이스에서 뺀다. `Exists`는 구현 안에서만 쓴다. |
 | F5 **완료** | `InGameUI.Notification` | 삭제. 알림은 이벤트로 전달된다. |
 | F6 | `ParallaxLayer`, `TrapBullet*`, `PooledTrapBullet`, `GoalTrigger`, `SpikedBallSwing`, `FireTrap` | `ParallaxLayer`는 쓰는 곳이 없어 지웠다. `TrapBullet*`과 `PooledTrapBullet`은 쓰던 `SampleScene`을 지워 쓰는 곳이 없어 탄환 Prefab과 함께 지웠다. 나머지 셋은 Prefab에만 붙어 있고 빌드 맵에는 없어 랜덤 맵과 함께 둔다. |
-| F7 | `CheckpointAnimatorIndicator`, `ShortcutDoorLock`, `ShortcutDoorSpriteIndicator`, `MapDoor` | **유지.** 5단계 지름길과 8단계 룬석에서 쓴다. |
+| F7 | `CheckpointAnimatorIndicator`, `ShortcutDoorLock`, `ShortcutDoorSpriteIndicator`, `MapDoor` | **유지.** 마일스톤 2단계의 5번 지름길과 8번 룬석에서 쓴다. |
 | F8 | `SoundManager.SetVolume`, `GetVolume` | **유지.** 9단계 옵션 창에서 쓴다. |
 | F9 | `Map/MapRuntime/`, `Map/RoomTemplates/`, `MapManager` | **유지.** 랜덤 맵은 보류 상태로 보존한다. |
 
