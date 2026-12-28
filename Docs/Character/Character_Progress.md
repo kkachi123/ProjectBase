@@ -1,17 +1,13 @@
 # 캐릭터 외형 진행 현황
 
-Player·몬스터·보스·NPC의 외형과 애니메이션의 개발·검증 상태를 정리한다. 외형은 직접 제작한 그림이나 픽셀 에셋을 기본으로 하고, SPUM은 [캐릭터 에셋 기준](../GameDesign/World_Design.md#캐릭터-에셋-기준)에 맞을 때만 쓴다. 동작(FSM)은 [FSM 진행 현황](../FSM/FSM_Progress.md), 장비 데이터·저장은 [진행 시스템 진행 현황](../Progression/Progression_Progress.md)을 따른다.
+Player·몬스터·보스·NPC의 외형과 애니메이션의 개발·검증 상태를 정리한다. 외형은 [캐릭터 에셋 기준](../GameDesign/World_Design.md#캐릭터-에셋-기준)에 따라 Pixelcore로 직접 제작하고, 일부 일반 적만 가진 픽셀 에셋을 쓴다. 동작(FSM)은 [FSM 진행 현황](../FSM/FSM_Progress.md), 강화 조각·저장은 [진행 시스템 진행 현황](../Progression/Progression_Progress.md)을 따른다.
 
 ## 현재 상태
 
-> 2026-12-23 SPUM 기사와 기존 보스를 Pixelcore로 직접 만든 캐릭터로 모두 바꿨다. SPUM 교체 계획은 취소했다. [교체 과정](../GameDesign/Second_Build_Milestones.md#캐릭터-외형-교체-12-22--12-23)
->
-> 2026-12-13 SPUM 제작·클립 재사용·모션 편집 범위를 조사했다. 다른 체크아웃의 Knight 표시에는 SPUM 원본과 동일한 `.meta`가 필요하다. [SPUM 제작 범위 조사](Work/Result/SPUM_Capability_Review.md)
-
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
-| Player | 완료 | Pixelcore로 직접 만든 기사다. `Player.prefab`의 `Visual` 자식이 `Knight_Anim` Controller로 표시한다. 공격별 판정과 가져오기 기준은 [교체 결과](Work/Result/Knight_Player_Replacement_Result.md)에 있다. |
-| Title 기사 | 완료 | Player와 같은 Pixelcore 기사가 모닥불 옆에 앉아 쉰다. `Title.unity`의 `Knight` 오브젝트가 `Knight_Title` Controller로 `Knight_Sit` 클립(8장, 2.4초)을 반복한다. 자세와 규격은 `PixelcoreWork`의 `Knight/DECISIONS.md`에 있다. |
+| Player | 완료 | Pixelcore로 직접 만든 기사다. `Player.prefab`의 `Visual` 자식이 `Knight_Anim` Controller로 표시한다. 공격별 판정과 가져오기 기준은 [교체 결과](Work/Result/Knight_Player_Replacement_Result.md)에 있다. 전체 교체 범위는 [마일스톤](../GameDesign/Second_Build_Milestones.md#캐릭터-외형-교체-12-22--12-23)에 있다. |
+| Title 기사 | 완료 | Player와 같은 Pixelcore 기사가 모닥불 옆에 앉아 쉰다. 기사는 [Title 배경 그림](../GameDesign/Work/Title_Background_Plan.md)에 함께 그려져 있고 별도 오브젝트가 없다. 자세와 규격은 `PixelcoreWork`의 `Knight/DECISIONS.md`에 있다. |
 | Goblin·Skeleton | 보류 | 기존 Sprite 애니메이션을 그대로 쓴다. |
 | FlyingEye | 보류 | 기존 Sprite로 둔다. 다른 교체를 마친 뒤 역할 교체·삭제 여부를 정한다. |
 | 보스 | 완료 | 보스방의 보스가 잿불 악마(`Boss/Cinder/Cinder.prefab`)다. 근거리 3콤보, 갈라지는 불덩이, 도약, 포효, 그로기, 일어남, 사망을 새 그림과 판정으로 연결했다([연결 결과](Work/Result/Cinder_Unity_Connection_Result.md), [동작 제작 결과](Work/Result/Cinder_Animation_Result.md)). 전투 연출은 [보스 전투 연출 계획](../FSM/Work/Boss_Battle_Presentation_Plan.md)에서 다룬다. |
@@ -26,13 +22,10 @@ Player·몬스터·보스·NPC의 외형과 애니메이션의 개발·검증 �
 
 ## 제작 규칙
 
-- SPUM(`@tempAssets/6_Tools/SPUM`) 코드는 수정하지 않는다. 예외로 빌드 오류 때문에 스프라이트 편집기(Beta)의 `SPUM_SpriteEditManager.cs` 한 줄을 고쳤다([4주 차 결과](../GameDesign/Work/Result/Replacement_Polish_Week4_Result.md#검증-결과)).
-- SPUM 캐릭터의 새 동작은 SPUM의 idle 클립을 복사해 부위 Transform 키를 조정해 만들고, SPUM `Resources/CustomAnimation/`에 둔다(작업 원본).
 - 캐릭터 파일은 쓰는 대상을 기준으로 나눈다.
   - 한 캐릭터만 쓰는 그림·클립·Controller·투사체·데이터는 `Assets/Prefabs/Agent/` 아래 그 캐릭터 폴더의 `Sprites/`·`Animations/`·`Projectile/`·`ScriptableObjects/`에 둔다. 새 NPC는 `NPC/이름/`에 둔다.
   - 같은 종류가 함께 쓰는 파일은 상위 폴더에 둔다(예: `Monster/Grounded/Animations/`).
   - 맵과 UI처럼 여러 곳에서 쓰는 그림은 `Assets/Art/`에 둔다.
-- SPUM 클립의 게임용 설정(Loop Time·판정 Event)은 복사본에만 한다. SPUM 원본 Sprite는 복사하지 않고 참조한다.
 
 ## 문서 운영
 

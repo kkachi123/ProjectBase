@@ -26,7 +26,7 @@
 | 진행 조건 장벽 | 진행 중 | C3 → C1 성문과 V2 뒷문을 연결했다. 벽 점프를 얻으면 V2 뒷문이 열리고, 예배당 촛불이 켜지며, 제단에 금빛 검이 나타난다. 뒷문과 제단의 납골당 보스 조건이 남았다. 검증 기록: [뒷문](Refactoring_Log/Fixed_Map_Refactoring_Log.md#22-v2-뒷문), [금빛 검](Refactoring_Log/Fixed_Map_Refactoring_Log.md#24-v2-금빛-검) |
 | 룬석과 떨어지는 발판의 움직임 | 완료 | 룬석은 현재 체크포인트일 때만 켜진다([검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#27-체크포인트-룬석)). 통나무·널빤지는 세 번 떨린 뒤 점점 빨라지며 떨어진다([검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#28-떨어지는-발판)). |
 
-순서는 [2차 마일스톤 2단계](../../GameDesign/Second_Build_Milestones.md#2단계--게임-맵-전환레벨-기믹)를 따른다. 기믹의 역할과 확장 지점은 [월드 설계서 기능 목록](../../GameDesign/World_Design.md#새로-만드는-것)을 따른다.
+순서는 [2차 마일스톤 2단계](../../GameDesign/Second_Build_Milestones.md#2단계--게임-맵-전환레벨-기믹)를 따른다. 기믹의 역할과 확장 지점은 [월드 설계서 기능 목록](../../GameDesign/World_Design.md#2차에서-추가한-기능)을 따른다.
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분하며, 필요한 검증이 남아 있으면 완료로 표시하지 않는다.
 
@@ -35,7 +35,8 @@
 - **랜덤 맵:** 프로젝트 범위에 포함하지 않는다. `MapManager`, `RoomMapFactory`, `MapGenerator`, RoomTemplate 카탈로그, `RoomMapGeneratorWindow`는 코드·데이터만 보존하고 Run에서 분리했다. 랜덤 맵 EditMode 테스트(`Assets/Tests/EditMode/MapGeneration`)와 테스트 전용 `AssemblyInfo.cs`는 삭제했다.
 - **Title 복귀 메뉴:** `AdventureRunManager`가 `Playing` 상태면 `StartRun`을 건너뛰므로, Run 종료 경로 밖에서 Title로 돌아가는 기능은 `ClearRun`을 먼저 호출해야 한다. 일시정지 화면의 Title로가 이 순서를 따른다.
 - **미사용 Goal:** `MapGoal` Prefab(`GoalTrigger`)은 보스 엔딩으로 대체돼 어느 맵에도 배치하지 않는다. 삭제 여부는 별도로 정한다.
-- **쓰지 않게 된 에셋:** 기존 맵을 지우면서 `Assets/Art/Map/FixedMap/Objects/Sprites/`의 `Castle_PillarBroken`·`Castle_PillarIntact`·`Castle_PillarRune`·`Castle_RockHeap`을 쓰는 곳이 없어졌다. 지름길 문의 표시를 맵 그림으로 바꾸면서 `Castle_ArchBarred`도 쓰지 않는다. 삭제 여부는 별도로 정한다. `Skeleton` Prefab은 마을·성 배치에서 쓴다.
+- **지운 에셋:** 쓰는 곳이 없어진 `Assets/Art/Map/FixedMap/Objects/Sprites/`의 `Castle_*` 그림 7장을 지우고, `MapDoor`의 아치 문 그림을 비웠다. `Skeleton` Prefab은 마을·성 배치에서 쓴다.
+- **보물상자 삭제 예정:** 기획에서 보물상자를 뺐다. F4 첫 망루의 빨간 상자가 무기 조각 보상을 대신 보여 주고 있어, 무기 조각 그림을 만들어 `UpgradePickup`에 적용한 뒤 지운다. 순서는 무기 조각 적용 → `AbilityPickup`의 기본 그림(파랑 상자) 비우기 → `Objects/Animations/`의 `Chest*` 9개 삭제 → `Cave Platformer Tileset` 팩 삭제다. 무기 조각의 효과와 획득 기록은 바꾸지 않는다.
 
 ## 관련 문서와 갱신
 

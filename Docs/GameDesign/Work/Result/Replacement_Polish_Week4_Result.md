@@ -10,7 +10,7 @@
 
 | 범위 | 변경 전 | 변경 후 |
 | --- | --- | --- |
-| 지형·배경 | 맵 6개의 `Ground` Tilemap이 충돌과 표시를 함께 맡고, 배경은 단색 Square였다. | 충돌용 `Ground`는 그대로 두고 렌더러만 끈 뒤, 같은 칸을 `WOODS_Ground` RuleTile로 칠한 표시용 `Grid/GroundArt`를 더했다. 배경은 karsiori 숲 레이어 5개 패럴랙스이고, 사당(4)은 보라·보스방(6)은 붉은 색을 곱했다. RuleTile은 네 이웃 조합 16개 규칙으로 다시 만들었다. [WOODS 규칙](../../../BackGround/WOODS_Ground_RuleTile_Draft.md) |
+| 지형·배경 | 맵 6개의 `Ground` Tilemap이 충돌과 표시를 함께 맡고, 배경은 단색 Square였다. | 충돌용 `Ground`는 그대로 두고 렌더러만 끈 뒤, 같은 칸을 `WOODS_Ground` RuleTile로 칠한 표시용 `Grid/GroundArt`를 더했다. 배경은 karsiori 숲 레이어 5개 패럴랙스이고, 사당(4)은 보라·보스방(6)은 붉은 색을 곱했다. RuleTile은 네 이웃 조합 16개 규칙으로 다시 만들었다. 규칙 문서는 `WOODS_Ground_RuleTile_Draft.md`(타일과 함께 삭제) |
 | 오브젝트 | 문·지름길 문·체크포인트·획득 지점·NPC가 기본 도형이었고, 획득 지점은 닿으면 얻었다. | Castle·Cave Sprite와 Animator로 바꿨다. 지름길 문은 Sprite(`ShortcutDoorSpriteIndicator`), 체크포인트는 물 색 애니메이션(`CheckpointAnimatorIndicator`)으로 상태를 보이고, 상자는 `E`로 열면 0.6초 뒤 얻는다. 상호작용 범위와 Collider 크기는 그대로다. |
 | UI | 3주 차 기본 버튼과 화면 배치였다. | 모든 화면을 기사 컨셉 외형으로 바꾸고 보스 체력 바를 추가했다. [UI 디자인 수정 결과](../../../UI/Work/Result/UI_Design_Revision_Result.md) |
 | Player 외형 | 그레이박스 Sprite였다. | SPUM 기사 캐릭터로 바꾸고 조작감·판정은 유지했다. Title 기사도 SPUM이다. 이후 [Pixelcore 캐릭터로 교체](../../Second_Build_Milestones.md#캐릭터-외형-교체-12-22--12-23)했다. |

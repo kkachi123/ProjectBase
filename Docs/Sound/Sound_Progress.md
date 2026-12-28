@@ -4,23 +4,13 @@
 
 ## 현재 상태
 
-> 2026-12-10 3주 차 Cue 기반 재생 구조와 임시 클립을 연결했다. [결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) · [구조](Architecture/Sound_Architecture.md)
->
-> 2026-12-11 4주 차 6단계에서 Cue를 최종 클립으로 바꾸고 남은 재생 지점을 연결했다. [결과](../GameDesign/Work/Result/Replacement_Polish_Week4_Result.md)
->
-> 2026-12-13 발걸음을 SPUM 달리기 클립의 발 닿는 프레임 Event로 바꾸고, 효과음이 겹칠 때 쉬는 AudioSource를 먼저 쓰게 했다.
->
-> 2026-12-14 Cue 점검 창을 만들고 사운드 매칭표의 설명·후보·확인 기록을 옮긴 뒤 매칭표를 삭제했다.
->
-> 2026-12-15 공격·발걸음을 상황별 Cue로 나누고 보스 타격음·투사체 발사/적중음을 더했다. 적중음은 맞은 쪽 피격음으로 정리했다. [결과](Work/Result/Sound_Clip_Matching_Result.md)
-
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
-| 재생 구조 | 완료 | `SoundCue`를 `Managers.Sound`가 재생한다. [구조](Architecture/Sound_Architecture.md) |
-| 배경음 | 구현 완료/검증 필요 | Title, 숲(맵 1·2·3·5), 사당(맵 4), 보스전, 엔딩. 사용자가 듣고 확인한다. |
+| 재생 구조 | 완료 | `SoundCue`를 `Managers.Sound`가 재생한다. [구조](Architecture/Sound_Architecture.md) · [결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) |
+| 배경음 | 구현 완료/검증 필요 | Title, 숲(F1~F4, FT, 보스 처치 뒤 F6), 사당(F5), 보스전(F6, C5), 엔딩. 사용자가 듣고 확인한다. |
 | 효과음 | 구현 완료/검증 필요 | Player·몬스터·보스·함정·맵 오브젝트·UI 재생 지점 연결. 사용자가 듣고 확인한다. |
 | 발걸음 | 구현 완료/검증 필요 | 달리기 클립의 발 닿는 프레임에 발 번호별 Cue(`SFX_Footstep_1`·`_2`)를 재생. 빈도는 사용자가 듣고 확인한다. [구조](Architecture/Sound_Architecture.md#발걸음-경로) |
-| 클립 교체 | 완료 | 모든 Cue의 클립을 골랐다. Mushroom은 제작 전이라 `Mushroom_Attack`만 확인을 미뤘다. [결과](Work/Result/Sound_Reselection_Result.md) |
+| 클립 교체 | 완료 | 모든 Cue의 클립을 골랐다. Mushroom은 제작 전이라 `Mushroom_Attack`만 확인을 미뤘다. [결과](Work/Result/Sound_Reselection_Result.md) · [1차 교체 결과](../GameDesign/Work/Result/Replacement_Polish_Week4_Result.md) |
 | Cue 점검 창 | 완료 | `Window/Custom/Sound Cue Auditor`. [결과](Work/Result/Sound_Clip_Matching_Result.md) · [사용법](Architecture/Sound_Architecture.md#사용법) |
 | 피격 소리 정리 | 완료 | 맞은 쪽이 피격 타격음을 내고 처치 타격에도 낸다. [결과](Work/Result/Sound_Clip_Matching_Result.md) |
 | 추가 재생 지점 | 보류 | 톱날 회전음(맞는 클립 없음). 2차 완성본 뒤로 미뤘다. |

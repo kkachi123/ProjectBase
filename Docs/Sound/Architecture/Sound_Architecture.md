@@ -76,12 +76,12 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    Clip["MOVE 클립<br>OnFootstep(발 번호) Event"] --> Relay["AnimationFootstepRelay<br>Knight/UnitRoot"]
+    Clip["MOVE 클립<br>OnFootstep(발 번호) Event"] --> Relay["AnimationFootstepRelay<br>Player의 Visual"]
     Relay -- "Stepped(발 번호)" --> PSE["PlayerSoundEmitter<br>지상 · 속도 · 착지 후 시간 확인"]
     PSE -- "SFX_Footstep_1 · _2" --> SM[SoundManager]
 ```
 
-- Player `MOVE` 클립(0.333초 반복)은 두 발이 닿는 0초·0.167초에 `OnFootstep` Event가 있고, 정수 인자로 발 번호 0·1을 넘긴다. Animation Event는 Animator가 있는 오브젝트로만 오므로 `AnimationFootstepRelay`가 C# 이벤트로 넘긴다.
+- Player `MOVE` 클립(0.64초 반복)은 두 발이 닿는 0초·0.32초에 `OnFootstep` Event가 있고, 정수 인자로 발 번호 0·1을 넘긴다. Animation Event는 Animator가 있는 오브젝트로만 오므로 `AnimationFootstepRelay`가 C# 이벤트로 넘긴다.
 - `PlayerSoundEmitter`의 `_footsteps`는 발 번호 순서의 Cue 배열이다. 0번 발은 `SFX_Footstep_1`, 1번 발은 `SFX_Footstep_2`를 낸다.
 - `PlayerSoundEmitter`는 지상 상태이고, 수평 속도가 `_footstepMinSpeed`(0.5) 이상이며, 착지 후 `_landFootstepBlock`(0.15초)이 지났을 때만 낸다. 대기·이동 Blend Tree에서는 멈춰 있어도 이동 클립 Event가 올 수 있어 속도로 거른다.
 

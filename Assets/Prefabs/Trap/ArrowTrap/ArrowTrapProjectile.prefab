@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2368168736781786835}
   - component: {fileID: 4899266600497446593}
-  - component: {fileID: 5576706262403668341}
   - component: {fileID: 2675046404012191004}
   - component: {fileID: 7086939970186751125}
   - component: {fileID: 1395028047488630820}
@@ -82,12 +81,12 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 251211433
-  m_SortingLayer: 9
+  m_SortingLayer: 11
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7414840266934643751, guid: 7dc96b0ef54a01b48b42580320dd02d6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a34dac3d5d2143648bb7cad7369bbdb1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 0.2, y: 0.18}
@@ -96,28 +95,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!95 &5576706262403668341
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2667342470399916608}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 376d3130e96da18448f5a23025aeba4f, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!50 &2675046404012191004
 Rigidbody2D:
   serializedVersion: 5
@@ -179,8 +156,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.3125
+  m_Offset: {x: 0.35, y: 0.11}
+  m_Radius: 0.13
 --- !u!114 &1395028047488630820
 MonoBehaviour:
   m_ObjectHideFlags: 0

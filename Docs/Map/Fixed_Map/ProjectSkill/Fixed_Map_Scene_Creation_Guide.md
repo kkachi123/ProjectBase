@@ -15,7 +15,7 @@
 | 오브젝트 | 구성 |
 | --- | --- |
 | `MapRoot` | Scene 루트에 하나만 둔다. `_entryPoints`에 Scene의 `MapEntryPoint`를 모두 할당하고, `_cameraBounds`를 지형 바깥 테두리(벽·바닥 타일 외곽)에 맞춘다. Scene 뷰의 노란 사각형으로 확인한다. |
-| `EntryPoint_{id}` | `MapEntryPoint` 컴포넌트와 고유 `_id`. 위치는 지면에서 1칸 위로 둔다. Player는 아래 1.5칸 안의 바닥을 찾아 그 위에 선다. 떨어지며 도착해야 하는 곳은 바닥에서 1.5칸보다 높게 둔다. 시작 맵은 Run 설정 `_startEntryId`(기본 `Start`)와 같은 id가 있어야 한다. 문으로 들어오는 위치는 `From{출발 맵}`처럼 이름 짓는다. |
+| `EntryPoint_{id}` | `MapEntryPoint` 컴포넌트와 고유 `_id`. 위치는 지면에서 1칸 위로 둔다. Player는 아래 1.5칸 안의 바닥을 찾아 그 위에 선다. 떨어지며 도착해야 하는 곳은 바닥에서 1.5칸보다 높게 둔다. 시작 맵은 Run 설정 `_startEntryId`(기본 `GameStart`)와 같은 id가 있어야 한다. 문으로 들어오는 위치는 `From{출발 맵}`처럼 이름 짓는다. |
 | 지형 | 타일 지형(`Grid/Ground`·`Grid/GroundArt`)이나 구조물 지형(`Solids`·`Structure`)으로 만든다. [3절](#3-지형)을 따른다. |
 | `Door_To_{대상 맵}` | `Assets/Prefabs/Map/FixedMap/MapDoor.prefab`. 바닥(지면 윗면)에 두고 `_targetScene`·`_targetEntryId`를 설정한다. 대상 맵에는 돌아오는 문과 입장 위치를 함께 둔다. |
 | `Doorway_To_{대상 맵}` | 맵에 문 그림이 이미 있을 때 쓰는 문. `MapDoor`에서 그림만 뺀 `Assets/Prefabs/Map/FixedMap/MapDoorway.prefab`을 문 그림의 가운데 바닥에 둔다. 설정은 `MapDoor`와 같다. |
@@ -60,7 +60,6 @@
 - **좌우:** 바닥을 카메라 경계 밖으로 3칸 이상 잇고, 그 끝에 벽을 세운다. `MapEdgeExit`은 경계에서 1칸 바깥, 벽 안쪽에 두고 맵 높이를 모두 덮는다. 벽은 쫓아온 몬스터가 떨어지는 것도 막는다.
 - **상하:** 통로 폭에 맞춰 경계에서 2칸 바깥에 둔다. 아래에서 올라오는 맵의 입장 위치는 구멍 위가 아니라 옆 바닥에 둔다. 구멍 위에 두면 다시 떨어져 두 맵을 반복해서 오간다.
 - **입장 위치:** 경계에서 1.5칸 안쪽에 두고, id는 `From{출발 맵}`(예: `FromF2`)으로 짓는다.
-- **타일 충돌:** 스크립트로 타일을 바꾸면 저장된 충돌 모양이 그대로 남는다. `TilemapCollider2D`를 껐다 켠 뒤 `ProcessTilemapChanges`와 `CompositeCollider2D.GenerateGeometry`를 부르고 저장한다.
 - **조건이 있는 길:** 가장자리 앞을 장벽으로 막는다.
 
 ### 가시 복귀 지점
@@ -124,7 +123,7 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 
 | 대상 | Sprite | 배율 | 애니메이션 |
 | --- | --- | --- | --- |
-| `MapDoor` | `Castle_ArchOpen` | 1 | 없음 |
+| `MapDoor` | 없음. 그림이 필요하면 `Visual`에 넣는다 | — | 없음 |
 | `ShortcutDoor` | 없음. 맵에 놓은 문 그림을 쓴다 | — | 없음 |
 | `MapCheckpoint` | 룬석 `Checkpoint_RuneStone`, 빛 `Checkpoint_RuneLight` | 1 | `Checkpoint_Rune` |
 | `AbilityPickup` | Cave `objects_misc_animated`의 파랑 상자 | 2 | `Chest`(반짝임 반복 → `Open` 트리거로 열기) |
@@ -132,10 +131,10 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 | `HealthShardPickup` | 붉은 보석(`Village_HouseInReward`)과 오라(`HealthShard_Aura`) | 1 | `Village_Relic` Controller를 쓰고 보석 밑면이 루트 위치다. 바닥에서는 0.4 위에, 받침 위에서는 받침 높이에 둔다. 그리기 순서는 벽·가림막보다 뒤로 맞춘다 |
 | `GuideNPC` | 사제 `Priest_Idle_Sheet`. 발밑이 루트 위치이고 왼쪽을 본다. 오른쪽을 보게 하려면 배치에서 `Visual`의 Flip X를 끈다 | 1(PPU 32) | `Priest_Anim` |
 
-- Castle Sprite는 `Assets/Art/Map/FixedMap/Objects/Sprites/`에 잘라 둔 PNG이고 피벗이 아래 가운데라 바닥 높이에 그대로 둔다. 원본은 `@tempAssets/1_BackGrounds/Pixel2DCastleTileset/Sprites/Sliced/env_objects.png`이다.
+- 오브젝트 Sprite는 `Assets/Art/Map/FixedMap/Objects/Sprites/`에 둔다.
 - 애니메이션은 `Assets/Art/Map/FixedMap/Objects/Animations/`의 클립과 Animator Controller다. Animator는 `Visual`에 붙이고 Sprite만 바꾼다. 상자 색은 기본 `Chest` Controller(파랑)의 클립만 바꾼 Override Controller로 만든다.
-- 상자의 루트는 지면 높이에 두고, 그림(`Visual`)과 Collider는 0.5칸 위에 있다.
-- `@tempAssets/7_UI`의 팩은 교체 예정이라 맵 오브젝트에 쓰지 않는다.
+- 상자의 루트는 지면 높이에 두고, 그림(`Visual`)과 Collider는 0.5칸 위에 있다. 보물상자는 무기 조각 그림이 나올 때까지만 쓰는 임시 표시이므로 새로 배치하지 않는다([삭제 예정](../Fixed_Map_Progress.md#보류의존성)).
+- `@tempAssets/7_UI`의 UI 팩 그림은 맵 오브젝트에 쓰지 않는다.
 
 ### 레버와 연동 대상
 

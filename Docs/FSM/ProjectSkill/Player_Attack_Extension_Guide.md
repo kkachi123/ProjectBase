@@ -102,7 +102,7 @@ Clip End → OnAnimationEnded → AnimationEndTransition → State.Exit → 전�
 
 1. GroundCombo에 장착한 SO의 타격 배열에 새 단계 `AttackHitData`를 추가한다. 별도 단계 SO는 생성하지 않는다.
 2. 해당 Clip, 콤보 전이, `ComboStep` Entry 전이를 Animator에 연결하고, 타격 Event에 새 단계 번호, Clip 끝에 종료 Event를 넣는다.
-3. 지상 전략은 `1..Hits.Count`만 처리한다. **0·음수·범위 초과는 무시**하며 인자 0을 첫 공격으로 해석하지 않는다.
+3. 타격 Event의 번호는 `1..Hits.Count` 안에서만 쓴다. **0이나 범위를 벗어난 번호를 거르지 않으므로 잘못 넣으면 오류가 난다.** 첫 공격은 0이 아니라 1이다.
 4. 배열의 마지막 타가 `Finisher Ability`로 잠긴다. 타를 추가하면 `IsFinisherUnlocked` 조건도 새 마지막 타로 가는 전이로 옮긴다.
 5. 같은 단계에서 여러 타격 Event가 필요하면 모두 같은 단계 번호를 사용한다. 단계별 Stamina 추가 소비는 현재 정책에 포함되지 않는다.
 
@@ -175,7 +175,7 @@ Base Layer
 | --- | --- |
 | 타격 | `OnAnimationOnFrame(int intParameter)` → Controller.OnAnimationEvent → AttackState.OnAttackFrame |
 | 현재 지상 1·2·3타 | 각각 정수 1·2·3, 단계마다 1회 |
-| 공중 타격 | 전략이 단계 인자를 무시하고 모든 타격 Event 처리(`ATTACK_AIR` 회전마다 1회, 3회) |
+| 공중 타격 | 전략이 단계 인자를 무시하고 모든 타격 Event 처리(`Knight_AirAttack`에 1회) |
 | 종료 | `OnAnimationEnd()` → `AnimationEndTransition`. Player는 종료 시점의 접지 여부에 따라 Grounded 또는 Fall 복귀 |
 
 - 지정 모션의 실제 타격 프레임에 OnAnimationOnFrame Event를 배치한다. 타격 횟수와 Event 개수를 맞춘다. 새로운 전략의 정수 해석은 명시하고 기존 지상 전략에는 반드시 유효한 1부터 시작하는 SO 단계 번호를 전달한다.
@@ -203,5 +203,3 @@ Base Layer
 Play 검증 상황과 기대 결과를 안내한 뒤 Unity CLI `eval`과 Input System 가상 입력으로 State·Animator·Stamina·Console을 확인한다. 검증 후 입력을 해제하고 가상 기기를 제거한다. 컴파일 성공과 실제 동작 확인을 구분해 보고한다.
 
 완료 보고에는 역할·발동 입력, 지정 모션과 연결한 Animator 경로·모션값, SO·Event 정수/시점, 변경 파일, 검증 결과와 필요한 수동 설정만 남긴다. Editor 연결이 안 되면 미완료 연결 위치·조건·값을 구체적으로 안내하고 완료로 표시하지 않는다.
-
-기존 Agent/Flying 계획의 AgentCombatHandler·범용 전략 예시는 현재 API와 다르다. Player 작업에 재도입하지 말고 위 소스와 이 가이드를 기준으로 한다.

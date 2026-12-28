@@ -1,5 +1,7 @@
 # 맵 조합 진행 현황
 
+> 랜덤 맵은 프로젝트 범위에서 뺐다. 이 문서는 보존용이며 남은 항목은 진행하지 않는다. 현재 맵은 [고정 맵 진행 현황](../Fixed_Map/Fixed_Map_Progress.md)을 따른다.
+
 이 문서는 맵 조합의 구현과 검증 범위를 기록한다. 전체 진행은 [맵 작업 진행 현황](../Map_Progress.md), 코드와 사용 방법은 [맵 조합 코드 구조](Map_Assembly_Code_Guide.md)와 [맵 연결 계획](Map_Planning_Guide.md)을 참고한다.
 
 ## 완료한 기본 단계
