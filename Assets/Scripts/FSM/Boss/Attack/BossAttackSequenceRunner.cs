@@ -6,23 +6,10 @@ namespace ProjectRE
     /// <summary>보스 한 개체의 패턴 선택, 진행과 재사용 시각을 관리한다.</summary>
     internal sealed class BossAttackSequenceRunner
     {
-        private sealed class Sequence
-        {
-            public readonly IReadOnlyList<BossAttackSO> Steps;
-            public readonly BossAttackRange Ranges;
-
-            /// <summary>패턴의 단계 순서와 시작 거리 구간을 담는다.</summary>
-            public Sequence(IReadOnlyList<BossAttackSO> steps, BossAttackRange ranges)
-            {
-                Steps = steps;
-                Ranges = ranges;
-            }
-        }
-
-        private readonly List<Sequence> _sequences = new();
-        private readonly List<Sequence> _eligible = new();
+        private readonly List<BossAttackSequenceSO> _sequences = new();
+        private readonly List<BossAttackSequenceSO> _eligible = new();
         private readonly float _attackInterval;
-        private Sequence _current;
+        private BossAttackSequenceSO _current;
         private BossAttackSO _lastFirstAttack;
         private int _stepIndex;
         private float _readyAt;
@@ -32,23 +19,20 @@ namespace ProjectRE
 
         public bool HasSequence => _current != null;
 
-        /// <summary>패턴의 공격 순서와 시작 가능한 거리 구간을 등록한다.</summary>
-        public void Add(IReadOnlyList<BossAttackSO> steps, BossAttackRange ranges)
-        {
-            _sequences.Add(new Sequence(steps, ranges));
-        }
+        /// <summary>원본 패턴의 순서와 선택 조건을 읽기 전용으로 참조한다.</summary>
+        public void Add(BossAttackSequenceSO sequence) => _sequences.Add(sequence);
 
-        /// <summary>새 패턴만 거리 구간으로 선택하고 현재 단계의 장착 원본을 반환한다.</summary>
-        public BossAttackSO PrepareStep(BossAttackRange range, float now)
+        /// <summary>새 패턴만 거리와 페이즈로 선택하고 현재 단계의 장착 원본을 반환한다.</summary>
+        public BossAttackSO PrepareStep(BossAttackRange range, BossPhase phase, float now)
         {
             if (!HasSequence)
             {
                 if (now < _readyAt)
                     return null;
 
-                CollectCandidates(range, false);
+                CollectCandidates(range, phase, false);
                 if (_eligible.Count == 0)
-                    CollectCandidates(range, true);
+                    CollectCandidates(range, phase, true);
                 if (_eligible.Count == 0)
                     return null;
 
@@ -59,12 +43,13 @@ namespace ProjectRE
             return _current.Steps[_stepIndex];
         }
 
-        /// <summary>현재 거리 구간에서 첫 공격이 다른 패턴을 우선하고 대안이 없으면 반복을 허용한다.</summary>
-        private void CollectCandidates(BossAttackRange range, bool allowRepeat)
+        /// <summary>현재 페이즈와 거리에서 첫 공격이 다른 패턴을 우선하고 대안이 없으면 반복을 허용한다.</summary>
+        private void CollectCandidates(BossAttackRange range, BossPhase phase, bool allowRepeat)
         {
             _eligible.Clear();
             foreach (var sequence in _sequences)
-                if ((sequence.Ranges & range) != 0 && (allowRepeat || sequence.Steps[0] != _lastFirstAttack))
+                if ((sequence.Phases & phase) != 0 && (sequence.Ranges & range) != 0 &&
+                    (allowRepeat || sequence.Steps[0] != _lastFirstAttack))
                     _eligible.Add(sequence);
         }
 

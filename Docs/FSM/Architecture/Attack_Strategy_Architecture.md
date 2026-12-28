@@ -112,7 +112,7 @@ classDiagram
 
 ```mermaid
 flowchart LR
-    Pick["패턴 선택<br>수평 거리·직전 첫 공격"] --> Prep["단계 예약<br>장착 슬롯"]
+    Pick["패턴 선택<br>페이즈·수평 거리·직전 첫 공격"] --> Prep["단계 예약<br>장착 슬롯"]
     Prep --> Exec["Attack State<br>단계 실행"]
     Exec --> Result["단계 결과"]
     Result -- "남은 단계" --> Prep
@@ -122,7 +122,7 @@ flowchart LR
 | 클래스 | 역할 |
 | --- | --- |
 | `BossAttackHandler` | `BossAttackSO`를 Animator 타입과 함께 장착 슬롯으로 만든다. 패턴 단계를 슬롯에 연결하고, 전이 평가 전에 취소를 판단한다. |
-| `BossAttackSequenceSO` | 장착 원본의 단계 순서와 시작 가능한 거리 구간을 `BossAttackRange` 플래그로 저장한다. 반복 단계는 같은 슬롯의 복제본을 쓴다. |
+| `BossAttackSequenceSO` | 장착 원본의 단계 순서와 시작 거리(`BossAttackRange`)와 허용 페이즈(`BossPhase`, 기본 All)를 저장한다. 반복 단계는 같은 슬롯의 복제본을 쓴다. |
 | `BossAttackSequenceRunner` | 개체별로 직전에 시작한 패턴의 첫 공격 원본, 현재 단계와 공통 회복 종료 시각을 관리한다. |
 | `BossAttackSO` | 실행 결과를 실행 중·정상 완료·착지 시간 초과로 구분한다. |
 
@@ -133,7 +133,7 @@ flowchart LR
 | C | 던지기 2회 | 4.8 초과 |
 | D | 연속 도약 | 모든 거리 |
 
-공통 회복 후 Handler가 수평 거리를 분류한다. 원거리에는 상한이 없다. 직전과 첫 공격이 다른 후보가 있으면 그 후보들 중에서, 없으면 해당 구간의 전체 후보 중에서 균등하게 선택한다. 첫 단계 실행 시 원본을 기억한다. 거리 변화는 후속 단계를 끊지 않는다.
+공통 회복 후 Handler가 수평 거리 구간과 `CurrentPhase`(초기 First)를 전달한다. Runner는 새 패턴을 고를 때만 두 조건을 함께 검사한다. 원거리에는 상한이 없다. 직전과 첫 공격이 다른 후보가 있으면 그 후보들 중에서, 없으면 해당 구간의 전체 후보 중에서 균등하게 선택한다. 첫 단계 실행 시 원본을 기억한다. 거리·페이즈 변화는 후속 단계를 끊지 않는다.
 
 ### 초기화와 종료
 
@@ -156,7 +156,7 @@ flowchart LR
 - **착지 구분** `GroundedBossLeapAttackSO`는 착지할 때 `IsTravelLeap`을 Animator의 `IsTravelLanding`으로 알린다. 기본은 공격 착지(`Jump Landing`)이고, `GroundedBossBounceAttackSO`가 시작 벽으로 가는 준비 도약만 이동 착지(`Jump Touchdown`)로 지정한다. 이동 착지에는 타격, 후속 탄환, 화면 흔들림이 없다. 두 도약의 타격 범위는 용암에 맞춘 앞 3.9, 뒤 3.4, 높이 2.1이며 점프로 피할 수 있다.
 - **포효** 잿불 악마의 포효는 `GroundedBossStrikeSO` 데이터로 만든다. 불길은 `Visual`의 자식 `HowlFireBack`(보스 뒤)과 `HowlFireFront`(보스 앞)를 포효 클립이 0.91초부터 재생한다. 타격은 불길이 앞뒤 3.3까지 퍼진 0.99초에 한 번이며 범위는 앞뒤 4, 높이 2.1이다. 점프로 피할 수 있고 남은 불길에는 피해가 없다.
 - **단발 타격** `GroundedBossStrikeSO`·`GroundedBossProjectileAttackSO`는 `GroundedBossBoxAttackSO.TryApplyHitOnce`로 실행당 한 번만 타격한다. Strike는 설정한 넉백 배율과 수평 밀기를 넘긴다. 투사체 공격은 타격 목록을 비우면 근접 피해 없이 발사만 한다. 직접 타격은 경고 없이 타격 프레임에 처리하며 착지 타격을 포함해 SO의 `_impactSound`를 재생한다.
-- **투사체 경고** `BossAttackSO`는 경로를 준비하는 후속 전략을 개체별로 복제하고 주 공격과 함께 해제한다. `BossLaneProjectileFollowUpSO`는 하단·중단·상단 중 한 곳을 비우고 두 발사 위치를 저장한다. `BoxCast`로 장애물까지 계산한 두 경로를 `AttackRangeIndicator2D` 한 개로 표시한다. 발사와 취소 때 두 경고를 함께 지운다.
+- **투사체 경고** `BossAttackSO`는 장착한 모든 후속 전략을 주 공격 실행본마다 복제하고 주 공격과 함께 해제한다. `BossLaneProjectileFollowUpSO`는 하단·중단·상단 중 한 곳을 비우고 두 발사 위치를 저장한다. `BoxCast`로 장애물까지 계산한 두 경로를 `AttackRangeIndicator2D` 한 개로 표시한다. 발사와 취소 때 두 경고를 함께 지운다.
 - **불덩이 발사** 불덩이의 판정 높이는 1.4다. 하단을 비울 때는 보스 원점 기준 높이 2.1부터, 상단을 비울 때는 0.05부터 두 불덩이를 붙인다. 중단을 비울 때는 0.05~1.45와 4.2~5.6에 발사한다. 공중 Dash로 몸통을 두 불덩이 사이에 유지해 통과할 수 있다. 발사음은 한 쌍당 한 번 재생한다. 각 불덩이는 속도 10으로 최대 2.4초간 직진하며 보스의 공격 종료와 독립적으로 충돌을 처리한다.
 - **갈라지는 불덩이** 후속 전략은 두 불덩이를 직진 시작점(앞 6.5)에 생성한다. `SplitProjectile2D`는 이 위치를 도착점으로 기억하고 던진 손(앞 3.8, 높이 3.5)으로 옮겨 0.27초 동안 벌어진다. 벌어지는 동안 판정을 끄고 도착하면 켜므로 피해 구간이 경고와 일치한다. 벽 때문에 직진 시작점이 당겨지면 손 위치도 그보다 멀지 않게 당긴다.
 - **후속 공격:** 주 전략이 타격 판정 직후 `ExecuteFollowUp()`으로 `BossFollowUpAttackSO`를 실행한다. 잿불 악마는 던지는 순간 불덩이를, 실제 착지 타격 직후 어깨 탄환을 시작한다. 탄환 전략은 체력 구간을 고르고 `PooledBulletEmitter2D`에 발사를 요청한다. [투사체 ObjectPool](Projectile_Pooling_Architecture.md)
@@ -170,5 +170,5 @@ flowchart LR
 | Player 공격 | `PlayerAttackSO` 파생을 만들고 `PlayerAttackHandler`에 장착한다. [Player 공격 확장](../ProjectSkill/Player_Attack_Extension_Guide.md) |
 | 일반 몬스터 공격 | 이동 방식에 맞는 `EnemyAttackSO` 파생(지상·비행)을 만들어 장착한다. 기존 State·Handler는 고치지 않는다. |
 | 보스 공격·후속 공격 | `BossAttackSO` 또는 `BossFollowUpAttackSO` 파생을 만들어 슬롯에 장착한다. |
-| 보스 공격 패턴 | `BossAttackSequenceSO`에 장착된 공격 원본의 순서와 시작 구간을 설정하고 보스의 패턴 목록에 추가한다. Handler에서 근거리·중거리 상한을 정하고 선택한 보스의 Gizmo에서 구간별 후보를 확인한다. |
+| 보스 공격 패턴 | `BossAttackSequenceSO`에 장착된 공격 원본의 순서와 시작 구간·허용 페이즈를 설정하고 보스의 패턴 목록에 추가한다. Handler에서 근거리·중거리 상한을 정하고 선택한 보스의 Gizmo에서 구간별 후보를 확인한다. |
 | 사각형 타격 편집 | 공통 타격 배열과 `IAttackBoxSource`를 쓰면 [Combat Editor](Combat_Editor_Architecture.md)에 나온다. |

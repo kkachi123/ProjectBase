@@ -27,10 +27,11 @@ namespace ProjectRE
         private BossAttackSequenceRunner _sequenceRunner;
         private float _direction;
 
+        internal BossPhase CurrentPhase { get; set; } = BossPhase.First;
         internal bool HasSequence => _sequenceRunner.HasSequence;
         internal bool IsComplete => ActiveAttack.IsComplete;
 
-        /// <summary>공격 원본마다 실행 슬롯을 준비하고 패턴을 개체에 등록한다.</summary>
+        /// <summary>공격 원본마다 실행 슬롯을 준비하고 거리와 페이즈별 패턴을 등록한다.</summary>
         internal void Initialize(ICombatAnimation animation, BossAttackContext context)
         {
             _animation = animation;
@@ -44,7 +45,7 @@ namespace ProjectRE
             }
 
             foreach (var sequence in _attackSequences)
-                _sequenceRunner.Add(sequence.Steps, sequence.Ranges);
+                _sequenceRunner.Add(sequence);
         }
 
         IEnumerable<(AgentAttackSO Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
@@ -75,10 +76,10 @@ namespace ProjectRE
             return distance <= _middleDistance ? BossAttackRange.Middle : BossAttackRange.Far;
         }
 
-        /// <summary>거리 구간에 맞는 패턴 단계의 장착 슬롯과 이번 실행 방향을 예약한다.</summary>
+        /// <summary>거리와 페이즈에 맞는 패턴 단계의 장착 슬롯과 이번 실행 방향을 예약한다.</summary>
         internal bool TryPrepareAttack(float distance, float direction, float now)
         {
-            var source = _sequenceRunner.PrepareStep(GetRange(distance), now);
+            var source = _sequenceRunner.PrepareStep(GetRange(distance), CurrentPhase, now);
             if (source == null)
                 return false;
 

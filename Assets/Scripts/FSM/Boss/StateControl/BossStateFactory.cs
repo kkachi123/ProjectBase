@@ -4,51 +4,52 @@ namespace ProjectRE
     using System.Collections.Generic;
     using UnityEngine;
 
-    internal sealed class GroundedBossStateData : StateFactoryData
+    internal sealed class BossStateData : StateFactoryData
     {
         public Transform Owner { get; set; }
-        public GroundDetector Ground { get; set; }
+        public Func<bool> CanStartAttack { get; set; }
+        public Func<bool> CanStagger { get; set; }
         public BossEncounter Encounter { get; set; }
         public BossEngagement Engagement { get; set; }
         public float StaggerHealthPercent { get; set; }
         public float StaggerDuration { get; set; }
-        public GroundedBossAnimator BossAnimator { get; }
+        public ICombatAnimation CombatAnimation { get; set; }
         public BossAttackHandler Attack { get; set; }
         public override IAgentMovementStop MovementStop { get; }
 
         // 사망 시 이동을 멈출 부품과 모션 제어기를 연결한다.
-        public GroundedBossStateData(GroundedBossAnimator animator, IAgentMovementStop movementStop)
+        public BossStateData(AgentAnimator animator, IAgentMovementStop movementStop)
         {
             MovementStop = movementStop;
-            BossAnimator = animator;
+
             Animator = animator;
         }
     }
 
-    /// <summary>지상 보스의 대기·공격 전이를 보스 공용 State에 연결한다.</summary>
-    internal sealed class GroundedBossStateFactory : AgentStateFactory<GroundedBossStateData>
+    /// <summary>보스별 진입 조건으로 공용 전이를 구성한다.</summary>
+    internal sealed class BossStateFactory : AgentStateFactory<BossStateData>
     {
-        /// <summary>공용 피격을 그로기로 교체하고 대기와 공격을 등록한다.</summary>
-        protected override void AddAgentStates(GroundedBossStateData data, Dictionary<Type, AgentStateBase> states)
+        /// <summary>보스 그로기·대기·공격을 등록한다.</summary>
+        protected override void AddAgentStates(BossStateData data, Dictionary<Type, AgentStateBase> states)
         {
-            states[typeof(HitState)] = new GroundedBossStaggerState(data);
+            states[typeof(HitState)] = new BossStaggerState(data);
             states.Add(typeof(BossIdleState), new BossIdleState());
-            states.Add(typeof(AttackState), new BossAttackState(data.BossAnimator, data.Attack,
+            states.Add(typeof(AttackState), new BossAttackState(data.CombatAnimation, data.Attack,
                 () => data.Attack.HasSequence && !data.Health.IsDead.Value && data.Encounter.HasLivingPlayer));
         }
 
         /// <summary>사망, 그로기, 공격 진행 순으로 전이를 평가한다.</summary>
-        protected override void ConfigureTransitions(GroundedBossStateData data, Dictionary<Type, AgentStateBase> states)
+        protected override void ConfigureTransitions(BossStateData data, Dictionary<Type, AgentStateBase> states)
         {
             foreach (var entry in states)
                 if (entry.Key != typeof(DeathState))
                     entry.Value.AddTransition(new DeathTransition(data.Health.IsDead));
 
             var engagement = data.Engagement;
-            var stagger = (GroundedBossStaggerState)states[typeof(HitState)];
+            var stagger = (BossStaggerState)states[typeof(HitState)];
 
             // 준비가 끝난 교전에서 접지한 보스의 현재 체력 비율을 확인한다.
-            bool CanStagger() => !stagger.HasStaggered && engagement.IsReady && data.Ground.IsGrounded &&
+            bool CanStagger() => !stagger.HasStaggered && engagement.IsReady && data.CanStagger() &&
                 data.Health.CurrentHealth.Value <= data.Health.MaxHealth * data.StaggerHealthPercent / 100f;
 
             var idle = states[typeof(BossIdleState)];
@@ -66,10 +67,10 @@ namespace ProjectRE
                 () => !engagement.IsReady || stagger.IsFinished));
         }
 
-        /// <summary>접지와 Animator 재진입 조건을 충족하면 수평 거리로 공격을 예약한다.</summary>
-        private static bool TryPrepareAttack(GroundedBossStateData data)
+        /// <summary>보스별 공격 시작 조건을 충족하면 수평 거리로 공격을 예약한다.</summary>
+        private static bool TryPrepareAttack(BossStateData data)
         {
-            if (!data.Ground.IsGrounded || !data.BossAnimator.CanStartAttack)
+            if (!data.CanStartAttack())
                 return false;
 
             float deltaX = data.Encounter.PlayerPosition.x - data.Owner.position.x;

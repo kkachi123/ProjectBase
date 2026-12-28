@@ -61,10 +61,12 @@ flowchart LR
         OTP["OneTimePickup<br>AbilityPickup · UpgradePickup"]
         SDL[ShortcutDoorLock]
         BDR[BossDefeatRecord]
+        BDL[BossDefeatOnLoad]
         MC[MapCheckpoint]
     end
     OTP -- "AddRecord(맵/_id)" --> WS[WorldState]
     SDL -- "AddRecord(Shortcut/Id)" --> WS
+    BDL -- "Awake에서 HasRecord" --> WS
     BDR -- "AddRecord · SetCheckpoint" --> WS
     MC -- SetCheckpoint --> WS
     OTP -- 알림 문구 --> PN[ProgressNotifications] --> UN[UINotificationController]
@@ -79,7 +81,8 @@ flowchart LR
 | `ProgressNotifications` | `Progression` | `Managers.Notifications`. 획득 알림 문구를 HUD 알림에 전달한다. |
 | `DoorLock`·`ShortcutDoorLock`·`ConditionDoorLock` | `Map/FixedMap` | 문의 잠금. `DoorLock`이 막혔을 때의 안내 대사를 맡고, 구현 클래스가 통과 규칙을 정한다. `ShortcutDoorLock`은 여는 쪽 문을 처음 통과할 때 기록하고, `ConditionDoorLock`은 진행 조건을 만족하면 통과시킨다. |
 | `BreakableWall`·`BreakableWallFeedback` | `Map/FixedMap` | `BreakableWall`은 Player 공격을 받은 횟수를 세고 다 맞으면 `맵 Scene 이름/Id`로 기록한다. `BreakableWallFeedback`은 맞을 때와 부서질 때의 파편·소리·화면 흔들림을 낸다. |
-| `BossDefeatRecord` | `Map/FixedMap` | 보스가 죽으면 처치를 기록하고 지정 입장 위치를 체크포인트로 등록한다. 이미 처치했으면 `Awake`에서 보스를 끈다. 보스는 `BossProfile`로 구분한다. |
+| `BossDefeatRecord` | `Map/FixedMap` | 보스가 죽으면 처치를 기록하고 지정 입장 위치를 체크포인트로 등록한다. |
+| `BossDefeatOnLoad` | `Map/FixedMap` | `Awake`에서 같은 `BossProfile`의 기록을 한 번 읽고 이미 처치한 보스만 끈다. 사망 중 기록 변경에는 반응하지 않는다. |
 | `ProgressCondition`·`BossDefeatedCondition`·`LeverPulledCondition`·`ShortcutOpenCondition`·`WallBrokenCondition`·`AbilityUnlockedCondition` | `Progression/Condition` | 월드 상태로 판단하는 진행 조건과 보스 처치·레버·지름길·부서진 벽·능력 조건. |
 | `ProgressReaction` | `Progression/Condition` | 맵이 시작될 때와 `Changed` 때 조건 결과를 구현 클래스에 넘긴다. `ProgressStateObjects`는 오브젝트를 켜고 끄고, `ProgressMover`는 대상을 두 자세 사이에서 움직이고, `ProgressSceneBgm`은 배경음을 고른다. |
 | `MapCheckpoint` | `Map/FixedMap` | 닿으면 체력 회복과 체크포인트 등록. 현재 체크포인트인지는 `CheckpointAnimatorIndicator`가 룬석 Animator에 넘긴다. |

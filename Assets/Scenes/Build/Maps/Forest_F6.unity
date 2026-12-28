@@ -6891,7 +6891,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1686075041475071141, guid: b733bece4c6197b4abdceac0adf2362f, type: 3}
   m_PrefabInstance: {fileID: 800820921}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 800820925}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ba8baec052989ae4a8cc251a9c2dec43, type: 3}
@@ -6902,7 +6902,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2814019332811544012, guid: b733bece4c6197b4abdceac0adf2362f, type: 3}
   m_PrefabInstance: {fileID: 800820921}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 800820925}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cc2ebb9fd1f6b95419d0f894daf221db, type: 3}
@@ -6911,6 +6911,11 @@ MonoBehaviour:
 --- !u!4 &800820924 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7298775182392067276, guid: b733bece4c6197b4abdceac0adf2362f, type: 3}
+  m_PrefabInstance: {fileID: 800820921}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &800820925 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6486683030540761018, guid: b733bece4c6197b4abdceac0adf2362f, type: 3}
   m_PrefabInstance: {fileID: 800820921}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &824157714
@@ -14335,6 +14340,7 @@ GameObject:
   - component: {fileID: 2033353395}
   - component: {fileID: 2033353393}
   - component: {fileID: 2033353392}
+  - component: {fileID: 2033353397}
   m_Layer: 0
   m_Name: BossArena
   m_TagString: Untagged
@@ -14425,6 +14431,20 @@ MonoBehaviour:
     y: 2
     width: 24
     height: 6
+--- !u!114 &2033353397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2033353390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96e87ba9782d89645a1e31517ffab994, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossDefeatOnLoad
+  _boss: {fileID: 11400000, guid: bd23dea39a9d77a47a0a8fea1bdbfab3, type: 2}
+  _target: {fileID: 800820925}
 --- !u!1 &2035427498
 GameObject:
   m_ObjectHideFlags: 0

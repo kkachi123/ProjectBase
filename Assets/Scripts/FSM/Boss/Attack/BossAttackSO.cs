@@ -18,17 +18,17 @@ namespace ProjectRE
         private BossAttackContext _attackContext;
 
         private BossFollowUpAttackSO _runtimeFollowUp;
-        protected BossFollowUpAttackSO FollowUpAttack => _runtimeFollowUp ?? _followUpAttack;
+        protected BossFollowUpAttackSO FollowUpAttack => _runtimeFollowUp;
         protected float AttackDirection { get; private set; }
         internal BossAttackResult Result { get; private set; }
         internal float FinishedAt { get; private set; }
         internal bool IsComplete => Result != BossAttackResult.Running;
 
-        /// <summary>공격 참조를 연결하고 발사 경로를 기억하는 후속 전략만 개체별로 복제한다.</summary>
+        /// <summary>공격 참조를 연결하고 장착한 후속 전략을 개체별로 복제한다.</summary>
         internal void Initialize(BossAttackContext context)
         {
             _attackContext = context;
-            if (_followUpAttack is IBossFollowUpPathPreview)
+            if (_followUpAttack != null)
                 _runtimeFollowUp = Instantiate(_followUpAttack);
             OnInitialize(context);
         }

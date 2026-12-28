@@ -17,7 +17,7 @@ namespace ProjectRE
         private float _staggerHealthPercent = 50f;
         [SerializeField, Min(0.1f)] private float _staggerDuration = 1f;
 
-        /// <summary>전투 부품과 그로기 발동 비율·지속 시간을 상태 구성에 전달한다.</summary>
+        /// <summary>공용 상태에 지상 공격과 그로기의 진입 조건을 각각 전달한다.</summary>
         internal override BossCombatRuntime Build(Health health, IAnimationEventSource animationEvents)
         {
             var animator = GetComponent<GroundedBossAnimator>();
@@ -34,10 +34,12 @@ namespace ProjectRE
                 GetComponent<AgentMeleeHitHandler2D>(), animator.SetJumpAirborne, animator.SetTravelLanding,
                 _projectilePathIndicator));
 
-            var states = new GroundedBossStateFactory().CreateStates(new GroundedBossStateData(animator, motor)
+            var states = new BossStateFactory().CreateStates(new BossStateData(animator, motor)
             {
                 Owner = transform,
-                Ground = ground,
+                CombatAnimation = animator,
+                CanStartAttack = () => ground.IsGrounded && animator.CanStartAttack,
+                CanStagger = () => ground.IsGrounded,
                 Encounter = encounter,
                 Engagement = engagement,
                 StaggerHealthPercent = _staggerHealthPercent,

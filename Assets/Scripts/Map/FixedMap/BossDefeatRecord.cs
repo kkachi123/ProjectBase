@@ -4,7 +4,6 @@ namespace ProjectRE
 
     /// <summary>
     /// 보스 처치를 월드 상태에 기록하고 지정한 입장 위치를 체크포인트로 등록한다.
-    /// 이미 처치했으면 보스의 Start 전에 보스를 끈다.
     /// </summary>
     public class BossDefeatRecord : MonoBehaviour
     {
@@ -15,12 +14,6 @@ namespace ProjectRE
         [SerializeField] private MapEntryPoint _checkpointEntry;
 
         private string RecordKey => MapRecordKey.ForBoss(_boss);
-
-        private void Awake()
-        {
-            if (Managers.Instance.World.HasRecord(RecordKey))
-                _bossHealth.gameObject.SetActive(false);
-        }
 
         private void Start()
         {

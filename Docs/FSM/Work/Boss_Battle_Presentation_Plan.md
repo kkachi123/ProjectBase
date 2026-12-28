@@ -69,11 +69,11 @@
 
 ## 3. 4단계 상세 — 그로기 피드백
 
-체력이 기준을 통과한 시점과 그로기 진입 시점은 다를 수 있다. 횡단 도약 중 조건을 만족해도 마지막 착지 모션을 마칠 때까지 기다린다. 실제 State가 진입한 뒤에만 연출을 시작한다. 아래 State 이름과 등록 키는 통합 계획 1단계에서 정리한 공용 FSM을 기준으로 확인한다.
+체력이 기준을 통과한 시점과 그로기 진입 시점은 다를 수 있다. 횡단 도약 중 조건을 만족해도 마지막 착지 모션을 마칠 때까지 기다린다. 실제 State가 진입한 뒤에만 연출을 시작한다. 공용 `BossStaggerState`의 등록 키는 `HitState`다.
 
 ~~~mermaid
 flowchart LR
-    A["현재 공격 단계 완료 또는 접지한 Idle"] --> B["GroundedBossStaggerState 진입"]
+    A["현재 공격 단계 완료 또는 접지한 Idle"] --> B["BossStaggerState 진입"]
     B --> C["StateChanged · HitState"]
     C --> D["GroundedBossStaggerFeedback"]
     D --> E["히트 스톱 · 흔들림 · 충격음"]

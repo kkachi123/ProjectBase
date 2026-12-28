@@ -160,13 +160,15 @@ classDiagram
     BossController --> BossEngagement : 교전 갱신
     BossArenaBarriers --> BossEngagement : 교전 상태 구독
     BossArenaCamera --> BossEngagement : 교전 상태 구독
-    GroundedBossStateFactory --> BossEngagement : 준비 완료 확인
+    BossStateFactory --> BossEngagement : 준비 완료 확인
     BossCombatSetup <|-- GroundedBossCombatSetup
-    GroundedBossCombatSetup --> GroundedBossStateFactory : 전이와 상태 구성
+    GroundedBossCombatSetup --> BossStateData : 공격과 그로기 조건 주입
+    BossStateFactory --> BossStateData : 진입 조건 평가
+    GroundedBossAnimator --> GroundedBossAnimationDataSO : 공격과 도약 파라미터
     GroundedBossCombatSetup --> BossEncounter : 몸통 Collider 연결
     GroundedBossCombatSetup --> GroundedBossAttackContext : 지상 공격 부품 주입
-    GroundedBossStateFactory --> BossAttackState : 공격 실행 상태
-    GroundedBossStateFactory --> GroundedBossStaggerState : 체력 기반 그로기
+    BossStateFactory --> BossAttackState : 공격 실행 상태
+    BossStateFactory --> BossStaggerState : 체력 기반 그로기
     BossAttackState --> BossAttackHandler : 물리 실행과 Cue 전달
     BossAttackHandler --> BossAttackSO : 공격 장착과 실행
 ```
@@ -178,6 +180,8 @@ classDiagram
 | `GroundedBossCombatSetup` · `GroundedBossAttackContext` | 지상 Motor·접지·Collider·Animator·공격을 연결하고 그로기 설정을 Factory에 전달한다. 공격 Context는 재사용 지상 전략에 이동·타격 부품과 공중 모션 콜백을 준다. |
 | `BossEncounter` · `AgentDamageFlash` | Scene의 `BossArena.Bounds`가 전투 구역을 제공한다. `BossEncounter`가 Player의 생존·구역 진입과 도약 목표의 가로 경계를 판정한다. `AgentDamageFlash`는 비치명 피해의 색상 연출을 맡는다. |
 | `BossAttackHandler` | 패턴 단계의 예약·실행과 전이 전 취소 판단을 맡는다. [보스 공격](Attack_Strategy_Architecture.md#보스-공격) |
+| `BossStateFactory` · `BossStateData` | 사망 → 그로기 → 일반 행동 순으로 전이를 평가한다. 보스별 Setup이 공격 시작과 그로기 진입 조건을 따로 넘긴다. |
+| `GroundedBossAnimator` | `GroundedBossAnimationDataSO`에서 공통 피격·사망과 전용 공격·도약 파라미터 이름을 읽는다. |
 
 ### 지상 보스 행동
 
@@ -196,12 +200,12 @@ stateDiagram-v2
     Stagger --> Death : 사망
 ```
 
-- 모든 생존 State에서 사망 전이를 먼저 평가한다. `GroundedBossStaggerState`는 `HitState` 키로 등록한다. 준비가 끝난 교전에서 현재 체력이 설정 비율 이하이면 새 공격보다 그로기를 우선한다. 진입 시 남은 연계를 끊고 이동을 멈춘다. 같은 개체는 재활성화해도 두 번 발동하지 않는다.
+- 모든 생존 State에서 사망 전이를 먼저 평가한다. `BossStaggerState`는 `HitState` 키로 등록한다. 준비가 끝난 교전에서 현재 체력이 설정 비율 이하이면 새 공격보다 그로기를 우선한다. 진입 시 남은 연계를 끊고 이동을 멈춘다. 같은 개체는 재활성화해도 두 번 발동하지 않는다.
 - `GroundedBossCombatSetup`에서 Health Threshold Percent(0~100, 기본 50)와 Stagger Duration(초, 기본 1)을 설정한다. Hit 클립 종료 후에도 설정 시간이 남으면 마지막 자세를 유지한다. 추가 피해는 종료 시각을 바꾸지 않는다.
 - 정상 종료 시 공통 회복을 다시 시작한다. 이때 State는 바로 `Idle`이 되고, Animator는 일어나는 모션(`Recover`, 0.46초)을 거쳐 `Idle`로 돌아간다. Animator가 `Idle`에 복귀하고 전이가 끝나야 다음 공격을 예약한다.
 - 패턴 선택·단계 결과·Animation Event 처리는 [보스 공격](Attack_Strategy_Architecture.md#보스-공격)에 있다.
 
-[BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [BossEncounter](../../../Assets/Scripts/FSM/Boss/Controller/BossEncounter.cs) · [BossEngagement](../../../Assets/Scripts/FSM/Boss/Controller/BossEngagement.cs) · [GroundedBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Grounded/Controller/GroundedBossCombatSetup.cs) · [그로기](../../../Assets/Scripts/FSM/Boss/Grounded/StateControl/States/GroundedBossStaggerState.cs) · [지상 보스 Factory](../../../Assets/Scripts/FSM/Boss/Grounded/StateControl/GroundedBossStateFactory.cs)
+[BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [BossEncounter](../../../Assets/Scripts/FSM/Boss/Controller/BossEncounter.cs) · [BossEngagement](../../../Assets/Scripts/FSM/Boss/Controller/BossEngagement.cs) · [GroundedBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Grounded/Controller/GroundedBossCombatSetup.cs) · [그로기](../../../Assets/Scripts/FSM/Boss/StateControl/States/BossStaggerState.cs) · [보스 Factory](../../../Assets/Scripts/FSM/Boss/StateControl/BossStateFactory.cs)
 
 ## 실행 기준 비교
 
