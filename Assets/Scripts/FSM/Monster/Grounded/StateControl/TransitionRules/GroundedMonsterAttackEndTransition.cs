@@ -2,17 +2,20 @@ namespace ProjectRE
 {
     using System;
 
-    /// <summary>공격 결과 확인 후 다음 공격·추적·복귀 상태 선택.</summary>
+    /// <summary>공격 종료 확인. 배후 접근 중 상실은 재인식 대기, 그 밖은 전달받은 규칙으로 다음 상태 선택.</summary>
     public class GroundedMonsterAttackEndTransition : ITransitionRule
     {
         private readonly GroundedMonsterAttackHandler _attack;
         private readonly GroundedMonsterTargetHandler _target;
+        private readonly Func<Type> _resolveNextState;
         public Type NextStateType { get; private set; }
 
-        public GroundedMonsterAttackEndTransition(GroundedMonsterAttackHandler attack, GroundedMonsterTargetHandler target)
+        public GroundedMonsterAttackEndTransition(GroundedMonsterAttackHandler attack, GroundedMonsterTargetHandler target,
+            Func<Type> resolveNextState)
         {
             _attack = attack;
             _target = target;
+            _resolveNextState = resolveNextState;
         }
 
         public bool ShouldTransition(float deltaTime)
@@ -21,15 +24,14 @@ namespace ProjectRE
             if (status == GroundedMonsterAttackStatus.Preparing || status == GroundedMonsterAttackStatus.Attacking)
                 return false;
 
-            // 배후 접근 중 상실이면 재인식을 기다린다. 일반 타격 종료 후 상실이면 아래에서 바로 복귀한다.
+            // 배후 접근 중 상실이면 재인식을 기다린다. 그 밖의 종료는 공통 규칙이 상실 시 바로 복귀시킨다.
             if (status == GroundedMonsterAttackStatus.TargetLost && !_target.HasValidTarget)
             {
                 NextStateType = typeof(GroundedMonsterLostTargetWaitState);
                 return true;
             }
 
-            NextStateType = !_target.HasValidTarget ? typeof(GroundedMonsterReturnState)
-                : _attack.TryPrepareAttack() ? typeof(AttackState) : typeof(GroundedMonsterChaseState);
+            NextStateType = _resolveNextState();
             return true;
         }
     }

@@ -12,7 +12,7 @@
 | B | 일어나지 않는 상황을 막는 코드, 의미 없는 코드 | 22 | 완료 |
 | C | `Managers`가 없을 때를 위한 검사 | 27곳(파일 23개) | 완료 |
 | D | 런타임 탐색(Find 계열) | 4 | 완료 |
-| E | 중복과 확장에 걸리는 구조 | 11 | E2·E6·E8·E9·E10 완료, 나머지는 관련 작업 직전 |
+| E | 중복과 확장에 걸리는 구조 | 11 | E1~E3·E6·E8·E9·E10 완료, 나머지는 관련 작업 직전 |
 | F | 호출되지 않는 코드 | 9 | F1~F5와 `ParallaxLayer` 완료, 나머지는 유지 |
 | G | 저장, 데이터 보호, 표기 | 5 | G2·G3 완료, 나머지는 관련 작업 직전 |
 
@@ -114,9 +114,9 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 
 | 번호 | 위치 | 문제 | 제안 | 시점 |
 | --- | --- | --- | --- | --- |
-| E1 | `GroundedMonsterPatrolState`, `GroundedMonsterReturnState` | 도착 판정, 이동, 종료 코드가 같고 목적지만 다르다. | 목적지로 걷는 State 하나로 합친다. | **낭떠러지 회피 작업 전.** 지금은 순찰·복귀·추격 세 곳을 고쳐야 한다. |
+| E1 **완료** | `GroundedMonsterPatrolState`, `GroundedMonsterReturnState` | 도착 판정, 이동, 종료 코드가 같고 목적지만 다르다. | 목적지로 걷는 State 하나로 합친다. | 낭떠러지 회피 전 |
 | E2 **완료** | `GetHitTransition:22`, `AgentDamageFlash:34`, `MonsterSoundEmitter:34`, `PlayerSoundEmitter:67`, `PlayerHitFeedback:28` | 체력 감소를 다섯 곳이 각자 계산한다. 치명타를 피격으로 볼지도 달라, 죽을 때 소리는 피격음과 사망음이 함께 난다. | `Health`에 피해와 사망 이벤트를 하나씩 둔다. | B와 함께 |
-| E3 | `GroundedMonsterAttackEndTransition:31`, `GroundedMonsterStateFactory:64` | 공격 뒤와 피격 뒤의 다음 State 규칙이 똑같이 두 번 있다. | Factory의 함수 하나를 함께 쓴다. | E1과 함께 |
+| E3 **완료** | `GroundedMonsterAttackEndTransition:31`, `GroundedMonsterStateFactory:64` | 공격 뒤와 피격 뒤의 다음 State 규칙이 똑같이 두 번 있다. | Factory의 함수 하나를 함께 쓴다. | E1과 함께 |
 | E4 | `BossAttackSO.cs:34` | 후속 공격이 경로 미리보기를 구현했을 때만 복제한다. 미리보기 없이 상태를 가진 후속 공격을 만들면 원본 에셋이 바뀐다. | 후속 공격은 항상 복제한다. | 새 보스 전 |
 | E5 | `Managers/UIManager/InGameUI/HUD/HealthUI/`, `StaminaUI/` | View, ViewModel, Composition 6개가 이름과 시간만 다르다. | 비율 막대 View 하나와 연결 클래스 두 개로 줄인다. | 지도 UI 전 |
 | E6 **완료** | `AdventureRunManager.cs:91`, `:109`, `:139` | `IsTraveling`을 켜고 절차를 실행한 뒤 끄는 코드가 세 번 나온다. | 절차를 받는 코루틴 하나로 합친다. | B와 함께 |
@@ -135,7 +135,7 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 | 부서지는 벽 | 없음. `IDamageable`을 구현하고 공격 대상 레이어에 더한다. | 좋음 |
 | 콤보 단계 해금 | `PlayerAttackContext`에 능력 조회를 더하고 콤보 공격의 입력 처리에 조건을 건다. | 보통 |
 | 새 지상·비행 몬스터 | 없음. Prefab, 데이터, 필요하면 새 공격 SO만 만든다. | 좋음 |
-| 낭떠러지 회피 | 이동 State 세 곳. | E1을 먼저 하면 좋음 |
+| 낭떠러지 회피 | 걷기 부모 State와 추격 State 두 곳. | 보통 |
 | 서 있는 거인 보스 | 새 `BossCombatSetup`, Factory, 공격 SO. 공용 Controller는 그대로다. | 좋음 |
 | 2페이즈 최종 보스 | `BossEndingTrigger`가 체력 하나만 본다. 페이즈마다 보스가 다르면 종료 조건을 새로 정해야 한다. | 설계 필요 |
 | 새 저장 항목 | `WorldState`, `WorldStateData`와 버전 번호. | 보통. G1 참고 |

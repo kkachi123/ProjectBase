@@ -54,14 +54,14 @@ namespace ProjectRE
             chase.AddTransition(new ConditionTransition(typeof(AttackState), data.Attack.TryPrepareAttack));
 
             var attack = states[typeof(AttackState)];
-            attack.AddTransition(new GroundedMonsterAttackEndTransition(data.Attack, data.Target));
+            attack.AddTransition(new GroundedMonsterAttackEndTransition(data.Attack, data.Target, () => ResolveNextCombatState(data)));
 
             var hit = states[typeof(HitState)];
-            hit.AddTransition(new AnimationEndTransition(data.AnimationEventSource, () => ResolveHitEndState(data)));
+            hit.AddTransition(new AnimationEndTransition(data.AnimationEventSource, () => ResolveNextCombatState(data)));
         }
 
-        /// <summary>피격 모션 종료 시 대상과 공격 가능 여부로 복귀·추적·재공격을 고른다.</summary>
-        private static Type ResolveHitEndState(GroundedMonsterStateFactoryData data)
+        /// <summary>공격·피격이 끝난 뒤 대상과 공격 가능 여부로 복귀·추적·재공격을 고른다.</summary>
+        private static Type ResolveNextCombatState(GroundedMonsterStateFactoryData data)
         {
             if (!data.Target.HasValidTarget)
                 return typeof(GroundedMonsterReturnState);
