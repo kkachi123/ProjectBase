@@ -13,6 +13,7 @@ namespace ProjectRE
         [SerializeField, Range(0.01f, 1f)] private float _hitStopTimeScale = 0.05f;
 
         [Header("화면 흔들림")]
+        [SerializeField] private CameraShakeSettings _playerHitShake = new() { amplitude = 0.2f, duration = 0.12f };
         [SerializeField] private CameraShakeSettings _playerDamagedShake = new() { amplitude = 0.15f, duration = 0.2f };
         [SerializeField] private CameraShakeSettings _bossLandingShake = new() { amplitude = 0.3f, duration = 0.3f };
 
@@ -28,6 +29,7 @@ namespace ProjectRE
 
         public float HitStopDuration => _hitStopDuration;
         public float HitStopTimeScale => _hitStopTimeScale;
+        public CameraShakeSettings PlayerHitShake => _playerHitShake;
         public CameraShakeSettings PlayerDamagedShake => _playerDamagedShake;
         public CameraShakeSettings BossLandingShake => _bossLandingShake;
         public float BossStaggerHitStopDuration => _bossStaggerHitStopDuration;

@@ -187,6 +187,7 @@ GameObject:
   - component: {fileID: 7764610290282505989}
   - component: {fileID: 3796387546478803543}
   - component: {fileID: 656980745781146069}
+  - component: {fileID: 3760153530552343628}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -550,3 +551,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5e34bf7f2554f94294f68c71407e311, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.FallSpeedLimiter2D
+--- !u!114 &3760153530552343628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6748850014222937685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99f5f28252eec0c4daaf6ecdd6895b52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.PlayerHitImpact
+  _impact: {fileID: 522860251679145089, guid: 381d87c9f53d07742a2e2ab7cdd0aa86, type: 3}

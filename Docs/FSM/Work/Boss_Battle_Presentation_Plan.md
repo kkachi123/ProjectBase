@@ -51,7 +51,7 @@
 
 ### 2단계. 교전 시작
 
-- `BossEngagement.IsEngaged`로 장벽과 카메라 경계를 전환한다. 최초 1회 신호인 `Engaged`에 연결된 `BossEngageSoundEmitter`와 `BossHealthBarSource`를 통해 등장음과 이름·체력 바를 표시한다.
+- `BossEngagement.IsEngaged`로 장벽과 카메라 경계를 전환한다. 최초 1회 신호인 `Engaged`에 연결된 `BossEngageSoundEmitter`와 `BossHealthBarSource`를 통해 등장음과 이름·체력 바를 표시한다. `BossBarrierSoundEmitter`가 장벽이 닫힐 때마다 `SFX_BossBarrier`를 한 번 재생한다.
 - F6의 [배경음](../../Sound/Architecture/Sound_Architecture.md)은 교전 상태에 맞춰 전환한다. [등장 자막](../../UI/Architecture/UI_Architecture.md)은 F6 인스턴스에서만 켠다.
 - `BossArenaCamera`가 전환하는 전투 경계와 Player 수평 추적을 보존한다. 등장 중 교전이 끝나면 자막을 숨기고 맵 경계로 복귀한다.
 - **완료 기준**은 일부 진입 시 전투 연출이 없고 완전 진입 시 한 번만 시작하며, 첫 공격 전에 Player와 공격 준비 모션을 볼 수 있는 것이다.
@@ -61,6 +61,7 @@
 | 대상 | 연결 시점과 제약 |
 |---|---|
 | 일반 피격 | `AgentDamageFlash`의 붉은색 표시, `MonsterSoundEmitter`의 피격음, `PlayerHitFeedback`의 적중 히트 스톱을 기준으로 삼는다. |
+| Player 적중 | `PlayerHitImpact`가 피해를 준 대상마다 맞은 위치에 작은 별 모양 섬광과 불똥을 띄우고, `PlayerHitFeedback`이 히트 스톱과 함께 화면을 0.2, 0.12초로 짧게 흔든다. 그로기와 구분되도록 보스 착지보다 약하게 둔다. 보스와 일반 몬스터에 똑같이 적용하고, 헛치면 나오지 않는다. |
 | 스트레이트·내려찍기·포효 | 내려찍기만 주먹 아래에 파편을 생성한다. 기존 타격음은 한 번씩 재생한다. |
 | 도약·연속 도약 | `GroundedBossLeapAttackSO.StrikeOnLanding()`의 실제 공격 착지에 지면 파편과 기존 흔들림을 맞춘다. 시작 벽으로 이동하는 이동 착지나 착지 시간 초과에는 공격 충격을 내지 않는다. |
 | 불덩이·어깨 탄환 | 불덩이의 두 경고 띠 사이 틈과 안전 구간, 탄환의 준비·발사 위치를 가리지 않는다. 연속 발사 때 효과음이 겹쳐도 회피 시점을 구분할 수 있어야 한다. |

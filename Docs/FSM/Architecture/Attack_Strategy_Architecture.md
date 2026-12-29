@@ -192,6 +192,7 @@ flowchart LR
 ### 전략 실행
 
 - **지상 전략 공유:** Strike·JumpAttack은 방향 정렬·정지·타격 표시를 공유한다. JumpAttack은 보스가 준 콜백으로 공중 모션을 바꾸고, 바닥 접촉과 벽 감지는 `BodyTerrainProbe2D`에 맡긴다. 비행 몬스터 돌진·후퇴의 벽 거리 검사도 같은 Probe를 쓴다.
+- **적중 알림:** `AgentMeleeHitHandler2D`는 피해를 준 대상마다 `TargetHit`으로 맞은 위치를, 한 번이라도 맞으면 `HitLanded`를 알린다. 맞은 위치는 타격 범위와 대상 몸통이 겹친 부분의 가운데다. Player는 `PlayerHitImpact`가 위치마다 적중 효과를 만들고 `PlayerHitFeedback`이 히트 스톱과 화면 흔들림을 건다.
 - **지상 몬스터 모션 공유:** `GroundedMonsterMotionAttackSO`가 방향 정렬, 정지, 공격 모션의 시작과 종료를 맡는다. `GroundedMonsterMeleeAttackSO`는 근접 타격과 범위 표시를, `GroundedMonsterProjectileAttackSO`는 발사 방향과 투사체 생성을 더한다. 투사체의 피해 대상은 `AgentMeleeHitHandler2D.TargetLayer`를, 벽은 `ProjectileDataSO.ObstacleMask`를 쓴다.
 - **지상 타격 번호:** `GroundedMonsterMeleeAttackSO`는 Event 번호를 `Hits`의 순서로 쓴다. 한 클립에 여러 타격을 둘 수 있다.
 - **지상 돌진:** `GroundedMonsterRushAttackSO`가 근접 공격을 상속한다. 시작할 때 방향을 고정하고, 준비 클립의 1번 Event에서 달리기 시작해 멈추면 상위의 타격으로 끝낸다. 벽과 낭떠러지는 `GroundedMonsterMovementHandler2D.Move`가 판단한다. 공용 지상 Animator의 `AttackPhase`(준비 0, 돌진 1, 마무리 2)로 Attack2, Attack2_Rush, Attack2_End를 넘긴다.

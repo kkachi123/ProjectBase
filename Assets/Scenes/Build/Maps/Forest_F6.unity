@@ -14474,6 +14474,7 @@ GameObject:
   - component: {fileID: 2033353392}
   - component: {fileID: 2033353397}
   - component: {fileID: 2033353398}
+  - component: {fileID: 2033353399}
   m_Layer: 0
   m_Name: BossArena
   m_TagString: Untagged
@@ -14595,6 +14596,20 @@ MonoBehaviour:
   _settings: {fileID: 11400000, guid: 4822674b5408fbd45907af6bef2ffd17, type: 2}
   _debris: {fileID: 6205015311843594428, guid: dea857f85b3434b4fadb309a493013cf, type: 3}
   _collapseTime: 1.54
+--- !u!114 &2033353399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2033353390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a493dc0b2b2a97418bf3e0f498ab2fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossBarrierSoundEmitter
+  _engagement: {fileID: 800820922}
+  _close: {fileID: 11400000, guid: 511d7983749afa9458166d826df135e9, type: 2}
 --- !u!1 &2035427498
 GameObject:
   m_ObjectHideFlags: 0

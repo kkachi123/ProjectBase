@@ -2,7 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    /// <summary>Player 적중을 히트 스톱으로, 피격을 화면 흔들림으로 연결한다.</summary>
+    /// <summary>Player 적중을 히트 스톱과 화면 흔들림으로, 피격을 화면 흔들림으로 연결한다.</summary>
     [RequireComponent(typeof(PlayerController), typeof(AgentMeleeHitHandler2D))]
     public class PlayerHitFeedback : MonoBehaviour
     {
@@ -37,7 +37,10 @@ namespace ProjectRE
                 Managers.Instance.Camera.Shake(_settings.PlayerDamagedShake);
         }
 
-        private void OnHitLanded() =>
+        private void OnHitLanded()
+        {
             Managers.Instance.HitStop.Stop(_settings.HitStopDuration, _settings.HitStopTimeScale);
+            Managers.Instance.Camera.Shake(_settings.PlayerHitShake);
+        }
     }
 }

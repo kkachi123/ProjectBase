@@ -19,7 +19,7 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 동작(FSM) 상태와 남
 | 지상 몬스터 낭떠러지 회피 | 구현 완료/검증 필요 | 순찰·추적·복귀·배후 접근 중 앞에 바닥이 없거나 0.5유닛 넘게 낮으면 멈춘다. F2의 구덩이와 턱, F4의 높은 발판에서 확인했다. 순찰 범위가 끝에 닿는 배치는 아직 없어, 맵 배치 때 순찰 중에 멈추는지 확인한다. |
 | 신규 보스 2체 | 미시작 | 2차 4단계에서 [대사제](Work/High_Priest_Connection_Plan.md)와 왕·거인을 차례로 연결한 뒤 왕의 이동 상태를 잿불 악마에 적용한다. [통합 계획](Work/Boss_Combat_And_Presentation_Plan.md) · [패턴](../GameDesign/World_Design.md#보스) |
 | 구조 리팩토링 | 완료 | 공용 Controller와 Setup 조립, 공격 SO 수명·선택 공용화, 입력 요청 전이·Player 연결 공용화를 마쳤다. [Agent FSM 결과](Work/Result/Agent_FSM_Refactoring_Result.md) · [Setup 통일 결과](Work/Result/Agent_Setup_Refactoring_Result.md) · [코드 규칙 정리 결과](Work/Result/FSM_Code_Rule_Cleanup_Result.md) |
-| 게임 연동 | 완료 | Dash 전이는 `AbilityGatedTransition`으로 해금됐을 때만 성립한다. 숲 맵에 몬스터와 보스를 배치했고, 처치 기록·엔딩은 맵 쪽이 `Health.Died`를 구독한다. 타격감은 `AgentController.StateChanged`, `AgentMeleeHitHandler2D.Performed`·`HitLanded` 이벤트로 연결한다. [진행 시스템 구조](../Progression/Architecture/Progression_Architecture.md) · [2주 차 결과](../Map/Fixed_Map/Work/Result/Greybox_Region_Week2_Result.md) · [3주 차 결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) |
+| 게임 연동 | 완료 | Dash 전이는 `AbilityGatedTransition`으로 해금됐을 때만 성립한다. 숲 맵에 몬스터와 보스를 배치했고, 처치 기록·엔딩은 맵 쪽이 `Health.Died`를 구독한다. 타격감은 `AgentController.StateChanged`, `AgentMeleeHitHandler2D.Performed`·`HitLanded`·`TargetHit` 이벤트로 연결한다. [진행 시스템 구조](../Progression/Architecture/Progression_Architecture.md) · [2주 차 결과](../Map/Fixed_Map/Work/Result/Greybox_Region_Week2_Result.md) · [3주 차 결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분하며, 필요한 검증이 남아 있으면 완료로 표시하지 않는다.
 

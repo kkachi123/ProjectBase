@@ -19,6 +19,8 @@ public class AgentMeleeHitHandler2D : MonoBehaviour
     public event System.Action Performed;
     /// <summary>타격 판정에서 피해를 준 대상이 있으면 알린다.</summary>
     public event System.Action HitLanded;
+    /// <summary>피해를 준 대상마다 맞은 위치를 알린다.</summary>
+    public event System.Action<Vector2> TargetHit;
 
     /// <summary>시선 방향을 반영한 실제 타격·Editor 공용 범위 계산.</summary>
     public void GetHitBox(AttackHitData data, out Vector2 center, out Vector2 size)
@@ -41,18 +43,34 @@ public class AgentMeleeHitHandler2D : MonoBehaviour
         bool landed = false;
         foreach (Collider2D target in hitTargets)
         {
+            // 이 타격에 쓰러지면 Collider가 꺼질 수 있어 피해를 주기 전에 구한다.
+            Vector2 hitPoint = GetOverlapCenter(center, size, target.bounds);
+            bool damaged;
             if (pushHorizontally)
             {
                 float offsetX = target.bounds.center.x - transform.position.x;
                 float side = Mathf.Sign(offsetX == 0f ? transform.localScale.x : offsetX);
-                landed |= AgentAttackHitUtility2D.ApplyWithKnockback(target, damage, Vector2.right * side, knockbackMultiplier);
+                damaged = AgentAttackHitUtility2D.ApplyWithKnockback(target, damage, Vector2.right * side, knockbackMultiplier);
             }
             else
-                landed |= AgentAttackHitUtility2D.Apply(target, damage, transform.position, knockbackMultiplier);
+                damaged = AgentAttackHitUtility2D.Apply(target, damage, transform.position, knockbackMultiplier);
+
+            if (!damaged) continue;
+            landed = true;
+            TargetHit?.Invoke(hitPoint);
         }
 
         if (landed) HitLanded?.Invoke();
     }
+
+    /// <summary>타격 사각형과 대상 몸통이 겹친 부분의 가운데.</summary>
+    private static Vector2 GetOverlapCenter(Vector2 center, Vector2 size, Bounds target)
+    {
+        Vector2 min = Vector2.Max(center - size * 0.5f, target.min);
+        Vector2 max = Vector2.Min(center + size * 0.5f, target.max);
+        return (min + max) * 0.5f;
+    }
+
     /// <summary>실행 선택과 무관한 Gizmo 표시 데이터 설정.</summary>
     public void SetPreviewData(AttackHitData? data) => _previewData = data;
 
