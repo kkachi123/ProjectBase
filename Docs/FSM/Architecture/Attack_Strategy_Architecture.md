@@ -175,4 +175,4 @@ flowchart LR
 | 일반 몬스터 공격 | 이동 방식에 맞는 `EnemyAttackSO` 파생(지상·비행)을 만들어 장착한다. 기존 State·Handler는 고치지 않는다. |
 | 보스 공격·후속 공격 | `BossAttackSO` 또는 `BossFollowUpAttackSO` 파생을 만들어 슬롯에 장착한다. |
 | 보스 공격 패턴 | `BossAttackSequenceSO`에 장착된 공격 원본의 순서와 시작 구간·허용 페이즈를 설정하고 보스의 패턴 목록에 추가한다. Handler에서 근거리·중거리 상한을 정하고 선택한 보스의 Gizmo에서 구간별 후보를 확인한다. |
-| 사각형 타격 편집 | 공통 타격 배열과 `IAttackBoxSource`를 쓰면 [Combat Editor](Combat_Editor_Architecture.md)에 나온다. |
+| 공격 편집 | 장착한 공격은 [Combat Editor](Combat_Editor_Architecture.md)에 나온다. 공통 타격 배열과 `IAttackBoxSource`를 쓰면 사각형 범위도 편집한다. |

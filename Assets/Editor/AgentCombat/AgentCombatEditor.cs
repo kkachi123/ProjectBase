@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using ProjectRE;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 public class AgentCombatEditor : EditorWindow
@@ -10,10 +11,11 @@ public class AgentCombatEditor : EditorWindow
         public readonly string Label;
         public readonly AgentAttackSO Asset;
         public readonly int HitIndex;
-        public readonly AttackBoxOffsetMode BoxOffsetMode;
+        /// <summary>사각형 타격을 쓰지 않는 공격은 비어 있다.</summary>
+        public readonly AttackBoxOffsetMode? BoxOffsetMode;
 
         public AttackEditorEntry(string label, AgentAttackSO asset, int hitIndex,
-            AttackBoxOffsetMode boxOffsetMode)
+            AttackBoxOffsetMode? boxOffsetMode)
         {
             Label = label;
             Asset = asset;
@@ -53,12 +55,16 @@ public class AgentCombatEditor : EditorWindow
     {
         SceneView.duringSceneGui += OnSceneGUI;
         Undo.undoRedoPerformed += LoadFromSO;
+        PrefabStage.prefabStageOpened += OnPrefabStageOpened;
+        PrefabStage.prefabStageClosing += OnPrefabStageClosing;
     }
 
     private void OnDisable()
     {
         SceneView.duringSceneGui -= OnSceneGUI;
         Undo.undoRedoPerformed -= LoadFromSO;
+        PrefabStage.prefabStageOpened -= OnPrefabStageOpened;
+        PrefabStage.prefabStageClosing -= OnPrefabStageClosing;
         StopAnimationMode();
         _draft?.Dispose();
         _draft = null;
@@ -76,7 +82,7 @@ public class AgentCombatEditor : EditorWindow
         if (EditorGUI.EndChangeCheck()) RefreshTarget();
         if (_target == null)
         {
-            EditorGUILayout.HelpBox("Assign an AgentController to edit its attack ranges.", MessageType.Info);
+            EditorGUILayout.HelpBox("Assign an AgentController to edit its attacks.", MessageType.Info);
             return;
         }
 
@@ -92,7 +98,7 @@ public class AgentCombatEditor : EditorWindow
 
         if (_attacks.Count == 0)
         {
-            EditorGUILayout.HelpBox("This agent has no supported box attacks assigned.", MessageType.Info);
+            EditorGUILayout.HelpBox("This agent has no attacks assigned.", MessageType.Info);
             return;
         }
 
@@ -113,15 +119,24 @@ public class AgentCombatEditor : EditorWindow
             if (GUILayout.Button("Save to SO")) SaveToSO();
         }
 
-        if (_attackData == null)
+        if (_draft == null || _draft.targetObject == null)
         {
-            EditorGUILayout.HelpBox("The selected asset no longer has this attack entry. Select the target again.", MessageType.Info);
+            EditorGUILayout.HelpBox("The selected asset no longer exists. Select the target again.", MessageType.Info);
             return;
         }
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Editing Values", EditorStyles.boldLabel);
+        if (_attackData != null) DrawHitFields(entry);
+        AttackSettingsFields.Draw(_draft);
+    }
+
+    // 피해량은 모든 타격에, 범위는 사각형 타격에만 표시.
+    private void DrawHitFields(AttackEditorEntry entry)
+    {
         EditorGUILayout.PropertyField(_attackData.FindPropertyRelative(nameof(AttackHitData.damage)), new GUIContent("Damage"));
+        if (entry.BoxOffsetMode == null) return;
+
         BoxAttackRangeEditor.DrawFields(_attackData);
         _isSceneHandleEnabled = EditorGUILayout.Toggle("Show Scene Handles", _isSceneHandleEnabled);
     }
@@ -130,6 +145,15 @@ public class AgentCombatEditor : EditorWindow
     {
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Animation Preview", EditorStyles.boldLabel);
+
+        // Prefab 파일은 화면에 없으므로 열어야 자세를 볼 수 있다.
+        if (EditorUtility.IsPersistent(_target))
+        {
+            EditorGUILayout.HelpBox("Open the prefab to preview animations and edit the range in the Scene.", MessageType.Info);
+            if (GUILayout.Button("Open Prefab"))
+                PrefabStageUtility.OpenPrefab(AssetDatabase.GetAssetPath(_target));
+            return;
+        }
 
         if (_animator != null && _animator.runtimeAnimatorController != null)
         {
@@ -167,6 +191,7 @@ public class AgentCombatEditor : EditorWindow
     private void RefreshTarget()
     {
         StopAnimationMode();
+        if (_target != null) _target = PrefabStageTarget.ToOpened(_target);
         _animator = _target != null ? _target.GetComponentInChildren<Animator>() : null;
         _currentClip = null;
         _animationTime = 0f;
@@ -180,18 +205,40 @@ public class AgentCombatEditor : EditorWindow
         SelectAttack();
     }
 
-    // 장착 설정을 공통 편집 항목으로 변환.
+    private void OnPrefabStageOpened(PrefabStage stage)
+    {
+        if (_target != null) SwitchTarget(PrefabStageTarget.ToOpened(_target));
+    }
+
+    private void OnPrefabStageClosing(PrefabStage stage)
+    {
+        if (_target != null) SwitchTarget(PrefabStageTarget.ToAsset(_target, stage));
+    }
+
+    // 같은 캐릭터의 파일과 열린 Prefab 사이만 오가므로 고른 공격과 저장 전 입력은 유지한다.
+    private void SwitchTarget(AgentController target)
+    {
+        if (target == _target) return;
+
+        StopAnimationMode();
+        _target = target;
+        _animator = target.GetComponentInChildren<Animator>();
+        Repaint();
+    }
+
+    // 장착 설정을 공통 편집 항목으로 변환. 타격이 없는 공격도 설정을 편집하도록 한 항목을 둔다.
     private void BuildAttackEntries(IAttackLoadoutSource loadout)
     {
         foreach (var (asset, label) in loadout.GetEquippedAttacks())
         {
-            if (asset == null || asset is not IAttackBoxSource boxSource) continue;
+            if (asset == null) continue;
 
-            int count = asset.Hits.Count;
+            AttackBoxOffsetMode? boxOffsetMode = (asset as IAttackBoxSource)?.BoxOffsetMode;
+            int count = Mathf.Max(1, asset.Hits.Count);
             for (int i = 0; i < count; i++)
             {
                 string entryLabel = count == 1 ? label : $"{label} / {i + 1}";
-                _attacks.Add(new AttackEditorEntry(entryLabel, asset, i, boxSource.BoxOffsetMode));
+                _attacks.Add(new AttackEditorEntry(entryLabel, asset, i, boxOffsetMode));
             }
         }
     }
@@ -226,10 +273,10 @@ public class AgentCombatEditor : EditorWindow
     // 한 번의 저장을 하나의 Undo 단계로 기록.
     private void SaveToSO()
     {
-        if (_attackData == null || _draft.targetObject == null || !_draft.hasModifiedProperties) return;
+        if (_draft == null || _draft.targetObject == null || !_draft.hasModifiedProperties) return;
 
         Undo.IncrementCurrentGroup();
-        Undo.SetCurrentGroupName("Save Attack Range");
+        Undo.SetCurrentGroupName("Save Attack Settings");
         if (_draft.ApplyModifiedProperties())
             AssetDatabase.SaveAssetIfDirty(_draft.targetObject);
         LoadFromSO();
@@ -269,8 +316,10 @@ public class AgentCombatEditor : EditorWindow
     private void OnSceneGUI(SceneView sceneView)
     {
         if (!_isSceneHandleEnabled || _target == null || _attackData == null) return;
+        if (EditorUtility.IsPersistent(_target)) return;
+        if (_attacks[_selectedIndex].BoxOffsetMode is not { } boxOffsetMode) return;
 
-        if (BoxAttackRangeEditor.DrawSceneHandles(_target.transform, _attacks[_selectedIndex].BoxOffsetMode, _attackData))
+        if (BoxAttackRangeEditor.DrawSceneHandles(_target.transform, boxOffsetMode, _attackData))
         {
             Repaint();
             sceneView.Repaint();
