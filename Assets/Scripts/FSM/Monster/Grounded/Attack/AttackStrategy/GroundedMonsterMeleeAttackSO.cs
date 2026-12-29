@@ -4,9 +4,11 @@ namespace ProjectRE
 
     /// <summary>공격 모션의 Animation Event에 맞춘 근접 타격과 범위 표시. Event 번호가 타격 항목의 순서다.</summary>
     [CreateAssetMenu(fileName = "MonsterMeleeAttack", menuName = "ProjectRE/Monster/Attack/Melee")]
-    public class GroundedMonsterMeleeAttackSO : GroundedMonsterMotionAttackSO
+    public class GroundedMonsterMeleeAttackSO : GroundedMonsterMotionAttackSO, IAttackBoxSource
     {
         private AgentMeleeHitHandler2D _hitHandler;
+
+        AttackBoxOffsetMode IAttackBoxSource.BoxOffsetMode => AttackBoxOffsetMode.MirrorHorizontal;
 
         public override void Initialize(GroundedMonsterAttackContext context, int animatorAttackType)
         {

@@ -2,11 +2,12 @@ namespace ProjectRE
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
     using UnityEngine;
 
     /// <summary>비행 공격 장착·실행과 후퇴에 따른 간격 적용.</summary>
     [DisallowMultipleComponent]
-    public class FlyingMonsterAttackHandler : MonsterAttackHandler<FlyingMonsterAttackSO>, IAttackLoadoutSource
+    public class FlyingMonsterAttackHandler : MonsterAttackHandler<FlyingMonsterAttackSO>
     {
         [Serializable]
         public struct AttackDefinition
@@ -36,13 +37,7 @@ namespace ProjectRE
         /// <summary>공격을 대기하는 Chase가 접근할 장착 공격의 최단 사거리.</summary>
         public float ClosestAttackDistance { get; private set; }
 
-        // 장착된 공격 원본 조회.
-        IEnumerable<(AgentAttackSO Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
-        {
-            foreach (AttackDefinition definition in _attackDefinitions)
-                if (definition.Attack != null)
-                    yield return (definition.Attack, definition.Attack.name);
-        }
+        protected override IEnumerable<FlyingMonsterAttackSO> AttackSources => _attackDefinitions.Select(definition => definition.Attack);
 
         // 원본 SO를 개체별 실행 복제본으로 연결.
         /// <summary>비행 공격을 자동 후보로 장착하고 이동과 대상 참조를 연결한다.</summary>

@@ -6,7 +6,7 @@ namespace ProjectRE
     public enum GroundedMonsterAttackStatus { Preparing, Attacking, Completed, Failed, TargetLost }
 
     /// <summary>Monster 공격 설정·실행 계약. 진행 상태는 개체별 복제본에만 보관.</summary>
-    public abstract class GroundedMonsterAttackSO : MonsterAttackSO, IAttackBoxSource
+    public abstract class GroundedMonsterAttackSO : MonsterAttackSO
     {
         [Tooltip("추적을 멈추고 이 공격을 선택할 수 있는 최대 수평 거리입니다.")]
         public float AttackDistance = 1.8f;
@@ -14,8 +14,6 @@ namespace ProjectRE
         public float AttackInterval = 1f;
         public override float MaxAttackDistance => AttackDistance;
         public GroundedMonsterAttackStatus Status { get; protected set; }
-
-        AttackBoxOffsetMode IAttackBoxSource.BoxOffsetMode => AttackBoxOffsetMode.MirrorHorizontal;
 
         /// <summary>복제본에 공용 실행 참조와 이 공격 정의의 모션 진입값 주입.</summary>
         public abstract void Initialize(GroundedMonsterAttackContext context, int animatorAttackType);

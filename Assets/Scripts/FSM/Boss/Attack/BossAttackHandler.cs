@@ -2,11 +2,12 @@ namespace ProjectRE
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
     using UnityEngine;
 
     /// <summary>패턴의 원본 SO를 장착 슬롯에 연결하고 각 단계의 실행을 전달한다.</summary>
     [DisallowMultipleComponent]
-    public sealed class BossAttackHandler : EnemyAttackHandler<BossAttackSO>, IAttackLoadoutSource
+    public sealed class BossAttackHandler : EnemyAttackHandler<BossAttackSO>
     {
         [Serializable]
         private struct AttackDefinition
@@ -48,12 +49,7 @@ namespace ProjectRE
                 _sequenceRunner.Add(sequence);
         }
 
-        IEnumerable<(AgentAttackSO Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
-        {
-            foreach (var definition in _attackDefinitions)
-                if (definition.Attack != null)
-                    yield return (definition.Attack, definition.Attack.name);
-        }
+        protected override IEnumerable<BossAttackSO> AttackSources => _attackDefinitions.Select(definition => definition.Attack);
 
 #if UNITY_EDITOR
         public float CloseDistance => _closeDistance;

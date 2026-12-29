@@ -930,6 +930,14 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 2026-12-29 Player, 일반 몬스터 6종, 잿불 악마의 24개 항목과 저장·Undo를 확인하고, 흑기사와 유령의 Scene 표시를 그림으로 확인했다. 다른 몬스터의 표시는 보지 않았다.
 - Prefab을 열어도 창의 대상이 Project의 파일이면 미리보기가 화면에 나오지 않았다. `PrefabStageTarget`으로 Prefab을 열 때 열린 캐릭터로, 닫을 때 파일로 대상을 바꾼다. 흑기사로 열기·미리보기·닫기와 다른 Prefab을 오가는 경우를 확인했다. `Open Prefab` 버튼의 클릭은 확인하지 않았다.
 
+### 4.90 Combat Editor 역할 분리와 장착 목록 공용화
+
+- 지상·비행·보스 Handler가 같은 장착 목록 코드를 따로 가졌다. `EnemyAttackHandler`로 올리고 자식은 `AttackSources`만 제공한다. Player는 역할 이름으로 표시하고 `AgentAttackHandler`는 복제·해제만 맡으므로 더 위로 올리지 않았다. 장착 배열도 비행에만 후퇴 여부가 있고 Prefab 저장값을 건드리게 되어 그대로 뒀다.
+- `IAttackBoxSource`를 `GroundedMonsterAttackSO`에서 `GroundedMonsterMeleeAttackSO`로 옮겼다. 파란 마법사의 투사체 공격에 효과 없는 오프셋과 크기가 나오던 문제가 없어졌다.
+- `AgentCombatEditor`에서 입력값 보관·저장은 `AttackDraft`, 자세 미리보기는 `AgentAnimationPreview`로 나눴다.
+- 다른 작업을 Undo하면 저장 전 입력이 사라지던 문제와, 창을 연 채 컴파일하면 공격 목록이 비던 문제를 재현하고 고쳤다. 컴파일 뒤에도 저장 전 입력은 유지하지 않는다.
+- 2026-12-29 24개 항목(파란 마법사의 사각형 표시만 달라짐), 저장·Undo, Prefab 열기·미리보기·닫기를 확인했다. F1에서 Goblin·Skeleton·파란 마법사의 타격 시점과 상태 전환이 고치기 전과 같았다. Skeleton의 배후 공격은 이번 기록에서 나오지 않았고, 비행 몬스터와 보스는 Play로 보지 않았다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.

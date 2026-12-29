@@ -2,11 +2,12 @@ namespace ProjectRE
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
     using UnityEngine;
 
     /// <summary>지상 공격 장착·실행과 정상 종료 간격 적용.</summary>
     [DisallowMultipleComponent]
-    public class GroundedMonsterAttackHandler : MonsterAttackHandler<GroundedMonsterAttackSO>, IAttackLoadoutSource
+    public class GroundedMonsterAttackHandler : MonsterAttackHandler<GroundedMonsterAttackSO>
     {
         [Serializable]
         public struct AttackDefinition
@@ -16,13 +17,7 @@ namespace ProjectRE
         }
 
         [SerializeField] private AttackDefinition[] _attackDefinitions = Array.Empty<AttackDefinition>();
-        /// <summary>Combat Editor에 Inspector에서 장착한 원본 SO를 제공한다.</summary>
-        IEnumerable<(AgentAttackSO Asset, string Label)> IAttackLoadoutSource.GetEquippedAttacks()
-        {
-            foreach (AttackDefinition definition in _attackDefinitions)
-                if (definition.Attack != null)
-                    yield return (definition.Attack, definition.Attack.name);
-        }
+        protected override IEnumerable<GroundedMonsterAttackSO> AttackSources => _attackDefinitions.Select(definition => definition.Attack);
 
         private readonly AttackCooldown _cooldown = new();
         private GroundedMonsterTargetHandler _target;

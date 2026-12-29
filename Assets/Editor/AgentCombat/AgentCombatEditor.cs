@@ -4,6 +4,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
+/// <summary>편집할 캐릭터와 공격을 고르고 입력란, 미리보기, Scene Handle을 배치하는 창.</summary>
 public class AgentCombatEditor : EditorWindow
 {
     private readonly struct AttackEditorEntry
@@ -24,17 +25,14 @@ public class AgentCombatEditor : EditorWindow
         }
     }
 
-    private AgentController _target;
-    private Animator _animator;
+    // 스크립트를 다시 컴파일해도 고른 대상과 공격을 유지한다.
+    [SerializeField] private AgentController _target;
+    [SerializeField] private int _selectedIndex;
+    [SerializeField] private AgentAnimationPreview _preview = new();
+
     private readonly List<AttackEditorEntry> _attacks = new();
     private string[] _attackLabels;
-    private int _selectedIndex;
-    private SerializedObject _draft;
-    private SerializedProperty _attackData;
-
-    private AnimationClip _currentClip;
-    private float _animationTime;
-    private bool _isPreviewing;
+    private AttackDraft _draft;
     private bool _isSceneHandleEnabled = true;
 
     [MenuItem("Window/Custom/Agent Combat Editor")]
@@ -54,21 +52,21 @@ public class AgentCombatEditor : EditorWindow
     private void OnEnable()
     {
         SceneView.duringSceneGui += OnSceneGUI;
-        Undo.undoRedoPerformed += LoadFromSO;
+        Undo.undoRedoPerformed += OnUndoRedo;
         PrefabStage.prefabStageOpened += OnPrefabStageOpened;
         PrefabStage.prefabStageClosing += OnPrefabStageClosing;
+        ConnectTarget();
     }
 
     private void OnDisable()
     {
         SceneView.duringSceneGui -= OnSceneGUI;
-        Undo.undoRedoPerformed -= LoadFromSO;
+        Undo.undoRedoPerformed -= OnUndoRedo;
         PrefabStage.prefabStageOpened -= OnPrefabStageOpened;
         PrefabStage.prefabStageClosing -= OnPrefabStageClosing;
-        StopAnimationMode();
+        _preview.Stop();
         _draft?.Dispose();
         _draft = null;
-        _attackData = null;
     }
 
     private void OnGUI()
@@ -110,34 +108,34 @@ public class AgentCombatEditor : EditorWindow
         using (new EditorGUI.DisabledScope(true))
             EditorGUILayout.ObjectField("Attack Strategy Asset", entry.Asset, typeof(AgentAttackSO), false);
 
-        if (EditorApplication.isPlaying)
-            EditorGUILayout.HelpBox("Editing source settings. Running attack copies update on the next Play session.", MessageType.Info);
-
-        using (new EditorGUILayout.HorizontalScope())
-        {
-            if (GUILayout.Button("Load from SO")) LoadFromSO();
-            if (GUILayout.Button("Save to SO")) SaveToSO();
-        }
-
-        if (_draft == null || _draft.targetObject == null)
+        if (_draft == null || !_draft.HasAsset)
         {
             EditorGUILayout.HelpBox("The selected asset no longer exists. Select the target again.", MessageType.Info);
             return;
         }
 
+        if (EditorApplication.isPlaying)
+            EditorGUILayout.HelpBox("Editing source settings. Running attack copies update on the next Play session.", MessageType.Info);
+
+        using (new EditorGUILayout.HorizontalScope())
+        {
+            if (GUILayout.Button("Load from SO")) _draft.Load();
+            if (GUILayout.Button("Save to SO")) _draft.Save();
+        }
+
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Editing Values", EditorStyles.boldLabel);
-        if (_attackData != null) DrawHitFields(entry);
-        AttackSettingsFields.Draw(_draft);
+        if (_draft.Hit != null) DrawHitFields(entry);
+        AttackSettingsFields.Draw(_draft.Asset);
     }
 
     // 피해량은 모든 타격에, 범위는 사각형 타격에만 표시.
     private void DrawHitFields(AttackEditorEntry entry)
     {
-        EditorGUILayout.PropertyField(_attackData.FindPropertyRelative(nameof(AttackHitData.damage)), new GUIContent("Damage"));
+        EditorGUILayout.PropertyField(_draft.Hit.FindPropertyRelative(nameof(AttackHitData.damage)), new GUIContent("Damage"));
         if (entry.BoxOffsetMode == null) return;
 
-        BoxAttackRangeEditor.DrawFields(_attackData);
+        BoxAttackRangeEditor.DrawFields(_draft.Hit);
         _isSceneHandleEnabled = EditorGUILayout.Toggle("Show Scene Handles", _isSceneHandleEnabled);
     }
 
@@ -155,55 +153,35 @@ public class AgentCombatEditor : EditorWindow
             return;
         }
 
-        if (_animator != null && _animator.runtimeAnimatorController != null)
-        {
-            AnimationClip[] clips = _animator.runtimeAnimatorController.animationClips;
-            if (clips.Length > 0)
-            {
-                string[] clipNames = new string[clips.Length];
-                int currentClipIndex = -1;
-
-                for (int i = 0; i < clips.Length; i++)
-                {
-                    clipNames[i] = clips[i].name;
-                    if (clips[i] == _currentClip) currentClipIndex = i;
-                }
-
-                EditorGUI.BeginChangeCheck();
-                int newIndex = EditorGUILayout.Popup("Select Clip", currentClipIndex, clipNames);
-                if (EditorGUI.EndChangeCheck() && newIndex >= 0)
-                {
-                    _currentClip = clips[newIndex];
-                    _animationTime = 0f;
-                }
-            }
-        }
-
-        _currentClip = (AnimationClip)EditorGUILayout.ObjectField("Clip Asset", _currentClip, typeof(AnimationClip), false);
-
-        EditorGUI.BeginChangeCheck();
-        _animationTime = EditorGUILayout.Slider("Timeline", _animationTime, 0f, 1f);
-        if (EditorGUI.EndChangeCheck()) SampleAnimation();
-        if (GUILayout.Button("Reset Pose / Stop Mode")) StopAnimationMode();
+        _preview.Draw();
     }
 
-    // 대상 변경 시 장착 공격과 애니메이션 조회.
+    // 새 대상을 고르면 공격과 클립 선택을 처음으로 되돌린다.
     private void RefreshTarget()
     {
-        StopAnimationMode();
-        if (_target != null) _target = PrefabStageTarget.ToOpened(_target);
-        _animator = _target != null ? _target.GetComponentInChildren<Animator>() : null;
-        _currentClip = null;
-        _animationTime = 0f;
-        _attacks.Clear();
+        _selectedIndex = 0;
+        _preview.ClearClip();
+        ConnectTarget();
+    }
 
+    // 대상의 장착 공격과 Animator를 연결한다. 고른 공격과 클립은 유지한다.
+    private void ConnectTarget()
+    {
+        if (_target != null) _target = PrefabStageTarget.ToOpened(_target);
+        ConnectPreview();
+
+        _attacks.Clear();
         if (_target != null && _target.TryGetComponent<IAttackLoadoutSource>(out var loadout))
             BuildAttackEntries(loadout);
 
         _attackLabels = _attacks.ConvertAll(entry => entry.Label).ToArray();
-        _selectedIndex = 0;
+        // 컴파일 전에 장착 공격을 줄였으면 고른 번호가 목록을 벗어난다.
+        if (_selectedIndex >= _attacks.Count) _selectedIndex = 0;
         SelectAttack();
     }
+
+    private void ConnectPreview() =>
+        _preview.SetAnimator(_target != null ? _target.GetComponentInChildren<Animator>() : null);
 
     private void OnPrefabStageOpened(PrefabStage stage)
     {
@@ -220,9 +198,8 @@ public class AgentCombatEditor : EditorWindow
     {
         if (target == _target) return;
 
-        StopAnimationMode();
         _target = target;
-        _animator = target.GetComponentInChildren<Animator>();
+        ConnectPreview();
         Repaint();
     }
 
@@ -231,8 +208,6 @@ public class AgentCombatEditor : EditorWindow
     {
         foreach (var (asset, label) in loadout.GetEquippedAttacks())
         {
-            if (asset == null) continue;
-
             AttackBoxOffsetMode? boxOffsetMode = (asset as IAttackBoxSource)?.BoxOffsetMode;
             int count = Mathf.Max(1, asset.Hits.Count);
             for (int i = 0; i < count; i++)
@@ -248,78 +223,28 @@ public class AgentCombatEditor : EditorWindow
     {
         _draft?.Dispose();
         _draft = _attacks.Count > 0 && _attacks[_selectedIndex].Asset != null
-            ? new SerializedObject(_attacks[_selectedIndex].Asset)
+            ? new AttackDraft(_attacks[_selectedIndex].Asset, _attacks[_selectedIndex].HitIndex)
             : null;
-        LoadFromSO();
+        SceneView.RepaintAll();
     }
 
-    // 저장값을 다시 읽어 입력란과 Scene 표시 동기화.
-    private void LoadFromSO()
+    // 다른 작업을 되돌릴 때 저장 전 입력이 사라지지 않게, 입력이 없을 때만 원본을 다시 읽는다.
+    private void OnUndoRedo()
     {
-        _attackData = null;
-        if (_draft != null && _draft.targetObject != null)
-        {
-            _draft.Update();
-            var hits = _draft.FindProperty(AgentAttackSO.HitsPropertyPath);
-            int index = _attacks[_selectedIndex].HitIndex;
-            if (index < hits.arraySize)
-                _attackData = hits.GetArrayElementAtIndex(index);
-        }
+        if (_draft == null || _draft.HasUnsavedInput) return;
 
+        _draft.Load();
         Repaint();
-        SceneView.RepaintAll();
-    }
-
-    // 한 번의 저장을 하나의 Undo 단계로 기록.
-    private void SaveToSO()
-    {
-        if (_draft == null || _draft.targetObject == null || !_draft.hasModifiedProperties) return;
-
-        Undo.IncrementCurrentGroup();
-        Undo.SetCurrentGroupName("Save Attack Settings");
-        if (_draft.ApplyModifiedProperties())
-            AssetDatabase.SaveAssetIfDirty(_draft.targetObject);
-        LoadFromSO();
-    }
-
-    private void SampleAnimation()
-    {
-        if (_animator == null || _currentClip == null || _target == null) return;
-
-        if (!_isPreviewing)
-        {
-            if (AnimationMode.InAnimationMode()) return;
-
-            AnimationMode.StartAnimationMode();
-            _isPreviewing = true;
-        }
-
-        AnimationMode.BeginSampling();
-        AnimationMode.SampleAnimationClip(_animator.gameObject, _currentClip, _animationTime * _currentClip.length);
-        AnimationMode.EndSampling();
-
-        EditorApplication.QueuePlayerLoopUpdate();
-        SceneView.RepaintAll();
-    }
-
-    private void StopAnimationMode()
-    {
-        if (!_isPreviewing) return;
-
-        if (AnimationMode.InAnimationMode())
-            AnimationMode.StopAnimationMode();
-
-        _isPreviewing = false;
         SceneView.RepaintAll();
     }
 
     private void OnSceneGUI(SceneView sceneView)
     {
-        if (!_isSceneHandleEnabled || _target == null || _attackData == null) return;
+        if (!_isSceneHandleEnabled || _target == null || _draft?.Hit == null) return;
         if (EditorUtility.IsPersistent(_target)) return;
         if (_attacks[_selectedIndex].BoxOffsetMode is not { } boxOffsetMode) return;
 
-        if (BoxAttackRangeEditor.DrawSceneHandles(_target.transform, boxOffsetMode, _attackData))
+        if (BoxAttackRangeEditor.DrawSceneHandles(_target.transform, boxOffsetMode, _draft.Hit))
         {
             Repaint();
             sceneView.Repaint();
