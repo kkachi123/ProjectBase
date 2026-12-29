@@ -1,6 +1,6 @@
 # 맵 조합 코드 구조
 
-이 문서는 Chunk를 맵에 선택·연결하고 씬과 Run에 적용하는 코드를 설명한다. Chunk 내부 패턴과 콘텐츠를 선택하는 코드는 [Chunk 내부 조합 코드 구조](../Chunk_Generation/Work/Chunk_Generation_Code_Guide.md)를 참고한다.
+이 문서는 Chunk를 맵에 선택·연결하고 씬에 생성하는 코드를 설명한다. 랜덤 맵은 프로젝트 범위에서 빼고 코드만 보존한다. 지금 Run의 구조는 [고정 맵 Scene 로드 구조](../Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md)에 있다. Chunk 내부 패턴과 콘텐츠를 선택하는 코드는 [Chunk 내부 조합 코드 구조](../Chunk_Generation/Work/Chunk_Generation_Code_Guide.md)를 참고한다.
 
 ## 입력과 결과
 
@@ -9,7 +9,7 @@
 | `RoomTemplate`, `RoomTemplateCatalog` | 제작한 방 프리팹과 생성에 사용할 방 목록이다. |
 | `RoomTemplateSnapshot` | 카탈로그가 원본을 검사해 만든 계산용 읽기 전용 데이터다. 씬 오브젝트 참조 없이 출입구·통과 방향·마커와 내부 선택지를 보관한다. |
 | `MapPlan`, `MapRoomPlan` | 격자·주 경로·시작과 Goal, 각 칸의 방 ID·연결·내부 선택을 보관한다. |
-| `MapBuildResult`, `GeneratedMapInfo` | 생성 루트와 계획 또는 실패 사유를 반환하고, Run에 사용할 시작·종료 위치를 전달한다. |
+| `MapBuildResult`, `GeneratedMapInfo` | 생성 루트와 계획 또는 실패 사유를 반환하고, 시작·Goal 좌표를 보관한다. |
 
 방 하나는 20×20 단위다. 격자 y는 아래로 증가하므로 `(1, 2)`의 월드 원점은 `(20, -40)`이다. 좌표와 방향 변환은 `RoomDirection`이 담당한다.
 
@@ -17,15 +17,93 @@
 
 화살표는 호출하거나 사용하는 관계다. `*--`는 데이터 포함 관계이며 상속을 뜻하지 않는다. Chunk 내부 선택은 연결 지점만 표시한다.
 
+**런타임에서 맵을 만드는 쪽**
+
+`MapManager`는 어느 Scene과 Prefab에도 놓여 있지 않고, Run은 고정 맵만 쓴다. 이 그림은 `MapManager`를 Scene에 놓았을 때의 관계다.
+
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
-    MapPlanningSettings --> RoomTemplateCatalog : 카탈로그
-    RoomTemplateCatalog --> RoomTemplate : 원본 목록
-    RoomTemplateCatalog ..> RoomTemplateSnapshot : 검사 후 생성
-    MapPlanningSettings ..> MapPlanner : CreatePlan
+    direction LR
+    MapManager ..> RoomMapFactory : 런타임 생성
+    GoalTrigger ..> AdventureRunManager : EndRun
+```
+
+**현재 맵 정보**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    RoomMapFactory ..> GeneratedMapInfo : 좌표 연결
+    MapManager --> GeneratedMapInfo : 현재 맵
+```
+
+**에디터 미리보기**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    RoomMapGeneratorWindow ..> RoomMapFactory : 미리보기
+    RoomMapGeneratorWindow ..> MapBuildContext : Undo 처리
+```
+
+**생성 조율**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    RoomMapFactory ..> RoomObjectiveSetup : 목표 설정 사전 검사와 연결
+    RoomMapFactory ..> MapGenerator : 공통 생성
     MapGenerator ..> RoomTemplateCatalog : 스냅샷 요청
     MapGenerator ..> MapPlanner : 계획 요청
     MapGenerator ..> MapBuilder : 생성 요청
+```
+
+**설정과 방 원본**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    MapPlanningSettings ..> MapPlanner : CreatePlan
+    MapPlanningSettings --> RoomTemplateCatalog : 카탈로그
+    RoomTemplateCatalog --> RoomTemplate : 원본 목록
+    RoomTemplateCatalog ..> RoomTemplateSnapshot : 검사 후 생성
+```
+
+**계획**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
     MapPlanner ..> RoomTemplateSnapshot : 후보 확인
     MapPlanner ..> MapPlanValidator : 입력과 결과 검사
     MapPlanner ..> RoomDirection : 방향과 좌표
@@ -34,22 +112,23 @@ classDiagram
     MapPlanner ..> RoomHazardPlanner : 함정 생성 여부
     MapPlanner ..> MapPlan : 계획 생성
     MapPlan *-- MapRoomPlan : 방별 계획
+```
+
+**씬 생성**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
     MapBuilder ..> MapPlanValidator : 생성 전 검사
-    MapBuilder ..> MapBuildContext : 생성과 정리
-    MapBuilder ..> RoomTemplateCatalog : 프리팹 조회
     MapBuilder ..> MapPlan : 선택 적용
+    MapBuilder ..> RoomTemplateCatalog : 프리팹 조회
+    MapBuilder ..> MapBuildContext : 생성과 정리
     MapBuilder ..> MapVisualBuilder : 지형 그래픽
-    RoomMapFactory ..> MapGenerator : 공통 생성
-    RoomMapFactory ..> RoomObjectiveSetup : 목표 설정 사전 검사와 연결
-    RoomMapFactory ..> GeneratedMapInfo : 좌표 연결
-    MapManager ..> RoomMapFactory : 런타임 생성
-    MapManager --> GeneratedMapInfo : 현재 맵
-    RoomMapGeneratorWindow ..> RoomMapFactory : 미리보기
-    RoomMapGeneratorWindow ..> MapBuildContext : Undo 처리
-    AdventureRunManager ..> MapManager : 생성과 정리
-    AdventureRunManager ..> PlayerSpawnManager : Player 생성과 등록
-    AdventureRunManager --> GeneratedMapInfo : 시작·종료 위치
-    GoalTrigger ..> AdventureRunManager : EndRun
 ```
 
 ## 실행 순서
@@ -64,13 +143,13 @@ classDiagram
 
 같은 설정·카탈로그·코드와 seed에서는 같은 계획을 만든다. Base 그룹과 템플릿을 ID 순서로 정렬하며 그룹 선택과 Variant 선택은 별도 난수를 사용한다. 같은 그룹에 Variant를 추가해도 해당 그룹의 선택 비중은 늘지 않는다. 지형·콘텐츠 선택도 별도 난수를 사용한다. 그룹 선택 도입이나 카탈로그·ID 변경 후에는 이전 seed의 결과가 달라질 수 있다.
 
-### 씬 생성과 Run
+### 씬 생성
 
-1. `AdventureRunManager.StartRun()`이 `MapManager.GenerateMap()`을 요청한다. `MapManager`는 Inspector 설정에 따라 고정 또는 랜덤 seed를 사용한다.
+1. `MapManager.GenerateMap()`이 Inspector 설정에 따라 고정 또는 랜덤 seed로 생성을 시작한다. `Generate On Start`를 켜면 `Start`에서 스스로 호출한다.
 2. `RoomMapFactory.TryCreate()`가 Goal 프리팹과 카탈로그에 등록된 방의 목표 설정을 검사한 뒤 `MapGenerator`를 호출한다. 목표 설정 오류는 해당 방이 선택되지 않는 seed에서도 생성 전에 반환된다.
 3. `MapBuilder.Build()`가 카탈로그와 계획을 다시 검사한 뒤 비활성 루트 아래에 방과 확정된 패턴·콘텐츠·Goal을 만든다. 지형 그래픽이 설정돼 있으면 `MapVisualBuilder`가 방과 패턴의 지형을 공통 그래픽 Tilemap으로 표시한다.
 4. `RoomMapFactory`가 생성된 방의 목표와 주 출구 문을 구성하고 루트에 `GeneratedMapInfo`를 추가해 시작·Goal 좌표를 기록한다. 문은 목표가 선택된 경우에만 필요하다. `MapManager`는 새 맵을 활성화한 뒤 이전 맵을 정리한다.
-5. `AdventureRunManager`가 시작 좌표에 Player를 생성하고 준비를 확인해 등록한다. `GoalTrigger`는 접촉 또는 상호작용 시 `EndRun()`을 요청한다.
+5. `GoalTrigger`는 접촉 또는 상호작용 시 `AdventureRunManager.EndRun()`을 요청한다. `GeneratedMapInfo`의 시작 좌표를 읽어 Player를 놓는 코드는 없으므로, 랜덤 맵을 다시 쓰려면 Run과의 연결을 새로 만들어야 한다.
 
 생성 도중 실패하면 새 루트를 정리하고 오류를 반환한다. 새 맵 생성에 실패하면 기존 맵을 유지하고, 활성화 중 예외가 나면 기존 맵을 다시 활성화한다.
 
@@ -93,16 +172,16 @@ classDiagram
 | `MapBuilder`, `MapBuildResult` | [MapBuilder.cs](../../../Assets/Scripts/Map/RoomTemplates/MapBuilder.cs) | 검증된 계획으로 씬을 생성하고 결과 또는 오류를 반환한다. |
 | `MapVisualBuilder` | [MapVisualBuilder.cs](../../../Assets/Scripts/Map/RoomTemplates/MapVisualBuilder.cs) | Grid 충돌 셀을 수집해 공통 그래픽 Tilemap에 표시한다. 중복 셀이나 미지원 충돌 타입은 실패한다. |
 | `MapBuildContext` | [MapBuildContext.cs](../../../Assets/Scripts/Map/RoomTemplates/MapBuildContext.cs) | 오브젝트 생성·기록·삭제 방식을 런타임과 에디터에서 제공한다. |
-| `RoomMapFactory`, `GeneratedMapInfo` | [RoomMapFactory.cs](../../../Assets/Scripts/Map/MapRuntime/RoomMapFactory.cs), [GeneratedMapInfo.cs](../../../Assets/Scripts/Map/MapRuntime/GeneratedMapInfo.cs) | Goal과 방 목표 설정을 검사하고, 목표 구성과 Run용 시작·종료 위치를 연결한다. |
-| `MapManager` | [MapManager.cs](../../../Assets/Scripts/Managers/GameManager/MapManger/MapManager.cs) | 런타임 seed와 현재 맵의 활성화·교체·정리를 담당한다. |
+| `RoomMapFactory`, `GeneratedMapInfo` | [RoomMapFactory.cs](../../../Assets/Scripts/Map/MapRuntime/RoomMapFactory.cs), [GeneratedMapInfo.cs](../../../Assets/Scripts/Map/MapRuntime/GeneratedMapInfo.cs) | Goal과 방 목표 설정을 검사하고, 방의 목표를 구성하고 시작·Goal 좌표를 기록한다. |
+| `MapManager` | [MapManager.cs](../../../Assets/Scripts/Managers/GameManager/MapManger/MapManager.cs) | 런타임 seed와 현재 맵의 활성화·교체·정리를 담당한다. Scene에 놓여 있지 않다. |
 | `RoomMapGeneratorWindow` | [RoomMapGeneratorWindow.cs](../../../Assets/Editor/MapGenerator/RoomTemplates/RoomMapGeneratorWindow.cs) | 에디터 미리보기와 Undo·Redo를 담당한다. |
-| `AdventureRunManager`, `PlayerSpawnManager`, `GoalTrigger`, `SceneFlowManager` | [AdventureRunManager.cs](../../../Assets/Scripts/Managers/AdventureRunManager/AdventureRunManager.cs), [PlayerSpawnManager.cs](../../../Assets/Scripts/Managers/PlayerManager/PlayerSpawnManager.cs), [GoalTrigger.cs](../../../Assets/Scripts/Managers/AdventureRunManager/GoalTrigger.cs), [SceneFlowManager.cs](../../../Assets/Scripts/Managers/GameManager/SceneFlowManager.cs) | 씬·Player·Run 시작과 종료를 연결한다. |
+| `GoalTrigger` | [GoalTrigger.cs](../../../Assets/Scripts/Managers/AdventureRunManager/GoalTrigger.cs) | Player가 닿거나 상호작용하면 Run 종료를 요청한다. |
 
 ## 코드와 테스트 읽는 순서
 
-1. `AdventureRunManager.StartRun()` → `MapManager.GenerateMap()` → `RoomMapFactory.TryCreate()`로 런타임 진입점을 확인한다.
+1. `MapManager.GenerateMap()` → `RoomMapFactory.TryCreate()`로 런타임 진입점을 확인한다.
 2. `MapGenerator.Generate()` → `MapPlanner.Create()`를 읽고 `MapPlan`과 `MapPlanValidator`를 비교한다.
 3. `MapBuilder.Build()`에서 방 ID와 계획의 선택을 실제 프리팹·타일로 바꾸는 부분을 읽는다. `RoomMapGeneratorWindow`의 컨텍스트와 비교하면 Undo 처리 차이를 볼 수 있다.
 4. 계획·실패 정리·미리보기를 검증하던 `MapPlannerTests.cs`, `MapBuilderTests.cs`, `RoomMapPreviewTests.cs`는 `e913d02b4`에서 삭제했다. 필요하면 그 커밋 이전 기록에서 참고한다.
 
-계산 코드는 [ProjectRE.MapGeneration.asmdef](../../../Assets/Scripts/Map/RoomTemplates/ProjectRE.MapGeneration.asmdef)에 속한다. Factory와 Run 관련 클래스는 프로젝트 기본 어셈블리에 있다. 정적 계획 검사는 실제 Player의 충돌·이동을 보증하지 않으므로 Play 검증이 별도로 필요하다.
+계산 코드는 [ProjectRE.MapGeneration.asmdef](../../../Assets/Scripts/Map/RoomTemplates/ProjectRE.MapGeneration.asmdef)에 속한다. Factory와 `MapManager`, `GoalTrigger`는 프로젝트 기본 어셈블리에 있다. 정적 계획 검사는 실제 Player의 충돌·이동을 보증하지 않으므로 Play 검증이 별도로 필요하다.

@@ -33,11 +33,21 @@ flowchart LR
 flowchart LR
     PC["PauseController<br>Esc 입력"] --> Nav[UIScreenNavigator]
     Nav -- "열기 · 닫기" --> Scr[UIScreen]
-    Scr --- PS[PauseScreen]
-    Scr --- US[UpgradeScreen]
-    Scr --- TS[TitleScreen]
-    Scr --- End[EndingScreen]
-    TS --> CP[ConfirmPopup]
+    TS[TitleScreen] -- "새 게임 확인" --> CP[ConfirmPopup]
+```
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction TB
+    UIScreen <|-- TitleScreen
+    UIScreen <|-- PauseScreen
+    UIScreen <|-- UpgradeScreen
+    UIScreen <|-- EndingScreen
 ```
 
 | 구성 | 위치 | 책임 |

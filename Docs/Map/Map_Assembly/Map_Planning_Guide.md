@@ -34,15 +34,15 @@ flowchart LR
 
 현재 기본 에셋은 [MapPlanningSettings](../../../Assets/Prefabs/@Data/Map/MapPlanningSettings.asset)와 [RoomTemplateCatalog](../../../Assets/Prefabs/@Data/Map/RoomTemplateCatalog.asset)다. 0~999 seed로 계획 불변 조건을 검사하던 Edit Mode 테스트는 `e913d02b4`에서 삭제했다.
 
-## 씬 생성과 Run 연결
+## 씬 생성
 
-`MapGenerator`는 설정으로 계획을 만들고 `MapBuilder`에 전달한다. Builder는 검증된 계획에 따라 비활성 루트 아래에 방과 Goal 프리팹을 생성한다. `RoomMapFactory`는 시작·Goal 좌표를 기존 Run에서 사용하는 `GeneratedMapInfo`로 연결한다.
+`MapGenerator`는 설정으로 계획을 만들고 `MapBuilder`에 전달한다. Builder는 검증된 계획에 따라 비활성 루트 아래에 방과 Goal 프리팹을 생성한다. `RoomMapFactory`는 시작·Goal 좌표를 `GeneratedMapInfo`에 기록한다.
 
-런타임에서는 `MapManager`가 새 맵의 생성에 성공한 뒤 기존 맵을 교체한다. 생성 실패 시 기존 맵은 유지된다. `AdventureRunManager`는 시작 좌표에 Player를 생성하고 준비가 완료되면 등록한다. Goal에 닿으면 `GoalTrigger`가 Run을 종료한다. `MapManager`의 `Use Random Seed`를 켜면 실행 시 seed를 선택하고, 끄면 `Seed`에 지정한 값을 사용한다.
+런타임 생성은 `MapManager`가 맡지만, 지금은 어느 Scene에도 놓여 있지 않고 Run은 [고정 맵](../Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md)만 쓴다. `MapManager`를 Scene에 놓으면 새 맵의 생성에 성공한 뒤 기존 맵을 교체하고, 실패하면 기존 맵을 유지한다. 시작 좌표에 Player를 놓는 연결은 없다. `MapManager`의 `Use Random Seed`를 켜면 실행 시 seed를 선택하고, 끄면 `Seed`에 지정한 값을 사용한다.
 
 에디터에서 **Map → Room Map Generator**를 열고 다음과 같이 확인한다.
 
-1. **Planning Settings**와 **Goal Prefab**을 확인한다. 기본값은 게임에서 사용하는 맵 설정과 Goal 프리팹이다.
+1. **Planning Settings**와 **Goal Prefab**을 확인한다. 기본값은 보존한 랜덤 맵 설정과 Goal 프리팹이다.
 2. **랜덤 맵 생성**을 누르면 새 seed로 활성 씬에 맵을 생성한다. 표시된 seed를 기록하고 **입력한 Seed로 생성**을 누르면 같은 설정과 카탈로그에서 같은 배치를 다시 볼 수 있다.
 3. 방 목록에서 좌표·템플릿 ID·출입구를 확인하고 항목을 누르면 Scene 뷰가 해당 방을 표시한다. 좌표의 x는 오른쪽, y는 아래쪽으로 증가한다. **맵 전체 보기**는 전체 방을 표시한다.
 4. **미리보기 삭제**는 해당 창이 생성한 맵을 제거한다. 생성·교체·삭제는 Undo·Redo를 지원하며 생성 실패 시 기존 미리보기를 유지한다.

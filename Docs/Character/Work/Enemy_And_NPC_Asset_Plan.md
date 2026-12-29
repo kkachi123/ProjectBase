@@ -67,7 +67,7 @@
 
 ### 흑기사
 
-`BasicMonster`의 Variant인 `Monster/Grounded/BlackKnight/BlackKnight.prefab`을 만든다.
+`BasicMonster`의 Variant인 [BlackKnight.prefab](../../../Assets/Prefabs/Agent/Monster/Grounded/BlackKnight/BlackKnight.prefab)을 만들었다. 수치와 판정 크기는 Prefab과 `ScriptableObjects/`에 있다.
 
 | 클래스 | 구분 | 역할 |
 | --- | --- | --- |

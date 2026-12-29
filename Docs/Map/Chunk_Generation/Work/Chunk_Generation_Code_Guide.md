@@ -16,56 +16,159 @@
 
 화살표는 호출하거나 사용하는 관계이고 `*--`는 데이터 포함 관계다. 맵 계획과 씬 생성은 내부 선택의 호출·적용 지점으로 표시한다.
 
+**방 원본의 설정**
+
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
+    direction LR
     RoomTemplate ..> RoomTerrainSettings : 지형 설정
     RoomTemplate ..> RoomMonsterSettings : 몬스터 설정
     RoomTemplate ..> RoomItemSettings : 아이템 설정
     RoomTemplate ..> RoomHazardSettings : 함정 설정
-    RoomTerrainSettings *-- RoomTerrainVariation : 변형 설정
-    RoomTerrainVariation *-- RoomTerrainPattern : 패턴 후보
-    RoomTerrainVariation *-- RoomChanceCell : 확률 셀
     RoomMonsterSettings *-- RoomSpawnSlot : 몬스터 슬롯
     RoomItemSettings *-- RoomSpawnSlot : 아이템 슬롯
     RoomSpawnSlot *-- RoomSpawnOption : 프리팹 후보
+    RoomHazardSettings *-- RoomHazardSlot : 함정 후보
+```
+
+**지형 변형 설정**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    RoomTerrainSettings *-- RoomTerrainVariation : 변형 설정
+    RoomTerrainVariation *-- RoomTerrainPattern : 패턴 후보
+    RoomTerrainVariation *-- RoomChanceCell : 확률 셀
+```
+
+**편집 시 ID 부여**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    RoomSlotIdEditor ..> RoomSpawnSlot
+    RoomSlotIdEditor ..> RoomHazardSlot
+```
+
+**콘텐츠 슬롯 변환**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    RoomTemplateCatalog ..> RoomContentLayout : 설정 통합
+    RoomContentBuilder ..> RoomContentLayout : 슬롯과 프리팹 조회
     RoomContentLayout ..> RoomSpawnSlot : 설정 읽기
     RoomContentLayout ..> RoomContentSlot : 공통 데이터 변환
-    RoomSlotIdEditor ..> RoomSpawnSlot : 편집 시 ID 부여
-    RoomSlotIdEditor ..> RoomHazardSlot : 편집 시 ID 부여
-    RoomTemplateCatalog ..> RoomContentLayout : 설정 통합
-    RoomHazardSettings *-- RoomHazardSlot : 함정 후보
     RoomContentSlot *-- RoomContentOption : 콘텐츠 후보
+```
+
+**계산용 스냅샷**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
     RoomTemplateCatalog ..> RoomTemplateChecks : 원본 검사
     RoomTemplateCatalog ..> RoomTemplateSnapshot : 계산 데이터 생성
     RoomTemplateSnapshot *-- RoomTerrainSnapshot : 지형 선택지
     RoomTemplateSnapshot *-- ContentSlotSnapshot : 슬롯 선택지
     RoomTemplateSnapshot *-- RoomHazardSnapshot : 함정 가중치
     ContentSlotSnapshot *-- ContentOptionSnapshot : 후보 ID와 가중치
+```
+
+**선택 계산과 결과**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
     MapPlanner ..> RoomTerrainPlanner : 지형 선택
     MapPlanner ..> RoomContentPlanner : 방 역할별 콘텐츠
     MapPlanner ..> RoomHazardPlanner : 함정 또는 빈 상태
     RoomTerrainPlanner ..> RoomTerrainSelection : 결과
     RoomContentPlanner ..> ContentSelection : 결과
     RoomHazardPlanner ..> RoomHazardSelection : 결과
-    MapRoomPlan *-- RoomTerrainSelection : 방별 지형 선택
-    MapRoomPlan *-- ContentSelection : 방별 콘텐츠 선택
-    MapRoomPlan *-- RoomHazardSelection : 방별 함정 선택
-    MapBuilder ..> MapRoomPlan : 선택 적용
+```
+
+**선택 적용**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
     MapBuilder ..> RoomTemplate : 원본 프리팹과 설정 조회
     MapBuilder ..> RoomTerrainBuilder : 지형 적용
     MapBuilder ..> RoomContentBuilder : 콘텐츠 생성
     MapBuilder ..> RoomHazardBuilder : 함정 활성화
     MapBuilder ..> BuiltRoom : 생성된 방과 콘텐츠
-    RoomContentBuilder ..> RoomContentLayout : 슬롯과 프리팹 조회
-    RoomMapFactory ..> RoomObjectiveSetup : 카탈로그 목표 사전 검사
-    RoomMapFactory ..> RoomObjectiveSetup : 실제 목표 연결
+    MapBuilder ..> MapRoomPlan : 선택 적용
+    MapRoomPlan *-- RoomTerrainSelection : 방별 지형 선택
+    MapRoomPlan *-- ContentSelection : 방별 콘텐츠 선택
+    MapRoomPlan *-- RoomHazardSelection : 방별 함정 선택
+```
+
+**방 목표**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    RoomMapFactory ..> RoomObjectiveSetup : 사전 검사와 실제 연결
+    RoomTemplateValidator ..> RoomObjectiveSetup : 목표 설정 검사
     RoomObjectiveSetup ..> RoomObjectiveRule : 적용 가능 규칙 선택
     RoomObjectiveRule ..> RoomObjectiveCandidates : 실제 후보로 목표 생성
     RoomObjectiveSetup ..> RoomObjectiveController : 목표와 출구 구성
     RoomObjectiveSetup ..> RoomExitGate : 주 출구에 생성
     RoomObjectiveController ..> RoomExitGate : 목표 완료 시 개방
+```
+
+**제작 데이터 검사**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
     RoomTemplateValidator ..> RoomTemplateChecks : 제작 데이터 검사
-    RoomTemplateValidator ..> RoomObjectiveSetup : 목표 설정 검사
 ```
 
 ## 선택과 적용 순서

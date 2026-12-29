@@ -21,9 +21,49 @@ Notion 절: 새 절 후보 · 현재 구조: [Agent FSM 실행과 행동 구조]
 
 `DemonSlimeController`가 구역과 Player 상태를 조회하고, 접근 이동과 공격 시도 조건을 판단했다. 피해를 받으면 Sprite 색을 바꾸고, `Recovery` 중이면 경직을 요청했다. State는 `DemonSlimeStateData.Boss`를 거쳐 Controller의 기능을 불렀다.
 
+**Controller가 직접 다룬 것**
+
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
+    direction TB
     AgentController <|-- DemonSlimeController
+    DemonSlimeController --> PlayerController : 생존과 위치 조회
+    DemonSlimeController *-- DemonSlimeAttackHandler : 소유
+    DemonSlimeController *-- GroundedMovementHandler2D : 소유
+    DemonSlimeController ..> DemonSlimeStateFactory : Start에서 조립
+```
+
+**State와 Controller의 순환 참조**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    DemonSlimeApproachState --> DemonSlimeStateData
+    DemonSlimeRecoveryState --> DemonSlimeStateData
+    DemonSlimeStateData --> DemonSlimeController : Boss 참조
+    DemonSlimeController ..> DemonSlimeRecoveryState : 경직 요청
+```
+
+**State 종류:** `AgentController`가 현재 State를 실행한다.
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction TB
     AgentController --> AgentStateBase : 현재 State 실행
     AgentStateBase <|-- DemonSlimeIdleState
     AgentStateBase <|-- DemonSlimeApproachState
@@ -31,14 +71,6 @@ classDiagram
     AgentStateBase <|-- DemonSlimeRecoveryState
     AgentStateBase <|-- HitState
     AgentStateBase <|-- DeathState
-    DemonSlimeController --> PlayerController : 생존과 위치 조회
-    DemonSlimeController *-- DemonSlimeAttackHandler
-    DemonSlimeController *-- GroundedMovementHandler2D
-    DemonSlimeController ..> DemonSlimeStateFactory : Start에서 조립
-    DemonSlimeApproachState --> DemonSlimeStateData
-    DemonSlimeRecoveryState --> DemonSlimeStateData
-    DemonSlimeStateData --> DemonSlimeController : Boss 참조
-    DemonSlimeController ..> DemonSlimeRecoveryState : 경직 요청
 ```
 
 - **이동이 Controller에 있었다.** `Approach`가 매 프레임 Controller의 `ApproachPlayer()`를 불러 이동하고, 반환값으로 이동 모션을 정했다.
@@ -48,16 +80,33 @@ classDiagram
 
 ### 개선 구조
 
+**Controller:** `DemonSlimeEncounter`·`DemonSlimeDamageFeedback`·`DemonSlimeAttackHandler`는 각각 독립된 `MonoBehaviour`다.
+
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
+    direction TB
     AgentController <|-- DemonSlimeController
-    MonoBehaviour <|-- DemonSlimeEncounter
-    MonoBehaviour <|-- DemonSlimeDamageFeedback
-    MonoBehaviour <|-- DemonSlimeAttackHandler
     DemonSlimeController --> DemonSlimeEncounter : 같은 보스 루트에서 조회
     DemonSlimeController --> DemonSlimeDamageFeedback : 연출 초기화와 활성화
     DemonSlimeController --> DemonSlimeAttackHandler : 초기화
     DemonSlimeController ..> DemonSlimeStateFactory : Start에서 조립
+```
+
+**State:** Controller 대신 필요한 부품만 받는다.
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
     DemonSlimeStateFactory ..> DemonSlimeStateData : 의존성 주입
     DemonSlimeStateData --> DemonSlimeEncounter
     DemonSlimeStateData --> DemonSlimeAttackHandler

@@ -9,6 +9,11 @@ Agent의 부품 초기화와 FSM 실행을 같은 위치에서 찾을 수 있도
 변경 전 기준은 `865da4a4`다. Player와 두 일반 몬스터 Controller가 부품을 직접 연결했고, 보스는 `BossCombatSetup`을 통해 상태와 부품을 받았다.
 
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
     direction TB
     PlayerController --> PlayerStateFactory
@@ -22,6 +27,11 @@ classDiagram
 변경 후 Player·일반 몬스터·보스가 각 Setup에서 초기화된 부품과 State를 받는다. Player는 `Awake`에서 조립하고, 일반 몬스터는 `Awake`에서 부품을 확보한 뒤 `Start`에서 최초 위치와 상태를 확정한다. 보스는 `Start`에서 조립한다.
 
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
     direction TB
     PlayerController --> PlayerSetup

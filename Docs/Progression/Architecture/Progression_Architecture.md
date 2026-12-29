@@ -55,23 +55,30 @@ flowchart LR
 
 ## 1회성 기록과 체크포인트
 
+**기록과 조회**
+
 ```mermaid
 flowchart LR
-    subgraph Map["맵 Scene 오브젝트"]
-        OTP["OneTimePickup<br>AbilityPickup · UpgradePickup"]
-        SDL[ShortcutDoorLock]
-        BDR[BossDefeatRecord]
-        BDL[BossDefeatOnLoad]
-        MC[MapCheckpoint]
-    end
-    OTP -- "AddRecord(맵/_id)" --> WS[WorldState]
-    SDL -- "AddRecord(Shortcut/Id)" --> WS
-    BDL -- "Awake에서 HasRecord" --> WS
-    BDR -- "AddRecord · SetCheckpoint" --> WS
-    MC -- SetCheckpoint --> WS
-    OTP -- 알림 문구 --> PN[ProgressNotifications] --> UN[UINotificationController]
-    WS -- Changed --> PR["ProgressReaction<br>오브젝트 전환 · 배경음"]
-    PC["ProgressCondition<br>BossDefeatedCondition<br>LeverPulledCondition<br>ShortcutOpenCondition<br>WallBrokenCondition<br>AbilityUnlockedCondition"] -- 만족 여부 --> PR
+    OTP["OneTimePickup<br>AbilityPickup · UpgradePickup"] -- "AddRecord(맵/_id)" --> WS["WorldState"]
+    SDL["ShortcutDoorLock"] -- "AddRecord(Shortcut/Id)" --> WS
+    BDR["BossDefeatRecord"] -- "AddRecord · SetCheckpoint" --> WS
+    MC["MapCheckpoint"] -- "SetCheckpoint" --> WS
+    BDL["BossDefeatOnLoad"] -- "Awake에서 HasRecord" --> WS
+```
+
+**기록에 따른 변화:** `ProgressCondition`의 구현은 아래 표에 있다.
+
+```mermaid
+flowchart LR
+    WS["WorldState"] -- "Changed" --> PR["ProgressReaction<br>오브젝트 전환 · 배경음"]
+    PC["ProgressCondition"] -- "만족 여부" --> PR
+```
+
+**획득 알림**
+
+```mermaid
+flowchart LR
+    OTP["OneTimePickup"] -- "알림 문구" --> PN["ProgressNotifications"] --> UN["UINotificationController"]
 ```
 
 | 구성 | 위치 | 책임 |

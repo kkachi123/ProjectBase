@@ -56,6 +56,11 @@ Controller -> StateFactory -> State(필요한 의존성만 주입)
 지상·비행 몬스터가 같은 Player 연결 부품을 쓰면서도 연결·해제, 공격 종료 전달, 감지 갱신과 대기를 각각 구현했다. 데몬 슬라임은 전투 부품 조립과 FSM 실행이 한 Controller에 있었다.
 
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
     direction TB
     AgentController <|-- GroundedAgentController
@@ -72,6 +77,11 @@ classDiagram
 공용화 직후(`865da4a4`)에도 Player와 두 일반 몬스터 Controller는 부품을 직접 연결했다.
 
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
     direction TB
     PlayerController --> PlayerStateFactory
@@ -85,6 +95,11 @@ classDiagram
 ### 개선 구조
 
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
     direction TB
     AgentController <|-- PlayerController

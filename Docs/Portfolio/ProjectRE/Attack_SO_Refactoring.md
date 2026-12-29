@@ -44,6 +44,11 @@ A/S 키로 공격 종류를 지정하던 방식에서 A 키 하나로 지상 1 �
 Player·지상 몬스터·비행 몬스터·데몬 슬라임의 Handler 네 곳이 각자 SO를 복제·해제했다. 지상·비행 몬스터는 후보 선정과 예약도 따로 구현했다.
 
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
     direction TB
     MonoBehaviour <|-- PlayerAttackHandler
@@ -63,20 +68,73 @@ classDiagram
 
 ### 개선 구조
 
+**Handler**
+
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
     direction TB
     MonoBehaviour <|-- AgentAttackHandler
     AgentAttackHandler <|-- PlayerAttackHandler
     AgentAttackHandler <|-- EnemyAttackHandler
-    EnemyAttackHandler <|-- BossAttackHandler
+```
+
+**적 Handler**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction TB
     EnemyAttackHandler <|-- GroundedMonsterAttackHandler
     EnemyAttackHandler <|-- FlyingMonsterAttackHandler
+    EnemyAttackHandler <|-- BossAttackHandler
+```
+
+**공격 SO**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
     AgentAttackHandler --> AgentAttackSO : 복제·해제
-    PlayerAttackHandler --> PlayerAttackSO : 역할 선택과 실행
+    AgentAttackSO *-- AttackData : 공통 타격 배열
+```
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction TB
     AgentAttackSO <|-- PlayerAttackSO
     AgentAttackSO <|-- EnemyAttackSO
-    AgentAttackSO *-- AttackData : 공통 타격 배열
+```
+
+**선택과 실행**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    PlayerAttackHandler --> PlayerAttackSO : 역할 선택과 실행
     EnemyAttackHandler --> EnemyAttackSO : 현재 전략 실행
 ```
 

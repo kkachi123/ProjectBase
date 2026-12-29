@@ -13,16 +13,48 @@ AttackHandler는 장착 공격을 고르고 State와 연결한다. 공격 SO는 
 
 ## 핵심 구조
 
+**Handler:** 복제와 해제는 부모가, 공격 선택은 자식이 맡는다.
+
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
     direction TB
     AgentAttackHandler <|-- PlayerAttackHandler
     AgentAttackHandler <|-- EnemyAttackHandler
+```
+
+**공격 SO:** `AgentAttackHandler`가 복제·해제하는 대상이다.
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
     AgentAttackHandler --> AgentAttackSO : 복제·해제
-    AgentAttackSO <|-- PlayerAttackSO
-    AgentAttackSO <|-- EnemyAttackSO
     AgentAttackSO *-- AttackData : 공통 타격 배열
 ```
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction TB
+    AgentAttackSO <|-- PlayerAttackSO
+    AgentAttackSO <|-- EnemyAttackSO
+```
+
+**실행 순서**
+
 
 ```mermaid
 flowchart LR
@@ -37,7 +69,7 @@ flowchart LR
 | --- | --- |
 | `AgentAttackHandler` | 장착 항목별 실행 복제본을 초기화 때 한 번 만들고 추적한다. 재활성화 때 재사용하고, 개체 제거 때 Controller가 State를 종료한 뒤 해제한다. |
 | `PlayerAttackHandler` · `EnemyAttackHandler<TAttack>` | Player는 입력·스태미나로 고른다. 적은 장착 슬롯과 실행을 공유하고 일반 몬스터와 보스가 각자 공격을 선택한다. |
-| `AgentAttackSO` · `AttackHitData` | 타격 배열에 항목마다 피해량·오프셋·크기를 둔다. 지상 콤보는 Animation Event 단계의 항목을, 단일 공격은 첫 항목을 읽는다. |
+| `AgentAttackSO` · `AttackHitData` | 타격 배열에 항목마다 피해량·오프셋·크기를 둔다. Player 지상 콤보와 지상 몬스터의 근접 공격은 Animation Event 번호에 맞는 항목을, 나머지는 첫 항목을 읽는다. 번호는 콤보가 1부터, 몬스터가 0부터 센다. |
 
 각 Handler는 개체의 실행 참조를 context 하나로 묶어 모든 복제본에 넘기고, 전략은 필요한 참조만 꺼내 보관한다.
 
@@ -68,6 +100,11 @@ flowchart LR
 ## 일반 몬스터 공격
 
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
     direction TB
     EnemyAttackHandler <|-- MonsterAttackHandler
@@ -101,6 +138,11 @@ flowchart LR
 ## 보스 공격
 
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
     direction TB
     EnemyAttackHandler <|-- BossAttackHandler

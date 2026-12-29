@@ -22,26 +22,36 @@ Title (Managers: DontDestroyOnLoad — SceneFlowManager, MapSceneLoader, Adventu
 
 ## Run 절차 구성
 
+**요청과 절차:** 모든 요청은 `AdventureRunManager`를 거쳐 절차 하나로 이어진다.
+
 ```mermaid
 flowchart LR
-    SF[SceneFlowManager] -- "StartRun 대기" --> ARM[AdventureRunManager]
-    Exit["MapExit<br>MapDoor · MapEdgeExit"] -- TravelTo --> ARM
-    Death["PlayerController<br>사망 완료"] -- FailRun --> ARM
-    ARM --> Travel[MapTravelFlow]
-    Hazard["ReturnHazard<br>가시 접촉"] -- ReturnFromHazard --> ARM
-    ARM --> Resp[RespawnFlow]
-    ARM --> HR[HazardReturnFlow]
-    ARM --> Spawner[RunPlayerSpawner]
-    ARM --> Entry[MapEntryService]
-    Travel --> ST[ScreenTransition]
-    Resp --> ST
-    HR --> ST
-    Travel --> Entry
-    Resp --> Entry
-    Resp --> Spawner
-    Entry --> Loader[MapSceneLoader]
+    SF["SceneFlowManager"] -- "StartRun 대기" --> ARM["AdventureRunManager"]
+    Exit["MapExit<br>MapDoor · MapEdgeExit"] -- "TravelTo" --> ARM
+    Death["PlayerController<br>사망 완료"] -- "FailRun" --> ARM
+    Hazard["ReturnHazard<br>가시 접촉"] -- "ReturnFromHazard" --> ARM
+    ARM -- "Run 시작" --> Start["MapEntryService<br>RunPlayerSpawner"]
+    ARM -- "맵 이동" --> Travel["MapTravelFlow"]
+    ARM -- "사망 복귀" --> Resp["RespawnFlow"]
+    ARM -- "가시 복귀" --> HR["HazardReturnFlow"]
+```
+
+**절차가 쓰는 부품:** `—`는 쓰지 않는다는 뜻이다.
+
+| 절차 | `ScreenTransition` | `MapEntryService` | Player 배치 |
+| --- | --- | --- | --- |
+| Run 시작(`AdventureRunManager`) | — | 맵 진입 | `RunPlayerSpawner`로 생성 |
+| `MapTravelFlow` | 가림·해제 | 맵 진입 | `PlayerSpawnManager`로 이동 |
+| `RespawnFlow` | 가림·해제 | 맵 진입 | `RunPlayerSpawner`로 다시 생성 |
+| `HazardReturnFlow` | 가림·해제 | 복귀 지점 조회 | `PlayerSpawnManager`로 이동 |
+
+**부품과 상주 관리자**
+
+```mermaid
+flowchart LR
+    Entry["MapEntryService"] -- "맵 교체" --> Loader["MapSceneLoader"]
     Root["MapRoot<br>맵 Scene"] -. "Awake 등록" .-> Loader
-    Spawner --> PSM[PlayerSpawnManager]
+    Spawner["RunPlayerSpawner"] -- "생성·등록" --> PSM["PlayerSpawnManager"]
 ```
 
 | 구성 | 위치 | 책임 |

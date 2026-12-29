@@ -13,23 +13,54 @@ Player는 입력에 따라, 일반 몬스터와 보스는 감지·거리·전투
 
 ## 공통 실행
 
+**Controller와 Setup:** 각 Controller가 자기 Setup에 조립을 맡긴다.
+
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
     direction TB
     AgentController <|-- PlayerController
     AgentController <|-- MonsterController
     AgentController <|-- BossController
-    PlayerController --> PlayerSetup : 입력과 이동 부품 조립
-    MonsterController --> MonsterSetup : 몬스터 전투 구성
-    MonsterController --> AgentPlayerConnection : 대상 연결
-    BossController --> AgentPlayerConnection : 대상 연결
-    BossController --> BossCombatSetup : 전투 구성
+    PlayerController --> PlayerSetup : 입력·이동
+    MonsterController --> MonsterSetup : 몬스터 전투
+    BossController --> BossCombatSetup : 보스 전투
     MonsterSetup <|-- GroundedMonsterSetup
     MonsterSetup <|-- FlyingMonsterSetup
     BossCombatSetup <|-- GroundedBossCombatSetup
+```
+
+**State 실행:** Factory가 만든 State를 Controller가 실행한다.
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
     AgentController --> AgentStateBase : 현재 State 실행
-    AgentStateBase --> ITransitionRule : 등록 순서로 평가
     AgentStateFactory --> AgentStateBase : 생성과 규칙 연결
+    AgentStateBase --> ITransitionRule : 등록 순서로 평가
+```
+
+**대상 연결:** 일반 몬스터와 보스만 Player를 대상으로 연결한다.
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    MonsterController --> AgentPlayerConnection
+    BossController --> AgentPlayerConnection
 ```
 
 | 클래스 | 역할 |
@@ -57,18 +88,37 @@ flowchart LR
 
 ## Player
 
+**조립**
+
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
-    direction TB
+    direction LR
     PlayerController --> PlayerSetup : Awake에서 조립
-    PlayerSetup --> PlayerStateFactory : 상태 구성
     PlayerSetup --> PlayerInput : 입력 연결
     PlayerSetup --> GroundedMovementHandler2D : 이동 조립
     PlayerSetup --> PlayerAttackHandler : 공격 장착 초기화
-    PlayerStateFactory --> PlayerAttackState : 공격 상태 생성
-    PlayerAttackState --> PlayerAttackHandler : 시작과 타격 전달
-    PlayerAttackHandler --> Stamina : 비용 확인과 소비
+    PlayerSetup --> PlayerStateFactory : 상태 구성
     GroundedMovementHandler2D --> GroundedMotor2D : 이동 실행
+```
+
+**공격 실행**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    PlayerStateFactory --> PlayerAttackState : 상태 생성
+    PlayerAttackState --> PlayerAttackHandler : 시작·타격 전달
+    PlayerAttackHandler --> Stamina : 비용 확인·소비
 ```
 
 | 클래스 | 역할 |
@@ -88,22 +138,50 @@ classDiagram
 
 하나의 `MonsterController`가 Player 연결·감지 갱신·State 실행·공격 종료 신호·실행 SO 해제를 맡는다. 이동 방식의 차이는 지상·비행 Setup이 정한다. Setup은 `Awake`에서 `Prepare`로 부품을 확보하고 `Start`에서 `Build`로 Factory를 호출한다.
 
+**공통:** Setup의 상속은 [공통 실행](#공통-실행) 그림에 있다.
+
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
-    direction TB
-    MonsterController --> MonsterSetup : 초기화와 물리 실행 호출
+    direction LR
     MonsterController --> IMonsterTarget : State 실행 전 감지 갱신
-    MonsterSetup <|-- GroundedMonsterSetup
-    MonsterSetup <|-- FlyingMonsterSetup
-    GroundedMonsterSetup --> GroundedMonsterStateFactory
+    MonsterController --> MonsterSetup : 초기화와 물리 실행 호출
+```
+
+**지상 Setup:** `GroundedMonsterMovementHandler2D`는 Player와 같은 `GroundedMovementHandler2D`를 상속한다.
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    GroundedMonsterSetup --> GroundedMonsterStateFactory : 상태 구성
     GroundedMonsterSetup --> GroundedMonsterTargetHandler : 높이 조건
-    GroundedMonsterSetup --> GroundedMonsterMovementHandler2D
-    GroundedMovementHandler2D <|-- GroundedMonsterMovementHandler2D
+    GroundedMonsterSetup --> GroundedMonsterMovementHandler2D : 이동 조립
     GroundedMonsterMovementHandler2D --> LedgeDetector : 앞 바닥 확인
     GroundedMonsterMovementHandler2D --> WallDetector : 앞 벽 확인
-    FlyingMonsterSetup --> FlyingMonsterStateFactory
-    FlyingMonsterSetup --> FlyingMonsterTargetHandler
-    FlyingMonsterSetup --> FlyingMovementHandler2D
+```
+
+**비행 Setup**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    FlyingMonsterSetup --> FlyingMonsterStateFactory : 상태 구성
+    FlyingMonsterSetup --> FlyingMonsterTargetHandler : 거리·시야
+    FlyingMonsterSetup --> FlyingMovementHandler2D : 이동 조립
     FlyingMonsterSetup --> FlyingMonsterImpactHandler : 전환 후 넉백
 ```
 
@@ -121,57 +199,128 @@ classDiagram
 
 ### 행동 전이
 
-각 Factory는 사망 → 피격 → 일반 행동 순서로 평가하도록 등록한다. 지상 행동 SO의 `KeepsAttackingWhenHit`를 켜면 공격 State에만 피격 전이를 등록하지 않는다. 흑기사가 쓰며, 사망 전이는 그대로 둔다. 대기 종료와 재인식이 겹치면 추적이 우선한다.
+각 Factory는 사망 → 피격 → 일반 행동 순서로 평가하도록 등록한다. 아래 그림은 일반 행동만 나타낸다. 지상 행동 SO의 `KeepsAttackingWhenHit`를 켜면 공격 State에만 피격 전이를 등록하지 않는다. 흑기사가 쓰며, 사망 전이는 그대로 둔다.
+
+**대상 인식과 복귀:** 지상과 비행이 같다. 첫 State는 순찰 대기다. 묶음 안의 어느 State에서든 대상을 인식하면 추적하고, 대기 종료와 겹쳐도 추적이 우선한다.
 
 ```mermaid
 stateDiagram-v2
-    state "순찰 대기" as PatrolWait
-    state "순찰" as Patrol
+    direction LR
+    state "추적" as Chase
+    state "대상 없음" as NoTarget {
+        direction LR
+        state "대상 상실 대기" as LostWait
+        state "복귀" as ReturnHome
+        state "순찰" as Patrol
+        state "순찰 대기" as PatrolWait
+        LostWait --> ReturnHome : 대기 만료
+        ReturnHome --> Patrol : 복귀 지점 도착
+        Patrol --> PatrolWait : 목적지 도착
+        PatrolWait --> Patrol : 대기 만료
+    }
+    Chase --> LostWait : 대상 상실
+    NoTarget --> Chase : 대상 인식
+```
+
+**지상 공격:** 공격이 끝났을 때 다음 공격을 바로 예약할 수 있으면 추적을 거치지 않고 이어서 공격한다. 피격이 끝난 뒤에도 같은 기준으로 공격·추적·복귀를 고른다.
+
+```mermaid
+stateDiagram-v2
+    direction LR
     state "추적" as Chase
     state "공격" as Attack
-    state "대상 상실 대기" as LostWait
     state "복귀" as ReturnHome
+    state "대상 상실 대기" as LostWait
+    Chase --> Attack : 공격 예약
+    Attack --> Chase : 종료, 대상 있음
+    Attack --> ReturnHome : 종료, 대상 없음
+    Attack --> LostWait : 배후 접근 중 상실
+```
 
-    [*] --> PatrolWait
-    PatrolWait --> Patrol : 대기 만료
-    Patrol --> PatrolWait : 목적지 도착
-    PatrolWait --> Chase : 대상 감지
-    Patrol --> Chase : 대상 감지
-    Chase --> Attack : 유효한 공격 예약
-    Chase --> LostWait : 대상 상실
-    Attack --> Chase : 종료 후 추적 선택
-    Attack --> LostWait : 대상 상실 대기 선택
-    LostWait --> ReturnHome : 대기 만료
-    LostWait --> Chase : 재인식
-    ReturnHome --> Chase : 재인식
-    ReturnHome --> Patrol : 복귀 지점 도착
+**비행 공격:** 후퇴 여부는 장착 공격마다 정한다. 피격이 끝나면 대상이 있을 때 추적, 없을 때 복귀로 간다.
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "추적" as Chase
+    state "공격" as Attack
+    state "후퇴" as Retreat
+    state "대상 상실 대기" as LostWait
+    Chase --> Attack : 공격 예약
+    Attack --> Chase : 종료
+    Attack --> Retreat : 후퇴형 공격 종료
+    Retreat --> Chase : 후퇴 완료
+    Attack --> LostWait : 종료, 대상 없음
+    Retreat --> LostWait : 대상 상실
 ```
 
 [MonsterController](../../../Assets/Scripts/FSM/Monster/Controller/MonsterController.cs) · [몬스터 전이 등록](../../../Assets/Scripts/FSM/Monster/StateControl/MonsterTransitionRules.cs) · [지상 Setup](../../../Assets/Scripts/FSM/Monster/Grounded/Controller/GroundedMonsterSetup.cs) · [비행 Setup](../../../Assets/Scripts/FSM/Monster/Flying/Controller/FlyingMonsterSetup.cs)
 
 ## 보스
 
+**조립과 실행**
+
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
-    direction TB
+    direction LR
     BossController --> BossCombatSetup : Prefab의 구성 컴포넌트
     BossController --> BossCombatRuntime : 조립 결과로 FSM 실행
-    AgentDamageFlash --> Health : 피해 알림 구독
-    BossController --> BossAttackHandler : 전이 평가 전 패턴 갱신 요청
     BossController --> BossEngagement : 교전 갱신
-    BossArenaBarriers --> BossEngagement : 교전 상태 구독
-    BossArenaCamera --> BossEngagement : 교전 상태 구독
-    BossStateFactory --> BossEngagement : 준비 완료 확인
-    BossCombatSetup <|-- GroundedBossCombatSetup
-    GroundedBossCombatSetup --> BossStateData : 공격과 그로기 조건 주입
-    BossStateFactory --> BossStateData : 진입 조건 평가
-    GroundedBossAnimator --> GroundedBossAnimationDataSO : 공격과 도약 파라미터
+    BossController --> BossAttackHandler : 전이 평가 전 패턴 갱신
+```
+
+**지상 보스 조립**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
     GroundedBossCombatSetup --> BossEncounter : 몸통 Collider 연결
     GroundedBossCombatSetup --> GroundedBossAttackContext : 지상 공격 부품 주입
-    BossStateFactory --> BossAttackState : 공격 실행 상태
+    GroundedBossCombatSetup --> BossStateData : 공격과 그로기 조건 주입
+```
+
+**State 구성과 공격**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    BossStateFactory --> BossStateData : 진입 조건 평가
+    BossStateFactory --> BossEngagement : 준비 완료 확인
     BossStateFactory --> BossStaggerState : 체력 기반 그로기
-    BossAttackState --> BossAttackHandler : 물리 실행과 Cue 전달
-    BossAttackHandler --> BossAttackSO : 공격 장착과 실행
+    BossStateFactory --> BossAttackState : 공격 실행 상태
+    BossAttackState --> BossAttackHandler : 물리 실행·Cue 전달
+    BossAttackHandler --> BossAttackSO : 공격 장착·실행
+```
+
+**구독과 연출**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    BossArenaBarriers --> BossEngagement : 교전 상태 구독
+    BossArenaCamera --> BossEngagement : 교전 상태 구독
+    AgentDamageFlash --> Health : 피해 알림 구독
+    GroundedBossAnimator --> GroundedBossAnimationDataSO : 공격과 도약 파라미터
 ```
 
 | 클래스 | 역할 |
@@ -192,14 +341,25 @@ classDiagram
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Idle
-    Idle --> Attack : 교전 준비 완료 및 단계 예약
-    Attack --> Idle : 단계 종료 또는 패턴 취소
-    Idle --> Stagger : 교전 준비 완료 및 접지와 체력 조건 충족
-    Attack --> Stagger : 단계 완료 및 접지와 체력 조건 충족
-    Stagger --> Idle : 지정 시간 경과 또는 교전 종료
-    Stagger --> Death : 사망
+    direction LR
+    state "생존" as Alive {
+        direction LR
+        [*] --> Idle
+        Idle --> Attack : 공격 예약
+        Attack --> Idle : 단계 종료
+        Idle --> Stagger : 그로기 조건
+        Attack --> Stagger : 단계 완료, 그로기 조건
+        Stagger --> Idle : 그로기 종료
+    }
+    Alive --> Death : 사망
 ```
+
+| 전이 | 조건 |
+| --- | --- |
+| 공격 예약 | 교전 준비가 끝나고 공격 시작 조건을 충족해 다음 단계를 예약했다. |
+| 단계 종료 | 공격 단계를 완료했거나 패턴이 취소됐다. |
+| 그로기 조건 | 교전 준비가 끝났고, 접지했고, 체력이 설정 비율 이하이며, 아직 그로기에 들어간 적이 없다. |
+| 그로기 종료 | 지정 시간이 지났거나 교전이 끝났다. |
 
 - 모든 생존 State에서 사망 전이를 먼저 평가한다. `BossStaggerState`는 `HitState` 키로 등록한다. 준비가 끝난 교전에서 현재 체력이 설정 비율 이하이면 새 공격보다 그로기를 우선한다. 진입 시 남은 연계를 끊고 이동을 멈춘다. 같은 개체는 재활성화해도 두 번 발동하지 않는다.
 - `GroundedBossCombatSetup`에서 Health Threshold Percent(0~100, 기본 50)와 Stagger Duration(초, 기본 1)을 설정한다. Hit 클립 종료 후에도 설정 시간이 남으면 마지막 자세를 유지한다. 추가 피해는 종료 시각을 바꾸지 않는다.
