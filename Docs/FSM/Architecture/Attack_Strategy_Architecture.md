@@ -205,6 +205,7 @@ flowchart LR
 - **투사체 경고** `BossAttackSO`는 장착한 모든 후속 전략을 주 공격 실행본마다 복제하고 주 공격과 함께 해제한다. `BossLaneProjectileFollowUpSO`는 하단·중단·상단 중 한 곳을 비우고 두 발사 위치를 저장한다. `BoxCast`로 장애물까지 계산한 두 경로를 `AttackRangeIndicator2D` 한 개로 표시한다. 발사와 취소 때 두 경고를 함께 지운다.
 - **불덩이 발사** 불덩이의 판정 높이는 1.4다. 하단을 비울 때는 보스 원점 기준 높이 2.1부터, 상단을 비울 때는 0.05부터 두 불덩이를 붙인다. 중단을 비울 때는 0.05~1.45와 4.2~5.6에 발사한다. 공중 Dash로 몸통을 두 불덩이 사이에 유지해 통과할 수 있다. 발사음은 한 쌍당 한 번 재생한다. 각 불덩이는 속도 10으로 최대 2.4초간 직진하며 보스의 공격 종료와 독립적으로 충돌을 처리한다.
 - **갈라지는 불덩이** 후속 전략은 두 불덩이를 직진 시작점(앞 6.5)에 생성한다. `SplitProjectile2D`는 이 위치를 도착점으로 기억하고 던진 손(앞 3.8, 높이 3.5)으로 옮겨 0.27초 동안 벌어진다. 벌어지는 동안 판정을 끄고 도착하면 켜므로 피해 구간이 경고와 일치한다. 벽 때문에 직진 시작점이 당겨지면 손 위치도 그보다 멀지 않게 당긴다.
+- **지면 파편** `GroundedBossBoxAttackSO.PlayImpact()`가 타격음과 함께 지정된 파티클을 한 번 생성한다. `CinderSlam`은 공격 방향으로 1.8유닛 앞, `CinderJumpAttack`과 `CinderBounceAttack`은 발밑에 `CinderGroundDebris`를 생성한다. 준비 착지와 시간 초과에는 타격이 없다. 파편은 재생을 마치면 스스로 제거된다.
 - **후속 공격:** 주 전략이 타격 판정 직후 `ExecuteFollowUp()`으로 `BossFollowUpAttackSO`를 실행한다. 잿불 악마는 던지는 순간 불덩이를, 실제 착지 타격 직후 어깨 탄환을 시작한다. 탄환 전략은 체력 구간을 고르고 `PooledBulletEmitter2D`에 발사를 요청한다. [투사체 ObjectPool](Projectile_Pooling_Architecture.md)
 
 [BossAttackHandler](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackHandler.cs) · [BossAttackSequenceSO](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackSequenceSO.cs) · [BossAttackSequenceRunner](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackSequenceRunner.cs)

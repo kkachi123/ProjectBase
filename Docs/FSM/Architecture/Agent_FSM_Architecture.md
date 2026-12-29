@@ -326,7 +326,7 @@ classDiagram
 | 클래스 | 역할 |
 | --- | --- |
 | `BossController` · `BossCombatRuntime` | 교전 갱신 → 패턴 취소 판단 → FSM 전이 순서로 실행한다. 대상 교체·비활성화 때 교전과 예약을 정리한다. |
-| `BossEngagement` | `IsEngaged`로 장벽·카메라·전투 배경음에 교전 상태를 알린다. 최초 진입에만 `Engaged`로 등장음·체력 바와 선택한 등장 구도·자막을 시작한다. `IsReady`는 게임 시간 기준 준비 완료 여부다. |
+| `BossEngagement` | `IsEngaged`로 장벽·카메라·전투 배경음에 교전 상태를 알린다. 최초 진입에만 `Engaged`로 등장음·체력 바와 선택한 등장 자막을 시작한다. `IsReady`는 게임 시간 기준 준비 완료 여부다. |
 | `GroundedBossCombatSetup` · `GroundedBossAttackContext` | 지상 Motor·접지·Collider·Animator·공격을 연결하고 그로기 설정을 Factory에 전달한다. 공격 Context는 재사용 지상 전략에 이동·타격 부품과 공중 모션 콜백을 준다. |
 | `BossEncounter` · `AgentDamageFlash` | Scene의 `BossArena.Bounds`가 전투 구역을 제공한다. `BossEncounter`가 Player의 생존·구역 진입과 도약 목표의 가로 경계를 판정한다. `AgentDamageFlash`는 비치명 피해의 색상 연출을 맡는다. |
 | `BossAttackHandler` | 패턴 단계의 예약·실행과 전이 전 취소 판단을 맡는다. [보스 공격](Attack_Strategy_Architecture.md#보스-공격) |
@@ -362,6 +362,8 @@ stateDiagram-v2
 | 그로기 종료 | 지정 시간이 지났거나 교전이 끝났다. |
 
 - 모든 생존 State에서 사망 전이를 먼저 평가한다. `BossStaggerState`는 `HitState` 키로 등록한다. 준비가 끝난 교전에서 현재 체력이 설정 비율 이하이면 새 공격보다 그로기를 우선한다. 진입 시 남은 연계를 끊고 이동을 멈춘다. 같은 개체는 재활성화해도 두 번 발동하지 않는다.
+- `GroundedBossStaggerFeedback`은 `BossController.StateChanged`의 `HitState` 진입에 충격음·히트 스톱·흔들림·몸통 입자를 맞춘다. 머리 위 입자는 그로기 동안 게임 시간으로 움직이며 상태 종료와 비활성화에 모두 지운다. `HitFeedbackSettings`에서 강도를 조절한다. `HitStopService`는 같은 배속의 요청이 겹치면 실제 시간 기준 더 늦은 종료 시각을 유지한다.
+- 사망 모션이 끝나면 `BossController.OnDeathFinished()`가 `DeathFinished`를 알린 뒤 보스를 제거한다.
 - `GroundedBossCombatSetup`에서 Health Threshold Percent(0~100, 기본 50)와 Stagger Duration(초, 기본 1)을 설정한다. Hit 클립 종료 후에도 설정 시간이 남으면 마지막 자세를 유지한다. 추가 피해는 종료 시각을 바꾸지 않는다.
 - 정상 종료 시 공통 회복을 다시 시작한다. 이때 State는 바로 `Idle`이 되고, Animator는 일어나는 모션(`Recover`, 0.46초)을 거쳐 `Idle`로 돌아간다. Animator가 `Idle`에 복귀하고 전이가 끝나야 다음 공격을 예약한다.
 - 패턴 선택·단계 결과·Animation Event 처리는 [보스 공격](Attack_Strategy_Architecture.md#보스-공격)에 있다.

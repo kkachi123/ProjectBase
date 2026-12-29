@@ -57,7 +57,7 @@ Agent 에셋은 `Assets/Prefabs/Agent/` 아래 `Player/`, `Monster/`, `Boss/`로
 ## 4. 코드 제작 순서
 
 1. **필수 참조 확인**: StatData·MotorData·Proxy 등 공통 Awake에서 사용할 데이터를 먼저 확인한다. `RequireComponent`는 SO·Animator·직렬화 참조를 연결하지 않는다.
-2. **초기화**: `PlayerSetup`은 Controller의 `Awake`에서 호출해 Input·이동·공격 부품을 구성한다. `MonsterSetup`은 `Awake`의 `Prepare()`로 부품을 확보하고 `Start`의 `Build()`에서 최초 위치·대상·공격 전략으로 Factory를 구성한다. Boss는 첫 `Start`에서 `BossCombatSetup.Build()`를 호출한다. Setup에서 `BossStateData`에 공격과 그로기의 진입 조건을 따로 지정한다. 지상 보스의 Animator에는 `GroundedBossAnimationDataSO`를 연결한다.
+2. **초기화**: `PlayerSetup`은 Controller의 `Awake`에서 호출해 Input·이동·공격 부품을 구성한다. `MonsterSetup`은 `Awake`의 `Prepare()`로 부품을 확보하고 `Start`의 `Build()`에서 최초 위치·대상·공격 전략으로 Factory를 구성한다. Boss는 첫 `Start`에서 `BossCombatSetup.Build()`를 호출한다. Setup에서 `BossStateData`에 공격과 그로기의 진입 조건을 따로 지정한다. 지상 보스의 Animator에는 `GroundedBossAnimationDataSO`를 연결한다. 그로기 연출을 쓰는 보스는 루트의 `GroundedBossStaggerFeedback`에 설정·충격음·몸통과 머리 위 파티클을 연결하고 두 파티클의 Play On Awake를 끈다.
 3. **Factory 구성**: `AddCommonStates → AddAgentStates → ConfigureTransitions`. 기본 공통 State는 Hit·Death다. State 추가·교체를 끝낸 뒤 최종 객체에 Rule을 등록한다. Type 키·전이 수명은 State 가이드를 따른다.
 4. **시작·실행 연결**: State 구성을 마친 뒤 `base.Start()`가 전환 이벤트를 연결한다. 일반 몬스터는 대상 갱신 후 `base.Update()`를 한 번 호출하며 물리 주기 실행을 Setup에 전달한다. 비행에서 피격 전환이 끝난 후 넉백을 적용하는 순서를 지킨다.
 5. **종료 정책 연결**: 기본 `OnDeathFinished()`는 빈 함수다. 요구한 삭제·비활성화·유지 정책을 구현한다. `OnDestroy()`를 재정의하면 공통 State Exit를 먼저 수행한 뒤 공격 Handler.Dispose로 실행 SO 복제본을 제거한다. 풀링은 비활성화·재활성화 시 구독·Health·State·Animator·속도 초기화를 별도 설계한다.

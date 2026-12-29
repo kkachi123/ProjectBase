@@ -16,9 +16,25 @@ namespace ProjectRE
         [SerializeField] private CameraShakeSettings _playerDamagedShake = new() { amplitude = 0.15f, duration = 0.2f };
         [SerializeField] private CameraShakeSettings _bossLandingShake = new() { amplitude = 0.3f, duration = 0.3f };
 
+        [Header("보스 그로기")]
+        [SerializeField, Min(0f)] private float _bossStaggerHitStopDuration = 0.12f;
+        [SerializeField, Range(0.01f, 1f)] private float _bossStaggerHitStopTimeScale = 0.05f;
+        [SerializeField] private CameraShakeSettings _bossStaggerShake = new() { amplitude = 0.4f, duration = 0.25f };
+
+        [Header("보스 처치")]
+        [SerializeField, Min(0f)] private float _bossDeathSlowDuration = 0.3f;
+        [SerializeField, Range(0.01f, 1f)] private float _bossDeathTimeScale = 0.4f;
+        [SerializeField] private CameraShakeSettings _bossDeathShake = new() { amplitude = 0.5f, duration = 0.3f };
+
         public float HitStopDuration => _hitStopDuration;
         public float HitStopTimeScale => _hitStopTimeScale;
         public CameraShakeSettings PlayerDamagedShake => _playerDamagedShake;
         public CameraShakeSettings BossLandingShake => _bossLandingShake;
+        public float BossStaggerHitStopDuration => _bossStaggerHitStopDuration;
+        public float BossStaggerHitStopTimeScale => _bossStaggerHitStopTimeScale;
+        public CameraShakeSettings BossStaggerShake => _bossStaggerShake;
+        public float BossDeathSlowDuration => _bossDeathSlowDuration;
+        public float BossDeathTimeScale => _bossDeathTimeScale;
+        public CameraShakeSettings BossDeathShake => _bossDeathShake;
     }
 }

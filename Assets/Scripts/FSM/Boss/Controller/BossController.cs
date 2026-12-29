@@ -9,6 +9,7 @@ namespace ProjectRE
         [SerializeField] private AgentStatData _statData;
         [SerializeField] private BossCombatSetup _combatSetup;
         protected override AgentStatData StatData => _statData;
+        public event System.Action DeathFinished;
 
         private BossCombatRuntime _combat;
         private AgentPlayerConnection _playerConnection;
@@ -75,6 +76,13 @@ namespace ProjectRE
             BindPlayer(null);
             ExitCurrentState();
             _combat.MovementStop.Stop();
+        }
+
+        /// <summary>사망 모션의 마지막 모습을 넘긴 뒤 기존 시점에 보스를 제거한다.</summary>
+        public override void OnDeathFinished()
+        {
+            DeathFinished?.Invoke();
+            base.OnDeathFinished();
         }
 
         protected override void OnDestroy()

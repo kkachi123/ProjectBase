@@ -12,11 +12,12 @@ namespace ProjectRE
         [SerializeField] private SoundCue _battle;
         private bool _isMet;
 
-        /// <summary>보스방은 교전이 시작되거나 끝날 때도 배경음을 갱신한다.</summary>
+        /// <summary>보스방은 교전이 시작되거나 끝날 때도 배경음을 갱신한다. 맵이 내려가며 끝난 교전은 제외한다.</summary>
         private void OnEnable()
         {
             if (_engagement != null)
                 _engagement.IsEngaged.SkipLatestValueOnSubscribe().TakeUntilDisable(this)
+                    .Where(_ => gameObject.scene.isLoaded)
                     .Subscribe(_ => Apply(_isMet));
         }
 

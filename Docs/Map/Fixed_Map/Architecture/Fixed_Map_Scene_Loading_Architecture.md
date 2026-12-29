@@ -73,8 +73,10 @@ flowchart LR
 | `HazardReturnPoint` | 맵 Scene | Player가 지나가면 자기 위치를 가시 복귀 지점으로 알린다. |
 | `ReturnHazard` | 맵 Scene | Player가 닿으면 피해를 주고, 살아 있으면 복귀를 요청하는 가시. |
 | `BossEndingTrigger` | 보스방 맵 Scene | 보스 사망 연출이 끝나 사라지면 지연 시간 뒤 `EndRun`을 호출한다. |
+| `BossDeathFeedback` | F6의 `BossArena` | `DeathState` 진입에 감속과 흔들림을 시작하고 사망 모션이 무너지는 시점에 파편을 생성한다. |
+| `CinderRemains` | F6의 `BossArena/CinderRemains` | `DeathFinished`에서 마지막 그림과 위치·방향을 넘겨받는다. 보스가 사라진 뒤 2초 동안 표시하고 0.5초 동안 서서히 지운다. |
 | `BossArenaBarriers` | 보스방의 `BossArena` | 교전하면 장벽의 안쪽 면을 구역 양 끝에 맞추고 표시와 충돌을 함께 켠다. 교전 종료 시 둘 다 끈다. |
-| `BossArenaCamera` | 보스방의 `BossArena` | 최초 교전 때 F6은 0.45초 동안 경계를 중심 X 21.8로 좁힌 뒤 장벽 외곽까지 수평 추적한다. 추적 대상과 확대율은 유지한다. 교전 종료 시 `MapRoot.CameraBounds`로 복구한다. |
+| `BossArenaCamera` | 보스방의 `BossArena` | 교전이 시작되면 경계를 장벽 외곽으로 좁혀 Player를 수평 추적한다. 추적 대상과 확대율은 유지한다. 교전 종료 시 `MapRoot.CameraBounds`로 복구한다. |
 
 체크포인트·지름길 문·보스 처치 기록은 [월드 상태·저장 구조](../../../Progression/Architecture/Progression_Architecture.md#1회성-기록과-체크포인트)에 있다.
 

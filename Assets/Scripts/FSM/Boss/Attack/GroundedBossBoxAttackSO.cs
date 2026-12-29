@@ -7,6 +7,8 @@ namespace ProjectRE
     {
         [Tooltip("사각형 타격을 적용하는 순간 재생합니다. 적중 여부와 관계없이 납니다.")]
         [SerializeField] private SoundCue _impactSound;
+        [SerializeField] private ParticleSystem _impactParticles;
+        [SerializeField] private Vector2 _impactOffset;
 
         AttackBoxOffsetMode IAttackBoxSource.BoxOffsetMode => AttackBoxOffsetMode.MirrorHorizontal;
 
@@ -38,7 +40,7 @@ namespace ProjectRE
         protected void ApplyHit()
         {
             HitHandler.PerformAttack(FirstHit);
-            PlayImpactSound();
+            PlayImpact();
         }
 
         /// <summary>이번 공격에서 아직 타격하지 않았고 완료 전이면 사각형 타격을 한 번 적용한다.</summary>
@@ -50,13 +52,20 @@ namespace ProjectRE
 
             _hitApplied = true;
             HitHandler.PerformAttack(FirstHit, knockbackMultiplier, pushHorizontally);
-            PlayImpactSound();
+            PlayImpact();
             return true;
         }
 
-        private void PlayImpactSound()
+        /// <summary>타격음과 함께 지정된 지면 파편을 공격 방향에 맞춰 한 번 재생한다.</summary>
+        private void PlayImpact()
         {
             Managers.Instance.Sound.Play(_impactSound);
+            if (_impactParticles == null) return;
+
+            Vector3 position = Motor.transform.position;
+            position.x += _impactOffset.x * AttackDirection;
+            position.y += _impactOffset.y;
+            Instantiate(_impactParticles, position, Quaternion.identity);
         }
 
         // 공격 종료 시 수평 이동과 판정 미리보기를 정리한다.
