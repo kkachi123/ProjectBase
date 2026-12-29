@@ -27,7 +27,7 @@
 
 ## 신규 적과 보스
 
-신규 적 4종의 `Hurt`·`Death`는 각 Prefab의 `MonsterSoundEmitter`에 연결한다. 공격 소리는 [소리가 나는 순간 표](../../Character/Work/Enemy_And_NPC_Asset_Plan.md#필요한-사운드)를 따른다. 보스의 소리는 미리 고른 것이므로 동작과 타격 시점이 정해지면 [기존 재생 구조](../Architecture/Sound_Architecture.md#agent-소리)에 맞춰 조정한다.
+신규 적 4종의 `Hurt`·`Death`는 각 Prefab의 `MonsterSoundEmitter`에 연결한다. 공격 소리는 [연결한 사운드 표](../../Character/Work/Result/Enemy_And_NPC_Asset_Result.md#연결한-사운드)를 따른다. 보스의 소리는 미리 고른 것이므로 동작과 타격 시점이 정해지면 [기존 재생 구조](../Architecture/Sound_Architecture.md#agent-소리)에 맞춰 조정한다.
 
 | 대상 | 연결할 Cue |
 | --- | --- |
