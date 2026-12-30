@@ -28,11 +28,12 @@ namespace ProjectRE
         // 보간 없이 바로 옮긴다.
         public void WarpTo(Vector2 position) => transform.position = position;
 
-        /// <summary>물리 스텝마다 호출하면 정한 속도로 바닥까지 내려간다.</summary>
-        public void Descend(float speed)
+        /// <summary>물리 스텝마다 호출하면 정한 속도로 내려간다. 이번 스텝에 바닥에 닿으면 true.</summary>
+        public bool Descend(float speed)
         {
             float y = Mathf.Max(_body.position.y - speed * Time.fixedDeltaTime, FloorY);
             _body.MovePosition(new Vector2(_body.position.x, y));
+            return y <= FloorY;
         }
     }
 }

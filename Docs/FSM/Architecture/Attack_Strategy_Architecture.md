@@ -152,8 +152,10 @@ classDiagram
     BossAttackSO --> BossFollowUpAttackSO : 후속 공격
     BossAttackSO <|-- GroundedBossBoxAttackSO
     BossAttackSO <|-- BossRadialVolleySO
-    BossAttackSO <|-- BossTeleportSO
+    BossAttackSO <|-- BossWarpAttackSO
     BossAttackSO <|-- BossPillarRowSO
+    BossWarpAttackSO <|-- BossTeleportSO
+    BossWarpAttackSO <|-- BossDiveAttackSO
 ```
 
 ```mermaid
@@ -186,6 +188,7 @@ flowchart LR
 | 성화 탄환 | 3발 한 번 | 1 |
 | 성화 탄환 → 바닥 성화 | 5발 한 번 → 불기둥 | 2 |
 | 바닥 성화 | 불기둥 | 1 |
+| 순간이동 내리꽂기 | 사라짐 → 겨눔 → 하강 → 꽂힘 | 1, 2 |
 | 특수 패턴(짧게) | 텔레포트(오른쪽) → 부채꼴 발사 → 텔레포트(바닥) | 1 |
 | 특수 패턴 | 텔레포트(오른쪽) → 부채꼴 발사 → 텔레포트(왼쪽) → 부채꼴 발사 → 텔레포트(바닥) | 2 |
 
@@ -220,7 +223,8 @@ flowchart LR
 - **불덩이 발사** 불덩이의 판정 높이는 1.4다. 하단을 비울 때는 보스 원점 기준 높이 2.1부터, 상단을 비울 때는 0.05부터 두 불덩이를 붙인다. 중단을 비울 때는 0.05~1.45와 4.2~5.6에 발사한다. 공중 Dash로 몸통을 두 불덩이 사이에 유지해 통과할 수 있다. 발사음은 한 쌍당 한 번 재생한다. 각 불덩이는 속도 10으로 최대 2.4초간 직진하며 보스의 공격 종료와 독립적으로 충돌을 처리한다.
 - **갈라지는 불덩이** 후속 전략은 두 불덩이를 직진 시작점(앞 6.5)에 생성한다. `SplitProjectile2D`는 이 위치를 도착점으로 기억하고 던진 손(앞 3.8, 높이 3.5)으로 옮겨 0.27초 동안 벌어진다. 벌어지는 동안 판정을 끄고 도착하면 켜므로 피해 구간이 경고와 일치한다. 벽 때문에 직진 시작점이 당겨지면 손 위치도 그보다 멀지 않게 당긴다.
 - **부채꼴 발사** `BossRadialVolleySO`는 공격을 시작할 때 Player 쪽을 보고, 발사 프레임에 첫 발사를 한 뒤 정한 간격으로 되풀이한다. 마지막 발사에서 `AttackStep`을 1로 바꿔, 반복하던 시전 모션을 마무리 모션으로 넘긴다. 모션 종료 신호에서 끝난다. 공격이 도중에 끝나면 남은 발사는 나가지 않고 이미 쏜 탄만 날아간다.
-- **텔레포트** `BossTeleportSO`는 사라지는 모션이 끝나면 몸통 판정을 끈다. 정한 시간 뒤 Player의 현재 위치에서 정한 만큼 떨어진 자리로 옮기고, 판정을 켜며 `AttackStep`을 1로 바꿔 나타나는 모션을 시작한다. 정한 쪽이 전투 구역 경계에 막히면 반대쪽에 나타난다. 사라진 동안 공격이 취소되면 그 자리에 다시 나타난다.
+- **순간이동 공통** `BossWarpAttackSO`는 사라지는 모션이 끝나면 몸통 판정을 끈다. 정한 시간 뒤 Player의 현재 위치에서 정한 만큼 떨어진 자리로 옮기고, 판정을 켜며 `AttackStep`을 1로 바꿔 나타나는 모션을 시작한다. 정한 쪽이 전투 구역 경계에 막히면 반대쪽에 나타난다. 사라진 동안 공격이 취소되면 그 자리에 다시 나타난다. 텔레포트 `BossTeleportSO`는 나타나는 모션이 끝나면 바로 마친다.
+- **내리꽂기** `BossDiveAttackSO`는 Player 위에 나타나 겨눈다. 겨누는 동안에는 자리를 바꾸지 않는다. 겨눔이 끝나면 바닥까지 내려가고, 닿는 순간 `AttackStep`을 2로 바꿔 꽂히는 모션을 시작하며 지팡이가 찍은 자리에 큰 불기둥을 세운다. 피해는 불기둥만 준다. 큰 불기둥은 바닥 성화와 같은 `FirePillar2D`이고, 불씨 예고가 없는 클립을 쓴다.
 - **바닥 성화** `BossPillarRowSO`는 바닥을 찍는 신호에서 시작해, 보스 뒤쪽 벽부터 Player 쪽 벽까지 같은 간격의 자리를 차례로 지나며 `FirePillarPool`에 불기둥을 요청한다. 정한 수마다 한 자리를 비우며, 비우는 자리는 공격할 때마다 무작위로 정한다. 찍는 모션이 끝나면 대기 그림으로 기다리다가 마지막 기둥이 꺼질 때 공격을 마친다. 공격이 도중에 끝나면 불씨는 지우고 솟은 기둥은 꺼지는 모션으로 넘긴다.
 - **지면 파편** `GroundedBossBoxAttackSO.PlayImpact()`가 타격음과 함께 지정된 파티클을 한 번 생성한다. `CinderSlam`은 공격 방향으로 1.8유닛 앞, `CinderJumpAttack`과 `CinderBounceAttack`은 발밑에 `CinderGroundDebris`를 생성한다. 준비 착지와 시간 초과에는 타격이 없다. 파편은 재생을 마치면 스스로 제거된다.
 - **후속 공격:** 주 전략이 타격 판정 직후 `ExecuteFollowUp()`으로 `BossFollowUpAttackSO`를 실행한다. 잿불 악마는 던지는 순간 불덩이를, 실제 착지 타격 직후 어깨 탄환을 시작한다. 탄환 전략은 체력 구간을 고르고 `PooledBulletEmitter2D`에 발사를 요청한다. [투사체 ObjectPool](Projectile_Pooling_Architecture.md)
@@ -245,7 +249,7 @@ classDiagram
 
 [BossRadialVolleySO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossRadialVolleySO.cs) · [RadialShotPattern](../../../Assets/Scripts/Projectile/RadialShotPattern.cs) · [RadialProjectileLauncher2D](../../../Assets/Scripts/Projectile/RadialProjectileLauncher2D.cs)
 
-**텔레포트의 구성:** SO가 순서와 자리를 정하고, 몸을 옮기는 일은 Motor가 맡는다.
+**순간이동 공격의 구성:** 공통 부모가 사라져서 나타나기까지를, 자식이 그 뒤를 맡는다. 몸을 옮기는 일은 Motor가 한다.
 
 ```mermaid
 ---
@@ -255,12 +259,16 @@ config:
 ---
 classDiagram
     direction LR
-    BossTeleportSO --> BossEncounter : Player 위치와 구역 경계
-    BossTeleportSO --> BossWarpMotor2D : 판정 끄기, 자리 이동
-    BossTeleportSO --> StationaryBossAnimator : 나타나는 모션 전환
+    BossTeleportSO --|> BossWarpAttackSO
+    BossDiveAttackSO --|> BossWarpAttackSO
+    BossWarpAttackSO --> BossEncounter : Player 위치와 구역 경계
+    BossWarpAttackSO --> BossWarpMotor2D : 판정 끄기, 자리 이동
+    BossWarpAttackSO --> StationaryBossAnimator : 모션 단계 전환
 ```
 
-[BossTeleportSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossTeleportSO.cs) · [BossWarpMotor2D](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossWarpMotor2D.cs) · [StationaryBossAnimator](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/StationaryBossAnimator.cs)
+`BossDiveAttackSO`는 여기에 더해 Motor에 하강을, `FirePillarPool`에 큰 불기둥을 요청한다.
+
+[BossWarpAttackSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossWarpAttackSO.cs) · [BossTeleportSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossTeleportSO.cs) · [BossDiveAttackSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossDiveAttackSO.cs) · [BossWarpMotor2D](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossWarpMotor2D.cs) · [StationaryBossAnimator](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/StationaryBossAnimator.cs)
 
 **바닥 성화의 구성:** SO가 언제 어디에 세울지를, 풀이 재사용과 한꺼번에 끄기를, 기둥이 자신의 모션과 피해를 맡는다.
 
@@ -289,5 +297,6 @@ classDiagram
 | 보스 공격·후속 공격 | `BossAttackSO` 또는 `BossFollowUpAttackSO` 파생을 만들어 슬롯에 장착한다. |
 | 다른 부채꼴 발사 | `BossRadialVolleySO` 에셋을 만들어 쏘는 자리, 각도, 탄 수, 반복을 정한다. 코드는 고치지 않는다. |
 | 다른 자리로 텔레포트 | `BossTeleportSO` 에셋을 만들어 Player에서 떨어진 거리와 높이를 정한다. 코드는 고치지 않는다. |
+| 사라졌다가 나타나 하는 다른 공격 | `BossWarpAttackSO` 파생을 만들어 나타난 뒤의 동작만 쓴다. |
 | 보스 공격 패턴 | `BossAttackSequenceSO`에 장착된 공격 원본의 순서와 시작 구간·허용 페이즈를 설정하고 보스의 패턴 목록에 추가한다. Handler에서 근거리·중거리 상한을 정하고 선택한 보스의 Gizmo에서 구간별 후보를 확인한다. |
 | 공격 편집 | 장착한 공격은 [Combat Editor](Combat_Editor_Architecture.md)에 나온다. 공통 타격 배열과 `IAttackBoxSource`를 쓰면 사각형 범위도 편집한다. |

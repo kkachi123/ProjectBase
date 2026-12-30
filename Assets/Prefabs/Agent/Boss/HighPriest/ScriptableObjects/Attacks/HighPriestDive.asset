@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c226abf7ad16c4749979c75db80db046, type: 3}
+  m_Name: HighPriestDive
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossDiveAttackSO
+  _data:
+    _hits:
+    - damage: 0
+      offset: {x: 0, y: 0}
+      size: {x: 0, y: 0}
+  _startSound: {fileID: 11400000, guid: d78265e90f0e11d4f9479e21779b8a67, type: 2}
+  _followUpAttack: {fileID: 0}
+  _arrivalOffset: {x: 1.1, y: 3.4}
+  _hiddenTime: 0.3
+  _fallSpeed: 12
+  _strikeDistance: 1.1
+  _landSound: {fileID: 11400000, guid: 7604b6e38fd01b947b278fc912728ce2, type: 2}
+  _pillar: {fileID: 2227363184750957434, guid: a3c77a01b02b58c46907c23db9c73788, type: 3}
+  _damage: 2
+  _targetMask:
+    serializedVersion: 2
+    m_Bits: 256
