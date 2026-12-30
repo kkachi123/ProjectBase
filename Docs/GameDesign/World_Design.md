@@ -360,7 +360,7 @@ F1·F2는 아침빛 초록이고 F3부터 어두워져 F6이 가장 어둡다. �
 | 실내 문 | `MapDoor` | 실외에서 실내로 들어가는 곳에만 둔다 |
 | 가장자리 이동 | `MapEdgeExit` | 바깥끼리 이어진 맵 사이에 둔다. 조건이 있는 길은 앞을 장벽으로 막는다 |
 | 숲·마을 보스 처치 뒤 진행 | `BossDefeatRecord` | 처치 기록으로 다음 길을 연다. `BossEndingTrigger`는 최종 보스에만 둔다 |
-| 보스 전투 구역 | `BossArenaBarriers`, `BossArenaCamera` | 세 보스 모두 사용 |
+| 보스 전투 구역 | `BossArenaLock`, `BossArenaBarriers`, `BossArenaCamera` | 세 보스 모두 사용 |
 | 체크포인트 | `MapCheckpoint` | [페이싱](#페이싱)의 8곳 |
 | 무너지는 발판·바닥 | `FallingPlatform` | 숲 통나무 발판, 성 무너지는 바닥 |
 | 가시 피해 복귀 | `ReturnHazard`, `HazardReturnPoint` | 숲·묘지·납골당의 가시. 닿으면 피해 1을 받고 마지막 복귀 지점으로 돌아간다 |

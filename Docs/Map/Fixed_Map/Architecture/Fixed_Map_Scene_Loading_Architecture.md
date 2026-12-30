@@ -77,16 +77,17 @@ flowchart LR
 | `BossDeathFeedback` | F6·V7의 `BossArena` | `DeathState` 진입에 감속과 흔들림을 시작하고 사망 모션이 무너지는 시점에 파편을 생성한다. |
 | `CinderRemains` | F6의 `BossArena/CinderRemains` | `DeathFinished`에서 마지막 그림과 위치·방향을 넘겨받는다. 보스가 사라진 뒤 2초 동안 표시하고 0.5초 동안 서서히 지운다. |
 | `BossRemains` | V7의 `Ritual/Remains` | `DeathFinished`에서 유품을 보스가 쓰러진 자리와 방향에 맞춰 남긴다. 처치한 뒤 다시 들어오면 Scene에 놓아 둔 제단 앞에 보여 준다. |
-| `BossArenaBarriers` | 보스방의 `BossArena` | 교전하면 장벽의 안쪽 면을 구역 양 끝에 맞추고 표시와 충돌을 함께 켠다. 교전 종료 시 둘 다 끈다. |
-| `BossArenaCamera` | 보스방의 `BossArena` | 교전이 시작되면 경계를 장벽 외곽으로 좁혀 Player를 수평 추적한다. 추적 대상과 확대율은 유지한다. 교전 종료 시 `MapRoot.CameraBounds`로 복구한다. |
+| `BossArenaLock` | 보스방의 `BossArena` | 전투 구역이 잠겨 있는지 정한다. 보스를 싸우는 순서대로 담아 첫 교전에 잠근다. 마지막 보스가 쓰러지거나 Player가 죽으면 풀고, 다음 보스가 있는 처치에는 유지한다. |
+| `BossArenaBarriers` | 보스방의 `BossArena` | 구역이 잠기면 장벽의 안쪽 면을 구역 양 끝에 맞추고 표시와 충돌을 함께 켠다. 풀리면 둘 다 끈다. |
+| `BossArenaCamera` | 보스방의 `BossArena` | 구역이 잠기면 경계를 장벽 외곽으로 좁혀 Player를 수평 추적한다. 추적 대상과 확대율은 유지한다. 풀리면 `MapRoot.CameraBounds`로 복구한다. |
 
 체크포인트·지름길 문·보스 처치 기록은 [월드 상태·저장 구조](../../../Progression/Architecture/Progression_Architecture.md#1회성-기록과-체크포인트)에 있다.
 
-장벽과 카메라는 [보스의 교전 상태](../../../FSM/Architecture/Agent_FSM_Architecture.md#지상-보스-행동)를 각각 구독한다. `BossArena.Bounds`는 진입과 이동에 쓰는 월드 영역(F6은 X 14~38, Y 2~8)이다. `CameraFollow2D.SetBounds()`에는 좌우 장벽 폭까지 더한 X 13.5~38.5와 고정 중심 Y 5.5를 전달한다.
+`BossArenaLock`은 [보스의 교전 상태](../../../FSM/Architecture/Agent_FSM_Architecture.md#지상-보스-행동)를, 장벽과 카메라는 `BossArenaLock`을 구독한다. `BossArena.Bounds`는 진입과 이동에 쓰는 월드 영역(F6은 X 14~38, Y 2~8)이다. `CameraFollow2D.SetBounds()`에는 좌우 장벽 폭까지 더한 X 13.5~38.5와 고정 중심 Y 5.5를 전달한다.
 
 V7은 구역(X 6.6~39.4)이 화면보다 넓어 입구에서 보스가 보이지 않는다. `BossArena.EngageInset`을 9.4로 두어 Player가 X 30 안쪽까지 들어왔을 때 교전을 시작한다. 장벽과 카메라는 그대로 구역 양 끝을 쓴다. F6과 C5는 0이다.
 
-[BossArenaBarriers](../../../../Assets/Scripts/Map/FixedMap/BossArenaBarriers.cs) · [BossArenaCamera](../../../../Assets/Scripts/Map/FixedMap/BossArenaCamera.cs)
+[BossArenaLock](../../../../Assets/Scripts/Map/FixedMap/BossArenaLock.cs) · [BossArenaBarriers](../../../../Assets/Scripts/Map/FixedMap/BossArenaBarriers.cs) · [BossArenaCamera](../../../../Assets/Scripts/Map/FixedMap/BossArenaCamera.cs)
 
 ## Run 시작
 

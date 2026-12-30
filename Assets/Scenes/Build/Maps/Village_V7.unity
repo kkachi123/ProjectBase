@@ -861,6 +861,7 @@ GameObject:
   - component: {fileID: 362336212}
   - component: {fileID: 362336211}
   - component: {fileID: 362336217}
+  - component: {fileID: 362336218}
   m_Layer: 0
   m_Name: BossArena
   m_TagString: Untagged
@@ -940,7 +941,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5fbdba4ed511ad4dadc5e5e54d946b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossArenaCamera
-  _engagement: {fileID: 484671690}
+  _lock: {fileID: 362336218}
   _arena: {fileID: 362336216}
   _barriers: {fileID: 362336215}
   _map: {fileID: 282183303}
@@ -958,7 +959,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossArenaBarriers
   _arena: {fileID: 362336216}
-  _engagement: {fileID: 484671690}
+  _lock: {fileID: 362336218}
   _left: {fileID: 1958936600}
   _right: {fileID: 1790447155}
 --- !u!114 &362336216
@@ -996,6 +997,20 @@ MonoBehaviour:
   _settings: {fileID: 11400000, guid: 4822674b5408fbd45907af6bef2ffd17, type: 2}
   _debris: {fileID: 6205015311843594428, guid: 04a3069251f50f944a10857e203157b7, type: 3}
   _collapseTime: 1.38
+--- !u!114 &362336218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362336209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f8541b5d9d10604297c4e0e62e4e3c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossArenaLock
+  _bosses:
+  - {fileID: 484671690}
 --- !u!1 &374043027
 GameObject:
   m_ObjectHideFlags: 0
