@@ -19,6 +19,7 @@ namespace ProjectRE
 
         private Transform _owner;
         private BossWarpMotor2D _motor;
+        private StationaryBossAnimator _animator;
         private RadialProjectileLauncher2D _launcher;
         private int _firedCount;
         private float _nextShotAt;
@@ -27,12 +28,14 @@ namespace ProjectRE
         {
             _owner = context.Owner;
             _motor = _owner.GetComponent<BossWarpMotor2D>();
+            _animator = _owner.GetComponent<StationaryBossAnimator>();
             _launcher = new RadialProjectileLauncher2D(_owner.gameObject.scene, _projectile, _damage, _targetMask);
         }
 
         protected override void OnBegin(float direction)
         {
             _firedCount = 0;
+            _animator.SetAttackStep(0);
             _motor.Face(direction);
         }
 
@@ -53,12 +56,7 @@ namespace ProjectRE
                 Fire();
         }
 
-        // 발사가 남았으면 동작을 한 번 더 반복하고, 모두 마쳤으면 공격을 끝낸다.
-        public override void OnAnimationEnd()
-        {
-            if (_firedCount >= _repetitions)
-                TryComplete();
-        }
+        public override void OnAnimationEnd() => TryComplete();
 
         public override void End() { }
 
@@ -68,6 +66,10 @@ namespace ProjectRE
             _launcher.Launch(origin, _pattern, _firedCount, AttackDirection);
             _firedCount++;
             _nextShotAt += _interval;
+
+            // 반복하던 시전 동작을 마무리 동작으로 넘긴다.
+            if (_firedCount == _repetitions)
+                _animator.SetAttackStep(1);
         }
     }
 }

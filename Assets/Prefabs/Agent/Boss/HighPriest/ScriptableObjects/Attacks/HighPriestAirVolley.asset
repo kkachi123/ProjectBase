@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2eba0585963bc74d9d61f79b3c20a2d, type: 3}
+  m_Name: HighPriestAirVolley
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossRadialVolleySO
+  _data:
+    _hits:
+    - damage: 0
+      offset: {x: 0, y: 0}
+      size: {x: 0, y: 0}
+  _startSound: {fileID: 0}
+  _followUpAttack: {fileID: 0}
+  _muzzleOffset: {x: 3, y: 2.9}
+  _pattern:
+    _centerAngle: 40
+    _angleStep: 22.5
+    _count: 5
+    _alternateTurn: 15
+  _repetitions: 5
+  _interval: 0.72
+  _projectile: {fileID: 11400000, guid: 30fb6939549be0746b1fb93851c106ba, type: 2}
+  _damage: 2
+  _targetMask:
+    serializedVersion: 2
+    m_Bits: 256

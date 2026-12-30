@@ -6,5 +6,6 @@ namespace ProjectRE
     public sealed class StationaryBossAnimationDataSO : BossAnimationDataSO
     {
         public string IsEnteredBool = "IsEntered";
+        public string AttackStepInt = "AttackStep";
     }
 }

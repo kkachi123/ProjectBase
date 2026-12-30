@@ -152,6 +152,7 @@ classDiagram
     BossAttackSO --> BossFollowUpAttackSO : 후속 공격
     BossAttackSO <|-- GroundedBossBoxAttackSO
     BossAttackSO <|-- BossRadialVolleySO
+    BossAttackSO <|-- BossTeleportSO
 ```
 
 ```mermaid
@@ -183,8 +184,10 @@ flowchart LR
 | --- | --- | --- |
 | 성화 탄환 | 3발 한 번 | 1 |
 | 성화 탄환 | 5발 한 번 | 2 |
+| 특수 패턴(짧게) | 텔레포트(오른쪽) → 부채꼴 발사 → 텔레포트(바닥) | 1 |
+| 특수 패턴 | 텔레포트(오른쪽) → 부채꼴 발사 → 텔레포트(왼쪽) → 부채꼴 발사 → 텔레포트(바닥) | 2 |
 
-`CurrentPhase`를 바꾸는 코드가 아직 없어 2페이즈 패턴은 나오지 않는다. 두 패턴 모두 거리 제한이 없다.
+`CurrentPhase`를 바꾸는 코드가 아직 없어 2페이즈 패턴은 나오지 않는다. 모든 패턴에 거리 제한이 없다. 1페이즈의 두 패턴은 첫 공격이 달라 번갈아 나온다.
 
 ### 초기화와 종료
 
@@ -214,7 +217,8 @@ flowchart LR
 - **투사체 경고** `BossAttackSO`는 장착한 모든 후속 전략을 주 공격 실행본마다 복제하고 주 공격과 함께 해제한다. `BossLaneProjectileFollowUpSO`는 하단·중단·상단 중 한 곳을 비우고 두 발사 위치를 저장한다. `BoxCast`로 장애물까지 계산한 두 경로를 `AttackRangeIndicator2D` 한 개로 표시한다. 발사와 취소 때 두 경고를 함께 지운다.
 - **불덩이 발사** 불덩이의 판정 높이는 1.4다. 하단을 비울 때는 보스 원점 기준 높이 2.1부터, 상단을 비울 때는 0.05부터 두 불덩이를 붙인다. 중단을 비울 때는 0.05~1.45와 4.2~5.6에 발사한다. 공중 Dash로 몸통을 두 불덩이 사이에 유지해 통과할 수 있다. 발사음은 한 쌍당 한 번 재생한다. 각 불덩이는 속도 10으로 최대 2.4초간 직진하며 보스의 공격 종료와 독립적으로 충돌을 처리한다.
 - **갈라지는 불덩이** 후속 전략은 두 불덩이를 직진 시작점(앞 6.5)에 생성한다. `SplitProjectile2D`는 이 위치를 도착점으로 기억하고 던진 손(앞 3.8, 높이 3.5)으로 옮겨 0.27초 동안 벌어진다. 벌어지는 동안 판정을 끄고 도착하면 켜므로 피해 구간이 경고와 일치한다. 벽 때문에 직진 시작점이 당겨지면 손 위치도 그보다 멀지 않게 당긴다.
-- **부채꼴 발사** `BossRadialVolleySO`는 공격을 시작할 때 Player 쪽을 보고, 발사 프레임에 첫 발사를 한 뒤 정한 간격으로 되풀이한다. 발사를 모두 마친 다음에 오는 모션 종료 신호에서 끝난다. 발사가 남아 있으면 종료 신호를 넘기므로 시전 모션을 반복할 수 있다. 공격이 도중에 끝나면 남은 발사는 나가지 않고 이미 쏜 탄만 날아간다.
+- **부채꼴 발사** `BossRadialVolleySO`는 공격을 시작할 때 Player 쪽을 보고, 발사 프레임에 첫 발사를 한 뒤 정한 간격으로 되풀이한다. 마지막 발사에서 `AttackStep`을 1로 바꿔, 반복하던 시전 모션을 마무리 모션으로 넘긴다. 모션 종료 신호에서 끝난다. 공격이 도중에 끝나면 남은 발사는 나가지 않고 이미 쏜 탄만 날아간다.
+- **텔레포트** `BossTeleportSO`는 사라지는 모션이 끝나면 몸통 판정을 끈다. 정한 시간 뒤 Player의 현재 위치에서 정한 만큼 떨어진 자리로 옮기고, 판정을 켜며 `AttackStep`을 1로 바꿔 나타나는 모션을 시작한다. 정한 쪽이 전투 구역 경계에 막히면 반대쪽에 나타난다. 사라진 동안 공격이 취소되면 그 자리에 다시 나타난다.
 - **지면 파편** `GroundedBossBoxAttackSO.PlayImpact()`가 타격음과 함께 지정된 파티클을 한 번 생성한다. `CinderSlam`은 공격 방향으로 1.8유닛 앞, `CinderJumpAttack`과 `CinderBounceAttack`은 발밑에 `CinderGroundDebris`를 생성한다. 준비 착지와 시간 초과에는 타격이 없다. 파편은 재생을 마치면 스스로 제거된다.
 - **후속 공격:** 주 전략이 타격 판정 직후 `ExecuteFollowUp()`으로 `BossFollowUpAttackSO`를 실행한다. 잿불 악마는 던지는 순간 불덩이를, 실제 착지 타격 직후 어깨 탄환을 시작한다. 탄환 전략은 체력 구간을 고르고 `PooledBulletEmitter2D`에 발사를 요청한다. [투사체 ObjectPool](Projectile_Pooling_Architecture.md)
 
@@ -230,12 +234,30 @@ config:
 ---
 classDiagram
     direction LR
+    BossRadialVolleySO --> StationaryBossAnimator : 마무리 모션 전환
     BossRadialVolleySO --> BossWarpMotor2D : 보는 방향 전환
     BossRadialVolleySO --> RadialProjectileLauncher2D : 발사 요청
     RadialProjectileLauncher2D --> RadialShotPattern : 탄마다 방향 조회
 ```
 
 [BossRadialVolleySO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossRadialVolleySO.cs) · [RadialShotPattern](../../../Assets/Scripts/Projectile/RadialShotPattern.cs) · [RadialProjectileLauncher2D](../../../Assets/Scripts/Projectile/RadialProjectileLauncher2D.cs)
+
+**텔레포트의 구성:** SO가 순서와 자리를 정하고, 몸을 옮기는 일은 Motor가 맡는다.
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    BossTeleportSO --> BossEncounter : Player 위치와 구역 경계
+    BossTeleportSO --> BossWarpMotor2D : 판정 끄기, 자리 이동
+    BossTeleportSO --> StationaryBossAnimator : 나타나는 모션 전환
+```
+
+[BossTeleportSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossTeleportSO.cs) · [BossWarpMotor2D](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossWarpMotor2D.cs) · [StationaryBossAnimator](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/StationaryBossAnimator.cs)
 
 ## 확장
 
@@ -245,5 +267,6 @@ classDiagram
 | 일반 몬스터 공격 | 이동 방식에 맞는 `EnemyAttackSO` 파생(지상·비행)을 만들어 장착한다. 기존 State·Handler는 고치지 않는다. |
 | 보스 공격·후속 공격 | `BossAttackSO` 또는 `BossFollowUpAttackSO` 파생을 만들어 슬롯에 장착한다. |
 | 다른 부채꼴 발사 | `BossRadialVolleySO` 에셋을 만들어 쏘는 자리, 각도, 탄 수, 반복을 정한다. 코드는 고치지 않는다. |
+| 다른 자리로 텔레포트 | `BossTeleportSO` 에셋을 만들어 Player에서 떨어진 거리와 높이를 정한다. 코드는 고치지 않는다. |
 | 보스 공격 패턴 | `BossAttackSequenceSO`에 장착된 공격 원본의 순서와 시작 구간·허용 페이즈를 설정하고 보스의 패턴 목록에 추가한다. Handler에서 근거리·중거리 상한을 정하고 선택한 보스의 Gizmo에서 구간별 후보를 확인한다. |
 | 공격 편집 | 장착한 공격은 [Combat Editor](Combat_Editor_Architecture.md)에 나온다. 공통 타격 배열과 `IAttackBoxSource`를 쓰면 사각형 범위도 편집한다. |
