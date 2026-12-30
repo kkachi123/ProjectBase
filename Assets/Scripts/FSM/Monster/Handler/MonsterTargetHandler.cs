@@ -26,7 +26,8 @@ namespace ProjectRE
         public void Refresh()
         {
             bool detected = PlayerCollider != null && !_health.IsDead.Value && PlayerCollider.enabled
-                && PlayerCollider.gameObject.activeInHierarchy && _detector.CanDetect(PlayerCollider);
+                && PlayerCollider.gameObject.activeInHierarchy && !Managers.Instance.AdventureRun.IsArrivalGraceActive
+                && _detector.CanDetect(PlayerCollider);
             Root = detected ? _health.transform : null;
             _meetsTrackingConditions = detected && CanTrackDetectedTarget();
         }

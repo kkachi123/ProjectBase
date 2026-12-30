@@ -12,6 +12,8 @@ public class AdventureRunManager : MonoBehaviour
     [SerializeField] private float _travelFadeTime = 0.3f;
     [Tooltip("가시에서 복귀해 화면이 다 밝아진 뒤 입력을 더 막는 시간(초)입니다.")]
     [SerializeField, Min(0f)] private float _hazardInputLockTime = 0.2f;
+    [Tooltip("맵 이동·가시 복귀·리스폰으로 도착한 뒤 일반 적이 Player를 감지하지 않는 시간(초)입니다. Player가 공격하면 바로 끝납니다.")]
+    [SerializeField, Min(0f)] private float _arrivalGraceTime = 1.5f;
 
     public enum RunState
     {
@@ -23,6 +25,8 @@ public class AdventureRunManager : MonoBehaviour
 
     public RunState State { get; private set; } = RunState.None;
     public bool IsTraveling { get; private set; }
+    // 도착 직후라 일반 적이 Player를 감지하지 않아야 하는지 나타낸다.
+    public bool IsArrivalGraceActive => _arrivalGrace.IsActive;
 
     private Scene _playScene;
     private MapEntryService _mapEntry;
@@ -30,6 +34,7 @@ public class AdventureRunManager : MonoBehaviour
     private MapTravelFlow _travelFlow;
     private RespawnFlow _respawnFlow;
     private HazardReturnFlow _hazardReturnFlow;
+    private ArrivalGrace _arrivalGrace;
 
     // 상주 Manager 참조가 모두 준비된 뒤 Run 절차 객체를 조립한다.
     private void Start()
@@ -42,6 +47,7 @@ public class AdventureRunManager : MonoBehaviour
         _respawnFlow = new RespawnFlow(transition, _mapEntry, _playerSpawnManager, _playerSpawner);
         _hazardReturnFlow = new HazardReturnFlow(transition, _mapEntry, _playerSpawnManager, managers.Camera,
             managers.Player, _hazardInputLockTime);
+        _arrivalGrace = new ArrivalGrace(managers.Player, _arrivalGraceTime);
     }
 
     // 다음 Run의 시작 맵과 입장 위치를 바꾼다. 에디터에서 연 맵 Scene으로 바로 시작할 때 사용한다.
@@ -57,6 +63,7 @@ public class AdventureRunManager : MonoBehaviour
         if (State == RunState.Starting || State == RunState.Playing) yield break;
 
         State = RunState.Starting;
+        _arrivalGrace.BeginArrival();
         _playScene = SceneManager.GetActiveScene();
 
         (string sceneName, string entryId) = ResolveStartPoint();
@@ -65,6 +72,7 @@ public class AdventureRunManager : MonoBehaviour
 
         Managers.Instance.Game.Reset();
         State = RunState.Playing;
+        _arrivalGrace.CompleteArrival();
     }
 
     // 플레이 중 다른 맵 Scene의 입장 위치로 이동한다. 이동 중이거나 플레이 중이 아니면 무시한다.
@@ -96,12 +104,14 @@ public class AdventureRunManager : MonoBehaviour
         StartCoroutine(RunTravelFlow(_respawnFlow.Respawn(sceneName, entryId, _playScene)));
     }
 
-    // 이동·가시 복귀·리스폰이 겹치지 않게 절차가 끝날 때까지 이동 중으로 표시한다.
+    // 이동·가시 복귀·리스폰이 겹치지 않게 절차가 끝날 때까지 이동 중으로 표시하고, 도착하면 감지 유예를 시작한다.
     private IEnumerator RunTravelFlow(IEnumerator flow)
     {
         IsTraveling = true;
+        _arrivalGrace.BeginArrival();
         yield return flow;
         IsTraveling = false;
+        _arrivalGrace.CompleteArrival();
     }
 
     // Run을 마치고 엔딩을 보여 준다. 리스폰이나 이동이 먼저 시작됐으면 무시한다.

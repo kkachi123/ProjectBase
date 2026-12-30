@@ -61,6 +61,7 @@ flowchart LR
 | `MapEntryService` | Run 절차(C#) | 맵 Scene 교체, 입장 위치 확인(`EntryPosition`), 카메라 경계 지정. 가시 복귀 지점(`HazardReturnPosition`)을 보관하고 맵에 들어올 때 입장 위치로 초기화한다. |
 | `RunPlayerSpawner` | Run 절차(C#) | Player 생성, Play 씬 이동, 한 프레임 뒤 등록·카메라 연결. |
 | `MapTravelFlow`·`RespawnFlow`·`HazardReturnFlow` | Run 절차(C#) | 맵 이동, 사망 복귀, 가시 복귀 절차. |
+| `ArrivalGrace` | Run 절차(C#) | 도착 후 감지 유예. 절차가 시작될 때 켜지고, 끝난 뒤 `AdventureRunManager._arrivalGraceTime`(1.5초)이 지나거나 Player가 공격하면 끝난다. 일반 적의 `MonsterTargetHandler`가 `IsArrivalGraceActive`로 확인하며 보스에는 적용하지 않는다. |
 | `ScreenTransition` | Run 절차(C#) | 화면 가림(`Cover`: 페이드·일시정지)과 해제(`Reveal`, 화면이 다 보일 때까지 기다리면 `RevealAndWait`). 암전은 `UIOverlayController`가 그린다. |
 | `CameraManager`·`PlayCamera` | Title `Managers`·Play `Main Camera` | `PlayCamera`가 등록한 카메라에 추적 대상·경계·순간 이동·흔들림을 전달한다. |
 | `MapSceneLoader` | Title `Managers` | 맵 Scene 하나의 Unload·Additive 로드와 Active Scene 지정. 등록된 `MapRoot`를 `CurrentMap`으로 둔다. |
