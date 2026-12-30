@@ -22,6 +22,8 @@ namespace ProjectRE
         [SerializeField, Min(0f)] private float _landingTimeout = 1.2f;
         [Tooltip("점프 공격 중 착지 타격을 일으키는 바닥과 수평 이동을 막는 벽의 레이어입니다.")]
         [SerializeField] private LayerMask _terrainLayers;
+        [Tooltip("착지 모션에서 일어서며 나아가는 거리입니다. 착지 Clip의 OnFrame 이벤트에서 옮깁니다.")]
+        [SerializeField, Min(0f)] private float _landingAdvance;
         [Tooltip("착지 타격 때의 화면 흔들림 수치입니다.")]
         [SerializeField] private HitFeedbackSettings _hitFeedback;
 
@@ -31,6 +33,7 @@ namespace ProjectRE
         private float _goalX;
         private float _wait;
         protected float JumpImpulse => _jumpImpulse;
+        protected float LandingAdvance => _landingAdvance;
         // 피해 없이 자리만 옮기는 도약인지 나타낸다.
         protected virtual bool IsTravelLeap => false;
         private float _direction;
@@ -62,11 +65,15 @@ namespace ProjectRE
                 TryComplete();
         }
 
-        // 준비 모션의 이륙 이벤트를 한 번만 받는다.
+        // 준비 모션에서는 이륙하고, 착지 모션에서는 일어서며 내디딘 만큼 나아간다.
         public sealed override void OnFrame(int parameter)
         {
-            if (_phase == JumpPhase.Ready && !IsComplete)
+            if (IsComplete)
+                return;
+            if (_phase == JumpPhase.Ready)
                 StartLeap();
+            else if (_phase == JumpPhase.Landed)
+                StepForward(_landingAdvance);
         }
 
         protected abstract void StartLeap();

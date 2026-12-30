@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2669776f2d890ee47979628c7e86a1d7, type: 3}
+  m_Name: FallenKingPlunge
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundedBossJumpAttackSO
+  _data:
+    _hits:
+    - damage: 3
+      offset: {x: 0.35, y: 1.1}
+      size: {x: 3.6, y: 2.2}
+  _startSound: {fileID: 0}
+  _followUpAttack: {fileID: 11400000, guid: 8cfa3116cc0d14f45a85a2140d23c2be, type: 2}
+  _impactSound: {fileID: 11400000, guid: da9d4ca9d8fe0154690cd25b7fbc821a, type: 2}
+  _impactParticles: {fileID: 0}
+  _impactOffset: {x: 0, y: 0}
+  _jumpImpulse: 16.4
+  _landingTimeout: 1.2
+  _terrainLayers:
+    serializedVersion: 2
+    m_Bits: 192
+  _landingAdvance: 0.875
+  _hitFeedback: {fileID: 11400000, guid: 4822674b5408fbd45907af6bef2ffd17, type: 2}

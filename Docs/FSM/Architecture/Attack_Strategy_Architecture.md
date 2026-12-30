@@ -216,9 +216,10 @@ flowchart LR
 | --- | --- | --- |
 | A | 횡베기 → 내려찍기 | 4.5 이하 |
 | B | 내려찍기 → 횡베기 | 4.5 이하 |
+| C | 도약 내려찍기 → 횡베기 | 4.5 초과, 9 이하 |
 | D | 돌진 찌르기 2회 | 4.5 초과 |
 
-도약(C)과 검기(E)는 [왕 연결 계획](../Work/Fallen_King_Connection_Plan.md)에서 만드는 중이다.
+검기(E)는 [왕 연결 계획](../Work/Fallen_King_Connection_Plan.md)에서 만드는 중이다.
 
 ### 초기화와 종료
 
@@ -240,12 +241,13 @@ flowchart LR
 - **지상 돌진:** `GroundedMonsterRushAttackSO`가 근접 공격을 상속한다. 시작할 때 방향을 고정하고, 준비 클립의 1번 Event에서 달리기 시작해 멈추면 상위의 타격으로 끝낸다. 벽과 낭떠러지는 `GroundedMonsterMovementHandler2D.Move`가 판단한다. 공용 지상 Animator의 `AttackPhase`(준비 0, 돌진 1, 마무리 2)로 Attack2, Attack2_Rush, Attack2_End를 넘긴다.
 - **동작 도중의 소리:** 공격 시작음 말고 타격이나 돌진 순간에 내는 소리는 클립의 `PlaySound` Event에 `SoundCue`를 지정하고 `AnimationSoundRelay`가 재생한다.
 - **비행 돌진 공유:** `FlyingRushAttackSO`가 준비 Event 뒤의 돌진, 벽과 최대 거리 종료, 한 번의 피해를 맡는다. 자식은 맞으면 멈추는지(`StopsOnHit`)와 막혔을 때 이어 가는지(`TryContinueWhenBlocked`)만 정한다. `FlyingContinuousRushAttackSO`는 대상 앞에서 멈추고, `FlyingPierceRushAttackSO`는 대상을 뚫고 바닥을 따라 이어 간다.
-- **도약** `GroundedBossLeapAttackSO`가 이륙·수평 이동·바닥 접촉·시간 초과를 관리한다. `GroundedBossJumpAttackSO`는 이륙 시점의 Player X를 목표로 한다. `GroundedBossBounceAttackSO`는 무작위로 고른 시작 벽까지 피해 없이 이동한 뒤 반대편까지 같은 간격으로 도약한다. 시작 벽에 있으면 준비 도약을 생략한다.
+- **도약** `GroundedBossLeapAttackSO`가 이륙·수평 이동·바닥 접촉·시간 초과를 관리한다. `GroundedBossJumpAttackSO`는 이륙 시점의 Player X를 목표로 한다. 벽 앞에서는 `Landing Advance`만큼 나아갈 자리를 남기고 착지한다. `GroundedBossBounceAttackSO`는 무작위로 고른 시작 벽까지 피해 없이 이동한 뒤 반대편까지 같은 간격으로 도약한다. 시작 벽에 있으면 준비 도약을 생략한다.
 - **Animation Event** 두 도약은 AttackType 2를 공유한다. 준비 모션의 `OnFrame`에서 이륙하고 중간 착지 후 `IsJumpAirborne`으로 Jump Air에 재진입한다. 마지막 착지 모션의 종료 이벤트만 단계를 완료한다.
 - **착지 구분** `GroundedBossLeapAttackSO`는 착지할 때 `IsTravelLeap`을 Animator의 `IsTravelLanding`으로 알린다. 기본은 공격 착지(`Jump Landing`)이고, `GroundedBossBounceAttackSO`가 시작 벽으로 가는 준비 도약만 이동 착지(`Jump Touchdown`)로 지정한다. 이동 착지에는 타격, 후속 탄환, 화면 흔들림이 없다. 두 도약의 타격 범위는 용암에 맞춘 앞 3.9, 뒤 3.4, 높이 2.1이며 점프로 피할 수 있다.
 - **포효** 잿불 악마의 포효는 `GroundedBossStrikeSO` 데이터로 만든다. 불길은 `Visual`의 자식 `HowlFireBack`(보스 뒤)과 `HowlFireFront`(보스 앞)를 포효 클립이 0.91초부터 재생한다. 타격은 불길이 앞뒤 3.3까지 퍼진 0.99초에 한 번이며 범위는 앞뒤 4, 높이 2.1이다. 점프로 피할 수 있고 남은 불길에는 피해가 없다.
-- **그림 안의 전진** 왕의 횡베기와 찌르기는 끝나면 내디딘 자리에 선다. 두 공격의 `Advance Distance`가 타격 이벤트에서 `GroundedBossBoxAttackSO.StepForward`로 몸을 그만큼 앞으로 옮기고, 시트의 기준점도 그 장부터 같은 거리만큼 옮겨 두어 그림은 제자리에 보인다. 횡베기의 타격 범위는 내딛기 전 위치를 기준으로 한다. 옮길 자리는 전투 구역 안으로 제한하므로 벽 바로 앞에서는 덜 나아간다. 값이 0인 공격은 제자리에서 끝난다.
+- **그림 안의 전진** 왕의 횡베기, 찌르기, 도약 착지는 끝나면 내디딘 자리에 선다. 공격마다 정한 거리(`Advance Distance`, 도약은 `Landing Advance`)를 클립의 `OnFrame` 이벤트에서 `GroundedBossBoxAttackSO.StepForward`가 몸에 더하고, 시트의 기준점도 그 장부터 같은 거리만큼 옮겨 두어 그림은 제자리에 보인다. 횡베기의 타격 범위는 내딛기 전 위치를 기준으로 한다. 옮길 자리는 전투 구역 안으로 제한하므로 벽 바로 앞에서는 덜 나아간다. 값이 0인 공격은 제자리에서 끝난다.
 - **돌진 찌르기** `GroundedBossRushAttackSO`가 겨눔(0) → 달리기(1) → 찌르기(2)를 `AttackStep`으로 넘긴다. 멈춰 설 자리를 구역 끝에서 `End Margin`만큼 안쪽으로 정하고, 일어설 때의 전진과 미끄러지는 거리를 거꾸로 재어 찌르기를 시작할 자리를 구한다. 보는 쪽에 달릴 거리가 `Min Run Distance`보다 짧으면 반대쪽으로 달린다. 달리는 동안과 미끄러지는 동안 물리 스텝마다 판정하고, 한 번 맞히면 그 돌진에서는 다시 판정하지 않는다. 판정 높이는 1.6이라 점프로 넘을 수 있다.
+- **충격파** `BossShockwaveFollowUpSO`가 착지 타격 직후 꽂힌 칼끝의 양옆에 `GroundShockwave2D`를 하나씩 놓는다. 충격파는 0.43초 동안 약 5.4유닛을 번진다. 판정은 앞부분 1.3유닛, 높이 1.1유닛이며 클립이 그림의 끝을 따라 옮긴다. 다 솟으면 판정을 끄므로 남은 그림에는 피해가 없다. 놓인 뒤에는 보스와 상관없이 끝까지 번지고 2초 뒤 스스로 사라진다.
 - **단발 타격** `GroundedBossStrikeSO`·`GroundedBossProjectileAttackSO`는 `GroundedBossBoxAttackSO.TryApplyHitOnce`로 실행당 한 번만 타격한다. Strike는 설정한 넉백 배율과 수평 밀기를 넘긴다. 투사체 공격은 타격 목록을 비우면 근접 피해 없이 발사만 한다. 직접 타격은 경고 없이 타격 프레임에 처리하며 착지 타격을 포함해 SO의 `_impactSound`를 재생한다.
 - **투사체 경고** `BossAttackSO`는 장착한 모든 후속 전략을 주 공격 실행본마다 복제하고 주 공격과 함께 해제한다. `BossLaneProjectileFollowUpSO`는 하단·중단·상단 중 한 곳을 비우고 두 발사 위치를 저장한다. `BoxCast`로 장애물까지 계산한 두 경로를 `AttackRangeIndicator2D` 한 개로 표시한다. 발사와 취소 때 두 경고를 함께 지운다.
 - **불덩이 발사** 불덩이의 판정 높이는 1.4다. 하단을 비울 때는 보스 원점 기준 높이 2.1부터, 상단을 비울 때는 0.05부터 두 불덩이를 붙인다. 중단을 비울 때는 0.05~1.45와 4.2~5.6에 발사한다. 공중 Dash로 몸통을 두 불덩이 사이에 유지해 통과할 수 있다. 발사음은 한 쌍당 한 번 재생한다. 각 불덩이는 속도 10으로 최대 2.4초간 직진하며 보스의 공격 종료와 독립적으로 충돌을 처리한다.
@@ -315,6 +317,23 @@ classDiagram
 ```
 
 [BossPillarRowSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossPillarRowSO.cs) · [FirePillarPool](../../../Assets/Scripts/Projectile/FirePillarPool.cs) · [FirePillar2D](../../../Assets/Scripts/Projectile/FirePillar2D.cs)
+
+**도약과 충격파의 구성:** 도약은 언제 착지했는지를, 후속 공격은 어디에 놓을지를, 충격파는 번짐과 피해를 맡는다.
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    GroundedBossJumpAttackSO --> BossShockwaveFollowUpSO : 착지할 때 실행
+    BossShockwaveFollowUpSO --> GroundShockwave2D : 양옆에 하나씩 생성
+    GroundShockwave2D --> AgentAttackHitUtility2D : 피해 적용
+```
+
+[GroundedBossJumpAttackSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/GroundedBossJumpAttackSO.cs) · [BossShockwaveFollowUpSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/FollowUp/BossShockwaveFollowUpSO.cs) · [GroundShockwave2D](../../../Assets/Scripts/Projectile/GroundShockwave2D.cs)
 
 ## 확장
 
