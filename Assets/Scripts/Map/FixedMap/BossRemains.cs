@@ -5,14 +5,15 @@ namespace ProjectRE
     /// <summary>보스가 사라지면 쓰러진 자리에 유품을 남기고, 처치한 뒤 다시 들어오면 맵에 놓아 둔 자리에 보여 준다.</summary>
     public sealed class BossRemains : MonoBehaviour
     {
-        [SerializeField] private ProgressCondition _defeated;
+        [SerializeField, Tooltip("다시 들어왔을 때 유품을 보여 줄 조건입니다. 처치를 기록하지 않는 보스는 비워 둡니다.")]
+        private ProgressCondition _defeated;
         [SerializeField] private BossController _boss;
         [SerializeField] private SpriteRenderer _visual;
         [SerializeField] private SpriteRenderer _remains;
 
         private void Start()
         {
-            _remains.enabled = _defeated.IsMet(Managers.Instance.World);
+            _remains.enabled = _defeated != null && _defeated.IsMet(Managers.Instance.World);
             _boss.DeathFinished += LeaveAtBoss;
         }
 
