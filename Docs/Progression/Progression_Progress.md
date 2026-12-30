@@ -15,8 +15,8 @@
 | 보스 처치 기록 | 완료 | `BossDefeatRecord`가 처치를 기록하고 보스방 입장 위치를 체크포인트로 등록한다. `BossDefeatOnLoad`가 재입장 때 기록을 읽어 해당 보스를 끈다. 엔딩으로 끝나는 최종 보스는 기록하지 않는다. 기록 키는 `Boss/프로필 Id`라 다른 맵에서도 확인할 수 있다. |
 | 강화 조각 | 완료 | `UpgradePickup`이 얻은 조각 Id를 월드 상태에 더하고(같은 조각은 얻은 수만큼 기록), `PlayerUpgradeApplier`가 공격력·최대 체력에 반영한다. 무기 조각과 체력 조각 모두 하나당 +1이다. 무기 조각 3개(F4·V7·C2)와 체력 조각 8개를 모두 놓았다. 무기 조각은 지키는 적을 모두 쓰러뜨려야 얻는다. |
 | 획득 알림·저장 표시 | 완료 | 획득 지점이 `ProgressNotifications`로 알림 문구를 보내 HUD에 띄운다. `SaveService.Saved` 때 HUD 오른쪽 아래에 "저장됨"을 잠깐 표시한다. [결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) |
-| 상태별 NPC 대사 | 완료 | `NPCDialogue`가 `DialogueSelector` 구현이 고른 대사를 재생한다. 안내 NPC는 `AbilityDialogueSelector`로 Dash 해금 전후 대사를 바꾼다. |
-| 진행 조건 | 진행 중 | 보스 처치 조건(`BossDefeatedCondition`)으로 F6의 등불과 배경음을 바꾸고, 레버 조건(`LeverPulledCondition`)으로 F4 목책 문, C3 도개교, C3 → C1 성문을 연다. 지름길 조건(`ShortcutOpenCondition`)은 문 그림을, 벽 조건(`WallBrokenCondition`)은 숨은 방의 벽과 가림막을 바꾼다. 능력 조건(`AbilityUnlockedCondition`)은 V2 뒷문을 열고 제단의 금빛 검을 드러낸다. 여러 조건을 묶는 조건은 납골당 보스를 만들 때 더한다. |
+| 상태별 NPC 대사 | 완료 | `NPCDialogue`가 `DialogueSelector` 구현이 고른 대사를 재생한다. 안내 NPC는 `AbilityDialogueSelector`로 Dash 해금 전후 대사를 바꾸고, V1의 세 사람은 `ProgressDialogueSelector`로 벽 점프와 대사제 처치에 맞는 대사를 고른다. |
+| 진행 조건 | 진행 중 | 보스 처치 조건(`BossDefeatedCondition`)으로 F6의 등불과 배경음을 바꾸고, 레버 조건(`LeverPulledCondition`)으로 F4 목책 문, C3 도개교, C3 → C1 성문을 연다. 지름길 조건(`ShortcutOpenCondition`)은 문 그림을, 벽 조건(`WallBrokenCondition`)은 숨은 방의 벽과 가림막을 바꾼다. 능력 조건(`AbilityUnlockedCondition`)은 묶음 조건과 함께 V2 뒷문을 열고 제단의 금빛 검을 드러낸다. 묶음 조건(`AllMetCondition`)으로 벽 점프와 대사제 처치를 모두 확인하고, `ProgressAnimatorState`가 V7 의식의 불을 끈다. |
 | 벽 점프 해금 | 완료 | V5 통로의 작은 종(`AbilityPickup`)이 벽 점프를 해금하고 기록한다. 다시 들어가도 나타나지 않는다. |
 | 콤보 단계 해금 | 구현 완료/검증 필요 | V2 제단의 금빛 검(`GoldenSwordPickup`)이 능력 `ComboFinisher`(3단 베기)를 해금해 지상 콤보의 3타를 연다. 실제 세이브 파일로 이어하기 확인이 남았다. 동작은 [FSM 진행 현황](../FSM/FSM_Progress.md)에서 다룬다. |
 | 맵 방문 기록 | 미시작 | 지도 화면이 쓸 맵 연결 데이터와 방문 기록을 저장한다. |

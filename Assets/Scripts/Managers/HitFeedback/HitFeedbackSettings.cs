@@ -22,6 +22,9 @@ namespace ProjectRE
         [SerializeField, Range(0.01f, 1f)] private float _bossStaggerHitStopTimeScale = 0.05f;
         [SerializeField] private CameraShakeSettings _bossStaggerShake = new() { amplitude = 0.4f, duration = 0.25f };
 
+        [Header("보스 페이즈 전환")]
+        [SerializeField] private CameraShakeSettings _bossPhaseChangeShake = new() { amplitude = 0.5f, duration = 0.5f };
+
         [Header("보스 처치")]
         [SerializeField, Min(0f)] private float _bossDeathSlowDuration = 0.3f;
         [SerializeField, Range(0.01f, 1f)] private float _bossDeathTimeScale = 0.4f;
@@ -35,6 +38,7 @@ namespace ProjectRE
         public float BossStaggerHitStopDuration => _bossStaggerHitStopDuration;
         public float BossStaggerHitStopTimeScale => _bossStaggerHitStopTimeScale;
         public CameraShakeSettings BossStaggerShake => _bossStaggerShake;
+        public CameraShakeSettings BossPhaseChangeShake => _bossPhaseChangeShake;
         public float BossDeathSlowDuration => _bossDeathSlowDuration;
         public float BossDeathTimeScale => _bossDeathTimeScale;
         public CameraShakeSettings BossDeathShake => _bossDeathShake;

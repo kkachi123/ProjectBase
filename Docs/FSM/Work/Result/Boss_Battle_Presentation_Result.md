@@ -48,4 +48,4 @@ F6의 잿불 악마 전투에서 교전 시작, 타격, 그로기, 처치를 화
 ## 후속 작업
 
 - 효과는 픽셀 도형으로 만들었다. 전용 충격 고리와 돌 파편 그림이 교체 후보다.
-- Play를 멈출 때 `BossDefeatRecord.OnDestroy()`에서 가끔 오류가 난다. 원인은 아직 찾지 않았다([기록](../../Refactoring_Log/FSM_Refactoring_Source_Log.md#496-교전-중-종료-때-배경음-오류-수정)).
+- 처치 뒤 Play를 멈출 때 나던 `BossDefeatRecord` 오류는 [대사제 처치 뒤 연결](../../Refactoring_Log/FSM_Refactoring_Source_Log.md#4108-대사제-처치-뒤-연결)에서 고쳤다.

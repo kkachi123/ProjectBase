@@ -43,14 +43,18 @@
 | 발사 | `RadialProjectileLauncher2D` | 쏘는 자리에서 풀의 탄환을 정한 방향으로 내보낸다 |
 | 불기둥 | `FirePillar2D` | 기둥 하나의 불씨, 솟음, 유지, 꺼짐과 피해를 맡는다 |
 | 불기둥 | `FirePillarPool` | 기둥을 재사용하며 요청한 자리에 놓는다 |
-| 맵 | `ProgressAnimatorState` | 진행 조건을 Animator 값으로 전달한다. V7 의식의 불을 끄는 데 쓴다 |
+| 페이즈 | `BossPhaseChangeFeedback` | 전환 모션에서 불이 터지는 순간의 소리와 화면 흔들림을 맡는다 |
+| 진행 | `AllMetCondition` | 묶은 진행 조건을 모두 채워야 만족한다 |
+| 진행 | `ProgressAnimatorState` | 진행 조건을 Animator 값으로 전달한다. V7 의식의 불을 끄는 데 쓴다 |
+| 맵 | `BossRemains` | 쓰러진 자리에 유품을 남기고, 다시 들어오면 제단 앞에 보여 준다 |
+| 대사 | `ProgressDialogueSelector` | 진행 조건 목록에서 처음 만족한 대사를 고른다 |
 
 ### Scene, Prefab, 에셋
 
 - `Assets/Prefabs/Agent/Boss/HighPriest/`: Prefab, 시트 29장과 이펙트 7장, 클립, Animator와 2페이즈 묶음, 공격·순서·체력·프로필 SO. 잿불 악마와 같은 폴더 구성이다.
 - `Village_V7`: 대사제, `BossArena`와 창살, 카메라, `BossDefeatRecord`와 `BossDefeatOnLoad`를 놓는다. 창살 그림이 판정과 떨어져 있어 판정 오브젝트의 자식으로 옮긴다.
 - `Village_V2`: 뒷문과 제단의 조건을 "벽 점프 획득 + 대사제 처치"로 바꾼다. 사제는 제단과 같은 묶음 `State_After`에 있어 함께 바뀐다.
-- `Village_V1`: 사제가 사라지는 조건(`Progress_WallJumpUnlocked`)을 V2와 같은 조건으로 바꾼다. 벽 점프만 얻었을 때의 사제 대사를 `AbilityDialogueSelector`의 해금 후 대사에 넣고, 사제가 예배당에 있다는 상인의 대사도 새 조건에 맞춘다.
+- `Village_V1`: 사제가 사라지는 조건(`Progress_WallJumpUnlocked`)을 V2와 같은 조건으로 바꾼다. 사제·상인·묘지기의 대사는 `ProgressDialogueSelector`로 벽 점프와 대사제 처치에 맞춘다.
 - 잿불 악마의 기본 연출을 변신·그로기·페이즈 전환·처치에 맞춰 확장하고 `BGM_HighPriest`와 `HighPriest_*` 효과음 8개를 연결한다.
 
 ### 전투 구성
@@ -99,7 +103,7 @@
 - [x] **5. 바닥 성화:** 찍는 순간부터 불기둥이 차례로 솟는다. 개수, 간격, 빈 구간을 정한다.
 - [x] **6. 순간이동 내리꽂기:** 하강, 착지 판정과 큰 불기둥을 맞춘다.
 - [x] **7. 그로기와 2페이즈:** 그로기 버티기 반복, 전환, 2페이즈 묶음과 패턴을 연결한다.
-- [ ] **8. 처치 뒤 연결과 마무리:** V7의 불과 유품, V2의 뒷문과 제단, 소리를 연결한다. 처음부터 처치까지 확인하고 구조 문서, 진행 현황, 결과 문서를 정리한다.
+- [ ] **8. 처치 뒤 연결과 마무리:** V7의 불과 유품, V2의 뒷문과 제단, 소리를 연결한다. 처음부터 처치까지 직접 플레이로 확인하고 구조 문서, 진행 현황, 결과 문서를 정리한다.
 
 ## 검증 기준
 

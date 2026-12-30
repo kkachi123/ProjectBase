@@ -5662,6 +5662,10 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 2183637700033511829, guid: 5217221e8798d224ca0e95dfe2729d14, type: 3}
+      propertyPath: _selector
+      value: 
+      objectReference: {fileID: 518390185}
     - target: {fileID: 2198754432090463486, guid: 5217221e8798d224ca0e95dfe2729d14, type: 3}
       propertyPath: _ability
       value: 
@@ -5718,10 +5722,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: GuideNPC
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2198754432090463486, guid: 5217221e8798d224ca0e95dfe2729d14, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8357705887912889685, guid: 5217221e8798d224ca0e95dfe2729d14, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 518390185}
   m_SourcePrefab: {fileID: 100100000, guid: 5217221e8798d224ca0e95dfe2729d14, type: 3}
 --- !u!1 &518390183 stripped
 GameObject:
@@ -5733,6 +5741,24 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3528725282530722142, guid: 5217221e8798d224ca0e95dfe2729d14, type: 3}
   m_PrefabInstance: {fileID: 518390182}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &518390185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 518390183}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f05521c90b01da944a3535840d1c251e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.ProgressDialogueSelector
+  _entries:
+  - Condition: {fileID: 1740545726}
+    Dialogue: {fileID: 11400000, guid: a1dbb26ab1466d44c9b3fff84ffad97d, type: 2}
+  - Condition: {fileID: 2029306344}
+    Dialogue: {fileID: 11400000, guid: a83c35b02b83f414bbf0603d82a12ea0, type: 2}
+  _default: {fileID: 11400000, guid: cd3eace6a5d2b864c9a9a7bdb6234895, type: 2}
 --- !u!1 &544966365
 GameObject:
   m_ObjectHideFlags: 0
@@ -5910,20 +5936,51 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3031147265087680154, guid: 1d7c2f2d69da63e478549e1f7521534e, type: 3}
+      propertyPath: _selector
+      value: 
+      objectReference: {fileID: 586769928}
     - target: {fileID: 5161569044212064858, guid: 1d7c2f2d69da63e478549e1f7521534e, type: 3}
       propertyPath: m_Name
       value: Gravekeeper
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3089065867108283377, guid: 1d7c2f2d69da63e478549e1f7521534e, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5161569044212064858, guid: 1d7c2f2d69da63e478549e1f7521534e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 586769928}
   m_SourcePrefab: {fileID: 100100000, guid: 1d7c2f2d69da63e478549e1f7521534e, type: 3}
 --- !u!4 &586769926 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 334839194935078481, guid: 1d7c2f2d69da63e478549e1f7521534e, type: 3}
   m_PrefabInstance: {fileID: 586769925}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &586769927 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5161569044212064858, guid: 1d7c2f2d69da63e478549e1f7521534e, type: 3}
+  m_PrefabInstance: {fileID: 586769925}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &586769928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 586769927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f05521c90b01da944a3535840d1c251e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.ProgressDialogueSelector
+  _entries:
+  - Condition: {fileID: 2029306344}
+    Dialogue: {fileID: 11400000, guid: b6848b1eb831596478cc363cb67bebba, type: 2}
+  - Condition: {fileID: 1740545726}
+    Dialogue: {fileID: 11400000, guid: 96e8feb86ad57974fb57c625a43a30ff, type: 2}
+  _default: {fileID: 11400000, guid: 68966389444d88e449a01102ba7d1cc3, type: 2}
 --- !u!1001 &608345057
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6940,6 +6997,8 @@ Transform:
   - {fileID: 586769926}
   - {fileID: 518390184}
   - {fileID: 1740545724}
+  - {fileID: 2029306345}
+  - {fileID: 1403035943}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &850103685
@@ -7180,6 +7239,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 847083746}
     m_Modifications:
+    - target: {fileID: 1393783094810179107, guid: 8fbf42a4c9121b4439f4049887f33348, type: 3}
+      propertyPath: _selector
+      value: 
+      objectReference: {fileID: 903575979}
     - target: {fileID: 4459386404821268200, guid: 8fbf42a4c9121b4439f4049887f33348, type: 3}
       propertyPath: m_LocalPosition.x
       value: 39.6
@@ -7224,16 +7287,43 @@ PrefabInstance:
       propertyPath: m_Name
       value: Merchant
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1412418607692753736, guid: 8fbf42a4c9121b4439f4049887f33348, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 9144252852917631715, guid: 8fbf42a4c9121b4439f4049887f33348, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 903575979}
   m_SourcePrefab: {fileID: 100100000, guid: 8fbf42a4c9121b4439f4049887f33348, type: 3}
 --- !u!4 &903575977 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4459386404821268200, guid: 8fbf42a4c9121b4439f4049887f33348, type: 3}
   m_PrefabInstance: {fileID: 903575976}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &903575978 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9144252852917631715, guid: 8fbf42a4c9121b4439f4049887f33348, type: 3}
+  m_PrefabInstance: {fileID: 903575976}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &903575979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 903575978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f05521c90b01da944a3535840d1c251e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.ProgressDialogueSelector
+  _entries:
+  - Condition: {fileID: 1403035945}
+    Dialogue: {fileID: 11400000, guid: 8c939f1a92ff5d840a7fcc9b94c4af2c, type: 2}
+  - Condition: {fileID: 1740545726}
+    Dialogue: {fileID: 11400000, guid: 1b552f9cc239f5f4fa9bdf9437e74d0c, type: 2}
+  _default: {fileID: 11400000, guid: 563694a422d80404f946b14ab4750d3a, type: 2}
 --- !u!1 &939851188
 GameObject:
   m_ObjectHideFlags: 0
@@ -8301,6 +8391,70 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1403035942
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1403035943}
+  - component: {fileID: 1403035945}
+  - component: {fileID: 1403035944}
+  m_Layer: 0
+  m_Name: Progress_BothPathsDone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1403035943
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403035942}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 847083746}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1403035944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403035942}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad9a75773fc174b47adb2f4e85a91f5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.ProgressStateObjects
+  _condition: {fileID: 1403035945}
+  _beforeMet:
+  - {fileID: 518390183}
+  _afterMet: []
+--- !u!114 &1403035945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403035942}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfedae6c71ba7094bbac632099e316a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.AllMetCondition
+  _conditions:
+  - {fileID: 1740545726}
+  - {fileID: 2029306344}
 --- !u!1 &1413009234
 GameObject:
   m_ObjectHideFlags: 0
@@ -12322,7 +12476,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1740545724}
   - component: {fileID: 1740545726}
-  - component: {fileID: 1740545725}
   m_Layer: 0
   m_Name: Progress_WallJumpUnlocked
   m_TagString: Untagged
@@ -12345,22 +12498,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 847083746}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1740545725
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1740545723}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ad9a75773fc174b47adb2f4e85a91f5b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.ProgressStateObjects
-  _condition: {fileID: 1740545726}
-  _beforeMet:
-  - {fileID: 518390183}
-  _afterMet: []
 --- !u!114 &1740545726
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13387,6 +13524,51 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &2029306343
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2029306345}
+  - component: {fileID: 2029306344}
+  m_Layer: 0
+  m_Name: Progress_HighPriestDefeated
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2029306344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029306343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cb458ffa9dc51d41a7c0cb70b72675f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossDefeatedCondition
+  _boss: {fileID: 11400000, guid: f74af38343070054fa1fd6a13d7efa0f, type: 2}
+--- !u!4 &2029306345
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029306343}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 847083746}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2051861273
 GameObject:
   m_ObjectHideFlags: 0

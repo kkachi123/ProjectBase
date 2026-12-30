@@ -51,7 +51,7 @@ flowchart LR
 | `AbilityDefinition` | `Progression/Ability` | 능력 Id·표시 이름 SO. Id가 저장 키다. |
 | `IAbilityQuery` | `Progression/Ability` | 해금 조회 계약. `WorldState`가 구현하고 `PlayerSetup`이 전이와 공격에 넘긴다. |
 | `AbilityGatedTransition` | `FSM/Agent/StateControl/TransitionRules` | 감싼 전이에 해금 조건을 더한다. 잠긴 동안에도 감싼 규칙을 평가해 입력 요청을 소비한다. |
-| `AbilityDialogueSelector` | `Interaction/Dialogue` | `NPCDialogue`가 해금 여부에 따라 대사를 고르는 `DialogueSelector` 구현. |
+| `AbilityDialogueSelector` | `Interaction/Dialogue` | 해금 여부로 [대사](../../UI/Architecture/UI_Architecture.md#대화)를 고른다. |
 
 ## 1회성 기록과 체크포인트
 
@@ -70,8 +70,9 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    WS["WorldState"] -- "Changed" --> PR["ProgressReaction<br>오브젝트 전환 · 배경음"]
+    WS["WorldState"] -- "Changed" --> PR["ProgressReaction<br>오브젝트 전환 · Animator · 배경음"]
     PC["ProgressCondition"] -- "만족 여부" --> PR
+    PC -- "만족 여부" --> PDS["ProgressDialogueSelector<br>대사 선택"]
 ```
 
 **획득 알림**
@@ -91,15 +92,16 @@ flowchart LR
 | `BossDefeatRecord` | `Map/FixedMap` | 보스가 죽으면 처치를 기록하고 지정 입장 위치를 체크포인트로 등록한다. |
 | `GuardDefeatRecord` | `Map/FixedMap` | 지키는 적이 모두 쓰러지면 `맵 Scene 이름/Id`로 기록한다. 일부만 쓰러뜨리고 맵을 떠나면 처음부터 다시 센다. |
 | `BossDefeatOnLoad` | `Map/FixedMap` | `Awake`에서 같은 `BossProfile`의 기록을 한 번 읽고 이미 처치한 보스만 끈다. 사망 중 기록 변경에는 반응하지 않는다. |
-| `ProgressCondition`·`BossDefeatedCondition`·`LeverPulledCondition`·`ShortcutOpenCondition`·`WallBrokenCondition`·`AbilityUnlockedCondition`·`GuardDefeatedCondition` | `Progression/Condition` | 월드 상태로 판단하는 진행 조건과 보스 처치·레버·지름길·부서진 벽·능력·지키는 적 조건. |
-| `ProgressReaction` | `Progression/Condition` | 맵이 시작될 때와 `Changed` 때 조건 결과를 구현 클래스에 넘긴다. `ProgressStateObjects`는 오브젝트를 켜고 끄고, `ProgressMover`는 대상을 두 자세 사이에서 움직이고, `ProgressSceneBgm`은 조건과 선택적으로 연결한 보스의 교전 상태로 [배경음](../../Sound/Architecture/Sound_Architecture.md)을 고른다. |
+| `ProgressCondition`·`BossDefeatedCondition`·`LeverPulledCondition`·`ShortcutOpenCondition`·`WallBrokenCondition`·`AbilityUnlockedCondition`·`GuardDefeatedCondition`·`AllMetCondition` | `Progression/Condition` | 월드 상태로 판단하는 진행 조건과 보스 처치·레버·지름길·부서진 벽·능력·지키는 적 조건. `AllMetCondition`은 묶은 조건을 모두 만족해야 만족한다. |
+| `ProgressDialogueSelector` | `Interaction/Dialogue` | 진행 조건으로 [대사](../../UI/Architecture/UI_Architecture.md#대화)를 고른다. |
+| `ProgressReaction` | `Progression/Condition` | 맵이 시작될 때와 `Changed` 때 조건 결과를 구현 클래스에 넘긴다. `ProgressStateObjects`는 오브젝트를 켜고 끄고, `ProgressMover`는 대상을 두 자세 사이에서 움직이고, `ProgressAnimatorState`는 결과를 Animator의 bool 값으로 넘기고, `ProgressSceneBgm`은 조건과 선택적으로 연결한 보스의 교전 상태로 [배경음](../../Sound/Architecture/Sound_Architecture.md)을 고른다. |
 | `PickupSealReveal` | `Progression/Pickup` | `ProgressReaction` 구현. 조건 전에는 빛을 잃은 모습만 보여 주고, 맵 안에서 조건을 만족하면 `CameraFocusShot`으로 비추며 획득물로 바꾼다. 맵에 들어올 때 이미 만족했으면 연출 없이 획득물을 켠다. |
 | `CameraFocusShot` | `Map/FixedMap` | Player 조작을 멈추고 카메라로 지정한 곳을 비춘 뒤 되돌린다. 도중에 맵이 내려가도 카메라와 조작을 되돌린다. |
 | `MapCheckpoint` | `Map/FixedMap` | 닿으면 체력 회복과 체크포인트 등록. 현재 체크포인트인지는 `CheckpointAnimatorIndicator`가 룬석 Animator에 넘긴다. |
 
 - **획득 순서:** 땅에서 상호작용(E) → 기록 → 획득 처리 → 표시 Animator `Open` → `_revealDelay`(0.6초) 뒤 알림 문구 전송 후 꺼짐.
 - **리스폰·이어하기:** 맵을 다시 로드해도 월드 상태는 상주하므로 얻은 획득 지점은 다시 나타나지 않고, 열린 지름길은 열린 채로, 처치한 보스는 없는 채로 로드된다. 시작·리스폰 위치는 `AdventureRunManager.ResolveStartPoint`가 체크포인트(없으면 시작 맵)로 정한다.
-- **보스 처치:** 기록과 체크포인트 저장 뒤 보스가 사라진다. 숲 보스(F6)는 Run이 이어져 동굴 등불이 켜지고 배경음이 바뀌며, 체크포인트는 마을 쪽 입장 위치 `FromV1`이다. 대사제(V7)의 체크포인트는 묘실 앞 `Crypt`이다. 최종 보스(C5)는 처치를 기록하지 않고 `BossEndingTrigger`가 엔딩으로 Run을 끝낸다. 엔딩 전에 나가거나 쓰러지면 다시 싸우고, 엔딩 뒤 이어하기는 보스 앞 체크포인트에서 시작한다.
+- **보스 처치:** 기록과 체크포인트 저장 뒤 보스가 사라진다. 숲 보스(F6)는 Run이 이어져 동굴 등불이 켜지고 배경음이 바뀌며, 체크포인트는 마을 쪽 입장 위치 `FromV1`이다. 대사제(V7)를 처치하면 의식의 불이 꺼지고 유품이 남으며, 체크포인트는 묘실 앞 `Crypt`이다. 벽 점프까지 얻으면 V2의 뒷문과 제단이 열리고 사제가 V1에서 V2로 옮겨 간다. 최종 보스(C5)는 처치를 기록하지 않고 `BossEndingTrigger`가 엔딩으로 Run을 끝낸다. 엔딩 전에 나가거나 쓰러지면 다시 싸우고, 엔딩 뒤 이어하기는 보스 앞 체크포인트에서 시작한다.
 
 ## 강화 조각 적용
 
@@ -126,7 +128,6 @@ flowchart LR
 | 새 1회성 오브젝트 | `OneTimePickup`을 상속해 `OnPickedUp`과 알림 문구를 구현한다. 루트는 `Interact` 레이어 Trigger, 표시 Animator에는 `Open` 트리거로 가는 상태가 필요하다. |
 | 새 문 통과 조건 | 월드 상태로 판단하는 조건은 `ProgressCondition` 구현을 추가해 `ConditionDoorLock`에 연결한다. 통과할 때 기록이 필요하면 `DoorLock`을 상속해 `TryUnlock`을 구현하고 `MapDoor._lock`에 연결한다. |
 | 새 진행 조건 | `ProgressCondition`을 상속해 `IsMet`을 구현한다. 결과에 따른 새 동작은 `ProgressReaction`을 상속해 `Apply`를 구현한다. |
-| 새 NPC 대사 조건 | `DialogueSelector`를 상속해 `Select`를 구현하고 `NPCDialogue._selector`에 연결한다. |
 | 다른 저장 위치 | `ISaveStorage` 구현을 추가해 `Managers`에서 넘긴다. |
 | 저장 형식 변경 | `WorldStateData.CurrentVersion`을 올린다. 이전 저장은 저장 없음으로 처리된다. |
 

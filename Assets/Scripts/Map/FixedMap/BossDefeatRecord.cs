@@ -15,6 +15,7 @@ namespace ProjectRE
 
         private string RecordKey => MapRecordKey.ForBoss(_boss);
 
+        // 보스와 같은 맵에서 함께 사라지므로 구독을 해제하지 않는다.
         private void Start()
         {
             _bossHealth.Died += Record;
@@ -29,7 +30,5 @@ namespace ProjectRE
                 world.SetCheckpoint(gameObject.scene.name, _checkpointEntry.Id);
             });
         }
-
-        private void OnDestroy() => _bossHealth.Died -= Record;
     }
 }

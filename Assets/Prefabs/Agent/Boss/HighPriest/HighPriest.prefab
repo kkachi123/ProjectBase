@@ -4822,6 +4822,7 @@ GameObject:
   - component: {fileID: -3385707366838296977}
   - component: {fileID: 1503068417637131601}
   - component: {fileID: 2155187563604666137}
+  - component: {fileID: 6658794055852018764}
   m_Layer: 9
   m_Name: HighPriest
   m_TagString: Untagged
@@ -5150,6 +5151,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossPhaseClips
   _animator: {fileID: 4772991141983339085}
   _secondPhase: {fileID: 22100000, guid: 010e95fd771d2de4480dc0198b7aebf2, type: 2}
+--- !u!114 &6658794055852018764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3559376199534089983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55e26f1077af3e34da4b53178bfa673d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossPhaseChangeFeedback
+  _settings: {fileID: 11400000, guid: 4822674b5408fbd45907af6bef2ffd17, type: 2}
+  _burstSound: {fileID: 11400000, guid: f2b1ec1f42c9c5b42b677e33e3b6121d, type: 2}
+  _burstTime: 1.27
 --- !u!1 &4387726772798852635
 GameObject:
   m_ObjectHideFlags: 0
