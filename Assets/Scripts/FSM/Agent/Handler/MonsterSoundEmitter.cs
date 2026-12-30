@@ -35,7 +35,13 @@ namespace ProjectRE
             _controller.Health.Died -= OnDied;
         }
 
-        private void OnAttackBegan(EnemyAttackSO attack) => _sound.Play(attack.StartSound);
+        // 발사 순간의 소리만 쓰는 공격은 시작음을 비워 둔다.
+        private void OnAttackBegan(EnemyAttackSO attack)
+        {
+            if (attack.StartSound != null)
+                _sound.Play(attack.StartSound);
+        }
+
         private void OnDamaged() => _sound.Play(_hurt);
         private void OnDied() => _sound.Play(_death);
     }

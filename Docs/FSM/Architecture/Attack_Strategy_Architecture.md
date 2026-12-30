@@ -151,6 +151,7 @@ classDiagram
     BossAttackSequenceSO --> BossAttackSO : 단계 순서
     BossAttackSO --> BossFollowUpAttackSO : 후속 공격
     BossAttackSO <|-- GroundedBossBoxAttackSO
+    BossAttackSO <|-- BossRadialVolleySO
 ```
 
 ```mermaid
@@ -177,6 +178,13 @@ flowchart LR
 | D | 연속 도약 | 모든 거리 |
 
 공통 회복 후 Handler가 수평 거리 구간과 `CurrentPhase`(초기 First)를 전달한다. Runner는 새 패턴을 고를 때만 두 조건을 함께 검사한다. 원거리에는 상한이 없다. 직전과 첫 공격이 다른 후보가 있으면 그 후보들 중에서, 없으면 해당 구간의 전체 후보 중에서 균등하게 선택한다. 첫 단계 실행 시 원본을 기억한다. 거리·페이즈 변화는 후속 단계를 끊지 않는다.
+
+| 대사제 패턴 | 단계 | 페이즈 |
+| --- | --- | --- |
+| 성화 탄환 | 3발 한 번 | 1 |
+| 성화 탄환 | 5발 한 번 | 2 |
+
+`CurrentPhase`를 바꾸는 코드가 아직 없어 2페이즈 패턴은 나오지 않는다. 두 패턴 모두 거리 제한이 없다.
 
 ### 초기화와 종료
 
@@ -206,10 +214,28 @@ flowchart LR
 - **투사체 경고** `BossAttackSO`는 장착한 모든 후속 전략을 주 공격 실행본마다 복제하고 주 공격과 함께 해제한다. `BossLaneProjectileFollowUpSO`는 하단·중단·상단 중 한 곳을 비우고 두 발사 위치를 저장한다. `BoxCast`로 장애물까지 계산한 두 경로를 `AttackRangeIndicator2D` 한 개로 표시한다. 발사와 취소 때 두 경고를 함께 지운다.
 - **불덩이 발사** 불덩이의 판정 높이는 1.4다. 하단을 비울 때는 보스 원점 기준 높이 2.1부터, 상단을 비울 때는 0.05부터 두 불덩이를 붙인다. 중단을 비울 때는 0.05~1.45와 4.2~5.6에 발사한다. 공중 Dash로 몸통을 두 불덩이 사이에 유지해 통과할 수 있다. 발사음은 한 쌍당 한 번 재생한다. 각 불덩이는 속도 10으로 최대 2.4초간 직진하며 보스의 공격 종료와 독립적으로 충돌을 처리한다.
 - **갈라지는 불덩이** 후속 전략은 두 불덩이를 직진 시작점(앞 6.5)에 생성한다. `SplitProjectile2D`는 이 위치를 도착점으로 기억하고 던진 손(앞 3.8, 높이 3.5)으로 옮겨 0.27초 동안 벌어진다. 벌어지는 동안 판정을 끄고 도착하면 켜므로 피해 구간이 경고와 일치한다. 벽 때문에 직진 시작점이 당겨지면 손 위치도 그보다 멀지 않게 당긴다.
+- **부채꼴 발사** `BossRadialVolleySO`는 공격을 시작할 때 Player 쪽을 보고, 발사 프레임에 첫 발사를 한 뒤 정한 간격으로 되풀이한다. 발사를 모두 마친 다음에 오는 모션 종료 신호에서 끝난다. 발사가 남아 있으면 종료 신호를 넘기므로 시전 모션을 반복할 수 있다. 공격이 도중에 끝나면 남은 발사는 나가지 않고 이미 쏜 탄만 날아간다.
 - **지면 파편** `GroundedBossBoxAttackSO.PlayImpact()`가 타격음과 함께 지정된 파티클을 한 번 생성한다. `CinderSlam`은 공격 방향으로 1.8유닛 앞, `CinderJumpAttack`과 `CinderBounceAttack`은 발밑에 `CinderGroundDebris`를 생성한다. 준비 착지와 시간 초과에는 타격이 없다. 파편은 재생을 마치면 스스로 제거된다.
 - **후속 공격:** 주 전략이 타격 판정 직후 `ExecuteFollowUp()`으로 `BossFollowUpAttackSO`를 실행한다. 잿불 악마는 던지는 순간 불덩이를, 실제 착지 타격 직후 어깨 탄환을 시작한다. 탄환 전략은 체력 구간을 고르고 `PooledBulletEmitter2D`에 발사를 요청한다. [투사체 ObjectPool](Projectile_Pooling_Architecture.md)
 
 [BossAttackHandler](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackHandler.cs) · [BossAttackSequenceSO](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackSequenceSO.cs) · [BossAttackSequenceRunner](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackSequenceRunner.cs)
+
+**부채꼴 발사의 구성:** SO가 언제 쏠지를, 나머지 둘이 어느 쪽으로 어떻게 쏠지를 맡는다.
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    BossRadialVolleySO --> BossWarpMotor2D : 보는 방향 전환
+    BossRadialVolleySO --> RadialProjectileLauncher2D : 발사 요청
+    RadialProjectileLauncher2D --> RadialShotPattern : 탄마다 방향 조회
+```
+
+[BossRadialVolleySO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossRadialVolleySO.cs) · [RadialShotPattern](../../../Assets/Scripts/Projectile/RadialShotPattern.cs) · [RadialProjectileLauncher2D](../../../Assets/Scripts/Projectile/RadialProjectileLauncher2D.cs)
 
 ## 확장
 
@@ -218,5 +244,6 @@ flowchart LR
 | Player 공격 | `PlayerAttackSO` 파생을 만들고 `PlayerAttackHandler`에 장착한다. [Player 공격 확장](../ProjectSkill/Player_Attack_Extension_Guide.md) |
 | 일반 몬스터 공격 | 이동 방식에 맞는 `EnemyAttackSO` 파생(지상·비행)을 만들어 장착한다. 기존 State·Handler는 고치지 않는다. |
 | 보스 공격·후속 공격 | `BossAttackSO` 또는 `BossFollowUpAttackSO` 파생을 만들어 슬롯에 장착한다. |
+| 다른 부채꼴 발사 | `BossRadialVolleySO` 에셋을 만들어 쏘는 자리, 각도, 탄 수, 반복을 정한다. 코드는 고치지 않는다. |
 | 보스 공격 패턴 | `BossAttackSequenceSO`에 장착된 공격 원본의 순서와 시작 구간·허용 페이즈를 설정하고 보스의 패턴 목록에 추가한다. Handler에서 근거리·중거리 상한을 정하고 선택한 보스의 Gizmo에서 구간별 후보를 확인한다. |
 | 공격 편집 | 장착한 공격은 [Combat Editor](Combat_Editor_Architecture.md)에 나온다. 공통 타격 배열과 `IAttackBoxSource`를 쓰면 사각형 범위도 편집한다. |

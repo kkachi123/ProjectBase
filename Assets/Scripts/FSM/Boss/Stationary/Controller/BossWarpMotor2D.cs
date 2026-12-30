@@ -11,5 +11,8 @@ namespace ProjectRE
         private void Awake() => _body = GetComponent<Rigidbody2D>();
 
         public void Stop() => _body.linearVelocity = Vector2.zero;
+
+        // 그림과 판정을 함께 뒤집는다.
+        public void Face(float direction) => transform.localScale = new Vector3(Mathf.Sign(direction), 1f, 1f);
     }
 }

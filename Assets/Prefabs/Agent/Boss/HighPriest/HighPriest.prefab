@@ -343,8 +343,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c2b0536e37b6634a961338d0bdf353d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossAttackHandler
-  _attackDefinitions: []
-  _attackSequences: []
+  _attackDefinitions:
+  - AnimatorAttackType: 1
+    Attack: {fileID: 11400000, guid: 5cec74ea0f18c1a42ac604e029cf8664, type: 2}
+  - AnimatorAttackType: 1
+    Attack: {fileID: 11400000, guid: 32fa689b04f9aa14cb61cfd4d66a0fe2, type: 2}
+  _attackSequences:
+  - {fileID: 11400000, guid: c2855db4ff0954b4f84027f14e1fca0e, type: 2}
+  - {fileID: 11400000, guid: 949064b93f3d75c439987a97cfa07239, type: 2}
   _closeDistance: 6
   _middleDistance: 9
   _attackInterval: 0.8

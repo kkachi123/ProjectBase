@@ -1,6 +1,6 @@
 # 투사체 ObjectPool 구조와 사용법
 
-보스의 어깨 Fireball은 씬과 탄환 Prefab을 기준으로 풀을 공유한다. 발사자는 준비와 발사 시점을 정하고, 풀은 탄환의 대여·반환과 씬 종료 시 정리를 담당한다.
+잿불 악마의 어깨 Fireball과 대사제의 성화 탄환은 씬과 탄환 Prefab을 기준으로 풀을 공유한다. 발사자는 준비와 발사 시점을 정하고, 풀은 탄환의 대여·반환과 씬 종료 시 정리를 담당한다.
 
 잿불 악마가 던지는 불덩이(`SplitProjectile2D`)와 Flying Eye 탄환(`AgentProjectile2D`)은 발사 때 `Instantiate()`, 소멸 모션 뒤 `Destroy()`한다. `SplitProjectile2D`는 `AgentProjectile2D`의 초기화와 이동을 재정의해 벌어지는 구간을 더한다. 어깨 Fireball은 착지 한 번에 여러 발을 준비해 순차 발사하므로 소멸한 인스턴스를 다음 발사에서 다시 쓴다. 도입 과정은 [보스 Controller 책임 분리·투사체 풀](../../Portfolio/ProjectRE/Boss_Controller_Refactoring.md#3-어깨-탄환과-씬-단위-objectpool)에 있다.
 
@@ -90,7 +90,38 @@ classDiagram
 | `AgentProjectile2D` | 발사 후 이동, 수명, 충돌과 피해를 처리한다. 발사·충돌 때 `ProjectileDataSO`의 발사음·적중음을 재생한다. 소멸 모션이 끝나면 `FinishProjectile()`을 호출하며 기본 구현은 오브젝트를 파괴한다. |
 | `PooledProjectile2D` | `PrepareHeld()`로 대여한 탄환을 활성화하고 비행 모션부터 다시 재생한다. `FinishProjectile()`을 재정의해 자신을 대여한 풀에 반환한다. |
 
+**부채꼴 발사:** 준비탄을 보여 주지 않고 한 점에서 바로 쏘므로 `PooledBulletEmitter2D`를 거치지 않는다.
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    BossRadialVolleySO --> RadialProjectileLauncher2D : 발사 요청
+    RadialProjectileLauncher2D --> SceneProjectilePool : 조회·대여
+    RadialProjectileLauncher2D --> PooledProjectile2D : 배치·발사
+```
+
+| 구성 | 책임 |
+| --- | --- |
+| `RadialShotPattern` | 가운데 방향, 탄 사이 각도, 탄 수로 각 탄의 방향을 계산한다. 보는 쪽에 따라 좌우가 뒤집힌다. |
+| `RadialProjectileLauncher2D` | 한 번에 쏘는 탄을 풀에서 빌려 같은 자리에 놓고 동시에 발사한다. 발사음은 한 번만 낸다. 보스의 부품이 아니라 공격 SO가 만들어 쓰는 일반 클래스다. |
+
+## 탄환 설정
+
+`ProjectileDataSO`의 아래 두 항목은 기본으로 꺼져 있고 성화 탄환만 켠다.
+
+| 항목 | 켰을 때 |
+| --- | --- |
+| `PassesOneWayPlatforms` | 위에서만 밟히는 발판(Effector를 쓰는 충돌체)을 지나간다. 대사제 방의 관에 막히지 않게 한다. |
+| `KeepsImpactUpright` | 부딪힌 뒤의 그림을 날아온 방향으로 돌리지 않는다. |
+
 ## 대여와 반환
+
+아래는 어깨 Fireball의 흐름이다.
 
 ```mermaid
 sequenceDiagram
@@ -132,6 +163,7 @@ sequenceDiagram
 | --- | --- |
 | 새 풀링 탄환 | `PooledProjectile2D`를 붙인 Prefab과 `ProjectileDataSO`를 만들고 사용법 1~2단계를 따른다. 풀은 첫 사용 때 자동으로 만들어진다. |
 | 다른 보스의 탄환 후속 공격 | `BossBulletAttackSO` 에셋을 만들어 주 공격 SO의 후속 슬롯에 넣고, 보스 루트에 `PooledBulletEmitter2D`를 둔다. |
+| 부채꼴로 쏘는 탄환 | `BossRadialVolleySO` 에셋에 탄환 설정 SO를 넣는다. 발사기를 Prefab에 붙이지 않는다. |
 | 새 배치 모양 | `BulletFormation2D`의 좌표 계산만 바꾼다. 발사 일정은 고치지 않는다. |
 
 [공용 투사체 소스](../../../Assets/Scripts/Projectile/AgentProjectile2D.cs) · [풀 반환 소스](../../../Assets/Scripts/Projectile/PooledProjectile2D.cs) · [공격 전략과 SO](Attack_Strategy_Architecture.md)

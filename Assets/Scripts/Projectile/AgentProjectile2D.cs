@@ -70,6 +70,9 @@ namespace ProjectRE
             int layer = 1 << other.gameObject.layer;
             if ((_data.ObstacleMask.value & layer) != 0)
             {
+                if (_data.PassesOneWayPlatforms && other.usedByEffector)
+                    return;
+
                 PlaySound(_data.HitSound);
                 BeginDeath();
                 return;
@@ -93,6 +96,8 @@ namespace ProjectRE
             _active = false;
             _dissolving = true;
             _body.simulated = false;
+            if (_data.KeepsImpactUpright)
+                transform.rotation = Quaternion.identity;
             _animator.SetBool(DissolvingParameter, true);
         }
 
