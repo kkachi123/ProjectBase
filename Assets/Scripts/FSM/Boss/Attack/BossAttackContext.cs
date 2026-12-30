@@ -18,7 +18,7 @@ namespace ProjectRE
         }
     }
 
-    /// <summary>지상 공격에 필요한 부품과 보스별 공중 모션 연결.</summary>
+    /// <summary>지상 공격에 필요한 부품과 보스별 모션 연결.</summary>
     internal sealed class GroundedBossAttackContext : BossAttackContext
     {
         public GroundedMotor2D Motor { get; }
@@ -27,12 +27,13 @@ namespace ProjectRE
         public AgentMeleeHitHandler2D HitHandler { get; }
         public Action<bool> SetJumpAirborne { get; }
         public Action<bool> SetTravelLanding { get; }
+        public Action<int> SetAttackStep { get; }
         public AttackRangeIndicator2D ProjectilePathIndicator { get; }
 
         // 지상 공격에 필요한 부품과 투사체 경로 표시기를 연결한다.
         public GroundedBossAttackContext(Transform owner, BossEncounter encounter, Health health, GroundedMotor2D motor,
             GroundDetector ground, Collider2D body, AgentMeleeHitHandler2D hitHandler, Action<bool> setJumpAirborne,
-            Action<bool> setTravelLanding, AttackRangeIndicator2D projectilePathIndicator)
+            Action<bool> setTravelLanding, Action<int> setAttackStep, AttackRangeIndicator2D projectilePathIndicator)
             : base(owner, encounter, health)
         {
             Motor = motor;
@@ -41,6 +42,7 @@ namespace ProjectRE
             HitHandler = hitHandler;
             SetJumpAirborne = setJumpAirborne;
             SetTravelLanding = setTravelLanding;
+            SetAttackStep = setAttackStep;
             ProjectilePathIndicator = projectilePathIndicator;
         }
     }

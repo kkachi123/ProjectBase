@@ -31,10 +31,10 @@ public class AgentMeleeHitHandler2D : MonoBehaviour
         size = data.size;
     }
 
-    /// <summary>호출 시 전달된 데이터로 피해·넉백 적용.</summary>
-    public void PerformAttack(AttackHitData? hit, float knockbackMultiplier = 1f, bool pushHorizontally = false)
+    /// <summary>호출 시 전달된 데이터로 피해·넉백 적용. 피해가 들어간 대상이 있으면 true.</summary>
+    public bool PerformAttack(AttackHitData? hit, float knockbackMultiplier = 1f, bool pushHorizontally = false)
     {
-        if (hit is not AttackHitData data) return;
+        if (hit is not AttackHitData data) return false;
 
         float damage = data.damage + DamageBonus;
         GetHitBox(data, out Vector2 center, out Vector2 size);
@@ -61,6 +61,7 @@ public class AgentMeleeHitHandler2D : MonoBehaviour
         }
 
         if (landed) HitLanded?.Invoke();
+        return landed;
     }
 
     /// <summary>타격 사각형과 대상 몸통이 겹친 부분의 가운데.</summary>

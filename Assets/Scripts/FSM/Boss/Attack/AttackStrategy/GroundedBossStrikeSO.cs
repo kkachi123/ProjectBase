@@ -13,15 +13,11 @@ namespace ProjectRE
         [SerializeField, Min(0f), Tooltip("타격 직후 앞으로 옮기는 거리입니다. 시트의 기준점도 타격 장부터 같은 거리만큼 옮겨 둡니다.")]
         private float _advanceDistance;
 
-        private BossEncounter _encounter;
-
-        private protected override void InitializeGrounded(GroundedBossAttackContext context) => _encounter = context.Encounter;
-
         public override void OnFrame(int parameter)
         {
             // 타격 범위는 내딛기 전 위치를 기준으로 한다.
             if (TryApplyHitOnce(_knockbackMultiplier, _pushHorizontally) && _advanceDistance > 0f)
-                Motor.WarpToX(_encounter.ClampX(Motor.transform.position.x + _advanceDistance * AttackDirection));
+                StepForward(_advanceDistance);
         }
 
         public override void OnAnimationEnd() => TryComplete();

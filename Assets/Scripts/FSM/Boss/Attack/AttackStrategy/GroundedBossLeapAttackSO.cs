@@ -30,7 +30,6 @@ namespace ProjectRE
         private JumpPhase _phase;
         private float _goalX;
         private float _wait;
-        private protected BossEncounter Encounter => _context.Encounter;
         protected float JumpImpulse => _jumpImpulse;
         // 피해 없이 자리만 옮기는 도약인지 나타낸다.
         protected virtual bool IsTravelLeap => false;

@@ -2,7 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    /// <summary>지상 보스의 방향 정렬·사각형 타격·중단 정리.</summary>
+    /// <summary>지상 보스의 방향 정렬·사각형 타격·전진·중단 정리.</summary>
     public abstract class GroundedBossBoxAttackSO : BossAttackSO, IAttackBoxSource
     {
         [Tooltip("사각형 타격을 적용하는 순간 재생합니다. 적중 여부와 관계없이 납니다.")]
@@ -14,6 +14,7 @@ namespace ProjectRE
 
         protected AgentMeleeHitHandler2D HitHandler { get; private set; }
         protected GroundedMotor2D Motor { get; private set; }
+        private protected BossEncounter Encounter { get; private set; }
         private bool _hitApplied;
 
         // 지상 이동과 타격 부품을 연결한 뒤 개별 공격을 초기화한다.
@@ -22,6 +23,7 @@ namespace ProjectRE
             var grounded = (GroundedBossAttackContext)context;
             Motor = grounded.Motor;
             HitHandler = grounded.HitHandler;
+            Encounter = grounded.Encounter;
             InitializeGrounded(grounded);
         }
 
@@ -54,6 +56,13 @@ namespace ProjectRE
             HitHandler.PerformAttack(FirstHit, knockbackMultiplier, pushHorizontally);
             PlayImpact();
             return true;
+        }
+
+        /// <summary>모션에서 내디딘 만큼 보는 쪽으로 몸을 옮긴다. 전투 구역은 벗어나지 않는다.</summary>
+        protected void StepForward(float distance)
+        {
+            Transform body = Motor.transform;
+            Motor.WarpToX(Encounter.ClampX(body.position.x + distance * body.localScale.x));
         }
 
         /// <summary>타격음과 함께 지정된 지면 파편을 공격 방향에 맞춰 한 번 재생한다.</summary>

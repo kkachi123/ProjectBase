@@ -27,7 +27,7 @@ namespace ProjectRE
             encounter.Initialize(body);
             attack.Initialize(animator, new GroundedBossAttackContext(transform, encounter, health, motor, ground, body,
                 GetComponent<AgentMeleeHitHandler2D>(), animator.SetJumpAirborne, animator.SetTravelLanding,
-                _projectilePathIndicator));
+                animator.SetAttackStep, _projectilePathIndicator));
 
             var states = new BossStateFactory().CreateStates(new BossStateData(animator, motor)
             {
