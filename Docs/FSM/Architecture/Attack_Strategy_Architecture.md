@@ -241,7 +241,7 @@ config:
 ---
 classDiagram
     direction LR
-    BossRadialVolleySO --> StationaryBossAnimator : 마무리 모션 전환
+    BossRadialVolleySO --> BossAnimator : 마무리 모션 전환
     BossRadialVolleySO --> BossWarpMotor2D : 보는 방향 전환
     BossRadialVolleySO --> RadialProjectileLauncher2D : 발사 요청
     RadialProjectileLauncher2D --> RadialShotPattern : 탄마다 방향 조회
@@ -263,12 +263,12 @@ classDiagram
     BossDiveAttackSO --|> BossWarpAttackSO
     BossWarpAttackSO --> BossEncounter : Player 위치와 구역 경계
     BossWarpAttackSO --> BossWarpMotor2D : 판정 끄기, 자리 이동
-    BossWarpAttackSO --> StationaryBossAnimator : 모션 단계 전환
+    BossWarpAttackSO --> BossAnimator : 모션 단계 전환
 ```
 
 `BossDiveAttackSO`는 여기에 더해 Motor에 하강을, `FirePillarPool`에 큰 불기둥을 요청한다.
 
-[BossWarpAttackSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossWarpAttackSO.cs) · [BossTeleportSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossTeleportSO.cs) · [BossDiveAttackSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossDiveAttackSO.cs) · [BossWarpMotor2D](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossWarpMotor2D.cs) · [StationaryBossAnimator](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/StationaryBossAnimator.cs)
+[BossWarpAttackSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossWarpAttackSO.cs) · [BossTeleportSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossTeleportSO.cs) · [BossDiveAttackSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossDiveAttackSO.cs) · [BossWarpMotor2D](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossWarpMotor2D.cs) · [BossAnimator](../../../Assets/Scripts/FSM/Boss/Controller/BossAnimator.cs)
 
 **바닥 성화의 구성:** SO가 언제 어디에 세울지를, 풀이 재사용과 한꺼번에 끄기를, 기둥이 자신의 모션과 피해를 맡는다.
 

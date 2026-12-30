@@ -15,13 +15,13 @@ namespace ProjectRE
         private float _appearAt;
 
         private protected BossWarpMotor2D Motor { get; private set; }
-        private protected StationaryBossAnimator Animator { get; private set; }
+        private protected BossAnimator Animator { get; private set; }
 
         private protected override void OnInitialize(BossAttackContext context)
         {
             _encounter = context.Encounter;
             Motor = context.Owner.GetComponent<BossWarpMotor2D>();
-            Animator = context.Owner.GetComponent<StationaryBossAnimator>();
+            Animator = context.Owner.GetComponent<BossAnimator>();
         }
 
         protected override void OnBegin(float direction) => Animator.SetAttackStep(0);

@@ -3,14 +3,14 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>걷지 않는 보스의 부품과 Factory를 공용 보스 실행에 연결한다.</summary>
-    [RequireComponent(typeof(StationaryBossAnimator), typeof(BossWarpMotor2D), typeof(Collider2D))]
+    [RequireComponent(typeof(BossAnimator), typeof(BossWarpMotor2D), typeof(Collider2D))]
     [RequireComponent(typeof(BossEncounter), typeof(BossAttackHandler), typeof(BossEngagement))]
     public sealed class StationaryBossCombatSetup : BossCombatSetup
     {
         /// <summary>공중에서도 공격을 시작하고, 그로기는 바닥에 있을 때만 시작하도록 조건을 전달한다.</summary>
         internal override BossCombatRuntime Build(Health health, IAnimationEventSource animationEvents)
         {
-            var animator = GetComponent<StationaryBossAnimator>();
+            var animator = GetComponent<BossAnimator>();
             var motor = GetComponent<BossWarpMotor2D>();
             var encounter = GetComponent<BossEncounter>();
             var engagement = GetComponent<BossEngagement>();

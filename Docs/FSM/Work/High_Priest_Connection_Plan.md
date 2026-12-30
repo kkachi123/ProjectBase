@@ -28,8 +28,7 @@
 | --- | --- | --- |
 | 조립 | `StationaryBossCombatSetup` | 걷지 않는 보스의 부품을 공용 보스 실행에 연결한다 |
 | 이동 | `BossWarpMotor2D` | 몸을 정한 자리로 옮기고 바닥까지 내린다 |
-| 모션 | `BossAnimator`, `BossAnimationDataSO` | 모든 보스가 쓰는 공격 모션 값과 대기 복귀 확인을 맡는다 |
-| 모션 | `StationaryBossAnimator`, `StationaryBossAnimationDataSO` | 공격 안의 단계, 등장, 페이즈 전환 값을 Animator에 전달한다 |
+| 모션 | `BossAnimator`, `BossAnimationDataSO` | 모든 보스가 쓰는 등장, 공격, 공격 안의 단계 값을 Animator에 전달하고 대기 복귀를 확인한다 |
 | 등장 | `BossEntranceMotion` | 교전이 시작될 때 변신 모션을 켜고 끝날 때까지 피해를 막는다 |
 | 사망 | `BossDeathDescent` | 공중에서 쓰러진 몸을 사망 모션 동안 바닥까지 내린다 |
 | 페이즈 | `BossPhaseChangeState` | 전환 모션이 끝날 때까지 공격을 멈춘다 |

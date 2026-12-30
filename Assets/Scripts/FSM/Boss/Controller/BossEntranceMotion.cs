@@ -4,15 +4,15 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>교전이 시작되면 등장 모션을 켜고, 대기 모션에 이를 때까지 피해를 막는다.</summary>
-    [RequireComponent(typeof(BossEngagement), typeof(StationaryBossAnimator), typeof(Health))]
+    [RequireComponent(typeof(BossEngagement), typeof(BossAnimator), typeof(Health))]
     public sealed class BossEntranceMotion : MonoBehaviour
     {
-        private StationaryBossAnimator _animator;
+        private BossAnimator _animator;
         private Health _health;
 
         private void Awake()
         {
-            _animator = GetComponent<StationaryBossAnimator>();
+            _animator = GetComponent<BossAnimator>();
             _health = GetComponent<Health>();
         }
 

@@ -318,10 +318,8 @@ classDiagram
     direction TB
     AgentAnimator <|-- BossAnimator
     BossAnimator <|-- GroundedBossAnimator
-    BossAnimator <|-- StationaryBossAnimator
     AgentAnimationDataSO <|-- BossAnimationDataSO
     BossAnimationDataSO <|-- GroundedBossAnimationDataSO
-    BossAnimationDataSO <|-- StationaryBossAnimationDataSO
 ```
 
 **등장**
@@ -335,7 +333,7 @@ config:
 classDiagram
     direction LR
     BossEntranceMotion --> BossEngagement : 교전 시작 구독
-    BossEntranceMotion --> StationaryBossAnimator : 등장 모션 시작
+    BossEntranceMotion --> BossAnimator : 등장 모션 시작
     BossEntranceMotion --> Health : 등장 동안 무적
 ```
 
@@ -438,8 +436,8 @@ classDiagram
 | `BossAttackHandler` | 패턴 단계의 예약·실행과 전이 전 취소 판단을 맡는다. [보스 공격](Attack_Strategy_Architecture.md#보스-공격) |
 | `BossStateFactory` · `BossStateData` | 사망 → 그로기 → 일반 행동 순으로 전이를 평가한다. 보스별 Setup이 공격 시작과 그로기 진입 조건을 따로 넘긴다. 페이즈가 있는 보스만 전환 State를 등록한다. |
 | `StationaryBossCombatSetup` · `BossWarpMotor2D` | 걷지 않는 보스의 부품을 연결한다. 접지를 확인하지 않고 Animator가 `Idle`이면 공격을 시작할 수 있다. Motor는 몸을 멈추고, Player 쪽을 보게 하고, 정한 자리로 바로 옮기고, 바닥까지 내린다. 바닥 높이는 맵에 놓인 자리다. 사라진 동안에는 몸통 판정을 끈다. |
-| `BossAnimator` · `BossAnimationDataSO` | 모든 보스가 쓰는 공격 모션 값과 `Idle` 복귀 확인을 맡는다. 파라미터 이름은 데이터 SO에서 읽는다. |
-| `GroundedBossAnimator` · `StationaryBossAnimator` | 각각 도약·착지 파라미터와 등장·공격 단계(`AttackStep`) 파라미터를 더한다. |
+| `BossAnimator` · `BossAnimationDataSO` | 모든 보스가 쓰는 등장(`IsEntered`), 공격, 공격 안의 단계(`AttackStep`) 모션 값과 `Idle` 복귀 확인을 맡는다. 걷지 않는 보스는 이 클래스를 그대로 붙인다. 파라미터 이름은 데이터 SO에서 읽는다. |
+| `GroundedBossAnimator` | 지상 보스의 도약·착지 모션 값을 더한다. |
 | `BossEntranceMotion` | 교전이 시작되면 등장 모션을 켜고 `Idle`에 이를 때까지 무적을 유지한다. 등장 전 모습이 있는 보스에만 붙인다. |
 | `BossPhaseClips` | 전환이 시작되면 Animator의 클립 묶음을 2페이즈로 바꾼다. 이 컴포넌트가 붙은 보스만 페이즈가 바뀐다. |
 | `BossStaggerFeedback` | 그로기 진입의 충격과 머리 위 표시를 맡는다. 두 보스가 함께 쓴다. |
@@ -515,7 +513,7 @@ stateDiagram-v2
 - `BossPhaseChangeFeedback`은 전환을 시작하고 1.27초 뒤, `Rage`에서 불이 터지는 장에 맞춰 소리와 흔들림을 낸다.
 - 페이즈 전환은 그로기 뒤에만 일어나므로 페이즈용 체력 기준을 따로 두지 않는다.
 
-[BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [BossEncounter](../../../Assets/Scripts/FSM/Boss/Controller/BossEncounter.cs) · [BossEngagement](../../../Assets/Scripts/FSM/Boss/Controller/BossEngagement.cs) · [GroundedBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Grounded/Controller/GroundedBossCombatSetup.cs) · [StationaryBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/StationaryBossCombatSetup.cs) · [BossEntranceMotion](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossEntranceMotion.cs) · [BossDeathDescent](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossDeathDescent.cs) · [BossAnimator](../../../Assets/Scripts/FSM/Boss/Controller/BossAnimator.cs) · [BossPhaseClips](../../../Assets/Scripts/FSM/Boss/Controller/BossPhaseClips.cs) · [BossPhaseChangeFeedback](../../../Assets/Scripts/FSM/Boss/Controller/BossPhaseChangeFeedback.cs) · [BossStaggerFeedback](../../../Assets/Scripts/FSM/Boss/Controller/BossStaggerFeedback.cs) · [그로기](../../../Assets/Scripts/FSM/Boss/StateControl/States/BossStaggerState.cs) · [페이즈 전환](../../../Assets/Scripts/FSM/Boss/StateControl/States/BossPhaseChangeState.cs) · [보스 Factory](../../../Assets/Scripts/FSM/Boss/StateControl/BossStateFactory.cs)
+[BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [BossEncounter](../../../Assets/Scripts/FSM/Boss/Controller/BossEncounter.cs) · [BossEngagement](../../../Assets/Scripts/FSM/Boss/Controller/BossEngagement.cs) · [GroundedBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Grounded/Controller/GroundedBossCombatSetup.cs) · [StationaryBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/StationaryBossCombatSetup.cs) · [BossEntranceMotion](../../../Assets/Scripts/FSM/Boss/Controller/BossEntranceMotion.cs) · [BossDeathDescent](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossDeathDescent.cs) · [BossAnimator](../../../Assets/Scripts/FSM/Boss/Controller/BossAnimator.cs) · [BossPhaseClips](../../../Assets/Scripts/FSM/Boss/Controller/BossPhaseClips.cs) · [BossPhaseChangeFeedback](../../../Assets/Scripts/FSM/Boss/Controller/BossPhaseChangeFeedback.cs) · [BossStaggerFeedback](../../../Assets/Scripts/FSM/Boss/Controller/BossStaggerFeedback.cs) · [그로기](../../../Assets/Scripts/FSM/Boss/StateControl/States/BossStaggerState.cs) · [페이즈 전환](../../../Assets/Scripts/FSM/Boss/StateControl/States/BossPhaseChangeState.cs) · [보스 Factory](../../../Assets/Scripts/FSM/Boss/StateControl/BossStateFactory.cs)
 
 ## 실행 기준 비교
 

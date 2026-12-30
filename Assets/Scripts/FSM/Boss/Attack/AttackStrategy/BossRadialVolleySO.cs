@@ -19,7 +19,7 @@ namespace ProjectRE
 
         private Transform _owner;
         private BossWarpMotor2D _motor;
-        private StationaryBossAnimator _animator;
+        private BossAnimator _animator;
         private RadialProjectileLauncher2D _launcher;
         private int _firedCount;
         private float _nextShotAt;
@@ -28,7 +28,7 @@ namespace ProjectRE
         {
             _owner = context.Owner;
             _motor = _owner.GetComponent<BossWarpMotor2D>();
-            _animator = _owner.GetComponent<StationaryBossAnimator>();
+            _animator = _owner.GetComponent<BossAnimator>();
             _launcher = new RadialProjectileLauncher2D(_owner.gameObject.scene, _projectile, _damage, _targetMask);
         }
 
