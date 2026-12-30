@@ -77,7 +77,7 @@
 | 지역별 신규 일반 적(Mushroom, 유령, 흑기사, 파란 마법사) 제작과 배치 | 구현 완료/검증 필요. Mushroom은 F2·F3, 유령은 V5·V6, 흑기사는 C2·C3, 파란 마법사는 C2·C3·C4에 놓았다. 직접 조작한 난이도 확인이 남았다 | [FSM](../FSM/FSM_Progress.md), [캐릭터](../Character/Character_Progress.md) |
 | 마을·성의 기존 적·함정(화살·톱날·화염·스파이크 헤드), 체크포인트 배치. 체크포인트는 [지름길 체감 기준과 성 배치안](World_Design.md#페이싱)에 맞춰 두고 직접 해 보며 정한다 | 구현 완료/검증 필요. 직접 조작한 난이도 확인이 남았다 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 | V1 주민 2명(좌판 상인, 묘지기)의 외형과 대기 동작 제작 | 완료 | [캐릭터](../Character/Character_Progress.md) |
-| 마을 NPC 배치와 대사: V1의 사제와 주민 2명, 두 갈래를 마친 뒤 검을 맡기는 V2의 사제. F1의 사제는 잿불 악마를 쓰러뜨리면 사라진다. 주민 2명은 배치했고 사제가 남았다 | 진행 중 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md), [이야기 순서 규칙](Game_Design_Document.md#이야기-순서-규칙) |
+| 마을 NPC 배치와 대사: V1의 사제와 주민 2명, 두 갈래를 마친 뒤 검을 맡기는 V2의 사제. F1의 사제는 잿불 악마를 쓰러뜨리면 사라진다. V2의 사제는 뒷문·제단과 같은 조건(지금은 벽 점프)으로 나타나며, 납골당 보스 조건은 4단계에서 더한다 | 완료 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md), [이야기 순서 규칙](Game_Design_Document.md#이야기-순서-규칙) |
 | 무기 조각 그림 제작과 적용(F4의 보물상자 교체), 마을·성의 무기 조각 배치. 교체한 뒤 보물상자 에셋을 지운다 | 미시작 | [삭제 순서](../Map/Fixed_Map/Fixed_Map_Progress.md#보류의존성) |
 | 맵별 배치 점검(체크포인트 8곳, 탐험 보상 8곳, 맵 목록과 비교) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 

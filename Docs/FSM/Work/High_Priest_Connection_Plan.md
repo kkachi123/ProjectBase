@@ -43,7 +43,8 @@
 
 - `Assets/Prefabs/Agent/Boss/HighPriest/`: Prefab, 시트 32장과 이펙트 7장, 클립, Animator와 2페이즈 묶음, 공격·순서·체력·프로필 SO. 잿불 악마와 같은 폴더 구성이다.
 - `Village_V7`: 대사제, `BossArena`와 창살, 카메라, `BossDefeatRecord`와 `BossDefeatOnLoad`를 놓는다. 창살 그림이 판정과 떨어져 있어 판정 오브젝트의 자식으로 옮긴다.
-- `Village_V2`: 뒷문과 제단의 조건을 "벽 점프 획득 + 대사제 처치"로 바꾼다.
+- `Village_V2`: 뒷문과 제단의 조건을 "벽 점프 획득 + 대사제 처치"로 바꾼다. 사제는 제단과 같은 묶음 `State_After`에 있어 함께 바뀐다.
+- `Village_V1`: 사제가 사라지는 조건(`Progress_WallJumpUnlocked`)을 V2와 같은 조건으로 바꾼다. 벽 점프만 얻었을 때의 사제 대사를 `AbilityDialogueSelector`의 해금 후 대사에 넣고, 사제가 예배당에 있다는 상인의 대사도 새 조건에 맞춘다.
 - 잿불 악마의 기본 연출을 변신·그로기·페이즈 전환·처치에 맞춰 확장하고 `BGM_HighPriest`와 `HighPriest_*` 효과음 8개를 연결한다.
 
 ### 전투 구성

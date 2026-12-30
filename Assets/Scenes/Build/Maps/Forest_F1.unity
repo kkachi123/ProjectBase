@@ -4634,6 +4634,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3528725282530722142, guid: 5217221e8798d224ca0e95dfe2729d14, type: 3}
   m_PrefabInstance: {fileID: 66529154}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &66529156 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8357705887912889685, guid: 5217221e8798d224ca0e95dfe2729d14, type: 3}
+  m_PrefabInstance: {fileID: 66529154}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &76377733
 GameObject:
   m_ObjectHideFlags: 0
@@ -7421,6 +7426,68 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &518390182
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 518390183}
+  - component: {fileID: 518390185}
+  - component: {fileID: 518390184}
+  m_Layer: 0
+  m_Name: Progress_CinderDefeated
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &518390183
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 518390182}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1278618030}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &518390184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 518390182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad9a75773fc174b47adb2f4e85a91f5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.ProgressStateObjects
+  _condition: {fileID: 518390185}
+  _beforeMet:
+  - {fileID: 66529156}
+  _afterMet: []
+--- !u!114 &518390185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 518390182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cb458ffa9dc51d41a7c0cb70b72675f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossDefeatedCondition
+  _boss: {fileID: 11400000, guid: bd23dea39a9d77a47a0a8fea1bdbfab3, type: 2}
 --- !u!1001 &530015930
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15939,6 +16006,7 @@ Transform:
   - {fileID: 1330070287}
   - {fileID: 1944109444}
   - {fileID: 1011729650}
+  - {fileID: 518390183}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1289200460
