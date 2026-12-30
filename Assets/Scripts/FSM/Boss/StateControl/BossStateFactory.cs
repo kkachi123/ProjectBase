@@ -13,6 +13,7 @@ namespace ProjectRE
         public BossEngagement Engagement { get; set; }
         public float StaggerHealthPercent { get; set; }
         public float StaggerDuration { get; set; }
+        public bool ChangesPhase { get; set; }
         public ICombatAnimation CombatAnimation { get; set; }
         public BossAttackHandler Attack { get; set; }
         public override IAgentMovementStop MovementStop { get; }
@@ -29,13 +30,15 @@ namespace ProjectRE
     /// <summary>보스별 진입 조건으로 공용 전이를 구성한다.</summary>
     internal sealed class BossStateFactory : AgentStateFactory<BossStateData>
     {
-        /// <summary>보스 그로기·대기·공격을 등록한다.</summary>
+        /// <summary>보스 그로기·대기·공격과, 페이즈가 있으면 전환을 등록한다.</summary>
         protected override void AddAgentStates(BossStateData data, Dictionary<Type, AgentStateBase> states)
         {
             states[typeof(HitState)] = new BossStaggerState(data);
             states.Add(typeof(BossIdleState), new BossIdleState());
             states.Add(typeof(AttackState), new BossAttackState(data.CombatAnimation, data.Attack,
                 () => data.Attack.HasSequence && !data.Health.IsDead.Value && data.Encounter.HasLivingPlayer));
+            if (data.ChangesPhase)
+                states.Add(typeof(BossPhaseChangeState), new BossPhaseChangeState(data));
         }
 
         /// <summary>사망, 그로기, 공격 진행 순으로 전이를 평가한다.</summary>
@@ -63,8 +66,13 @@ namespace ProjectRE
             attack.AddTransition(new ConditionTransition(typeof(BossIdleState),
                 () => !data.Attack.HasSequence || data.Attack.IsComplete));
 
-            stagger.AddTransition(new ConditionTransition(typeof(BossIdleState),
+            // 페이즈가 있는 보스는 그로기에서 일어나며 바로 전환으로 잇는다.
+            stagger.AddTransition(new ConditionTransition(
+                data.ChangesPhase ? typeof(BossPhaseChangeState) : typeof(BossIdleState),
                 () => !engagement.IsReady || stagger.IsFinished));
+            if (data.ChangesPhase)
+                states[typeof(BossPhaseChangeState)].AddTransition(
+                    new ConditionTransition(typeof(BossIdleState), data.CanStartAttack));
         }
 
         /// <summary>보스별 공격 시작 조건을 충족하면 수평 거리로 공격을 예약한다.</summary>

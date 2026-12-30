@@ -302,7 +302,7 @@ classDiagram
     direction LR
     StationaryBossCombatSetup --> BossEncounter : 몸통 Collider 연결
     StationaryBossCombatSetup --> BossAttackContext : 공통 공격 부품 주입
-    StationaryBossCombatSetup --> BossStateData : 공격 조건 주입
+    StationaryBossCombatSetup --> BossStateData : 공격·그로기 조건 주입
     StationaryBossCombatSetup --> BossWarpMotor2D : 이동 정지 연결
 ```
 
@@ -353,6 +353,34 @@ classDiagram
     BossDeathDescent --> BossWarpMotor2D : 바닥까지 하강
 ```
 
+**페이즈 전환**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    BossPhaseClips --> BossController : 상태 변경 구독
+    BossPhaseClips --> AnimatorOverrideController : 2페이즈 클립 적용
+```
+
+**그로기 연출**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    BossStaggerFeedback --> BossController : 상태 변경 구독
+    BossStaggerFeedback --> HitFeedbackSettings : 충격 강도
+```
+
 **State 구성과 공격**
 
 ```mermaid
@@ -366,6 +394,7 @@ classDiagram
     BossStateFactory --> BossStateData : 진입 조건 평가
     BossStateFactory --> BossEngagement : 준비 완료 확인
     BossStateFactory --> BossStaggerState : 체력 기반 그로기
+    BossStateFactory --> BossPhaseChangeState : 그로기 뒤 페이즈 전환
     BossStateFactory --> BossAttackState : 공격 실행 상태
     BossAttackState --> BossAttackHandler : 물리 실행·Cue 전달
     BossAttackHandler --> BossAttackSO : 공격 장착·실행
@@ -393,11 +422,13 @@ classDiagram
 | `GroundedBossCombatSetup` · `GroundedBossAttackContext` | 지상 Motor·접지·Collider·Animator·공격을 연결하고 그로기 설정을 Factory에 전달한다. 공격 Context는 재사용 지상 전략에 이동·타격 부품과 공중 모션 콜백을 준다. |
 | `BossEncounter` · `AgentDamageFlash` | Scene의 `BossArena.Bounds`가 전투 구역을, `EngageInset`이 교전 시작 경계를 안으로 당기는 거리를 제공한다. `BossEncounter`가 Player의 생존·구역 진입과 도약 목표의 가로 경계를 판정한다. `AgentDamageFlash`는 비치명 피해의 색상 연출을 맡는다. |
 | `BossAttackHandler` | 패턴 단계의 예약·실행과 전이 전 취소 판단을 맡는다. [보스 공격](Attack_Strategy_Architecture.md#보스-공격) |
-| `BossStateFactory` · `BossStateData` | 사망 → 그로기 → 일반 행동 순으로 전이를 평가한다. 보스별 Setup이 공격 시작과 그로기 진입 조건을 따로 넘긴다. |
+| `BossStateFactory` · `BossStateData` | 사망 → 그로기 → 일반 행동 순으로 전이를 평가한다. 보스별 Setup이 공격 시작과 그로기 진입 조건을 따로 넘긴다. 페이즈가 있는 보스만 전환 State를 등록한다. |
 | `StationaryBossCombatSetup` · `BossWarpMotor2D` | 걷지 않는 보스의 부품을 연결한다. 접지를 확인하지 않고 Animator가 `Idle`이면 공격을 시작할 수 있다. Motor는 몸을 멈추고, Player 쪽을 보게 하고, 정한 자리로 바로 옮기고, 바닥까지 내린다. 바닥 높이는 맵에 놓인 자리다. 사라진 동안에는 몸통 판정을 끈다. |
 | `BossAnimator` · `BossAnimationDataSO` | 모든 보스가 쓰는 공격 모션 값과 `Idle` 복귀 확인을 맡는다. 파라미터 이름은 데이터 SO에서 읽는다. |
 | `GroundedBossAnimator` · `StationaryBossAnimator` | 각각 도약·착지 파라미터와 등장·공격 단계(`AttackStep`) 파라미터를 더한다. |
 | `BossEntranceMotion` | 교전이 시작되면 등장 모션을 켜고 `Idle`에 이를 때까지 무적을 유지한다. 등장 전 모습이 있는 보스에만 붙인다. |
+| `BossPhaseClips` | 전환이 시작되면 Animator의 클립 묶음을 2페이즈로 바꾼다. 이 컴포넌트가 붙은 보스만 페이즈가 바뀐다. |
+| `BossStaggerFeedback` | 그로기 진입의 충격과 머리 위 표시를 맡는다. 두 보스가 함께 쓴다. |
 | `BossDeathDescent` | 공중에서 쓰러진 보스를 사망 모션 동안 바닥까지 내린다. 공중에 뜨는 보스에만 붙인다. |
 
 ### 지상 보스 행동
@@ -425,13 +456,13 @@ stateDiagram-v2
 | --- | --- |
 | 공격 예약 | 교전 준비가 끝나고 공격 시작 조건을 충족해 다음 단계를 예약했다. |
 | 단계 종료 | 공격 단계를 완료했거나 패턴이 취소됐다. |
-| 그로기 조건 | 교전 준비가 끝났고, 접지했고, 체력이 설정 비율 이하이며, 아직 그로기에 들어간 적이 없다. |
+| 그로기 조건 | 교전 준비가 끝났고, 바닥에 있고, 체력이 설정 비율 이하이며, 아직 그로기에 들어간 적이 없다. |
 | 그로기 종료 | 지정 시간이 지났거나 교전이 끝났다. |
 
 - 모든 생존 State에서 사망 전이를 먼저 평가한다. `BossStaggerState`는 `HitState` 키로 등록한다. 준비가 끝난 교전에서 현재 체력이 설정 비율 이하이면 새 공격보다 그로기를 우선한다. 진입 시 남은 연계를 끊고 이동을 멈춘다. 같은 개체는 재활성화해도 두 번 발동하지 않는다.
-- `GroundedBossStaggerFeedback`은 `BossController.StateChanged`의 `HitState` 진입에 충격음·히트 스톱·흔들림·몸통 입자를 맞춘다. 머리 위 입자는 그로기 동안 게임 시간으로 움직이며 상태 종료와 비활성화에 모두 지운다. `HitFeedbackSettings`에서 강도를 조절한다. `HitStopService`는 같은 배속의 요청이 겹치면 실제 시간 기준 더 늦은 종료 시각을 유지한다.
+- `BossStaggerFeedback`은 `BossController.StateChanged`의 `HitState` 진입에 충격음·히트 스톱·흔들림·몸통 입자를 맞춘다. 머리 위 입자는 그로기 동안 게임 시간으로 움직이며 상태 종료와 비활성화에 모두 지운다. `HitFeedbackSettings`에서 강도를 조절한다. `HitStopService`는 같은 배속의 요청이 겹치면 실제 시간 기준 더 늦은 종료 시각을 유지한다.
 - 사망 모션이 끝나면 `BossController.OnDeathFinished()`가 `DeathFinished`를 알린 뒤 보스를 제거한다.
-- `GroundedBossCombatSetup`에서 Health Threshold Percent(0~100, 기본 50)와 Stagger Duration(초, 기본 1)을 설정한다. Hit 클립 종료 후에도 설정 시간이 남으면 마지막 자세를 유지한다. 추가 피해는 종료 시각을 바꾸지 않는다.
+- `BossCombatSetup`에서 Health Threshold Percent(0~100, 기본 50)와 Stagger Duration(초, 기본 1)을 설정한다. Hit 클립 종료 후에도 설정 시간이 남으면 마지막 자세를 유지한다. 추가 피해는 종료 시각을 바꾸지 않는다.
 - 정상 종료 시 공통 회복을 다시 시작한다. 이때 State는 바로 `Idle`이 되고, Animator는 일어나는 모션(`Recover`, 0.46초)을 거쳐 `Idle`로 돌아간다. Animator가 `Idle`에 복귀하고 전이가 끝나야 다음 공격을 예약한다.
 - 패턴 선택·단계 결과·Animation Event 처리는 [보스 공격](Attack_Strategy_Architecture.md#보스-공격)에 있다.
 
@@ -450,7 +481,25 @@ stateDiagram-v2
     Idle --> Death : 사망
 ```
 
-[BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [BossEncounter](../../../Assets/Scripts/FSM/Boss/Controller/BossEncounter.cs) · [BossEngagement](../../../Assets/Scripts/FSM/Boss/Controller/BossEngagement.cs) · [GroundedBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Grounded/Controller/GroundedBossCombatSetup.cs) · [StationaryBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/StationaryBossCombatSetup.cs) · [BossEntranceMotion](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossEntranceMotion.cs) · [BossDeathDescent](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossDeathDescent.cs) · [BossAnimator](../../../Assets/Scripts/FSM/Boss/Controller/BossAnimator.cs) · [그로기](../../../Assets/Scripts/FSM/Boss/StateControl/States/BossStaggerState.cs) · [보스 Factory](../../../Assets/Scripts/FSM/Boss/StateControl/BossStateFactory.cs)
+### 걷지 않는 보스의 그로기와 페이즈 전환
+
+대사제는 체력 50% 이하로 바닥에 있을 때 한 번 그로기에 들어간다. 공중 패턴 도중이면 바닥에 돌아온 뒤에 시작한다. 그로기는 3.2초이고, 끝나면 `BossPhaseChangeState`로 이어진다. 그 뒤에는 `Idle`로 돌아가 2페이즈 패턴만 쓴다.
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "Stagger<br>BossStaggerState" as Stagger
+    state "PhaseChange<br>공격 중지, 무적" as PhaseChange
+    Idle --> Stagger : 그로기 조건
+    Stagger --> PhaseChange : 3.2초 경과 또는 교전 종료
+    PhaseChange --> Idle : Animator가 Idle로 복귀
+```
+
+- Animator는 그로기 동안 `Stagger`(1초)에 이어 `Groggy`를 반복한다. 그로기가 끝나면 `Recover` → `Rage` → `Idle`로 이어지고, 이 2.1초가 전환 State의 길이다.
+- 전환을 시작할 때 `BossAttackHandler.CurrentPhase`를 2페이즈로 바꾸고, `BossPhaseClips`가 클립 묶음을 바꾼다. 일어남과 전환 모션은 묶음에 넣지 않아 1페이즈 모습에서 불이 커진다.
+- 페이즈 전환은 그로기 뒤에만 일어나므로 페이즈용 체력 기준을 따로 두지 않는다.
+
+[BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [BossEncounter](../../../Assets/Scripts/FSM/Boss/Controller/BossEncounter.cs) · [BossEngagement](../../../Assets/Scripts/FSM/Boss/Controller/BossEngagement.cs) · [GroundedBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Grounded/Controller/GroundedBossCombatSetup.cs) · [StationaryBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/StationaryBossCombatSetup.cs) · [BossEntranceMotion](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossEntranceMotion.cs) · [BossDeathDescent](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossDeathDescent.cs) · [BossAnimator](../../../Assets/Scripts/FSM/Boss/Controller/BossAnimator.cs) · [BossPhaseClips](../../../Assets/Scripts/FSM/Boss/Controller/BossPhaseClips.cs) · [BossStaggerFeedback](../../../Assets/Scripts/FSM/Boss/Controller/BossStaggerFeedback.cs) · [그로기](../../../Assets/Scripts/FSM/Boss/StateControl/States/BossStaggerState.cs) · [페이즈 전환](../../../Assets/Scripts/FSM/Boss/StateControl/States/BossPhaseChangeState.cs) · [보스 Factory](../../../Assets/Scripts/FSM/Boss/StateControl/BossStateFactory.cs)
 
 ## 실행 기준 비교
 

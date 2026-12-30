@@ -12,11 +12,6 @@ namespace ProjectRE
         [SerializeField, Tooltip("발사 전 투사체가 지나갈 구간을 표시합니다.")]
         private AttackRangeIndicator2D _projectilePathIndicator;
 
-        [Header("그로기")]
-        [SerializeField, Range(0f, 100f), InspectorName("Health Threshold Percent")]
-        private float _staggerHealthPercent = 50f;
-        [SerializeField, Min(0.1f)] private float _staggerDuration = 1f;
-
         /// <summary>공용 상태에 지상 공격과 그로기의 진입 조건을 각각 전달한다.</summary>
         internal override BossCombatRuntime Build(Health health, IAnimationEventSource animationEvents)
         {
@@ -42,8 +37,8 @@ namespace ProjectRE
                 CanStagger = () => ground.IsGrounded,
                 Encounter = encounter,
                 Engagement = engagement,
-                StaggerHealthPercent = _staggerHealthPercent,
-                StaggerDuration = _staggerDuration,
+                StaggerHealthPercent = StaggerHealthPercent,
+                StaggerDuration = StaggerDuration,
                 Attack = attack,
                 Health = health,
                 AnimationEventSource = animationEvents

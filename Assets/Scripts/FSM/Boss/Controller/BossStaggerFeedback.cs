@@ -6,7 +6,7 @@ namespace ProjectRE
 
     /// <summary>그로기 진입 충격과 유지 중 머리 위 표시를 관리한다.</summary>
     [RequireComponent(typeof(BossController))]
-    public sealed class GroundedBossStaggerFeedback : MonoBehaviour
+    public sealed class BossStaggerFeedback : MonoBehaviour
     {
         [SerializeField] private HitFeedbackSettings _settings;
         [SerializeField] private SoundCue _impactSound;

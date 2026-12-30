@@ -55,7 +55,7 @@ flowchart LR
 | `MonsterSoundEmitter` | `FSM/Agent/Handler`, `BasicMonster`·`BasicFlyingMonster`·`Cinder`·`HighPriest` | 공격 시작(`IEnemyAttackEvents.AttackBegan`), 피격, 사망. 공격음은 공격 SO의 `_startSound`, 피격·사망 Cue는 변형 Prefab에서 지정한다. |
 | `BossEngageSoundEmitter` | `FSM/Boss/Controller`, `Cinder`·`HighPriest` | 교전 시작 때 등장음 1회 |
 | `BossBarrierSoundEmitter` | `Map/FixedMap`, F6·V7·C5의 `BossArena` | 교전이 시작되어 장벽이 닫힐 때마다 `SFX_BossBarrier` 1회 |
-| `GroundedBossStaggerFeedback` | `FSM/Boss/Grounded/Controller`, `Cinder` | 그로기 상태 진입 때 `Boss_Stagger` 1회 |
+| `BossStaggerFeedback` | `FSM/Boss/Controller`, `Cinder`·`HighPriest` | 그로기 상태 진입 때 `Boss_Stagger` 1회 |
 
 - 공격음은 Attack State 진입 때 `EnemyAttackHandler.BeginAttack`이 시작한 공격의 Cue를 낸다. 공격마다 Cue가 달라 같은 대상도 공격별 소리가 다르다. 보스 연계 공격은 단계마다 State에 다시 들어가므로 단계마다 낸다. `_startSound`가 비어 있으면 내지 않는다. 대사제의 성화 탄환은 시작음을 비우고 발사 순간의 `HighPriest_HolyFire_Launch`만 쓴다. 바닥 성화는 불기둥이 여럿이라 바닥을 찍는 순간 `HighPriest_FirePillar`를 한 번만 낸다(`BossPillarRowSO`). 내리꽂기는 시작음 `HighPriest_Teleport`에 더해 바닥에 꽂히는 순간 `HighPriest_Slam`을 낸다(`BossDiveAttackSO`). 후속 공격(불덩이·어깨 탄환)은 투사체가 소리를 낸다.
 - 보스 공격은 시작음과 별도로 타격 순간 소리를 낸다. 공용 기반 `GroundedBossBoxAttackSO`의 `_impactSound`를 타격 적용(`ApplyHit`·`TryApplyHitOnce`) 때 재생하며, 적중 여부와 관계없이 난다. 콤보·던지기·포효는 타격 프레임, 도약은 실제 착지 순간이다. 착지 없이 시간 초과로 끝나면 내지 않는다.

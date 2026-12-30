@@ -11,6 +11,9 @@ namespace ProjectRE
         /// <summary>보스가 서 있는 바닥 높이. 맵에 놓인 자리를 기준으로 한다.</summary>
         public float FloorY { get; private set; }
 
+        // 물리로 내려온 높이에는 계산 오차가 조금 남는다.
+        public bool IsOnFloor => transform.position.y - FloorY < 0.01f;
+
         private void Awake()
         {
             _body = GetComponent<Rigidbody2D>();
