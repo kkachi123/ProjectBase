@@ -153,6 +153,7 @@ classDiagram
     BossAttackSO <|-- GroundedBossBoxAttackSO
     BossAttackSO <|-- BossRadialVolleySO
     BossAttackSO <|-- BossTeleportSO
+    BossAttackSO <|-- BossPillarRowSO
 ```
 
 ```mermaid
@@ -183,11 +184,12 @@ flowchart LR
 | 대사제 패턴 | 단계 | 페이즈 |
 | --- | --- | --- |
 | 성화 탄환 | 3발 한 번 | 1 |
-| 성화 탄환 | 5발 한 번 | 2 |
+| 성화 탄환 → 바닥 성화 | 5발 한 번 → 불기둥 | 2 |
+| 바닥 성화 | 불기둥 | 1 |
 | 특수 패턴(짧게) | 텔레포트(오른쪽) → 부채꼴 발사 → 텔레포트(바닥) | 1 |
 | 특수 패턴 | 텔레포트(오른쪽) → 부채꼴 발사 → 텔레포트(왼쪽) → 부채꼴 발사 → 텔레포트(바닥) | 2 |
 
-`CurrentPhase`를 바꾸는 코드가 아직 없어 2페이즈 패턴은 나오지 않는다. 모든 패턴에 거리 제한이 없다. 1페이즈의 두 패턴은 첫 공격이 달라 번갈아 나온다.
+`CurrentPhase`를 바꾸는 코드가 아직 없어 2페이즈 패턴은 나오지 않는다. 모든 패턴에 거리 제한이 없다. 첫 공격이 서로 달라 같은 패턴이 연달아 나오지 않는다.
 
 ### 초기화와 종료
 
@@ -219,6 +221,7 @@ flowchart LR
 - **갈라지는 불덩이** 후속 전략은 두 불덩이를 직진 시작점(앞 6.5)에 생성한다. `SplitProjectile2D`는 이 위치를 도착점으로 기억하고 던진 손(앞 3.8, 높이 3.5)으로 옮겨 0.27초 동안 벌어진다. 벌어지는 동안 판정을 끄고 도착하면 켜므로 피해 구간이 경고와 일치한다. 벽 때문에 직진 시작점이 당겨지면 손 위치도 그보다 멀지 않게 당긴다.
 - **부채꼴 발사** `BossRadialVolleySO`는 공격을 시작할 때 Player 쪽을 보고, 발사 프레임에 첫 발사를 한 뒤 정한 간격으로 되풀이한다. 마지막 발사에서 `AttackStep`을 1로 바꿔, 반복하던 시전 모션을 마무리 모션으로 넘긴다. 모션 종료 신호에서 끝난다. 공격이 도중에 끝나면 남은 발사는 나가지 않고 이미 쏜 탄만 날아간다.
 - **텔레포트** `BossTeleportSO`는 사라지는 모션이 끝나면 몸통 판정을 끈다. 정한 시간 뒤 Player의 현재 위치에서 정한 만큼 떨어진 자리로 옮기고, 판정을 켜며 `AttackStep`을 1로 바꿔 나타나는 모션을 시작한다. 정한 쪽이 전투 구역 경계에 막히면 반대쪽에 나타난다. 사라진 동안 공격이 취소되면 그 자리에 다시 나타난다.
+- **바닥 성화** `BossPillarRowSO`는 바닥을 찍는 신호에서 시작해, 보스 뒤쪽 벽부터 Player 쪽 벽까지 같은 간격의 자리를 차례로 지나며 `FirePillarPool`에 불기둥을 요청한다. 정한 수마다 한 자리를 비우며, 비우는 자리는 공격할 때마다 무작위로 정한다. 찍는 모션이 끝나면 대기 그림으로 기다리다가 마지막 기둥이 꺼질 때 공격을 마친다. 공격이 도중에 끝나면 불씨는 지우고 솟은 기둥은 꺼지는 모션으로 넘긴다.
 - **지면 파편** `GroundedBossBoxAttackSO.PlayImpact()`가 타격음과 함께 지정된 파티클을 한 번 생성한다. `CinderSlam`은 공격 방향으로 1.8유닛 앞, `CinderJumpAttack`과 `CinderBounceAttack`은 발밑에 `CinderGroundDebris`를 생성한다. 준비 착지와 시간 초과에는 타격이 없다. 파편은 재생을 마치면 스스로 제거된다.
 - **후속 공격:** 주 전략이 타격 판정 직후 `ExecuteFollowUp()`으로 `BossFollowUpAttackSO`를 실행한다. 잿불 악마는 던지는 순간 불덩이를, 실제 착지 타격 직후 어깨 탄환을 시작한다. 탄환 전략은 체력 구간을 고르고 `PooledBulletEmitter2D`에 발사를 요청한다. [투사체 ObjectPool](Projectile_Pooling_Architecture.md)
 
@@ -258,6 +261,24 @@ classDiagram
 ```
 
 [BossTeleportSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossTeleportSO.cs) · [BossWarpMotor2D](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossWarpMotor2D.cs) · [StationaryBossAnimator](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/StationaryBossAnimator.cs)
+
+**바닥 성화의 구성:** SO가 언제 어디에 세울지를, 풀이 재사용과 한꺼번에 끄기를, 기둥이 자신의 모션과 피해를 맡는다.
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    BossPillarRowSO --> BossEncounter : 구역 양 끝
+    BossPillarRowSO --> BossWarpMotor2D : 방향 전환, 바닥 높이
+    BossPillarRowSO --> FirePillarPool : 세우기, 모두 끄기
+    FirePillarPool --> FirePillar2D : 재사용
+```
+
+[BossPillarRowSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossPillarRowSO.cs) · [FirePillarPool](../../../Assets/Scripts/Projectile/FirePillarPool.cs) · [FirePillar2D](../../../Assets/Scripts/Projectile/FirePillar2D.cs)
 
 ## 확장
 
