@@ -69,12 +69,18 @@ namespace ProjectRE
         private void PlayImpact()
         {
             Managers.Instance.Sound.Play(_impactSound);
-            if (_impactParticles == null) return;
+            if (_impactParticles != null)
+                SpawnParticles(_impactParticles, _impactOffset);
+        }
+
+        /// <summary>보스 원점에서 보는 쪽으로 offset만큼 떨어진 자리에 입자를 한 번 띄운다.</summary>
+        protected void SpawnParticles(ParticleSystem particles, Vector2 offset)
+        {
 
             Vector3 position = Motor.transform.position;
-            position.x += _impactOffset.x * AttackDirection;
-            position.y += _impactOffset.y;
-            Instantiate(_impactParticles, position, Quaternion.identity);
+            position.x += offset.x * Motor.transform.localScale.x;
+            position.y += offset.y;
+            Instantiate(particles, position, Quaternion.identity);
         }
 
         // 공격 종료 시 수평 이동과 판정 미리보기를 정리한다.

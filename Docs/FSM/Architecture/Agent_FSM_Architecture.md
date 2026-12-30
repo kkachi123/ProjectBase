@@ -459,7 +459,7 @@ classDiagram
 | `BossApproachState` | 시작할 수 있는 패턴이 없는 동안 Player 쪽으로 걷는다. |
 | `BossEntranceMotion` | 교전이 시작되면 등장 모션을 켜고 `Idle`에 이를 때까지 무적을 유지한다. 등장 전 모습이 있는 보스에만 붙인다. |
 | `BossPhaseClips` | 전환이 시작되면 Animator의 클립 묶음을 2페이즈로 바꾼다. 이 컴포넌트가 붙은 보스만 페이즈가 바뀐다. |
-| `BossStaggerFeedback` | 그로기 진입의 충격과 머리 위 표시를 맡는다. 두 보스가 함께 쓴다. |
+| `BossStaggerFeedback` | 그로기 진입의 충격과 머리 위 표시를 맡는다. 세 보스가 함께 쓴다. |
 | `BossPhaseChangeFeedback` | 전환 모션에서 힘이 터지는 순간의 소리와 화면 흔들림을 맡는다. |
 | `BossDeathDescent` | 공중에서 쓰러진 보스를 사망 모션 동안 바닥까지 내린다. 공중에 뜨는 보스에만 붙인다. |
 
@@ -540,6 +540,25 @@ stateDiagram-v2
     Idle --> Kneel : 사망
     Kneel --> Collapse : 모션 종료
 ```
+
+### 왕의 그로기
+
+왕은 체력 50% 이하에서 한 번, 2.96초 동안 무릎을 꿇는다. `BossStaggerState`와 `BossStaggerFeedback`은 잿불 악마와 같고 모습만 Animator가 잇는다. 무너지는 모션은 사망과 함께 쓴다.
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "Kneel<br>무너짐" as Kneel
+    state "GroggyHold<br>버티기 반복" as Hold
+    state "GroggyUp<br>일어남" as Up
+    Idle --> Kneel : 그로기 시작, IsHit
+    Kneel --> Hold : 모션 종료
+    Hold --> Up : 그로기 종료
+    Up --> Idle : 모션 종료
+```
+
+- 무너지는 도중에 처치하면 그 모션을 마치고 쓰러지고, 버티는 중에 처치하면 바로 쓰러진다. 이미 꿇은 왕이 다시 서지 않는다.
+- 일어나는 0.67초 동안 State는 `Idle`이거나 접근이다. Animator가 `Idle`에 돌아와야 공격을 예약하고 걷기 시작한다.
 
 ### 걷지 않는 보스의 그로기와 페이즈 전환
 

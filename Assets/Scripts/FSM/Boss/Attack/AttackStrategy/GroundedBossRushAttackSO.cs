@@ -27,12 +27,23 @@ namespace ProjectRE
         private float _minRunDistance = 3f;
         [SerializeField, Tooltip("달리기 시작할 때 재생합니다.")]
         private SoundCue _runSound;
+        [Header("먼지")]
+        [SerializeField, Tooltip("박차고 나갈 때와 멈춰 설 때 띄웁니다.")]
+        private ParticleSystem _kickDust;
+        [SerializeField, Tooltip("박찬 발의 자리입니다.")]
+        private Vector2 _kickOffset;
+        [SerializeField, Tooltip("멈춰 설 때 버틴 발의 자리입니다.")]
+        private Vector2 _brakeOffset;
+        [SerializeField, Tooltip("달리는 동안 지나온 자리에 남깁니다.")]
+        private ParticleSystem _trailDust;
+        [SerializeField, Min(0.1f)] private float _trailSpacing = 3.4f;
 
         private GroundedBossAttackContext _context;
         private RushPhase _phase;
         private float _direction;
         private float _thrustX;
         private float _speed;
+        private float _trailX;
         private bool _hasLanded;
 
         private float DistanceToThrust => (_thrustX - Motor.transform.position.x) * _direction;
@@ -61,6 +72,8 @@ namespace ProjectRE
             _speed = _runSpeed;
             SetPhase(RushPhase.Run);
             Managers.Instance.Sound.Play(_runSound);
+            SpawnParticles(_kickDust, _kickOffset);
+            LeaveTrail();
         }
 
         // 버틴 발 쪽으로 몸을 끌어와 선다.
@@ -77,8 +90,19 @@ namespace ProjectRE
                 _speed = Mathf.Max(0f, _speed - _runSpeed * _runSpeed / (2f * _slideDistance) * deltaTime);
 
             Motor.Move(Vector2.right * _direction, _speed);
+            if (_speed <= 0f)
+                SpawnParticles(_kickDust, _brakeOffset);
+            else if (_phase == RushPhase.Run && Mathf.Abs(Motor.transform.position.x - _trailX) >= _trailSpacing)
+                LeaveTrail();
+
             if (!_hasLanded)
                 _hasLanded = HitHandler.PerformAttack(Hits[_phase == RushPhase.Run ? 0 : 1]);
+        }
+
+        private void LeaveTrail()
+        {
+            _trailX = Motor.transform.position.x;
+            SpawnParticles(_trailDust, Vector2.zero);
         }
 
         // 달릴 쪽을 보고, 멈춰 설 자리에서 거꾸로 재어 찌르기를 시작할 자리를 정한다.

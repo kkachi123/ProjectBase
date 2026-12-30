@@ -25,7 +25,7 @@
 | `StationaryBossAnimator`, `StationaryBossAnimationDataSO` | 옮긴 뒤 남는 내용이 없어 삭제한다. 대사제는 `BossAnimator`와 `BossAnimationDataSO`를 바로 쓴다 |
 | `BossEntranceMotion` | `BossAnimator`를 참조해 모든 보스에 붙일 수 있게 한다 |
 | `GroundedBossAttackContext` | 돌진이 겨눔, 달리기, 찌르기를 넘길 수 있게 공격 단계 값을 전달한다 |
-| `GroundedBossBoxAttackSO` | 횡베기, 돌진, 착지가 함께 쓰는 전진을 맡는다 |
+| `GroundedBossBoxAttackSO` | 횡베기, 돌진, 착지가 함께 쓰는 전진과 입자 띄우기를 맡는다 |
 | `GroundedBossLeapAttackSO`, `GroundedBossJumpAttackSO` | 착지 모션에서 나아가는 거리를 더하고, 벽 앞에서는 그만큼 자리를 남기고 착지한다. 거리가 0인 도약은 바뀌지 않는다 |
 | `AgentMeleeHitHandler2D` | 돌진이 한 번만 맞히도록 판정에서 피해가 들어갔는지 돌려준다 |
 | `BossStateFactory`, `BossAttackHandler`, `BossAttackSequenceRunner` | 지금 시작할 패턴이 있는지 알려 주고, `BossApproach`가 붙은 보스에만 접근 상태를 등록한다 |
