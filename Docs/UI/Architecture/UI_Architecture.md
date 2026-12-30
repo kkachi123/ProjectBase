@@ -86,22 +86,76 @@ flowchart LR
 
 - **리스폰:** 새 Player가 생기면 체력·스태미나 바가 새 Player에 다시 연결된다.
 
-## 알림과 대화
+## 알림
 
 ```mermaid
 flowchart LR
     PN["ProgressNotifications<br>Posted"] --> UN[UINotificationController]
     SS["SaveService<br>Saved"] --> USI[UISaveIndicator]
-    NPC["NPCDialogue<br>DialogueSequencePlayer"] -- "InGameUI.Dialogue" --> UD[UIDialogueController]
-    UD -- "SetHUDActive(false · true)" --> IGU[InGameUI]
-    UD -- "Pause · Resume" --> GM[GameManager]
 ```
 
 | 구성 | 위치 | 책임 |
 | --- | --- | --- |
 | `UINotificationController` | Play `UIRoot` | 획득 알림 문구를 하나씩 차례로 띄운다. |
 | `UISaveIndicator` | Play `UIRoot` | 저장될 때 "저장됨"을 1.5초 표시한다. |
+
+## 대화
+
+NPC와 잠긴 문이 같은 재생 방식을 쓴다. 상황은 대화를 시작할 때 한 번 판단하고, 시작한 대사는 끝까지 차례로 나온다.
+
+**재생 흐름**
+
+```mermaid
+flowchart LR
+    NPC["NPCDialogue<br>말을 건다"] -- "고른 대사" --> DSP["DialogueSequencePlayer<br>문장을 차례로 넘긴다"]
+    DL["DoorLock<br>문이 막힌다"] -- "잠금 안내" --> DSP
+    DSP -- "열기 · 다음 문장 · 닫기" --> UD["UIDialogueController<br>대화창"]
+```
+
+**대사 고르기**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    NPCDialogue --> DialogueSelector : 대사 요청
+    DialogueSelector <|-- AbilityDialogueSelector
+    DialogueSelector <|-- ProgressDialogueSelector
+    class DialogueSelector {
+        <<abstract>>
+    }
+```
+
+| 구성 | 위치 | 책임 |
+| --- | --- | --- |
+| `NPCDialogue` | `Interaction/Dialogue`, NPC Prefab | 상호작용(E)을 받으면 선택기가 고른 대사를 재생한다. |
+| `DialogueSelector` | `Interaction/Dialogue` | 지금 상황에 맞는 대사를 고르는 추상 클래스. |
+| `AbilityDialogueSelector` | `Interaction/Dialogue` | 능력 하나의 해금 전후로 대사를 나눈다. |
+| `ProgressDialogueSelector` | `Interaction/Dialogue` | 진행 조건 목록을 위에서부터 확인해 처음 만족한 대사를 고른다. 없으면 기본 대사를 쓴다. |
+| `DialogueDataSO` | `Interaction/Dialogue`, 에셋은 `Assets/Prefabs/@Data/Dialogue/` | 화자 이름과 문장 목록만 담는다. |
+| `DoorLock` | `Map/FixedMap` | 통과를 막았을 때 지정한 안내 대사를 재생한다. |
+| `DialogueSequencePlayer` | `UIManager/InGameUI/Dialogue` | 문장을 순서대로 넘기고 마지막 문장 뒤에 대화창을 닫는다. 이미 열린 대화가 있으면 시작하지 않는다. NPC나 문이 꺼지면 대화를 취소한다. |
 | `UIDialogueController` | Play `DialogueCanvas` | 화자·대사 표시와 Enter·Space·클릭 진행. 열린 동안 Player 입력을 막고, 게임을 멈추고, HUD를 숨긴다. 닫을 때 Player 입력은 다음 프레임에 푼다. 바로 풀면 대화를 닫은 Space가 점프로도 처리된다. |
+
+**배치된 대사**
+
+| 대상 | 고르는 기준 (위에서부터 확인) |
+| --- | --- |
+| F1 사제 | Dash 해금 전후 |
+| V1 사제 | 벽 점프 획득 → 대사제 처치 → 기본. 둘 다 마치면 V2로 옮겨 간다 |
+| V1 묘지기 | 대사제 처치 → 벽 점프 획득 → 기본 |
+| V1 상인 | 둘 다 완료 → 벽 점프 획득 → 기본 |
+| V2 사제 | 금빛 검 획득 전후 |
+| V2 뒷문, C1 성문, 지름길 문 | 잠금 안내 하나 |
+
+- 조건 목록에서는 더 구체적인 조건을 위에 둔다. "둘 다 완료"가 "벽 점프 획득"보다 아래에 있으면 나오지 않는다.
+- 대사 선택은 월드 상태만 읽고, 대화한 기록은 저장하지 않는다. 조건은 [진행 조건](../../Progression/Architecture/Progression_Architecture.md#1회성-기록과-체크포인트)에서 정한다.
+
+[NPCDialogue](../../../Assets/Scripts/Interaction/Dialogue/NPCDialogue.cs) · [DialogueSelector](../../../Assets/Scripts/Interaction/Dialogue/DialogueSelector.cs) · [AbilityDialogueSelector](../../../Assets/Scripts/Interaction/Dialogue/AbilityDialogueSelector.cs) · [ProgressDialogueSelector](../../../Assets/Scripts/Interaction/Dialogue/ProgressDialogueSelector.cs) · [DialogueDataSO](../../../Assets/Scripts/Interaction/Dialogue/DialogueDataSO.cs) · [DoorLock](../../../Assets/Scripts/Map/FixedMap/DoorLock.cs) · [DialogueSequencePlayer](../../../Assets/Scripts/Managers/UIManager/InGameUI/Dialogue/DialogueSequencePlayer.cs) · [UIDialogueController](../../../Assets/Scripts/Managers/UIManager/InGameUI/Dialogue/UIDialogueController.cs)
 
 ## 외형 규칙
 
@@ -120,5 +174,6 @@ flowchart LR
 | 새 화면 | `UIScreen`을 상속하고 `OnEnter`에서 첫 버튼을 `Select`한다. 다른 화면 위에 겹치면 `UIScreenNavigator`로 쌓고, 자동 탐색이 뒤 화면으로 빠질 수 있으면 버튼 탐색을 명시 지정한다. 버튼은 `MenuButton`을 쓴다. |
 | 게임 안 화면 열기 입력 | 화면 관리 쪽 컴포넌트가 `InputAction`을 직접 가진다(`PauseController` 방식). |
 | 새 보스 | `BossProfile` 에셋을 만들고 보스 Prefab에 `BossEngagement`·`BossHealthBarSource`를 붙여 연결한다. 표 형식 관리가 필요하면 Editor에서 표를 읽어 이 에셋을 채우는 가져오기 도구를 붙이고, 실행 코드는 계속 SO를 참조한다. |
+| 새 대사 | `DialogueDataSO` 에셋을 만들고 NPC의 선택기에 연결한다. 진행 상황에 따라 바뀌면 `ProgressDialogueSelector`의 목록에 조건과 대사를 추가한다. 다른 기준이 필요하면 `DialogueSelector`를 상속해 `Select`를 구현하고 `NPCDialogue._selector`에 연결한다. |
 | 새 HUD 알림 | 문구는 `ProgressNotifications`로 보낸다. 알림은 한 줄로 차례대로 나온다. |
 | 새 강화 수치 | `UpgradeScreen`에 글자를 더하고 `Play.unity`의 화면에 칸을 추가한다. 아이콘은 `Assets/Art/UI/Icons/`로 복사해 쓴다. |
