@@ -7,5 +7,6 @@ namespace ProjectRE
     {
         public string IsJumpAirborneBool = "IsJumpAirborne";
         public string IsTravelLandingBool = "IsTravelLanding";
+        public string IsMovingBool = "IsMoving";
     }
 }

@@ -25,6 +25,7 @@ GameObject:
   - component: {fileID: 5742064517088704536}
   - component: {fileID: 8475935751339843212}
   - component: {fileID: 4427051182312855190}
+  - component: {fileID: 7117938493124017638}
   m_Layer: 9
   m_Name: FallenKing
   m_TagString: Untagged
@@ -233,11 +234,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c2b0536e37b6634a961338d0bdf353d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossAttackHandler
-  _attackDefinitions: []
-  _attackSequences: []
-  _closeDistance: 6
+  _attackDefinitions:
+  - AnimatorAttackType: 1
+    Attack: {fileID: 11400000, guid: 31b0968dd7bf91544bda9c2790bd7dab, type: 2}
+  - AnimatorAttackType: 2
+    Attack: {fileID: 11400000, guid: d867dd260c944b14195d343e9ab1b81a, type: 2}
+  _attackSequences:
+  - {fileID: 11400000, guid: 512aa2c53e616064294c4e2c1ebb3f39, type: 2}
+  - {fileID: 11400000, guid: 42a33e1188c50c14b92da3e0ff93773e, type: 2}
+  _closeDistance: 4.5
   _middleDistance: 9
-  _attackInterval: 0.8
+  _attackInterval: 1.3
 --- !u!114 &8162883607150436143
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -320,6 +327,21 @@ MonoBehaviour:
   _profile: {fileID: 11400000, guid: d9fbfc8f0a253ea4080200839474df5a, type: 2}
   _showIntroCaption: 0
   _hideDelayAfterDeath: 1
+--- !u!114 &7117938493124017638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1807828374950678827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c937217c2d55be4294e4654905c126b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossApproach
+  _speed: 3.1
+  _startDistance: 4.5
+  _stopDistance: 3.5
 --- !u!1 &3891102841297420326
 GameObject:
   m_ObjectHideFlags: 0

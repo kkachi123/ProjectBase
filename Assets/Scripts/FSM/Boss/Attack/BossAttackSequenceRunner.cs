@@ -22,6 +22,10 @@ namespace ProjectRE
         /// <summary>원본 패턴의 순서와 선택 조건을 읽기 전용으로 참조한다.</summary>
         public void Add(BossAttackSequenceSO sequence) => _sequences.Add(sequence);
 
+        /// <summary>진행 중인 패턴이 있거나 공통 회복이 끝나고 거리와 페이즈에 맞는 패턴이 있는지 확인한다.</summary>
+        public bool CanPrepareStep(BossAttackRange range, BossPhase phase, float now) =>
+            HasSequence || now >= _readyAt && _sequences.Exists(sequence => IsAvailable(sequence, range, phase));
+
         /// <summary>새 패턴만 거리와 페이즈로 선택하고 현재 단계의 장착 원본을 반환한다.</summary>
         public BossAttackSO PrepareStep(BossAttackRange range, BossPhase phase, float now)
         {
@@ -48,10 +52,13 @@ namespace ProjectRE
         {
             _eligible.Clear();
             foreach (var sequence in _sequences)
-                if ((sequence.Phases & phase) != 0 && (sequence.Ranges & range) != 0 &&
+                if (IsAvailable(sequence, range, phase) &&
                     (allowRepeat || sequence.Steps[0] != _lastFirstAttack))
                     _eligible.Add(sequence);
         }
+
+        private static bool IsAvailable(BossAttackSequenceSO sequence, BossAttackRange range, BossPhase phase) =>
+            (sequence.Phases & phase) != 0 && (sequence.Ranges & range) != 0;
 
         /// <summary>첫 단계가 실제로 시작될 때 다음 선택에 사용할 공격 원본을 기억한다.</summary>
         public void BeginStep()

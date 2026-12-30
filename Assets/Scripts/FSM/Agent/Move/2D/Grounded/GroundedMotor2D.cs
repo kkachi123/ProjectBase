@@ -42,6 +42,9 @@
         /// <summary>중력 대신 정해진 속도로 내려간다.</summary>
         public void Descend(float speed) => _rb.linearVelocityY = -speed;
 
+        /// <summary>높이를 유지한 채 보간 없이 바로 옮긴다.</summary>
+        public void WarpToX(float x) => transform.position = new Vector3(x, transform.position.y, transform.position.z);
+
         public void Knockback(Vector3 horizontalInput, float knockForce)
         {
             // X축 속도를 초기화하고 넉백 힘을 적용

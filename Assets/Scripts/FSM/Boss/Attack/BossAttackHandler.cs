@@ -84,6 +84,10 @@ namespace ProjectRE
             return true;
         }
 
+        /// <summary>진행 중인 패턴이 있거나 지금 이 거리에서 새로 시작할 패턴이 있는지 확인한다.</summary>
+        internal bool CanPrepareAttack(float distance, float now) =>
+            _sequenceRunner.CanPrepareStep(GetRange(distance), CurrentPhase, now);
+
         /// <summary>교전이 끝나면 전이 평가 전에 남은 패턴을 취소한다.</summary>
         internal void UpdateSequence(bool isEngaged)
         {

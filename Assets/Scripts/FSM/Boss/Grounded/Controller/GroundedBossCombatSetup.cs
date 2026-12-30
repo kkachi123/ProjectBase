@@ -40,6 +40,9 @@ namespace ProjectRE
                 StaggerHealthPercent = StaggerHealthPercent,
                 StaggerDuration = StaggerDuration,
                 Attack = attack,
+                Approach = TryGetComponent(out BossApproach approach)
+                    ? new BossApproachState(approach, motor, animator, encounter)
+                    : null,
                 Health = health,
                 AnimationEventSource = animationEvents
             });
