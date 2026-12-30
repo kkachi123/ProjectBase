@@ -131,6 +131,7 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 | `UpgradePickup` | 같은 시트의 빨강 상자(무기 조각) | 2 | `Chest_Red` Override Controller(배치에서 지정) |
 | `HealthShardPickup` | 붉은 보석(`Village_HouseInReward`)과 오라(`HealthShard_Aura`) | 1 | `Village_Relic` Controller를 쓰고 보석 밑면이 루트 위치다. 바닥에서는 0.4 위에, 받침 위에서는 받침 높이에 둔다. 그리기 순서는 벽·가림막보다 뒤로 맞춘다 |
 | `GuideNPC` | 사제 `Priest_Idle_Sheet`. 발밑이 루트 위치이고 왼쪽을 본다. 오른쪽을 보게 하려면 배치에서 `Visual`의 Flip X를 끈다 | 1(PPU 32) | `Priest_Anim` |
+| `Merchant`·`Gravekeeper` | `GuideNPC`의 Variant. 그림과 대사만 다르고, 맵 소품에 가려지지 않도록 그리기 순서가 10이다 | 1(PPU 32) | `Merchant_Anim`·`Gravekeeper_Anim` |
 
 - 오브젝트 Sprite는 `Assets/Art/Map/FixedMap/Objects/Sprites/`에 둔다.
 - 애니메이션은 `Assets/Art/Map/FixedMap/Objects/Animations/`의 클립과 Animator Controller다. Animator는 `Visual`에 붙이고 Sprite만 바꾼다. 상자 색은 기본 `Chest` Controller(파랑)의 클립만 바꾼 Override Controller로 만든다.
