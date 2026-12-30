@@ -22,8 +22,8 @@
 | `EdgeExit_To_{대상 맵}` | 바깥끼리 이어진 맵의 가장자리. `Assets/Prefabs/Map/FixedMap/MapEdgeExit.prefab`을 두고 `_targetScene`·`_targetEntryId`와 Collider 크기를 설정한다. 배치 규칙은 아래 [맵 가장자리](#맵-가장자리)를 따른다. |
 | `Background` | 하위에 레이어 오브젝트를 두고 `MapParallaxLayer`의 `_factor`를 원경일수록 크게 설정한다. [6절](#6-배경)을 따른다. |
 | `Checkpoint_{이름}` | 선택. `Assets/Prefabs/Map/FixedMap/MapCheckpoint.prefab`을 입장 위치처럼 지면 바로 위(y = 지면 + 1)에 두고, `MapEntryPoint._id`를 맵 안에서 고유하게 바꾼 뒤 `MapRoot._entryPoints`에 추가한다. 맵에 그려 둔 룬석 그림(`CheckpointRune`)은 지운다. 닿으면 체력이 회복된다. 룬석은 현재 체크포인트일 때만 켜진다. 리스폰은 이 맵을 다시 로드하므로 맵 안의 몬스터·문·아이템은 초기 상태가 된다. |
-| `{능력}Pickup` | 선택. `Assets/Prefabs/Map/FixedMap/AbilityPickup.prefab`(보물상자)을 문처럼 지면 높이(바닥 칸 윗면)에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 `_ability`(예: `@Data/Ability/Dash.asset`)를 설정한다. `E`로 열면 획득되고, 열린 모습을 0.6초 보인 뒤 알림과 함께 사라진다. 한 번 얻으면 월드 상태에 기록돼 다시 나타나지 않는다. |
-| `{조각}Pickup` | 선택. 체력 조각은 `HealthShardPickup.prefab`(붉은 보석), 무기 조각은 `UpgradePickup.prefab`(보물상자)을 둔다. `_id`(맵 안에서 고유, 배포 후 변경 금지)를 정하고, `UpgradePickup`은 조각 정의(`@Data/Upgrade/Upgrade_Weapon`)도 설정한다. `E`로 열면 바로 강해지고 다시 나타나지 않는다. 상자 색은 배치의 `Visual` Animator Controller로 정한다(7절). |
+| `{능력}Pickup` | 선택. 능력마다 만든 Prefab(`WindFeatherPickup`, `GoldenSwordPickup` 등)을 문처럼 지면 높이(바닥 칸 윗면)에 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)와 `_ability`(예: `@Data/Ability/Dash.asset`)를 설정한다. `E`를 누르면 획득되고, 0.6초 동안 사라지는 모습을 보인 뒤 알림을 띄운다. 한 번 얻으면 월드 상태에 기록돼 다시 나타나지 않는다. |
+| `{조각}Pickup` | 선택. 체력 조각은 `HealthShardPickup.prefab`(붉은 보석), 무기 조각은 `GuardedWeaponShard.prefab`(부러진 칼끝)을 두고 `_id`(맵 안에서 고유, 배포 후 변경 금지)를 정한다. `E`를 누르면 바로 강해지고 다시 나타나지 않는다. 무기 조각은 [지키는 적](#지키는-적이-있는-무기-조각)도 연결한다. 놓는 높이는 7절을 따른다. |
 | `Doorway_To_{대상 맵}`(지름길) | 선택. 한쪽에서만 처음 여는 문. `Assets/Prefabs/Map/FixedMap/ShortcutDoor.prefab`을 두 맵에 하나씩 두고 `MapDoor`의 대상 맵·입장 id와 `ShortcutDoorLock._shortcutId`(두 문이 같은 값, 배포 후 변경 금지)를 설정한다. 여는 쪽 문만 `_canOpenFromHere`를 켠다. 문의 그림은 맵에 따로 놓고, Prefab의 `ProgressStateObjects`에서 열리기 전에 보일 그림과 열린 뒤에 보일 그림을 연결한다. 여는 쪽 문은 처음부터 열린 그림으로 두고, 그 문의 `ShortcutOpenCondition`과 `ProgressStateObjects`를 뺀다. |
 | `Monsters` | 선택. 몬스터 Prefab(`Assets/Prefabs/Agent/Monster/...`)을 하위에 둔다. Player 연결은 자동이며, 순찰은 배치 위치 기준이다. 지상 몬스터는 몸통 Collider 바닥이 지면에 닿는 높이(Goblin은 지면 + 0.045, Mushroom은 지면과 같은 높이)에 둔다. 더 높이 두면 맵에 들어갈 때 떨어지는 모습이 보인다. 비행 몬스터는 감지 반경(5)이 몬스터 위 1칸에서 재므로 지면 위 3칸 이하에 둔다. 체크포인트·입장 위치 근처는 비운다. |
 | `Traps` | 선택. 함정 Prefab(`Assets/Prefabs/Trap/...`)과 떨어지는 발판(`Prefabs/Map/Platforms/FallingPlatform/`의 `Forest_FallingLog`, `Village_FallingBoard`)을 하위에 둔다. 새 모양의 발판은 `FallingPlatform`의 Variant로 만든다. 가시(`Trap/Spikes/`)는 1칸 단위 `Spikes`를 나란히 두거나 숲·묘지·납골당 가시 Prefab을 쓰고, 복귀 지점을 함께 둔다([가시 복귀 지점](#가시-복귀-지점)). 숲 톱날·화살은 `Forest_CampSaw`·`Forest_CampArrowLauncher`를 쓴다. 톱날은 놓은 자리에서 오른쪽으로 `Travel Distance`만큼 왕복한다. 화살은 `Projectile Speed` × `Projectile Lifetime`만큼 날아가므로 입장 위치까지 닿지 않게 수명을 줄인다. |
@@ -97,7 +97,7 @@
 | `BackGround_Front` | 캐릭터 뒤이지만 다른 맵 오브젝트보다 앞에 보이는 장식(FT의 나뭇잎) |
 | `Monster`·`Boss`·`Player` | 각 Agent Prefab(이미 설정됨) |
 
-`MapDoor`·`MapCheckpoint`·`AbilityPickup`·`UpgradePickup` Prefab은 `MapObject`로 설정돼 있다.
+`MapDoor`·`MapCheckpoint`와 획득 지점 Prefab은 `MapObject`로 설정돼 있다.
 
 ## 5. 시작 맵 지정
 
@@ -127,16 +127,24 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 | `MapDoor` | 없음. 그림이 필요하면 `Visual`에 넣는다 | — | 없음 |
 | `ShortcutDoor` | 없음. 맵에 놓은 문 그림을 쓴다 | — | 없음 |
 | `MapCheckpoint` | 룬석 `Checkpoint_RuneStone`, 빛 `Checkpoint_RuneLight` | 1 | `Checkpoint_Rune` |
-| `AbilityPickup` | Cave `objects_misc_animated`의 파랑 상자 | 2 | `Chest`(반짝임 반복 → `Open` 트리거로 열기) |
-| `UpgradePickup` | 같은 시트의 빨강 상자(무기 조각) | 2 | `Chest_Red` Override Controller(배치에서 지정) |
+| `AbilityPickup` | 없음. `WindFeatherPickup`의 원본이며 그림과 Controller는 Variant에서 넣는다 | — | `Open` 트리거로 사라지는 상태가 있는 Controller |
 | `HealthShardPickup` | 붉은 보석(`Village_HouseInReward`)과 오라(`HealthShard_Aura`) | 1 | `Village_Relic` Controller를 쓰고 보석 밑면이 루트 위치다. 바닥에서는 0.4 위에, 받침 위에서는 받침 높이에 둔다. 그리기 순서는 벽·가림막보다 뒤로 맞춘다 |
+| `WeaponShardPickup` | 부러진 칼끝(`WeaponShard`)과 푸른 오라(`WeaponShard_Aura`) | 1 | `HealthShardPickup`과 같은 Controller와 높이를 쓴다. 맵에는 이 Prefab을 담은 `GuardedWeaponShard`를 둔다 |
 | `GuideNPC` | 사제 `Priest_Idle_Sheet`. 발밑이 루트 위치이고 왼쪽을 본다. 오른쪽을 보게 하려면 배치에서 `Visual`의 Flip X를 끈다 | 1(PPU 32) | `Priest_Anim` |
 | `Merchant`·`Gravekeeper` | `GuideNPC`의 Variant. 그림과 대사만 다르고, 맵 소품에 가려지지 않도록 그리기 순서가 10이다 | 1(PPU 32) | `Merchant_Anim`·`Gravekeeper_Anim` |
 
 - 오브젝트 Sprite는 `Assets/Art/Map/FixedMap/Objects/Sprites/`에 둔다.
-- 애니메이션은 `Assets/Art/Map/FixedMap/Objects/Animations/`의 클립과 Animator Controller다. Animator는 `Visual`에 붙이고 Sprite만 바꾼다. 상자 색은 기본 `Chest` Controller(파랑)의 클립만 바꾼 Override Controller로 만든다.
-- 상자의 루트는 지면 높이에 두고, 그림(`Visual`)과 Collider는 0.5칸 위에 있다. 보물상자는 무기 조각 그림이 나올 때까지만 쓰는 임시 표시이므로 새로 배치하지 않는다([삭제 예정](../Fixed_Map_Progress.md#보류의존성)).
+- 애니메이션은 `Assets/Art/Map/FixedMap/Objects/Animations/`의 클립과 Animator Controller다.
 - `@tempAssets/7_UI`의 UI 팩 그림은 맵 오브젝트에 쓰지 않는다.
+
+### 지키는 적이 있는 무기 조각
+
+1. `GuardedWeaponShard`를 놓고 자식 `Pickup`의 `UpgradePickup._id`와 루트 `GuardDefeatRecord._id`를 정한다. 둘 다 저장 키이며 서로 달라야 한다.
+2. `GuardDefeatRecord._guards`에 같은 맵의 지키는 적을 넣는다. 한 번 들어와서 모두 쓰러뜨려야 기록되고, 그 뒤에는 다시 싸우지 않아도 된다.
+3. 카메라 시간은 루트의 `CameraFocusShot`에서 정한다. Prefab을 고치면 모든 맵에, 배치를 고치면 그 맵에만 적용된다. 빛이 퍼지는 시간과 소리는 `PickupSealReveal`에 있다.
+4. 연출 동안 Player는 움직일 수 없지만 피해는 받는다. 다른 적이나 함정이 닿는 곳에는 두지 않는다.
+
+상호작용은 반경 2칸 안이면 지형에 막혀 있어도 대상을 찾지만, 땅을 딛고 있을 때만 작동한다. 숨은 보상은 아래층이나 벽 너머에 서 있는 Player에게서 2칸보다 멀리 둔다.
 
 ### 레버와 연동 대상
 

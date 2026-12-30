@@ -9,6 +9,7 @@ public class PlayerInteractionHandler : MonoBehaviour
 
     private PlayerInput _playerInput;
     private Health _health;
+    private GroundDetector _groundDetector;
 
     private readonly Collider2D[] _hitBuffer = new Collider2D[8];
     private ContactFilter2D _contactFilter;
@@ -18,6 +19,7 @@ public class PlayerInteractionHandler : MonoBehaviour
     {
         _playerInput = GetComponent<PlayerInput>();
         _health = GetComponent<Health>();
+        _groundDetector = GetComponent<GroundDetector>();
 
         _contactFilter = new ContactFilter2D();
         _contactFilter.SetLayerMask(_interactLayer);
@@ -58,6 +60,8 @@ public class PlayerInteractionHandler : MonoBehaviour
         if (Managers.Instance.Game.State != GameManager.GameState.Playing) return;
         // 쓰러진 뒤 리스폰을 기다리는 동안에는 상호작용하지 않는다.
         if (_health.IsDead.Value) return;
+        // 탐지는 지형에 막히지 않으므로, 지붕이나 턱 아래에서 뛰어 위쪽 대상을 쓰지 못하게 땅에서만 받는다.
+        if (!_groundDetector.IsGrounded) return;
         if (_nearbyTarget == null) return;
         _nearbyTarget.Interact();
     }

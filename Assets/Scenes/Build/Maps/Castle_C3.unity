@@ -189,98 +189,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5625254231317509256, guid: 66cd4e409d5402f47aa3e8a64897ff2d, type: 3}
   m_PrefabInstance: {fileID: 1859627}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &23556206
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 23556207}
-  - component: {fileID: 23556208}
-  m_Layer: 0
-  m_Name: RewardMark
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &23556207
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 23556206}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 69.6875, y: 13.375, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1974725275}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &23556208
-SpriteRenderer:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 23556206}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 998880688
-  m_SortingLayer: 4
-  m_SortingOrder: 15
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 9e72f4bf80624a04a956de3ab1b021f2, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 0.375, y: 0.59375}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
-  m_BlendShapeWeights: []
 --- !u!1 &29051742
 GameObject:
   m_ObjectHideFlags: 0
@@ -5852,6 +5760,72 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1001 &1257163127
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1481371740}
+    m_Modifications:
+    - target: {fileID: 513000782239509685, guid: a0f2563b0f58ac248bbbc51ad674cd1a, type: 3}
+      propertyPath: m_Name
+      value: HealthShard_Study
+      objectReference: {fileID: 0}
+    - target: {fileID: 1222376331719557945, guid: a0f2563b0f58ac248bbbc51ad674cd1a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 69.69
+      objectReference: {fileID: 0}
+    - target: {fileID: 1222376331719557945, guid: a0f2563b0f58ac248bbbc51ad674cd1a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 13.38
+      objectReference: {fileID: 0}
+    - target: {fileID: 1222376331719557945, guid: a0f2563b0f58ac248bbbc51ad674cd1a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1222376331719557945, guid: a0f2563b0f58ac248bbbc51ad674cd1a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1222376331719557945, guid: a0f2563b0f58ac248bbbc51ad674cd1a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1222376331719557945, guid: a0f2563b0f58ac248bbbc51ad674cd1a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1222376331719557945, guid: a0f2563b0f58ac248bbbc51ad674cd1a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1222376331719557945, guid: a0f2563b0f58ac248bbbc51ad674cd1a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1222376331719557945, guid: a0f2563b0f58ac248bbbc51ad674cd1a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1222376331719557945, guid: a0f2563b0f58ac248bbbc51ad674cd1a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5567726304311813368, guid: a0f2563b0f58ac248bbbc51ad674cd1a, type: 3}
+      propertyPath: _id
+      value: HealthShard_Study
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a0f2563b0f58ac248bbbc51ad674cd1a, type: 3}
+--- !u!4 &1257163128 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1222376331719557945, guid: a0f2563b0f58ac248bbbc51ad674cd1a, type: 3}
+  m_PrefabInstance: {fileID: 1257163127}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1258857266
 GameObject:
   m_ObjectHideFlags: 0
@@ -6882,6 +6856,7 @@ Transform:
   - {fileID: 1407359612}
   - {fileID: 497576710}
   - {fileID: 223823746}
+  - {fileID: 1257163128}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1492501198
@@ -9227,7 +9202,6 @@ Transform:
   - {fileID: 574560426}
   - {fileID: 540197545}
   - {fileID: 1382302715}
-  - {fileID: 23556207}
   - {fileID: 2042996206}
   - {fileID: 874706745}
   - {fileID: 1275928922}

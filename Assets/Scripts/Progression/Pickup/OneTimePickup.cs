@@ -23,13 +23,16 @@ namespace ProjectRE
 
         private Collider2D _collider;
 
+        /// <summary>이미 얻었는지 여부. 꺼져 있을 때도 확인할 수 있다.</summary>
+        public bool IsTaken => Managers.Instance.World.HasRecord(RecordKey);
+
         private string RecordKey => MapRecordKey.ForMapObject(this, _id);
 
         private void Awake() => _collider = GetComponent<Collider2D>();
 
         private void Start()
         {
-            if (Managers.Instance.World.HasRecord(RecordKey))
+            if (IsTaken)
                 gameObject.SetActive(false);
         }
 

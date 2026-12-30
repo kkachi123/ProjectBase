@@ -89,12 +89,15 @@ flowchart LR
 | `DoorLock`·`ShortcutDoorLock`·`ConditionDoorLock` | `Map/FixedMap` | 문의 잠금. `DoorLock`이 막혔을 때의 안내 대사를 맡고, 구현 클래스가 통과 규칙을 정한다. `ShortcutDoorLock`은 여는 쪽 문을 처음 통과할 때 기록하고, `ConditionDoorLock`은 진행 조건을 만족하면 통과시킨다. |
 | `BreakableWall`·`BreakableWallFeedback` | `Map/FixedMap` | `BreakableWall`은 Player 공격을 받은 횟수를 세고 다 맞으면 `맵 Scene 이름/Id`로 기록한다. `BreakableWallFeedback`은 맞을 때와 부서질 때의 파편·소리·화면 흔들림을 낸다. |
 | `BossDefeatRecord` | `Map/FixedMap` | 보스가 죽으면 처치를 기록하고 지정 입장 위치를 체크포인트로 등록한다. |
+| `GuardDefeatRecord` | `Map/FixedMap` | 지키는 적이 모두 쓰러지면 `맵 Scene 이름/Id`로 기록한다. 일부만 쓰러뜨리고 맵을 떠나면 처음부터 다시 센다. |
 | `BossDefeatOnLoad` | `Map/FixedMap` | `Awake`에서 같은 `BossProfile`의 기록을 한 번 읽고 이미 처치한 보스만 끈다. 사망 중 기록 변경에는 반응하지 않는다. |
-| `ProgressCondition`·`BossDefeatedCondition`·`LeverPulledCondition`·`ShortcutOpenCondition`·`WallBrokenCondition`·`AbilityUnlockedCondition` | `Progression/Condition` | 월드 상태로 판단하는 진행 조건과 보스 처치·레버·지름길·부서진 벽·능력 조건. |
+| `ProgressCondition`·`BossDefeatedCondition`·`LeverPulledCondition`·`ShortcutOpenCondition`·`WallBrokenCondition`·`AbilityUnlockedCondition`·`GuardDefeatedCondition` | `Progression/Condition` | 월드 상태로 판단하는 진행 조건과 보스 처치·레버·지름길·부서진 벽·능력·지키는 적 조건. |
 | `ProgressReaction` | `Progression/Condition` | 맵이 시작될 때와 `Changed` 때 조건 결과를 구현 클래스에 넘긴다. `ProgressStateObjects`는 오브젝트를 켜고 끄고, `ProgressMover`는 대상을 두 자세 사이에서 움직이고, `ProgressSceneBgm`은 조건과 선택적으로 연결한 보스의 교전 상태로 [배경음](../../Sound/Architecture/Sound_Architecture.md)을 고른다. |
+| `PickupSealReveal` | `Progression/Pickup` | `ProgressReaction` 구현. 조건 전에는 빛을 잃은 모습만 보여 주고, 맵 안에서 조건을 만족하면 `CameraFocusShot`으로 비추며 획득물로 바꾼다. 맵에 들어올 때 이미 만족했으면 연출 없이 획득물을 켠다. |
+| `CameraFocusShot` | `Map/FixedMap` | Player 조작을 멈추고 카메라로 지정한 곳을 비춘 뒤 되돌린다. 도중에 맵이 내려가도 카메라와 조작을 되돌린다. |
 | `MapCheckpoint` | `Map/FixedMap` | 닿으면 체력 회복과 체크포인트 등록. 현재 체크포인트인지는 `CheckpointAnimatorIndicator`가 룬석 Animator에 넘긴다. |
 
-- **획득 순서:** 상호작용(E) → 기록 → 획득 처리 → 표시 Animator `Open` → `_revealDelay`(0.6초) 뒤 알림 문구 전송 후 꺼짐.
+- **획득 순서:** 땅에서 상호작용(E) → 기록 → 획득 처리 → 표시 Animator `Open` → `_revealDelay`(0.6초) 뒤 알림 문구 전송 후 꺼짐.
 - **리스폰·이어하기:** 맵을 다시 로드해도 월드 상태는 상주하므로 얻은 획득 지점은 다시 나타나지 않고, 열린 지름길은 열린 채로, 처치한 보스는 없는 채로 로드된다. 시작·리스폰 위치는 `AdventureRunManager.ResolveStartPoint`가 체크포인트(없으면 시작 맵)로 정한다.
 - **보스 처치:** 기록과 체크포인트 저장 뒤 보스가 사라진다. 숲 보스(F6)는 Run이 이어져 동굴 등불이 켜지고 배경음이 바뀌며, 체크포인트는 마을 쪽 입장 위치 `FromV1`이다. 최종 보스(C5)는 처치를 기록하지 않고 `BossEndingTrigger`가 엔딩으로 Run을 끝낸다. 엔딩 전에 나가거나 쓰러지면 다시 싸우고, 엔딩 뒤 이어하기는 보스 앞 체크포인트에서 시작한다.
 

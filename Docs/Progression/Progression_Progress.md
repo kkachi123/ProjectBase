@@ -10,10 +10,10 @@
 | 월드 상태·저장 | 완료 | `Managers.World`가 능력·1회성 기록·체크포인트를 보관하고, `Managers.Save`가 변경 때마다 `save.json`에 저장한다. 함께 바뀐 내용은 한 번에 저장한다. 에디터 맵 바로 Play는 저장하지 않는다. 실제 강제 종료와 빌드는 확인하지 않았다. [구조](Architecture/Progression_Architecture.md) · [결과](Work/Result/Progression_System_Week1_Result.md) |
 | 체크포인트 회복 | 완료 | `MapCheckpoint`가 닿을 때 체력을 회복하고 체크포인트를 월드 상태에 등록·저장한다. 그림은 룬석이고, 현재 체크포인트인 룬석만 켜진다. 리스폰은 월드 상태의 체크포인트를 쓴다. |
 | 새 게임·이어하기 | 완료 | Title의 새 게임은 월드 상태·저장을 비우고(저장이 있으면 확인창), 이어하기는 저장된 체크포인트에서 시작한다. 저장이 없으면 이어하기 버튼을 숨긴다. |
-| Dash 해금 | 완료 | Dash 전이 3곳을 `AbilityGatedTransition`으로 감싸 월드 상태의 해금 여부를 확인한다. F5의 `AbilityPickup` 상자를 열면 해금·기록·저장되고 다시 나타나지 않는다. |
+| Dash 해금 | 완료 | Dash 전이 3곳을 `AbilityGatedTransition`으로 감싸 월드 상태의 해금 여부를 확인한다. F5에서 바람 깃털(`WindFeatherPickup`)을 얻으면 해금·기록·저장되고 다시 나타나지 않는다. |
 | 지름길 문 기록 | 완료 | `ShortcutDoorLock`이 여는 쪽 문을 처음 통과할 때 `Shortcut/Id`를 기록한다. 두 맵의 문이 같은 기록을 보고, 리스폰·이어하기 후에도 열려 있다. [결과](../Map/Fixed_Map/Work/Result/Greybox_Region_Week2_Result.md) |
 | 보스 처치 기록 | 완료 | `BossDefeatRecord`가 처치를 기록하고 보스방 입장 위치를 체크포인트로 등록한다. `BossDefeatOnLoad`가 재입장 때 기록을 읽어 해당 보스를 끈다. 엔딩으로 끝나는 최종 보스는 기록하지 않는다. 기록 키는 `Boss/프로필 Id`라 다른 맵에서도 확인할 수 있다. |
-| 강화 조각 | 완료 | `UpgradePickup`이 얻은 조각 Id를 월드 상태에 더하고(같은 조각은 얻은 수만큼 기록), `PlayerUpgradeApplier`가 공격력·최대 체력에 반영한다. 무기 조각과 체력 조각 모두 하나당 +1이다. 숲에는 무기 조각 1개와 체력 조각 3개, 마을 V4에는 체력 조각 1개를 놓았다. 나머지는 마을·성 배치 때 놓는다. |
+| 강화 조각 | 완료 | `UpgradePickup`이 얻은 조각 Id를 월드 상태에 더하고(같은 조각은 얻은 수만큼 기록), `PlayerUpgradeApplier`가 공격력·최대 체력에 반영한다. 무기 조각과 체력 조각 모두 하나당 +1이다. 무기 조각 3개(F4·V7·C2)와 체력 조각 8개를 모두 놓았다. 무기 조각은 지키는 적을 모두 쓰러뜨려야 얻는다. |
 | 획득 알림·저장 표시 | 완료 | 획득 지점이 `ProgressNotifications`로 알림 문구를 보내 HUD에 띄운다. `SaveService.Saved` 때 HUD 오른쪽 아래에 "저장됨"을 잠깐 표시한다. [결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) |
 | 상태별 NPC 대사 | 완료 | `NPCDialogue`가 `DialogueSelector` 구현이 고른 대사를 재생한다. 안내 NPC는 `AbilityDialogueSelector`로 Dash 해금 전후 대사를 바꾼다. |
 | 진행 조건 | 진행 중 | 보스 처치 조건(`BossDefeatedCondition`)으로 F6의 등불과 배경음을 바꾸고, 레버 조건(`LeverPulledCondition`)으로 F4 목책 문, C3 도개교, C3 → C1 성문을 연다. 지름길 조건(`ShortcutOpenCondition`)은 문 그림을, 벽 조건(`WallBrokenCondition`)은 숨은 방의 벽과 가림막을 바꾼다. 능력 조건(`AbilityUnlockedCondition`)은 V2 뒷문을 열고 제단의 금빛 검을 드러낸다. 여러 조건을 묶는 조건은 납골당 보스를 만들 때 더한다. |

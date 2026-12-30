@@ -8636,80 +8636,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 382830497}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &443973014
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1411159909}
-    m_Modifications:
-    - target: {fileID: 1648896743627279620, guid: ec76d5199608e7a4dbeee711cfb87acf, type: 3}
-      propertyPath: _id
-      value: WeaponShard_LeverTower
-      objectReference: {fileID: 0}
-    - target: {fileID: 1648896743627279620, guid: ec76d5199608e7a4dbeee711cfb87acf, type: 3}
-      propertyPath: _upgrade
-      value: 
-      objectReference: {fileID: 11400000, guid: 2197c0073b6f14c4c97077eb0fe9135d, type: 2}
-    - target: {fileID: 3873854249345424470, guid: ec76d5199608e7a4dbeee711cfb87acf, type: 3}
-      propertyPath: m_SortingOrder
-      value: 31
-      objectReference: {fileID: 0}
-    - target: {fileID: 6231116263469506493, guid: ec76d5199608e7a4dbeee711cfb87acf, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 16
-      objectReference: {fileID: 0}
-    - target: {fileID: 6231116263469506493, guid: ec76d5199608e7a4dbeee711cfb87acf, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 10.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6231116263469506493, guid: ec76d5199608e7a4dbeee711cfb87acf, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6231116263469506493, guid: ec76d5199608e7a4dbeee711cfb87acf, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6231116263469506493, guid: ec76d5199608e7a4dbeee711cfb87acf, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6231116263469506493, guid: ec76d5199608e7a4dbeee711cfb87acf, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6231116263469506493, guid: ec76d5199608e7a4dbeee711cfb87acf, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6231116263469506493, guid: ec76d5199608e7a4dbeee711cfb87acf, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6231116263469506493, guid: ec76d5199608e7a4dbeee711cfb87acf, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6231116263469506493, guid: ec76d5199608e7a4dbeee711cfb87acf, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7947591880159665529, guid: ec76d5199608e7a4dbeee711cfb87acf, type: 3}
-      propertyPath: m_Name
-      value: WeaponShard_LeverTower
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: ec76d5199608e7a4dbeee711cfb87acf, type: 3}
---- !u!4 &443973015 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6231116263469506493, guid: ec76d5199608e7a4dbeee711cfb87acf, type: 3}
-  m_PrefabInstance: {fileID: 443973014}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &445858165
 GameObject:
   m_ObjectHideFlags: 0
@@ -9462,6 +9388,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 961911945703354557, guid: c120b6b05a9159b4982ccc263a9c35c2, type: 3}
   m_PrefabInstance: {fileID: 604656479}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &604656481 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 533571843132638833, guid: c120b6b05a9159b4982ccc263a9c35c2, type: 3}
+  m_PrefabInstance: {fileID: 604656479}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc2ebb9fd1f6b95419d0f894daf221db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.Health
 --- !u!1 &628172666
 GameObject:
   m_ObjectHideFlags: 0
@@ -13822,7 +13759,7 @@ Transform:
   - {fileID: 1965582316}
   - {fileID: 141712771}
   - {fileID: 1173622878}
-  - {fileID: 443973015}
+  - {fileID: 1611132803}
   - {fileID: 1028611104}
   - {fileID: 1065289395}
   - {fileID: 855757570}
@@ -14796,6 +14733,84 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1001 &1611132802
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1411159909}
+    m_Modifications:
+    - target: {fileID: 2217800106099192171, guid: b20f85e93674f0b46a97618bb5cd7c4c, type: 3}
+      propertyPath: _id
+      value: Guard_LeverTower
+      objectReference: {fileID: 0}
+    - target: {fileID: 2217800106099192171, guid: b20f85e93674f0b46a97618bb5cd7c4c, type: 3}
+      propertyPath: _guards.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2217800106099192171, guid: b20f85e93674f0b46a97618bb5cd7c4c, type: 3}
+      propertyPath: '_guards.Array.data[0]'
+      value: 
+      objectReference: {fileID: 604656481}
+    - target: {fileID: 4137935724293692011, guid: b20f85e93674f0b46a97618bb5cd7c4c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 4137935724293692011, guid: b20f85e93674f0b46a97618bb5cd7c4c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 10.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4137935724293692011, guid: b20f85e93674f0b46a97618bb5cd7c4c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4137935724293692011, guid: b20f85e93674f0b46a97618bb5cd7c4c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4137935724293692011, guid: b20f85e93674f0b46a97618bb5cd7c4c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4137935724293692011, guid: b20f85e93674f0b46a97618bb5cd7c4c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4137935724293692011, guid: b20f85e93674f0b46a97618bb5cd7c4c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4137935724293692011, guid: b20f85e93674f0b46a97618bb5cd7c4c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4137935724293692011, guid: b20f85e93674f0b46a97618bb5cd7c4c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4137935724293692011, guid: b20f85e93674f0b46a97618bb5cd7c4c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7029351187253633504, guid: b20f85e93674f0b46a97618bb5cd7c4c, type: 3}
+      propertyPath: m_Name
+      value: WeaponShard_LeverTower
+      objectReference: {fileID: 0}
+    - target: {fileID: 8682441267447830968, guid: b20f85e93674f0b46a97618bb5cd7c4c, type: 3}
+      propertyPath: _id
+      value: WeaponShard_LeverTower
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b20f85e93674f0b46a97618bb5cd7c4c, type: 3}
+--- !u!4 &1611132803 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4137935724293692011, guid: b20f85e93674f0b46a97618bb5cd7c4c, type: 3}
+  m_PrefabInstance: {fileID: 1611132802}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1614742342
 GameObject:
   m_ObjectHideFlags: 0
