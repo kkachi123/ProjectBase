@@ -2,7 +2,7 @@
 
 잿불 악마의 어깨 Fireball과 대사제의 성화 탄환은 씬과 탄환 Prefab을 기준으로 풀을 공유한다. 발사자는 준비와 발사 시점을 정하고, 풀은 탄환의 대여·반환과 씬 종료 시 정리를 담당한다.
 
-잿불 악마가 던지는 불덩이(`SplitProjectile2D`)와 Flying Eye 탄환(`AgentProjectile2D`)은 발사 때 `Instantiate()`, 소멸 모션 뒤 `Destroy()`한다. `SplitProjectile2D`는 `AgentProjectile2D`의 초기화와 이동을 재정의해 벌어지는 구간을 더한다. 어깨 Fireball은 착지 한 번에 여러 발을 준비해 순차 발사하므로 소멸한 인스턴스를 다음 발사에서 다시 쓴다. 도입 과정은 [보스 Controller 책임 분리·투사체 풀](../../Portfolio/ProjectRE/Boss_Controller_Refactoring.md#3-어깨-탄환과-씬-단위-objectpool)에 있다.
+잿불 악마가 던지는 불덩이(`SplitProjectile2D`)와 왕의 검기, Flying Eye 탄환(`AgentProjectile2D`)은 발사 때 `Instantiate()`, 소멸 모션 뒤 `Destroy()`한다. `SplitProjectile2D`는 `AgentProjectile2D`의 초기화와 이동을 재정의해 벌어지는 구간을 더한다. 어깨 Fireball은 착지 한 번에 여러 발을 준비해 순차 발사하므로 소멸한 인스턴스를 다음 발사에서 다시 쓴다. 도입 과정은 [보스 Controller 책임 분리·투사체 풀](../../Portfolio/ProjectRE/Boss_Controller_Refactoring.md#3-어깨-탄환과-씬-단위-objectpool)에 있다.
 
 ## 규칙
 
