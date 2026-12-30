@@ -479,9 +479,9 @@ stateDiagram-v2
 - 정상 종료 시 공통 회복을 다시 시작한다. 이때 State는 바로 `Idle`이 되고, Animator는 일어나는 모션(`Recover`, 0.46초)을 거쳐 `Idle`로 돌아간다. Animator가 `Idle`에 복귀하고 전이가 끝나야 다음 공격을 예약한다.
 - 패턴 선택·단계 결과·Animation Event 처리는 [보스 공격](Attack_Strategy_Architecture.md#보스-공격)에 있다.
 
-### 걷지 않는 보스의 등장
+### 보스의 등장
 
-대사제는 의식 모습으로 기다리다가 교전이 시작되면 정령으로 변한다. State는 등장 내내 `Idle`이고 모습은 Animator만 바꾼다. Animator가 `Idle`에 이르러야 공격을 예약하므로 등장 중에는 공격하지 않는다.
+대사제는 의식 모습으로 기다리다가 교전이 시작되면 정령으로 변하고, 왕은 왕좌에 앉아 있다가 일어나 돌아선다. State는 등장 내내 `Idle`이고 모습은 Animator만 바꾼다. Animator가 `Idle`에 이르러야 공격을 예약하므로 등장 중에는 공격하지 않는다.
 
 ```mermaid
 stateDiagram-v2
@@ -492,6 +492,22 @@ stateDiagram-v2
     Ritual --> Change : 교전 시작, IsEntered
     Change --> Idle : 모션 종료
     Idle --> Death : 사망
+```
+
+왕도 같은 순서이며 Animator의 상태 이름만 다르다. 사망은 무너짐과 쓰러짐 두 모션을 차례로 잇는다.
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "Throne<br>무적" as Throne
+    state "Rise<br>무적" as Rise
+    state "Turn<br>무적" as Turn
+    [*] --> Throne
+    Throne --> Rise : 교전 시작, IsEntered
+    Rise --> Turn : 모션 종료
+    Turn --> Idle : 모션 종료
+    Idle --> Kneel : 사망
+    Kneel --> Collapse : 모션 종료
 ```
 
 ### 걷지 않는 보스의 그로기와 페이즈 전환
