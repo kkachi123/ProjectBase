@@ -11,13 +11,13 @@ Player, 지상 Monster, Flying Monster와 Boss 1종의 동작(FSM) 상태와 남
 | Flying Monster | 구현 완료/검증 필요 | Flying Eye의 세 공격·후퇴 간격·넉백·투사체 수명을 확인했다. 중단 시점과 판정 경계 확인이 남았다. |
 | Boss 1종 | 완료 | 잿불 악마의 거리별 A~D 선택, 1회 그로기와 일어남, Player 사망 후 재도전, 처치 후 진행(F6은 마을로, C5는 임시 엔딩으로)을 확인했다. [연결 결과](../Character/Work/Result/Cinder_Unity_Connection_Result.md) |
 | 보스 공용 구조 | 완료 | Setup이 공격·그로기 조건을 전달하고 새 패턴을 페이즈와 거리로 선택한다. [검증 기록](Refactoring_Log/FSM_Refactoring_Source_Log.md#486-보스-공용-구조-정리) |
-| 보스전 연출 | 진행 중 | F6에 등장·타격·그로기·처치 연출을 연결하고 임시 저장 파일로 이어하기와 직접 플레이를 확인했다. 결과 문서 정리가 남았다. [통합 검증 기록](Refactoring_Log/FSM_Refactoring_Source_Log.md#494-f6-교전부터-이어하기까지-통합-검증) · [연출 계획](Work/Boss_Battle_Presentation_Plan.md) |
+| 잿불 악마 연출 | 완료 | F6에 등장·타격·그로기·처치 연출을 연결하고 임시 저장 파일로 이어하기와 직접 플레이를 확인했다. [결과](Work/Result/Boss_Battle_Presentation_Result.md) |
 | Player 벽 점프 | 구현 완료/검증 필요 | 벽 붙기·벽 점프 State와 해금 조건을 구현하고 V5 획득 지점과 벽 점프 통로에 적용했다. 실제 키로 오르는 난이도 확인이 남았다. [결과](Work/Result/Player_Wall_Jump_Result.md) |
 | Player 점프 개선 | 구현 완료/검증 필요 | 누르는 길이로 높이를 조절하고 빠르게 떨어지는 점프로 바꿨다. 맵의 틈·턱·벽 점프 통로와 잿불 악마 공격 회피를 가상 키 입력으로 확인했다. 실제 키 확인이 남았다. [결과](../GameDesign/Work/Result/Jump_And_Lever_Result.md) |
 | 콤보 단계 해금 | 구현 완료/검증 필요 | 해금 전에는 2타까지, 해금 뒤에는 3타까지 나간다. 3타 피해는 6이다. V2 제단의 금빛 검으로 해금한다. 실제 키로 3타의 느낌 확인이 남았다. |
 | 신규 일반 적 | 구현 완료/검증 필요 | Mushroom, 유령, 흑기사, 파란 마법사. 2차 3단계에서 만든다. 유령의 관통 돌진과 에너지 볼, 파란 마법사의 마법 구슬, 흑기사의 2연타와 돌진 베기, Mushroom의 들이받기와 포자를 구현하고 F1에서 확인했다. Mushroom은 F2와 F3, 유령은 V5와 V6, 흑기사는 C2와 C3, 파란 마법사는 C2, C3, C4에 놓았다. 직접 조작한 난이도 확인이 남았다. 공격 수치와 배치할 때 주의할 점은 [제작 결과](../Character/Work/Result/Enemy_And_NPC_Asset_Result.md)에 있다. |
 | 지상 몬스터 낭떠러지 회피 | 구현 완료/검증 필요 | 순찰·추적·복귀·배후 접근 중 앞에 바닥이 없거나 0.5유닛 넘게 낮으면 멈춘다. F2의 구덩이와 턱, F4의 높은 발판에서 확인했다. 순찰하는 Skeleton이 바닥 끝에서 멈추는 것은 [마을 배치](../Map/Fixed_Map/Refactoring_Log/Fixed_Map_Refactoring_Log.md#34-마을성-기존-적-배치)에서 확인했다. 파란 마법사는 아직 확인하지 않았다. |
-| 신규 보스 2체 | 미시작 | 2차 4단계에서 [대사제](Work/High_Priest_Connection_Plan.md)와 왕·거인을 차례로 연결한 뒤 왕의 이동 상태를 잿불 악마에 적용한다. [통합 계획](Work/Boss_Combat_And_Presentation_Plan.md) · [패턴](../GameDesign/World_Design.md#보스) |
+| 신규 보스 2체 | 진행 중 | 대사제의 등장·대기·사망을 V7에 연결했다. 공격과 그로기는 아직 없다. 2차 4단계에서 [대사제](Work/High_Priest_Connection_Plan.md)와 왕·거인을 차례로 연결한 뒤 왕의 이동 상태를 잿불 악마에 적용한다. [통합 계획](Work/Boss_Combat_And_Presentation_Plan.md) · [패턴](../GameDesign/World_Design.md#보스) |
 | 구조 리팩토링 | 완료 | 공용 Controller와 Setup 조립, 공격 SO 수명·선택 공용화, 입력 요청 전이·Player 연결 공용화를 마쳤다. [Agent FSM 결과](Work/Result/Agent_FSM_Refactoring_Result.md) · [Setup 통일 결과](Work/Result/Agent_Setup_Refactoring_Result.md) · [코드 규칙 정리 결과](Work/Result/FSM_Code_Rule_Cleanup_Result.md) |
 | 게임 연동 | 완료 | Dash 전이는 `AbilityGatedTransition`으로 해금됐을 때만 성립한다. 숲 맵에 몬스터와 보스를 배치했고, 처치 기록·엔딩은 맵 쪽이 `Health.Died`를 구독한다. 타격감은 `AgentController.StateChanged`, `AgentMeleeHitHandler2D.Performed`·`HitLanded`·`TargetHit` 이벤트로 연결한다. [진행 시스템 구조](../Progression/Architecture/Progression_Architecture.md) · [2주 차 결과](../Map/Fixed_Map/Work/Result/Greybox_Region_Week2_Result.md) · [3주 차 결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) |
 

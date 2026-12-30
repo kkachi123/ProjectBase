@@ -20,7 +20,7 @@
 | 입력·공격 시작 | `Agent/Input/IAgentInput.cs`, `Agent/Controller/IAgentController.cs` |
 | Animator·Clip Event·피해 | `Agent/Controller/AgentAnimator.cs`, `IAgentAnimator.cs`(같은 폴더), `Agent/Handler/AgentAnimationEventProxy.cs`, `AgentMeleeHitHandler2D.cs`(같은 폴더) |
 | 기본 Monster 재사용 사례 | `Monster/Grounded/Controller/`, `StateControl/`, `Attack/`, `Handler/`, `SOData/` |
-| 보스 실행·전투 구성 | `Boss/Controller/`, `Boss/Grounded/Controller/`, `Boss/StateControl/` |
+| 보스 실행·전투 구성 | `Boss/Controller/`, `Boss/Grounded/Controller/`, `Boss/Stationary/Controller/`, `Boss/StateControl/` |
 | 공용 이동과 센서 | `Agent/Move/2D/Grounded/`, `Agent/Move/2D/Flying/`. 이동 유형별 FactoryData는 `Agent/StateControl/` |
 | 능력치 | 공용 최대 체력은 `Agent/SOData/AgentStatData.cs`. Player 스태미나와 피격 무적 설정은 `Player/SOData/PlayerStatData.cs` |
 

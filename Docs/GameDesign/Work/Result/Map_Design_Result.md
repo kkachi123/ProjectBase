@@ -48,7 +48,7 @@ Scene은 게임 맵으로 바꿔 `Assets/Scenes/Build/Maps/`에 있고 Build Set
 | `Village_V4` | `State_Closed`(부서지는 벽) | — | `Village_HouseIn*` |
 | `Village_V5` | — | — | `Village_Tower*`, `Village_LooseBoard*` |
 | `Village_V6` | — | — | `Village_*`, 원경 `Village_Night_*` |
-| `Village_V7` | `State_BarsClosed`, `Crypt_Ritual`의 `Ended` | — | `Village_Crypt*` |
+| `Village_V7` | `BossArena`의 창살 장벽, `Crypt_Ritual`의 `Ended` | — | `Village_Crypt*` |
 | `Castle_C1` | — | — | `Castle_*`, 원경 `Castle_Gate_*` |
 | `Castle_C2` | — | — | `Castle_*`, 원경 `Castle_Wall_*` |
 | `Castle_C3` | — (도개교가 내려온 상태) | — | `Castle_*`, 원경 `Castle_Hall_*` |

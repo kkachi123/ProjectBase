@@ -83,14 +83,14 @@
 
 ## 4단계 — 신규 보스
 
-패턴과 전투 구역은 [월드 설계서 보스](World_Design.md#보스)를 따른다. [보스 전투 및 연출 통합 계획](../FSM/Work/Boss_Combat_And_Presentation_Plan.md)에 따라 7단계의 보스 연출·사운드를 앞당긴다. 공용 구조와 F6 등장·타격·그로기·처치 연출을 연결했다. F6의 화면·음향 검증을 마치고 V7·C5에 보스별 공격 전략과 연출을 함께 연결한다.
+패턴과 전투 구역은 [월드 설계서 보스](World_Design.md#보스)를 따른다. [보스 전투 및 연출 통합 계획](../FSM/Work/Boss_Combat_And_Presentation_Plan.md)에 따라 7단계의 보스 연출·사운드를 앞당긴다. 공용 구조와 F6 등장·타격·그로기·처치 연출을 연결했다. F6의 화면·음향 검증을 마쳤고, V7·C5에 보스별 공격 전략과 연출을 함께 연결한다.
 
 | 작업 | 상태 | 분야 문서 |
 | --- | --- | --- |
 | **코드 정리:** 후속 공격 복제, 보스 처치 기록, Animator 이름 관리를 정리한다. 새 보스 두 체가 이 구조를 쓴다 | 완료 | [남은 정리 계획](../QA/Work/Code_Rule_Followup_Plan.md#묶음-7-보스-구조) |
 | 보스 외형·동작·이펙트 그림(직접 제작) | 완료 | [신규 보스 디자인 결과](../Character/Work/Result/New_Boss_Design_Result.md) |
 | 공용 전이·그로기·페이즈별 패턴 선택 정리 | 완료 | [공용 코드 수정](../FSM/Work/High_Priest_Connection_Plan.md#공용-코드-수정) |
-| 타락한 대사제(마을 납골당) 패턴 3개와 특수 패턴·2페이즈, 순차 장판·텔레포트·부채꼴 발사, 장벽·카메라 연결. V2 뒷문과 제단에 처치 조건을 더한다 | 미시작 | [대사제 연결 계획](../FSM/Work/High_Priest_Connection_Plan.md) |
+| 타락한 대사제(마을 납골당) 패턴 3개와 특수 패턴·2페이즈, 순차 장판·텔레포트·부채꼴 발사, 장벽·카메라 연결. V2 뒷문과 제단에 처치 조건을 더한다 | 진행 중. 등장·대기·사망과 장벽·카메라를 V7에 연결했다 | [대사제 연결 계획](../FSM/Work/High_Priest_Connection_Plan.md) |
 | 타락한 왕(성 꼭대기, 임시로 둔 잿불 악마를 교체) 패턴 4개·2페이즈 거인 패턴 4개, 패턴 사이 접근·돌진·충격파, 장벽·카메라·페이즈 전환·엔딩 연결 | 미시작 | [FSM](../FSM/FSM_Progress.md) |
 | 잿불 악마에 왕의 이동 상태를 적용하고 패턴 종료 후 접근과 회복을 확인한다 | 미시작 | [통합 계획](../FSM/Work/Boss_Combat_And_Presentation_Plan.md) |
 | 처음부터 엔딩까지 통과 확인(마을 두 갈래를 양쪽 순서로) | 미시작 | — |
@@ -123,7 +123,7 @@
 | 지역별 지형·배경·소품·기믹 오브젝트 그림, 숲 실내 입구·랜드마크 교체 | 완료 | [맵 디자인 결과](Work/Result/Map_Design_Result.md) |
 | Title 배경 교체: 외부 에셋 배경과 모닥불을 F1 야영지의 밤 그림으로 바꾼다. UI는 그대로 둔다 | 완료 | [교체 계획](Work/Title_Background_Plan.md) |
 | 신규 기믹·보스 이펙트 | 진행 중. 신규 보스 이펙트 그림을 확정했고 4단계에서 연결한다 | [월드 설계서](World_Design.md#에셋-목록) |
-| 잿불 악마 기본 연출과 신규 보스별 연출·배경음·효과음 연결(4단계에서 먼저 진행) | 진행 중 | [통합 계획](../FSM/Work/Boss_Combat_And_Presentation_Plan.md) · [기본 연출](../FSM/Work/Boss_Battle_Presentation_Plan.md) |
+| 잿불 악마 기본 연출과 신규 보스별 연출·배경음·효과음 연결(4단계에서 먼저 진행) | 진행 중 | [통합 계획](../FSM/Work/Boss_Combat_And_Presentation_Plan.md) · [기본 연출 결과](../FSM/Work/Result/Boss_Battle_Presentation_Result.md) |
 | 지역별 배경음·나머지 효과음 연결, 바닥별 발걸음 | 미시작 | [사운드 진행 현황](../Sound/Sound_Progress.md) · [효과음 구현·연결](../Sound/Work/Sound_Effect_Plan.md) |
 
 ## 8단계 — 페이싱·밸런스

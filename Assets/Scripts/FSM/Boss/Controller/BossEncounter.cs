@@ -14,14 +14,15 @@ namespace ProjectRE
         internal bool HasLivingPlayer => _player != null && _player.isActiveAndEnabled && !_player.Health.IsDead.Value;
         internal Vector2 PlayerPosition => _player.transform.position;
 
-        // 장벽을 닫기 전에 몸통 양쪽이 수평 경계를 통과했는지 확인한다.
+        // 장벽을 닫기 전에 몸통 양쪽이 교전 시작 경계를 통과했는지 확인한다.
         internal bool HasPlayerEnteredArena
         {
             get
             {
                 Rect arena = _arena.Bounds;
                 Bounds bounds = _playerBody.bounds;
-                return arena.Contains(PlayerPosition) && bounds.min.x >= arena.xMin && bounds.max.x <= arena.xMax;
+                return arena.Contains(PlayerPosition) && bounds.min.x >= arena.xMin + _arena.EngageInset
+                    && bounds.max.x <= arena.xMax - _arena.EngageInset;
             }
         }
 

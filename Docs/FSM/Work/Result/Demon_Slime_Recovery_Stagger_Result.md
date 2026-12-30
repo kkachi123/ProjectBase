@@ -34,4 +34,4 @@
 
 ## 후속 작업
 
-거리 Gizmo 표시, 검기 픽셀 품질, 발사음의 음량과 겹침, 회피 후 반격 여유는 [보스전 연출 검증](../Boss_Battle_Presentation_Plan.md#전투-개선에서-이관한-검증)으로 이관했다. 공격 간격 조정과 Cleave 뒤 조건 분기는 [FSM 보류 항목](../../FSM_Progress.md#보류)에 남겼다.
+거리 Gizmo 표시, 검기 픽셀 품질, 발사음의 음량과 겹침, 회피 후 반격 여유는 [보스전 연출 검증](Boss_Battle_Presentation_Result.md#검증)으로 이관했다. 공격 간격 조정과 Cleave 뒤 조건 분기는 [FSM 보류 항목](../../FSM_Progress.md#보류)에 남겼다.

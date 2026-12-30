@@ -12,9 +12,11 @@
 
 | 대상 | 바꾸는 이유와 내용 |
 | --- | --- |
-| `BossAttackSO`, `BossDefeatRecord`, `GroundedBossAnimator` | [남은 정리 계획 묶음 7](../../QA/Work/Code_Rule_Followup_Plan.md#묶음-7-보스-구조)을 먼저 끝낸다 |
+| `BossAttackSO`, `BossDefeatRecord`, `GroundedBossAnimator` | [남은 정리 계획 묶음 7](../../QA/Work/Code_Rule_Followup_Plan.md#묶음-7-보스-구조)을 적용했다 |
 | `BossStateFactory`, `BossStaggerState` | 공용 전이와 그로기를 사용한다. 공격 시작과 그로기를 허용하는 조건은 보스의 Setup이 전달한다. |
 | `BossAttackSequenceSO`, `BossAttackSequenceRunner` | 패턴마다 쓸 페이즈를 고르고, 현재 페이즈의 패턴만 후보로 삼는다. 기본값은 모든 페이즈라 잿불 악마의 에셋은 그대로다 |
+| `Health` | 등장하는 동안 피해를 막는 무적 상태를 더한다 |
+| `BossArena`, `BossEncounter` | 교전 시작 경계를 구역 안쪽으로 당기는 거리를 더한다. 기본값은 0이라 F6과 C5는 그대로다 |
 
 지상 보스처럼 공격 시작에 접지를 요구하는 조건으로는 공중에 텔레포트한 뒤 다음 단계인 부채꼴 발사가 시작되지 않는다. 대사제는 공중에서도 공격을 시작할 수 있고, 그로기와 페이즈 전환은 바닥에 있을 때만 시작한다.
 
@@ -24,8 +26,9 @@
 | --- | --- | --- |
 | 조립 | `StationaryBossCombatSetup` | 걷지 않는 보스의 부품을 공용 보스 실행에 연결한다 |
 | 이동 | `BossWarpMotor2D` | 몸을 정한 자리로 옮기고 바닥까지 내린다 |
-| 모션 | `StationaryBossAnimator` | 공격 안의 단계, 등장, 페이즈 전환 값을 Animator에 전달한다 |
-| 등장 | `BossEntranceMotion` | 교전이 처음 시작될 때 변신 모션을 켠다 |
+| 모션 | `BossAnimator`, `BossAnimationDataSO` | 모든 보스가 쓰는 공격 모션 값과 대기 복귀 확인을 맡는다 |
+| 모션 | `StationaryBossAnimator`, `StationaryBossAnimationDataSO` | 공격 안의 단계, 등장, 페이즈 전환 값을 Animator에 전달한다 |
+| 등장 | `BossEntranceMotion` | 교전이 시작될 때 변신 모션을 켜고 끝날 때까지 피해를 막는다 |
 | 페이즈 | `BossPhaseTracker` | 체력 기준으로 현재 페이즈를 정한다 |
 | 페이즈 | `BossPhaseChangeState` | 전환 모션이 끝날 때까지 공격을 멈춘다 |
 | 페이즈 | `BossPhaseClips` | 페이즈가 바뀌면 2페이즈 애니메이션 묶음으로 바꾼다 |
@@ -69,6 +72,8 @@
 
 | 항목 | 결정 | 이유 |
 | --- | --- | --- |
+| 교전 시작 | Player가 X 30 안쪽에 들어왔을 때 | 방이 화면보다 넓어 입구에서는 대사제가 보이지 않는다 |
+| 변신 중 피해 | 받지 않는다 | 모습이 바뀌는 동안 체력이 줄지 않게 한다 |
 | 그로기 시점 | 체력 50%에서 한 번. 그로기 → 일어남 → 2페이즈 전환으로 잇는다 | 전환 직전에 반격 기회를 준다 |
 | 특수 패턴의 페이즈 | 1페이즈는 오른쪽 한 번, 2페이즈는 양쪽 | 양쪽을 모두 쏘면 약 14초가 걸려 1페이즈부터 쓰면 전투가 늘어진다 |
 | 붉은 예고 | 쓰지 않는다 | 플레이하면서 알아 가게 한다 |
@@ -79,7 +84,7 @@
 [통합 계획](Boss_Combat_And_Presentation_Plan.md) 1단계에서 아래 1단계를 마친다. F6 기본 연출을 검증한 뒤 통합 계획 3단계에서 아래 2~8단계를 진행한다. 단계별 확인 후 해당 변경만 커밋하고 Scene 저장 전에 승인을 받는다.
 
 - [x] **1. 공용 보스 코드 정리** — 묶음 7과 공용 전이·그로기·페이즈별 패턴 선택을 적용한다. 잿불 악마의 동작은 바뀌지 않는다.
-- [ ] **2. 대사제 등장과 사망:** 시트와 클립, Prefab, `StationaryBossCombatSetup`을 만들고 V7에 전투 구역과 함께 놓는다. 의식 → 변신 → 대기 → 사망까지 이어진다.
+- [x] **2. 대사제 등장과 사망:** 시트와 클립, Prefab, `StationaryBossCombatSetup`을 만들고 V7에 전투 구역과 함께 놓는다. 의식 → 변신 → 대기 → 사망까지 이어진다.
 - [ ] **3. 성화 탄환:** 부채꼴 발사 클래스 세 개와 탄환 Prefab을 만들고 3발과 5발을 쏜다.
 - [ ] **4. 텔레포트와 특수 패턴:** 공중으로 옮겨 5발씩 5번 쏘고 바닥으로 돌아온다.
 - [ ] **5. 바닥 성화:** 찍는 순간부터 불기둥이 차례로 솟는다. 개수, 간격, 빈 구간을 정한다.

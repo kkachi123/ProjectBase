@@ -20,7 +20,7 @@
 | 금 간 벽 | `SFX_WallCrack` · `SFX_WallBreak` | `BreakableWall` Prefab의 `BreakableWallFeedback`에서 `_crackSound`와 `_breakSound` 교체 |
 | 벽 붙기 | `SFX_WallSlide` | Player Prefab의 `PlayerSoundEmitter._wallSlide` 교체. 벽 점프는 `SFX_Jump` 유지 |
 | 획득물 | `SFX_HealthShard` · `SFX_AbilityPickup` | 체력 조각과 능력 획득물 Prefab의 `_pickupSound` 교체. 무기 조각은 `SFX_Pickup` 유지 |
-| 보스전 | `SFX_BossBarrier` · `Boss_Stagger` | `BossArenaBarriers`가 구역을 닫을 때와 [그로기 진입](../../FSM/Work/Boss_Battle_Presentation_Plan.md) 때 각각 한 번 재생. 잿불 악마의 그로기음과 F6·C5의 장벽 소리는 연결했고 V7은 대사제와 함께 연결한다 |
+| 보스전 | `SFX_BossBarrier` · `Boss_Stagger` | `BossArenaBarriers`가 구역을 닫을 때와 [그로기 진입](../../FSM/Work/Result/Boss_Battle_Presentation_Result.md) 때 각각 한 번 재생. 잿불 악마의 그로기음과 F6·C5의 장벽 소리는 연결했고 V7은 대사제와 함께 연결한다 |
 | 화살 | `Trap_ArrowLaunch` · `Trap_ArrowHit` | `ArrowTrapLauncher`의 발사와 `ArrowTrapProjectile`의 충돌을 구분 |
 | 화염·스파이크 헤드 | `Trap_FireJet` · `Trap_SpikeHeadSlam` | `FireTrap`의 분출 시작과 `SpikeHeadTrap`의 바닥 충돌 때 재생 |
 | 대화 | `UI_Dialogue` | `DialogueSequencePlayer`에서 다음 대사로 넘어갈 때 재생 |

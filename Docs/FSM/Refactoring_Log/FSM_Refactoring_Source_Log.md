@@ -790,7 +790,7 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 별도 C 연계에서 위치를 조정하고 공격 입력을 넣었다. 52.41초 첫 공격과 54.02초 두 번째 공격 사이 53.93초에 첫 피해를 줬다. 반격 가능성은 확인했으나 이 시도에서 Player는 사망했다. 자연스러운 접근·회피 후 반격 여유는 밸런스 검토 대상으로 둔다.
 - 세 세션 모두 Play 종료 후 Scene 변경이 없었고 저장 파일은 원본 백업과 일치했다. 가상 키보드를 제거하고 Title로 복귀했다. 종료 시 Console 오류 0건, 경고 1건이었다. 검기 픽셀 품질과 Gizmo 실제 표시, 발사음의 체감 음량과 겹침은 검증이 필요하다.
 
-- 전투 동작 검증을 마치고 [결과](../Work/Result/Demon_Slime_Recovery_Stagger_Result.md)를 정리했다. 거리 Gizmo·검기 픽셀 품질·발사음·실전 반격 여유는 [보스전 연출 계획](../Work/Boss_Battle_Presentation_Plan.md#전투-개선에서-이관한-검증)으로 이관했다.
+- 전투 동작 검증을 마치고 [결과](../Work/Result/Demon_Slime_Recovery_Stagger_Result.md)를 정리했다. 거리 Gizmo·검기 픽셀 품질·발사음·실전 반격 여유는 [보스전 연출](../Work/Result/Boss_Battle_Presentation_Result.md#검증)으로 이관했다.
 
 ### 4.75 지상 보스 스크립트 공용 이름 정리
 
@@ -982,7 +982,7 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 
 ### 4.97 그로기 충격 연출 강화
 
-- 그로기 진입이 일반 적중보다 충분히 크게 느껴지지 않아 섬광을 키우고 충격 고리·불똥·돌 파편을 더했다. 세 효과를 `ImpactBurst`의 자식으로 두어 `GroundedBossStaggerFeedback`은 고치지 않았다. 그로기가 처치보다 세지지 않도록 처치 흔들림도 올렸다. 현재 값은 [연출 계획](../Work/Boss_Battle_Presentation_Plan.md#3-4단계-상세--그로기-피드백)에 있다.
+- 그로기 진입이 일반 적중보다 충분히 크게 느껴지지 않아 섬광을 키우고 충격 고리·불똥·돌 파편을 더했다. 세 효과를 `ImpactBurst`의 자식으로 두어 `GroundedBossStaggerFeedback`은 고치지 않았다. 그로기가 처치보다 세지지 않도록 처치 흔들림도 올렸다. 현재 값은 [연출 결과](../Work/Result/Boss_Battle_Presentation_Result.md#연출-값)에 있다.
 - F6에서 체력 기준을 넘겨 재생했다. 고리는 보스를 감싸는 크기에서 사라졌고 그로기는 게임 시간 1초를 유지했다. 히트 스톱이 길어져 실제 시간은 1.12초에서 1.19초가 됐다.
 - 효과가 나오는 중에 처치하자 새 입자까지 모두 지워지고 감속이 풀린 뒤 배속이 1로 돌아왔다. 저장 파일은 일치했다.
 
@@ -1009,6 +1009,16 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 
 - 사용자가 F6을 플레이해 등장음·장벽 소리·불덩이 발사음의 균형, Player 적중 흔들림의 부담, 불덩이의 떨림, 회피 뒤 반격 여유에 이상이 없음을 확인했다.
 - 반격 여유가 충분해 연속 던지기의 공격 간격은 바꾸지 않는다. 수치는 2차 8단계의 밸런스 조정에서 다시 본다.
+
+### 4.102 대사제 등장과 사망
+
+- 걷지 않는 보스를 `StationaryBossCombatSetup`으로 조립했다. 지상 보스와 겹치는 공격 모션 값은 `BossAnimator`와 `BossAnimationDataSO`로 올렸고, `GroundedBossAnimationDataSO`의 필드 이름이 같아 잿불 악마의 에셋은 바뀌지 않았다.
+- 등장은 State를 늘리지 않고 Animator의 `Ritual` → `Change` → `Idle`로 처리했다. `Idle`에 이르러야 공격을 예약하는 기존 조건이 등장 중 공격을 막는다. `Health.IsInvulnerable`을 추가해 이 동안 피해도 막는다.
+- V7의 구역은 폭이 32.8이라 입구에서 교전하면 대사제가 화면 밖에 있다. `BossArena.EngageInset` 9.4로 X 30부터 시작하게 했다. 쓰지 않던 `State_BarsClosed`의 창살은 `BossArena`의 장벽으로 옮겼다.
+- **Play(V7):** 몸의 앞쪽 끝이 X 29.94일 때 교전과 장벽이 시작됐다. 변신은 2.56초였고 1초에 준 피해는 무시, 2.9초에 준 피해는 적용됐다. 사망 2.32초 뒤 보스가 사라지고 장벽이 열렸다. 처치 뒤 부활하면 체크포인트 `Crypt`에서 시작하고 보스가 없다. 변신 중 Player가 쓰러지면 장벽이 열리고, 다시 들어가면 의식 모습에서 체력 30으로 시작한다.
+- **화면:** 16:9에서는 변신 그림 전체가 보인다. 16:10에서는 Player가 교전 시작 위치에 멈춰 있으면 왼쪽 끝 약 0.6유닛이 잘린다(카메라 위치와 그림 크기로 계산).
+- **회귀(F6):** 잿불 악마의 공격 네 종류와 연계, 그로기 1초와 일어남, 사망의 순서와 시간이 이전과 같다.
+- 등장·피격·사망·장벽 소리는 연결만 했고 직접 듣지 않았다. F6의 Play를 멈출 때 `BossDefeatRecord.OnDestroy()`의 기존 오류가 다시 났다. V7에서는 나지 않았다.
 
 ## 5. 검증 상태
 

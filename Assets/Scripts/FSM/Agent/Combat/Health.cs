@@ -25,6 +25,9 @@ public class Health : MonoBehaviour, IDamageable
     /// <summary>체력이 0이 되어 쓰러진 순간 알립니다.</summary>
     public event Action Died;
 
+    /// <summary>등장처럼 피해를 받지 않아야 하는 동안 켭니다. 켜져 있으면 모든 피해를 무시합니다.</summary>
+    public bool IsInvulnerable { get; set; }
+
     private float _hitInvulnerabilityDuration;
     private float _invulnerableUntil;
 
@@ -61,7 +64,7 @@ public class Health : MonoBehaviour, IDamageable
     {
         // Unity가 갱신하는 게임 시각을 피해 요청 시 읽어 무적 종료 시각과 비교한다.
         float now = Time.time;
-        if (_isDead.Value || damageAmount <= 0f || now < _invulnerableUntil)
+        if (_isDead.Value || IsInvulnerable || damageAmount <= 0f || now < _invulnerableUntil)
             return false;
 
         // 체력 변경 알림은 즉시 전달된다. 구독 중에 들어오는 후속 피해도 막도록 무적 종료 시각을 먼저 기록한다.

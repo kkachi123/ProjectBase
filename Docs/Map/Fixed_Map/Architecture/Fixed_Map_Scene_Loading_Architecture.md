@@ -83,6 +83,8 @@ flowchart LR
 
 장벽과 카메라는 [보스의 교전 상태](../../../FSM/Architecture/Agent_FSM_Architecture.md#지상-보스-행동)를 각각 구독한다. `BossArena.Bounds`는 진입과 이동에 쓰는 월드 영역(F6은 X 14~38, Y 2~8)이다. `CameraFollow2D.SetBounds()`에는 좌우 장벽 폭까지 더한 X 13.5~38.5와 고정 중심 Y 5.5를 전달한다.
 
+V7은 구역(X 6.6~39.4)이 화면보다 넓어 입구에서 보스가 보이지 않는다. `BossArena.EngageInset`을 9.4로 두어 Player가 X 30 안쪽까지 들어왔을 때 교전을 시작한다. 장벽과 카메라는 그대로 구역 양 끝을 쓴다. F6과 C5는 0이다.
+
 [BossArenaBarriers](../../../../Assets/Scripts/Map/FixedMap/BossArenaBarriers.cs) · [BossArenaCamera](../../../../Assets/Scripts/Map/FixedMap/BossArenaCamera.cs)
 
 ## Run 시작

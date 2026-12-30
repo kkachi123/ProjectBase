@@ -32,6 +32,7 @@ classDiagram
     MonsterSetup <|-- GroundedMonsterSetup
     MonsterSetup <|-- FlyingMonsterSetup
     BossCombatSetup <|-- GroundedBossCombatSetup
+    BossCombatSetup <|-- StationaryBossCombatSetup
 ```
 
 **State 실행:** Factory가 만든 State를 Controller가 실행한다.
@@ -66,7 +67,7 @@ classDiagram
 | 클래스 | 역할 |
 | --- | --- |
 | `AgentController` | `Health`와 `AgentAnimationEventProxy`를 초기화하고 매 프레임 현재 State를 실행한다. 전환 때 이전 State의 `Exit` 후 새 State의 `Enter`를 호출한다. Factory가 등록하지 않은 State로 바꾸면 오류가 난다. 물리 갱신과 사망 후 처리는 각 Controller가 정한다. |
-| `Health` | 체력과 피격 무적을 판정한다. 체력이 줄면 `Damaged`, 쓰러지면 이어서 `Died`를 알린다. 피격 전이·효과음·깜빡임·화면 흔들림과 보스 기록·엔딩·체력 바가 이 이벤트를 쓴다. |
+| `Health` | 체력과 피격 무적을 판정한다. `IsInvulnerable`이 켜져 있는 동안에는 모든 피해를 무시한다. 대사제의 등장이 쓴다. 체력이 줄면 `Damaged`, 쓰러지면 이어서 `Died`를 알린다. 피격 전이·효과음·깜빡임·화면 흔들림과 보스 기록·엔딩·체력 바가 이 이벤트를 쓴다. |
 | `AgentStateFactory<TData>` | 공통 `HitState`·`DeathState`를 만든 뒤 Agent별 State를 추가하거나 교체하고 전이 규칙을 연결한다. |
 | `AgentStateBase` · `ITransitionRule` | 등록 순서대로 평가해 처음 성립한 전이를 쓰고, 그 프레임에는 `OnExecute`를 건너뛴다. 이벤트형 규칙은 진입 때 구독하고 종료 때 해제한다. 전이는 `AddTransition`으로만 추가하고, 전환 알림은 `OnTransition` event로 받는다. |
 | `AgentPlayerConnection` | 일반 몬스터와 보스가 공유한다. `Managers.Player`의 현재 Player를 연결하고 등록·교체 이벤트를 구독한다. 구독은 Controller가 활성인 동안만 유지한다. |
@@ -289,6 +290,55 @@ classDiagram
     GroundedBossCombatSetup --> BossStateData : 공격과 그로기 조건 주입
 ```
 
+**걷지 않는 보스 조립**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    StationaryBossCombatSetup --> BossEncounter : 몸통 Collider 연결
+    StationaryBossCombatSetup --> BossAttackContext : 공통 공격 부품 주입
+    StationaryBossCombatSetup --> BossStateData : 공격 조건 주입
+    StationaryBossCombatSetup --> BossWarpMotor2D : 이동 정지 연결
+```
+
+**모션 값 전달**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction TB
+    AgentAnimator <|-- BossAnimator
+    BossAnimator <|-- GroundedBossAnimator
+    BossAnimator <|-- StationaryBossAnimator
+    AgentAnimationDataSO <|-- BossAnimationDataSO
+    BossAnimationDataSO <|-- GroundedBossAnimationDataSO
+    BossAnimationDataSO <|-- StationaryBossAnimationDataSO
+```
+
+**등장**
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    BossEntranceMotion --> BossEngagement : 교전 시작 구독
+    BossEntranceMotion --> StationaryBossAnimator : 등장 모션 시작
+    BossEntranceMotion --> Health : 등장 동안 무적
+```
+
 **State 구성과 공격**
 
 ```mermaid
@@ -320,7 +370,6 @@ classDiagram
     BossArenaBarriers --> BossEngagement : 교전 상태 구독
     BossArenaCamera --> BossEngagement : 교전 상태 구독
     AgentDamageFlash --> Health : 피해 알림 구독
-    GroundedBossAnimator --> GroundedBossAnimationDataSO : 공격과 도약 파라미터
 ```
 
 | 클래스 | 역할 |
@@ -328,14 +377,17 @@ classDiagram
 | `BossController` · `BossCombatRuntime` | 교전 갱신 → 패턴 취소 판단 → FSM 전이 순서로 실행한다. 대상 교체·비활성화 때 교전과 예약을 정리한다. |
 | `BossEngagement` | `IsEngaged`로 장벽·카메라·전투 배경음에 교전 상태를 알린다. 최초 진입에만 `Engaged`로 등장음·체력 바와 선택한 등장 자막을 시작한다. `IsReady`는 게임 시간 기준 준비 완료 여부다. |
 | `GroundedBossCombatSetup` · `GroundedBossAttackContext` | 지상 Motor·접지·Collider·Animator·공격을 연결하고 그로기 설정을 Factory에 전달한다. 공격 Context는 재사용 지상 전략에 이동·타격 부품과 공중 모션 콜백을 준다. |
-| `BossEncounter` · `AgentDamageFlash` | Scene의 `BossArena.Bounds`가 전투 구역을 제공한다. `BossEncounter`가 Player의 생존·구역 진입과 도약 목표의 가로 경계를 판정한다. `AgentDamageFlash`는 비치명 피해의 색상 연출을 맡는다. |
+| `BossEncounter` · `AgentDamageFlash` | Scene의 `BossArena.Bounds`가 전투 구역을, `EngageInset`이 교전 시작 경계를 안으로 당기는 거리를 제공한다. `BossEncounter`가 Player의 생존·구역 진입과 도약 목표의 가로 경계를 판정한다. `AgentDamageFlash`는 비치명 피해의 색상 연출을 맡는다. |
 | `BossAttackHandler` | 패턴 단계의 예약·실행과 전이 전 취소 판단을 맡는다. [보스 공격](Attack_Strategy_Architecture.md#보스-공격) |
 | `BossStateFactory` · `BossStateData` | 사망 → 그로기 → 일반 행동 순으로 전이를 평가한다. 보스별 Setup이 공격 시작과 그로기 진입 조건을 따로 넘긴다. |
-| `GroundedBossAnimator` | `GroundedBossAnimationDataSO`에서 공통 피격·사망과 전용 공격·도약 파라미터 이름을 읽는다. |
+| `StationaryBossCombatSetup` · `BossWarpMotor2D` | 걷지 않는 보스의 부품을 연결한다. 접지를 확인하지 않고 Animator가 `Idle`이면 공격을 시작할 수 있다. Motor는 사망·비활성화 때 몸을 멈춘다. |
+| `BossAnimator` · `BossAnimationDataSO` | 모든 보스가 쓰는 공격 모션 값과 `Idle` 복귀 확인을 맡는다. 파라미터 이름은 데이터 SO에서 읽는다. |
+| `GroundedBossAnimator` · `StationaryBossAnimator` | 각각 도약·착지와 등장 파라미터를 더한다. |
+| `BossEntranceMotion` | 교전이 시작되면 등장 모션을 켜고 `Idle`에 이를 때까지 무적을 유지한다. 등장 전 모습이 있는 보스에만 붙인다. |
 
 ### 지상 보스 행동
 
-살아 있는 Player의 위치가 전투 구역 안에 있고 몸통의 좌우 끝이 모두 경계 안에 들어오면 교전을 시작한다. [장벽과 카메라](../../Map/Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md)가 전환되는 동안 보스는 `Idle`에서 `Preparation Time`만큼 대기한다. Player의 조작은 유지한다.
+살아 있는 Player의 위치가 전투 구역 안에 있고 몸통의 좌우 끝이 모두 교전 시작 경계 안에 들어오면 교전을 시작한다. 경계는 기본으로 구역 양 끝이며 `EngageInset`만큼 안으로 당긴다. [장벽과 카메라](../../Map/Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md)가 전환되는 동안 보스는 `Idle`에서 `Preparation Time`만큼 대기한다. Player의 조작은 유지한다.
 
 그로기 조건을 충족하지 않고 공격 단계가 끝나면 `Idle`에서 접지와 Animator 재진입을 기다린다. 남은 연계는 기존 순서대로 실행한다. 패턴을 마치면 0.8초 회복 후 수평 거리로 다시 선택한다. JumpAttack으로 직접 접근하고 원거리에서는 불덩이를 던지거나 BounceAttack으로 횡단한다. 준비 도약과 반복 착지는 한 공격 단계다. 사망·비활성화 시 `GroundedMotor2D`가 수평 이동을 멈춘다.
 
@@ -368,7 +420,22 @@ stateDiagram-v2
 - 정상 종료 시 공통 회복을 다시 시작한다. 이때 State는 바로 `Idle`이 되고, Animator는 일어나는 모션(`Recover`, 0.46초)을 거쳐 `Idle`로 돌아간다. Animator가 `Idle`에 복귀하고 전이가 끝나야 다음 공격을 예약한다.
 - 패턴 선택·단계 결과·Animation Event 처리는 [보스 공격](Attack_Strategy_Architecture.md#보스-공격)에 있다.
 
-[BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [BossEncounter](../../../Assets/Scripts/FSM/Boss/Controller/BossEncounter.cs) · [BossEngagement](../../../Assets/Scripts/FSM/Boss/Controller/BossEngagement.cs) · [GroundedBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Grounded/Controller/GroundedBossCombatSetup.cs) · [그로기](../../../Assets/Scripts/FSM/Boss/StateControl/States/BossStaggerState.cs) · [보스 Factory](../../../Assets/Scripts/FSM/Boss/StateControl/BossStateFactory.cs)
+### 걷지 않는 보스의 등장
+
+대사제는 의식 모습으로 기다리다가 교전이 시작되면 정령으로 변한다. State는 등장 내내 `Idle`이고 모습은 Animator만 바꾼다. Animator가 `Idle`에 이르러야 공격을 예약하므로 등장 중에는 공격하지 않는다.
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "Ritual<br>무적" as Ritual
+    state "Change<br>무적" as Change
+    [*] --> Ritual
+    Ritual --> Change : 교전 시작, IsEntered
+    Change --> Idle : 모션 종료
+    Idle --> Death : 사망
+```
+
+[BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [BossEncounter](../../../Assets/Scripts/FSM/Boss/Controller/BossEncounter.cs) · [BossEngagement](../../../Assets/Scripts/FSM/Boss/Controller/BossEngagement.cs) · [GroundedBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Grounded/Controller/GroundedBossCombatSetup.cs) · [StationaryBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/StationaryBossCombatSetup.cs) · [BossEntranceMotion](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossEntranceMotion.cs) · [BossAnimator](../../../Assets/Scripts/FSM/Boss/Controller/BossAnimator.cs) · [그로기](../../../Assets/Scripts/FSM/Boss/StateControl/States/BossStaggerState.cs) · [보스 Factory](../../../Assets/Scripts/FSM/Boss/StateControl/BossStateFactory.cs)
 
 ## 실행 기준 비교
 

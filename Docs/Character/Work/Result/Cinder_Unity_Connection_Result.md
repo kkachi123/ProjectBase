@@ -57,4 +57,4 @@
 
 ## 후속 작업
 
-등장, 타격감, 그로기 표시, 사망 후 잔해는 [보스 전투 연출 계획](../../../FSM/Work/Boss_Battle_Presentation_Plan.md)에서 다룬다.
+등장, 타격감, 그로기 표시, 사망 후 잔해는 [보스전 연출 결과](../../../FSM/Work/Result/Boss_Battle_Presentation_Result.md)에 있다.

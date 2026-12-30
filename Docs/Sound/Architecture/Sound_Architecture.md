@@ -54,7 +54,7 @@ flowchart LR
 | `PlayerSoundEmitter` | `FSM/Player/Handler`, Player Prefab | 점프·벽 점프·벽 붙기·Dash 진입(State별 목록), 낙하나 미끄러짐 후 착지, 발걸음, 공격 휘두르기(`Performed`), 피격·사망 |
 | `MonsterSoundEmitter` | `FSM/Agent/Handler`, `BasicMonster`·`BasicFlyingMonster`·`Cinder` | 공격 시작(`IEnemyAttackEvents.AttackBegan`), 피격, 사망. 공격음은 공격 SO의 `_startSound`, 피격·사망 Cue는 변형 Prefab에서 지정한다. |
 | `BossEngageSoundEmitter` | `FSM/Boss/Controller`, `Cinder` | 교전 시작 때 등장음 1회 |
-| `BossBarrierSoundEmitter` | `Map/FixedMap`, F6·C5의 `BossArena` | 교전이 시작되어 장벽이 닫힐 때마다 `SFX_BossBarrier` 1회 |
+| `BossBarrierSoundEmitter` | `Map/FixedMap`, F6·V7·C5의 `BossArena` | 교전이 시작되어 장벽이 닫힐 때마다 `SFX_BossBarrier` 1회 |
 | `GroundedBossStaggerFeedback` | `FSM/Boss/Grounded/Controller`, `Cinder` | 그로기 상태 진입 때 `Boss_Stagger` 1회 |
 
 - 공격음은 Attack State 진입 때 `EnemyAttackHandler.BeginAttack`이 시작한 공격의 Cue를 낸다. 공격마다 Cue가 달라 같은 대상도 공격별 소리가 다르다. 보스 연계 공격은 단계마다 State에 다시 들어가므로 단계마다 낸다. 후속 공격(불덩이·어깨 탄환)은 투사체가 소리를 낸다.
