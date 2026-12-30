@@ -2,11 +2,11 @@
 
 ## 목표
 
-확정한 왕의 그림을 `Castle_C5`의 보스로 연결해 임시로 둔 잿불 악마를 교체한다. 왕좌에 앉아 있던 왕이 일어나 싸우고, 패턴 사이에는 Player에게 걸어온다. 왕의 이동 상태는 잿불 악마가, 충격파는 거인이 이어서 쓴다.
+확정한 왕의 그림을 `Castle_C5`의 보스로 연결해 임시로 둔 잿불 악마를 교체한다. 왕좌에 앉아 있던 왕이 일어나 싸우고, 패턴 사이에는 Player에게 걸어온다. 왕의 이동 상태는 잿불 악마가 이어서 쓴다.
 
 ## 변경 범위
 
-그림과 장별 시간은 `PixelcoreWork`의 `FallenKing_Image/DECISIONS.md`를, 연계와 코드 구분은 [신규 보스 디자인 결과](../../Character/Work/Result/New_Boss_Design_Result.md#unity-적용-기준)를 따른다. 거인으로 이어지는 전환은 [통합 계획](Boss_Combat_And_Presentation_Plan.md) 5단계에서 한다. 그때까지는 왕이 쓰러지면 지금처럼 엔딩이 나온다. 클래스 이름은 임시다.
+그림과 장별 시간은 `PixelcoreWork`의 `FallenKing_Image/DECISIONS.md`를, 연계와 코드 구분은 [신규 보스 디자인 결과](../../Character/Work/Result/New_Boss_Design_Result.md#unity-적용-기준)를 따른다. 거인으로 이어지는 전환은 [거인 연결 계획](Fallen_Giant_Connection_Plan.md)에서 한다. 그때까지는 왕이 쓰러지면 지금처럼 엔딩이 나온다. 클래스 이름은 임시다.
 
 ### 그대로 쓰는 코드
 
