@@ -75,7 +75,7 @@
 | **코드 정리:** 순찰·복귀 State와 다음 State 규칙을 합친다. 낭떠러지 회피, 흑기사, Mushroom이 이 State를 쓰므로 가장 먼저 한다 | 완료 | [코드 규칙 점검](../QA/Code_Rule_Audit.md) |
 | 지상 몬스터의 낭떠러지 회피: 순찰·추격·복귀 중 발 앞에 바닥이 없으면 끝에서 멈춘다. 흑기사의 돌진도 같은 바닥 확인을 쓰므로 흑기사보다 먼저 한다 | 완료. 순찰 중에 끝을 만나는 경우는 맵 배치 때 확인한다 | [FSM](../FSM/FSM_Progress.md) |
 | 지역별 신규 일반 적(Mushroom, 유령, 흑기사, 파란 마법사) 제작과 배치 | 구현 완료/검증 필요. Mushroom은 F2·F3, 유령은 V5·V6, 흑기사는 C2·C3, 파란 마법사는 C2·C3·C4에 놓았다. 직접 조작한 난이도 확인이 남았다 | [FSM](../FSM/FSM_Progress.md), [캐릭터](../Character/Character_Progress.md) |
-| 마을·성의 기존 적·함정(화살·톱날·화염·스파이크 헤드), 체크포인트, NPC 배치. 체크포인트는 [지름길 체감 기준과 성 배치안](World_Design.md#페이싱)에 맞춰 두고 직접 해 보며 정한다 | 진행 중. 기존 적(Skeleton, FlyingEye)과 마을 가시, C4 스파이크 헤드를 놓았다. C2 화살, C3 톱날·화염, 체크포인트, NPC가 남았다 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
+| 마을·성의 기존 적·함정(화살·톱날·화염·스파이크 헤드), 체크포인트, NPC 배치. 체크포인트는 [지름길 체감 기준과 성 배치안](World_Design.md#페이싱)에 맞춰 두고 직접 해 보며 정한다 | 진행 중. 기존 적(Skeleton, FlyingEye)과 마을·성 함정을 놓았다. 체크포인트와 NPC가 남았다 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 | 무기 조각 그림 제작과 적용(F4의 보물상자 교체), 마을·성의 무기 조각 배치. 교체한 뒤 보물상자 에셋을 지운다 | 미시작 | [삭제 순서](../Map/Fixed_Map/Fixed_Map_Progress.md#보류의존성) |
 | 맵별 배치 점검(체크포인트 8곳, 탐험 보상 8곳, 맵 목록과 비교) | 미시작 | [고정 맵](../Map/Fixed_Map/Fixed_Map_Progress.md) |
 

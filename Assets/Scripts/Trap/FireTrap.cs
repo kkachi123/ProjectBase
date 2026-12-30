@@ -9,6 +9,8 @@ namespace ProjectRE
         [SerializeField, Min(0.1f)] private float onDuration = 2f;
         [SerializeField, Min(0.1f)] private float offDuration = 2f;
         [SerializeField] private Sprite offSprite;
+        [Tooltip("불이 켜져 있는 동안에만 보이는 그림입니다. 주변 벽에 비친 빛에 사용합니다.")]
+        [SerializeField] private SpriteRenderer[] burningVisuals;
 
         private SpriteRenderer spriteRenderer;
         private Animator animator;
@@ -42,6 +44,8 @@ namespace ProjectRE
             contactDamage.enabled = value;
             damageCollider.enabled = value;
             animator.enabled = value;
+            foreach (SpriteRenderer visual in burningVisuals)
+                visual.enabled = value;
             if (value)
                 animator.Play(0, 0, 0f);
             else
