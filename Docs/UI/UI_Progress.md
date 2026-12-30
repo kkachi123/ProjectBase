@@ -9,7 +9,7 @@ Title·HUD·일시정지·강화·대화·엔딩 화면의 개발·검증 상태
 | Title | 완료 | `TitleScreen`이 이어하기(저장이 있을 때만 표시)·새 게임·종료 중 이어하기, 없으면 새 게임을 먼저 선택한다. 저장이 있을 때 새 게임은 `ConfirmPopup`(취소 먼저 선택, 확인·취소만 오가는 명시 탐색)으로 확인한다. EventSystem은 `InputSystemUIInputModule`이다. 배경은 [움직이는 그림 한 장](../GameDesign/Work/Title_Background_Plan.md)이다. [3주 차 결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) |
 | HUD | 완료 | 체력 바(숫자 없음, `HealthView`·`HealthViewModel`), 스태미나 바, 획득 알림(`UINotificationController`), "저장됨" 표시(`UISaveIndicator`). 미니맵과 `UIHUD`는 삭제했다. |
 | 일시정지·강화 | 완료 | `Play.unity` `UIRoot/PauseCanvas`(정렬 50). `PauseController`가 Esc 입력을 직접 가지며 Run 진행 중이고 이동·대화·사망 중이 아닐 때만 연다. `PauseScreen`(계속·강화·Title로), `UpgradeScreen`(실제 적용된 공격력 보너스·최대 체력). 전환은 `UIScreenNavigator`, 첫 버튼 선택은 `UIScreen.Select`. |
-| 대화 | 완료 | 기존 `UIDialogueController`(시간 정지·HUD 숨김·Enter 진행)를 유지했다. |
+| 대화 | 완료 | 기존 `UIDialogueController`(시간 정지·HUD 숨김·Enter·Space·클릭 진행)를 유지했다. Space로 대화를 끝내면 점프까지 하던 문제를 고쳤다. [기록](../Map/Fixed_Map/Refactoring_Log/Fixed_Map_Refactoring_Log.md#38-사제-배치와-대화-종료-입력). 대화창 위쪽이 투명해 말하는 사람의 이름이 배경에 묻히는 문제가 남았다. |
 | 보스 등장 자막 | 완료 | F6에서 이름 표시와 소멸, 자막 도중 교전이 끊기는 경우를 확인했다. [검증 기록](../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#4100-등장-자막-중단과-거리-표시-확인) |
 | 보스 체력 바 | 완료 | 보스 Prefab의 `BossEngagement`가 교전 시작을 알리면 `BossHealthBarSource`가 `InGameUI.BossHealthBar`에 `BossProfile`의 이름과 `Health`를 넘긴다. 사망 1초 뒤와 보스 비활성화 때 숨긴다. |
 | 엔딩 | 완료 | `Play.unity` `UIRoot/EndingCanvas`(정렬 60, 불투명 검정 바탕). `EndRun` 뒤 `EndingScreen`이 입력을 막고 엔딩 배경음을 재생하며 Title로 버튼을 선택한다. |

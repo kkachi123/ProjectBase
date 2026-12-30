@@ -1,6 +1,7 @@
 ﻿namespace ProjectRE
 {
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
@@ -44,9 +45,16 @@ public class UIDialogueController : MonoBehaviour
         _onAdvance = null;
         _panel.SetActive(false);
         IsOpen = false;
-        Managers.Instance.Player.Input.SetInputBlocked(false);
         Managers.Instance.Game.Resume();
         Managers.Instance.UI.InGameUI.SetHUDActive(true);
+        StartCoroutine(UnblockInputNextFrame());
+    }
+
+    // 바로 풀면 대화를 닫은 Space가 같은 프레임에 점프로도 처리된다.
+    private IEnumerator UnblockInputNextFrame()
+    {
+        yield return null;
+        Managers.Instance.Player.Input.SetInputBlocked(false);
     }
 
     private void OnEnable() => _advanceAction.Enable();

@@ -1027,6 +1027,68 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.4500008, y: 5.1}
   m_EdgeRadius: 0
+--- !u!1001 &92610925
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1454055654}
+    m_Modifications:
+    - target: {fileID: 2162535147431924923, guid: 9dc751aa552ab8d4bb2e3bec27044c53, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 21.72
+      objectReference: {fileID: 0}
+    - target: {fileID: 2162535147431924923, guid: 9dc751aa552ab8d4bb2e3bec27044c53, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2162535147431924923, guid: 9dc751aa552ab8d4bb2e3bec27044c53, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2162535147431924923, guid: 9dc751aa552ab8d4bb2e3bec27044c53, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2162535147431924923, guid: 9dc751aa552ab8d4bb2e3bec27044c53, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2162535147431924923, guid: 9dc751aa552ab8d4bb2e3bec27044c53, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2162535147431924923, guid: 9dc751aa552ab8d4bb2e3bec27044c53, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2162535147431924923, guid: 9dc751aa552ab8d4bb2e3bec27044c53, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2162535147431924923, guid: 9dc751aa552ab8d4bb2e3bec27044c53, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2162535147431924923, guid: 9dc751aa552ab8d4bb2e3bec27044c53, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6215021625920769623, guid: 9dc751aa552ab8d4bb2e3bec27044c53, type: 3}
+      propertyPath: m_Name
+      value: Forest_GlowMushroomsMedium
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9dc751aa552ab8d4bb2e3bec27044c53, type: 3}
+--- !u!4 &92610926 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2162535147431924923, guid: 9dc751aa552ab8d4bb2e3bec27044c53, type: 3}
+  m_PrefabInstance: {fileID: 92610925}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &121397210
 GameObject:
   m_ObjectHideFlags: 0
@@ -2173,7 +2235,7 @@ GameObject:
   - component: {fileID: 305668848}
   - component: {fileID: 305668849}
   m_Layer: 0
-  m_Name: GoblinStakes
+  m_Name: GoblinTunnel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2188,7 +2250,7 @@ Transform:
   m_GameObject: {fileID: 305668847}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 23.5938, y: 2.9375, z: 0}
+  m_LocalPosition: {x: 23.7812, y: 2.9375, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2239,12 +2301,12 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 998880688
-  m_SortingLayer: 4
-  m_SortingOrder: 13
+  m_SortingLayerID: 683136322
+  m_SortingLayer: 5
+  m_SortingOrder: 52
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 9bbb370213fb10d4da0f0e979d562ad1, type: 3}
-  m_Color: {r: 0.57254905, g: 0.627451, b: 0.64705884, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 779f5a53c5cc4de49aae68a30182c215, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -2500,6 +2562,72 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1001 &319077786
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1454055654}
+    m_Modifications:
+    - target: {fileID: 609437057325878709, guid: b51bafd003a79a74293add1a68e573e4, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 609437057325878709, guid: b51bafd003a79a74293add1a68e573e4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 25.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 609437057325878709, guid: b51bafd003a79a74293add1a68e573e4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 609437057325878709, guid: b51bafd003a79a74293add1a68e573e4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 609437057325878709, guid: b51bafd003a79a74293add1a68e573e4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 609437057325878709, guid: b51bafd003a79a74293add1a68e573e4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 609437057325878709, guid: b51bafd003a79a74293add1a68e573e4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 609437057325878709, guid: b51bafd003a79a74293add1a68e573e4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 609437057325878709, guid: b51bafd003a79a74293add1a68e573e4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 609437057325878709, guid: b51bafd003a79a74293add1a68e573e4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 609437057325878709, guid: b51bafd003a79a74293add1a68e573e4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3778155824198011150, guid: b51bafd003a79a74293add1a68e573e4, type: 3}
+      propertyPath: m_Name
+      value: Forest_GlowMushroomsSmall
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b51bafd003a79a74293add1a68e573e4, type: 3}
+--- !u!4 &319077787 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 609437057325878709, guid: b51bafd003a79a74293add1a68e573e4, type: 3}
+  m_PrefabInstance: {fileID: 319077786}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &332597913
 GameObject:
   m_ObjectHideFlags: 0
@@ -10232,7 +10360,9 @@ PrefabInstance:
       propertyPath: '_beforeMet.Array.data[0]'
       value: 
       objectReference: {fileID: 305668847}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8828876899238857629, guid: eeea9603869e9884cb1c01eac507a83c, type: 3}
+    - {fileID: 509119275246161254, guid: eeea9603869e9884cb1c01eac507a83c, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -13888,6 +14018,8 @@ Transform:
   - {fileID: 1401995281}
   - {fileID: 305668848}
   - {fileID: 2040479420}
+  - {fileID: 92610926}
+  - {fileID: 319077787}
   m_Father: {fileID: 1877781531}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1455531629
@@ -21421,9 +21553,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 998880688
-  m_SortingLayer: 4
-  m_SortingOrder: 14
+  m_SortingLayerID: 683136322
+  m_SortingLayer: 5
+  m_SortingOrder: 53
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5305500669924452979, guid: 1b59d403a6e452c469696bc314b4d706, type: 3}
   m_Color: {r: 0.5803922, g: 0.63529414, b: 0.6509804, a: 1}

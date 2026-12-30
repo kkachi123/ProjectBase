@@ -101,7 +101,7 @@ flowchart LR
 | --- | --- | --- |
 | `UINotificationController` | Play `UIRoot` | 획득 알림 문구를 하나씩 차례로 띄운다. |
 | `UISaveIndicator` | Play `UIRoot` | 저장될 때 "저장됨"을 1.5초 표시한다. |
-| `UIDialogueController` | Play `DialogueCanvas` | 화자·대사 표시와 Enter 진행. 열린 동안 Player 입력을 막고, 게임을 멈추고, HUD를 숨긴다. |
+| `UIDialogueController` | Play `DialogueCanvas` | 화자·대사 표시와 Enter·Space·클릭 진행. 열린 동안 Player 입력을 막고, 게임을 멈추고, HUD를 숨긴다. 닫을 때 Player 입력은 다음 프레임에 푼다. 바로 풀면 대화를 닫은 Space가 점프로도 처리된다. |
 
 ## 외형 규칙
 
