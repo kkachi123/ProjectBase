@@ -54,7 +54,7 @@ classDiagram
 | --- | --- | --- |
 | `UIScreen`·`UIScreenNavigator` | `Managers/UIManager` | 화면 기반 클래스(열기·닫기·가리기·되돌리기, 첫 버튼 `Select`)와 화면 쌓기 스택. |
 | `TitleScreen`·`ConfirmPopup`·`VersionLabel` | `UIManager/Title`, Title `TitleCanvas` | 이어하기(저장이 있을 때만)·새 게임·종료. 저장이 있을 때 새 게임은 확인 창을 띄운다(취소 먼저 선택, 두 버튼만 오가는 명시 탐색). 버전은 `v1.0` 형식. |
-| `PauseController`·`PauseScreen`·`UpgradeScreen` | Play `PauseCanvas`(정렬 50) | Run 진행 중이고 이동·대화·사망 중이 아닐 때만 연다. 강화 화면은 실제 적용된 공격력 보너스와 최대 체력을 보여 준다. |
+| `PauseController`·`PauseScreen`·`UpgradeScreen` | Play `PauseCanvas`(정렬 50) | Run 진행 중이고 이동·사망 중이 아니며 입력이 막혀 있지 않을 때만 연다. 대화와 카메라 연출은 입력을 막는다. 강화 화면은 실제 적용된 공격력 보너스와 최대 체력을 보여 준다. |
 | `EndingScreen` | Play `EndingCanvas`(정렬 60) | `EndRun` 뒤 열린다. 입력을 막고 엔딩 배경음을 재생하며 Title로 버튼을 선택한다. 불투명 검정 바탕이라 HUD가 보이지 않는다. |
 
 - **일시정지:** 일시정지 → 강화 순서로 쌓인다. Esc와 돌아가기는 한 화면씩 닫고 이전 화면의 버튼을 다시 선택하며, 마지막 Esc는 게임을 재개한다.

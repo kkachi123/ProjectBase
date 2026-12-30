@@ -1,6 +1,6 @@
 # 코드 규칙 점검 결과
 
-점검일 2026-12-23, 기준 커밋 `fbc9dffed`. 줄 번호와 설명은 이 커밋 기준이다. A 묶음과 불필요한 코드 정리(11절 2번)는 끝났고, 번호 옆에 **완료**로 표시했다. 나머지는 [남은 정리 계획](Work/Code_Rule_Followup_Plan.md)대로 진행한다.
+점검일 2026-12-23, 기준 커밋 `fbc9dffed`. 줄 번호와 설명은 이 커밋 기준이다. A 묶음과 불필요한 코드 정리(11절 2번)는 끝났고, 번호 옆에 **완료**로 표시했다. 나머지는 [남은 정리 계획](Work/Code_Rule_Followup_Plan.md)대로 진행한다. 2026-12-30에 다시 점검해 F6·F7·G4·G5의 사용처와 개수를 고치고 A4, B23, E12, E13, F10을 더했다. 이때 KISS·YAGNI를 기준에 넣었다.
 
 ## 1. 한눈에 보기
 
@@ -8,12 +8,12 @@
 
 | 묶음 | 내용 | 건수 | 급한 정도 |
 | --- | --- | --- | --- |
-| A | 재현된 버그 | 3 | 수정 완료 |
-| B | 일어나지 않는 상황을 막는 코드, 의미 없는 코드 | 22 | 완료 |
+| A | 버그 | 4 | 수정 완료 |
+| B | 일어나지 않는 상황을 막는 코드, 의미 없는 코드 | 23 | 완료 |
 | C | `Managers`가 없을 때를 위한 검사 | 27곳(파일 23개) | 완료 |
 | D | 런타임 탐색(Find 계열) | 4 | 완료 |
-| E | 중복과 확장에 걸리는 구조 | 11 | E5를 제외한 10건 완료 |
-| F | 호출되지 않는 코드 | 9 | F1~F5와 `ParallaxLayer` 완료, 나머지는 유지 |
+| E | 중복과 확장에 걸리는 구조 | 13 | E5·E12·E13을 제외한 10건 완료 |
+| F | 호출되지 않는 코드 | 10 | F1~F5, F10과 `ParallaxLayer` 완료, 나머지는 유지 |
 | G | 저장, 데이터 보호, 표기 | 5 | G2·G3 완료, 나머지는 관련 작업 직전 |
 
 ## 2. 범위와 기준
@@ -32,6 +32,7 @@
 | A1 | **최종 보스를 잡고 엔딩이 뜨기 전에 나가면 그 세이브에서는 엔딩을 다시 볼 수 없다.** 사망 연출 2.2초와 지연 1초, 약 3.2초 동안 가능하다. | 처치 기록은 사망 즉시 남는다(`Map/FixedMap/BossDefeatRecord.cs:39`). 다시 들어오면 보스가 꺼져 있어 `BossEndingTrigger.cs:22`가 기다리는 사망 알림이 오지 않는다. | C5에서 `BossDefeatRecord`를 뗐다. 최종 보스는 처치를 기록하지 않고, 엔딩 전에 나가거나 쓰러지면 다시 싸운다. |
 | A2 | **쓰러진 Player가 상호작용할 수 있다.** 사망 연출 1.47초 동안 획득 지점이 열리고 기록도 남는다. | `FSM/Player/Handler/PlayerInteractionHandler.cs:54`는 게임 상태만 보고 사망은 보지 않는다. 사망해도 입력을 막지 않는다. | 상호작용 요청을 받을 때 사망 여부를 확인한다. 입력 차단은 가시 복귀·대화·일시정지가 함께 써서 다른 쪽이 풀 수 있으므로 쓰지 않았다. |
 | A3 | **획득 알림이 떠 있을 때 Title로 가면 `MissingReferenceException`이 난다.** | `Managers/UIManager/InGameUI/UINotificationController.cs:34`의 2초 대기가 화면이 파괴된 뒤에도 이어진다. | 대기에 `destroyCancellationToken`을 넘겼다. |
+| A4 | **카메라 연출 중 Esc로 일시정지했다가 재개하면 연출이 끝나기 전에 조작이 풀린다.** | `PauseController.CanOpen`이 입력이 막힌 상태를 보지 않고, 재개할 때 무조건 입력을 푼다. 고치기 전 증상은 코드로만 확인했다. | 입력이 막혀 있으면 일시정지를 열지 않는다. |
 
 수정 전 재현 방법은 다음과 같다. 수정한 뒤 같은 방법으로 세 증상이 모두 사라진 것을 확인했다. A1의 자세한 결과는 [고정 맵 로그](../Map/Fixed_Map/Refactoring_Log/Fixed_Map_Refactoring_Log.md#16-최종-보스-처치-기록-제거)에 있다.
 
@@ -74,6 +75,7 @@
 | B20 **완료** | `ScenePlayerManager.cs:16-21`, `ArrowTrapLauncher.cs:35-38` | 중복 배치와 빈 참조를 로그로 막는다. Unity 오류로 충분하다. 둘 다 지웠다. |
 | B21 **완료** | `BossController.cs:21`, `:43`, `:88` | 피격 깜빡임을 따로 켜고 끈다. 오브젝트를 끄면 컴포넌트도 함께 꺼진다. Cinder Prefab에서 꺼져 있던 컴포넌트는 켜 두었다. |
 | B22 **완료** | `HealthView.cs:12`, `HealthViewComposition.cs:7`, `StaminaViewComposition.cs:7`, `BossAttackSO.cs:66` | 쓰지 않는 필드, 실행 중에만 쓰는데 Inspector에 드러난 필드, 아무도 받지 않는 반환값. |
+| B23 **완료** | `TrapContactDamage` | 대상의 Collider가 여러 개인 경우를 세지만, 대상인 Player의 Collider는 하나다. |
 
 ## 5. C. Managers가 없을 때를 위한 검사
 
@@ -95,7 +97,7 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 
 **완료.** 모두 삭제했다. 끌 때 실행되는 검사도 종료 시험에서 필요한 것이 없어 함께 지웠다. 변경과 검증은 [고정 맵 로그](../Map/Fixed_Map/Refactoring_Log/Fixed_Map_Refactoring_Log.md#29-managers-검사-삭제)에 있다.
 
-`AgentPlayerConnection.cs:15-20`의 `ScenePlayerManager` 우선 연결도 같은 문제다. 이 컴포넌트는 `RoomTemplateMovementSample`에만 있다.
+`AgentPlayerConnection`의 `ScenePlayerManager` 우선 연결도 같은 문제라 `ScenePlayerManager`와 함께 지웠다.
 
 ## 6. D. 런타임 탐색
 
@@ -125,6 +127,8 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 | E9 **완료** | `SawPatrol:27`, `SpikeHeadTrap:47`, `FallingPlatform:45` | 부모가 움직이는 경우를 위한 시작 위치 계산이 세 번 나온다. 랜덤 맵용이며 고정 맵에서는 필요 없다. | `transform.position`으로 바꾼다. | 떨어지는 발판 작업 전 |
 | E10 **완료** | `Managers/PlayerManager/PlayerManager.cs` | 실제 Player 관리 클래스 이름이 `TestPlayerManager`이고 파일 이름과도 다르다. | `PlayerManager`로 바꾼다. | B와 함께 |
 | E11 **완료** | `GroundedBossAnimator.cs:7-10` | 파라미터 이름을 상수로 둔다. 다른 Animator는 데이터 SO에서 읽는다. | 새 보스를 만들 때 한쪽으로 맞춘다. | 새 보스 전 |
+| E12 | `FlyingProjectileAttackSO`, `GroundedMonsterProjectileAttackSO`의 `OnFrame` | 각도를 구해 탄환을 만들고 초기화하는 코드가 같다. | 발사 코드 하나로 합친다. | 묶음 8 |
+| E13 | `AgentAnimator`, `PlayerAnimator`, `GroundedMonsterAnimator`, `FlyingMonsterAnimator` | 파라미터 해시를 enum과 Dictionary로 찾는다. 보스는 해시 필드만 두고 같은 일을 한다. | 보스 방식으로 맞춘다. | 묶음 8 |
 
 ### 7.2 앞으로 할 작업을 넣어 본 결과
 
@@ -148,10 +152,11 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 | F3 **완료** | `CameraFollow2D.ClearBounds`, `Offset`, `Target` | 삭제 |
 | F4 **완료** | `ISaveStorage.Delete`, `ISaveStorage.Exists` | 인터페이스에서 뺀다. `Exists`는 구현 안에서만 쓴다. |
 | F5 **완료** | `InGameUI.Notification` | 삭제. 알림은 이벤트로 전달된다. |
-| F6 | `ParallaxLayer`, `TrapBullet*`, `PooledTrapBullet`, `GoalTrigger`, `SpikedBallSwing`, `FireTrap` | `ParallaxLayer`는 쓰는 곳이 없어 지웠다. `TrapBullet*`과 `PooledTrapBullet`은 쓰던 `SampleScene`을 지워 쓰는 곳이 없어 탄환 Prefab과 함께 지웠다. 나머지 셋은 Prefab에만 붙어 있고 빌드 맵에는 없어 랜덤 맵과 함께 둔다. |
-| F7 | `CheckpointAnimatorIndicator`, `ShortcutDoorLock`, `ShortcutDoorSpriteIndicator`, `MapDoor` | **유지.** 마일스톤 2단계의 5번 지름길과 8번 룬석에서 쓴다. |
+| F6 | `ParallaxLayer`, `TrapBullet*`, `PooledTrapBullet`, `GoalTrigger`, `SpikedBallSwing`, `FireTrap` | `ParallaxLayer`는 쓰는 곳이 없어 지웠다. `TrapBullet*`과 `PooledTrapBullet`은 쓰던 `SampleScene`을 지워 쓰는 곳이 없어 탄환 Prefab과 함께 지웠다. `FireTrap`은 `Castle_C3`에서 쓴다. `GoalTrigger`와 `SpikedBallSwing`은 빌드 맵에 없어 랜덤 맵과 함께 둔다. |
+| F7 | `CheckpointAnimatorIndicator`, `ShortcutDoorLock`, `ShortcutDoorSpriteIndicator`, `MapDoor` | **사용 중.** 지름길 문과 체크포인트가 빌드 맵에서 쓴다. `ShortcutDoorSpriteIndicator`는 지웠다. |
 | F8 | `SoundManager.SetVolume`, `GetVolume` | **유지.** 9단계 옵션 창에서 쓴다. |
 | F9 | `Map/MapRuntime/`, `Map/RoomTemplates/`, `MapManager` | **유지.** 랜덤 맵은 보류 상태로 보존한다. |
+| F10 **완료** | `DialogueSequencePlayer.Play`의 종료 콜백과 반환값 | 삭제 |
 
 ## 9. G. 저장, 데이터 보호, 표기
 
@@ -160,8 +165,8 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 | G1 | 데이터 버전이 다르면 저장 전체를 버린다(`SaveService.cs:45`). 배포 뒤 항목을 더하면 이전 진행이 사라진다. | 개발 중에는 유지한다. 배포 전에 버전 변환이 필요한지 정한다. |
 | G2 **완료** | 저장 파일을 바로 덮어쓴다(`JsonFileSaveStorage.cs:38`). 쓰는 도중 꺼지면 파일이 깨져 이어하기가 사라진다. 실제로 일어날 수 있는 외부 실패다. | 임시 파일에 쓴 뒤 교체한다. |
 | G3 **완료** | 획득과 보스 처치가 저장을 두 번 한다. 기록이 먼저라 그 사이 꺼지면 물건은 없고 획득 지점만 사라진다(`OneTimePickup.cs:43-44`). | 획득과 기록을 한 번에 저장한다. 순서만 바꾸면 강화 조각을 두 번 얻을 수 있다. |
-| G4 | 데이터 SO 19개의 수치가 public 필드라 실행 중에 에셋을 바꿀 수 있다. 바꾸는 코드는 없다. | 새 데이터는 `[SerializeField] private`와 읽기 속성으로 만든다. 기존 것은 고칠 때 함께 바꾼다. |
-| G5 | `namespace`가 없는 파일이 43개다. 필드 이름의 `_`, 접근 제한자, `#region`, 주석 위치도 파일마다 다르다. `MapCheckpoint.cs:6` 주석은 없는 클래스 `CheckpointIndicator`를 가리킨다. | 기능 수정과 섞지 않고 표기만 따로 정리한다. |
+| G4 | 데이터 SO 25개의 수치가 public 필드라 실행 중에 에셋을 바꿀 수 있다. 바꾸는 코드는 없다. | 새 데이터는 `[SerializeField] private`와 읽기 속성으로 만든다. 기존 것은 고칠 때 함께 바꾼다. |
+| G5 | `namespace`가 없는 파일은 3개다(`DialogueDataSO`, `IInteractable`, `NPCDialogue`). 필드 이름의 `_`, 접근 제한자, `#region`, 주석 위치도 파일마다 다르다. | 기능 수정과 섞지 않고 표기만 따로 정리한다. |
 
 G2와 G3의 변경과 검증은 [진행 시스템 진행 현황](../Progression/Progression_Progress.md#현재-상태)에 있다. 강제 종료 시험은 하지 않았다.
 
@@ -191,9 +196,9 @@ G2와 G3의 변경과 검증은 [진행 시스템 진행 현황](../Progression/
 
 ## 11. 권장 순서
 
-1. **A1~A3 버그.** 수정했다.
+1. **A1~A4 버그.** 수정했다.
 2. **B, D, F1~F5와 E2, E6, E8, E10.** 끝났다. 변경과 검증은 [FSM·전투](../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#478-불필요한-코드-정리와-피해사망-이벤트), [Managers·카메라·UI](../Map/Fixed_Map/Refactoring_Log/Fixed_Map_Refactoring_Log.md#17-managers카메라ui-코드-정리)에 있다.
-3. **남은 항목.** [남은 정리 계획](Work/Code_Rule_Followup_Plan.md)의 아홉 묶음으로 나눠, 마일스톤의 관련 작업 앞뒤에서 한다.
+3. **남은 항목.** [남은 정리 계획](Work/Code_Rule_Followup_Plan.md)의 남은 네 묶음을 마일스톤의 관련 작업 앞뒤에서 한다.
 
 ## 12. 확인하지 못한 점
 

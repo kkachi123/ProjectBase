@@ -1,12 +1,9 @@
 ﻿namespace ProjectRE
 {
-using System;
-
 public class DialogueSequencePlayer
 {
     private UIDialogueController _dialogue;
     private DialogueDataSO _currentData;
-    private Action _onFinished;
     private int _lineIndex;
 
     public bool IsPlaying { get; private set; }
@@ -22,18 +19,16 @@ public class DialogueSequencePlayer
         _dialogue = null;
     }
 
-    public bool Play(DialogueDataSO data, Action onFinished = null)
+    public void Play(DialogueDataSO data)
     {
         if (_dialogue.IsOpen || IsPlaying)
-            return false;
+            return;
 
         _currentData = data;
-        _onFinished = onFinished;
         _lineIndex = 0;
         IsPlaying = true;
 
         _dialogue.Open(_currentData.SpeakerName, _currentData.Lines[_lineIndex], Advance);
-        return true;
     }
 
     public void Cancel()
@@ -59,17 +54,13 @@ public class DialogueSequencePlayer
 
     private void Finish()
     {
-        Action onFinished = _onFinished;
-
         _dialogue.Close();
         ClearPlaybackState();
-        onFinished?.Invoke();
     }
 
     private void ClearPlaybackState()
     {
         _currentData = null;
-        _onFinished = null;
         _lineIndex = 0;
         IsPlaying = false;
     }

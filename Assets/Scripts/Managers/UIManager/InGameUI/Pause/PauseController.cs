@@ -50,7 +50,7 @@ namespace ProjectRE
             if (CanOpen()) Open();
         }
 
-        // 플레이 중이고 이동·대화·사망 중이 아닐 때만 연다.
+        // 플레이 중이고 이동·사망 중이 아닐 때만 연다. 대화나 카메라 연출이 입력을 막은 동안 열면 재개할 때 그 입력까지 풀린다.
         private static bool CanOpen()
         {
             Managers managers = Managers.Instance;
@@ -59,8 +59,8 @@ namespace ProjectRE
             return run.State == AdventureRunManager.RunState.Playing
                 && !run.IsTraveling
                 && managers.Game.State == GameManager.GameState.Playing
-                && !managers.UI.InGameUI.Dialogue.IsOpen
                 && player != null
+                && !managers.Player.Input.IsInputBlocked
                 && !player.Health.IsDead.Value;
         }
 
