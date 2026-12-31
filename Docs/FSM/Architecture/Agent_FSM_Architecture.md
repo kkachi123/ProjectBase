@@ -495,7 +495,7 @@ classDiagram
 | `BossApproachState` | 시작할 수 있는 패턴이 없는 동안 Player 쪽으로 걷는다. |
 | `BossEntranceMotion` | 교전이 시작되면 등장 모션을 켜고 `Idle`에 이를 때까지 무적을 유지한다. 등장 전 모습이 있는 보스에만 붙인다. |
 | `BossPhaseClips` | 전환이 시작되면 Animator의 클립 묶음을 2페이즈로 바꾼다. 이 컴포넌트가 붙은 보스만 페이즈가 바뀐다. |
-| `BossStaggerFeedback` | 그로기 진입의 충격과 머리 위 표시를 맡는다. 세 보스가 함께 쓴다. |
+| `BossStaggerFeedback` | 그로기 진입의 충격과 머리 위 표시를 맡는다. 네 보스가 함께 쓴다. |
 | `BossPhaseChangeFeedback` | 전환 모션에서 힘이 터지는 순간의 소리와 화면 흔들림을 맡는다. |
 | `BossDeathDescent` | 공중에서 쓰러진 보스를 사망 모션 동안 바닥까지 내린다. 공중에 뜨는 보스에만 붙인다. |
 
@@ -595,6 +595,26 @@ stateDiagram-v2
 
 - 무너지는 도중에 처치하면 그 모션을 마치고 쓰러지고, 버티는 중에 처치하면 바로 쓰러진다. 이미 꿇은 왕이 다시 서지 않는다.
 - 일어나는 0.67초 동안 State는 `Idle`이거나 접근이다. Animator가 `Idle`에 돌아와야 공격을 예약하고 걷기 시작한다.
+
+### 거인의 그로기
+
+거인은 체력 50% 이하에서 한 번, 2.81초 동안 무너진다. 코드는 왕과 같고, 모습과 맞을 수 있는 곳은 클립이 정한다.
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "GroggyDown<br>무너짐" as Down
+    state "GroggyHold<br>버티기 반복" as Hold
+    state "GroggyUp<br>일어남" as Up
+    Idle --> Down : 그로기 시작, IsHit
+    Down --> Hold : 모션 종료
+    Hold --> Up : 그로기 종료
+    Up --> Idle : 모션 종료
+```
+
+- 무너지기 시작하면 두 손은 맞지 않고, 팔꿈치가 바닥에 닿는 순간부터 내려온 머리(`HeadHit`)만 맞는다. 고개를 들기 전에 머리의 판정을 끄고, `Idle`로 돌아오면 다시 손만 맞는다. 머리도 손과 같은 `BossHitPart`를 쓴다.
+- 무너지는 모션은 서 있을 때의 사망과 함께 쓴다. 무너지는 도중에 처치하면 그 모션을 마치고, 버티거나 고개를 들기 전에 처치하면 바로 `Death`로 넘어간다.
+- 일어나는 0.74초 동안 State는 `Idle`이다. Animator가 `Idle`에 돌아와야 다음 공격을 예약한다.
 
 ### 걷지 않는 보스의 그로기와 페이즈 전환
 
