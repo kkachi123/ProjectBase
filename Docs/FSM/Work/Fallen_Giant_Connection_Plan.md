@@ -52,7 +52,7 @@
 - `Castle_C5`: 거인을 X 26의 바닥에 꺼 둔 채 놓는다. `BossArenaLock`과 `ThroneHallCollapse`를 넣고 엔딩의 대상을 거인으로 바꾼다. 배경은 이미 있는 `Phase1_ThroneHall`과 `Phase2_Storm`을 바꿔 켠다.
 - `Forest_F6`, `Village_V7`: `BossArenaLock`을 넣고 장벽과 카메라에 연결한다. 동작은 바뀌지 않는다.
 - 앞뒤 순서는 폭풍 배경, 몸, 폐허, 두 손, Player 순이다.
-- 등장, 피격, 사망 소리는 있다(`FallenGiant_Engage`, `Hurt`, `Death`). 전환에는 `FallenKing_PhaseChange`를 쓴다. 번개(`FallenGiant_Smite`), 주먹(`FallenGiant_Slam`), 쓸기(`FallenGiant_Sweep`), 구체의 발사(`FallenGiant_OrbLaunch`)와 구체·바닥 전류가 꺼지는 소리(`FallenGiant_OrbHit`)는 가진 음원을 섞어 만든다. 그로기는 다른 보스와 같은 `Boss_Stagger`를 쓴다.
+- 등장, 피격, 사망 소리는 있다(`FallenGiant_Engage`, `Hurt`, `Death`). 전환에는 `FallenKing_PhaseChange`를 쓴다. 번개(`FallenGiant_Smite`), 주먹(`FallenGiant_Slam`), 쓸기(`FallenGiant_Sweep`), 구체의 발사(`FallenGiant_OrbLaunch`)와 구체·바닥 전류가 꺼지는 소리(`FallenGiant_OrbHit`), 쓰러질 때의 폭발(`FallenGiant_Burst`)과 검이 꽂히는 소리(`FallenGiant_SwordFall`)는 가진 음원을 섞어 만든다. 그로기는 다른 보스와 같은 `Boss_Stagger`를 쓴다.
 
 ### 전투 구성
 

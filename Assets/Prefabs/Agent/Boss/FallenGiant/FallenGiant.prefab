@@ -7432,6 +7432,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossEngagement
   _preparationTime: 3.75
+  _entranceShot: {fileID: 0}
 --- !u!114 &205303975314825627
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7499,6 +7500,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossHealthBarSource
   _profile: {fileID: 11400000, guid: b6d8e103feaed8542bdd8ce2612adfaa, type: 2}
   _showIntroCaption: 0
+  _introCaptionTime: 1
   _hideDelayAfterDeath: 1
 --- !u!114 &3606078900573436467
 MonoBehaviour:
@@ -7820,6 +7822,7 @@ GameObject:
   - component: {fileID: 3668530937050514995}
   - component: {fileID: 7564726467486433980}
   - component: {fileID: 468351111416215800}
+  - component: {fileID: 4286639427226332755}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -7919,6 +7922,18 @@ MonoBehaviour:
     duration: 0.45
   - amplitude: 0.2
     duration: 0.35
+--- !u!114 &4286639427226332755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4553020347384356188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c0ee375dafab9843851e7d0eb7a6599, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.AnimationSoundRelay
 --- !u!1 &5136398676082817137
 GameObject:
   m_ObjectHideFlags: 0
