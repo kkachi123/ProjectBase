@@ -80,7 +80,7 @@ chase.AddTransition(new ConditionTransition(typeof(AttackState), data.Attack.Try
 ## 5. Animator·Animation Event 계약
 
 - Animator 인터페이스는 `Agent/Controller/IAgentAnimator.cs`에 모은다. 기존 capability를 재사용하며 별도 IPlayerAnimator 파일을 만들지 않는다.
-- AgentAnimator의 공통 기능은 Hit·Death다. 전용 Animator가 필요한 parameter·API를 보유하고, Register·SetBool·SetFloat·SetInteger·Trigger·ResetTrigger는 공통 제네릭 함수를 재사용한다. State는 주입받은 capability API로 Animator 값을 변경한다.
+- AgentAnimator의 공통 기능은 Hit·Death다. 전용 Animator는 필요한 parameter의 해시를 `int` 필드로 두고 `Initialize()`에서 AnimationDataSO의 이름으로 채운다. API는 그 필드로 Animator 값을 바로 넣는다. State는 주입받은 capability API로 Animator 값을 변경한다.
 - parameter 이름·Bool/Float/Int/Trigger 타입·기본값을 AnimationDataSO와 실제 Animator에서 일치시킨다. 상태 Bool은 Enter에서 설정하고 Exit에서 해제한다.
 - Override는 Clip 교체만 한다. 새 State·parameter·분기는 기반 Controller에 추가한다. Transition 하나의 조건은 AND이며, OR는 별도 Transition으로 표현한다.
 - 여러 내부 모션의 공통 출구가 필요하면 내부 State → Exit, 상위 State Machine → 외부 목적지로 구성한다. 단일 모션에 Sub State Machine을 강제하지 않는다.

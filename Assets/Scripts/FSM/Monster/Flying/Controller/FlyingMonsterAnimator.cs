@@ -1,26 +1,23 @@
 namespace ProjectRE
 {
-    using System.Collections.Generic;
+    using UnityEngine;
 
-    /// <summary>공중 Monster 공격 모션 연결.</summary>
+    /// <summary>비행 몬스터의 공격 모션 값을 전달한다.</summary>
     public class FlyingMonsterAnimator : AgentAnimator, ICombatAnimation
     {
-        private enum BoolType { Attack }
-        private enum IntType { AttackType, AttackPhase }
-        private readonly Dictionary<BoolType, int> _bools = new();
-        private readonly Dictionary<IntType, int> _ints = new();
+        private int _attacking, _attackType, _attackPhase;
 
         public override void Initialize()
         {
             base.Initialize();
             var data = (FlyingMonsterAnimationDataSO)_animationData;
-            Register(_bools, BoolType.Attack, data.IsAttackBool);
-            Register(_ints, IntType.AttackType, data.AttackTypeInt);
-            Register(_ints, IntType.AttackPhase, data.AttackPhaseInt);
+            _attacking = Animator.StringToHash(data.IsAttackBool);
+            _attackType = Animator.StringToHash(data.AttackTypeInt);
+            _attackPhase = Animator.StringToHash(data.AttackPhaseInt);
         }
 
-        public void SetAttack(bool value) => SetBool(_bools, BoolType.Attack, value);
-        public void SetAttackType(int value) => SetInteger(_ints, IntType.AttackType, value);
-        public void SetAttackPhase(int value) => SetInteger(_ints, IntType.AttackPhase, value);
+        public void SetAttack(bool value) => _anim.SetBool(_attacking, value);
+        public void SetAttackType(int value) => _anim.SetInteger(_attackType, value);
+        public void SetAttackPhase(int value) => _anim.SetInteger(_attackPhase, value);
     }
 }

@@ -12,7 +12,7 @@
 | B | 일어나지 않는 상황을 막는 코드, 의미 없는 코드 | 23 | 완료 |
 | C | `Managers`가 없을 때를 위한 검사 | 27곳(파일 23개) | 완료 |
 | D | 런타임 탐색(Find 계열) | 4 | 완료 |
-| E | 중복과 확장에 걸리는 구조 | 13 | E5·E12·E13을 제외한 10건 완료 |
+| E | 중복과 확장에 걸리는 구조 | 13 | E5·E12를 제외한 11건 완료 |
 | F | 호출되지 않는 코드 | 10 | F1~F5, F10과 `ParallaxLayer` 완료, 나머지는 유지 |
 | G | 저장, 데이터 보호, 표기 | 5 | G2·G3·G5 완료, 나머지는 관련 작업 직전 |
 
@@ -128,7 +128,7 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 | E10 **완료** | `Managers/PlayerManager/PlayerManager.cs` | 실제 Player 관리 클래스 이름이 `TestPlayerManager`이고 파일 이름과도 다르다. | `PlayerManager`로 바꾼다. | B와 함께 |
 | E11 **완료** | `GroundedBossAnimator.cs:7-10` | 파라미터 이름을 상수로 둔다. 다른 Animator는 데이터 SO에서 읽는다. | 새 보스를 만들 때 한쪽으로 맞춘다. | 새 보스 전 |
 | E12 | `FlyingProjectileAttackSO`, `GroundedMonsterProjectileAttackSO`의 `OnFrame` | 각도를 구해 탄환을 만들고 초기화하는 코드가 같다. | 발사 코드 하나로 합친다. | 묶음 8 |
-| E13 | `AgentAnimator`, `PlayerAnimator`, `GroundedMonsterAnimator`, `FlyingMonsterAnimator` | 파라미터 해시를 enum과 Dictionary로 찾는다. 보스는 해시 필드만 두고 같은 일을 한다. | 보스 방식으로 맞춘다. | 묶음 8 |
+| E13 **완료** | `AgentAnimator`, `PlayerAnimator`, `GroundedMonsterAnimator`, `FlyingMonsterAnimator` | 파라미터 해시를 enum과 Dictionary로 찾는다. 보스는 해시 필드만 두고 같은 일을 한다. | 보스 방식으로 맞춘다. | 묶음 8 |
 
 ### 7.2 앞으로 할 작업을 넣어 본 결과
 
@@ -190,7 +190,7 @@ G2와 G3의 변경과 검증은 [진행 시스템 진행 현황](../Progression/
 | `CameraFollow2D.cs:30` | 리스폰하는 동안 추적 대상이 없다. |
 | `MonsterController.cs:37`, `:61`, `BossController.cs:36`, `:81` | 처치한 보스처럼 `Start` 전에 꺼지는 개체가 있다. |
 | `HitStopService.cs:24` | 그사이 일시정지가 바꾼 시간 배속을 지킨다. |
-| `AgentAnimator.cs:30` | 빈 이름을 등록하지 않아야 사용할 때 오류로 드러난다. |
+| `AgentAnimator.cs:30` | 빈 이름을 등록하지 않아야 사용할 때 오류로 드러난다. E13을 정리하며 없앴고, 이제 잘못된 이름은 Unity 경고로 드러난다. |
 | `GameManager.cs:13`, `:20` | 겹친 정지 요청에서 상태를 지킨다. |
 | `DialogueSequencePlayer.cs`의 `Cancel` | 대화 중에 게임을 끄면 대화창이 먼저 파괴된다. |
 

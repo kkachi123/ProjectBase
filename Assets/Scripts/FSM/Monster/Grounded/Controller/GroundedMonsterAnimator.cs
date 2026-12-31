@@ -1,35 +1,27 @@
 namespace ProjectRE
 {
-    using System.Collections.Generic;
     using UnityEngine;
 
-    public enum GroundedMonsterAnimationBoolType { Grounded, Attack }
-    public enum GroundedMonsterAnimationFloatType { MoveSpeed }
-    public enum GroundedMonsterAnimationIntType { AttackType, AttackPhase }
-
-    /// <summary>Agent 공통 Hit·Death와 Monster Grounded·Attack 표현 연결.</summary>
+    /// <summary>지상 몬스터의 이동과 공격 모션 값을 전달한다.</summary>
     public class GroundedMonsterAnimator : AgentAnimator, IGroundedAnimation, ICombatAnimation
     {
-        private readonly Dictionary<GroundedMonsterAnimationBoolType, int> _boolParameters = new();
-        private readonly Dictionary<GroundedMonsterAnimationFloatType, int> _floatParameters = new();
-        private readonly Dictionary<GroundedMonsterAnimationIntType, int> _intParameters = new();
+        private int _grounded, _moveSpeed, _attacking, _attackType, _attackPhase;
 
         public override void Initialize()
         {
-            var data = (GroundedMonsterAnimationDataSO)_animationData;
-
             base.Initialize();
-            Register(_boolParameters, GroundedMonsterAnimationBoolType.Grounded, data.IsGroundedBool);
-            Register(_boolParameters, GroundedMonsterAnimationBoolType.Attack, data.IsAttackBool);
-            Register(_floatParameters, GroundedMonsterAnimationFloatType.MoveSpeed, data.MoveSpeedFloat);
-            Register(_intParameters, GroundedMonsterAnimationIntType.AttackType, data.AttackTypeInt);
-            Register(_intParameters, GroundedMonsterAnimationIntType.AttackPhase, data.AttackPhaseInt);
+            var data = (GroundedMonsterAnimationDataSO)_animationData;
+            _grounded = Animator.StringToHash(data.IsGroundedBool);
+            _moveSpeed = Animator.StringToHash(data.MoveSpeedFloat);
+            _attacking = Animator.StringToHash(data.IsAttackBool);
+            _attackType = Animator.StringToHash(data.AttackTypeInt);
+            _attackPhase = Animator.StringToHash(data.AttackPhaseInt);
         }
 
-        public void SetGrounded(bool value) => SetBool(_boolParameters, GroundedMonsterAnimationBoolType.Grounded, value);
-        public void SetMoveSpeed(float value) => SetFloat(_floatParameters, GroundedMonsterAnimationFloatType.MoveSpeed, value);
-        public void SetAttack(bool value) => SetBool(_boolParameters, GroundedMonsterAnimationBoolType.Attack, value);
-        public void SetAttackType(int value) => SetInteger(_intParameters, GroundedMonsterAnimationIntType.AttackType, value);
-        public void SetAttackPhase(int value) => SetInteger(_intParameters, GroundedMonsterAnimationIntType.AttackPhase, value);
+        public void SetGrounded(bool value) => _anim.SetBool(_grounded, value);
+        public void SetMoveSpeed(float value) => _anim.SetFloat(_moveSpeed, value);
+        public void SetAttack(bool value) => _anim.SetBool(_attacking, value);
+        public void SetAttackType(int value) => _anim.SetInteger(_attackType, value);
+        public void SetAttackPhase(int value) => _anim.SetInteger(_attackPhase, value);
     }
 }

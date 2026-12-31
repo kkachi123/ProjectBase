@@ -1372,6 +1372,12 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - `AttackState`, `FlyingMonsterAttackSO`, `GroundedMonsterMotionAttackSO`의 `protected` 필드 7개를 속성으로 바꿨다. 관통 돌진이 방향을 다시 정하므로 `Direction`만 파생 클래스가 바꿀 수 있고, 나머지는 읽기만 한다.
 - **확인:** 모든 Prefab과 빌드 Scene에 있는 해당 부품 187개의 값 648줄이 바꾸기 전과 같다. C2·C3·F4를 플레이해 화살, 톱날, 불꽃, 무너지는 발판이 설정값대로 움직이고 몬스터가 순찰, 감지, 추격, 공격을 한다. 고정 맵에 없는 가시 머리, 철퇴, 불 함정은 플레이 중에 만들어 확인했다.
 
+### 4.139 Animator 값 전달 방식 통일
+
+- `AgentAnimator`, `PlayerAnimator`, `GroundedMonsterAnimator`, `FlyingMonsterAnimator`가 enum과 Dictionary로 찾던 파라미터 해시를 보스처럼 `int` 필드로 바꿨다. enum 10개와 공통 등록·설정 함수 6개를 없앴고, 밖에서 부르는 함수는 그대로다.
+- 파라미터 이름이 비었거나 틀리면 예외 대신 Unity의 경고가 나온다. 지금 데이터 에셋에는 빈 이름이 없다.
+- **확인:** Agent Prefab 14종에서 모든 함수를 불러(202회) 바뀐 Animator 값이 이전과 같다. Player의 이동, 점프, 콤보, 공중 공격, 대시, 벽 붙기, 피격, 사망 모션의 순서가 이전과 같고, 일반 몬스터 7종의 모션과 값도 이전에 나온 것이 모두 나온다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.

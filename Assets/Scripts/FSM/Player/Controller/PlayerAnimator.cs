@@ -1,73 +1,41 @@
 namespace ProjectRE
 {
-    using System.Collections.Generic;
-
-    public enum PlayerAnimationBoolType
-    {
-        Grounded,
-        Jump,
-        Fall,
-        Attack,
-        Dash,
-        WallSlide,
-        FinisherUnlocked,
-    }
-
-    public enum PlayerAnimationFloatType
-    {
-        MoveSpeed,
-    }
-
-    public enum PlayerAnimationIntType
-    {
-        AttackType,
-        ComboStep,
-    }
-
-    public enum PlayerAnimationTriggerType
-    {
-        Combo,
-    }
+    using UnityEngine;
 
     public class PlayerAnimator : AgentAnimator, IGroundedAnimation, IAirborneAnimation, IComboAnimation, IDashAnimation, IWallSlideAnimation
     {
-        private readonly Dictionary<PlayerAnimationBoolType, int> _boolParameters = new();
-        private readonly Dictionary<PlayerAnimationFloatType, int> _floatParameters = new();
-        private readonly Dictionary<PlayerAnimationIntType, int> _intParameters = new();
-
-        private readonly Dictionary<PlayerAnimationTriggerType, int> _triggerParameters = new();
+        private int _grounded, _moveSpeed, _jump, _fall, _dash, _wallSlide;
+        private int _attacking, _attackType, _comboStep, _finisherUnlocked, _combo;
 
         public override void Initialize()
         {
             base.Initialize();
-            var playerData = (PlayerAnimationDataSO)_animationData;
-
-            Register(_boolParameters, PlayerAnimationBoolType.Grounded, playerData.IsGroundedBool);
-            Register(_boolParameters, PlayerAnimationBoolType.Jump, playerData.IsJumpBool);
-            Register(_boolParameters, PlayerAnimationBoolType.Fall, playerData.IsFallBool);
-            Register(_boolParameters, PlayerAnimationBoolType.Attack, playerData.IsAttackBool);
-            Register(_boolParameters, PlayerAnimationBoolType.Dash, playerData.IsDashBool);
-            Register(_boolParameters, PlayerAnimationBoolType.WallSlide, playerData.IsWallSlideBool);
-            Register(_boolParameters, PlayerAnimationBoolType.FinisherUnlocked, playerData.IsFinisherUnlockedBool);
-            Register(_floatParameters, PlayerAnimationFloatType.MoveSpeed, playerData.MoveSpeedFloat);
-            Register(_intParameters, PlayerAnimationIntType.AttackType, playerData.AttackTypeInt);
-            Register(_intParameters, PlayerAnimationIntType.ComboStep, playerData.ComboStepInt);
-            Register(_triggerParameters, PlayerAnimationTriggerType.Combo, playerData.ComboTrigger);
+            var data = (PlayerAnimationDataSO)_animationData;
+            _grounded = Animator.StringToHash(data.IsGroundedBool);
+            _moveSpeed = Animator.StringToHash(data.MoveSpeedFloat);
+            _jump = Animator.StringToHash(data.IsJumpBool);
+            _fall = Animator.StringToHash(data.IsFallBool);
+            _dash = Animator.StringToHash(data.IsDashBool);
+            _wallSlide = Animator.StringToHash(data.IsWallSlideBool);
+            _attacking = Animator.StringToHash(data.IsAttackBool);
+            _attackType = Animator.StringToHash(data.AttackTypeInt);
+            _comboStep = Animator.StringToHash(data.ComboStepInt);
+            _finisherUnlocked = Animator.StringToHash(data.IsFinisherUnlockedBool);
+            _combo = Animator.StringToHash(data.ComboTrigger);
         }
 
-        public void SetGrounded(bool value) => SetBool(_boolParameters, PlayerAnimationBoolType.Grounded, value);
-        public void SetMoveSpeed(float value) => SetFloat(_floatParameters, PlayerAnimationFloatType.MoveSpeed, value);
-        public void SetJump(bool value) => SetBool(_boolParameters, PlayerAnimationBoolType.Jump, value);
-        public void SetFall(bool value) => SetBool(_boolParameters, PlayerAnimationBoolType.Fall, value);
-        public void SetAttack(bool value) => SetBool(_boolParameters, PlayerAnimationBoolType.Attack, value);
-        public void SetAttackType(int attackType) => SetInteger(_intParameters, PlayerAnimationIntType.AttackType, attackType);
+        public void SetGrounded(bool value) => _anim.SetBool(_grounded, value);
+        public void SetMoveSpeed(float value) => _anim.SetFloat(_moveSpeed, value);
+        public void SetJump(bool value) => _anim.SetBool(_jump, value);
+        public void SetFall(bool value) => _anim.SetBool(_fall, value);
+        public void SetDash(bool value) => _anim.SetBool(_dash, value);
+        public void SetWallSlide(bool value) => _anim.SetBool(_wallSlide, value);
 
-        public void SetComboStep(int step) => SetInteger(_intParameters, PlayerAnimationIntType.ComboStep, step);
-        public void SetFinisherUnlocked(bool value) => SetBool(_boolParameters, PlayerAnimationBoolType.FinisherUnlocked, value);
-        public void SetComboTrigger() => Trigger(_triggerParameters, PlayerAnimationTriggerType.Combo);
-        public void ResetComboTrigger() => ResetTrigger(_triggerParameters, PlayerAnimationTriggerType.Combo);
-        public void SetDash(bool value) => SetBool(_boolParameters, PlayerAnimationBoolType.Dash, value);
-
-        public void SetWallSlide(bool value) => SetBool(_boolParameters, PlayerAnimationBoolType.WallSlide, value);
+        public void SetAttack(bool value) => _anim.SetBool(_attacking, value);
+        public void SetAttackType(int attackType) => _anim.SetInteger(_attackType, attackType);
+        public void SetComboStep(int step) => _anim.SetInteger(_comboStep, step);
+        public void SetFinisherUnlocked(bool value) => _anim.SetBool(_finisherUnlocked, value);
+        public void SetComboTrigger() => _anim.SetTrigger(_combo);
+        public void ResetComboTrigger() => _anim.ResetTrigger(_combo);
     }
 }

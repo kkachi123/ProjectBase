@@ -86,7 +86,37 @@ flowchart LR
 - 몬스터와 보스의 공격 State는 모션 완료를 Handler에 전달한다. Player는 이벤트 전이에서 접지 여부로 지상 또는 낙하 상태를 고른다.
 - Player는 `OnDeathFinished()`에서 오브젝트를 제거하지 않고 Run 실패를 알린다.
 
-[AgentController](../../../Assets/Scripts/FSM/Agent/Controller/AgentController.cs) · [AgentStateFactory](../../../Assets/Scripts/FSM/Agent/StateControl/AgentStateFactory.cs) · [AgentStateBase](../../../Assets/Scripts/FSM/Agent/StateControl/AgentStateBase.cs)
+### 모션 값 전달
+
+State와 공격은 `SetAttack`, `SetMoveSpeed` 같은 함수만 부르고, Agent별 Animator 부품이 실제 Unity Animator에 값을 넣는다.
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction TB
+    AgentAnimator <|-- PlayerAnimator
+    AgentAnimator <|-- GroundedMonsterAnimator
+    AgentAnimator <|-- FlyingMonsterAnimator
+    AgentAnimator <|-- BossAnimator
+```
+
+| 클래스 | 전달하는 값 |
+| --- | --- |
+| `AgentAnimator` | 모든 Agent의 피격과 사망 |
+| `PlayerAnimator` | 이동, 점프, 낙하, 대시, 벽 붙기, 공격과 콤보 |
+| `GroundedMonsterAnimator` | 이동, 공격, 공격 단계 |
+| `FlyingMonsterAnimator` | 공격, 공격 단계 |
+| `BossAnimator` | 등장, 공격, 공격 단계. 파생 클래스는 [보스](#보스)에 있다. |
+
+- 파라미터 이름은 각 `AnimationDataSO`에 있다. `Initialize()`에서 이름을 해시로 바꿔 클래스의 `int` 필드에 담고, 각 함수는 그 필드로 값을 넣는다.
+- 새 파라미터는 데이터 SO의 이름, 해시 필드, 함수를 하나씩 더해 추가한다.
+- Animator에 없는 이름을 쓰면 값이 들어가지 않고 Console에 경고가 나온다.
+
+[AgentController](../../../Assets/Scripts/FSM/Agent/Controller/AgentController.cs) · [AgentAnimator](../../../Assets/Scripts/FSM/Agent/Controller/AgentAnimator.cs) · [AgentStateFactory](../../../Assets/Scripts/FSM/Agent/StateControl/AgentStateFactory.cs) · [AgentStateBase](../../../Assets/Scripts/FSM/Agent/StateControl/AgentStateBase.cs)
 
 ## Player
 

@@ -72,7 +72,7 @@ F6의 나머지와 F7~F9는 유지하기로 한 코드라 포함하지 않는다
 
 - [x] **1. 파일 형식:** `namespace`(13개)와 들여쓰기(51개), 빠진 접근 제한자, `#region`, 줄 끝 주석을 맞춘다.
 - [x] **2. 필드 이름:** 비공개 필드 92개를 `_이름`으로 바꾸고, Prefab 22개와 `Castle_C2`, `Castle_C3`, `Forest_F4`에 저장된 이름을 함께 바꾼다. 공격 기반 클래스의 `protected` 필드 7개는 속성으로 바꾼다.
-- [ ] **3. Animator 값 전달:** `AgentAnimator`, `PlayerAnimator`, `GroundedMonsterAnimator`, `FlyingMonsterAnimator`를 보스처럼 해시 필드로 바꾼다.
+- [x] **3. Animator 값 전달:** `AgentAnimator`, `PlayerAnimator`, `GroundedMonsterAnimator`, `FlyingMonsterAnimator`를 보스처럼 해시 필드로 바꾼다.
 - [ ] **4. 탄환 발사:** 한 발을 만들어 정한 방향으로 쏘는 `ProjectileLauncher2D`를 두고 비행·지상 몬스터의 투사체 공격이 함께 쓴다.
 
 **검증:** 컴파일 오류와 빠진 스크립트가 없고, Scene과 Prefab의 값이 이전과 같다. 몬스터 투사체와 Player·몬스터 모션이 이전과 같다. 숲에서 엔딩까지 주요 흐름이 정상이다.
