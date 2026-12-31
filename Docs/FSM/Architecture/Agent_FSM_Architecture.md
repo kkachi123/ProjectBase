@@ -502,6 +502,7 @@ classDiagram
     direction LR
     BossArenaBarriers --> BossArenaLock : 잠금 구독
     BossArenaCamera --> BossArenaLock : 잠금 구독
+    BossArenaBgm --> BossArenaLock : 잠금 구독
     BossArenaLock --> BossEngagement : 교전 상태 구독
     AgentDamageFlash --> Health : 피해 알림 구독
 ```

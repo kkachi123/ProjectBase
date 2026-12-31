@@ -32,7 +32,7 @@
 | 구분 | 클래스 | 역할 |
 | --- | --- | --- |
 | 구역 | `BossArenaLock` | 전투 구역이 잠겨 있는지 정한다. 첫 보스와 교전하면 잠그고, 마지막 보스가 쓰러지거나 Player가 죽으면 푼다 |
-| 전환 | `ThroneHallCollapse` | 왕이 사라지면 배경을 폭풍으로 바꾸고 거인을 켠다 |
+| 전환 | `ThroneHallCollapse` | 왕이 사라지면 배경을 폭풍으로, 배경음을 거인전 곡(`BGM_FallenGiant`)으로 바꾸고 거인을 켠다 |
 | 구성 | `RootedBossCombatSetup` | 움직이지 않고 돌아서지도 않는 보스의 부품을 공용 보스 실행에 연결한다 |
 | 모션 | `TwoHandedBossAnimator`, `TwoHandedBossAnimationDataSO` | 공통 모션 값에 어느 손으로 치는지를 더한다 |
 | 피격 | `BossHitPart` | 손이나 머리가 받은 피해를 본체 체력에 넘긴다 |

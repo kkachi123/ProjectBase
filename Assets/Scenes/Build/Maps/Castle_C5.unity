@@ -2540,7 +2540,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1038306ec69d4da4189877cb1365d1ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.SceneBgm
-  _bgm: {fileID: 11400000, guid: 439fdfe0cffe53844adb649490407128, type: 2}
+  _bgm: {fileID: 11400000, guid: d9fc4f95508d2ca4b8693202cf428702, type: 2}
 --- !u!1 &952329929
 GameObject:
   m_ObjectHideFlags: 0
@@ -3530,6 +3530,7 @@ GameObject:
   - component: {fileID: 1380312548}
   - component: {fileID: 1380312550}
   - component: {fileID: 1380312549}
+  - component: {fileID: 1380312551}
   m_Layer: 0
   m_Name: BossArena
   m_TagString: Untagged
@@ -3674,6 +3675,7 @@ MonoBehaviour:
     amplitude: 0.5
     duration: 0.8
   _sound: {fileID: 11400000, guid: 4f2c6591916fd4943be81e0d802d0c9e, type: 2}
+  _giantBgm: {fileID: 11400000, guid: 172e387db658a234b8ecfd4fa77c3d41, type: 2}
 --- !u!114 &1380312550
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3690,6 +3692,20 @@ MonoBehaviour:
   _boss: {fileID: 1772011767}
   _visual: {fileID: 1772011768}
   _remains: {fileID: 1787396182}
+--- !u!114 &1380312551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1380312540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7e17f5ae1240b8488b2832adb1b52f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossArenaBgm
+  _lock: {fileID: 1380312548}
+  _battle: {fileID: 11400000, guid: 439fdfe0cffe53844adb649490407128, type: 2}
 --- !u!1 &1403545720
 GameObject:
   m_ObjectHideFlags: 0
