@@ -9584,6 +9584,37 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+--- !u!1 &5644236889219861398
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6816057395491043971}
+  m_Layer: 9
+  m_Name: Focus
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6816057395491043971
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5644236889219861398}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 2.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3811005600776175861}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6486683030540761018
 GameObject:
   m_ObjectHideFlags: 0
@@ -9606,11 +9637,11 @@ GameObject:
   - component: {fileID: 7206606881585521485}
   - component: {fileID: 8652503922591570734}
   - component: {fileID: 927468644407453019}
-  - component: {fileID: 6745010517778148193}
   - component: {fileID: 1686075041475071141}
   - component: {fileID: 262005326105718785}
   - component: {fileID: 7395131380626720808}
   - component: {fileID: 6948429575293387892}
+  - component: {fileID: 2109573034227657832}
   m_Layer: 9
   m_Name: Cinder
   m_TagString: Untagged
@@ -9628,11 +9659,12 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: -1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6516148162128414932}
   - {fileID: 8991806817560186833}
+  - {fileID: 3811005600776175861}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &7566495647118114638
@@ -9887,19 +9919,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.MonsterSoundEmitter
   _hurt: {fileID: 11400000, guid: 2bd9357907e374b4dbde54bd67aa8adb, type: 2}
   _death: {fileID: 11400000, guid: 93e8eac38f4c66a43809c8dc6554a109, type: 2}
---- !u!114 &6745010517778148193
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6486683030540761018}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4b457075e5bb1de42ba43d8acc412956, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossEngageSoundEmitter
-  _engage: {fileID: 11400000, guid: 6c40064273040dd459f6b54899bc6174, type: 2}
 --- !u!114 &1686075041475071141
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9913,6 +9932,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossEngagement
   _preparationTime: 1
+  _entranceShot: {fileID: 8254747217126090775}
 --- !u!114 &262005326105718785
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9927,6 +9947,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossHealthBarSource
   _profile: {fileID: 11400000, guid: bd23dea39a9d77a47a0a8fea1bdbfab3, type: 2}
   _showIntroCaption: 0
+  _introCaptionTime: 1.5
   _hideDelayAfterDeath: 1
 --- !u!114 &7395131380626720808
 MonoBehaviour:
@@ -9959,6 +9980,18 @@ MonoBehaviour:
   _speed: 2.5
   _startDistance: 4.8
   _stopDistance: 3.8
+--- !u!114 &2109573034227657832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6486683030540761018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1016c5f0adaadf4283fa4852ceb0410, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossEntranceMotion
 --- !u!1 &7454572526942754126
 GameObject:
   m_ObjectHideFlags: 0
@@ -12532,6 +12565,7 @@ GameObject:
   - component: {fileID: 5125096539790722256}
   - component: {fileID: 3349653117336555241}
   - component: {fileID: 7944960156894980145}
+  - component: {fileID: 8501362946777273937}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -12680,6 +12714,120 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c0ee375dafab9843851e7d0eb7a6599, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.AnimationSoundRelay
+--- !u!114 &8501362946777273937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8684973751456314009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44839c410ef4d9c40bb4a13f0a773992, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.AnimationShakeRelay
+  _shakes:
+  - amplitude: 0.35
+    duration: 0.8
+--- !u!1 &9013511315158683055
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3811005600776175861}
+  - component: {fileID: 3600500298026134101}
+  - component: {fileID: 8254747217126090775}
+  m_Layer: 9
+  m_Name: EntranceShot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3811005600776175861
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9013511315158683055}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6816057395491043971}
+  - {fileID: 2179240936226547635}
+  m_Father: {fileID: 7298775182392067276}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3600500298026134101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9013511315158683055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca415a329fcc3134d8ae62d0a054882f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.CameraFocusShot
+  _focus: {fileID: 6816057395491043971}
+  _dolly: {fileID: 2179240936226547635}
+  _startDelay: 0.2
+  _moveTime: 0.7
+  _holdTime: 2.7
+  _returnTime: 0.7
+--- !u!114 &8254747217126090775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9013511315158683055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d184fb6fdc598746b0af9523db9cc95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossEntranceShot
+  _profile: {fileID: 11400000, guid: bd23dea39a9d77a47a0a8fea1bdbfab3, type: 2}
+  _revealTime: 0.6
+  _readyDelay: 0.5
+--- !u!1 &9119335518583885994
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2179240936226547635}
+  m_Layer: 9
+  m_Name: Dolly
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2179240936226547635
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9119335518583885994}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3811005600776175861}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &9190997623548878454
 GameObject:
   m_ObjectHideFlags: 0

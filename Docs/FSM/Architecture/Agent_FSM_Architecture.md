@@ -388,12 +388,12 @@ classDiagram
 
 `BossEngagement`는 시점 네 개를 나눠 알린다. `BossEntranceShot`이 없거나 이미 만난 보스면 앞의 세 개가 동시에 일어난다.
 
-| 시점 | 신호 | 받는 쪽 | 대사제의 첫 만남 |
-| --- | --- | --- | --- |
-| 구역 잠금 | `IsEngaged` | 장벽과 닫히는 소리, 카메라 경계, 전투 배경음 | 0초. 조작을 멈추고 카메라가 보스에게 간다 |
-| 등장 시작 | `IsEntering`, 처음 한 번 `EntranceStarted` | 등장 모션, 등장음 | 0.9초. 카메라가 도착한 때 |
-| 이름 공개 | 처음 한 번 `Revealed` | 체력 바, 이름 자막 | 3.5초. 변신이 끝난 때 |
-| 전투 준비 | `IsReady` | FSM의 공격과 걷기 | 6초. 조작이 풀리고 0.5초 뒤 |
+| 시점 | 신호 | 받는 쪽 | 대사제의 첫 만남 | 잿불 악마의 첫 만남 |
+| --- | --- | --- | --- | --- |
+| 구역 잠금 | `IsEngaged` | 장벽과 닫히는 소리, 카메라 경계, 전투 배경음 | 0초. 조작을 멈추고 카메라가 보스에게 간다 | 0초. 같다 |
+| 등장 시작 | `IsEntering`, 처음 한 번 `EntranceStarted` | 등장 모션, 등장음 | 0.9초. 카메라가 도착한 때 | 0.9초. 웅크리기 시작한 때 |
+| 이름 공개 | 처음 한 번 `Revealed` | 체력 바, 이름 자막 | 3.5초. 변신이 끝난 때 | 1.5초. 울부짖기 시작한 때 |
+| 전투 준비 | `IsReady` | FSM의 공격과 걷기 | 6초. 조작이 풀리고 0.5초 뒤 | 4.9초. 조작이 풀리고 0.5초 뒤 |
 
 **패턴 사이의 걷기**
 
@@ -517,7 +517,7 @@ classDiagram
 | `StationaryBossCombatSetup` · `BossWarpMotor2D` | 걷지 않는 보스의 부품을 연결한다. 접지를 확인하지 않고 Animator가 `Idle`이면 공격을 시작할 수 있다. Motor는 몸을 멈추고, Player 쪽을 보게 하고, 정한 자리로 바로 옮기고, 바닥까지 내린다. 바닥 높이는 맵에 놓인 자리다. 사라진 동안에는 몸통 판정을 끈다. |
 | `RootedBossCombatSetup` | 한자리에 고정되어 돌아서지 않는 보스(거인)의 부품을 연결한다. Motor와 몸통 Collider가 없고, 손의 타격은 `AgentMeleeHitHandler2D`로 판정한다. 공격과 그로기는 Animator가 `Idle`일 때만 시작한다. |
 | `BossHitPart` | 몸의 한 부위가 받은 피해를 본체 `Health`에 넘긴다. 부위의 위치와 맞을 수 있는 때는 클립이 Collider로 정한다. |
-| `AnimationShakeRelay` | 클립의 `Shake` Event가 고른 번호의 화면 흔들림을 재생한다. 거인의 손 짚기와 벼락, 폭발, 번개 내려찍기, 심장 방전에 쓴다. |
+| `AnimationShakeRelay` | 클립의 `Shake` Event가 고른 번호의 화면 흔들림을 재생한다. 거인의 손 짚기와 벼락, 폭발, 번개 내려찍기, 심장 방전, 잿불 악마의 등장에 쓴다. |
 | `BossAnimator` · `BossAnimationDataSO` | 모든 보스가 쓰는 등장(`IsEntered`), 공격, 공격 안의 단계(`AttackStep`) 모션 값과 `Idle` 복귀 확인을 맡는다. 걷지 않는 보스는 이 클래스를 그대로 붙인다. 파라미터 이름은 데이터 SO에서 읽는다. |
 | `GroundedBossAnimator` | 지상 보스의 걷기·도약·착지 모션 값을 더한다. |
 | `TwoHandedBossAnimator` · `TwoHandedBossAnimationDataSO` | 두 손을 나눠 쓰는 보스(거인)가 오른손으로 치는지(`IsRightHand`)를 더한다. |
@@ -586,7 +586,7 @@ stateDiagram-v2
 
 ### 보스의 등장
 
-대사제는 의식 모습으로 기다리다가 교전이 시작되면 정령으로 변하고, 왕은 왕좌에 앉아 있다가 일어나 돌아선다. State는 등장 내내 `Idle`이고 모습은 Animator만 바꾼다. Animator가 `Idle`에 이르러야 공격을 예약하므로 등장 중에는 공격하지 않는다.
+대사제는 의식 모습으로 기다리다가 교전이 시작되면 정령으로 변하고, 왕은 왕좌에 앉아 있다가 일어나 돌아선다. 잿불 악마는 서 있다가 몸을 웅크린 뒤 울부짖는다. State는 등장 내내 `Idle`이고 모습은 Animator만 바꾼다. Animator가 `Idle`에 이르러야 공격을 예약하므로 등장 중에는 공격하지 않는다.
 
 ```mermaid
 stateDiagram-v2
@@ -598,6 +598,8 @@ stateDiagram-v2
     Change --> Idle : 모션 종료
     Idle --> Death : 사망
 ```
+
+잿불 악마는 `Wait` → `Entrance` → `Idle`로 순서가 같다. `Entrance` 클립은 포효 공격의 몸동작에서 불길과 공격 Event를 뺀 것이다. 울음소리와 화면 흔들림은 입을 벌리는 장의 Event가 내고, 재도전 때도 나온다. 등장 모션에 돌아서는 그림이 없으므로, 입구가 있는 왼쪽을 보도록 Prefab의 처음 방향을 정했다.
 
 왕도 같은 순서이며 Animator의 상태 이름만 다르다. 사망은 무너짐과 쓰러짐 두 모션을 차례로 잇는다.
 
