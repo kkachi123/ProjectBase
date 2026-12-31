@@ -22,10 +22,8 @@ namespace ProjectRE
             if (parameter != 1 || _fired) return;
             _fired = true;
             Vector2 origin = Context.Owner.position;
-            Vector2 start = origin + Direction * SpawnOffset;
-            float angle = Mathf.Atan2(Direction.y, Direction.x) * Mathf.Rad2Deg;
-            var projectile = Instantiate(Projectile.Prefab, start, Quaternion.Euler(0f, 0f, angle));
-            projectile.Initialize(Projectile, Direction, Hits[0].damage, Context.TargetMask, origin);
+            ProjectileLauncher2D.Launch(Projectile, origin + Direction * SpawnOffset, Direction, Hits[0].damage,
+                Context.TargetMask, origin);
         }
     }
 }

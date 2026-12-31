@@ -31,10 +31,8 @@ namespace ProjectRE
         /// <summary>시전 모션의 발사 Event에서 투사체 생성.</summary>
         public override void OnFrame(int intParameter)
         {
-            Vector2 start = GetSpawnPosition();
-            float angle = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg;
-            var projectile = Instantiate(Projectile.Prefab, start, Quaternion.Euler(0f, 0f, angle));
-            projectile.Initialize(Projectile, _direction, Hits[0].damage, _targetMask, Motor.transform.position);
+            ProjectileLauncher2D.Launch(Projectile, GetSpawnPosition(), _direction, Hits[0].damage, _targetMask,
+                Motor.transform.position);
         }
 
         private Vector2 GetSpawnPosition()

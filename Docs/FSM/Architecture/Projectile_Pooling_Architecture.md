@@ -2,7 +2,7 @@
 
 잿불 악마의 어깨 Fireball과 대사제의 성화 탄환은 씬과 탄환 Prefab을 기준으로 풀을 공유한다. 발사자는 준비와 발사 시점을 정하고, 풀은 탄환의 대여·반환과 씬 종료 시 정리를 담당한다.
 
-잿불 악마가 던지는 불덩이와 왕의 검기, Flying Eye 탄환(`AgentProjectile2D`)은 발사 때 `Instantiate()`, 소멸 모션 뒤 `Destroy()`한다. 어깨 Fireball은 착지 한 번에 여러 발을 준비해 순차 발사하므로 소멸한 인스턴스를 다음 발사에서 다시 쓴다. 도입 과정은 [보스 Controller 책임 분리·투사체 풀](../../Portfolio/ProjectRE/Boss_Controller_Refactoring.md#3-어깨-탄환과-씬-단위-objectpool)에 있다.
+잿불 악마가 던지는 불덩이와 왕의 검기, 일반 몬스터의 탄환(`AgentProjectile2D`)은 발사 때 `Instantiate()`, 소멸 모션 뒤 `Destroy()`한다. 어깨 Fireball은 착지 한 번에 여러 발을 준비해 순차 발사하므로 소멸한 인스턴스를 다음 발사에서 다시 쓴다. 도입 과정은 [보스 Controller 책임 분리·투사체 풀](../../Portfolio/ProjectRE/Boss_Controller_Refactoring.md#3-어깨-탄환과-씬-단위-objectpool)에 있다.
 
 ## 규칙
 
@@ -120,6 +120,23 @@ classDiagram
 | --- | --- |
 | `FirePillarPool` | 요청한 자리에 기둥을 놓고 타고 있는 기둥을 기억한다. 공격이 도중에 끝나면 한꺼번에 끈다. |
 | `FirePillar2D` | Clip Event에 맞춰 판정을 켜고 끄고, 닿은 대상에게 한 번 피해를 준다. 솟는 순간 소리를 낸다. 다 꺼지면 풀에 알린다. |
+
+**몬스터의 한 발:** 플라잉아이, 유령, 푸른 마법사, 버섯이 쓴다. 공격 SO가 위치와 방향을 정하고 `ProjectileLauncher2D`가 새로 만들어 쏜다. 한 번에 한 발뿐이라 풀을 쓰지 않는다.
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    FlyingProjectileAttackSO --> ProjectileLauncher2D : 발사 요청
+    GroundedMonsterProjectileAttackSO --> ProjectileLauncher2D : 발사 요청
+    ProjectileLauncher2D --> AgentProjectile2D : 생성·방향·피해
+```
+
+보스의 검기와 전류는 탄환을 돌리지 않고 좌우로 뒤집으므로 이 클래스를 쓰지 않고 각 후속 공격 SO가 만든다.
 
 **충격파:** 왕의 도약이 착지할 때 `GroundShockwave2D`를 둘만 만든다. 한 번에 두 개뿐이라 풀 없이 생성하고, 모션이 끝나면 스스로 제거한다.
 
