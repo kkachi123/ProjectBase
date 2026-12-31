@@ -88,10 +88,10 @@ classDiagram
 | `PooledBulletEmitter2D` | 준비 → 펼침 → 순차 발사 일정을 관리하고, 발사 순간 대상 위치를 조준한다. 조준 대상이 없어지면 남은 준비탄을 풀로 돌려보낸다. |
 | `BulletFormation2D` | 배치 기준 Transform의 로컬 좌표로 두 기준점 사이 반원 위 출발·도착 위치를 계산하고, 지형에 묻히지 않게 제한한다. 벽 검사 반지름에는 기준과 Prefab 스케일을 반영한다. |
 | `SceneProjectilePool` | `(Scene, PooledProjectile2D Prefab)` 키로 풀을 조회한다. `ObjectPool<PooledProjectile2D>`를 통해 인스턴스를 생성·대여·회수한다. |
-| `AgentProjectile2D` | 발사 후 이동, 수명, 충돌과 피해를 처리한다. 발사·충돌 때 `ProjectileDataSO`의 발사음·적중음을 재생한다. 소멸 모션이 끝나면 `FinishProjectile()`을 호출하며 기본 구현은 오브젝트를 파괴한다. |
+| `AgentProjectile2D` | 발사 후 이동, 수명, 충돌과 피해를 처리한다. 방향을 받으면 설정한 속도로 직진하고, `ProjectileCurve`를 받으면 그 길과 시간을 따르며 진행 방향으로 돈다. 발사·충돌 때 `ProjectileDataSO`의 발사음·적중음을 재생한다. 소멸 모션이 끝나면 `FinishProjectile()`을 호출하며 기본 구현은 오브젝트를 파괴한다. |
 | `PooledProjectile2D` | `PrepareHeld()`로 대여한 탄환을 활성화하고 비행 모션부터 다시 재생한다. `FinishProjectile()`을 재정의해 자신을 대여한 풀에 반환한다. |
 
-**부채꼴 발사:** 준비탄을 보여 주지 않고 한 점에서 바로 쏘므로 `PooledBulletEmitter2D`를 거치지 않는다.
+**부채꼴 발사와 모이는 탄:** 준비탄을 보여 주지 않고 한 점에서 바로 쏘므로 `PooledBulletEmitter2D`를 거치지 않는다.
 
 ```mermaid
 ---
@@ -101,7 +101,7 @@ config:
 ---
 classDiagram
     direction LR
-    BossRadialVolleySO --> RadialProjectileLauncher2D : 발사 요청
+    BossVolleySO --> RadialProjectileLauncher2D : 발사 요청
     RadialProjectileLauncher2D --> SceneProjectilePool : 조회·대여
     RadialProjectileLauncher2D --> PooledProjectile2D : 배치·발사·소멸
     RadialProjectileLauncher2D --> Health : 쏜 보스의 사망 구독
@@ -110,7 +110,8 @@ classDiagram
 | 구성 | 책임 |
 | --- | --- |
 | `RadialShotPattern` | 가운데 방향, 탄 사이 각도, 탄 수로 각 탄의 방향을 계산한다. 보는 쪽에 따라 좌우가 뒤집힌다. |
-| `RadialProjectileLauncher2D` | 한 번에 쏘는 탄을 풀에서 빌려 같은 자리에 놓고 동시에 발사한다. 발사음은 한 번만 낸다. 쏜 보스가 쓰러지면 날아가던 탄에 `BeginDeath()`를 불러 끈다. 풀로 돌아간 탄은 지켜보지 않는다. 보스의 부품이 아니라 공격 SO가 만들어 쓰는 일반 클래스다. |
+| `ProjectileCurve` | 시작점, 목표, 옆으로 당기는 거리, 걸리는 시간으로 탄이 지날 위치와 각도를 계산한다. 목표를 지난 뒤에는 곧게 나아간다. |
+| `RadialProjectileLauncher2D` | 탄을 풀에서 빌려 쏘는 자리에 놓고 발사한다. 부채꼴은 한꺼번에, 곡선은 한 발씩 받는다. 부채꼴의 발사음은 한 번만 낸다. 쏜 보스가 쓰러지면 날아가던 탄에 `BeginDeath()`를 불러 끈다. 풀로 돌아간 탄은 지켜보지 않는다. 보스의 부품이 아니라 공격 SO가 만들어 쓰는 일반 클래스다. |
 | `ProjectileDirectionSprite` | 거인의 전기 구체에 붙는다. 켜질 때의 회전에서 방향을 읽어 맞는 그림을 고르고, 나머지 방향은 가로세로로 뒤집는다. 그림은 기울이지 않는다. 비행 그림만 맡고, 터지는 그림은 소멸 클립이 다른 렌더러로 재생한다. |
 
 **불기둥:** 대사제의 바닥 성화와 내리꽂기가 쓴다. 날아가지 않고 제자리에서 타므로 탄환 풀과 따로 둔다. `FirePillarPool`은 공격 SO의 실행본이 하나씩 만들고, 기둥은 보스가 있는 씬에 두어 씬과 함께 사라진다.
@@ -118,7 +119,7 @@ classDiagram
 | 구성 | 책임 |
 | --- | --- |
 | `FirePillarPool` | 요청한 자리에 기둥을 놓고 타고 있는 기둥을 기억한다. 공격이 도중에 끝나면 한꺼번에 끈다. |
-| `FirePillar2D` | Clip Event에 맞춰 판정을 켜고 끄고, 닿은 대상에게 한 번 피해를 준다. 다 꺼지면 풀에 알린다. |
+| `FirePillar2D` | Clip Event에 맞춰 판정을 켜고 끄고, 닿은 대상에게 한 번 피해를 준다. 솟는 순간 소리를 낸다. 다 꺼지면 풀에 알린다. |
 
 **충격파:** 왕의 도약이 착지할 때 `GroundShockwave2D`를 둘만 만든다. 한 번에 두 개뿐이라 풀 없이 생성하고, 모션이 끝나면 스스로 제거한다.
 
@@ -178,6 +179,7 @@ sequenceDiagram
 | 새 풀링 탄환 | `PooledProjectile2D`를 붙인 Prefab과 `ProjectileDataSO`를 만들고 사용법 1~2단계를 따른다. 풀은 첫 사용 때 자동으로 만들어진다. |
 | 다른 보스의 탄환 후속 공격 | `BossBulletAttackSO` 에셋을 만들어 주 공격 SO의 후속 슬롯에 넣고, 보스 루트에 `PooledBulletEmitter2D`를 둔다. |
 | 부채꼴로 쏘는 탄환 | `BossRadialVolleySO` 에셋에 탄환 설정 SO를 넣는다. 발사기를 Prefab에 붙이지 않는다. |
+| 한 점에 모이는 탄환 | `BossConvergingVolleySO` 에셋에 탄환 설정 SO를 넣는다. 속도 대신 모이는 시간을 정한다. |
 | 새 배치 모양 | `BulletFormation2D`의 좌표 계산만 바꾼다. 발사 일정은 고치지 않는다. |
 
 [공용 투사체 소스](../../../Assets/Scripts/Projectile/AgentProjectile2D.cs) · [풀 반환 소스](../../../Assets/Scripts/Projectile/PooledProjectile2D.cs) · [공격 전략과 SO](Attack_Strategy_Architecture.md)

@@ -151,7 +151,7 @@ classDiagram
     BossAttackSequenceSO --> BossAttackSO : 단계 순서
     BossAttackSO --> BossFollowUpAttackSO : 후속 공격
     BossAttackSO <|-- GroundedBossBoxAttackSO
-    BossAttackSO <|-- BossRadialVolleySO
+    BossAttackSO <|-- BossVolleySO
     BossAttackSO <|-- BossWarpAttackSO
     BossAttackSO <|-- BossPillarRowSO
     BossWarpAttackSO <|-- BossTeleportSO
@@ -207,8 +207,8 @@ flowchart LR
 | 성화 탄환 → 바닥 성화 | 5발 한 번 → 불기둥 | 2 |
 | 바닥 성화 | 불기둥 | 1 |
 | 순간이동 내리꽂기 | 사라짐 → 겨눔 → 하강 → 꽂힘 | 1, 2 |
-| 특수 패턴(짧게) | 텔레포트(오른쪽) → 부채꼴 발사 → 텔레포트(바닥) | 1 |
-| 특수 패턴 | 텔레포트(오른쪽) → 부채꼴 발사 → 텔레포트(왼쪽) → 부채꼴 발사 → 텔레포트(바닥) | 2 |
+| 특수 패턴(짧게) | 텔레포트(오른쪽) → 모이는 탄 → 텔레포트(바닥) | 1 |
+| 특수 패턴 | 텔레포트(오른쪽) → 모이는 탄 → 텔레포트(왼쪽) → 모이는 탄 → 텔레포트(바닥) | 2 |
 
 `CurrentPhase`는 그로기 뒤 `BossPhaseChangeState`가 2페이즈로 바꾼다. 모든 패턴에 거리 제한이 없다. 첫 공격이 서로 달라 같은 패턴이 연달아 나오지 않는다.
 
@@ -266,7 +266,9 @@ flowchart LR
 - **투사체 경고** `BossAttackSO`는 장착한 모든 후속 전략을 주 공격 실행본마다 복제하고 주 공격과 함께 해제한다. `BossLaneProjectileFollowUpSO`는 하단·중단·상단 중 한 곳을 비우고 두 발사 위치를 저장한다. `BoxCast`로 장애물까지 계산한 두 경로를 `AttackRangeIndicator2D` 한 개로 표시한다. 발사와 취소 때 두 경고를 함께 지운다.
 - **불덩이 발사** 던지는 순간 불덩이 두 개가 손 앞(앞 3.8)에서 각자 정해진 높이로 바로 날아간다. 탄은 왕의 검기와 같은 `AgentProjectile2D`다. 불덩이의 판정 높이는 1.2다. 하단을 비울 때는 보스 원점 기준 높이 2.1부터, 상단을 비울 때는 0.05부터 두 불덩이를 붙인다. 중단을 비울 때는 0.05~1.25와 4.2~5.4에 발사한다. 상단을 비울 때 넘을 높이는 2.45로, 끝까지 누른 점프(정점 2.93)로 Dash 없이 넘는다. 보스에서 약 2.6유닛 안쪽에는 불덩이가 지나지 않는다. 발사음은 한 쌍당 한 번 재생한다. 각 불덩이는 속도 10으로 최대 2.4초간 직진하며 보스의 공격 종료와 독립적으로 충돌을 처리한다.
 - **검기** 왕의 검기는 잿불 악마와 같은 `BossLaneProjectileFollowUpSO`와 경로 표시를 쓴다. 두 줄은 칼날이 닿는 끝(앞 4.7)에서 나온다. C5의 바닥은 0.065유닛 위까지 접촉으로 처리되어 `Ground Clearance`를 0.1로 둔다.
-- **부채꼴 발사** `BossRadialVolleySO`는 대사제의 성화와 거인의 심장 방전이 함께 쓴다. 공격을 시작할 때 `BossAttackContext.Face`로 Player 쪽을 본다. 돌아서지 않는 거인은 이 동작을 비워 둔다. 쏘는 자리는 보스의 몸을 따라 뒤집힌다. 발사 프레임에 첫 발사를 한 뒤 정한 간격으로 되풀이한다. 마지막 발사에서 `AttackStep`을 1로 바꿔, 반복하던 시전 모션을 마무리 모션으로 넘긴다. 모션 종료 신호에서 끝난다. 공격이 도중에 끝나면 남은 발사는 나가지 않고 이미 쏜 탄만 날아간다. 보스가 쓰러지면 날아가던 탄도 꺼진다. 심장 방전은 심장(오른쪽 0.5, 높이 2.8)에서 30도 간격으로 12개를 쏘고, 0.605초 뒤 20도 돌려 한 번 더 쏜다. 15도면 구역 양쪽 구석이 비어 서 있기만 해도 피해진다. 두 손은 들고 있는 동안 맞지 않는다.
+- **여러 발 쏘기** `BossVolleySO`가 부채꼴 발사와 모이는 탄의 공통 진행을 맡는다. 공격을 시작할 때 `BossAttackContext.Face`로 Player 쪽을 본다. 돌아서지 않는 거인은 이 동작을 비워 둔다. 쏘는 자리는 보스의 몸을 따라 뒤집힌다. 발사 프레임에 첫 발사를 한 뒤 정한 간격으로 되풀이한다. 마지막 발사에서 `AttackStep`을 1로 바꿔, 반복하던 시전 모션을 마무리 모션으로 넘긴다. 모션 종료 신호에서 끝난다. 공격이 도중에 끝나면 남은 발사는 나가지 않고 이미 쏜 탄만 날아간다. 보스가 쓰러지면 날아가던 탄도 꺼진다.
+- **부채꼴 발사** `BossRadialVolleySO`는 대사제의 성화 탄환과 거인의 심장 방전이 함께 쓴다. 공격을 시작할 때 정한 방향으로만 쏜다. 심장 방전은 심장(오른쪽 0.5, 높이 2.8)에서 30도 간격으로 12개를 쏘고, 0.605초 뒤 20도 돌려 한 번 더 쏜다. 15도면 구역 양쪽 구석이 비어 서 있기만 해도 피해진다. 두 손은 들고 있는 동안 맞지 않는다.
+- **모이는 탄** `BossConvergingVolleySO`는 대사제가 공중으로 텔레포트한 뒤 쓴다. 쏠 때마다 Player 쪽으로 돌아서서 그 순간의 위치를 기억하고, 5발을 한꺼번에 벌렸다가 1초 뒤 그 자리에 모은다. 1.1초 간격으로 네 번 쏜다. 다섯 발이 한 점에 모이고 Player는 맞은 뒤 0.5초 동안 무적이라, 한 번에 한 발만 맞는다. 가만히 서 있거나 보스 밑에 있으면 네 번 모두 맞고, 방향을 바꾸며 계속 걸으면 모두 피한다. `Spread`를 5 이상으로 넓히면 걸어서 피하지 못하는 때가 생긴다.
 - **순간이동 공통** `BossWarpAttackSO`는 사라지는 모션이 끝나면 몸통 판정을 끈다. 정한 시간 뒤 Player의 현재 위치에서 정한 만큼 떨어진 자리로 옮기고, 판정을 켜며 `AttackStep`을 1로 바꿔 나타나는 모션을 시작한다. 정한 쪽이 전투 구역 경계에 막히면 반대쪽에 나타난다. 사라진 동안 공격이 취소되면 그 자리에 다시 나타난다. 텔레포트 `BossTeleportSO`는 나타나는 모션이 끝나면 바로 마친다.
 - **내리꽂기** `BossDiveAttackSO`는 Player 위에 나타나 겨눈다. 겨누는 동안에는 자리를 바꾸지 않는다. 겨눔이 끝나면 바닥까지 내려가고, 닿는 순간 `AttackStep`을 2로 바꿔 꽂히는 모션을 시작하며 지팡이가 찍은 자리에 큰 불기둥을 세운다. 피해는 불기둥만 준다. 큰 불기둥은 바닥 성화와 같은 `FirePillar2D`이고, 불씨 예고가 없는 클립을 쓴다.
 - **바닥 성화** `BossPillarRowSO`는 바닥을 찍는 신호에서 시작해, 보스 뒤쪽 벽부터 Player 쪽 벽까지 같은 간격의 자리를 차례로 지나며 `FirePillarPool`에 불기둥을 요청한다. 정한 수마다 한 자리를 비우며, 비우는 자리는 공격할 때마다 무작위로 정한다. 찍는 모션이 끝나면 대기 그림으로 기다리다가 마지막 기둥이 꺼질 때 공격을 마친다. 공격이 도중에 끝나면 불씨는 지우고 솟은 기둥은 꺼지는 모션으로 넘긴다.
@@ -275,7 +277,7 @@ flowchart LR
 
 [BossAttackHandler](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackHandler.cs) · [BossAttackSequenceSO](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackSequenceSO.cs) · [BossAttackSequenceRunner](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackSequenceRunner.cs)
 
-**부채꼴 발사의 구성:** SO가 언제 쏠지를, 나머지 둘이 어느 쪽으로 어떻게 쏠지를 맡는다.
+**여러 발 쏘기의 구성:** 공통 부모가 언제 몇 번 쏠지를, 자식이 어디로 쏠지를 정한다. 탄을 꺼내 쏘는 일은 발사기가 맡는다.
 
 ```mermaid
 ---
@@ -284,14 +286,17 @@ config:
     hideEmptyMembersBox: true
 ---
 classDiagram
-    direction LR
-    BossRadialVolleySO --> BossAnimator : 마무리 모션 전환
-    BossRadialVolleySO --> BossAttackContext : 보는 방향 전환 요청
-    BossRadialVolleySO --> RadialProjectileLauncher2D : 발사 요청
-    RadialProjectileLauncher2D --> RadialShotPattern : 탄마다 방향 조회
+    direction TB
+    BossVolleySO --> BossAnimator : 마무리 모션 전환
+    BossVolleySO <|-- BossRadialVolleySO
+    BossVolleySO <|-- BossConvergingVolleySO
+    BossRadialVolleySO --> RadialShotPattern : 각도와 탄 수
+    BossRadialVolleySO --> RadialProjectileLauncher2D : 부채꼴로 발사 요청
+    BossConvergingVolleySO --> RadialProjectileLauncher2D : 한 발씩 발사 요청
+    BossConvergingVolleySO --> ProjectileCurve : 탄마다 길 지정
 ```
 
-[BossRadialVolleySO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossRadialVolleySO.cs) · [RadialShotPattern](../../../Assets/Scripts/Projectile/RadialShotPattern.cs) · [RadialProjectileLauncher2D](../../../Assets/Scripts/Projectile/RadialProjectileLauncher2D.cs)
+[BossVolleySO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossVolleySO.cs) · [BossRadialVolleySO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossRadialVolleySO.cs) · [BossConvergingVolleySO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossConvergingVolleySO.cs) · [ProjectileCurve](../../../Assets/Scripts/Projectile/ProjectileCurve.cs) · [RadialShotPattern](../../../Assets/Scripts/Projectile/RadialShotPattern.cs) · [RadialProjectileLauncher2D](../../../Assets/Scripts/Projectile/RadialProjectileLauncher2D.cs)
 
 **순간이동 공격의 구성:** 공통 부모가 사라져서 나타나기까지를, 자식이 그 뒤를 맡는다. 몸을 옮기는 일은 Motor가 한다.
 
@@ -376,6 +381,8 @@ classDiagram
 | 일반 몬스터 공격 | 이동 방식에 맞는 `EnemyAttackSO` 파생(지상·비행)을 만들어 장착한다. 기존 State·Handler는 고치지 않는다. |
 | 보스 공격·후속 공격 | `BossAttackSO` 또는 `BossFollowUpAttackSO` 파생을 만들어 슬롯에 장착한다. |
 | 다른 부채꼴 발사 | `BossRadialVolleySO` 에셋을 만들어 쏘는 자리, 각도, 탄 수, 반복을 정한다. 돌아서는 보스는 구성 클래스가 `BossAttackContext`에 돌아서는 동작을 넘긴다. |
+| 다른 모이는 탄 | `BossConvergingVolleySO` 에셋을 만들어 탄 수, 벌어지는 폭, 모이는 시간, 반복을 정한다. |
+| 여러 발을 다른 모양으로 쏘기 | `BossVolleySO` 파생을 만들어 한 번에 쏘는 `FireVolley`만 쓴다. 반복과 시전 마무리는 부모가 맡는다. |
 | 다른 자리로 텔레포트 | `BossTeleportSO` 에셋을 만들어 Player에서 떨어진 거리와 높이를 정한다. 코드는 고치지 않는다. |
 | 거인의 다른 손 타격 | `RootedBossStrikeSO` 에셋에 범위 목록을 정하고, 클립의 `OnFrame`에서 범위 번호와 -1을 부른다. 계속 맞힐지, 넉백, 적중 이펙트도 에셋에서 정한다. 코드는 고치지 않는다. |
 | 사라졌다가 나타나 하는 다른 공격 | `BossWarpAttackSO` 파생을 만들어 나타난 뒤의 동작만 쓴다. |

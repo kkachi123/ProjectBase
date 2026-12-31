@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f2eba0585963bc74d9d61f79b3c20a2d, type: 3}
-  m_Name: HighPriestAirVolley
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossRadialVolleySO
+  m_Script: {fileID: 11500000, guid: c132ad4f10792814aa47ea02e620c535, type: 3}
+  m_Name: HighPriestConvergingVolley
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossConvergingVolleySO
   _data:
     _hits:
     - damage: 0
@@ -20,15 +20,13 @@ MonoBehaviour:
   _startSound: {fileID: 0}
   _followUpAttack: {fileID: 0}
   _muzzleOffset: {x: 3, y: 2.9}
-  _pattern:
-    _centerAngle: 40
-    _angleStep: 22.5
-    _count: 5
-    _alternateTurn: 15
-  _repetitions: 5
-  _interval: 0.72
+  _repetitions: 4
+  _interval: 1.1
   _projectile: {fileID: 11400000, guid: 30fb6939549be0746b1fb93851c106ba, type: 2}
   _damage: 2
   _targetMask:
     serializedVersion: 2
     m_Bits: 256
+  _count: 5
+  _spread: 4
+  _travelTime: 1

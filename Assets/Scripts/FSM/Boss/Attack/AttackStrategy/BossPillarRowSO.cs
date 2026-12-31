@@ -17,8 +17,8 @@ namespace ProjectRE
         [SerializeField] private FirePillar2D _pillar;
         [SerializeField, Min(0f)] private float _damage = 2f;
         [SerializeField] private LayerMask _targetMask;
-        [SerializeField, Tooltip("바닥을 찍는 순간 한 번 재생합니다.")]
-        private SoundCue _sweepSound;
+        [SerializeField, Tooltip("지팡이로 바닥을 찍는 순간 재생합니다. 기둥이 솟는 소리는 불기둥 Prefab이 냅니다.")]
+        private SoundCue _stompSound;
 
         private BossEncounter _encounter;
         private BossWarpMotor2D _motor;
@@ -50,7 +50,7 @@ namespace ProjectRE
             _lastSlot = Mathf.FloorToInt((_encounter.MaxX - _encounter.MinX) / _spacing);
             _gapOffset = Random.Range(0, _gapEvery);
             _nextAt = Time.time;
-            Managers.Instance.Sound.Play(_sweepSound);
+            Managers.Instance.Sound.Play(_stompSound);
         }
 
         // 모션이 끝나도 마지막 기둥이 꺼질 때까지 공격을 이어 간다.

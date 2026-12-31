@@ -11,6 +11,9 @@ namespace ProjectRE
         private static readonly int BurnState = Animator.StringToHash("Burn");
         private static readonly int OutState = Animator.StringToHash("Out");
 
+        [SerializeField, Tooltip("기둥이 솟는 순간 재생합니다.")]
+        private SoundCue _burstSound;
+
         private Animator _animator;
         private Collider2D _hitbox;
         private Action<FirePillar2D> _onFinished;
@@ -56,6 +59,7 @@ namespace ProjectRE
         {
             _hasBurst = true;
             _hitbox.enabled = true;
+            Managers.Instance.Sound.Play(_burstSound);
         }
 
         // 밑동의 불이 사라졌다.

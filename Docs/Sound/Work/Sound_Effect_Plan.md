@@ -32,7 +32,8 @@
 | 대상 | 연결할 Cue |
 | --- | --- |
 | 대사제 등장·피격·사망 | `HighPriest_Engage`, `HighPriest_Hurt`, `HighPriest_Death` |
-| 대사제 패턴 | `HighPriest_HolyFire_Launch`, `HighPriest_HolyFire_Hit`, `HighPriest_FirePillar`, `HighPriest_Teleport`, `HighPriest_Slam` |
+| 대사제 패턴 | `HighPriest_HolyFire_Launch`, `HighPriest_HolyFire_Hit`, `HighPriest_PillarBurst`, `HighPriest_Teleport`, `HighPriest_Slam` |
+| 대사제 페이즈 전환 | `HighPriest_FirePillar` |
 | 왕 등장·피격·쓰러짐 | `FallenKing_Engage`, `FallenKing_Hurt`, `FallenKing_Death` |
 | 왕 패턴·왕좌 홀 붕괴 | `FallenKing_Slash`, `FallenKing_Charge`, `FallenKing_Leap`, `FallenKing_Slam`, `FallenKing_PhaseChange` |
 | 거인 등장·피격·사망 | `FallenGiant_Engage`, `FallenGiant_Hurt`, `FallenGiant_Death` |

@@ -2,7 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    /// <summary>직선 투사체 이동·충돌·소멸.</summary>
+    /// <summary>직선이나 곡선으로 나는 투사체의 이동·충돌·소멸.</summary>
     [RequireComponent(typeof(Animator), typeof(Rigidbody2D))]
     public class AgentProjectile2D : MonoBehaviour
     {
@@ -11,11 +11,13 @@ namespace ProjectRE
 
         private ProjectileDataSO _data;
         private Vector2 _direction;
+        private ProjectileCurve? _curve;
         private Vector2 _origin;
         private LayerMask _targetMask;
         private float _damage;
         private float _remaining;
         private bool _active;
+        private bool _playsHitSound;
         private Animator _animator;
         private Rigidbody2D _body;
         private bool _dissolving;
@@ -30,8 +32,24 @@ namespace ProjectRE
         public void Initialize(ProjectileDataSO data, Vector2 direction, float damage, LayerMask targetMask,
             Vector2 origin, bool playLaunchSound = true)
         {
-            _data = data;
             _direction = direction;
+            _curve = null;
+            _playsHitSound = true;
+            Activate(data, damage, targetMask, origin, playLaunchSound);
+        }
+
+        /// <summary>속도 대신 곡선이 정한 시간에 맞춰 날아가며 진행 방향으로 돈다. 한꺼번에 모이는 탄은 한 발만 소리를 낸다.</summary>
+        internal void Initialize(ProjectileDataSO data, ProjectileCurve curve, float damage, LayerMask targetMask,
+            Vector2 origin, bool playSounds)
+        {
+            _curve = curve;
+            _playsHitSound = playSounds;
+            Activate(data, damage, targetMask, origin, playSounds);
+        }
+
+        private void Activate(ProjectileDataSO data, float damage, LayerMask targetMask, Vector2 origin, bool playLaunchSound)
+        {
+            _data = data;
             _damage = damage;
             _targetMask = targetMask;
             _origin = origin;
@@ -54,8 +72,16 @@ namespace ProjectRE
             }
 
             float step = Mathf.Min(Time.fixedDeltaTime, _remaining);
-            _body.MovePosition(_body.position + _direction * (_data.Speed * step));
             _remaining -= step;
+            if (_curve is not ProjectileCurve curve)
+            {
+                _body.MovePosition(_body.position + _direction * (_data.Speed * step));
+                return;
+            }
+
+            float elapsed = _data.Lifetime - _remaining;
+            _body.MovePosition(curve.GetPosition(elapsed));
+            _body.MoveRotation(curve.GetAngle(elapsed));
         }
 
         // 첫 유효 접촉에서 피해 또는 장애물 충돌을 처리한다.
@@ -69,7 +95,7 @@ namespace ProjectRE
                 if (_data.PassesOneWayPlatforms && other.usedByEffector)
                     return;
 
-                PlaySound(_data.HitSound);
+                PlayHitSound();
                 BeginDeath();
                 return;
             }
@@ -78,8 +104,14 @@ namespace ProjectRE
                 return;
 
             AgentAttackHitUtility2D.Apply(other, _damage, _origin);
-            PlaySound(_data.HitSound);
+            PlayHitSound();
             BeginDeath();
+        }
+
+        private void PlayHitSound()
+        {
+            if (_playsHitSound)
+                PlaySound(_data.HitSound);
         }
 
         private static void PlaySound(SoundCue cue)
