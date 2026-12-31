@@ -47,7 +47,7 @@
 
 - `Assets/Prefabs/Agent/Boss/FallenKing/`: Prefab, 동작 시트 17장과 이펙트 6장, 클립, Animator, 공격·순서·체력 SO. 이름표(`FallenKingProfile`)는 이미 있다. 시작과 멈춤 시트 2장은 쓰지 않는다.
 - `Castle_C5`: 임시 잿불 악마를 왕으로 바꾸고 장벽, 카메라, 엔딩의 연결 대상을 옮긴다. 왕은 X 26의 왕좌에 앉아 왼쪽을 본다. 들어올 때는 `BGM_Castle`, 전투가 시작되면 `BGM_FallenKing`이 나온다.
-- 효과음은 `FallenKing_Engage`, `Slash`, `Charge`, `Leap`, `Slam`, `Hurt`, `Death`와 `Boss_SwordWave_Launch`, `Hit`를 쓴다. 모두 만들어 두었다.
+- 효과음은 `FallenKing_Engage`, `Slash`, `Charge`, `Leap`, `Slam`, `Hurt`, `Death`, `Impale`과 `Boss_SwordWave_Launch`, `Hit`를 쓴다. 모두 만들어 두었다.
 
 ### 전투 구성
 
