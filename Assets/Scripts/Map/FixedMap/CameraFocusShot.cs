@@ -29,7 +29,7 @@ namespace ProjectRE
         private bool _isPlaying;
 
         /// <summary>한 번 비추고 돌아온다. onArrived는 비출 위치에 도착했을 때, onFinished는 돌아와 조작이 풀렸을 때 불린다.</summary>
-        public void Play(Action onArrived, Action onFinished = null) => StartCoroutine(Run(onArrived, onFinished));
+        public void Play(Action onArrived = null, Action onFinished = null) => StartCoroutine(Run(onArrived, onFinished));
 
         private IEnumerator Run(Action onArrived, Action onFinished)
         {
@@ -40,7 +40,7 @@ namespace ProjectRE
             _follow.SetTarget(_dolly, snap: false);
             yield return MoveDolly(_focus.position, _moveTime);
 
-            onArrived();
+            onArrived?.Invoke();
             yield return new WaitForSeconds(_holdTime);
 
             yield return MoveDolly(_player.position, _returnTime);

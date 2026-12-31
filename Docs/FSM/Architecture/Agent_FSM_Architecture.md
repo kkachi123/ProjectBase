@@ -464,8 +464,11 @@ config:
 ---
 classDiagram
     direction LR
-    BossPhaseChangeFeedback --> BossController : 상태 변경 구독
     BossPhaseChangeFeedback --> HitFeedbackSettings : 흔들림 강도
+    BossPhaseChangeFeedback --> BossController : 상태 변경 구독
+    BossPhaseShot --> BossController : 상태 변경 구독
+    BossPhaseShot --> BossEngagement : 교전 중인지 확인
+    BossPhaseShot --> CameraFocusShot : 조작 정지와 카메라 이동
 ```
 
 **State 구성과 공격**
@@ -526,6 +529,7 @@ classDiagram
 | `BossPhaseClips` | 전환이 시작되면 Animator의 클립 묶음을 2페이즈로 바꾼다. 이 컴포넌트가 붙은 보스만 페이즈가 바뀐다. |
 | `BossStaggerFeedback` | 그로기 진입의 충격과 머리 위 표시를 맡는다. 네 보스가 함께 쓴다. |
 | `BossPhaseChangeFeedback` | 전환 모션에서 힘이 터지는 순간의 소리와 화면 흔들림을 맡는다. |
+| `BossPhaseShot` | 페이즈가 바뀌는 동안 `CameraFocusShot`으로 보스를 비춘다. 카메라로 비출 보스의 Prefab에만 붙인다. |
 | `BossDeathDescent` | 공중에서 쓰러진 보스를 사망 모션 동안 바닥까지 내린다. 공중에 뜨는 보스에만 붙인다. |
 
 ### 지상 보스 행동
@@ -664,12 +668,13 @@ stateDiagram-v2
     PhaseChange --> Idle : Animator가 Idle로 복귀
 ```
 
-- Animator는 그로기 동안 `Stagger`(1초)에 이어 `Groggy`를 반복한다. 그로기가 끝나면 `Recover` → `Rage` → `Idle`로 이어지고, 이 2.1초가 전환 State의 길이다.
+- Animator는 그로기 동안 `Stagger`(1초)에 이어 `Groggy`를 반복한다. 그로기가 끝나면 `Recover` → `Rage` → `Idle`로 이어지고, 이 3.5초가 전환 State의 길이다. `Rage`는 불을 모으는 장과 타오르는 장을 되풀이해 늘렸다.
 - 전환을 시작할 때 `BossAttackHandler.CurrentPhase`를 2페이즈로 바꾸고, `BossPhaseClips`가 클립 묶음을 바꾼다. 일어남과 전환 모션은 묶음에 넣지 않아 1페이즈 모습에서 불이 커진다.
-- `BossPhaseChangeFeedback`은 전환을 시작하고 1.27초 뒤, `Rage`에서 불이 터지는 장에 맞춰 소리와 흔들림을 낸다.
+- `BossPhaseChangeFeedback`은 전환을 시작하고 1.9초 뒤, `Rage`에서 불이 터지는 장에 맞춰 소리와 흔들림을 낸다.
+- `BossPhaseShot`은 전환이 시작되면 조작을 멈추고 보스를 비춘다. 카메라가 가는 0.5초, 비추는 2.4초, 돌아오는 0.6초의 합을 전환 길이에 맞췄으므로, 클립 길이를 바꾸면 함께 고친다. 등장과 달리 싸울 때마다 나온다. 그로기 도중 Player가 죽어도 전환 State로 넘어가므로, 교전 중일 때만 비춘다.
 - 페이즈 전환은 그로기 뒤에만 일어나므로 페이즈용 체력 기준을 따로 두지 않는다.
 
-[BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [BossEncounter](../../../Assets/Scripts/FSM/Boss/Controller/BossEncounter.cs) · [BossEngagement](../../../Assets/Scripts/FSM/Boss/Controller/BossEngagement.cs) · [GroundedBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Grounded/Controller/GroundedBossCombatSetup.cs) · [StationaryBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/StationaryBossCombatSetup.cs) · [RootedBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Rooted/Controller/RootedBossCombatSetup.cs) · [BossHitPart](../../../Assets/Scripts/FSM/Boss/Controller/BossHitPart.cs) · [AnimationShakeRelay](../../../Assets/Scripts/FSM/Agent/Handler/AnimationShakeRelay.cs) · [BossApproach](../../../Assets/Scripts/FSM/Boss/Grounded/Controller/BossApproach.cs) · [걷기](../../../Assets/Scripts/FSM/Boss/Grounded/StateControl/BossApproachState.cs) · [BossEntranceMotion](../../../Assets/Scripts/FSM/Boss/Controller/BossEntranceMotion.cs) · [BossEntranceShot](../../../Assets/Scripts/FSM/Boss/Controller/BossEntranceShot.cs) · [BossEntranceTurn](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossEntranceTurn.cs) · [BossDeathDescent](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossDeathDescent.cs) · [BossAnimator](../../../Assets/Scripts/FSM/Boss/Controller/BossAnimator.cs) · [TwoHandedBossAnimator](../../../Assets/Scripts/FSM/Boss/Rooted/Controller/TwoHandedBossAnimator.cs) · [BossPhaseClips](../../../Assets/Scripts/FSM/Boss/Controller/BossPhaseClips.cs) · [BossPhaseChangeFeedback](../../../Assets/Scripts/FSM/Boss/Controller/BossPhaseChangeFeedback.cs) · [BossStaggerFeedback](../../../Assets/Scripts/FSM/Boss/Controller/BossStaggerFeedback.cs) · [그로기](../../../Assets/Scripts/FSM/Boss/StateControl/States/BossStaggerState.cs) · [페이즈 전환](../../../Assets/Scripts/FSM/Boss/StateControl/States/BossPhaseChangeState.cs) · [보스 Factory](../../../Assets/Scripts/FSM/Boss/StateControl/BossStateFactory.cs)
+[BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [BossEncounter](../../../Assets/Scripts/FSM/Boss/Controller/BossEncounter.cs) · [BossEngagement](../../../Assets/Scripts/FSM/Boss/Controller/BossEngagement.cs) · [GroundedBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Grounded/Controller/GroundedBossCombatSetup.cs) · [StationaryBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/StationaryBossCombatSetup.cs) · [RootedBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Rooted/Controller/RootedBossCombatSetup.cs) · [BossHitPart](../../../Assets/Scripts/FSM/Boss/Controller/BossHitPart.cs) · [AnimationShakeRelay](../../../Assets/Scripts/FSM/Agent/Handler/AnimationShakeRelay.cs) · [BossApproach](../../../Assets/Scripts/FSM/Boss/Grounded/Controller/BossApproach.cs) · [걷기](../../../Assets/Scripts/FSM/Boss/Grounded/StateControl/BossApproachState.cs) · [BossEntranceMotion](../../../Assets/Scripts/FSM/Boss/Controller/BossEntranceMotion.cs) · [BossEntranceShot](../../../Assets/Scripts/FSM/Boss/Controller/BossEntranceShot.cs) · [BossEntranceTurn](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossEntranceTurn.cs) · [BossDeathDescent](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossDeathDescent.cs) · [BossAnimator](../../../Assets/Scripts/FSM/Boss/Controller/BossAnimator.cs) · [TwoHandedBossAnimator](../../../Assets/Scripts/FSM/Boss/Rooted/Controller/TwoHandedBossAnimator.cs) · [BossPhaseClips](../../../Assets/Scripts/FSM/Boss/Controller/BossPhaseClips.cs) · [BossPhaseChangeFeedback](../../../Assets/Scripts/FSM/Boss/Controller/BossPhaseChangeFeedback.cs) · [BossPhaseShot](../../../Assets/Scripts/FSM/Boss/Controller/BossPhaseShot.cs) · [BossStaggerFeedback](../../../Assets/Scripts/FSM/Boss/Controller/BossStaggerFeedback.cs) · [그로기](../../../Assets/Scripts/FSM/Boss/StateControl/States/BossStaggerState.cs) · [페이즈 전환](../../../Assets/Scripts/FSM/Boss/StateControl/States/BossPhaseChangeState.cs) · [보스 Factory](../../../Assets/Scripts/FSM/Boss/StateControl/BossStateFactory.cs)
 
 ## 실행 기준 비교
 
@@ -689,4 +694,5 @@ stateDiagram-v2
 | 새 State·전이 | State를 만들고 해당 Factory에 등록한다. 몬스터 공통 우선순위는 `MonsterTransitionRules`를 쓴다. [State 확장](../ProjectSkill/FSM_State_Extension_Guide.md) |
 | 새 이동 방식의 Agent | `MonsterSetup` 또는 `BossCombatSetup` 파생과 Factory를 만들고 공용 Controller를 재사용한다. [Agent 제작](../ProjectSkill/FSM_Agent_Creation_Guide.md) |
 | 첫 만남을 카메라로 비출 보스 | Prefab에 `CameraFocusShot`과 `BossEntranceShot`을 가진 자식을 두고 `BossEngagement`에 연결한다. 비추는 시간은 등장 모션 길이에 맞춘다. 코드는 고치지 않는다. |
+| 페이즈 전환을 카메라로 비출 보스 | Prefab에 `CameraFocusShot`을 가진 자식을 두고 루트의 `BossPhaseShot`에 연결한다. 시간의 합은 전환 모션 길이에 맞춘다. 코드는 고치지 않는다. |
 | 보스 페이즈 같은 전투 규칙 | 보스 Factory와 State에 추가한다. `BossController`는 고치지 않는다. |

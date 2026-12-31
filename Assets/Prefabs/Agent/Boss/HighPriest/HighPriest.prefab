@@ -4892,6 +4892,7 @@ GameObject:
   - component: {fileID: 2155187563604666137}
   - component: {fileID: 6658794055852018764}
   - component: {fileID: 7074388076522093284}
+  - component: {fileID: 3694613016698418416}
   m_Layer: 9
   m_Name: HighPriest
   m_TagString: Untagged
@@ -4915,6 +4916,7 @@ Transform:
   - {fileID: 7832930835380349348}
   - {fileID: 7432385920226350671}
   - {fileID: 810086664630116079}
+  - {fileID: 902265574849013974}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &3334009191644868331
@@ -5237,7 +5239,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossPhaseChangeFeedback
   _settings: {fileID: 11400000, guid: 4822674b5408fbd45907af6bef2ffd17, type: 2}
   _burstSound: {fileID: 11400000, guid: f2b1ec1f42c9c5b42b677e33e3b6121d, type: 2}
-  _burstTime: 1.27
+  _burstTime: 1.9
 --- !u!114 &7074388076522093284
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5251,6 +5253,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossEntranceTurn
   _turnTime: 1.02
+--- !u!114 &3694613016698418416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3559376199534089983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15aea8634ca35da46b7caf8257eb82e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossPhaseShot
+  _shot: {fileID: 8213564560142429184}
 --- !u!1 &4387726772798852635
 GameObject:
   m_ObjectHideFlags: 0
@@ -7611,6 +7626,56 @@ Transform:
   m_Children: []
   m_Father: {fileID: 810086664630116079}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5104764649583893359
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 902265574849013974}
+  - component: {fileID: 8213564560142429184}
+  m_Layer: 9
+  m_Name: PhaseShot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &902265574849013974
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5104764649583893359}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7778183667250435030}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8213564560142429184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5104764649583893359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca415a329fcc3134d8ae62d0a054882f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.CameraFocusShot
+  _focus: {fileID: 8454133627968491184}
+  _dolly: {fileID: 7662859609841314627}
+  _startDelay: 0
+  _moveTime: 0.5
+  _holdTime: 2.4
+  _returnTime: 0.6
 --- !u!1 &5108066557899001103
 GameObject:
   m_ObjectHideFlags: 0

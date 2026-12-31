@@ -23,7 +23,7 @@ namespace ProjectRE
                     handler => _controller.StateChanged += handler,
                     handler => _controller.StateChanged -= handler)
                 .Where(state => state == typeof(BossPhaseChangeState))
-                .Delay(TimeSpan.FromSeconds(_burstTime))
+                .SelectMany(_ => Observable.Timer(TimeSpan.FromSeconds(_burstTime)))
                 .TakeUntilDisable(this)
                 .Subscribe(_ => Burst());
         }
