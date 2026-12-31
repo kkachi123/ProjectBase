@@ -18,7 +18,7 @@
 | 상태별 NPC 대사 | 완료 | `NPCDialogue`가 `DialogueSelector` 구현이 고른 대사를 재생한다. 안내 NPC는 `AbilityDialogueSelector`로 Dash 해금 전후 대사를 바꾸고, V1의 세 사람은 `ProgressDialogueSelector`로 벽 점프와 대사제 처치에 맞는 대사를 고른다. |
 | 진행 조건 | 진행 중 | 보스 처치 조건(`BossDefeatedCondition`)으로 F6의 등불과 배경음을 바꾸고, 레버 조건(`LeverPulledCondition`)으로 F4 목책 문, C3 도개교, C3 → C1 성문을 연다. 지름길 조건(`ShortcutOpenCondition`)은 문 그림을, 벽 조건(`WallBrokenCondition`)은 숨은 방의 벽과 가림막을 바꾼다. 능력 조건(`AbilityUnlockedCondition`)은 묶음 조건과 함께 V2 뒷문을 열고 제단의 금빛 검을 드러낸다. 묶음 조건(`AllMetCondition`)으로 벽 점프와 대사제 처치를 모두 확인하고, `ProgressAnimatorState`가 V7 의식의 불을 끈다. |
 | 벽 점프 해금 | 완료 | V5 통로의 작은 종(`AbilityPickup`)이 벽 점프를 해금하고 기록한다. 다시 들어가도 나타나지 않는다. |
-| 콤보 단계 해금 | 구현 완료/검증 필요 | V2 제단의 금빛 검(`GoldenSwordPickup`)이 능력 `ComboFinisher`(3단 베기)를 해금해 지상 콤보의 3타를 연다. 실제 세이브 파일로 이어하기 확인이 남았다. 동작은 [FSM 진행 현황](../FSM/FSM_Progress.md)에서 다룬다. |
+| 콤보 단계 해금 | 완료 | V2 제단의 금빛 검(`GoldenSwordPickup`)이 능력 `ComboFinisher`(3단 베기)를 해금해 지상 콤보의 3타를 연다. 저장한 뒤 이어하기로 유지되는 것을 확인했다. 동작은 [FSM 진행 현황](../FSM/FSM_Progress.md)에서 다룬다. |
 | 맵 방문 기록 | 미시작 | 지도 화면이 쓸 맵 연결 데이터와 방문 기록을 저장한다. |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다. 구현·연결 확인과 실제 Play 검증은 구분한다.
