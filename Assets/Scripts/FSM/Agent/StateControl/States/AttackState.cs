@@ -2,7 +2,7 @@ namespace ProjectRE
 {
     public abstract class AttackState : AgentStateBase
     {
-        protected readonly ICombatAnimation Animator;
+        protected ICombatAnimation Animator { get; }
 
         protected AttackState(ICombatAnimation animator)
         {

@@ -6,16 +6,16 @@ namespace ProjectRE
     public class DeathTransition : ITransitionRule
     {
         public Type NextStateType => typeof(DeathState);
-        private readonly IReadOnlyReactiveProperty<bool> IsDead;
+        private readonly IReadOnlyReactiveProperty<bool> _isDead;
 
         public DeathTransition(IReadOnlyReactiveProperty<bool> isDead)
         {
-            IsDead = isDead;
+            _isDead = isDead;
         }
 
         public bool ShouldTransition(float deltaTime)
         {
-            return IsDead.Value;
+            return _isDead.Value;
         }
     }
 }

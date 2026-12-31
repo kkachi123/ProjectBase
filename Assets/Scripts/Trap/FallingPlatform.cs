@@ -9,26 +9,26 @@ namespace ProjectRE
     {
         private enum Phase { Ready, Warning, Falling, WaitingToRestore }
 
-        [SerializeField, Min(0f)] private float warningDuration = 0.5f;
-        [SerializeField, Min(0.1f)] private float fallAcceleration = 15f;
-        [SerializeField, Min(0.01f)] private float maxFallSpeed = 12f;
-        [SerializeField, Min(0.1f)] private float fallDistance = 4f;
-        [SerializeField, Min(0f)] private float restoreDelay = 3f;
-        [SerializeField] private LayerMask playerLayers;
-        [SerializeField] private LayerMask groundLayers;
+        [SerializeField, Min(0f)] private float _warningDuration = 0.5f;
+        [SerializeField, Min(0.1f)] private float _fallAcceleration = 15f;
+        [SerializeField, Min(0.01f)] private float _maxFallSpeed = 12f;
+        [SerializeField, Min(0.1f)] private float _fallDistance = 4f;
+        [SerializeField, Min(0f)] private float _restoreDelay = 3f;
+        [SerializeField] private LayerMask _playerLayers;
+        [SerializeField] private LayerMask _groundLayers;
 
-        private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
-        private readonly Collider2D[] occupants = new Collider2D[8];
-        private Rigidbody2D body;
-        private BoxCollider2D platform;
-        private Vector2 origin;
-        private ContactFilter2D groundFilter;
-        private ContactFilter2D playerFilter;
-        private Phase phase;
-        private float remaining;
-        private float currentFallSpeed;
+        private readonly RaycastHit2D[] _groundHits = new RaycastHit2D[4];
+        private readonly Collider2D[] _occupants = new Collider2D[8];
+        private Rigidbody2D _body;
+        private BoxCollider2D _platform;
+        private Vector2 _origin;
+        private ContactFilter2D _groundFilter;
+        private ContactFilter2D _playerFilter;
+        private Phase _phase;
+        private float _remaining;
+        private float _currentFallSpeed;
 
-        public float WarningDuration => warningDuration;
+        public float WarningDuration => _warningDuration;
 
         /// <summary>밟혀서 예고가 시작될 때 알린다.</summary>
         public event Action WarningStarted;
@@ -41,82 +41,82 @@ namespace ProjectRE
 
         private void Awake()
         {
-            body = GetComponent<Rigidbody2D>();
-            platform = GetComponent<BoxCollider2D>();
-            origin = transform.position;
-            groundFilter = new ContactFilter2D { useLayerMask = true, layerMask = groundLayers, useTriggers = false };
-            playerFilter = new ContactFilter2D { useLayerMask = true, layerMask = playerLayers, useTriggers = false };
+            _body = GetComponent<Rigidbody2D>();
+            _platform = GetComponent<BoxCollider2D>();
+            _origin = transform.position;
+            _groundFilter = new ContactFilter2D { useLayerMask = true, layerMask = _groundLayers, useTriggers = false };
+            _playerFilter = new ContactFilter2D { useLayerMask = true, layerMask = _playerLayers, useTriggers = false };
         }
 
         private void OnCollisionEnter2D(Collision2D collision)
         {
-            if (phase != Phase.Ready || collision.collider.GetComponentInParent<PlayerController>() == null) return;
-            if (collision.collider.bounds.min.y < platform.bounds.max.y - 0.1f) return;
-            phase = Phase.Warning;
-            remaining = warningDuration;
+            if (_phase != Phase.Ready || collision.collider.GetComponentInParent<PlayerController>() == null) return;
+            if (collision.collider.bounds.min.y < _platform.bounds.max.y - 0.1f) return;
+            _phase = Phase.Warning;
+            _remaining = _warningDuration;
             WarningStarted?.Invoke();
         }
 
         private void FixedUpdate()
         {
-            switch (phase)
+            switch (_phase)
             {
                 case Phase.Warning:
-                    remaining -= Time.fixedDeltaTime;
-                    if (remaining <= 0f) StartFall();
+                    _remaining -= Time.fixedDeltaTime;
+                    if (_remaining <= 0f) StartFall();
                     break;
                 case Phase.Falling:
                     Fall();
                     break;
                 case Phase.WaitingToRestore:
-                    remaining -= Time.fixedDeltaTime;
-                    if (remaining <= 0f && OriginIsFree()) Restore();
+                    _remaining -= Time.fixedDeltaTime;
+                    if (_remaining <= 0f && OriginIsFree()) Restore();
                     break;
             }
         }
 
         private void StartFall()
         {
-            currentFallSpeed = 0f;
-            phase = Phase.Falling;
+            _currentFallSpeed = 0f;
+            _phase = Phase.Falling;
             FallStarted?.Invoke();
         }
 
         private void Fall()
         {
             const float skin = 0.02f;
-            currentFallSpeed = Mathf.Min(currentFallSpeed + fallAcceleration * Time.fixedDeltaTime, maxFallSpeed);
-            float distance = Mathf.Min(currentFallSpeed * Time.fixedDeltaTime, fallDistance - (origin.y - body.position.y));
+            _currentFallSpeed = Mathf.Min(_currentFallSpeed + _fallAcceleration * Time.fixedDeltaTime, _maxFallSpeed);
+            float distance = Mathf.Min(_currentFallSpeed * Time.fixedDeltaTime, _fallDistance - (_origin.y - _body.position.y));
             if (distance <= 0f) { Hide(); return; }
-            int count = platform.Cast(Vector2.down, groundFilter, groundHits, distance + skin);
-            float move = count > 0 ? Mathf.Max(0f, groundHits[0].distance - skin) : distance;
-            body.MovePosition(body.position + Vector2.down * move);
-            if (count > 0 || origin.y - body.position.y + move >= fallDistance) Hide();
+            int count = _platform.Cast(Vector2.down, _groundFilter, _groundHits, distance + skin);
+            float move = count > 0 ? Mathf.Max(0f, _groundHits[0].distance - skin) : distance;
+            _body.MovePosition(_body.position + Vector2.down * move);
+            if (count > 0 || _origin.y - _body.position.y + move >= _fallDistance) Hide();
         }
 
         private void Hide()
         {
-            platform.enabled = false;
-            remaining = restoreDelay;
-            phase = Phase.WaitingToRestore;
+            _platform.enabled = false;
+            _remaining = _restoreDelay;
+            _phase = Phase.WaitingToRestore;
             Vanished?.Invoke();
         }
 
         private bool OriginIsFree()
         {
-            Vector2 center = origin + Vector2.Scale(platform.offset, transform.lossyScale);
-            Vector2 size = Vector2.Scale(platform.size, transform.lossyScale);
-            int count = Physics2D.OverlapBox(center, size, 0f, playerFilter, occupants);
+            Vector2 center = _origin + Vector2.Scale(_platform.offset, transform.lossyScale);
+            Vector2 size = Vector2.Scale(_platform.size, transform.lossyScale);
+            int count = Physics2D.OverlapBox(center, size, 0f, _playerFilter, _occupants);
             for (int i = 0; i < count; i++)
-                if (occupants[i].GetComponentInParent<PlayerController>() != null) return false;
+                if (_occupants[i].GetComponentInParent<PlayerController>() != null) return false;
             return true;
         }
 
         private void Restore()
         {
-            body.position = origin;
-            platform.enabled = true;
-            phase = Phase.Ready;
+            _body.position = _origin;
+            _platform.enabled = true;
+            _phase = Phase.Ready;
             Restored?.Invoke();
         }
     }

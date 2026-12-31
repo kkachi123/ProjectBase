@@ -6,13 +6,13 @@ namespace ProjectRE
     [RequireComponent(typeof(Collider2D))]
     public sealed class TrapContactDamage : MonoBehaviour
     {
-        [SerializeField, Min(0f)] private float damage = 1f;
-        [SerializeField] private LayerMask targetLayers;
+        [SerializeField, Min(0f)] private float _damage = 1f;
+        [SerializeField] private LayerMask _targetLayers;
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if ((targetLayers.value & (1 << other.gameObject.layer)) == 0) return;
-            other.GetComponentInParent<IDamageable>().TakeDamage(damage);
+            if ((_targetLayers.value & (1 << other.gameObject.layer)) == 0) return;
+            other.GetComponentInParent<IDamageable>().TakeDamage(_damage);
         }
     }
 }

@@ -5,9 +5,9 @@ namespace ProjectRE
     /// <summary>제자리에서 대상을 향해 공격 모션을 켜고 끄는 지상 공격의 공통 진행.</summary>
     public abstract class GroundedMonsterMotionAttackSO : GroundedMonsterAttackSO
     {
-        protected GroundedMonsterTargetHandler Target;
-        protected GroundedMonsterAnimator Animator;
-        protected GroundedMotor2D Motor;
+        protected GroundedMonsterTargetHandler Target { get; private set; }
+        protected GroundedMonsterAnimator Animator { get; private set; }
+        protected GroundedMotor2D Motor { get; private set; }
         private int _animatorAttackType;
 
         public override void Initialize(GroundedMonsterAttackContext context, int animatorAttackType)

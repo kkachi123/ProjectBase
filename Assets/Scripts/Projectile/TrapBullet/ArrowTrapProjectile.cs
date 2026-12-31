@@ -6,48 +6,48 @@ namespace ProjectRE
     [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
     public sealed class ArrowTrapProjectile : MonoBehaviour
     {
-        [SerializeField] private LayerMask targetLayers;
-        [SerializeField] private LayerMask terrainLayers;
+        [SerializeField] private LayerMask _targetLayers;
+        [SerializeField] private LayerMask _terrainLayers;
 
-        private ArrowTrapLauncher owner;
-        private Rigidbody2D body;
-        private float damage;
-        private float remainingLifetime;
-        private bool launched;
+        private ArrowTrapLauncher _owner;
+        private Rigidbody2D _body;
+        private float _damage;
+        private float _remainingLifetime;
+        private bool _launched;
 
-        private void Awake() => body = GetComponent<Rigidbody2D>();
+        private void Awake() => _body = GetComponent<Rigidbody2D>();
 
         public void Launch(ArrowTrapLauncher launcher, Vector2 direction, float speed, float damageAmount, float lifetime)
         {
-            owner = launcher;
-            damage = damageAmount;
-            remainingLifetime = lifetime;
-            launched = true;
-            body.linearVelocity = direction.normalized * speed;
+            _owner = launcher;
+            _damage = damageAmount;
+            _remainingLifetime = lifetime;
+            _launched = true;
+            _body.linearVelocity = direction.normalized * speed;
         }
 
         private void Update()
         {
-            if (!launched) return;
-            remainingLifetime -= Time.deltaTime;
-            if (remainingLifetime <= 0f) ReturnToPool();
+            if (!_launched) return;
+            _remainingLifetime -= Time.deltaTime;
+            if (_remainingLifetime <= 0f) ReturnToPool();
         }
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (!launched) return;
+            if (!_launched) return;
 
             int layer = 1 << other.gameObject.layer;
-            if ((targetLayers.value & layer) != 0)
+            if ((_targetLayers.value & layer) != 0)
             {
                 IDamageable target = other.GetComponentInParent<IDamageable>();
                 if (target != null)
                 {
-                    target.TakeDamage(damage);
+                    target.TakeDamage(_damage);
                     ReturnToPool();
                 }
             }
-            else if (!other.isTrigger && (terrainLayers.value & layer) != 0)
+            else if (!other.isTrigger && (_terrainLayers.value & layer) != 0)
             {
                 ReturnToPool();
             }
@@ -55,15 +55,15 @@ namespace ProjectRE
 
         private void ReturnToPool()
         {
-            if (!launched) return;
-            owner.Return(this);
+            if (!_launched) return;
+            _owner.Return(this);
         }
 
         internal void ResetForPool()
         {
-            launched = false;
-            body.linearVelocity = Vector2.zero;
-            owner = null;
+            _launched = false;
+            _body.linearVelocity = Vector2.zero;
+            _owner = null;
         }
     }
 }

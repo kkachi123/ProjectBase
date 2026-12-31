@@ -1366,6 +1366,12 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - **확인:** 들여쓰기만 바꾼 파일은 공백을 뺀 차이가 없다. 컴파일 오류가 없고, Prefab 157개와 빌드 Scene 23개에 이번 변경으로 빠진 스크립트가 없다. 대화 에셋 16개와 NPC의 연결이 유지되고, V1에서 사제의 대사가 나온다.
 - 보존 중인 `InGameChunk.unity`의 `HUD`에는 예전에 지운 스크립트 하나가 비어 있다. 범위 밖이라 두었다.
 
+### 4.138 비공개 필드 이름 통일
+
+- 함정 8개, 감지 부품 4개, `DeathTransition`의 비공개 필드 92개를 `_이름`으로 바꿨다. 이 중 50개는 저장되는 필드라 Prefab 22개와 `Castle_C2`, `Castle_C3`, `Forest_F4`에 적힌 이름 102곳도 함께 바꿨다. `FormerlySerializedAs`는 남기지 않았다.
+- `AttackState`, `FlyingMonsterAttackSO`, `GroundedMonsterMotionAttackSO`의 `protected` 필드 7개를 속성으로 바꿨다. 관통 돌진이 방향을 다시 정하므로 `Direction`만 파생 클래스가 바꿀 수 있고, 나머지는 읽기만 한다.
+- **확인:** 모든 Prefab과 빌드 Scene에 있는 해당 부품 187개의 값 648줄이 바꾸기 전과 같다. C2·C3·F4를 플레이해 화살, 톱날, 불꽃, 무너지는 발판이 설정값대로 움직이고 몬스터가 순찰, 감지, 추격, 공격을 한다. 고정 맵에 없는 가시 머리, 철퇴, 불 함정은 플레이 중에 만들어 확인했다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.

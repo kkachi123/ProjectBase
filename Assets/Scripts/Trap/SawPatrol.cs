@@ -6,27 +6,27 @@ namespace ProjectRE
     [RequireComponent(typeof(Rigidbody2D))]
     public sealed class SawPatrol : MonoBehaviour
     {
-        [SerializeField, Min(0f)] private float travelDistance = 3f;
-        [SerializeField, Min(0.01f)] private float speed = 2f;
+        [SerializeField, Min(0f)] private float _travelDistance = 3f;
+        [SerializeField, Min(0.01f)] private float _speed = 2f;
 
-        private Rigidbody2D body;
-        private Vector2 start;
-        private Vector2 end;
-        private bool movingToEnd = true;
+        private Rigidbody2D _body;
+        private Vector2 _start;
+        private Vector2 _end;
+        private bool _movingToEnd = true;
 
         private void Awake()
         {
-            body = GetComponent<Rigidbody2D>();
-            start = transform.position;
-            end = start + Vector2.right * travelDistance;
+            _body = GetComponent<Rigidbody2D>();
+            _start = transform.position;
+            _end = _start + Vector2.right * _travelDistance;
         }
 
         private void FixedUpdate()
         {
-            Vector2 target = movingToEnd ? end : start;
-            Vector2 next = Vector2.MoveTowards(body.position, target, speed * Time.fixedDeltaTime);
-            body.MovePosition(next);
-            if (next == target) movingToEnd = !movingToEnd;
+            Vector2 target = _movingToEnd ? _end : _start;
+            Vector2 next = Vector2.MoveTowards(_body.position, target, _speed * Time.fixedDeltaTime);
+            _body.MovePosition(next);
+            if (next == target) _movingToEnd = !_movingToEnd;
         }
     }
 }

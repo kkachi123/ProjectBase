@@ -11,9 +11,9 @@ namespace ProjectRE
         [Tooltip("이 공격 이후 다음 공격까지 기다리는 시간(초)입니다. 후퇴에 진입하면 후퇴 상태 종료부터 계산합니다.")]
         public float AttackInterval = 1.5f;
         public override float MaxAttackDistance => AttackDistance;
-        protected FlyingMonsterAttackContext Context;
-        protected int AnimatorType;
-        protected Vector2 Direction;
+        protected FlyingMonsterAttackContext Context { get; private set; }
+        protected int AnimatorType { get; private set; }
+        protected Vector2 Direction { get; set; }
         public bool Completed { get; protected set; }
 
         public virtual void Initialize(FlyingMonsterAttackContext context, int animatorType)

@@ -14,7 +14,7 @@
 | D | 런타임 탐색(Find 계열) | 4 | 완료 |
 | E | 중복과 확장에 걸리는 구조 | 13 | E5·E12·E13을 제외한 10건 완료 |
 | F | 호출되지 않는 코드 | 10 | F1~F5, F10과 `ParallaxLayer` 완료, 나머지는 유지 |
-| G | 저장, 데이터 보호, 표기 | 5 | G2·G3 완료, 나머지는 관련 작업 직전 |
+| G | 저장, 데이터 보호, 표기 | 5 | G2·G3·G5 완료, 나머지는 관련 작업 직전 |
 
 ## 2. 범위와 기준
 
@@ -166,7 +166,7 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 | G2 **완료** | 저장 파일을 바로 덮어쓴다(`JsonFileSaveStorage.cs:38`). 쓰는 도중 꺼지면 파일이 깨져 이어하기가 사라진다. 실제로 일어날 수 있는 외부 실패다. | 임시 파일에 쓴 뒤 교체한다. |
 | G3 **완료** | 획득과 보스 처치가 저장을 두 번 한다. 기록이 먼저라 그 사이 꺼지면 물건은 없고 획득 지점만 사라진다(`OneTimePickup.cs:43-44`). | 획득과 기록을 한 번에 저장한다. 순서만 바꾸면 강화 조각을 두 번 얻을 수 있다. |
 | G4 | 데이터 SO 25개의 수치가 public 필드라 실행 중에 에셋을 바꿀 수 있다. 바꾸는 코드는 없다. | 새 데이터는 `[SerializeField] private`와 읽기 속성으로 만든다. 기존 것은 고칠 때 함께 바꾼다. |
-| G5 | `namespace`가 없는 파일은 3개다(`DialogueDataSO`, `IInteractable`, `NPCDialogue`). 필드 이름의 `_`, 접근 제한자, `#region`, 주석 위치도 파일마다 다르다. | 기능 수정과 섞지 않고 표기만 따로 정리한다. |
+| G5 **완료** | `namespace`가 없는 파일은 3개다(`DialogueDataSO`, `IInteractable`, `NPCDialogue`). 필드 이름의 `_`, 접근 제한자, `#region`, 주석 위치도 파일마다 다르다. | 기능 수정과 섞지 않고 표기만 따로 정리한다. |
 
 G2와 G3의 변경과 검증은 [진행 시스템 진행 현황](../Progression/Progression_Progress.md#현재-상태)에 있다. 강제 종료 시험은 하지 않았다.
 

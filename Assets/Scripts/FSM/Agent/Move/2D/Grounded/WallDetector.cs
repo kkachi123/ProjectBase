@@ -9,10 +9,10 @@
     public class WallDetector : MonoBehaviour
     {
         [Tooltip("전방 몸통 검사에서 이동을 막는 벽으로 판정할 레이어입니다.")]
-        [SerializeField] private LayerMask obstacleMask;
+        [SerializeField] private LayerMask _obstacleMask;
         [Tooltip("몸통 Collider 외곽에서 전방으로 검사할 거리")]
         [Range(0, 20)]
-        [SerializeField] private float viewRange = 1f;
+        [SerializeField] private float _viewRange = 1f;
 
         private Collider2D _bodyCollider;
         private ContactFilter2D _contactFilter;
@@ -23,7 +23,7 @@
         private void Awake()
         {
             _bodyCollider = GetComponent<Collider2D>();
-            _contactFilter.SetLayerMask(obstacleMask);
+            _contactFilter.SetLayerMask(_obstacleMask);
             _contactFilter.useTriggers = false;
         }
 
@@ -35,7 +35,7 @@
             if (HasBlockingContact(direction, float.NegativeInfinity, includePassable: true))
                 return true;
 
-            int hitCount = _bodyCollider.Cast(direction, _contactFilter, _castHits, viewRange);
+            int hitCount = _bodyCollider.Cast(direction, _contactFilter, _castHits, _viewRange);
             for (int i = 0; i < hitCount; i++)
             {
                 RaycastHit2D hit = _castHits[i];
@@ -84,8 +84,8 @@
             Bounds bounds = body.bounds;
             Gizmos.color = Application.isPlaying && _bodyCollider != null && IsWallInFront()
                 ? Color.red : Color.green;
-            Gizmos.DrawWireCube(bounds.center + direction * (viewRange * 0.5f),
-                bounds.size + Vector3.right * viewRange);
+            Gizmos.DrawWireCube(bounds.center + direction * (_viewRange * 0.5f),
+                bounds.size + Vector3.right * _viewRange);
         }
 
     }

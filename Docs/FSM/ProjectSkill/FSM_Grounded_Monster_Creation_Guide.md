@@ -50,7 +50,7 @@
 1. 지상 공용 BasicMonster.prefab의 종별 Variant를 `Assets/Prefabs/Agent/Monster/Grounded/{종}/{종}.prefab`에 생성.
 2. 종별 Animations·ScriptableObjects·Sprites는 `Assets/Prefabs/Agent/Monster/Grounded/{종}/` 아래 배치.
 3. 종별 Variant에서 `MonsterController`의 Stat, `GroundedMonsterSetup`의 Motor·행동 SO, `GroundedMonsterAttackHandler`의 공격 SO 목록, `MonsterSoundEmitter`의 피격·사망 Cue(`Assets/Prefabs/@Data/Sound/{종}_*`)를 할당한다. 공격음은 각 공격 SO의 `_startSound`에 지정한다. 기본 템플릿의 Controller와 Setup 연결을 상속한다. Cue가 비어 있으면 재생 시 오류가 난다.
-4. PlayerDetector의 반경·offset·obstacleMask와 Collider 설정. Root의 Detector는 하나만 유지. obstacleMask는 BasicMonster에서 비어 있으므로 종별로 Ground·Wall을 지정해야 벽 너머를 보지 못한다. `LedgeDetector`의 바닥 레이어와 내려갈 수 있는 높이, `WallDetector`의 벽 레이어와 검사 거리는 BasicMonster에서 상속한다.
+4. PlayerDetector의 `View Radius`·`Offset`·`Obstacle Mask`와 Collider 설정. Root의 Detector는 하나만 유지. `Obstacle Mask`는 BasicMonster에서 비어 있으므로 종별로 Ground·Wall을 지정해야 벽 너머를 보지 못한다. `LedgeDetector`의 바닥 레이어와 내려갈 수 있는 높이, `WallDetector`의 벽 레이어와 검사 거리는 BasicMonster에서 상속한다.
 5. Visual의 실제 Animator·SpriteRenderer·Proxy 하나를 MonsterAnimator와 Controller에 연결.
 6. AnimatorOverride로 Idle·Move·Attack·Hit·Death Clip을 교체한다. 지상 공용 Animator와 파라미터 설정 MonsterAnimationData는 Monster/Grounded/Animations에 둔다. 공용 Animator의 AttackType 1·2는 각각 Monster_Attack·Monster_Attack2 슬롯에 대응한다. 돌진 공격은 AttackType 2를 쓰고 Monster_Attack2(준비)·Monster_Attack2_Rush·Monster_Attack2_End를 채운다. 장착한 공격의 AnimatorAttackType과 Override 슬롯을 일치시키고, 그 밖의 모션 분기는 기반 Animator를 확장한다.
 7. 타격 Frame Event는 OnAnimationOnFrame(intParameter), 종료는 OnAnimationEnd. 근접 공격의 인자는 타격 배열의 순서(첫 타격 0)다. 돌진 공격은 준비 클립 끝에 1을 넣어 돌진을 시작한다. 동작 도중의 소리는 `PlaySound`에 SoundCue를 지정하고 Animator 오브젝트에 `AnimationSoundRelay`를 붙인다.

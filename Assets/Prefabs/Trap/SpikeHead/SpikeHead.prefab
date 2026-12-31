@@ -204,8 +204,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 199b849b2c6a7f845bb502eb11eed232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.TrapContactDamage
-  damage: 1
-  targetLayers:
+  _damage: 1
+  _targetLayers:
     serializedVersion: 2
     m_Bits: 256
 --- !u!114 &3467917627896315598
@@ -220,17 +220,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c640bfdebf63ff74d9969903657a8c5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.SpikeHeadTrap
-  targetLayers:
+  _targetLayers:
     serializedVersion: 2
     m_Bits: 256
-  groundLayers:
+  _groundLayers:
     serializedVersion: 2
     m_Bits: 192
-  detectionDistance: 8
-  detectionWidth: 2.5
-  warningDuration: 1
-  maxDropDistance: 8
-  dropSpeed: 12
-  returnSpeed: 2
-  cooldownDuration: 1
-  warningColor: {r: 1, g: 0.3, b: 0.3, a: 1}
+  _detectionDistance: 8
+  _detectionWidth: 2.5
+  _warningDuration: 1
+  _maxDropDistance: 8
+  _dropSpeed: 12
+  _returnSpeed: 2
+  _cooldownDuration: 1
+  _warningColor: {r: 1, g: 0.3, b: 0.3, a: 1}

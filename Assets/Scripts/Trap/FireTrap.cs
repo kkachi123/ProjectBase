@@ -6,25 +6,25 @@ namespace ProjectRE
     [RequireComponent(typeof(SpriteRenderer), typeof(Animator), typeof(TrapContactDamage))]
     public sealed class FireTrap : MonoBehaviour
     {
-        [SerializeField, Min(0.1f)] private float onDuration = 2f;
-        [SerializeField, Min(0.1f)] private float offDuration = 2f;
-        [SerializeField] private Sprite offSprite;
+        [SerializeField, Min(0.1f)] private float _onDuration = 2f;
+        [SerializeField, Min(0.1f)] private float _offDuration = 2f;
+        [SerializeField] private Sprite _offSprite;
         [Tooltip("불이 켜져 있는 동안에만 보이는 그림입니다. 주변 벽에 비친 빛에 사용합니다.")]
-        [SerializeField] private SpriteRenderer[] burningVisuals;
+        [SerializeField] private SpriteRenderer[] _burningVisuals;
 
-        private SpriteRenderer spriteRenderer;
-        private Animator animator;
-        private TrapContactDamage contactDamage;
-        private Collider2D damageCollider;
-        private bool burning;
-        private float remaining;
+        private SpriteRenderer _spriteRenderer;
+        private Animator _animator;
+        private TrapContactDamage _contactDamage;
+        private Collider2D _damageCollider;
+        private bool _burning;
+        private float _remaining;
 
         private void Awake()
         {
-            spriteRenderer = GetComponent<SpriteRenderer>();
-            animator = GetComponent<Animator>();
-            contactDamage = GetComponent<TrapContactDamage>();
-            damageCollider = GetComponent<Collider2D>();
+            _spriteRenderer = GetComponent<SpriteRenderer>();
+            _animator = GetComponent<Animator>();
+            _contactDamage = GetComponent<TrapContactDamage>();
+            _damageCollider = GetComponent<Collider2D>();
         }
 
         private void OnEnable() => SetBurning(true);
@@ -33,23 +33,23 @@ namespace ProjectRE
 
         private void Update()
         {
-            remaining -= Time.deltaTime;
-            if (remaining <= 0f) SetBurning(!burning);
+            _remaining -= Time.deltaTime;
+            if (_remaining <= 0f) SetBurning(!_burning);
         }
 
         private void SetBurning(bool value)
         {
-            burning = value;
-            remaining = Mathf.Max(0.1f, value ? onDuration : offDuration);
-            contactDamage.enabled = value;
-            damageCollider.enabled = value;
-            animator.enabled = value;
-            foreach (SpriteRenderer visual in burningVisuals)
+            _burning = value;
+            _remaining = Mathf.Max(0.1f, value ? _onDuration : _offDuration);
+            _contactDamage.enabled = value;
+            _damageCollider.enabled = value;
+            _animator.enabled = value;
+            foreach (SpriteRenderer visual in _burningVisuals)
                 visual.enabled = value;
             if (value)
-                animator.Play(0, 0, 0f);
+                _animator.Play(0, 0, 0f);
             else
-                spriteRenderer.sprite = offSprite;
+                _spriteRenderer.sprite = _offSprite;
         }
     }
 }

@@ -9,110 +9,110 @@ namespace ProjectRE
     {
         private enum Phase { Waiting, Warning, Dropping, Returning, Cooldown }
 
-        [SerializeField] private LayerMask targetLayers;
-        [SerializeField] private LayerMask groundLayers;
-        [SerializeField, Min(0.1f)] private float detectionDistance = 8f;
-        [SerializeField, Min(0.1f)] private float detectionWidth = 2.5f;
-        [SerializeField, Min(0.1f)] private float warningDuration = 1f;
-        [SerializeField, Min(0.1f)] private float maxDropDistance = 8f;
-        [SerializeField, Min(0.01f)] private float dropSpeed = 12f;
-        [SerializeField, Min(0.01f)] private float returnSpeed = 2f;
-        [SerializeField, Min(0f)] private float cooldownDuration = 1f;
-        [SerializeField] private Color warningColor = new Color(1f, 0.3f, 0.3f, 1f);
+        [SerializeField] private LayerMask _targetLayers;
+        [SerializeField] private LayerMask _groundLayers;
+        [SerializeField, Min(0.1f)] private float _detectionDistance = 8f;
+        [SerializeField, Min(0.1f)] private float _detectionWidth = 2.5f;
+        [SerializeField, Min(0.1f)] private float _warningDuration = 1f;
+        [SerializeField, Min(0.1f)] private float _maxDropDistance = 8f;
+        [SerializeField, Min(0.01f)] private float _dropSpeed = 12f;
+        [SerializeField, Min(0.01f)] private float _returnSpeed = 2f;
+        [SerializeField, Min(0f)] private float _cooldownDuration = 1f;
+        [SerializeField] private Color _warningColor = new Color(1f, 0.3f, 0.3f, 1f);
 
-        private readonly Collider2D[] detected = new Collider2D[8];
-        private readonly RaycastHit2D[] groundHits = new RaycastHit2D[1];
-        private Rigidbody2D body;
-        private BoxCollider2D damageCollider;
-        private SpriteRenderer spriteRenderer;
-        private Vector2 start;
-        private Color originalColor;
-        private ContactFilter2D detectionFilter;
-        private ContactFilter2D groundFilter;
-        private Phase phase;
-        private float remaining;
+        private readonly Collider2D[] _detected = new Collider2D[8];
+        private readonly RaycastHit2D[] _groundHits = new RaycastHit2D[1];
+        private Rigidbody2D _body;
+        private BoxCollider2D _damageCollider;
+        private SpriteRenderer _spriteRenderer;
+        private Vector2 _start;
+        private Color _originalColor;
+        private ContactFilter2D _detectionFilter;
+        private ContactFilter2D _groundFilter;
+        private Phase _phase;
+        private float _remaining;
 
         private void Awake()
         {
-            body = GetComponent<Rigidbody2D>();
-            damageCollider = GetComponent<BoxCollider2D>();
-            spriteRenderer = GetComponent<SpriteRenderer>();
-            start = transform.position;
-            originalColor = spriteRenderer.color;
-            detectionFilter = new ContactFilter2D { useLayerMask = true, layerMask = targetLayers, useTriggers = false };
-            groundFilter = new ContactFilter2D { useLayerMask = true, layerMask = groundLayers, useTriggers = false };
+            _body = GetComponent<Rigidbody2D>();
+            _damageCollider = GetComponent<BoxCollider2D>();
+            _spriteRenderer = GetComponent<SpriteRenderer>();
+            _start = transform.position;
+            _originalColor = _spriteRenderer.color;
+            _detectionFilter = new ContactFilter2D { useLayerMask = true, layerMask = _targetLayers, useTriggers = false };
+            _groundFilter = new ContactFilter2D { useLayerMask = true, layerMask = _groundLayers, useTriggers = false };
         }
 
         private void FixedUpdate()
         {
-            switch (phase)
+            switch (_phase)
             {
                 case Phase.Waiting:
                     if (DetectPlayer())
                     {
-                        phase = Phase.Warning;
-                        remaining = warningDuration;
-                        spriteRenderer.color = warningColor;
+                        _phase = Phase.Warning;
+                        _remaining = _warningDuration;
+                        _spriteRenderer.color = _warningColor;
                     }
                     break;
                 case Phase.Warning:
-                    remaining -= Time.fixedDeltaTime;
-                    if (remaining <= 0f)
+                    _remaining -= Time.fixedDeltaTime;
+                    if (_remaining <= 0f)
                     {
-                        spriteRenderer.color = originalColor;
-                        phase = Phase.Dropping;
+                        _spriteRenderer.color = _originalColor;
+                        _phase = Phase.Dropping;
                     }
                     break;
                 case Phase.Dropping:
-                    if (Drop()) phase = Phase.Returning;
+                    if (Drop()) _phase = Phase.Returning;
                     break;
                 case Phase.Returning:
-                    if (MoveTo(start, returnSpeed))
+                    if (MoveTo(_start, _returnSpeed))
                     {
-                        phase = Phase.Cooldown;
-                        remaining = cooldownDuration;
+                        _phase = Phase.Cooldown;
+                        _remaining = _cooldownDuration;
                     }
                     break;
                 case Phase.Cooldown:
-                    remaining -= Time.fixedDeltaTime;
-                    if (remaining <= 0f) phase = Phase.Waiting;
+                    _remaining -= Time.fixedDeltaTime;
+                    if (_remaining <= 0f) _phase = Phase.Waiting;
                     break;
             }
         }
 
         private bool DetectPlayer()
         {
-            Bounds bounds = damageCollider.bounds;
+            Bounds bounds = _damageCollider.bounds;
             int groundCount = Physics2D.BoxCast(bounds.center, bounds.size, 0f, Vector2.down,
-                groundFilter, groundHits, detectionDistance);
-            float depth = groundCount > 0 ? Mathf.Min(detectionDistance, groundHits[0].distance) : detectionDistance;
+                _groundFilter, _groundHits, _detectionDistance);
+            float depth = groundCount > 0 ? Mathf.Min(_detectionDistance, _groundHits[0].distance) : _detectionDistance;
             if (depth <= 0f) return false;
             Vector2 center = new Vector2(bounds.center.x, bounds.min.y - depth * 0.5f);
-            int count = Physics2D.OverlapBox(center, new Vector2(detectionWidth, depth), 0f, detectionFilter, detected);
+            int count = Physics2D.OverlapBox(center, new Vector2(_detectionWidth, depth), 0f, _detectionFilter, _detected);
             for (int i = 0; i < count; i++)
-                if (detected[i].GetComponentInParent<PlayerController>() != null) return true;
+                if (_detected[i].GetComponentInParent<PlayerController>() != null) return true;
             return false;
         }
 
         private bool Drop()
         {
             const float skin = 0.01f;
-            float remainingDistance = Mathf.Max(0f, maxDropDistance - (start.y - body.position.y));
-            float distance = Mathf.Min(dropSpeed * Time.fixedDeltaTime, remainingDistance);
+            float remainingDistance = Mathf.Max(0f, _maxDropDistance - (_start.y - _body.position.y));
+            float distance = Mathf.Min(_dropSpeed * Time.fixedDeltaTime, remainingDistance);
             if (distance <= 0f) return true;
 
-            Bounds bounds = damageCollider.bounds;
+            Bounds bounds = _damageCollider.bounds;
             int count = Physics2D.BoxCast(bounds.center, bounds.size, 0f, Vector2.down,
-                groundFilter, groundHits, distance + skin);
-            float move = count > 0 ? Mathf.Max(0f, groundHits[0].distance - skin) : distance;
-            body.MovePosition(body.position + Vector2.down * move);
+                _groundFilter, _groundHits, distance + skin);
+            float move = count > 0 ? Mathf.Max(0f, _groundHits[0].distance - skin) : distance;
+            _body.MovePosition(_body.position + Vector2.down * move);
             return count > 0 || distance >= remainingDistance;
         }
 
         private bool MoveTo(Vector2 target, float speed)
         {
-            Vector2 next = Vector2.MoveTowards(body.position, target, speed * Time.fixedDeltaTime);
-            body.MovePosition(next);
+            Vector2 next = Vector2.MoveTowards(_body.position, target, speed * Time.fixedDeltaTime);
+            _body.MovePosition(next);
             return next == target;
         }
     }

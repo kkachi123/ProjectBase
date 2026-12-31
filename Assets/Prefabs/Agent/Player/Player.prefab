@@ -262,11 +262,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 342bec53656ad464c9055a93cf585022, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  groundLayers:
+  _groundLayers:
     serializedVersion: 2
     m_Bits: 64
-  rayBoxSize: {x: 0.5, y: 0.1}
-  playerFootPos: {x: 0.1, y: 0.84, z: 0}
+  _rayBoxSize: {x: 0.5, y: 0.1}
+  _playerFootPos: {x: 0.1, y: 0.84, z: 0}
 --- !u!114 &4506167850545434978
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -472,10 +472,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d11a9065b6bc134292c8ff5da7f540a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.WallDetector
-  obstacleMask:
+  _obstacleMask:
     serializedVersion: 2
     m_Bits: 192
-  viewRange: 0.55
+  _viewRange: 0.55
 --- !u!114 &432949451785640102
 MonoBehaviour:
   m_ObjectHideFlags: 0
