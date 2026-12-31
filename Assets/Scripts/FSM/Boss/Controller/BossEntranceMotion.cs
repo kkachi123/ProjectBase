@@ -3,7 +3,7 @@ namespace ProjectRE
     using UniRx;
     using UnityEngine;
 
-    /// <summary>교전이 시작되면 등장 모션을 켜고, 대기 모션에 이를 때까지 피해를 막는다.</summary>
+    /// <summary>등장이 시작되면 등장 모션을 켜고, 대기 모션에 이를 때까지 피해를 막는다.</summary>
     [RequireComponent(typeof(BossEngagement), typeof(BossAnimator), typeof(Health))]
     public sealed class BossEntranceMotion : MonoBehaviour
     {
@@ -20,7 +20,7 @@ namespace ProjectRE
         private void OnEnable()
         {
             _health.IsInvulnerable = true;
-            GetComponent<BossEngagement>().IsEngaged.Where(engaged => engaged).Take(1).TakeUntilDisable(this)
+            GetComponent<BossEngagement>().IsEntering.Where(entering => entering).Take(1).TakeUntilDisable(this)
                 .Subscribe(_ => Begin());
         }
 

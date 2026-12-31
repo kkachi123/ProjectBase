@@ -20,11 +20,6 @@ MonoBehaviour:
   _startSound: {fileID: 0}
   _followUpAttack: {fileID: 0}
   _muzzleOffset: {x: 3.2, y: 2.3}
-  _pattern:
-    _centerAngle: 92
-    _angleStep: 14.5
-    _count: 5
-    _alternateTurn: 0
   _repetitions: 1
   _interval: 0
   _projectile: {fileID: 11400000, guid: 30fb6939549be0746b1fb93851c106ba, type: 2}
@@ -32,3 +27,9 @@ MonoBehaviour:
   _targetMask:
     serializedVersion: 2
     m_Bits: 256
+  _pattern:
+    _centerAngle: 92
+    _angleStep: 17
+    _count: 5
+    _alternateTurn: 0
+  _aimsAtPlayer: 1

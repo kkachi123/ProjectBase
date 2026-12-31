@@ -28,10 +28,10 @@ namespace ProjectRE
         private CameraFollow2D _follow;
         private bool _isPlaying;
 
-        /// <summary>한 번 비추고 돌아온다. onArrived는 비출 위치에 도착했을 때 불린다.</summary>
-        public void Play(Action onArrived) => StartCoroutine(Run(onArrived));
+        /// <summary>한 번 비추고 돌아온다. onArrived는 비출 위치에 도착했을 때, onFinished는 돌아와 조작이 풀렸을 때 불린다.</summary>
+        public void Play(Action onArrived, Action onFinished = null) => StartCoroutine(Run(onArrived, onFinished));
 
-        private IEnumerator Run(Action onArrived)
+        private IEnumerator Run(Action onArrived, Action onFinished)
         {
             Begin();
             yield return new WaitForSeconds(_startDelay);
@@ -45,6 +45,7 @@ namespace ProjectRE
 
             yield return MoveDolly(_player.position, _returnTime);
             End();
+            onFinished?.Invoke();
         }
 
         private void Begin()

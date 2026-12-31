@@ -40,7 +40,7 @@ flowchart LR
     subgraph MB["Monster·Boss"]
         AH["EnemyAttackHandler<br>AttackBegan"] --> MSE[MonsterSoundEmitter]
         AC["Health<br>Damaged · Died"] --> MSE
-        BE["BossEngagement<br>Engaged"] --> BSE[BossEngageSoundEmitter]
+        BE["BossEngagement<br>EntranceStarted"] --> BSE[BossEngageSoundEmitter]
         BI["BossEngagement<br>IsEngaged"] --> BBE[BossBarrierSoundEmitter]
     end
     PSE --> SM[SoundManager]
@@ -53,7 +53,7 @@ flowchart LR
 | --- | --- | --- |
 | `PlayerSoundEmitter` | `FSM/Player/Handler`, Player Prefab | 점프·벽 점프·벽 붙기·Dash 진입(State별 목록), 낙하나 미끄러짐 후 착지, 발걸음, 공격 휘두르기(`Performed`), 피격·사망 |
 | `MonsterSoundEmitter` | `FSM/Agent/Handler`, `BasicMonster`·`BasicFlyingMonster`·`Cinder`·`HighPriest`·`FallenKing`·`FallenGiant` | 공격 시작(`IEnemyAttackEvents.AttackBegan`), 피격, 사망. 공격음은 공격 SO의 `_startSound`, 피격·사망 Cue는 변형 Prefab에서 지정한다. |
-| `BossEngageSoundEmitter` | `FSM/Boss/Controller`, `Cinder`·`HighPriest`·`FallenKing`·`FallenGiant` | 교전 시작 때 등장음 1회 |
+| `BossEngageSoundEmitter` | `FSM/Boss/Controller`, `Cinder`·`HighPriest`·`FallenKing`·`FallenGiant` | 처음 등장을 시작할 때 등장음 1회 |
 | `BossBarrierSoundEmitter` | `Map/FixedMap`, F6·V7·C5의 `BossArena` | 교전이 시작되어 장벽이 닫힐 때마다 `SFX_BossBarrier` 1회 |
 | `BossStaggerFeedback` | `FSM/Boss/Controller`, `Cinder`·`HighPriest`·`FallenKing`·`FallenGiant` | 그로기 상태 진입 때 `Boss_Stagger` 1회 |
 | `BossPhaseChangeFeedback` | `FSM/Boss/Controller`, `HighPriest` | 페이즈 전환 모션에서 불이 터질 때 `HighPriest_FirePillar` 1회 |

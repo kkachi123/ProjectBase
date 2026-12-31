@@ -26,6 +26,14 @@ namespace ProjectRE
             _alternateTurn = 0f;
         }
 
+        /// <summary>탄 수와 간격은 그대로 두고 가운데 방향만 바꾼다. 보는 쪽의 뒤도 겨눌 수 있다.</summary>
+        public RadialShotPattern AimedAt(Vector2 direction, float facing)
+        {
+            RadialShotPattern aimed = this;
+            aimed._centerAngle = Mathf.Atan2(direction.x * facing, -direction.y) * Mathf.Rad2Deg;
+            return aimed;
+        }
+
         /// <summary>몇 번째 발사의 몇 번째 탄인지에 따라 방향을 구한다. 두 순서는 0부터 센다.</summary>
         public Vector2 GetDirection(int shot, int volley, float facing)
         {

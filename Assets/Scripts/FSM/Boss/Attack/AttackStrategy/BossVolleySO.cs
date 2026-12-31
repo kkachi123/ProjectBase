@@ -18,6 +18,7 @@ namespace ProjectRE
 
         private Transform _owner;
         private Action<float> _face;
+        private BossEncounter _encounter;
         private BossAnimator _animator;
         private int _firedCount;
         private float _nextShotAt;
@@ -29,6 +30,7 @@ namespace ProjectRE
         {
             _owner = context.Owner;
             _face = context.Face;
+            _encounter = context.Encounter;
             _animator = _owner.GetComponent<BossAnimator>();
             Launcher = new RadialProjectileLauncher2D(_owner.gameObject.scene, _projectile, _damage, _targetMask,
                 context.Health);
@@ -65,8 +67,16 @@ namespace ProjectRE
         /// <summary>한 번에 쏘는 탄을 모두 내보낸다. 순서는 0부터 센다.</summary>
         protected abstract void FireVolley(int volley);
 
+        /// <summary>Player 쪽으로 돌아서고 지금 위치를 돌려준다. 돌아서면 쏘는 자리도 바뀌므로 Muzzle보다 먼저 부른다.</summary>
+        protected Vector2 FacePlayer()
+        {
+            Vector2 player = _encounter.PlayerPosition;
+            Face(player.x - _owner.position.x);
+            return player;
+        }
+
         // 돌아서지 않는 보스는 방향을 바꾸지 않는다.
-        protected void Face(float direction) => _face?.Invoke(direction);
+        private void Face(float direction) => _face?.Invoke(direction);
 
         private void Fire()
         {

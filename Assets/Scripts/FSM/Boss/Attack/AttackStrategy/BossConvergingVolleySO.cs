@@ -13,20 +13,9 @@ namespace ProjectRE
         [SerializeField, Min(0.1f), Tooltip("쏜 뒤 기억한 자리에 모일 때까지의 시간(초)입니다. 탄환 설정의 속도 대신 씁니다.")]
         private float _travelTime = 1f;
 
-        private Transform _owner;
-        private BossEncounter _encounter;
-
-        private protected override void OnInitialize(BossAttackContext context)
-        {
-            base.OnInitialize(context);
-            _owner = context.Owner;
-            _encounter = context.Encounter;
-        }
-
         protected override void FireVolley(int volley)
         {
-            Vector2 target = _encounter.PlayerPosition;
-            Face(target.x - _owner.position.x);
+            Vector2 target = FacePlayer();
             Vector2 origin = Muzzle;
 
             // 소리는 기억한 자리로 곧게 가는 가운데 탄만 낸다.
