@@ -61,7 +61,7 @@
 | 거인 | 번개 내려찍기 | 전류가 약 1.9초 흐르는 동안 벽에 매달려 피한다 |
 | 거인 | 심장 방전 | 바닥 전류와 함께 쓰지 않는다 |
 
-- 대사제의 연계는 [대사제 Unity 연결 계획](../../../FSM/Work/High_Priest_Connection_Plan.md#전투-구성)에 있다.
+- 대사제의 연계는 [대사제 연결 결과](../../../FSM/Work/Result/High_Priest_Connection_Result.md#전투-구성)에 있다.
 - 왕은 패턴이 끝난 뒤 1.2~1.5초 쉬며 Player가 멀면 다가간다. 연계 중간에는 걷지 않는다. 이동은 왕에 먼저 적용하고, 잿불 악마는 만들어 둔 이동 시트(초속 2.5유닛)로 나중에 적용한다.
 
 ### 공격 코드의 경계
@@ -108,4 +108,4 @@
 
 ## 후속 작업
 
-대사제부터 [Unity 연결 계획](../../../FSM/Work/High_Priest_Connection_Plan.md)에 따라 적용한다. V7의 유품 그림은 누런 금색 선이 있고 지팡이가 짧으므로 대사제 사망의 마지막 장으로 바꾼다. 진행 상태는 [캐릭터 진행 현황](../../Character_Progress.md)을 따른다.
+세 보스를 Unity에 연결했다. 적용하면서 바꾼 수치와 이유는 [보스 전투와 연출 결과](../../../FSM/Work/Result/Boss_Combat_And_Presentation_Result.md)의 보스별 문서에 있다. 진행 상태는 [캐릭터 진행 현황](../../Character_Progress.md)을 따른다.

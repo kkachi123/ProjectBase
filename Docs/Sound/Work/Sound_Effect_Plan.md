@@ -4,7 +4,7 @@
 
 ## 구현 순서
 
-- [ ] [마일스톤](../../GameDesign/Second_Build_Milestones.md) 3~4단계에서 신규 적과 보스의 동작에 맞춰 공격·피격·사망과 투사체 재생 지점을 연결한다.
+- [x] [마일스톤](../../GameDesign/Second_Build_Milestones.md) 3~4단계에서 신규 적과 보스의 동작에 맞춰 공격·피격·사망과 투사체 재생 지점을 연결한다.
 - [ ] 맵 배치가 끝난 뒤 7단계에서 바닥별 발걸음 구조를 구현하고 Scene과 Prefab에 바닥을 지정한다.
 - [ ] 7단계에서 임시 Cue를 교체하고 빠진 재생 지점을 추가한 뒤 게임에서 확인한다.
 
@@ -20,16 +20,16 @@
 | 금 간 벽 | `SFX_WallCrack` · `SFX_WallBreak` | `BreakableWall` Prefab의 `BreakableWallFeedback`에서 `_crackSound`와 `_breakSound` 교체 |
 | 벽 붙기 | `SFX_WallSlide` | Player Prefab의 `PlayerSoundEmitter._wallSlide` 교체. 벽 점프는 `SFX_Jump` 유지 |
 | 획득물 | `SFX_HealthShard` · `SFX_AbilityPickup` | 체력 조각과 능력 획득물 Prefab의 `_pickupSound` 교체. 무기 조각은 `SFX_Pickup` 유지 |
-| 보스전 | `SFX_BossBarrier` · `Boss_Stagger` | `BossArenaBarriers`가 구역을 닫을 때와 [그로기 진입](../../FSM/Work/Result/Boss_Battle_Presentation_Result.md) 때 각각 한 번 재생. 잿불 악마·대사제의 그로기음과 F6·V7·C5의 장벽 소리는 연결했다 |
+| 보스전 | `SFX_BossBarrier` · `Boss_Stagger` | `BossArenaBarriers`가 구역을 닫을 때와 [그로기 진입](../../FSM/Work/Result/Boss_Battle_Presentation_Result.md) 때 각각 한 번 재생. 보스 네 명의 그로기음과 F6·V7·C5의 장벽 소리를 연결했다 |
 | 화살 | `Trap_ArrowLaunch` · `Trap_ArrowHit` | `ArrowTrapLauncher`의 발사와 `ArrowTrapProjectile`의 충돌을 구분 |
 | 화염·스파이크 헤드 | `Trap_FireJet` · `Trap_SpikeHeadSlam` | `FireTrap`의 분출 시작과 `SpikeHeadTrap`의 바닥 충돌 때 재생 |
 | 대화 | `UI_Dialogue` | `DialogueSequencePlayer`에서 다음 대사로 넘어갈 때 재생 |
 
 ## 신규 적과 보스
 
-신규 적 4종의 `Hurt`·`Death`는 각 Prefab의 `MonsterSoundEmitter`에 연결한다. 공격 소리는 [연결한 사운드 표](../../Character/Work/Result/Enemy_And_NPC_Asset_Result.md#연결한-사운드)를 따른다. 보스의 소리는 미리 고른 것이므로 동작과 타격 시점이 정해지면 [기존 재생 구조](../Architecture/Sound_Architecture.md#agent-소리)에 맞춰 조정한다.
+신규 적 4종의 `Hurt`·`Death`는 각 Prefab의 `MonsterSoundEmitter`에 연결한다. 공격 소리는 [연결한 사운드 표](../../Character/Work/Result/Enemy_And_NPC_Asset_Result.md#연결한-사운드)를 따른다. 보스의 소리는 동작과 타격 시점에 맞춰 [기존 재생 구조](../Architecture/Sound_Architecture.md#agent-소리)로 연결했다.
 
-| 대상 | 연결할 Cue |
+| 대상 | 연결한 Cue |
 | --- | --- |
 | 대사제 등장·피격·사망 | `HighPriest_Engage`, `HighPriest_Hurt`, `HighPriest_Death` |
 | 대사제 패턴 | `HighPriest_HolyFire_Launch`, `HighPriest_HolyFire_Hit`, `HighPriest_PillarBurst`, `HighPriest_Teleport`, `HighPriest_Slam` |
