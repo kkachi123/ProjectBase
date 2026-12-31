@@ -1,28 +1,28 @@
 ﻿namespace ProjectRE
 {
-using UnityEngine;
+    using UnityEngine;
 
-public class InGameUI : MonoBehaviour
-{
-    [SerializeField] private GameObject _hud;
-    [SerializeField] private UIDialogueController _dialogue;
-    [SerializeField] private EndingScreen _ending;
-    [SerializeField] private BossHealthBar _bossHealthBar;
-
-    public UIDialogueController Dialogue => _dialogue;
-    public EndingScreen Ending => _ending;
-    public BossHealthBar BossHealthBar => _bossHealthBar;
-
-    void Awake()
+    public class InGameUI : MonoBehaviour
     {
-        Managers.Instance.UI.Register(this);
-    }
+        [SerializeField] private GameObject _hud;
+        [SerializeField] private UIDialogueController _dialogue;
+        [SerializeField] private EndingScreen _ending;
+        [SerializeField] private BossHealthBar _bossHealthBar;
 
-    void OnDestroy()
-    {
-        Managers.Instance.UI.Unregister();
-    }
+        public UIDialogueController Dialogue => _dialogue;
+        public EndingScreen Ending => _ending;
+        public BossHealthBar BossHealthBar => _bossHealthBar;
 
-    public void SetHUDActive(bool active) => _hud.SetActive(active);
-}
+        private void Awake()
+        {
+            Managers.Instance.UI.Register(this);
+        }
+
+        private void OnDestroy()
+        {
+            Managers.Instance.UI.Unregister();
+        }
+
+        public void SetHUDActive(bool active) => _hud.SetActive(active);
+    }
 }

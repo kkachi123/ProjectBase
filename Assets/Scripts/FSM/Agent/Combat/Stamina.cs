@@ -18,7 +18,7 @@
             _recoveryRate = recoveryRate;
         }
 
-        void Update()
+        private void Update()
         {
             if (_currentStamina.Value < MaxStamina)
                 _currentStamina.Value = Mathf.Min(_currentStamina.Value + _recoveryRate * Time.deltaTime, MaxStamina);

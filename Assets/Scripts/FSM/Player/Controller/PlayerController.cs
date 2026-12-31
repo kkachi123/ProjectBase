@@ -41,12 +41,9 @@
         /// <summary>진행 중인 동작을 끝내고 시작 상태로 되돌린다.</summary>
         public void ReturnToInitialState() => ChangeState(_runtime.InitialState);
 
-        #region State Animation Event
         public override void OnDeathFinished()
         {
             Managers.Instance.AdventureRun.FailRun();
         }
-        #endregion
-
     }
 }

@@ -1,32 +1,32 @@
 ﻿namespace ProjectRE
 {
-using UnityEngine;
+    using UnityEngine;
 
-public class HealthViewComposition : MonoBehaviour
-{
-    [SerializeField] private HealthView view;
-
-    private void OnEnable()
+    public class HealthViewComposition : MonoBehaviour
     {
-        Managers.Instance.Player.OnPlayerChanged += BindPlayer;
-        BindPlayer(Managers.Instance.Player.CurrentPlayer);
-    }
+        [SerializeField] private HealthView view;
 
-    private void OnDisable()
-    {
-        Managers.Instance.Player.OnPlayerChanged -= BindPlayer;
-        view.Unbind();
-    }
-
-    private void BindPlayer(PlayerController player)
-    {
-        if (player == null)
+        private void OnEnable()
         {
-            view.Unbind();
-            return;
+            Managers.Instance.Player.OnPlayerChanged += BindPlayer;
+            BindPlayer(Managers.Instance.Player.CurrentPlayer);
         }
 
-        view.Bind(new HealthViewModel(player.Health));
+        private void OnDisable()
+        {
+            Managers.Instance.Player.OnPlayerChanged -= BindPlayer;
+            view.Unbind();
+        }
+
+        private void BindPlayer(PlayerController player)
+        {
+            if (player == null)
+            {
+                view.Unbind();
+                return;
+            }
+
+            view.Bind(new HealthViewModel(player.Health));
+        }
     }
-}
 }

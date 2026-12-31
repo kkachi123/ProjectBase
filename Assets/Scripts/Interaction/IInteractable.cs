@@ -1,4 +1,7 @@
-public interface IInteractable
+namespace ProjectRE
 {
-    void Interact();
+    public interface IInteractable
+    {
+        void Interact();
+    }
 }

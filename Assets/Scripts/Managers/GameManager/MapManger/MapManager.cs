@@ -1,60 +1,60 @@
 ﻿namespace ProjectRE
 {
-using UnityEngine;
-using ProjectRE.MapGeneration;
+    using UnityEngine;
+    using ProjectRE.MapGeneration;
 
-public class MapManager : MonoBehaviour
-{
-    [SerializeField] private MapPlanningSettings _planningSettings;
-    [SerializeField] private GameObject _goalPrefab;
-    [SerializeField] private bool _generateOnStart;
-    [SerializeField] private bool _useRandomSeed = true;
-    [SerializeField] private int _seed;
-
-    public GeneratedMapInfo CurrentMapInfo { get; private set; }
-
-    private void Start()
+    public class MapManager : MonoBehaviour
     {
-        if (_generateOnStart)
-            GenerateMap();
-    }
+        [SerializeField] private MapPlanningSettings _planningSettings;
+        [SerializeField] private GameObject _goalPrefab;
+        [SerializeField] private bool _generateOnStart;
+        [SerializeField] private bool _useRandomSeed = true;
+        [SerializeField] private int _seed;
 
-    public GeneratedMapInfo GenerateMap()
-    {
-        int seed = _useRandomSeed ? System.Environment.TickCount : _seed;
-        var context = new MapBuildContext();
-        if (!RoomMapFactory.TryCreate(_planningSettings, seed, _goalPrefab, context, out var next, out _, out string error))
+        public GeneratedMapInfo CurrentMapInfo { get; private set; }
+
+        private void Start()
         {
-            Debug.LogError($"[MapManager] {error}");
-            return null;
+            if (_generateOnStart)
+                GenerateMap();
         }
 
-        GeneratedMapInfo previous = CurrentMapInfo;
-        try
+        public GeneratedMapInfo GenerateMap()
         {
-            if (previous != null) previous.gameObject.SetActive(false);
-            next.gameObject.SetActive(true);
-            CurrentMapInfo = next;
-        }
-        catch (System.Exception exception)
-        {
-            context.DestroyObject(next.gameObject);
-            if (previous != null) previous.gameObject.SetActive(true);
-            Debug.LogError($"[MapManager] 맵 활성화 실패: {exception.Message}");
-            return null;
-        }
-        if (previous != null) context.DestroyObject(previous.gameObject);
-        return CurrentMapInfo;
-    }
+            int seed = _useRandomSeed ? System.Environment.TickCount : _seed;
+            var context = new MapBuildContext();
+            if (!RoomMapFactory.TryCreate(_planningSettings, seed, _goalPrefab, context, out var next, out _, out string error))
+            {
+                Debug.LogError($"[MapManager] {error}");
+                return null;
+            }
 
-    public void ClearMap()
-    {
-        if (CurrentMapInfo != null)
-        {
-            CurrentMapInfo.gameObject.SetActive(false);
-            new MapBuildContext().DestroyObject(CurrentMapInfo.gameObject);
+            GeneratedMapInfo previous = CurrentMapInfo;
+            try
+            {
+                if (previous != null) previous.gameObject.SetActive(false);
+                next.gameObject.SetActive(true);
+                CurrentMapInfo = next;
+            }
+            catch (System.Exception exception)
+            {
+                context.DestroyObject(next.gameObject);
+                if (previous != null) previous.gameObject.SetActive(true);
+                Debug.LogError($"[MapManager] 맵 활성화 실패: {exception.Message}");
+                return null;
+            }
+            if (previous != null) context.DestroyObject(previous.gameObject);
+            return CurrentMapInfo;
         }
-        CurrentMapInfo = null;
+
+        public void ClearMap()
+        {
+            if (CurrentMapInfo != null)
+            {
+                CurrentMapInfo.gameObject.SetActive(false);
+                new MapBuildContext().DestroyObject(CurrentMapInfo.gameObject);
+            }
+            CurrentMapInfo = null;
+        }
     }
-}
 }

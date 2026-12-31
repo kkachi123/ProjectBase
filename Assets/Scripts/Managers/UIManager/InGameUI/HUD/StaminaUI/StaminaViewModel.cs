@@ -1,17 +1,17 @@
 ﻿namespace ProjectRE
 {
-using UniRx;
+    using UniRx;
 
-public class StaminaViewModel
-{
-    public IReadOnlyReactiveProperty<float> StaminaRatio { get; private set; }
-
-    public StaminaViewModel(Stamina model)
+    public class StaminaViewModel
     {
-        StaminaRatio = model.CurrentStamina
-            .Select(stamina => stamina / model.MaxStamina)
-            .DistinctUntilChanged()
-            .ToReactiveProperty();
+        public IReadOnlyReactiveProperty<float> StaminaRatio { get; private set; }
+
+        public StaminaViewModel(Stamina model)
+        {
+            StaminaRatio = model.CurrentStamina
+                .Select(stamina => stamina / model.MaxStamina)
+                .DistinctUntilChanged()
+                .ToReactiveProperty();
+        }
     }
-}
 }

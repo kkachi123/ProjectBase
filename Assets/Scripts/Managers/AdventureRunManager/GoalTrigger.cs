@@ -1,52 +1,52 @@
 ﻿namespace ProjectRE
 {
-using UnityEngine;
+    using UnityEngine;
 
-[RequireComponent(typeof(Collider2D))]
-public class GoalTrigger : MonoBehaviour, IInteractable
-{
-    public enum ReachMode
+    [RequireComponent(typeof(Collider2D))]
+    public class GoalTrigger : MonoBehaviour, IInteractable
     {
-        Touch,
-        Interact,
+        public enum ReachMode
+        {
+            Touch,
+            Interact,
+        }
+
+        [SerializeField] private ReachMode _reachMode = ReachMode.Touch;
+
+        private bool _isReached;
+
+        private void Reset()
+        {
+            Collider2D goalCollider = GetComponent<Collider2D>();
+            goalCollider.isTrigger = true;
+        }
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (_reachMode != ReachMode.Touch) return;
+
+            PlayerController player = other.GetComponentInParent<PlayerController>();
+            if (player == null) return;
+
+            Reach();
+        }
+
+        public void Interact()
+        {
+            if (_reachMode != ReachMode.Interact) return;
+
+            PlayerController player = Managers.Instance.Player.CurrentPlayer;
+            if (player == null) return;
+
+            Reach();
+        }
+
+        private void Reach()
+        {
+            if (_isReached) return;
+
+            _isReached = true;
+            Managers.Instance.AdventureRun.EndRun();
+        }
     }
-
-    [SerializeField] private ReachMode _reachMode = ReachMode.Touch;
-
-    private bool _isReached;
-
-    private void Reset()
-    {
-        Collider2D goalCollider = GetComponent<Collider2D>();
-        goalCollider.isTrigger = true;
-    }
-
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (_reachMode != ReachMode.Touch) return;
-
-        PlayerController player = other.GetComponentInParent<PlayerController>();
-        if (player == null) return;
-
-        Reach();
-    }
-
-    public void Interact()
-    {
-        if (_reachMode != ReachMode.Interact) return;
-
-        PlayerController player = Managers.Instance.Player.CurrentPlayer;
-        if (player == null) return;
-
-        Reach();
-    }
-
-    private void Reach()
-    {
-        if (_isReached) return;
-
-        _isReached = true;
-        Managers.Instance.AdventureRun.EndRun();
-    }
-}
 }

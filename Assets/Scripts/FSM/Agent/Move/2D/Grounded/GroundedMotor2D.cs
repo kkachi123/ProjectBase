@@ -5,7 +5,7 @@
     [RequireComponent(typeof(Rigidbody2D))]
     public class GroundedMotor2D : MonoBehaviour, IAgentMotor2D, IAgentMovementStop
     {
-        Rigidbody2D _rb;
+        private Rigidbody2D _rb;
         public float VerticalVelocity => _rb.linearVelocity.y;
 
         private void Awake()
@@ -35,7 +35,8 @@
 
         public void Jump(float jumpForce)
         {
-            _rb.linearVelocityY = 0f; // 점프 전 수직 속도를 초기화
+            // 점프 전 수직 속도를 초기화한다.
+            _rb.linearVelocityY = 0f;
             _rb.AddForceY(jumpForce, ForceMode2D.Impulse);
         }
 

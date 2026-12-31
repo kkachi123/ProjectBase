@@ -1,25 +1,27 @@
-using UnityEngine;
-using ProjectRE;
-
-[RequireComponent(typeof(Collider2D))]
-public class NPCDialogue : MonoBehaviour, IInteractable
+namespace ProjectRE
 {
-    [SerializeField] private DialogueSelector _selector;
+    using UnityEngine;
 
-    private readonly DialogueSequencePlayer _sequencePlayer = new();
-
-    private void OnEnable()
+    [RequireComponent(typeof(Collider2D))]
+    public class NPCDialogue : MonoBehaviour, IInteractable
     {
-        _sequencePlayer.RegisterDialogue(Managers.Instance.UI.InGameUI.Dialogue);
-    }
+        [SerializeField] private DialogueSelector _selector;
+
+        private readonly DialogueSequencePlayer _sequencePlayer = new();
+
+        private void OnEnable()
+        {
+            _sequencePlayer.RegisterDialogue(Managers.Instance.UI.InGameUI.Dialogue);
+        }
     
-    private void OnDisable()
-    {
-        _sequencePlayer.UnregisterDialogue();
-    }
+        private void OnDisable()
+        {
+            _sequencePlayer.UnregisterDialogue();
+        }
 
-    public void Interact()
-    {
-        _sequencePlayer.Play(_selector.Select());
+        public void Interact()
+        {
+            _sequencePlayer.Play(_selector.Select());
+        }
     }
 }

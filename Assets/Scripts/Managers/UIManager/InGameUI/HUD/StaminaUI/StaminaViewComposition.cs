@@ -1,32 +1,32 @@
 ﻿namespace ProjectRE
 {
-using UnityEngine;
+    using UnityEngine;
 
-public class StaminaViewComposition : MonoBehaviour
-{
-    [SerializeField] private StaminaView view;
-
-    private void OnEnable()
+    public class StaminaViewComposition : MonoBehaviour
     {
-        Managers.Instance.Player.OnPlayerChanged += BindPlayer;
-        BindPlayer(Managers.Instance.Player.CurrentPlayer);
-    }
+        [SerializeField] private StaminaView view;
 
-    private void OnDisable()
-    {
-        Managers.Instance.Player.OnPlayerChanged -= BindPlayer;
-        view.Unbind();
-    }
-
-    private void BindPlayer(PlayerController player)
-    {
-        if (player == null)
+        private void OnEnable()
         {
-            view.Unbind();
-            return;
+            Managers.Instance.Player.OnPlayerChanged += BindPlayer;
+            BindPlayer(Managers.Instance.Player.CurrentPlayer);
         }
 
-        view.Bind(new StaminaViewModel(player.Stamina));
+        private void OnDisable()
+        {
+            Managers.Instance.Player.OnPlayerChanged -= BindPlayer;
+            view.Unbind();
+        }
+
+        private void BindPlayer(PlayerController player)
+        {
+            if (player == null)
+            {
+                view.Unbind();
+                return;
+            }
+
+            view.Bind(new StaminaViewModel(player.Stamina));
+        }
     }
-}
 }
