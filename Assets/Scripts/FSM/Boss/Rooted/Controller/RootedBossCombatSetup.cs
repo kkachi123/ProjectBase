@@ -7,7 +7,7 @@ namespace ProjectRE
     [RequireComponent(typeof(BossAttackHandler), typeof(BossEngagement))]
     public sealed class RootedBossCombatSetup : BossCombatSetup
     {
-        /// <summary>공격과 그로기를 모두 대기 모션에서만 시작하도록 조건을 전달한다.</summary>
+        /// <summary>공격을 대기 모션에서만 시작하도록 조건을 전달한다. 고정된 보스는 항상 바닥에 있다.</summary>
         internal override BossCombatRuntime Build(Health health, IAnimationEventSource animationEvents)
         {
             var animator = GetComponent<BossAnimator>();
@@ -24,7 +24,7 @@ namespace ProjectRE
                 Owner = transform,
                 CombatAnimation = animator,
                 CanStartAttack = () => animator.CanStartAttack,
-                CanStagger = () => true,
+                IsOnFloor = () => true,
                 StaggerHealthPercent = StaggerHealthPercent,
                 StaggerDuration = StaggerDuration,
                 Encounter = encounter,

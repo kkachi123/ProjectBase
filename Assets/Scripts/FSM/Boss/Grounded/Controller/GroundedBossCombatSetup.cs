@@ -12,7 +12,7 @@ namespace ProjectRE
         [SerializeField, Tooltip("발사 전 투사체가 지나갈 구간을 표시합니다.")]
         private AttackRangeIndicator2D _projectilePathIndicator;
 
-        /// <summary>공용 상태에 지상 공격과 그로기의 진입 조건을 각각 전달한다.</summary>
+        /// <summary>공용 상태에 지상 공격의 진입 조건과 접지 확인을 전달한다.</summary>
         internal override BossCombatRuntime Build(Health health, IAnimationEventSource animationEvents)
         {
             var animator = GetComponent<GroundedBossAnimator>();
@@ -34,7 +34,7 @@ namespace ProjectRE
                 Owner = transform,
                 CombatAnimation = animator,
                 CanStartAttack = () => ground.IsGrounded && animator.CanStartAttack,
-                CanStagger = () => ground.IsGrounded,
+                IsOnFloor = () => ground.IsGrounded,
                 Encounter = encounter,
                 Engagement = engagement,
                 StaggerHealthPercent = StaggerHealthPercent,

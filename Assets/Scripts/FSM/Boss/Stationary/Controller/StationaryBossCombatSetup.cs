@@ -7,7 +7,7 @@ namespace ProjectRE
     [RequireComponent(typeof(BossEncounter), typeof(BossAttackHandler), typeof(BossEngagement))]
     public sealed class StationaryBossCombatSetup : BossCombatSetup
     {
-        /// <summary>공중에서도 공격을 시작하고, 그로기는 바닥에 있을 때만 시작하도록 조건을 전달한다.</summary>
+        /// <summary>공중에서도 공격을 시작하도록 조건과 바닥 확인을 전달한다.</summary>
         internal override BossCombatRuntime Build(Health health, IAnimationEventSource animationEvents)
         {
             var animator = GetComponent<BossAnimator>();
@@ -25,7 +25,7 @@ namespace ProjectRE
                 Owner = transform,
                 CombatAnimation = animator,
                 CanStartAttack = () => animator.CanStartAttack,
-                CanStagger = () => motor.IsOnFloor,
+                IsOnFloor = () => motor.IsOnFloor,
                 StaggerHealthPercent = StaggerHealthPercent,
                 StaggerDuration = StaggerDuration,
                 ChangesPhase = GetComponent<BossPhaseClips>() != null,

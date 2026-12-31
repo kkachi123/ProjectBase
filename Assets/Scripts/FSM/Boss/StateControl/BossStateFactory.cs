@@ -8,7 +8,8 @@ namespace ProjectRE
     {
         public Transform Owner { get; set; }
         public Func<bool> CanStartAttack { get; set; }
-        public Func<bool> CanStagger { get; set; }
+        /// <summary>바닥에 있는지 확인한다. 공중에서 시작한 그로기는 바닥에 닿은 때부터 시간을 잰다.</summary>
+        public Func<bool> IsOnFloor { get; set; }
         public BossEncounter Encounter { get; set; }
         public BossEngagement Engagement { get; set; }
         public float StaggerHealthPercent { get; set; }
@@ -55,8 +56,8 @@ namespace ProjectRE
             var engagement = data.Engagement;
             var stagger = (BossStaggerState)states[typeof(HitState)];
 
-            // 준비가 끝난 교전에서 접지한 보스의 현재 체력 비율을 확인한다.
-            bool CanStagger() => !stagger.HasStaggered && engagement.IsReady && data.CanStagger() &&
+            // 준비가 끝난 교전에서 현재 체력 비율만 확인해, 공격 중이거나 공중에 있어도 바로 끊는다.
+            bool CanStagger() => !stagger.HasStaggered && engagement.IsReady &&
                 data.Health.CurrentHealth.Value <= data.Health.MaxHealth * data.StaggerHealthPercent / 100f;
 
             var idle = states[typeof(BossIdleState)];
@@ -65,8 +66,7 @@ namespace ProjectRE
                 () => engagement.IsReady && TryPrepareAttack(data)));
 
             var attack = states[typeof(AttackState)];
-            attack.AddTransition(new ConditionTransition(typeof(HitState),
-                () => data.Attack.IsComplete && CanStagger()));
+            attack.AddTransition(new ConditionTransition(typeof(HitState), CanStagger));
             attack.AddTransition(new ConditionTransition(typeof(BossIdleState),
                 () => !data.Attack.HasSequence || data.Attack.IsComplete));
 
