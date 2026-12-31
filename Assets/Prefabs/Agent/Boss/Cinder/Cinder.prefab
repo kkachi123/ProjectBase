@@ -9702,6 +9702,7 @@ GameObject:
   - component: {fileID: 1686075041475071141}
   - component: {fileID: 262005326105718785}
   - component: {fileID: 7395131380626720808}
+  - component: {fileID: 6948429575293387892}
   m_Layer: 9
   m_Name: Cinder
   m_TagString: Untagged
@@ -9933,7 +9934,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 706eced239da5024190e679d01eb9f3a, type: 2}
   _closeDistance: 4.8
   _middleDistance: 9
-  _attackInterval: 0.8
+  _attackInterval: 1.2
 --- !u!114 &7206606881585521485
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9946,9 +9947,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d06f2c8aec5063d4c8f4226d3e644b56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.DemonSlimeCombatSetup
-  _projectilePathIndicator: {fileID: 6804182817108846951}
   _staggerHealthPercent: 50
   _staggerDuration: 1
+  _projectilePathIndicator: {fileID: 6804182817108846951}
 --- !u!114 &8652503922591570734
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10035,6 +10036,21 @@ MonoBehaviour:
   _impactSound: {fileID: 11400000, guid: 0feadbffb7594284ca3917ed2c2a4695, type: 2}
   _impactBurst: {fileID: 8600034081512211581}
   _staggerParticles: {fileID: 5611206413210684470}
+--- !u!114 &6948429575293387892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6486683030540761018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c937217c2d55be4294e4654905c126b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.BossApproach
+  _speed: 2.5
+  _startDistance: 4.8
+  _stopDistance: 3.8
 --- !u!1 &7454572526942754126
 GameObject:
   m_ObjectHideFlags: 0
