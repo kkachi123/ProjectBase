@@ -32,7 +32,9 @@ public class AgentMeleeHitHandler2D : MonoBehaviour
     }
 
     /// <summary>호출 시 전달된 데이터로 피해·넉백 적용. 피해가 들어간 대상이 있으면 true.</summary>
-    public bool PerformAttack(AttackHitData? hit, float knockbackMultiplier = 1f, bool pushHorizontally = false)
+    /// <param name="pushDirection">지정하면 대상이 선 자리와 관계없이 이 방향으로 밀어낸다.</param>
+    public bool PerformAttack(AttackHitData? hit, float knockbackMultiplier = 1f, bool pushHorizontally = false,
+        Vector2? pushDirection = null)
     {
         if (hit is not AttackHitData data) return false;
 
@@ -46,7 +48,9 @@ public class AgentMeleeHitHandler2D : MonoBehaviour
             // 이 타격에 쓰러지면 Collider가 꺼질 수 있어 피해를 주기 전에 구한다.
             Vector2 hitPoint = GetOverlapCenter(center, size, target.bounds);
             bool damaged;
-            if (pushHorizontally)
+            if (pushDirection is Vector2 push)
+                damaged = AgentAttackHitUtility2D.ApplyWithKnockback(target, damage, push, knockbackMultiplier);
+            else if (pushHorizontally)
             {
                 float offsetX = target.bounds.center.x - transform.position.x;
                 float side = Mathf.Sign(offsetX == 0f ? transform.localScale.x : offsetX);

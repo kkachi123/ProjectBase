@@ -222,6 +222,14 @@ flowchart LR
 
 검기 내려찍기는 내려찍기와 AttackType 1을 함께 쓰고, 공격 에셋만 `GroundedBossProjectileAttackSO`로 다르다.
 
+| 거인 패턴 | 단계 | 시작 거리 |
+| --- | --- | --- |
+| A | 가까운 주먹 → 먼 주먹 | 4.5 이하 |
+| B | 먼 주먹 → 가까운 주먹 | 4.5 초과 |
+| 쓸기 | 바닥 쓸기 → 가까운 주먹 | 7.5 이하 |
+
+거인의 거리는 홀 가운데에서 잰다. 단계마다 그때 Player가 있는 쪽의 손으로 친다.
+
 ### 초기화와 종료
 
 | 상황 | 처리 |
@@ -249,6 +257,8 @@ flowchart LR
 - **그림 안의 전진** 왕의 횡베기, 찌르기, 도약 착지는 끝나면 내디딘 자리에 선다. 공격마다 정한 거리(`Advance Distance`, 도약은 `Landing Advance`)를 클립의 `OnFrame` 이벤트에서 `GroundedBossBoxAttackSO.StepForward`가 몸에 더하고, 시트의 기준점도 그 장부터 같은 거리만큼 옮겨 두어 그림은 제자리에 보인다. 횡베기의 타격 범위는 내딛기 전 위치를 기준으로 한다. 옮길 자리는 전투 구역 안으로 제한하므로 벽 바로 앞에서는 덜 나아간다. 값이 0인 공격은 제자리에서 끝난다.
 - **돌진 찌르기** `GroundedBossRushAttackSO`가 겨눔(0) → 달리기(1) → 찌르기(2)를 `AttackStep`으로 넘긴다. 멈춰 설 자리를 구역 끝에서 `End Margin`만큼 안쪽으로 정하고, 일어설 때의 전진과 미끄러지는 거리를 거꾸로 재어 찌르기를 시작할 자리를 구한다. 보는 쪽에 달릴 거리가 `Min Run Distance`보다 짧으면 반대쪽으로 달린다. 달리는 동안과 미끄러지는 동안 물리 스텝마다 판정하고, 한 번 맞히면 그 돌진에서는 다시 판정하지 않는다. 판정 높이는 1.6이라 점프로 넘을 수 있다. 박차고 나갈 때와 멈춰 설 때 발밑에 먼지(`Kick Dust`)를 띄우고, 달리는 동안에는 `Trail Spacing`마다 지나온 자리에 먼지(`Trail Dust`)를 남긴다.
 - **충격파** `BossShockwaveFollowUpSO`가 착지 타격 직후 꽂힌 칼끝의 양옆에 `GroundShockwave2D`를 하나씩 놓는다. 충격파는 0.43초 동안 약 5.4유닛을 번진다. 판정은 앞부분 1.3유닛, 높이 1.1유닛이며 클립이 그림의 끝을 따라 옮긴다. 다 솟으면 판정을 끄므로 남은 그림에는 피해가 없다. 놓인 뒤에는 보스와 상관없이 끝까지 번지고 2초 뒤 스스로 사라진다.
+- **손 타격** `RootedBossStrikeSO`는 거인의 주먹과 쓸기가 함께 쓴다. 클립의 `OnFrame` 번호가 지금 판정할 `Hits`의 순서이고 -1이면 판정을 끝낸다. 판정하는 동안 물리 스텝마다 확인하고, 한 번 맞히면 그 공격에서는 다시 맞히지 않는다. 주먹은 범위가 하나다. 쓸기는 손을 따라 범위를 네 번 옮겨 바깥 7.5유닛부터 반대쪽 1유닛까지 훑고, 맞은 Player를 손이 움직이는 쪽의 벽까지 날려 보낸다. 방향은 `Push Direction`, 세기는 `Knockback Multiplier`(기본 넉백의 16배)로 정한다. 거인은 돌아서지 않으므로 범위와 이펙트 자리만 치는 손 쪽으로 뒤집는다.
+- **바닥 전류** `BossFloorCurrentFollowUpSO`가 주먹이 닿는 순간 양옆으로 `AgentProjectile2D`를 하나씩 보낸다. 초당 8유닛으로 달려 전투 구역의 끝이나 Player에게 닿으면 꺼진다. 판정은 바닥에서 1.25유닛까지라 점프로 넘는다. 보스가 쓰러지면 달리던 전류도 그 자리에서 꺼진다.
 - **단발 타격** `GroundedBossStrikeSO`·`GroundedBossProjectileAttackSO`는 `GroundedBossBoxAttackSO.TryApplyHitOnce`로 실행당 한 번만 타격한다. Strike는 설정한 넉백 배율과 수평 밀기를 넘긴다. 투사체 공격은 타격 목록을 비우면 근접 피해 없이 발사만 한다. 직접 타격은 경고 없이 타격 프레임에 처리하며 착지 타격을 포함해 SO의 `_impactSound`를 재생한다.
 - **투사체 경고** `BossAttackSO`는 장착한 모든 후속 전략을 주 공격 실행본마다 복제하고 주 공격과 함께 해제한다. `BossLaneProjectileFollowUpSO`는 하단·중단·상단 중 한 곳을 비우고 두 발사 위치를 저장한다. `BoxCast`로 장애물까지 계산한 두 경로를 `AttackRangeIndicator2D` 한 개로 표시한다. 발사와 취소 때 두 경고를 함께 지운다.
 - **불덩이 발사** 불덩이의 판정 높이는 1.4다. 하단을 비울 때는 보스 원점 기준 높이 2.1부터, 상단을 비울 때는 0.05부터 두 불덩이를 붙인다. 중단을 비울 때는 0.05~1.45와 4.2~5.6에 발사한다. 공중 Dash로 몸통을 두 불덩이 사이에 유지해 통과할 수 있다. 발사음은 한 쌍당 한 번 재생한다. 각 불덩이는 속도 10으로 최대 2.4초간 직진하며 보스의 공격 종료와 독립적으로 충돌을 처리한다.
@@ -337,6 +347,24 @@ classDiagram
 
 [GroundedBossJumpAttackSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/GroundedBossJumpAttackSO.cs) · [BossShockwaveFollowUpSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/FollowUp/BossShockwaveFollowUpSO.cs) · [GroundShockwave2D](../../../Assets/Scripts/Projectile/GroundShockwave2D.cs)
 
+**손 타격과 전류의 구성:** 클립이 언제 어디를 칠지를, 공격이 어느 손으로 치고 맞았는지를, 후속 공격이 전류를 어디서 보낼지를 맡는다.
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    RootedBossStrikeSO --> TwoHandedBossAnimator : 치는 손 선택
+    RootedBossStrikeSO --> AgentMeleeHitHandler2D : 구간마다 범위 판정
+    RootedBossStrikeSO --> BossFloorCurrentFollowUpSO : 주먹이 닿을 때 실행
+    BossFloorCurrentFollowUpSO --> AgentProjectile2D : 양옆에 하나씩 생성
+```
+
+[RootedBossStrikeSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/RootedBossStrikeSO.cs) · [BossFloorCurrentFollowUpSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/FollowUp/BossFloorCurrentFollowUpSO.cs) · [TwoHandedBossAnimator](../../../Assets/Scripts/FSM/Boss/Rooted/Controller/TwoHandedBossAnimator.cs) · [AgentMeleeHitHandler2D](../../../Assets/Scripts/FSM/Agent/Handler/AgentMeleeHitHandler2D.cs) · [AgentProjectile2D](../../../Assets/Scripts/Projectile/AgentProjectile2D.cs)
+
 ## 확장
 
 | 추가할 것 | 할 일 |
@@ -346,6 +374,7 @@ classDiagram
 | 보스 공격·후속 공격 | `BossAttackSO` 또는 `BossFollowUpAttackSO` 파생을 만들어 슬롯에 장착한다. |
 | 다른 부채꼴 발사 | `BossRadialVolleySO` 에셋을 만들어 쏘는 자리, 각도, 탄 수, 반복을 정한다. 코드는 고치지 않는다. |
 | 다른 자리로 텔레포트 | `BossTeleportSO` 에셋을 만들어 Player에서 떨어진 거리와 높이를 정한다. 코드는 고치지 않는다. |
+| 거인의 다른 손 타격 | `RootedBossStrikeSO` 에셋에 범위 목록을 정하고, 클립의 `OnFrame`에서 범위 번호와 -1을 부른다. 코드는 고치지 않는다. |
 | 사라졌다가 나타나 하는 다른 공격 | `BossWarpAttackSO` 파생을 만들어 나타난 뒤의 동작만 쓴다. |
 | 보스 공격 패턴 | `BossAttackSequenceSO`에 장착된 공격 원본의 순서와 시작 구간·허용 페이즈를 설정하고 보스의 패턴 목록에 추가한다. Handler에서 근거리·중거리 상한을 정하고 선택한 보스의 Gizmo에서 구간별 후보를 확인한다. |
 | 공격 편집 | 장착한 공격은 [Combat Editor](Combat_Editor_Architecture.md)에 나온다. 공통 타격 배열과 `IAttackBoxSource`를 쓰면 사각형 범위도 편집한다. |

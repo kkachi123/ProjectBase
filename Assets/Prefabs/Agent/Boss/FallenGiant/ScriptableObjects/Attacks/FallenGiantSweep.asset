@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d192849a34fff5b49a6a5748241a69a7, type: 3}
+  m_Name: FallenGiantSweep
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.RootedBossStrikeSO
+  _data:
+    _hits:
+    - damage: 2
+      offset: {x: 5.75, y: 0.75}
+      size: {x: 3.5, y: 1.5}
+    - damage: 2
+      offset: {x: 3.9, y: 0.75}
+      size: {x: 3.2, y: 1.5}
+    - damage: 2
+      offset: {x: 1.7, y: 0.75}
+      size: {x: 3.4, y: 1.5}
+    - damage: 2
+      offset: {x: 0.45, y: 0.75}
+      size: {x: 2.9, y: 1.5}
+  _startSound: {fileID: 0}
+  _followUpAttack: {fileID: 0}
+  _knockbackMultiplier: 16
+  _pushDirection: {x: -1, y: -0.4}
+  _impactSound: {fileID: 11400000, guid: 685f88a6c5da5724f91f11b5c89c249a, type: 2}
+  _impactParticles: {fileID: 373031331173890167, guid: 23be2a95a6b0593498298f5035725aa6, type: 3}
+  _impactOffset: {x: 0, y: 0}

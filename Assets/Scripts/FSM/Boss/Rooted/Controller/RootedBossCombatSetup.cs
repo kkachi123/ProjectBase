@@ -3,7 +3,7 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>한자리에 고정되어 돌아서지 않는 보스의 부품과 Factory를 공용 보스 실행에 연결한다.</summary>
-    [RequireComponent(typeof(BossAnimator), typeof(BossEncounter))]
+    [RequireComponent(typeof(BossAnimator), typeof(BossEncounter), typeof(AgentMeleeHitHandler2D))]
     [RequireComponent(typeof(BossAttackHandler), typeof(BossEngagement))]
     public sealed class RootedBossCombatSetup : BossCombatSetup
     {

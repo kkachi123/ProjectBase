@@ -91,7 +91,8 @@ namespace ProjectRE
             Managers.Instance.Sound.Play(cue);
         }
 
-        private void BeginDeath()
+        /// <summary>비행과 판정을 멈추고 소멸 모션을 시작한다.</summary>
+        public void BeginDeath()
         {
             _active = false;
             _dissolving = true;

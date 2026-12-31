@@ -61,6 +61,7 @@ classDiagram
     }
 
     class AgentProjectile2D {
+        +BeginDeath()
         +OnProjectileDeathFinished()
         #FinishProjectile()
     }
@@ -118,6 +119,8 @@ classDiagram
 | `FirePillar2D` | Clip Event에 맞춰 판정을 켜고 끄고, 닿은 대상에게 한 번 피해를 준다. 다 꺼지면 풀에 알린다. |
 
 **충격파:** 왕의 도약이 착지할 때 `GroundShockwave2D`를 둘만 만든다. 한 번에 두 개뿐이라 풀 없이 생성하고, 모션이 끝나면 스스로 제거한다.
+
+**바닥 전류:** 거인의 주먹은 양옆으로 `AgentProjectile2D`를 하나씩 보낸다. 두 개뿐이라 풀을 쓰지 않는다. 보스가 쓰러지면 `BossFloorCurrentFollowUpSO`가 `BeginDeath()`를 불러 날아가던 전류를 끈다.
 
 ## 탄환 설정
 
