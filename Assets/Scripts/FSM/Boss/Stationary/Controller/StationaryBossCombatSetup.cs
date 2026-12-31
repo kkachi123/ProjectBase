@@ -18,7 +18,7 @@ namespace ProjectRE
 
             animator.Initialize();
             encounter.Initialize(GetComponent<Collider2D>());
-            attack.Initialize(animator, new BossAttackContext(transform, encounter, health));
+            attack.Initialize(animator, new BossAttackContext(transform, encounter, health, motor.Face));
 
             var states = new BossStateFactory().CreateStates(new BossStateData(animator, motor)
             {

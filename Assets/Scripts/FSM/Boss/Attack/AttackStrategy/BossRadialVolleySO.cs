@@ -1,12 +1,13 @@
 namespace ProjectRE
 {
+    using System;
     using UnityEngine;
 
     /// <summary>발사 프레임부터 정한 횟수와 간격으로 부채꼴 발사를 되풀이한다.</summary>
     [CreateAssetMenu(menuName = "Boss/Radial Volley")]
     public sealed class BossRadialVolleySO : BossAttackSO
     {
-        [SerializeField, Tooltip("보스 원점에서 쏘는 자리까지의 거리입니다. X는 보는 쪽이 양수입니다.")]
+        [SerializeField, Tooltip("보스 원점에서 쏘는 자리까지의 거리입니다. 돌아서는 보스는 X가 몸과 함께 뒤집힙니다.")]
         private Vector2 _muzzleOffset;
         [SerializeField] private RadialShotPattern _pattern = new(90f, 15f, 3);
         [SerializeField, Min(1)] private int _repetitions = 1;
@@ -18,7 +19,7 @@ namespace ProjectRE
         [SerializeField] private LayerMask _targetMask;
 
         private Transform _owner;
-        private BossWarpMotor2D _motor;
+        private Action<float> _face;
         private BossAnimator _animator;
         private RadialProjectileLauncher2D _launcher;
         private int _firedCount;
@@ -27,16 +28,17 @@ namespace ProjectRE
         private protected override void OnInitialize(BossAttackContext context)
         {
             _owner = context.Owner;
-            _motor = _owner.GetComponent<BossWarpMotor2D>();
+            _face = context.Face;
             _animator = _owner.GetComponent<BossAnimator>();
-            _launcher = new RadialProjectileLauncher2D(_owner.gameObject.scene, _projectile, _damage, _targetMask);
+            _launcher = new RadialProjectileLauncher2D(_owner.gameObject.scene, _projectile, _damage, _targetMask,
+                context.Health);
         }
 
         protected override void OnBegin(float direction)
         {
             _firedCount = 0;
             _animator.SetAttackStep(0);
-            _motor.Face(direction);
+            _face?.Invoke(direction);
         }
 
         // 시전 동작을 반복하면 신호가 다시 오므로 첫 신호에서만 발사를 시작한다.
@@ -62,7 +64,7 @@ namespace ProjectRE
 
         private void Fire()
         {
-            Vector2 origin = (Vector2)_owner.position + new Vector2(_muzzleOffset.x * AttackDirection, _muzzleOffset.y);
+            Vector2 origin = _owner.TransformPoint(_muzzleOffset);
             _launcher.Launch(origin, _pattern, _firedCount, AttackDirection);
             _firedCount++;
             _nextShotAt += _interval;

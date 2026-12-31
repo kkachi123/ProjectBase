@@ -9,12 +9,15 @@ namespace ProjectRE
         public Transform Owner { get; }
         public BossEncounter Encounter { get; }
         public Health Health { get; }
+        /// <summary>공격 방향으로 돌아서는 동작. 이동하면서 돌아서거나 아예 돌아서지 않는 보스는 비운다.</summary>
+        public Action<float> Face { get; }
 
-        public BossAttackContext(Transform owner, BossEncounter encounter, Health health)
+        public BossAttackContext(Transform owner, BossEncounter encounter, Health health, Action<float> face = null)
         {
             Owner = owner;
             Encounter = encounter;
             Health = health;
+            Face = face;
         }
     }
 

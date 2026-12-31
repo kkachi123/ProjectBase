@@ -103,13 +103,15 @@ classDiagram
     direction LR
     BossRadialVolleySO --> RadialProjectileLauncher2D : 발사 요청
     RadialProjectileLauncher2D --> SceneProjectilePool : 조회·대여
-    RadialProjectileLauncher2D --> PooledProjectile2D : 배치·발사
+    RadialProjectileLauncher2D --> PooledProjectile2D : 배치·발사·소멸
+    RadialProjectileLauncher2D --> Health : 쏜 보스의 사망 구독
 ```
 
 | 구성 | 책임 |
 | --- | --- |
 | `RadialShotPattern` | 가운데 방향, 탄 사이 각도, 탄 수로 각 탄의 방향을 계산한다. 보는 쪽에 따라 좌우가 뒤집힌다. |
-| `RadialProjectileLauncher2D` | 한 번에 쏘는 탄을 풀에서 빌려 같은 자리에 놓고 동시에 발사한다. 발사음은 한 번만 낸다. 보스의 부품이 아니라 공격 SO가 만들어 쓰는 일반 클래스다. |
+| `RadialProjectileLauncher2D` | 한 번에 쏘는 탄을 풀에서 빌려 같은 자리에 놓고 동시에 발사한다. 발사음은 한 번만 낸다. 쏜 보스가 쓰러지면 날아가던 탄에 `BeginDeath()`를 불러 끈다. 풀로 돌아간 탄은 지켜보지 않는다. 보스의 부품이 아니라 공격 SO가 만들어 쓰는 일반 클래스다. |
+| `ProjectileDirectionSprite` | 거인의 전기 구체에 붙는다. 켜질 때의 회전에서 방향을 읽어 맞는 그림을 고르고, 나머지 방향은 가로세로로 뒤집는다. 그림은 기울이지 않는다. 비행 그림만 맡고, 터지는 그림은 소멸 클립이 다른 렌더러로 재생한다. |
 
 **불기둥:** 대사제의 바닥 성화와 내리꽂기가 쓴다. 날아가지 않고 제자리에서 타므로 탄환 풀과 따로 둔다. `FirePillarPool`은 공격 SO의 실행본이 하나씩 만들고, 기둥은 보스가 있는 씬에 두어 씬과 함께 사라진다.
 
@@ -124,7 +126,7 @@ classDiagram
 
 ## 탄환 설정
 
-`ProjectileDataSO`의 아래 두 항목은 기본으로 꺼져 있고 성화 탄환만 켠다.
+`ProjectileDataSO`의 아래 두 항목은 기본으로 꺼져 있고 성화 탄환은 둘 다, 거인의 전기 구체는 `KeepsImpactUpright`만 켠다.
 
 | 항목 | 켰을 때 |
 | --- | --- |
