@@ -58,7 +58,7 @@
 
 | 작업 | 상태 | 분야 문서 |
 | --- | --- | --- |
-| 숲 보스: 데몬 슬라임 → 잿불 악마. 동작 14개와 근거리 3콤보, 갈라지는 불덩이, 도약, 포효 | 완료 | [동작 제작](../Character/Work/Result/Cinder_Animation_Result.md) · [연결 결과](../Character/Work/Result/Cinder_Unity_Connection_Result.md) |
+| 숲 보스: 데몬 슬라임 → 잿불 악마. 동작 14개와 근거리 3콤보, 불덩이 두 개 던지기, 도약, 포효 | 완료 | [동작 제작](../Character/Work/Result/Cinder_Animation_Result.md) · [연결 결과](../Character/Work/Result/Cinder_Unity_Connection_Result.md) |
 | Player: Pixelcore 기사로 교체. 이동·대시·지상 3타·공중 공격·피격·사망 | 완료 | [교체 결과](../Character/Work/Result/Knight_Player_Replacement_Result.md) |
 | Title: 모닥불 옆에 앉아 쉬는 Pixelcore 기사로 교체 | 완료 | [캐릭터 진행 현황](../Character/Character_Progress.md) |
 | 기존 몬스터(Goblin·Skeleton) 외형 교체와 변종 | 보류 | [캐릭터 진행 현황](../Character/Character_Progress.md) |
