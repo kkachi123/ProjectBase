@@ -13,7 +13,7 @@
 | 3. 장치 소리 | 아래 표의 레버부터 획득물까지와 대화, V7 등불. 장치가 움직이기 시작할 때 소리를 내는 `ProgressMoverSoundEmitter` | Prefab 6개, F4·C1·C3·V2·V5·V7·`Play`·`InGameChunk` Scene | 완료 |
 | 4. 함정 소리 | 화살, 화염, 스파이크 헤드, 톱날 회전. 거리에 따라 작아지는 소리(`SoundFalloff`)와 이어지는 소리(`SustainedSoundEmitter`). 그로기 때 거인의 번개 소리 멈춤 | 함정 Prefab 6개, 거인 Prefab과 클립 | 완료 |
 | 5. 효과음 교체 | 가볍거나 다른 대상과 겹치는 소리를 섞어 만든 소리로 바꾼다. 아래 [효과음 교체](#효과음-교체)의 순서를 따른다 | Cue, `PlayerSoundEmitter`, Player Prefab | 진행 중 |
-| 6. Player 피격 연출 | 맞는 순간 멈춤, 화면 흔들림 강화, 타격 이펙트, 무적 시간 깜빡임. 이펙트 그림을 먼저 정한다 | Player Prefab, `HitFeedbackSettings` | 미시작 |
+| 6. Player 피격 연출 | 맞는 순간 멈춤, 화면 흔들림 강화, 타격 이펙트, 무적 시간 깜빡임 | `PlayerHitFeedback`, `PlayerDamagedEffect`, `PlayerInvulnerabilityBlink`, Player Prefab, `HitFeedbackSettings` | 완료 |
 | 7. 바닥별 발걸음 | [바닥별 발걸음 구성](#바닥별-발걸음-구성)의 네 항목 | Player Prefab, 맵 Scene | 미시작 |
 | 8. 남은 이펙트 | 벽 부서짐, 벽 점프 먼지, 체력 조각 획득 | 해당 Prefab | 미시작 |
 

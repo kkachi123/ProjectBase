@@ -68,7 +68,7 @@ classDiagram
 | 클래스 | 역할 |
 | --- | --- |
 | `AgentController` | `Health`와 `AgentAnimationEventProxy`를 초기화하고 매 프레임 현재 State를 실행한다. 전환 때 이전 State의 `Exit` 후 새 State의 `Enter`를 호출한다. Factory가 등록하지 않은 State로 바꾸면 오류가 난다. 물리 갱신과 사망 후 처리는 각 Controller가 정한다. |
-| `Health` | 체력과 피격 무적을 판정한다. `IsInvulnerable`이 켜져 있는 동안에는 모든 피해를 무시한다. 대사제의 등장이 쓴다. 체력이 줄면 `Damaged`, 쓰러지면 이어서 `Died`를 알린다. 피격 전이·효과음·깜빡임·화면 흔들림과 보스 기록·엔딩·체력 바가 이 이벤트를 쓴다. |
+| `Health` | 체력과 피격 무적을 판정한다. `IsInvulnerable`이 켜져 있는 동안에는 모든 피해를 무시한다. 대사제의 등장이 쓴다. 체력이 줄면 `Damaged`, 쓰러지면 이어서 `Died`를 알린다. 피격 전이·효과음·피격 연출과 보스 기록·엔딩·체력 바가 이 이벤트를 쓴다. `IsHitInvulnerable`은 맞은 뒤의 무적이 이어지고 있는지 알린다. |
 | `AgentStateFactory<TData>` | 공통 `HitState`·`DeathState`를 만든 뒤 Agent별 State를 추가하거나 교체하고 전이 규칙을 연결한다. |
 | `AgentStateBase` · `ITransitionRule` | 등록 순서대로 평가해 처음 성립한 전이를 쓰고, 그 프레임에는 `OnExecute`를 건너뛴다. 이벤트형 규칙은 진입 때 구독하고 종료 때 해제한다. 전이는 `AddTransition`으로만 추가하고, 전환 알림은 `OnTransition` event로 받는다. |
 | `AgentPlayerConnection` | 일반 몬스터와 보스가 공유한다. `Managers.Player`의 현재 Player를 연결하고 등록·교체 이벤트를 구독한다. 구독은 Controller가 활성인 동안만 유지한다. |
@@ -165,6 +165,35 @@ classDiagram
 입력 차단에 쓰는 `PlayerInput`은 `PlayerManager.RegisterPlayer`가 Player와 함께 등록한다. Run의 Player 생성은 첫 State 진입 한 프레임 뒤에 Player를 등록하므로, 초기화 순서를 바꿀 때는 HUD가 쓰는 `Stamina`의 제공 시점과 첫 State 진입 시점을 함께 확인한다.
 
 [PlayerController](../../../Assets/Scripts/FSM/Player/Controller/PlayerController.cs) · [PlayerStateFactory](../../../Assets/Scripts/FSM/Player/StateControl/PlayerStateFactory.cs) · [PlayerAttackHandler](../../../Assets/Scripts/FSM/Player/Attack/PlayerAttackHandler.cs)
+
+### 피격 연출
+
+Player가 맞으면 게임이 잠깐 멈추고 화면이 흔들리며 몸에서 파열이 터진다. 이어서 무적이 끝날 때까지 몸이 깜빡인다. 네 클래스가 `Health.Damaged`를 각자 구독하므로 서로를 알지 못한다.
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    PlayerHitFeedback --> Health : 피해 알림
+    PlayerDamagedEffect --> Health : 피해 알림
+    AgentDamageFlash --> Health : 피해 알림
+    PlayerInvulnerabilityBlink --> Health : 피해 알림, 무적 여부
+```
+
+| 클래스 | 역할 |
+| --- | --- |
+| `PlayerHitFeedback` | 맞으면 히트 스톱(0.12초)과 화면 흔들림을 건다. 적을 맞혔을 때의 히트 스톱과 흔들림도 맡는다. 수치는 `HitFeedbackSettings`에 있다. |
+| `PlayerDamagedEffect` | 몸통 Collider의 가운데에 `PlayerDamagedBurst`를 띄운다. 효과는 재생이 끝나면 스스로 사라진다. |
+| `AgentDamageFlash` | 몸을 0.12초 동안 붉게 바꾼다. 몬스터와 보스도 함께 쓴다. |
+| `PlayerInvulnerabilityBlink` | `Health.IsHitInvulnerable`인 동안 0.08초마다 몸을 흐리게 했다가 되돌린다. `AgentDamageFlash`가 색을 되돌린 뒤에 불투명도를 정하도록 `LateUpdate`에서 바꾼다. |
+
+- 쓰러지는 피해에서도 히트 스톱, 흔들림, 파열이 나온 뒤 사망 모션이 이어진다. 붉은색과 깜빡임은 나오지 않는다.
+- 효과와 깜빡임은 게임 시간으로 움직인다. 히트 스톱 동안에는 파열의 첫 장면이 멈춰 보이고, 무적이 끝나는 때와 깜빡임이 끝나는 때가 같다.
+- 대사제의 바닥 불처럼 무적이 끝날 때마다 다시 맞는 공격에도 똑같이 적용한다.
 
 ## 일반 몬스터
 

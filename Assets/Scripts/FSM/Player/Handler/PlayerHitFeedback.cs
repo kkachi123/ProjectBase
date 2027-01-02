@@ -2,7 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    /// <summary>Player 적중을 히트 스톱과 화면 흔들림으로, 피격을 화면 흔들림으로 연결한다.</summary>
+    /// <summary>Player의 적중과 피격을 히트 스톱과 화면 흔들림으로 연결한다.</summary>
     [RequireComponent(typeof(PlayerController), typeof(AgentAttackBox2D))]
     public class PlayerHitFeedback : MonoBehaviour
     {
@@ -30,11 +30,10 @@ namespace ProjectRE
             _controller.Health.Damaged -= OnDamaged;
         }
 
-        // 쓰러지는 피해에서는 흔들지 않는다.
         private void OnDamaged()
         {
-            if (_controller.Health.CurrentHealth.Value > 0f)
-                Managers.Instance.Camera.Shake(_settings.PlayerDamagedShake);
+            Managers.Instance.HitStop.Stop(_settings.PlayerDamagedHitStopDuration, _settings.PlayerDamagedHitStopTimeScale);
+            Managers.Instance.Camera.Shake(_settings.PlayerDamagedShake);
         }
 
         private void OnHitLanded()

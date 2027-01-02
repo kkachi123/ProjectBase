@@ -28,6 +28,9 @@ namespace ProjectRE
         /// <summary>등장처럼 피해를 받지 않아야 하는 동안 켭니다. 켜져 있으면 모든 피해를 무시합니다.</summary>
         public bool IsInvulnerable { get; set; }
 
+        /// <summary>피해를 받은 뒤의 무적이 이어지고 있는지 알립니다. 쓰러지면 꺼집니다.</summary>
+        public bool IsHitInvulnerable => !_isDead.Value && Time.time < _invulnerableUntil;
+
         private float _hitInvulnerabilityDuration;
         private float _invulnerableUntil;
 

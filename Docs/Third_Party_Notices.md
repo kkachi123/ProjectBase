@@ -6,10 +6,11 @@
 | --- | --- | --- | --- |
 | 유령의 에너지 볼(`Ghost_Ball_*`) | [pixelfx](https://github.com/patch-gg/pixelfx)의 `fire/fireball`. 불꽃 그림법은 [Sprite Fusion explosion](https://www.spritefusion.com/pixel-art-vfx/explosion)에서 왔다 | 색을 바꾸고 명중 그림을 더했다 | MIT. Copyright (c) 2026 Patch, Copyright (c) 2026 Hugo Duprez |
 | 파란 마법사의 마법 구슬(`BlueWizard_Orb_*`) | [pixelfx](https://github.com/patch-gg/pixelfx)의 `arcane/arcane-orb`. 구슬 그림법은 [Sprite Fusion energy orb](https://www.spritefusion.com/pixel-art-vfx/energy)에서 왔다 | 크기와 색을 바꾸고 꼬리와 명중 그림을 더했다 | MIT. Copyright (c) 2026 Patch, Copyright (c) 2026 Hugo Duprez |
+| Player가 맞을 때의 파열(`PlayerDamagedBurst`) | [pixelfx](https://github.com/patch-gg/pixelfx)의 이펙트 도구로 새로 그렸다. 고리와 불똥의 그림법은 [Sprite Fusion impact](https://www.spritefusion.com/pixel-art-vfx/impact)에서 왔다 | 모양, 색, 갑옷 조각을 새로 만들었다 | MIT. Copyright (c) 2026 Patch, Copyright (c) 2026 Hugo Duprez |
 
 ## MIT License 전문
 
-두 그림에 함께 적용된다.
+세 그림에 함께 적용된다.
 
 ```text
 MIT License

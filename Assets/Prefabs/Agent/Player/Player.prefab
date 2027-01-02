@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8341805482257668000}
   - component: {fileID: 8236808028179005681}
   - component: {fileID: 683020299075958543}
+  - component: {fileID: 2531052160603491890}
   m_Layer: 8
   m_Name: Visual
   m_TagString: Untagged
@@ -157,6 +158,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ccffd39ea64f5644a28604a32aa3d9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.AnimationFootstepRelay
+--- !u!114 &2531052160603491890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3468584426666030061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dee7977892088ff42af75a7a5040d0cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.PlayerInvulnerabilityBlink
+  _health: {fileID: 4506167850545434978}
+  _renderer: {fileID: 404097940908327338}
+  _interval: 0.08
+  _dimAlpha: 0.35
 --- !u!1 &6748850014222937685
 GameObject:
   m_ObjectHideFlags: 0
@@ -188,6 +205,7 @@ GameObject:
   - component: {fileID: 3796387546478803543}
   - component: {fileID: 656980745781146069}
   - component: {fileID: 3760153530552343628}
+  - component: {fileID: 3278541045068891620}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -565,3 +583,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.PlayerHitImpact
   _impact: {fileID: 522860251679145089, guid: 381d87c9f53d07742a2e2ab7cdd0aa86, type: 3}
+--- !u!114 &3278541045068891620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6748850014222937685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 584bf690626d26c4fafda0cf6806722e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.PlayerDamagedEffect
+  _burst: {fileID: 2398893063284510370, guid: bf35eab311ad64d45bbab0e2ccafecd2, type: 3}
+  _body: {fileID: 7415742755830340724}
