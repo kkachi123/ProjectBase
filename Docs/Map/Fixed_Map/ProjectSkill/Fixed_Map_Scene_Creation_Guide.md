@@ -32,6 +32,7 @@
 | `BossArena`의 잠금 | `BossArenaLock`의 `Bosses`에 이 구역에서 싸우는 보스의 `BossEngagement`를 순서대로 넣는다. 보스가 하나면 하나만 넣는다. 이어서 싸우는 보스(C5의 거인)는 꺼 둔 채 놓고 마지막에 넣으며, `BossEndingTrigger`에는 마지막 보스의 `Health`를 연결한다. |
 | `BossArena`의 장벽 | `BossArenaBarriers`에 `BossArena`·`BossArenaLock`과 비활성 자식 `LeftBarrier`·`RightBarrier`의 일반 `BoxCollider2D`를 연결한다. 안쪽 면을 전투 구역 양 끝에 맞추고 두께는 바깥으로 둔다. 물리 레이어는 `Wall`이며, 벽을 타고 피하는 방(C5, V7)에서는 `Ground`로 한다. 이때 장벽 면이 벽면보다 들어가면 Player가 벽 밑 틈에 끼어 오르지 못하므로, `BoxCollider2D`의 Offset으로 안쪽 면을 벽면에 맞춘다(V7은 0.4유닛). 표시 크기는 구역 높이와 충돌 범위에 맞춘다. 교전할 때 장벽의 높이가 구역 가운데로 옮겨지므로, 문 높이만 막는 장벽은 `BoxCollider2D`의 Offset과 자식 그림의 위치로 문에 맞춘다. 같은 오브젝트에 `BossBarrierSoundEmitter`를 붙이고 `BossEngagement`와 `SFX_BossBarrier`를 연결한다. |
 | 보스 처치 연출 | `BossDeathFeedback`에 보스·효과 설정·파편을 연결하고 사망 클립의 붕괴 시점을 지정한다. F6의 `CinderRemains`에는 보스·원본 그림·잔해용 SpriteRenderer를 연결하고 잔해 렌더러는 처음에 끈다. 처치 뒤에도 유품을 남기는 V7은 `BossRemains`에 처치 조건·보스·원본 그림·유품 렌더러를 연결하고, 유품은 사망 모션의 마지막 그림을 넣어 다시 들어왔을 때 보일 자리에 둔다. |
+| 처치 뒤 길 안내 | 선택. 보스를 쓰러뜨린 뒤 갈 곳이 보이지 않는 방에 둔다. `CameraFocusShot`과 `BossExitGuide`를 붙인 오브젝트 아래에 비출 위치, 카메라 이동 지점, `ExitLantern.prefab`을 두고, 각 등불의 꺼진 자식 `Light`를 켤 순서대로 넣는다. 비추는 시간은 등불이 모두 켜지는 시간보다 길게 잡는다. |
 | `BossArena`의 카메라 | `BossArenaCamera`에 `BossArenaLock`, `BossArena`, `BossArenaBarriers`, `MapRoot`를 연결한다. `Center Y`에 교전 중 화면 중심 높이를 지정한다. 보스는 Player가 입구에 섰을 때 그림 전체가 화면에 들어오는 자리에 놓는다. 이때 화면 왼쪽 끝은 왼쪽 장벽의 바깥 면이고, 16:10의 화면 폭은 16유닛이다. 구역이 넓어 입구에서 보스를 비출 수 없으면 `BossArena`의 `Engage Inset`으로 교전 시작 경계를 안으로 당긴다. 하단 자막은 해당 보스 인스턴스의 `BossHealthBarSource.Show Intro Caption`을 켠다. 보스방을 열어 Play하고 장벽 양 끝에서 Player 추적 범위를 확인한다. |
 | `GuideNPC` 등 NPC | 선택. 같은 오브젝트에 `NPCDialogue`와 대사 선택기를 둔다. 조건 없는 대사도 선택기를 거친다. 선택기의 종류는 [대화 구조](../../../UI/Architecture/UI_Architecture.md#대화)에서 고른다. 오브젝트는 `Interact` 레이어 Trigger 콜라이더를 가져야 상호작용(E)으로 감지된다. |
 
@@ -143,7 +144,7 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 
 1. `GuardedWeaponShard`를 놓고 자식 `Pickup`의 `UpgradePickup._id`와 루트 `GuardDefeatRecord._id`를 정한다. 둘 다 저장 키이며 서로 달라야 한다.
 2. `GuardDefeatRecord._guards`에 같은 맵의 지키는 적을 넣는다. 한 번 들어와서 모두 쓰러뜨려야 기록되고, 그 뒤에는 다시 싸우지 않아도 된다.
-3. 카메라 시간은 루트의 `CameraFocusShot`에서 정한다. Prefab을 고치면 모든 맵에, 배치를 고치면 그 맵에만 적용된다. 빛이 퍼지는 시간과 소리는 `PickupSealReveal`에 있다.
+3. 카메라 시간은 루트의 `CameraFocusShot`에서 정한다. Prefab을 고치면 모든 맵에, 배치를 고치면 그 맵에만 적용된다. 빛이 퍼지는 시간과 소리는 `PickupSealReveal`에 있다. 잠긴 동안의 깜빡임은 자식 `Sealed`의 Animator, 상호작용했을 때의 문구는 `SealedPickupNotice`에 있다.
 4. 연출 동안 Player는 움직일 수 없지만 피해는 받는다. 다른 적이나 함정이 닿는 곳에는 두지 않는다.
 
 상호작용은 반경 2칸 안이면 지형에 막혀 있어도 대상을 찾지만, 땅을 딛고 있을 때만 작동한다. 숨은 보상은 아래층이나 벽 너머에 서 있는 Player에게서 2칸보다 멀리 둔다.

@@ -77,6 +77,7 @@ flowchart LR
 | `BossDeathFeedback` | F6·V7의 `BossArena` | `DeathState` 진입에 감속과 흔들림을 시작하고 사망 모션이 무너지는 시점에 파편을 생성한다. |
 | `CinderRemains` | F6의 `BossArena/CinderRemains` | `DeathFinished`에서 마지막 그림과 위치·방향을 넘겨받는다. 보스가 사라진 뒤 2초 동안 표시하고 0.5초 동안 서서히 지운다. |
 | `BossRemains` | V7의 `Ritual/Remains`, C5의 `BossArena` | `DeathFinished`에서 유품을 보스가 쓰러진 자리와 방향에 맞춰 남긴다. V7은 처치한 뒤 다시 들어오면 Scene에 놓아 둔 제단 앞에 보여 준다. 처치를 기록하지 않는 C5는 조건을 비워 둔다. |
+| `BossExitGuide` | V7의 `ExitGuide` | `DeathFinished`에서 `CameraFocusShot`으로 나가는 길을 비추고, 도착하면 등불을 차례로 켠다. 처치한 뒤 다시 들어오면 연출 없이 켜 둔다. |
 | `ThroneHallCollapse` | C5의 `BossArena` | 왕의 `DeathFinished`에서 화면을 흰빛으로 덮고 배경을 `Phase1_ThroneHall`에서 `Phase2_Storm`으로, 배경음을 거인전 곡으로 바꾼다. 빛이 걷히면 꺼 둔 거인을 켠다. |
 | `BossArenaLock` | 보스방의 `BossArena` | 전투 구역이 잠겨 있는지 정한다. 보스를 싸우는 순서대로 담아 첫 교전에 잠근다. 마지막 보스가 쓰러지거나 Player가 죽으면 풀고, 다음 보스가 있는 처치에는 유지한다. |
 | `BossArenaBarriers` | 보스방의 `BossArena` | 구역이 잠기면 장벽의 안쪽 면을 구역 양 끝에 맞추고 표시와 충돌을 함께 켠다. 풀리면 둘 다 끈다. |
