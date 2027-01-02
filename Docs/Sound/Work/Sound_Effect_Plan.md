@@ -15,7 +15,7 @@
 | 5. 효과음 교체 | 가볍거나 다른 대상과 겹치는 소리를 섞어 만든 소리로 바꾼다. 아래 [효과음 교체](#효과음-교체)의 순서를 따른다 | Cue, `PlayerSoundEmitter`, Player Prefab | 완료 |
 | 6. Player 피격 연출 | 맞는 순간 멈춤, 화면 흔들림 강화, 타격 이펙트, 무적 시간 깜빡임 | `PlayerHitFeedback`, `PlayerEffectEmitter`, `PlayerInvulnerabilityBlink`, Player Prefab, `HitFeedbackSettings` | 완료 |
 | 7. 바닥별 발걸음 | 밟은 바닥에 따라 발걸음과 착지음을 바꾼다. [바닥별 발걸음 구성](#바닥별-발걸음-구성) | Player Prefab, 맵 Scene | 완료 |
-| 8. 남은 이펙트 | 벽 부서짐, 벽 점프 먼지, 체력 조각 획득. [남은 이펙트 구성](#남은-이펙트-구성) | 아래 표 | 진행 중 |
+| 8. 남은 이펙트 | 벽 부서짐, 벽 점프 먼지, 체력 조각 획득. [남은 이펙트 구성](#남은-이펙트-구성) | 아래 표 | 완료 |
 
 클래스 이름과 배치는 각 단계를 시작할 때 정한다.
 
@@ -91,7 +91,7 @@
 | --- | --- | --- | --- |
 | 벽 부서짐 | `BreakableWallFeedback`이 부서질 때 벽마다 정한 무너지는 그림을 벽 바닥에 맞춰 띄운다. 맞을 때의 작은 파편도 그 벽에서 잘라낸 그림을 쓴다 | `BreakableWall` Prefab, F2·V4 Scene | 완료 |
 | 벽 점프 먼지 | `PlayerEffectEmitter`가 Player의 피격·적중·벽 점프 이펙트를 모두 띄운다. 먼지는 발 옆에서 찾은 실제 벽에 띄우고, 벽이 없으면 띄우지 않는다 | Player Prefab | 완료 |
-| 체력 조각 획득 | `OneTimePickup`이 획득한 순간을 알리고, 새 클래스 `PickupAbsorbEffect`가 조각을 Player에게 모은다. 여는 애니메이션은 체력 조각용을 따로 만든다 | 체력 조각 Prefab | 미시작 |
+| 체력 조각 획득 | 체력 조각용 여는 클립에서 보석이 깨지고, 그 프레임의 Event를 받은 `PickupAbsorbEffect`가 조각을 Player에게 모은다 | 체력 조각 Prefab | 완료 |
 
 ## 검증 기준
 

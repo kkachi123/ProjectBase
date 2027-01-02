@@ -83,10 +83,18 @@ flowchart LR
     SPN["SealedPickupNotice<br>아직 잠겼을 때"] -- "알림 문구" --> PN
 ```
 
+**체력 조각을 얻는 연출**
+
+```mermaid
+flowchart LR
+    OTP["OneTimePickup<br>얻었을 때"] -- "Open" --> AN["Animator<br>보석이 깨지는 클립"] -- "깨지는 프레임 Event" --> PAE["PickupAbsorbEffect"] -- "몸 가운데를 따라감" --> PL["현재 Player"]
+```
+
 | 구성 | 위치 | 책임 |
 | --- | --- | --- |
 | `MapRecordKey` | `Progression/World` | 기록 키 생성. 맵 오브젝트는 `맵 Scene 이름/Id`, 두 맵이 함께 보는 지름길은 `Shortcut/Id`, 다른 맵에서도 확인하는 보스 처치와 만남, 레버는 `Boss/프로필 Id`, `BossMet/프로필 Id`, `Lever/Id`. |
 | `OneTimePickup` | `Progression/Pickup` | 획득 지점 기반 클래스(`IInteractable`). 이미 얻었으면 시작할 때 꺼진다. 획득 처리는 `AbilityPickup`(능력 해금)·`UpgradePickup`(강화 조각 추가)이 구현한다. |
+| `PickupAbsorbEffect` | `Progression/Pickup` | 깨진 조각을 흩뿌렸다가 하나씩 Player의 몸으로 모으고, 닿을 때마다 빛을 낸다. 얻는 처리는 알지 못하며 여는 클립의 Event로만 시작한다. 지금은 `HealthShardPickup`만 쓴다. |
 | `ProgressNotifications` | `Progression` | `Managers.Notifications`. 획득과 잠김 알림 문구를 HUD 알림에 전달한다. 문구는 쌓인 차례대로 2초씩 보인다. |
 | `DoorLock`·`ShortcutDoorLock`·`ConditionDoorLock` | `Map/FixedMap` | 문의 잠금. `DoorLock`이 막혔을 때의 소리와 안내 대사를 맡고, 구현 클래스가 통과 규칙을 정한다. `ShortcutDoorLock`은 여는 쪽 문을 처음 통과할 때 기록하며 여는 소리를 내고, `ConditionDoorLock`은 진행 조건을 만족하면 통과시킨다. |
 | `BreakableWall`·`BreakableWallFeedback` | `Map/FixedMap` | `BreakableWall`은 Player 공격을 받은 횟수를 세고 다 맞으면 `맵 Scene 이름/Id`로 기록한다. `BreakableWallFeedback`은 맞으면 작은 파편과 소리를 내고, 부서지면 무너지는 그림(`WallBreak_Forest`·`WallBreak_Village`)을 벽 바닥에 맞춰 띄우며 소리와 화면 흔들림을 낸다. 그림은 재생이 끝나면 스스로 사라진다. |
@@ -127,7 +135,7 @@ flowchart LR
 | --- | --- |
 | 새 능력 | `AbilityDefinition` 에셋을 만들어 `PlayerSetup`에 연결하고, 여는 전이를 `PlayerStateFactory`에서 `AbilityGatedTransition`으로 감싼다. 전이와 무관한 능력은 해당 Handler가 `IAbilityQuery`를 조건으로 쓴다. 획득 지점은 `AbilityPickup`. |
 | 새 강화 조각 | `UpgradeDefinition`을 만들어 `UpgradeCatalog`에 넣고 `UpgradePickup`을 배치한다. 새 수치 종류는 정의와 `PlayerUpgradeApplier`에 추가한다. |
-| 새 1회성 오브젝트 | `OneTimePickup`을 상속해 `OnPickedUp`과 알림 문구를 구현한다. 루트는 `Interact` 레이어 Trigger, 표시 Animator에는 `Open` 트리거로 가는 상태가 필요하다. |
+| 새 1회성 오브젝트 | `OneTimePickup`을 상속해 `OnPickedUp`과 알림 문구를 구현한다. 루트는 `Interact` 레이어 Trigger, 표시 Animator에는 `Open` 트리거로 가는 상태가 필요하다. Player에게 모이는 연출을 쓰려면 `PickupAbsorbEffect`를 붙이고 여는 클립의 깨지는 프레임에 `Absorb` Event를 넣는다. `_revealDelay`는 연출이 끝나는 시간에 맞춘다. |
 | 새 문 통과 조건 | 월드 상태로 판단하는 조건은 `ProgressCondition` 구현을 추가해 `ConditionDoorLock`에 연결한다. 통과할 때 기록이 필요하면 `DoorLock`을 상속해 `TryUnlock`을 구현하고 `MapDoor._lock`에 연결한다. |
 | 새 진행 조건 | `ProgressCondition`을 상속해 `IsMet`을 구현한다. 결과에 따른 새 동작은 `ProgressReaction`을 상속해 `Apply`를 구현한다. |
 | 다른 저장 위치 | `ISaveStorage` 구현을 추가해 `Managers`에서 넘긴다. |
