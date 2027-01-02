@@ -7,14 +7,14 @@
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
 | 재생 구조 | 완료 | `SoundCue`를 `Managers.Sound`가 재생한다. [구조](Architecture/Sound_Architecture.md) · [결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) |
-| 배경음 | 구현 완료/검증 필요 | Title, 숲(F1~F4, FT, 교전 전과 처치 뒤 F6), 사당(F5), 보스전(F6, V7, C5의 왕과 거인), 엔딩. 사용자가 듣고 확인한다. |
+| 배경음 | 구현 완료/검증 필요 | Title, 숲(F1~F4, FT, 교전 전과 처치 뒤 F6), 사당(F5), 마을(V1~V7), 성(C1~C5), 보스전(F6, V7, C5의 왕과 거인), 엔딩. 사용자가 듣고 확인한다. |
 | 효과음 | 구현 완료/검증 필요 | Player·몬스터·보스·함정·맵 오브젝트·UI 재생 지점 연결. 사용자가 듣고 확인한다. |
 | 발걸음 | 구현 완료/검증 필요 | 달리기 클립의 발 닿는 프레임에 발 번호별 Cue(`SFX_Footstep_1`·`_2`)를 재생. 빈도는 사용자가 듣고 확인한다. [구조](Architecture/Sound_Architecture.md#발걸음-경로) |
 | 클립 교체 | 완료 | 모든 Cue의 클립을 골랐다. Mushroom은 제작 전이라 `Mushroom_Attack`만 확인을 미뤘다. [결과](Work/Result/Sound_Reselection_Result.md) · [1차 교체 결과](../GameDesign/Work/Result/Replacement_Polish_Week4_Result.md) |
 | Cue 점검 창 | 완료 | `Window/Custom/Sound Cue Auditor`. [결과](Work/Result/Sound_Clip_Matching_Result.md) · [사용법](Architecture/Sound_Architecture.md#사용법) |
 | 피격 소리 정리 | 완료 | 맞은 쪽이 피격 타격음을 내고 처치 타격에도 낸다. [결과](Work/Result/Sound_Clip_Matching_Result.md) |
 | 추가 재생 지점 | 진행 중 | [플레이에서 찾은 소리](../GameDesign/Work/Playthrough_Feedback_Plan.md#사운드-단계로-넘긴-항목) 중 잿불 악마가 무너지는 소리와 거인이 번개를 쥔 소리를 연결했다. 톱날 회전음은 맞는 클립을 찾아 함정 소리와 함께 넣는다. |
-| 지역·신규 보스 배경음 | 진행 중 | 곡과 음량을 정했고 숲과 보스 네 명의 곡을 연결했다. 왕과 거인의 곡은 반복용이 아니라 끝과 처음 사이에 2~3초 조용하다. 마을·성의 지역 배경음은 6단계에 연결한다. |
+| 지역·신규 보스 배경음 | 구현 완료/검증 필요 | 숲, 마을, 성과 보스 네 명의 곡을 모두 연결했다. 마을 곡은 짧게 되풀이되던 33초 곡 대신 61초짜리 Village Green을 쓴다. 왕과 거인의 곡은 반복용이 아니라 끝과 처음 사이에 2~3초 조용하다. |
 | 신규 기믹·적·보스 효과음 | 진행 중 | 소리를 모두 골랐다. 유령·파란 마법사·흑기사와 보스 네 명의 효과음, 보스방의 장벽 소리를 연결했다. 나머지는 [이펙트·사운드 연결 계획](Work/Sound_Effect_Plan.md)에 따라 연결한다. |
 | 바닥별 발걸음 | 미시작 | 지금은 모든 맵에서 풀 밟는 소리가 난다. [바닥별 발걸음 구성](Work/Sound_Effect_Plan.md#바닥별-발걸음-구성)에 따라 풀·흙·돌·나무·물로 나눈다. 나무 발걸음 2개는 한 걸음씩 잘라야 한다. |
 | 음량 조절 화면 | 미시작 | 2차 9단계에 옵션 창에서 음량 저장과 함께 만든다. [UI 진행 현황](../UI/UI_Progress.md) |
