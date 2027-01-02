@@ -2385,6 +2385,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 884187991}
+  - component: {fileID: 884187992}
   m_Layer: 0
   m_Name: Platforms
   m_TagString: Untagged
@@ -2412,6 +2413,19 @@ Transform:
   - {fileID: 1549361653}
   m_Father: {fileID: 2143376840}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &884187992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 884187990}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c984c068e0050de49b627d595ea4a9f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundSurface
+  _sounds: {fileID: 11400000, guid: f8de5a4b62688234cb0a5482a0bd5414, type: 2}
 --- !u!1 &887052546
 GameObject:
   m_ObjectHideFlags: 0
@@ -3277,6 +3291,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1402027740}
+  - component: {fileID: 1402027741}
   m_Layer: 0
   m_Name: LooseBoards
   m_TagString: Untagged
@@ -3302,6 +3317,19 @@ Transform:
   - {fileID: 511787332}
   m_Father: {fileID: 2143376840}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1402027741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1402027739}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c984c068e0050de49b627d595ea4a9f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundSurface
+  _sounds: {fileID: 11400000, guid: f8de5a4b62688234cb0a5482a0bd5414, type: 2}
 --- !u!1 &1436816416
 GameObject:
   m_ObjectHideFlags: 0
@@ -4835,6 +4863,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2143376840}
   - component: {fileID: 2143376839}
+  - component: {fileID: 2143376841}
   m_Layer: 0
   m_Name: MapRoot
   m_TagString: Untagged
@@ -4890,6 +4919,19 @@ Transform:
   - {fileID: 372931369}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2143376841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2143376838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c984c068e0050de49b627d595ea4a9f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundSurface
+  _sounds: {fileID: 11400000, guid: 1f411d1d0b200b24db2a7a1c85ad1e8e, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

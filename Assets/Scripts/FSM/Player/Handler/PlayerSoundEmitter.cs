@@ -6,12 +6,10 @@ namespace ProjectRE
 
     /// <summary>Player의 상태 진입·이동·공격·적중·피격·사망을 효과음으로 연결한다.</summary>
     [RequireComponent(typeof(PlayerController), typeof(AgentAttackBox2D), typeof(Rigidbody2D))]
+    [RequireComponent(typeof(PlayerGroundSurface))]
     public class PlayerSoundEmitter : MonoBehaviour
     {
         [SerializeField] private SoundCue _jump;
-        [SerializeField] private SoundCue _land;
-        [Tooltip("발 번호(이동 클립 Event의 정수 인자) 순서의 발걸음 Cue입니다.")]
-        [SerializeField] private SoundCue[] _footsteps;
         [SerializeField] private SoundCue _dash;
         [SerializeField] private SoundCue _wallSlide;
         [SerializeField] private SoundCue _attackSwing;
@@ -29,6 +27,7 @@ namespace ProjectRE
         private PlayerController _controller;
         private AgentAttackBox2D _attackBox;
         private Rigidbody2D _body;
+        private PlayerGroundSurface _surface;
         private SoundManager _sound;
         private Dictionary<Type, SoundCue> _enterCues;
         private Type _currentState;
@@ -39,6 +38,7 @@ namespace ProjectRE
             _controller = GetComponent<PlayerController>();
             _attackBox = GetComponent<AgentAttackBox2D>();
             _body = GetComponent<Rigidbody2D>();
+            _surface = GetComponent<PlayerGroundSurface>();
 
             // 첫 State 진입(PlayerController.Start)도 받도록 Awake에서 구독한다.
             _sound = Managers.Instance.Sound;
@@ -79,7 +79,7 @@ namespace ProjectRE
             bool wasDescending = _currentState == typeof(FallState) || _currentState == typeof(WallSlideState);
             if (stateType == typeof(GroundedState) && wasDescending)
             {
-                _sound.Play(_land);
+                _sound.Play(_surface.Sounds.Land);
                 _landedTime = Time.time;
             }
 
@@ -93,7 +93,7 @@ namespace ProjectRE
             if (Mathf.Abs(_body.linearVelocity.x) < _footstepMinSpeed) return;
             if (Time.time - _landedTime < _landFootstepBlock) return;
 
-            _sound.Play(_footsteps[foot]);
+            _sound.Play(_surface.Sounds.Footsteps[foot]);
         }
 
         private void OnAttackPerformed() => _sound.Play(_attackSwing);

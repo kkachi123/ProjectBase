@@ -1941,6 +1941,7 @@ GameObject:
   m_Component:
   - component: {fileID: 784860912}
   - component: {fileID: 784860911}
+  - component: {fileID: 784860913}
   m_Layer: 0
   m_Name: MapRoot
   m_TagString: Untagged
@@ -1995,6 +1996,19 @@ Transform:
   - {fileID: 931397255}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &784860913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 784860910}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c984c068e0050de49b627d595ea4a9f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundSurface
+  _sounds: {fileID: 11400000, guid: 1f411d1d0b200b24db2a7a1c85ad1e8e, type: 2}
 --- !u!1 &818678487
 GameObject:
   m_ObjectHideFlags: 0

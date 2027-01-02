@@ -708,6 +708,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 108129557}
+  - component: {fileID: 108129558}
   m_Layer: 0
   m_Name: Drawbridge_Raised
   m_TagString: Untagged
@@ -733,6 +734,19 @@ Transform:
   - {fileID: 1928092665}
   m_Father: {fileID: 1481371740}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &108129558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 108129556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c984c068e0050de49b627d595ea4a9f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundSurface
+  _sounds: {fileID: 11400000, guid: f8de5a4b62688234cb0a5482a0bd5414, type: 2}
 --- !u!1 &121309445
 GameObject:
   m_ObjectHideFlags: 0
@@ -4269,6 +4283,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 835340496}
+  - component: {fileID: 835340497}
   m_Layer: 0
   m_Name: Drawbridge_Lowered
   m_TagString: Untagged
@@ -4294,6 +4309,19 @@ Transform:
   - {fileID: 1826965255}
   m_Father: {fileID: 1481371740}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &835340497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 835340495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c984c068e0050de49b627d595ea4a9f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundSurface
+  _sounds: {fileID: 11400000, guid: f8de5a4b62688234cb0a5482a0bd5414, type: 2}
 --- !u!1 &839537139
 GameObject:
   m_ObjectHideFlags: 0
@@ -4891,6 +4919,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1024803292}
   - component: {fileID: 1024803293}
+  - component: {fileID: 1024803294}
   m_Layer: 6
   m_Name: ChannelBottom
   m_TagString: Untagged
@@ -4959,6 +4988,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 8.5, y: 4.59375}
   m_EdgeRadius: 0
+--- !u!114 &1024803294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1024803291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c984c068e0050de49b627d595ea4a9f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundSurface
+  _sounds: {fileID: 11400000, guid: 9fc79c2252a2d8e4caa21a35afabf64e, type: 2}
 --- !u!1 &1044760961
 GameObject:
   m_ObjectHideFlags: 0
@@ -6754,6 +6796,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1481371740}
   - component: {fileID: 1481371739}
+  - component: {fileID: 1481371741}
   m_Layer: 0
   m_Name: MapRoot
   m_TagString: Untagged
@@ -6818,6 +6861,19 @@ Transform:
   - {fileID: 1444769455}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1481371741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1481371738}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c984c068e0050de49b627d595ea4a9f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundSurface
+  _sounds: {fileID: 11400000, guid: 1f411d1d0b200b24db2a7a1c85ad1e8e, type: 2}
 --- !u!1 &1492501198
 GameObject:
   m_ObjectHideFlags: 0

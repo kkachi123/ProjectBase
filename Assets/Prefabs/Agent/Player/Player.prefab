@@ -206,6 +206,7 @@ GameObject:
   - component: {fileID: 656980745781146069}
   - component: {fileID: 3760153530552343628}
   - component: {fileID: 3278541045068891620}
+  - component: {fileID: 520492257482400943}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -520,10 +521,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.PlayerSoundEmitter
   _jump: {fileID: 11400000, guid: 3cd7a1dc08015084cba9e291d874f278, type: 2}
-  _land: {fileID: 11400000, guid: 721bb70993bf3104d8bf3b148af05240, type: 2}
-  _footsteps:
-  - {fileID: 11400000, guid: 0e47d700cb0e1e84b941fd50a3366019, type: 2}
-  - {fileID: 11400000, guid: 926a2098c7a741f46829a48f475ed537, type: 2}
   _dash: {fileID: 11400000, guid: fa25f4a7349ba1a44bc0e1018a9c1554, type: 2}
   _wallSlide: {fileID: 11400000, guid: f327afbdf4d88ec4089f3fdeb755b7db, type: 2}
   _attackSwing: {fileID: 11400000, guid: bc65cc955f6791b4082705d27beab77b, type: 2}
@@ -597,3 +594,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.PlayerDamagedEffect
   _burst: {fileID: 2398893063284510370, guid: bf35eab311ad64d45bbab0e2ccafecd2, type: 3}
   _body: {fileID: 7415742755830340724}
+--- !u!114 &520492257482400943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6748850014222937685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 634cb6924e6dfbf4f9b505d68b59e8b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.PlayerGroundSurface
+  _zoneLayers:
+    serializedVersion: 2
+    m_Bits: 2048
+  _defaultSounds: {fileID: 11400000, guid: 94194383b83418747be1451eff84da8c, type: 2}

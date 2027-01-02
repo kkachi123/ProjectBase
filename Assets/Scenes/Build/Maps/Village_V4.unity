@@ -391,6 +391,7 @@ GameObject:
   m_Component:
   - component: {fileID: 149251808}
   - component: {fileID: 149251809}
+  - component: {fileID: 149251810}
   m_Layer: 6
   m_Name: House2_Floor
   m_TagString: Untagged
@@ -459,6 +460,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 7, y: 0.5799999}
   m_EdgeRadius: 0
+--- !u!114 &149251810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 149251807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c984c068e0050de49b627d595ea4a9f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundSurface
+  _sounds: {fileID: 11400000, guid: f8de5a4b62688234cb0a5482a0bd5414, type: 2}
 --- !u!1 &176764048
 GameObject:
   m_ObjectHideFlags: 0
@@ -764,6 +778,7 @@ GameObject:
   m_Component:
   - component: {fileID: 349586356}
   - component: {fileID: 349586357}
+  - component: {fileID: 349586358}
   m_Layer: 6
   m_Name: House3_FloorRight
   m_TagString: Untagged
@@ -832,6 +847,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 4.200001, y: 0.5799999}
   m_EdgeRadius: 0
+--- !u!114 &349586358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 349586355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c984c068e0050de49b627d595ea4a9f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundSurface
+  _sounds: {fileID: 11400000, guid: f8de5a4b62688234cb0a5482a0bd5414, type: 2}
 --- !u!1 &353188008
 GameObject:
   m_ObjectHideFlags: 0
@@ -1012,6 +1040,7 @@ GameObject:
   m_Component:
   - component: {fileID: 436813221}
   - component: {fileID: 436813222}
+  - component: {fileID: 436813223}
   m_Layer: 6
   m_Name: House3_Rubble
   m_TagString: Untagged
@@ -1080,6 +1109,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.7999992, y: 2.1999998}
   m_EdgeRadius: 0
+--- !u!114 &436813223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 436813220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c984c068e0050de49b627d595ea4a9f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundSurface
+  _sounds: {fileID: 11400000, guid: f8de5a4b62688234cb0a5482a0bd5414, type: 2}
 --- !u!1 &450443288
 GameObject:
   m_ObjectHideFlags: 0
@@ -1723,6 +1765,7 @@ GameObject:
   m_Component:
   - component: {fileID: 829676716}
   - component: {fileID: 829676715}
+  - component: {fileID: 829676717}
   m_Layer: 0
   m_Name: MapRoot
   m_TagString: Untagged
@@ -1780,6 +1823,19 @@ Transform:
   - {fileID: 1642138170}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &829676717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 829676714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c984c068e0050de49b627d595ea4a9f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundSurface
+  _sounds: {fileID: 11400000, guid: 1f411d1d0b200b24db2a7a1c85ad1e8e, type: 2}
 --- !u!1 &830875815
 GameObject:
   m_ObjectHideFlags: 0
@@ -2189,6 +2245,7 @@ GameObject:
   - component: {fileID: 1026981115}
   - component: {fileID: 1026981117}
   - component: {fileID: 1026981116}
+  - component: {fileID: 1026981118}
   m_Layer: 6
   m_Name: House2_StairLedge
   m_TagString: Untagged
@@ -2276,6 +2333,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.7999992, y: 0.25}
   m_EdgeRadius: 0
+--- !u!114 &1026981118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026981114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c984c068e0050de49b627d595ea4a9f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundSurface
+  _sounds: {fileID: 11400000, guid: f8de5a4b62688234cb0a5482a0bd5414, type: 2}
 --- !u!1 &1076434869
 GameObject:
   m_ObjectHideFlags: 0
@@ -3923,6 +3993,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2027288487}
   - component: {fileID: 2027288488}
+  - component: {fileID: 2027288489}
   m_Layer: 6
   m_Name: House2_Earth
   m_TagString: Untagged
@@ -3991,6 +4062,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 10, y: 5}
   m_EdgeRadius: 0
+--- !u!114 &2027288489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2027288486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c984c068e0050de49b627d595ea4a9f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundSurface
+  _sounds: {fileID: 11400000, guid: f8de5a4b62688234cb0a5482a0bd5414, type: 2}
 --- !u!1 &2098179941
 GameObject:
   m_ObjectHideFlags: 0
@@ -4093,6 +4177,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2101044467}
   - component: {fileID: 2101044468}
+  - component: {fileID: 2101044469}
   m_Layer: 6
   m_Name: House3_FloorLeft
   m_TagString: Untagged
@@ -4161,6 +4246,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2, y: 0.5799999}
   m_EdgeRadius: 0
+--- !u!114 &2101044469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2101044466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c984c068e0050de49b627d595ea4a9f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundSurface
+  _sounds: {fileID: 11400000, guid: f8de5a4b62688234cb0a5482a0bd5414, type: 2}
 --- !u!1001 &8509155763654874104
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -19,6 +19,12 @@
         /// <summary>마지막 지면 감지 결과.</summary>
         public bool IsGrounded { get; private set; }
 
+        /// <summary>마지막으로 밟은 바닥. 공중에 있는 동안에도 유지한다.</summary>
+        public Collider2D GroundCollider { get; private set; }
+
+        /// <summary>마지막으로 밟은 바닥의 접촉 위치.</summary>
+        public Vector2 GroundPoint { get; private set; }
+
         /// <summary>지면 접촉 상태 변경 시 새 상태 전달.</summary>
         public event Action<bool> OnGroundedChanged;
 
@@ -27,6 +33,12 @@
         {
             RaycastHit2D hit = Physics2D.BoxCast(transform.position - _playerFootPos, _rayBoxSize, 0f, Vector2.down, 0.1f, _groundLayers);
             bool nextIsGrounded = hit.collider != null;
+            if (nextIsGrounded)
+            {
+                GroundCollider = hit.collider;
+                GroundPoint = hit.point;
+            }
+
             if (nextIsGrounded != IsGrounded)
             {
                 IsGrounded = nextIsGrounded;

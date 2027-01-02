@@ -1441,6 +1441,12 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - `PlayerDamagedEffect`가 몸 가운데에 붉은 파열을 띄우고, `PlayerInvulnerabilityBlink`가 무적 동안 몸을 깜빡인다. `Health`에는 무적 여부를 읽는 `IsHitInvulnerable`만 더했고 피해와 무적 판정은 그대로다.
 - **확인:** Play에서 0.12초 멈춘 뒤 파열이 이어졌고, 깜빡임은 무적과 함께 끝났다. 멈춘 동안 일시정지하거나 적중과 피격이 겹쳐도 배속이 1로 돌아왔다. 가시 복귀와 리스폰 뒤에 흐린 몸이나 효과가 남지 않았다. 쓰러지는 피해에서는 멈춤, 흔들림, 파열만 나온 뒤 사망 모션이 이어졌다. 피해를 계속 주면 2.6초 동안 다섯 번 맞았고 게임이 약 20% 느려졌다.
 
+### 4.148 밟은 바닥 공개
+
+- 발걸음을 바닥마다 다르게 내려면 밟은 바닥을 알아야 한다. `GroundDetector`가 마지막으로 밟은 `GroundCollider`와 `GroundPoint`를 공개한다. 접지 판정과 `OnGroundedChanged`는 그대로다.
+- 바닥의 소리는 새 클래스 `PlayerGroundSurface`가 찾고 `PlayerSoundEmitter`는 받은 소리를 낸다. `PlayerSoundEmitter`의 `_footsteps`와 `_land`는 `GroundSoundSet` 에셋으로 옮겼다.
+- **확인:** [고정 맵 로그 50절](../../Map/Fixed_Map/Refactoring_Log/Fixed_Map_Refactoring_Log.md#50-바닥별-발걸음).
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.

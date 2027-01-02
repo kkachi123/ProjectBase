@@ -14,7 +14,7 @@
 | 4. 함정 소리 | 화살, 화염, 스파이크 헤드, 톱날 회전. 거리에 따라 작아지는 소리(`SoundFalloff`)와 이어지는 소리(`SustainedSoundEmitter`). 그로기 때 거인의 번개 소리 멈춤 | 함정 Prefab 6개, 거인 Prefab과 클립 | 완료 |
 | 5. 효과음 교체 | 가볍거나 다른 대상과 겹치는 소리를 섞어 만든 소리로 바꾼다. 아래 [효과음 교체](#효과음-교체)의 순서를 따른다 | Cue, `PlayerSoundEmitter`, Player Prefab | 완료 |
 | 6. Player 피격 연출 | 맞는 순간 멈춤, 화면 흔들림 강화, 타격 이펙트, 무적 시간 깜빡임 | `PlayerHitFeedback`, `PlayerDamagedEffect`, `PlayerInvulnerabilityBlink`, Player Prefab, `HitFeedbackSettings` | 완료 |
-| 7. 바닥별 발걸음 | [바닥별 발걸음 구성](#바닥별-발걸음-구성)의 네 항목 | Player Prefab, 맵 Scene | 미시작 |
+| 7. 바닥별 발걸음 | 밟은 바닥에 따라 발걸음과 착지음을 바꾼다. [바닥별 발걸음 구성](#바닥별-발걸음-구성) | Player Prefab, 맵 Scene | 완료 |
 | 8. 남은 이펙트 | 벽 부서짐, 벽 점프 먼지, 체력 조각 획득 | 해당 Prefab | 미시작 |
 
 클래스 이름과 배치는 각 단계를 시작할 때 정한다.
@@ -71,24 +71,17 @@
 
 ## 바닥별 발걸음 구성
 
-| 대상 | 구현할 역할 |
-| --- | --- |
-| `GroundSoundSet` 추가 | 바닥 한 종류의 발 번호별 발걸음 Cue와 착지 Cue를 담는 ScriptableObject |
-| `GroundSurface` 추가 | 해당 오브젝트와 자식 바닥에 쓸 `GroundSoundSet` 지정 |
-| `GroundDetector` 수정 | 기존 접지 판정을 유지하면서 현재 밟은 Collider 공개 |
-| `PlayerSoundEmitter` 수정 | 발 디딤·착지마다 Collider에서 부모 방향으로 가장 가까운 `GroundSurface`를 찾아 해당 Cue 재생 |
-
-`MapRoot`에 기본 바닥을 지정하고 재질이 다른 발판에만 별도로 지정한다. 지정이 없으면 Player Prefab의 풀 세트를 쓴다. 새 바닥은 세트 에셋으로 추가한다.
+바닥을 고르는 방법과 클래스는 [사운드 구조](../Architecture/Sound_Architecture.md#바닥-고르기)를 따른다.
 
 | 바닥 | 발걸음 2개 · 착지 1개 | 배정 위치 |
 | --- | --- | --- |
-| 풀 | `SFX_Footstep_1·2`, `SFX_Land` | 숲 야외와 미지정 바닥 |
-| 흙 | `SFX_Footstep_Dirt_1·2`, `SFX_Land_Dirt` | V1·V3·V6의 땅 |
-| 돌 | `SFX_Footstep_Stone_1·2`, `SFX_Land_Stone` | F5 사당, V2 예배당, V5 종탑, V7 납골당, 성 전체, V6 석조 무덤 위 |
-| 나무 | `SFX_Footstep_Wood_1·2`, `SFX_Land_Wood` | V4 빈집, FT 나무 위 길, F3 가지, F4 망루, V1 통로, V3 지붕, V5 발판, C3 도개교, 떨어지는 통나무·널빤지 |
-| 얕은 물 | `SFX_Footstep_Water_1·2`, `SFX_Land_Water` | F1 개울, F5 사당 물, C3 도개교 아래 물길 |
+| 풀 | `SFX_Footstep_1·2`, `SFX_Land` | 숲과 V1·V3·V6의 풀밭, 미지정 바닥 |
+| 흙 | `SFX_Footstep_Dirt_1·2`, `SFX_Land_Dirt` | F6의 불탄 전투장 |
+| 돌 | `SFX_Footstep_Stone_1·2`, `SFX_Land_Stone` | F5 사당, V1·V3·V6의 포장길, V2 예배당, V4 지하, V5 종탑, V6 석조 무덤 위, V7 납골당, 성 전체 |
+| 나무 | `SFX_Footstep_Wood_1·2`, `SFX_Land_Wood` | F2 통나무, F3 큰 나무와 발판, F4 망루, FT 전체, V1 통로, V3 지붕, V4 마루, V5 발판, C3 도개교 |
+| 얕은 물 | `SFX_Footstep_Water_1·2`, `SFX_Land_Water` | F1 개울, F5 물웅덩이, C3 도개교 아래 물길 |
 
-맵의 실제 바닥 그림에 맞춰 배정을 확정한다. F1과 F5는 물 바닥과 땅의 Collider가 하나로 합쳐져 있어 Collider만으로 물을 구별할 수 없다. 물이 있는 자리에 별도 구역을 두며, 자세한 방식은 7단계를 시작할 때 정한다. 나무 발걸음은 임시 연속 녹음을 한 걸음짜리 클립으로 교체한 뒤 연결한다.
+발걸음 클립은 한 걸음씩 자르고 바닥끼리 들리는 크기를 맞춰 `Assets/Prefabs/Agent/Player/Sound/Footstep/`에 둔다.
 
 ## 검증 기준
 

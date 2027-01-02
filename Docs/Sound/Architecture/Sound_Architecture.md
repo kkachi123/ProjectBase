@@ -76,7 +76,7 @@ flowchart LR
 
 | Emitter | 위치·부착 | 내는 소리 |
 | --- | --- | --- |
-| `PlayerSoundEmitter` | `FSM/Player/Handler`, Player Prefab | 점프·벽 점프·벽 붙기·Dash 진입(State별 목록), 낙하나 미끄러짐 후 착지, 발걸음, 공격 휘두르기(`Performed`), 적중(`HitLanded`, 여럿이 맞아도 한 번), 피격·사망 |
+| `PlayerSoundEmitter` | `FSM/Player/Handler`, Player Prefab | 점프·벽 점프·벽 붙기·Dash 진입(State별 목록), 낙하나 미끄러짐 후 착지와 발걸음([바닥](#바닥-고르기)에 따라 다름), 공격 휘두르기(`Performed`), 적중(`HitLanded`, 여럿이 맞아도 한 번), 피격·사망 |
 | `MonsterSoundEmitter` | `FSM/Agent/Handler`, `BasicMonster`·`BasicFlyingMonster`·`Cinder`·`HighPriest`·`FallenKing`·`FallenGiant` | 공격 시작(`IEnemyAttackEvents.AttackBegan`), 피격, 사망. 공격음은 공격 SO의 `_startSound`, 피격·사망 Cue는 변형 Prefab에서 지정한다. |
 | `BossEngageSoundEmitter` | `FSM/Boss/Controller`, `HighPriest`·`FallenKing`·`FallenGiant` | 처음 등장을 시작할 때 등장음 1회. 잿불 악마의 등장음은 입을 벌리는 장에 맞춰 클립의 `AnimationSoundRelay`가 낸다 |
 | `BossBarrierSoundEmitter` | `Map/FixedMap`, F6·V7·C5의 `BossArena` | 교전이 시작되어 장벽이 닫힐 때마다 `SFX_BossBarrier` 1회 |
@@ -116,12 +116,36 @@ flowchart LR
 flowchart LR
     Clip["MOVE 클립<br>OnFootstep(발 번호) Event"] --> Relay["AnimationFootstepRelay<br>Player의 Visual"]
     Relay -- "Stepped(발 번호)" --> PSE["PlayerSoundEmitter<br>지상 · 속도 · 착지 후 시간 확인"]
-    PSE -- "SFX_Footstep_1 · _2" --> SM[SoundManager]
+    PSE -- "바닥의 발걸음 · 착지 Cue" --> SM[SoundManager]
 ```
 
 - Player `MOVE` 클립(0.64초 반복)은 두 발이 닿는 0초·0.32초에 `OnFootstep` Event가 있고, 정수 인자로 발 번호 0·1을 넘긴다. Animation Event는 Animator가 있는 오브젝트로만 오므로 `AnimationFootstepRelay`가 C# 이벤트로 넘긴다.
-- `PlayerSoundEmitter`의 `_footsteps`는 발 번호 순서의 Cue 배열이다. 0번 발은 `SFX_Footstep_1`, 1번 발은 `SFX_Footstep_2`를 낸다.
 - `PlayerSoundEmitter`는 지상 상태이고, 수평 속도가 `_footstepMinSpeed`(0.5) 이상이며, 착지 후 `_landFootstepBlock`(0.15초)이 지났을 때만 낸다. 대기·이동 Blend Tree에서는 멈춰 있어도 이동 클립 Event가 올 수 있어 속도로 거른다.
+
+### 바닥 고르기
+
+발걸음과 착지음은 낼 때마다 `PlayerGroundSurface.Sounds`에 물어 밟은 바닥의 것을 쓴다.
+
+```mermaid
+flowchart TD
+    Ask["PlayerSoundEmitter<br>발걸음 · 착지"] -- "Sounds" --> Find[PlayerGroundSurface]
+    Foot["GroundDetector<br>밟은 Collider · 접촉 위치"] --> Find
+    Find --> Zone{"접촉 위치에<br>바닥 구역이 있는가"}
+    Zone -- "있음" --> ZS["구역의 GroundSurface"]
+    Zone -- "없음" --> PS{"밟은 Collider의 부모에<br>GroundSurface가 있는가"}
+    PS -- "있음" --> NS["가장 가까운 GroundSurface<br>발판, 없으면 맵 기본"]
+    PS -- "없음" --> DS["Player Prefab의 풀"]
+```
+
+| 구성 | 위치 | 책임 |
+| --- | --- | --- |
+| `GroundSoundSet` | `Managers/SoundManager` | 바닥 한 종류의 발 번호별 발걸음 Cue와 착지 Cue를 담는 SO. 에셋은 `Assets/Prefabs/@Data/GroundSound/`. |
+| `GroundSurface` | `Map/FixedMap` | 이 오브젝트와 자식 바닥의 `GroundSoundSet` 지정. 맵 루트, 발판, 바닥 구역에 붙인다. |
+| `PlayerGroundSurface` | `FSM/Player/Handler`, Player Prefab | 구역, 밟은 바닥, 맵 기본 순서로 소리 세트를 찾는다. |
+| `GroundDetector` | `FSM/Agent/Move/2D/Grounded` | 접지 판정과 함께 마지막으로 밟은 Collider와 접촉 위치를 공개한다. 바닥의 종류는 모른다. |
+
+- **바닥 구역:** 타일 지형은 Collider가 하나로 합쳐져 개울이나 포장길을 구별할 수 없다. 그 자리에 `GroundSurface` 레이어의 Trigger를 둔다. `Ground` 레이어에 두면 접지 판정이 구역을 바닥으로 잡는다.
+- **맵별 지정:** [맵 제작 Guide의 바닥 소리](../../Map/Fixed_Map/ProjectSkill/Fixed_Map_Scene_Creation_Guide.md#바닥-소리)를 따른다.
 
 ## 확장
 
@@ -130,6 +154,7 @@ flowchart LR
 | 새 소리 | `SoundCue`를 만들어 재생 지점의 Cue 필드에 연결하고 `Managers.Sound.Play`(배경음은 `PlayBgm`)로 재생한다. |
 | 새 Agent 소리 | 해당 Agent 이벤트를 구독하는 Emitter에 추가한다. |
 | 발 동작에 맞춘 소리 | 클립의 발 닿는 프레임에 `OnFootstep` Event(정수 인자는 발 번호)를 넣고, Animator 오브젝트에 `AnimationFootstepRelay`를 붙여 Emitter가 `Stepped`를 구독한다. 발 번호마다 Emitter의 Cue 배열에 Cue를 둔다. |
+| 새 바닥 | `GroundSoundSet` 에셋을 만들어 바닥의 `GroundSurface`에 지정한다. 코드는 고치지 않는다. |
 | 적 공격음 | 공격 SO의 `_startSound`에 Cue를 지정한다. Emitter·Prefab은 고치지 않는다. 보스 지상 공격의 타격음은 `_impactSound`에 지정한다. |
 | 투사체 소리 | 투사체 설정(`ProjectileDataSO`)의 `LaunchSound`·`HitSound`에 Cue를 지정한다. 준비음이 발사까지 이어지면 `LaunchSound`는 비워 둔다. `HitSound`는 반드시 채운다. |
 | 계속 나거나 도중에 멈춰야 하는 소리 | 대상에 `SustainedSoundEmitter`를 붙이고 Cue를 연결한다. 컴포넌트나 오브젝트를 켜고 끄면 소리도 시작하고 멈춘다. |
