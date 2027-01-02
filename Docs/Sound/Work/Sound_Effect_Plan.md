@@ -12,8 +12,10 @@
 | 2. 지역 배경음 | 마을 `BGM_Village`, 성 `BGM_Castle`을 `SceneBgm`으로 재생 | V1~V6, C1~C4 Scene | 완료 |
 | 3. 장치 소리 | 아래 표의 레버부터 획득물까지와 대화, V7 등불. 장치가 움직이기 시작할 때 소리를 내는 `ProgressMoverSoundEmitter` | Prefab 6개, F4·C1·C3·V2·V5·V7·`Play`·`InGameChunk` Scene | 완료 |
 | 4. 함정 소리 | 화살, 화염, 스파이크 헤드, 톱날 회전. 거리에 따라 작아지는 소리(`SoundFalloff`)와 이어지는 소리(`SustainedSoundEmitter`). 그로기 때 거인의 번개 소리 멈춤 | 함정 Prefab 6개, 거인 Prefab과 클립 | 완료 |
-| 5. 바닥별 발걸음 | [바닥별 발걸음 구성](#바닥별-발걸음-구성)의 네 항목 | Player Prefab, 맵 Scene | 미시작 |
-| 6. 남은 이펙트 | 벽 부서짐, 벽 점프 먼지, 체력 조각 획득 | 해당 Prefab | 미시작 |
+| 5. 효과음 교체 | 가볍거나 다른 대상과 겹치는 소리를 섞어 만든 소리로 바꾼다. 아래 [효과음 교체](#효과음-교체)의 순서를 따른다 | Cue, `PlayerSoundEmitter`, Player Prefab | 진행 중 |
+| 6. Player 피격 연출 | 맞는 순간 멈춤, 화면 흔들림 강화, 타격 이펙트, 무적 시간 깜빡임. 이펙트 그림을 먼저 정한다 | Player Prefab, `HitFeedbackSettings` | 미시작 |
+| 7. 바닥별 발걸음 | [바닥별 발걸음 구성](#바닥별-발걸음-구성)의 네 항목 | Player Prefab, 맵 Scene | 미시작 |
+| 8. 남은 이펙트 | 벽 부서짐, 벽 점프 먼지, 체력 조각 획득 | 해당 Prefab | 미시작 |
 
 클래스 이름과 배치는 각 단계를 시작할 때 정한다.
 
@@ -53,6 +55,21 @@
 
 왕의 검기는 기존 `Boss_SwordWave_Launch`와 `Boss_SwordWave_Hit`를 재사용한다. 거인의 공격음, 왕의 `FallenKing_Impale`, 잿불 악마의 `Cinder_Collapse`는 가진 음원을 섞어 만들고 각 보스 폴더의 `Sound/`에 둔다. 맵 장치의 소리는 `Assets/Prefabs/Map/FixedMap/Sound/`에 둔다.
 
+## 효과음 교체
+
+섞어 만든 소리는 쓰는 Prefab 폴더의 `Sound/`에 둔다. 한 묶음씩 들어 보고 정한 뒤 넣는다.
+
+| 묶음 | Cue | 바꾸는 까닭 | 상태 |
+| --- | --- | --- | --- |
+| 1 | `SFX_AttackSwing` | 낮은 음이 없어 가볍고, 타격보다 늦게 커진다 | 완료 |
+| 1 | `SFX_HitImpact`(추가) | 적의 피격음만으로는 때린 느낌이 약하다 | 완료 |
+| 1 | `SFX_Damaged` | 짧고 가볍다 | 완료 |
+| 1 | `BlackKnight_Death` | 갑옷이 재로 부서지는 그림에 소리가 없다 | 완료 |
+| 1 | `FallenKing_Slash` | `Goblin_Attack`과 같은 음원이다 | 완료 |
+| 2 | `BlackKnight_Slash`, `BlackKnight_Slam`, `FallenKing_Hurt` | 무게가 없다 | 미시작 |
+| 2 | `FallenKing_Charge` | 퀘스트 수락용 음원이다 | 미시작 |
+| 2 | `Ghost_Cast`, `BlueMage_Cast`, `Ghost_Hurt`, `HighPriest_Teleport` | 다른 소리보다 많이 작다 | 미시작 |
+
 ## 바닥별 발걸음 구성
 
 | 대상 | 구현할 역할 |
@@ -72,7 +89,7 @@
 | 나무 | `SFX_Footstep_Wood_1·2`, `SFX_Land_Wood` | V4 빈집, FT 나무 위 길, F3 가지, F4 망루, V1 통로, V3 지붕, V5 발판, C3 도개교, 떨어지는 통나무·널빤지 |
 | 얕은 물 | `SFX_Footstep_Water_1·2`, `SFX_Land_Water` | F1 개울, F5 사당 물, C3 도개교 아래 물길 |
 
-맵의 실제 바닥 그림에 맞춰 배정을 확정한다. F1과 F5는 물 바닥과 땅의 Collider가 하나로 합쳐져 있어 Collider만으로 물을 구별할 수 없다. 물이 있는 자리에 별도 구역을 두며, 자세한 방식은 5단계를 시작할 때 정한다. 나무 발걸음은 임시 연속 녹음을 한 걸음짜리 클립으로 교체한 뒤 연결한다.
+맵의 실제 바닥 그림에 맞춰 배정을 확정한다. F1과 F5는 물 바닥과 땅의 Collider가 하나로 합쳐져 있어 Collider만으로 물을 구별할 수 없다. 물이 있는 자리에 별도 구역을 두며, 자세한 방식은 7단계를 시작할 때 정한다. 나무 발걸음은 임시 연속 녹음을 한 걸음짜리 클립으로 교체한 뒤 연결한다.
 
 ## 검증 기준
 

@@ -58,7 +58,7 @@ flowchart TD
 flowchart LR
     subgraph P["Player"]
         PC["PlayerController<br>StateChanged"] --> PSE[PlayerSoundEmitter]
-        PH["AgentAttackBox2D<br>Performed"] --> PSE
+        PH["AgentAttackBox2D<br>Performed · HitLanded"] --> PSE
         PHP["Health<br>Damaged · Died"] --> PSE
         FR["AnimationFootstepRelay<br>Stepped"] --> PSE
     end
@@ -76,7 +76,7 @@ flowchart LR
 
 | Emitter | 위치·부착 | 내는 소리 |
 | --- | --- | --- |
-| `PlayerSoundEmitter` | `FSM/Player/Handler`, Player Prefab | 점프·벽 점프·벽 붙기·Dash 진입(State별 목록), 낙하나 미끄러짐 후 착지, 발걸음, 공격 휘두르기(`Performed`), 피격·사망 |
+| `PlayerSoundEmitter` | `FSM/Player/Handler`, Player Prefab | 점프·벽 점프·벽 붙기·Dash 진입(State별 목록), 낙하나 미끄러짐 후 착지, 발걸음, 공격 휘두르기(`Performed`), 적중(`HitLanded`, 여럿이 맞아도 한 번), 피격·사망 |
 | `MonsterSoundEmitter` | `FSM/Agent/Handler`, `BasicMonster`·`BasicFlyingMonster`·`Cinder`·`HighPriest`·`FallenKing`·`FallenGiant` | 공격 시작(`IEnemyAttackEvents.AttackBegan`), 피격, 사망. 공격음은 공격 SO의 `_startSound`, 피격·사망 Cue는 변형 Prefab에서 지정한다. |
 | `BossEngageSoundEmitter` | `FSM/Boss/Controller`, `HighPriest`·`FallenKing`·`FallenGiant` | 처음 등장을 시작할 때 등장음 1회. 잿불 악마의 등장음은 입을 벌리는 장에 맞춰 클립의 `AnimationSoundRelay`가 낸다 |
 | `BossBarrierSoundEmitter` | `Map/FixedMap`, F6·V7·C5의 `BossArena` | 교전이 시작되어 장벽이 닫힐 때마다 `SFX_BossBarrier` 1회 |
@@ -87,7 +87,7 @@ flowchart LR
 - 보스 공격은 시작음과 별도로 타격 순간 소리를 낸다. 공용 기반 `GroundedBossBoxAttackSO`의 `_impactSound`를 타격 적용(`ApplyHit`·`TryApplyHitOnce`) 때 재생하며, 적중 여부와 관계없이 난다. 콤보·던지기·포효는 타격 프레임, 도약은 실제 착지 순간이다. 착지 없이 시간 초과로 끝나면 내지 않는다. 거인의 주먹, 쓸기, 번개 내려찍기(`RootedBossStrikeSO`)는 첫 판정이 시작될 때 한 번 낸다.
 - 왕이 쓰러지며 가슴에 칼이 박히는 소리(`FallenKing_Impale`)는 `FallenKing_Collapse` 클립의 1.5초 Event를 `AnimationSoundRelay`가 받아 낸다. 거인의 심장이 폭발하는 소리(`FallenGiant_Burst`)와 왕의 검이 돌무더기에 꽂히는 소리(`FallenGiant_SwordFall`)도 `FallenGiant_Death` 클립의 1.05초와 1.94초 Event로 낸다. 잿불 악마의 불이 꺼지고 몸이 무너지는 소리(`Cinder_Collapse`)는 `Cinder_Death`의 0.54초 Event로 낸다. Event로 시작한 효과음은 동작이 끊겨도 끝까지 난다. 동작과 함께 멈춰야 하는 소리는 거인의 번개(`FallenGiant_SmiteCharge`)처럼 [`SustainedSoundEmitter`](#거리에-따른-소리)를 클립이 켜고 끄게 한다. 사망음은 쓰러지기 시작할 때 Emitter가 따로 낸다.
 - 투사체(`AgentProjectile2D`)는 `ProjectileDataSO`의 `LaunchSound`를 발사(`Initialize`) 때, `HitSound`를 대상이나 장애물에 부딪힐 때 낸다. `LaunchSound`가 비어 있거나 수명이 다해 사라질 때는 내지 않는다. 보스 불덩이·어깨 탄환(한 발마다)과 FlyingEye 원거리 탄이 같은 경로를 쓰며, FlyingEye 탄은 준비음만 쓰려고 `LaunchSound`를 비워 둔다. 부채꼴 발사는 첫 탄만 발사음을 낸다. 한 점에 모이는 탄은 다섯 발이 동시에 부딪히므로 가운데 탄만 발사음과 적중음을 낸다.
-- 적중 소리는 맞은 쪽이 낸다. 때린 쪽은 휘두르기 소리만 내고, 맞은 쪽 Emitter가 자기 피격 Cue(타격음)를 낸다. 피격 목소리는 따로 두지 않는다.
+- 맞은 쪽 Emitter가 자기 피격 Cue를 낸다. 적은 휘두르기 소리만 내고, Player는 적중할 때 낮은 타격음(`SFX_HitImpact`)을 더해 대상과 관계없이 때린 느낌을 준다. Player의 휘두르기 소리는 타격 판정과 함께 시작하므로, 클립은 0.05초 안에 가장 커지게 만든다. 피격 목소리는 따로 두지 않는다.
 - 피격음은 체력이 줄 때마다 내며 처치·사망 타격도 포함한다. 사망은 `IsDead`가 될 때 내므로 처치 타격에서는 피격음과 사망음이 함께 난다.
 
 ## 직접 재생 지점

@@ -4,7 +4,7 @@ namespace ProjectRE
     using System.Collections.Generic;
     using UnityEngine;
 
-    /// <summary>Player의 상태 진입·이동·공격·피격·사망을 효과음으로 연결한다.</summary>
+    /// <summary>Player의 상태 진입·이동·공격·적중·피격·사망을 효과음으로 연결한다.</summary>
     [RequireComponent(typeof(PlayerController), typeof(AgentAttackBox2D), typeof(Rigidbody2D))]
     public class PlayerSoundEmitter : MonoBehaviour
     {
@@ -15,6 +15,8 @@ namespace ProjectRE
         [SerializeField] private SoundCue _dash;
         [SerializeField] private SoundCue _wallSlide;
         [SerializeField] private SoundCue _attackSwing;
+        [Tooltip("공격이 대상에게 피해를 줬을 때 맞은 쪽의 피격음과 함께 냅니다. 여럿이 맞아도 한 번만 냅니다.")]
+        [SerializeField] private SoundCue _hitImpact;
         [SerializeField] private SoundCue _damaged;
         [SerializeField] private SoundCue _death;
         [Tooltip("이동 클립의 발 닿는 프레임 Event를 전달하는 표시 자식의 중계 컴포넌트입니다.")]
@@ -54,6 +56,7 @@ namespace ProjectRE
         private void Start()
         {
             _attackBox.Performed += OnAttackPerformed;
+            _attackBox.HitLanded += OnHitLanded;
             _footstepRelay.Stepped += OnFootstep;
             _controller.Health.Damaged += OnDamaged;
             _controller.Health.Died += OnDied;
@@ -63,6 +66,7 @@ namespace ProjectRE
         {
             _controller.StateChanged -= OnStateChanged;
             _attackBox.Performed -= OnAttackPerformed;
+            _attackBox.HitLanded -= OnHitLanded;
             _footstepRelay.Stepped -= OnFootstep;
             _controller.Health.Damaged -= OnDamaged;
             _controller.Health.Died -= OnDied;
@@ -93,6 +97,7 @@ namespace ProjectRE
         }
 
         private void OnAttackPerformed() => _sound.Play(_attackSwing);
+        private void OnHitLanded() => _sound.Play(_hitImpact);
         private void OnDamaged() => _sound.Play(_damaged);
         private void OnDied() => _sound.Play(_death);
     }

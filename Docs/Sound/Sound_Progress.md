@@ -25,7 +25,7 @@
 
 | 대상 | 위치 |
 | --- | --- |
-| Cue | `Assets/Prefabs/@Data/Sound/` — 배경음 10(`BGM_*`), Player·월드 효과음 35(`SFX_*`), UI 5(`UI_*`), 몬스터·보스 81(적 이름 또는 `Boss_*`), 함정 7(`Trap_*`) |
+| Cue | `Assets/Prefabs/@Data/Sound/` — 배경음 10(`BGM_*`), Player·월드 효과음 36(`SFX_*`), UI 5(`UI_*`), 몬스터·보스 81(적 이름 또는 `Boss_*`), 함정 7(`Trap_*`) |
 | Cue별 설명·후보·확인 | `Assets/Editor/Sound/SoundCueReview.asset` — `Window/Custom/Sound Cue Auditor`에서 보고 고친다 |
 | 클립 | `Assets/@tempAssets/9_Sound/` — Fantasy Music Suite·RPG Soundtrack 100 Tracks(배경음), Ancient Game·Empire Game(효과음·UI), Footsteps Pack Expanded(점프·착지·발걸음). 섞어 만든 소리는 쓰는 Prefab 폴더의 `Sound/`에 둔다. 불길(`Trap_FireJet`)은 GDC Bundle 2026의 불 녹음 두 개를 섞었다 |
 
