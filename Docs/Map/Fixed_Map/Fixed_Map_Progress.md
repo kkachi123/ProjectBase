@@ -49,7 +49,7 @@
 - **기술 구조** — [고정 맵 Scene 로드 구조](../../Architecture/05_Map_Scene_Loading.md)
 - **제작 가이드** — [고정 맵 Scene 제작](ProjectSkill/Fixed_Map_Scene_Creation_Guide.md)
 - [고정 맵 Additive 구성 결과](Work/Result/Fixed_Map_Additive_Result.md) · [그레이박스 지역 결과](Work/Result/Greybox_Region_Week2_Result.md) · [고정 맵 로그](Refactoring_Log/Fixed_Map_Refactoring_Log.md)
-- [맵 작업 진행 현황](../Map_Progress.md) · [AI 협업 개발 절차](../../AI_Assisted_Development_Workflow.md) · [Plan 작성 기준](../../Skill/Plan_Guide.md)
+- [랜덤 맵 기록](../../Archive/Random_Map/README.md) · [AI 협업 개발 절차](../../AI_Assisted_Development_Workflow.md) · [Plan 작성 기준](../../Skill/Plan_Guide.md)
 
 각 작업을 마치면 이 문서의 상태와 다음 작업을 갱신한다. 상세 변경과 관찰 근거는 로그에 남기고, 맵 Scene 구성 규칙이 바뀌면 제작 가이드를 갱신한다. 확인하지 않은 결과는 미검증으로 유지한다.
 

@@ -7,7 +7,7 @@ Player·몬스터·보스·NPC의 외형과 애니메이션의 개발·검증 �
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
 | Player | 완료 | Pixelcore로 직접 만든 기사다. `Player.prefab`의 `Visual` 자식이 `Knight_Anim` Controller로 표시한다. 공격별 판정과 가져오기 기준은 [교체 결과](Work/Result/Knight_Player_Replacement_Result.md)에 있다. 전체 교체 범위는 [마일스톤](../GameDesign/Second_Build_Milestones.md#캐릭터-외형-교체-12-22--12-23)에 있다. |
-| Title 기사 | 완료 | Player와 같은 Pixelcore 기사가 모닥불 옆에 앉아 쉰다. 기사는 [Title 배경 그림](../GameDesign/Work/Title_Background_Plan.md)에 함께 그려져 있고 별도 오브젝트가 없다. 자세와 규격은 `PixelcoreWork`의 `Knight/DECISIONS.md`에 있다. |
+| Title 기사 | 완료 | Player와 같은 Pixelcore 기사가 모닥불 옆에 앉아 쉰다. 기사는 [Title 배경 그림](../GameDesign/Work/Result/Title_Background_Result.md)에 함께 그려져 있고 별도 오브젝트가 없다. 자세와 규격은 `PixelcoreWork`의 `Knight/DECISIONS.md`에 있다. |
 | Goblin·Skeleton | 보류 | 기존 Sprite 애니메이션을 그대로 쓴다. |
 | FlyingEye | 보류 | 기존 Sprite로 둔다. 다른 교체를 마친 뒤 역할 교체·삭제 여부를 정한다. |
 | 보스 | 완료 | 보스방의 보스가 잿불 악마(`Boss/Cinder/Cinder.prefab`)다. 근거리 3콤보, 불덩이 두 개 던지기, 도약, 포효, 그로기, 일어남, 사망을 새 그림과 판정으로 연결했다([연결 결과](Work/Result/Cinder_Unity_Connection_Result.md), [동작 제작 결과](Work/Result/Cinder_Animation_Result.md)). 전투 연출은 [보스전 연출 결과](../FSM/Work/Result/Boss_Battle_Presentation_Result.md)에 있다. |

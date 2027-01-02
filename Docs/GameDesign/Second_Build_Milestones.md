@@ -102,16 +102,16 @@
 
 | 작업 | 상태 | 분야 문서 |
 | --- | --- | --- |
-| 벽 타기 조작 개선과 투명 벽 정리 | 완료 | [수정 계획](Work/Playthrough_Feedback_Plan.md) |
-| 대사제 내리꽂기에 번지는 불길 추가 | 완료 | [수정 계획](Work/Playthrough_Feedback_Plan.md) |
-| V6 입구, 대사제 처치 뒤 길 안내, 잠긴 무기 조각 표시 | 완료 | [수정 계획](Work/Playthrough_Feedback_Plan.md) |
+| 벽 타기 조작 개선과 투명 벽 정리 | 완료 | [수정 결과](Work/Result/Playthrough_Feedback_Result.md) |
+| 대사제 내리꽂기에 번지는 불길 추가 | 완료 | [수정 결과](Work/Result/Playthrough_Feedback_Result.md) |
+| V6 입구, 대사제 처치 뒤 길 안내, 잠긴 무기 조각 표시 | 완료 | [수정 결과](Work/Result/Playthrough_Feedback_Result.md) |
 
 ## 6단계 — 이펙트·사운드
 
 | 작업 | 상태 | 분야 문서 |
 | --- | --- | --- |
 | 지역별 지형·배경·소품·기믹 오브젝트 그림, 숲 실내 입구·랜드마크 교체 | 완료 | [맵 디자인 결과](Work/Result/Map_Design_Result.md) |
-| Title 배경 교체: 외부 에셋 배경과 모닥불을 F1 야영지의 밤 그림으로 바꾼다. UI는 그대로 둔다 | 완료 | [교체 계획](Work/Title_Background_Plan.md) |
+| Title 배경 교체: 외부 에셋 배경과 모닥불을 F1 야영지의 밤 그림으로 바꾼다. UI는 그대로 둔다 | 완료 | [교체 결과](Work/Result/Title_Background_Result.md) |
 | 신규 기믹·보스 이펙트 | 완료 | [월드 설계서](World_Design.md#에셋-목록) · [연결 결과](../Sound/Work/Result/Sound_Effect_Result.md#이펙트-그림) |
 | 잿불 악마 기본 연출과 신규 보스별 연출·배경음·효과음 연결(4단계에서 먼저 진행) | 완료 | [보스 전투와 연출 결과](../FSM/Work/Result/Boss_Combat_And_Presentation_Result.md) · [기본 연출 결과](../FSM/Work/Result/Boss_Battle_Presentation_Result.md) |
 | 지역별 배경음·나머지 효과음 연결, 바닥별 발걸음, 플레이 피드백에서 찾은 소리 | 완료 | [이펙트·사운드 연결 결과](../Sound/Work/Result/Sound_Effect_Result.md) |
@@ -137,7 +137,8 @@
 | 작업 | 상태 | 분야 문서 |
 | --- | --- | --- |
 | 옵션 창(음량·해상도 조절과 설정 저장, Alt+Enter 창 크기 문제) | 미시작 | [UI](../UI/UI_Progress.md) |
-| 빌드 크기 줄이기(`@tempAssets` 안 `Resources` 폴더의 미사용 에셋), 제품·회사 이름 결정 | 미시작 | — |
+| 빌드 크기 줄이기(`@tempAssets` 안 `Resources` 폴더의 미사용 에셋) | 미시작 | — |
+| 제품·회사 이름: `A Knight Spends the Day`, `kkachi`. 세이브 폴더도 이 이름을 따른다 | 완료 | [게임 기획서](Game_Design_Document.md) |
 | **코드 정리:** 버전이 다른 세이브의 처리 방식을 정한다 | 미시작 | [남은 정리 계획](../QA/Work/Code_Rule_Followup_Plan.md#묶음-9-세이브-버전) |
 | PC 빌드, 플레이 영상 | 미시작 | — |
 
@@ -165,7 +166,7 @@
 - 기존 몬스터(Goblin·Skeleton)의 외형 교체와 변종, FlyingEye 처리(보류). 새 NPC·적은 [캐릭터 에셋 기준](World_Design.md#캐릭터-에셋-기준)을 따른다
 - Addressables(맵 Scene은 이미 Additive로 나눠 불러오고, 빌드 크기 원인은 미사용 `Resources` 에셋이다)
 - [스토리 컷신](Game_Design_Document.md#컷신) 4개(과거, 봉인 해제, 왕의 거인화, 엔딩)와 컷신 재생 기능
-- 스토리·퀘스트 아이템, 게임패드·[모바일 입력](../UI/Work/Second_Build_UI_Plan.md#모바일-조작)과 모바일 빌드
+- 스토리·퀘스트 아이템, 게임패드·[모바일 입력](../UI/UI_Progress.md#모바일-조작)과 모바일 빌드
 - 보스 처치 후 지역 변화, 픽셀 적 외곽선
 - 보스 첫 점프 공격의 프레임 드랍, 최종 소개 영상
 

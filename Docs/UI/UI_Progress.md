@@ -6,7 +6,7 @@ Title·HUD·일시정지·강화·지도·대화·엔딩 화면의 개발·검�
 
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
-| Title | 완료 | `TitleScreen`이 이어하기(저장이 있을 때만 표시)·새 게임·종료 중 이어하기, 없으면 새 게임을 먼저 선택한다. 저장이 있을 때 새 게임은 `ConfirmPopup`(취소 먼저 선택, 확인·취소만 오가는 명시 탐색)으로 확인한다. EventSystem은 `InputSystemUIInputModule`이다. 배경은 [움직이는 그림 한 장](../GameDesign/Work/Title_Background_Plan.md)이다. [3주 차 결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) |
+| Title | 완료 | `TitleScreen`이 이어하기(저장이 있을 때만 표시)·새 게임·종료 중 이어하기, 없으면 새 게임을 먼저 선택한다. 저장이 있을 때 새 게임은 `ConfirmPopup`(취소 먼저 선택, 확인·취소만 오가는 명시 탐색)으로 확인한다. EventSystem은 `InputSystemUIInputModule`이다. 배경은 [움직이는 그림 한 장](../GameDesign/Work/Result/Title_Background_Result.md)이다. [3주 차 결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) |
 | HUD | 완료 | 최대 체력만큼 길어지는 체력 바(숫자 없음), 획득 알림(`UINotificationController`), "저장됨" 표시(`UISaveIndicator`). [구조](../Architecture/07_UI.md#hud-표시) |
 | 일시정지·모험 화면 | 완료 | `Esc`는 일시정지와 조작표, `Tab`은 모험 화면(강화 화면과 지도)이다. 두 메뉴는 겹쳐 열리지 않는다. [구조](../Architecture/07_UI.md#화면-쌓기) |
 | 대화 | 완료 | 글자가 차례로 나오고, 첫 입력은 문장을 다 보여 주고 다음 입력이 넘긴다. 이름을 판 안으로 옮기고 배경을 진하게 했다. [구조](../Architecture/07_UI.md#대화) |
@@ -19,9 +19,22 @@ Title·HUD·일시정지·강화·지도·대화·엔딩 화면의 개발·검�
 | 강화 화면 | 완료 | 조각과 능력을 모을수록 검, 보석, 기사 뒤의 빛이 채워진다. 새로 얻은 칸은 다음에 열 때 한 번 강조한다. 새 게임과 이어하기에서 확인했다. [구조](../Architecture/07_UI.md#강화-화면) |
 | 옵션 창 | 미시작 | 2차 9단계에서 음량·해상도 조절과 설정 저장을 만든다. 음량 적용은 `SoundManager.SetVolume`으로 할 수 있다. 해상도는 Alt+Enter로 창 모드로 돌아올 때 전체 화면 크기가 남는 문제를 함께 다룬다. |
 | UI 디자인 수정 | 완료 | 4주 차 4단계. Title·HUD·일시정지·장비·대화·엔딩·로딩을 기사 컨셉의 배치·외형(Artsystack, `MenuButton`)으로 바꾸고 보스 체력 바를 추가했다. 1920×1080·1280×720에서 전체 흐름을 확인했다. [결과](Work/Result/UI_Design_Revision_Result.md) · [구조](../Architecture/07_UI.md) |
-| 방별 목표 UI | 보류 | 랜덤 맵(`RoomObjectiveController`) 전용 계획이다. 랜덤 맵이 프로젝트 범위에서 빠져 진행하지 않는다. [방별 진행 목표 설정](../Map/Chunk_Generation/Room_Content_User_Guide.md#방별-진행-목표-설정) |
+| 2차 7단계 UI | 완료 | HUD 정리, 강화 화면, 조작 안내와 대화창, 지도. [결과](Work/Result/Second_Build_UI_Result.md) |
 
 상태는 **미시작·진행 중·구현 완료/검증 필요·완료·보류**를 사용한다.
+
+## 모바일 조작
+
+2차 완성본 뒤에 만든다. 지금은 입력 방식에 따라 표시를 바꿀 수 있는 구조까지만 있다. 시작할 때 따로 계획한다.
+
+| 대상 | 할 일 |
+| --- | --- |
+| 입력 | `PlayerInputCommands`에 모바일 방식을 더하고 화면 버튼을 같은 액션에 연결한다. 이동, 공격 같은 게임 코드는 바꾸지 않는다 |
+| 화면 버튼 | 왼쪽 아래에 이동, 오른쪽 아래에 점프·공격·대시, 오른쪽 위에 일시정지와 모험 화면을 둔다 |
+| 조작 표시 | 터치 표시 묶음을 더하고, 입력 방식이 바뀌면 `ControlDisplay`가 묶음을 바꾸게 한다 |
+| 상호작용과 대화 | 상호작용 표시를 눌러 쓰고, 대화창은 아무 곳이나 눌러 넘긴다 |
+| 메뉴 | 키 안내를 숨기고 닫기 버튼을 둔다 |
+| HUD 자리 | 아래 양쪽 구석의 획득 알림과 저장 표시가 화면 버튼과 겹치므로 옮긴다 |
 
 ## 화면 추가 규칙
 
@@ -34,4 +47,4 @@ Title·HUD·일시정지·강화·지도·대화·엔딩 화면의 개발·검�
 
 - 작업 계획은 `Work/`에 두고 진행에 맞춰 단계를 체크한다.
 - 계획을 마치면 `Work/Result/`에 결과(목적, 변경 전후 구조, 효과, 검증)를 정리하고 계획 문서는 삭제한다.
-- 구현으로 생긴 구조는 `Architecture/`에 구조 문서로 추가하고, 이 문서의 현재 상태 표에서 연결한다.
+- 구현으로 생긴 구조는 [UI 화면 구조](../Architecture/07_UI.md)에 추가하고, 이 문서의 현재 상태 표에서 연결한다.
