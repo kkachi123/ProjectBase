@@ -89,7 +89,7 @@ flowchart LR
 | `OneTimePickup` | `Progression/Pickup` | 획득 지점 기반 클래스(`IInteractable`). 이미 얻었으면 시작할 때 꺼진다. 획득 처리는 `AbilityPickup`(능력 해금)·`UpgradePickup`(강화 조각 추가)이 구현한다. |
 | `ProgressNotifications` | `Progression` | `Managers.Notifications`. 획득과 잠김 알림 문구를 HUD 알림에 전달한다. 문구는 쌓인 차례대로 2초씩 보인다. |
 | `DoorLock`·`ShortcutDoorLock`·`ConditionDoorLock` | `Map/FixedMap` | 문의 잠금. `DoorLock`이 막혔을 때의 소리와 안내 대사를 맡고, 구현 클래스가 통과 규칙을 정한다. `ShortcutDoorLock`은 여는 쪽 문을 처음 통과할 때 기록하며 여는 소리를 내고, `ConditionDoorLock`은 진행 조건을 만족하면 통과시킨다. |
-| `BreakableWall`·`BreakableWallFeedback` | `Map/FixedMap` | `BreakableWall`은 Player 공격을 받은 횟수를 세고 다 맞으면 `맵 Scene 이름/Id`로 기록한다. `BreakableWallFeedback`은 맞을 때와 부서질 때의 파편·소리·화면 흔들림을 낸다. |
+| `BreakableWall`·`BreakableWallFeedback` | `Map/FixedMap` | `BreakableWall`은 Player 공격을 받은 횟수를 세고 다 맞으면 `맵 Scene 이름/Id`로 기록한다. `BreakableWallFeedback`은 맞으면 작은 파편과 소리를 내고, 부서지면 무너지는 그림(`WallBreak_Forest`·`WallBreak_Village`)을 벽 바닥에 맞춰 띄우며 소리와 화면 흔들림을 낸다. 그림은 재생이 끝나면 스스로 사라진다. |
 | `BossDefeatRecord` | `Map/FixedMap` | 보스가 죽으면 처치를 기록하고 지정 입장 위치를 체크포인트로 등록한다. |
 | `GuardDefeatRecord` | `Map/FixedMap` | 지키는 적이 모두 쓰러지면 `맵 Scene 이름/Id`로 기록한다. 일부만 쓰러뜨리고 맵을 떠나면 처음부터 다시 센다. |
 | `BossDefeatOnLoad` | `Map/FixedMap` | `Awake`에서 같은 `BossProfile`의 기록을 한 번 읽고 이미 처치한 보스만 끈다. 사망 중 기록 변경에는 반응하지 않는다. |

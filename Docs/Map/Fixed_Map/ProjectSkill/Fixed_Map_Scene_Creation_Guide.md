@@ -178,7 +178,7 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 - 금 간 벽 그림과 숨은 방을 가리는 그림은 `State_Closed` 아래에, 방 안 그림은 늘 켜 두는 오브젝트에 둔다.
 - `BreakableWall` Prefab을 막을 자리에 놓고 루트의 Scale로 크기를 맞춘다. 위치는 벽의 가운데다. 피격 범위와 막는 충돌, 파편 범위가 함께 커진다.
 - 자식 `Body`의 `_id`를 맵 안에서 겹치지 않게 정한다. 루트의 `ProgressStateObjects` 만족 전 목록에 `State_Closed`를 더한다.
-- 파편 색은 자식 `Debris`의 Start Color에서 벽 색에 맞춘다.
+- 무너지는 그림과 작은 파편은 벽 그림마다 따로 있다. 마을 벽은 `BreakableWallFeedback`의 `Break Effect`를 `WallBreak_Village`로, 자식 `Debris`의 Material을 `WallChips_Village`로 바꾼다. 기본값은 숲 벽이다. 벽 그림이 새로 생기면 두 그림도 새로 만든다.
 
 ## 8. 검증
 
