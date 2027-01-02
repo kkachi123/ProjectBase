@@ -122,7 +122,7 @@
 | --- | --- | --- |
 | HUD 정리: 스태미나 제거, 최대 체력만큼 길어지는 체력바, 보스 등장 연출 | 완료 | [UI 구조](../UI/Architecture/UI_Architecture.md#hud-표시) |
 | 강화 화면: 조각과 능력을 모을수록 강해지는 모습 | 완료 | [UI 구조](../UI/Architecture/UI_Architecture.md#강화-화면) |
-| 상호작용 키 표시, 조작 안내, 대화창 글자 연출과 가독성 | 미시작 | [UI 계획](../UI/Work/Second_Build_UI_Plan.md#3단계-조작-안내와-대화창) |
+| 강화를 `Tab` 화면으로 분리, 상호작용 키 표시, 조작 안내, 대화창 글자 연출과 가독성 | 미시작 | [UI 계획](../UI/Work/Second_Build_UI_Plan.md#3단계-조작-안내와-대화창) |
 | 맵 연결 데이터(지역·맵·가장자리·문 연결)와 방문 기록 저장 | 미시작 | [UI 계획](../UI/Work/Second_Build_UI_Plan.md#4단계-지도) |
 | 지도 화면(방문한 맵, 현재 위치, 체크포인트) | 미시작 | [UI 계획](../UI/Work/Second_Build_UI_Plan.md#4단계-지도) |
 
@@ -166,7 +166,7 @@
 - 기존 몬스터(Goblin·Skeleton)의 외형 교체와 변종, FlyingEye 처리(보류). 새 NPC·적은 [캐릭터 에셋 기준](World_Design.md#캐릭터-에셋-기준)을 따른다
 - Addressables(맵 Scene은 이미 Additive로 나눠 불러오고, 빌드 크기 원인은 미사용 `Resources` 에셋이다)
 - [스토리 컷신](Game_Design_Document.md#컷신) 4개(과거, 봉인 해제, 왕의 거인화, 엔딩)와 컷신 재생 기능
-- 스토리·퀘스트 아이템, 게임패드·모바일 입력과 모바일 빌드
+- 스토리·퀘스트 아이템, 게임패드·[모바일 입력](../UI/Work/Second_Build_UI_Plan.md#모바일-조작)과 모바일 빌드
 - 보스 처치 후 지역 변화, 픽셀 적 외곽선
 - 보스 첫 점프 공격의 프레임 드랍, 최종 소개 영상
 
