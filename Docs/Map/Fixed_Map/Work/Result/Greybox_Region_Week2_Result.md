@@ -20,7 +20,7 @@
 | NPC 대사 | `NPCDialogue`가 고정 대사 하나를 재생했고, 배치된 곳이 없었다. | `DialogueSelector` 구현이 대사를 고른다. 맵 1의 안내 NPC는 `AbilityDialogueSelector`로 Dash 해금 전후 대사를 바꾼다. |
 | 대화창 폰트 | `LiberationSans SDF`라 한글이 표시되지 않았다. | `Play.unity` 대화창 이름·본문을 `NotoSansKR-Regular SDF`로 바꿨다. |
 
-데이터 버전은 2로 올렸다. 기존 저장의 체크포인트 맵 이름이 사라졌기 때문이다. 구조는 [고정 맵 Scene 로드 구조](../../Architecture/Fixed_Map_Scene_Loading_Architecture.md)와 [월드 상태·저장·능력 해금 구조](../../../../Progression/Architecture/Progression_Architecture.md)에, 맵 구성 규칙은 [맵 Scene 제작 Guide](../../ProjectSkill/Fixed_Map_Scene_Creation_Guide.md)에 정리했다.
+데이터 버전은 2로 올렸다. 기존 저장의 체크포인트 맵 이름이 사라졌기 때문이다. 구조는 [고정 맵 Scene 로드 구조](../../../../Architecture/05_Map_Scene_Loading.md)와 [월드 상태·저장·능력 해금 구조](../../../../Architecture/06_Progression.md)에, 맵 구성 규칙은 [맵 Scene 제작 Guide](../../ProjectSkill/Fixed_Map_Scene_Creation_Guide.md)에 정리했다.
 
 ### 맵 구성
 

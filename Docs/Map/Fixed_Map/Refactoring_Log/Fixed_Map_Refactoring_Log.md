@@ -1,6 +1,6 @@
 # 고정 맵 작업 로그
 
-고정 맵 Additive 구성의 작업별 판단 근거와 검증 이력을 기록한다. 현재 상태는 [고정 맵 진행 현황](../Fixed_Map_Progress.md), 현재 구조는 [고정 맵 Scene 로드 구조](../Architecture/Fixed_Map_Scene_Loading_Architecture.md)를 기준으로 한다.
+고정 맵 Additive 구성의 작업별 판단 근거와 검증 이력을 기록한다. 현재 상태는 [고정 맵 진행 현황](../Fixed_Map_Progress.md), 현재 구조는 [고정 맵 Scene 로드 구조](../../../Architecture/05_Map_Scene_Loading.md)를 기준으로 한다.
 
 ## 1. Play 씬과 최소 경로
 

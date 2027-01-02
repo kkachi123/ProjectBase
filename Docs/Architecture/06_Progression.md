@@ -1,5 +1,7 @@
 # 월드 상태·저장·능력 해금 구조
 
+[목차](README.md) · 이전: [05 맵 로드](05_Map_Scene_Loading.md) · 다음: [07 UI](07_UI.md)
+
 해금 능력, 1회성 기록, 강화 조각, 마지막 체크포인트는 Player·맵과 분리된 상주 `WorldState`에 둔다. 상태가 바뀌면 `SaveService`가 JSON 파일 하나에 저장한다.
 
 ## 규칙
@@ -51,7 +53,7 @@ flowchart LR
 | `AbilityDefinition` | `Progression/Ability` | 능력 Id·표시 이름·조작 안내 SO. Id가 저장 키다. |
 | `IAbilityQuery` | `Progression/Ability` | 해금 조회 계약. `WorldState`가 구현하고 `PlayerSetup`이 전이와 공격에 넘긴다. |
 | `AbilityGatedTransition` | `FSM/Agent/StateControl/TransitionRules` | 감싼 전이에 해금 조건을 더한다. 잠긴 동안에도 감싼 규칙을 평가해 입력 요청을 소비한다. |
-| `AbilityDialogueSelector` | `Interaction/Dialogue` | 해금 여부로 [대사](../../UI/Architecture/UI_Architecture.md#대화)를 고른다. |
+| `AbilityDialogueSelector` | `Interaction/Dialogue` | 해금 여부로 [대사](07_UI.md#대화)를 고른다. |
 
 ## 1회성 기록과 체크포인트
 
@@ -103,8 +105,8 @@ flowchart LR
 | `GuardDefeatRecord` | `Map/FixedMap` | 지키는 적이 모두 쓰러지면 `맵 Scene 이름/Id`로 기록한다. 일부만 쓰러뜨리고 맵을 떠나면 처음부터 다시 센다. |
 | `BossDefeatOnLoad` | `Map/FixedMap` | `Awake`에서 같은 `BossProfile`의 기록을 한 번 읽고 이미 처치한 보스만 끈다. 사망 중 기록 변경에는 반응하지 않는다. |
 | `ProgressCondition`·`BossDefeatedCondition`·`LeverPulledCondition`·`ShortcutOpenCondition`·`ShortcutOpenedCondition`·`WallBrokenCondition`·`AbilityUnlockedCondition`·`GuardDefeatedCondition`·`AllMetCondition` | `Progression/Condition` | 월드 상태로 판단하는 진행 조건과 보스 처치·레버·지름길·부서진 벽·능력·지키는 적 조건. `AllMetCondition`은 묶은 조건을 모두 만족해야 만족한다. 지름길은 같은 Scene에 문이 있으면 문을 연결하는 `ShortcutOpenCondition`, 지도처럼 문이 없는 Scene에서는 Id를 적는 `ShortcutOpenedCondition`을 쓴다. |
-| `ProgressDialogueSelector` | `Interaction/Dialogue` | 진행 조건으로 [대사](../../UI/Architecture/UI_Architecture.md#대화)를 고른다. |
-| `ProgressReaction` | `Progression/Condition` | 맵이 시작될 때와 `Changed` 때 조건 결과를 구현 클래스에 넘긴다. `ProgressStateObjects`는 오브젝트를 켜고 끄고, `ProgressMover`는 대상을 두 자세 사이에서 움직이며 움직이기 시작할 때 `MoveStarted`를 알리고(`ProgressMoverSoundEmitter`가 받아 소리를 낸다), `ProgressAnimatorState`는 결과를 Animator의 bool 값으로 넘기고, `ProgressSceneBgm`은 조건과 선택적으로 연결한 보스의 교전 상태로 [배경음](../../Sound/Architecture/Sound_Architecture.md)을 고른다. |
+| `ProgressDialogueSelector` | `Interaction/Dialogue` | 진행 조건으로 [대사](07_UI.md#대화)를 고른다. |
+| `ProgressReaction` | `Progression/Condition` | 맵이 시작될 때와 `Changed` 때 조건 결과를 구현 클래스에 넘긴다. `ProgressStateObjects`는 오브젝트를 켜고 끄고, `ProgressMover`는 대상을 두 자세 사이에서 움직이며 움직이기 시작할 때 `MoveStarted`를 알리고(`ProgressMoverSoundEmitter`가 받아 소리를 낸다), `ProgressAnimatorState`는 결과를 Animator의 bool 값으로 넘기고, `ProgressSceneBgm`은 조건과 선택적으로 연결한 보스의 교전 상태로 [배경음](08_Sound.md)을 고른다. |
 | `PickupSealReveal` | `Progression/Pickup` | `ProgressReaction` 구현. 조건 전에는 빛을 잃은 모습만 보여 주고, 맵 안에서 조건을 만족하면 `CameraFocusShot`으로 비추며 획득물로 바꾼다. 맵에 들어올 때 이미 만족했으면 연출 없이 획득물을 켠다. |
 | `SealedPickupNotice` | `Progression/Pickup` | 빛을 잃은 모습에 붙는 `IInteractable`. 상호작용하면 아직 얻을 수 없는 이유를 알린다. 알림이 떠 있는 2초 동안은 다시 보내지 않는다. |
 | `CameraFocusShot` | `Map/FixedMap` | Player 조작을 멈추고 카메라로 지정한 곳을 비춘 뒤 되돌린다. 봉인된 획득물과 보스의 첫 등장(`BossEntranceShot`), 페이즈 전환(`BossPhaseShot`), 처치 뒤 길 안내(`BossExitGuide`)가 함께 쓴다. 도중에 맵이 내려가도 카메라와 조작을 되돌린다. |
@@ -142,4 +144,4 @@ flowchart LR
 | 다른 저장 위치 | `ISaveStorage` 구현을 추가해 `Managers`에서 넘긴다. |
 | 저장 형식 변경 | `WorldStateData.CurrentVersion`을 올린다. 이전 저장은 저장 없음으로 처리된다. |
 
-[진행 현황](../Progression_Progress.md) · [1주 차 결과](../Work/Result/Progression_System_Week1_Result.md) · [그레이박스 지역 결과](../../Map/Fixed_Map/Work/Result/Greybox_Region_Week2_Result.md) · [기능 완성 3주 차 결과](../../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) · [고정 맵 Scene 로드 구조](../../Map/Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md) · [게임 기획서 5절](../../GameDesign/Game_Design_Document.md#5-시스템)
+[진행 현황](../Progression/Progression_Progress.md) · [1주 차 결과](../Progression/Work/Result/Progression_System_Week1_Result.md) · [그레이박스 지역 결과](../Map/Fixed_Map/Work/Result/Greybox_Region_Week2_Result.md) · [기능 완성 3주 차 결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) · [고정 맵 Scene 로드 구조](05_Map_Scene_Loading.md) · [게임 기획서 5절](../GameDesign/Game_Design_Document.md#5-시스템)

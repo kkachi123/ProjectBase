@@ -17,7 +17,7 @@
 | 충격파 | 없음 | `BossShockwaveFollowUpSO`가 착지한 자리 양옆에 `GroundShockwave2D`를 놓는다 |
 | 박스 판정 공격 | 제자리에서 타격하고, 입자는 타격할 때만 띄웠다 | `GroundedBossBoxAttackSO`가 앞으로 나아가는 거리와, 타격과 상관없이 띄우는 입자도 맡는다. 횡베기, 돌진, 착지가 함께 쓴다 |
 
-이펙트 전용 클래스는 만들지 않았다. 착지 충격과 돌진 먼지는 시트를 재생하는 입자 Prefab이다. 현재 구조는 [지상 보스 행동](../../Architecture/Agent_FSM_Architecture.md#지상-보스-행동)과 [보스 공격](../../Architecture/Attack_Strategy_Architecture.md#보스-공격)을 따른다.
+이펙트 전용 클래스는 만들지 않았다. 착지 충격과 돌진 먼지는 시트를 재생하는 입자 Prefab이다. 현재 구조는 [지상 보스 행동](../../../Architecture/01_Agent_FSM.md#지상-보스-행동)과 [보스 공격](../../../Architecture/02_Attack_Strategy.md#보스-공격)을 따른다.
 
 ## 전투 구성
 

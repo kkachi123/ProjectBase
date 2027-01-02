@@ -30,11 +30,11 @@ F6의 잿불 악마 전투에서 교전 시작, 타격, 그로기, 처치를 화
 - 그로기 충격은 `StaggerFeedback/ImpactBurst`와 자식 `ShockRing`, `Sparks`, `RockDebris`가, 유지 표시는 `StaggerFeedback/StaggerParticles`가 맡는다. 돌 파편과 유지 표시만 게임 시간으로 움직인다.
 - 이름 자막은 0.6초부터 1초까지 서서히 지워지고, 교전이 끊기면 바로 사라진다.
 
-구조는 [보스 FSM](../../Architecture/Agent_FSM_Architecture.md#보스), [공격 전략](../../Architecture/Attack_Strategy_Architecture.md), [맵 Scene](../../../Map/Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md), [사운드](../../../Sound/Architecture/Sound_Architecture.md)를 따른다.
+구조는 [보스 FSM](../../../Architecture/01_Agent_FSM.md#보스), [공격 전략](../../../Architecture/02_Attack_Strategy.md), [맵 Scene](../../../Architecture/05_Map_Scene_Loading.md), [사운드](../../../Architecture/08_Sound.md)를 따른다.
 
 ## 결정
 
-- 잿불 악마와 대사제는 처음 만났을 때만 조작을 멈추고 [카메라로 비춘다](../../Architecture/Agent_FSM_Architecture.md#보스). 다시 도전할 때는 조작을 유지하고 등장 모션만 보여 준다. 확대율은 바꾸지 않는다.
+- 잿불 악마와 대사제는 처음 만났을 때만 조작을 멈추고 [카메라로 비춘다](../../../Architecture/01_Agent_FSM.md#보스). 다시 도전할 때는 조작을 유지하고 등장 모션만 보여 준다. 확대율은 바꾸지 않는다.
 - 흔들림은 적중, 보스 착지, 그로기, 처치 순으로 세진다. 약한 요청은 남아 있는 더 센 흔들림을 줄이지 않는다.
 - 연출은 전투 신호만 구독하고 공격 판정과 진행 기록은 바꾸지 않는다.
 - 불덩이를 피한 뒤 반격할 여유가 충분해 공격 간격은 바꾸지 않았다.

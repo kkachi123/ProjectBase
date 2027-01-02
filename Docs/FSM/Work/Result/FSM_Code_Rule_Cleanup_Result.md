@@ -45,4 +45,4 @@ FSM과 보스 탄환 코드를 작업 지침의 코드 구조 원칙에 맞췄�
 
 벽 근처 탄환 배치는 계산식이 바뀌지 않아 따로 확인하지 않았다. `InGame`을 직접 실행하면 기존 `InGameUI.Awake()`의 Managers 참조 오류가 재현되며, 이번 변경과는 관계가 없다.
 
-[공격 전략 구조](../../Architecture/Attack_Strategy_Architecture.md) · [Agent FSM 구조](../../Architecture/Agent_FSM_Architecture.md) · [투사체 ObjectPool](../../Architecture/Projectile_Pooling_Architecture.md) · [State 확장 가이드](../../ProjectSkill/FSM_State_Extension_Guide.md)
+[공격 전략 구조](../../../Architecture/02_Attack_Strategy.md) · [Agent FSM 구조](../../../Architecture/01_Agent_FSM.md) · [투사체 ObjectPool](../../../Architecture/03_Projectile_Pooling.md) · [State 확장 가이드](../../ProjectSkill/FSM_State_Extension_Guide.md)

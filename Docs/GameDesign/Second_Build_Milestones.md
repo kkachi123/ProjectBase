@@ -92,7 +92,7 @@
 | 공용 전이·그로기·페이즈별 패턴 선택 정리 | 완료 | [보스 전투와 연출 결과](../FSM/Work/Result/Boss_Combat_And_Presentation_Result.md#작업-전후) |
 | 타락한 대사제(마을 납골당) 패턴 3개와 특수 패턴·2페이즈, 순차 장판·텔레포트·부채꼴 발사, 장벽·카메라 연결. V2 뒷문과 제단에 처치 조건을 더한다 | 완료 | [대사제 연결 결과](../FSM/Work/Result/High_Priest_Connection_Result.md) |
 | 타락한 왕(성 꼭대기, 임시로 둔 잿불 악마를 교체) 패턴 4개·2페이즈 거인 패턴 4개, 패턴 사이 접근·돌진·충격파, 장벽·카메라·페이즈 전환·엔딩 연결 | 완료 | [왕 연결 결과](../FSM/Work/Result/Fallen_King_Connection_Result.md) · [거인 연결 결과](../FSM/Work/Result/Fallen_Giant_Connection_Result.md) |
-| 잿불 악마에 왕의 이동 상태를 적용하고 패턴 종료 후 접근과 회복을 확인한다 | 완료 | [구조](../FSM/Architecture/Agent_FSM_Architecture.md#지상-보스-행동) |
+| 잿불 악마에 왕의 이동 상태를 적용하고 패턴 종료 후 접근과 회복을 확인한다 | 완료 | [구조](../Architecture/01_Agent_FSM.md#지상-보스-행동) |
 | 처음부터 엔딩까지 통과 확인(마을 두 갈래를 양쪽 순서로) | 완료. 진행 조건·저장·이어하기·재도전은 자동으로 확인했고 끝까지 직접 통과했다 | [검증 기록](../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#4124-보스-통합-검증) |
 | **코드 정리:** 동작을 바꾸지 않고 코드 표기만 맞춘다 | 완료 | [코드 규칙 점검](../QA/Code_Rule_Audit.md) |
 
@@ -120,10 +120,10 @@
 
 | 작업 | 상태 | 분야 문서 |
 | --- | --- | --- |
-| HUD 정리: 스태미나 제거, 최대 체력만큼 길어지는 체력바, 보스 등장 연출 | 완료 | [UI 구조](../UI/Architecture/UI_Architecture.md#hud-표시) |
-| 강화 화면: 조각과 능력을 모을수록 강해지는 모습 | 완료 | [UI 구조](../UI/Architecture/UI_Architecture.md#강화-화면) |
-| 강화를 `Tab` 화면으로 분리, 상호작용 키 표시, 조작 안내, 대화창 글자 연출과 가독성 | 완료 | [UI 구조](../UI/Architecture/UI_Architecture.md#조작-표시) |
-| 지도 화면(방문한 맵, 현재 위치, 체크포인트, 지름길, 획득물)과 방문 기록 저장 | 완료 | [UI 구조](../UI/Architecture/UI_Architecture.md#지도) |
+| HUD 정리: 스태미나 제거, 최대 체력만큼 길어지는 체력바, 보스 등장 연출 | 완료 | [UI 구조](../Architecture/07_UI.md#hud-표시) |
+| 강화 화면: 조각과 능력을 모을수록 강해지는 모습 | 완료 | [UI 구조](../Architecture/07_UI.md#강화-화면) |
+| 강화를 `Tab` 화면으로 분리, 상호작용 키 표시, 조작 안내, 대화창 글자 연출과 가독성 | 완료 | [UI 구조](../Architecture/07_UI.md#조작-표시) |
+| 지도 화면(방문한 맵, 현재 위치, 체크포인트, 지름길, 획득물)과 방문 기록 저장 | 완료 | [UI 구조](../Architecture/07_UI.md#지도) |
 
 ## 8단계 — 페이싱·밸런스
 

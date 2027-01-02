@@ -17,7 +17,7 @@
 | 공격 | — | 주먹, 쓸기, 번개 내려찍기는 `RootedBossStrikeSO` 하나를 쓰고 판정 범위와 구간만 다르다 |
 | 부채꼴 발사 | 대사제의 이동 부품으로 돌아섰다 | 돌아서는 동작을 보스 구성에서 받아 거인의 심장 방전도 같은 SO를 쓴다 |
 
-현재 구조는 [보스 FSM](../../Architecture/Agent_FSM_Architecture.md#보스), [보스 공격](../../Architecture/Attack_Strategy_Architecture.md#보스-공격), [맵 Scene](../../../Map/Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md)을 따른다.
+현재 구조는 [보스 FSM](../../../Architecture/01_Agent_FSM.md#보스), [보스 공격](../../../Architecture/02_Attack_Strategy.md#보스-공격), [맵 Scene](../../../Architecture/05_Map_Scene_Loading.md)을 따른다.
 
 ## 전투 구성
 

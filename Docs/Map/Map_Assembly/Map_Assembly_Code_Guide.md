@@ -1,6 +1,6 @@
 # 맵 조합 코드 구조
 
-이 문서는 Chunk를 맵에 선택·연결하고 씬에 생성하는 코드를 설명한다. 랜덤 맵은 프로젝트 범위에서 빼고 코드만 보존한다. 지금 Run의 구조는 [고정 맵 Scene 로드 구조](../Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md)에 있다. Chunk 내부 패턴과 콘텐츠를 선택하는 코드는 [Chunk 내부 조합 코드 구조](../Chunk_Generation/Work/Chunk_Generation_Code_Guide.md)를 참고한다.
+이 문서는 Chunk를 맵에 선택·연결하고 씬에 생성하는 코드를 설명한다. 랜덤 맵은 프로젝트 범위에서 빼고 코드만 보존한다. 지금 Run의 구조는 [고정 맵 Scene 로드 구조](../../Architecture/05_Map_Scene_Loading.md)에 있다. Chunk 내부 패턴과 콘텐츠를 선택하는 코드는 [Chunk 내부 조합 코드 구조](../Chunk_Generation/Work/Chunk_Generation_Code_Guide.md)를 참고한다.
 
 ## 입력과 결과
 

@@ -32,7 +32,7 @@ Player가 벽에 붙어 미끄러지고 반대쪽으로 튕겨 올라, 마주 �
 | `Knight_Anim` | State가 모두 최상위에 있었다. | `Airborne`·`WallSlide`·`Attack` 그룹으로 나눴다. |
 | 맵 | V5와 C1~C4에 임시 발판, C2~C4와 V6에 시험용 Dash 상자가 있었다. | 모두 지우고 V5 통로의 작은 종에 획득 지점을 놓았다. |
 
-현재 구조는 [Agent FSM 구조](../../Architecture/Agent_FSM_Architecture.md), 전이를 더하는 방법은 [State 확장 Guide](../../ProjectSkill/FSM_State_Extension_Guide.md)를 따른다.
+현재 구조는 [Agent FSM 구조](../../../Architecture/01_Agent_FSM.md), 전이를 더하는 방법은 [State 확장 Guide](../../ProjectSkill/FSM_State_Extension_Guide.md)를 따른다.
 
 ## 결정
 

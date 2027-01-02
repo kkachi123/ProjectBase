@@ -20,7 +20,7 @@
 
 ## 최종 공격
 
-거리는 몸 중심에서 잰 Unity unit이다. 패턴과 거리 구간, 불덩이 경로, 착지 구분은 [공격 전략 구조](../../../FSM/Architecture/Attack_Strategy_Architecture.md#보스-공격)를 따른다.
+거리는 몸 중심에서 잰 Unity unit이다. 패턴과 거리 구간, 불덩이 경로, 착지 구분은 [공격 전략 구조](../../../Architecture/02_Attack_Strategy.md#보스-공격)를 따른다.
 
 | 공격 | 피해 | 판정 | 타격 시점 |
 | --- | ---: | --- | --- |

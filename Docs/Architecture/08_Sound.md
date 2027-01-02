@@ -1,5 +1,7 @@
 # 사운드 재생 구조
 
+[목차](README.md) · 이전: [07 UI](07_UI.md)
+
 재생 지점은 언제 어떤 `SoundCue`를 낼지만 정하고, 재생과 음량 적용은 상주하는 `Managers.Sound`(`SoundManager`)가 맡는다. Cue 클립 점검·교체는 Editor 전용 [점검 창](#점검-창)에서 한다.
 
 ## 규칙
@@ -146,7 +148,7 @@ flowchart TD
 | `GroundDetector` | `FSM/Agent/Move/2D/Grounded` | 접지 판정과 함께 마지막으로 밟은 Collider와 접촉 위치를 공개한다. 바닥의 종류는 모른다. |
 
 - **바닥 구역:** 타일 지형은 Collider가 하나로 합쳐져 개울이나 포장길을 구별할 수 없다. 그 자리에 `GroundSurface` 레이어의 Trigger를 둔다. `Ground` 레이어에 두면 접지 판정이 구역을 바닥으로 잡는다.
-- **맵별 지정:** [맵 제작 Guide의 바닥 소리](../../Map/Fixed_Map/ProjectSkill/Fixed_Map_Scene_Creation_Guide.md#바닥-소리)를 따른다.
+- **맵별 지정:** [맵 제작 Guide의 바닥 소리](../Map/Fixed_Map/ProjectSkill/Fixed_Map_Scene_Creation_Guide.md#바닥-소리)를 따른다.
 
 ## 확장
 

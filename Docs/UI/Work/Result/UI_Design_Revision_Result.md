@@ -19,7 +19,7 @@
 | 로딩 | 흰 배경과 손잡이가 있는 기본 Slider. | 검은 화면 오른쪽 아래의 "불러오는 중"과 가는 금색 진행 바·진행률. |
 | 보스전 | 체력 표시가 없었다. 교전 시작 판정은 `BossEngageSoundEmitter` 안에 있었다. | `BossEngagement`가 교전 시작을 알리고, 효과음과 `BossHealthBarSource`가 함께 구독한다. 이름은 `BossProfile` SO에 둔다. |
 
-구조와 외형 규칙은 [UI 화면 구조](../../Architecture/UI_Architecture.md)에 정리했다.
+구조와 외형 규칙은 [UI 화면 구조](../../../Architecture/07_UI.md)에 정리했다.
 
 ## 개선 효과
 

@@ -22,7 +22,7 @@
 
 직전과 첫 공격이 다른 후보가 있으면 그 후보들 중에서 균등하게 선택한다. 시작 후의 거리 변화는 연계를 끊지 않는다. B의 도약은 이륙 시점의 Player를 향한다. D는 무작위 시작 벽에서 반대쪽까지 기본 3회 도약하며, 준비 도약을 제외한 매 착지에 피해와 탄환을 발생시킨다. D 전체가 한 단계여서 중간 착지에는 그로기로 전환하지 않는다.
 
-[보스 FSM](../../Architecture/Agent_FSM_Architecture.md#보스) · [공격 전략](../../Architecture/Attack_Strategy_Architecture.md#보스-공격)
+[보스 FSM](../../../Architecture/01_Agent_FSM.md#보스) · [공격 전략](../../../Architecture/02_Attack_Strategy.md#보스-공격)
 
 ## 검증 근거
 

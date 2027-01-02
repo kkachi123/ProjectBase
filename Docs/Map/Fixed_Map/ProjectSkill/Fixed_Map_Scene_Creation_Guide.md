@@ -1,6 +1,6 @@
 # 고정 맵 Scene 제작 가이드
 
-새 고정 맵 Scene을 만들거나 수정할 때 사용하는 작업 지침이다. **맵 Scene에는 맵 데이터만 두고, Player·카메라·UI·상주 시스템은 Play 씬에 둔다.** 로드 흐름은 [고정 맵 Scene 로드 구조](../Architecture/Fixed_Map_Scene_Loading_Architecture.md)를 참고한다. 예시는 `Assets/Scenes/Build/Maps/`의 숲 맵이다. 체크포인트·NPC는 F1, 몬스터·함정은 F4, 능력 획득은 F5, 보스방은 F6을 본다.
+새 고정 맵 Scene을 만들거나 수정할 때 사용하는 작업 지침이다. **맵 Scene에는 맵 데이터만 두고, Player·카메라·UI·상주 시스템은 Play 씬에 둔다.** 로드 흐름은 [고정 맵 Scene 로드 구조](../../../Architecture/05_Map_Scene_Loading.md)를 참고한다. 예시는 `Assets/Scenes/Build/Maps/`의 숲 맵이다. 체크포인트·NPC는 F1, 몬스터·함정은 F4, 능력 획득은 F5, 보스방은 F6을 본다.
 
 ## 1. Scene 생성과 등록
 
@@ -34,7 +34,7 @@
 | 보스 처치 연출 | `BossDeathFeedback`에 보스·효과 설정·파편을 연결하고 사망 클립의 붕괴 시점을 지정한다. F6의 `CinderRemains`에는 보스·원본 그림·잔해용 SpriteRenderer를 연결하고 잔해 렌더러는 처음에 끈다. 처치 뒤에도 유품을 남기는 V7은 `BossRemains`에 처치 조건·보스·원본 그림·유품 렌더러를 연결하고, 유품은 사망 모션의 마지막 그림을 넣어 다시 들어왔을 때 보일 자리에 둔다. |
 | 처치 뒤 길 안내 | 선택. 보스를 쓰러뜨린 뒤 갈 곳이 보이지 않는 방에 둔다. `CameraFocusShot`과 `BossExitGuide`를 붙인 오브젝트 아래에 비출 위치, 카메라 이동 지점, `ExitLantern.prefab`을 두고, 각 등불의 꺼진 자식 `Light`를 켤 순서대로 넣는다. 비추는 시간은 등불이 모두 켜지는 시간보다 길게 잡는다. |
 | `BossArena`의 카메라 | `BossArenaCamera`에 `BossArenaLock`, `BossArena`, `BossArenaBarriers`, `MapRoot`를 연결한다. `Center Y`에 교전 중 화면 중심 높이를 지정한다. 보스는 Player가 입구에 섰을 때 그림 전체가 화면에 들어오는 자리에 놓는다. 이때 화면 왼쪽 끝은 왼쪽 장벽의 바깥 면이고, 16:10의 화면 폭은 16유닛이다. 구역이 넓어 입구에서 보스를 비출 수 없으면 `BossArena`의 `Engage Inset`으로 교전 시작 경계를 안으로 당긴다. 하단 자막은 해당 보스 인스턴스의 `BossHealthBarSource.Show Intro Caption`을 켠다. 보스방을 열어 Play하고 장벽 양 끝에서 Player 추적 범위를 확인한다. |
-| `GuideNPC` 등 NPC | 선택. 같은 오브젝트에 `NPCDialogue`와 대사 선택기를 둔다. 조건 없는 대사도 선택기를 거친다. 선택기의 종류는 [대화 구조](../../../UI/Architecture/UI_Architecture.md#대화)에서 고른다. 오브젝트는 `Interact` 레이어 Trigger 콜라이더를 가져야 상호작용(E)으로 감지된다. |
+| `GuideNPC` 등 NPC | 선택. 같은 오브젝트에 `NPCDialogue`와 대사 선택기를 둔다. 조건 없는 대사도 선택기를 거친다. 선택기의 종류는 [대화 구조](../../../Architecture/07_UI.md#대화)에서 고른다. 오브젝트는 `Interact` 레이어 Trigger 콜라이더를 가져야 상호작용(E)으로 감지된다. |
 
 `MapRoot` 외의 맵 오브젝트는 모두 `MapRoot` 하위에 둔다. 입장 위치는 문 Trigger와 겹치지 않게 1~2칸 떨어뜨린다.
 
@@ -77,7 +77,7 @@
 - 맵에서 가장 넓은 바닥을 `MapRoot`의 `GroundSurface`에 지정한다. 풀이면 붙이지 않는다.
 - 재질이 다른 발판은 묶음 오브젝트(`Platforms` 등)나 발판 하나에 `GroundSurface`를 붙인다. 가까운 쪽이 우선한다.
 - 한 덩어리로 합쳐진 `Ground`의 일부만 다르면 `MapRoot/GroundSurfaceZones` 아래에 `GroundSurface` 레이어의 Trigger `BoxCollider2D`와 `GroundSurface`를 둔다. 바닥 윗면을 아래위로 덮어야 하며(윗면 −0.3~+0.6), 폭은 그림에 맞춘다.
-- 에셋은 `Assets/Prefabs/@Data/GroundSound/`의 풀·흙·돌·나무·물 다섯 가지다. 찾는 순서는 [사운드 구조](../../../Sound/Architecture/Sound_Architecture.md#바닥-고르기)에 있다.
+- 에셋은 `Assets/Prefabs/@Data/GroundSound/`의 풀·흙·돌·나무·물 다섯 가지다. 찾는 순서는 [사운드 구조](../../../Architecture/08_Sound.md#바닥-고르기)에 있다.
 
 ### 표시 Tilemap(`GroundArt`)
 

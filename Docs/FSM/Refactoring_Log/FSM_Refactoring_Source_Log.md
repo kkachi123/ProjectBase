@@ -1,6 +1,6 @@
 # FSM Refactoring Source Log
 
-> FSM 리팩토링의 변경 이력과 검증 기록이다. 현재 구조는 [Agent FSM](../Architecture/Agent_FSM_Architecture.md)·[공격 전략과 SO](../Architecture/Attack_Strategy_Architecture.md)·[Combat Editor](../Architecture/Combat_Editor_Architecture.md)·[투사체 ObjectPool](../Architecture/Projectile_Pooling_Architecture.md) 문서를, 주제별 전후 정리는 [Project RE 포트폴리오 자료](../../Portfolio/ProjectRE/README.md)를 본다. 이 로그를 기준으로 만든 PDF 2개는 [보관 자료](../../Portfolio/ProjectRE/Archive/)에 있다.
+> FSM 리팩토링의 변경 이력과 검증 기록이다. 현재 구조는 [Agent FSM](../../Architecture/01_Agent_FSM.md)·[공격 전략과 SO](../../Architecture/02_Attack_Strategy.md)·[Combat Editor](../../Architecture/04_Combat_Editor.md)·[투사체 ObjectPool](../../Architecture/03_Projectile_Pooling.md) 문서를, 주제별 전후 정리는 [Project RE 포트폴리오 자료](../../Portfolio/ProjectRE/README.md)를 본다. 이 로그를 기준으로 만든 PDF 2개는 [보관 자료](../../Portfolio/ProjectRE/Archive/)에 있다.
 >
 > 대상 범위: Player 직접 입력 FSM과 지상 일반 Monster 판단·행동 FSM. Monster의 이전 BT·Input 구조는 이력으로 보존하고, 현재는 8개 State와 장착형 일반·배후 공격 SO를 사용한다. 최신 공격 구조는 4.11절, Skeleton 확장과 검증 범위는 4.12절을 기준으로 한다.
 
@@ -530,7 +530,7 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 
 ### 4.35 일반 몬스터·보스 공격 Handler 공용화
 
-- `EnemyAttackHandler<TAttack>`가 장착 전략 등록, 사거리·쿨타임 후보 선택, 예약·실행·종료를 맡는다. `EnemyAttackSO`에 갱신과 Animation Event 전달을 모았다. 지상·비행은 개체별로 쿨타임을 공유하고, 보스는 회복에 진입할 때 완료한 장착 공격의 쿨타임을 적용한다. [공격 전략 구조](../Architecture/Attack_Strategy_Architecture.md)
+- `EnemyAttackHandler<TAttack>`가 장착 전략 등록, 사거리·쿨타임 후보 선택, 예약·실행·종료를 맡는다. `EnemyAttackSO`에 갱신과 Animation Event 전달을 모았다. 지상·비행은 개체별로 쿨타임을 공유하고, 보스는 회복에 진입할 때 완료한 장착 공격의 쿨타임을 적용한다. [공격 전략 구조](../../Architecture/02_Attack_Strategy.md)
 - 2026-12-05 Unity 컴파일 오류는 0건이었다. Agent Prefab 10개와 `InGame`의 Missing Script는 0건이다. 장착 순서·Animator 타입·후퇴 Override를 확인했다. Combat Editor 항목은 Player 4, Goblin·Skeleton 각 2, Flying Eye 1, 데몬 슬라임 2개였다. 보스 거리 Gizmo는 원본 6·12를 읽었고, Play 중 Cleave 복제본을 7로 설정하자 원본 6을 유지하며 7을 표시했다.
 - `InGame`에서 가상 키 이동·해제와 Player 지상·공중 공격을 확인했다. Goblin·Skeleton의 일반·배후 공격은 각각 피해 2와 모션 종료 기준 1초 간격을 적용했다. Goblin은 배후 실패에서 이전 공격을 정리한 뒤 예약한 일반 공격으로 바로 진입했고, 배후 준비 중 대상을 잃으면 상실 대기로 전환했다.
 - Flying Eye의 돌진·사각형 타격·투사체 피해는 각각 2·3·2였다. Attack1·2는 후퇴 종료, Attack3은 모션 종료, 후퇴형 공격의 대상 상실은 상실 대기 전환부터 1.5초 간격을 적용했다. 피격·비활성화 시 실행을 정리하고 재활성화 때 복제본을 재사용했다. 사망 후 해당 개체의 복제본만 해제됐다.
@@ -624,7 +624,7 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 
 - 점프 공격의 실제 착지 타격에 `BossBulletAttackSO`를 연결했다. 후속 SO에서 탄환과 체력 구간별 발사 수를 정하고, `PooledBulletEmitter2D`가 기존 씬 풀로 배치와 연사를 실행한다. 회복 State는 모션과 지속 시간을 처리한다.
 - 2026-12-08 `InGame`에서 체력 100% 5발과 50% 10발, 기본 회복 0.5초 종료 후 발사, 경직 중과 경직 종료 후 연사, 탄환 5개 재대여를 확인했다. 착지 시간 초과와 후속 슬롯이 빈 점프에서는 탄환을 준비하지 않았다.
-- 발사기 비활성화와 대상 비활성화에서 미발사탄을 회수하고 먼저 발사한 탄은 계속 비행했다. Unity 컴파일과 데몬 슬라임 Prefab의 기존 스크립트 GUID, 어깨 참조와 발사 수치 이전을 확인했다. [후속 공격과 풀링 구조](../Architecture/Projectile_Pooling_Architecture.md)
+- 발사기 비활성화와 대상 비활성화에서 미발사탄을 회수하고 먼저 발사한 탄은 계속 비행했다. Unity 컴파일과 데몬 슬라임 Prefab의 기존 스크립트 GUID, 어깨 참조와 발사 수치 이전을 확인했다. [후속 공격과 풀링 구조](../../Architecture/03_Projectile_Pooling.md)
 
 ### 4.51 데몬 슬라임 공격 클립 통합과 회복 상태 제거
 
@@ -681,21 +681,21 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 
 ### 4.60 보스 공격 패턴화
 
-- 2026-12-14. Inspector에서 기존 공격을 조합하고 조합별 간격을 조정할 수 있도록 패턴 SO와 개체별 Runner를 연결했다. 슬롯·Animator 타입·공격 SO 복제 수명은 기존 경로에 두고, Runner가 패턴 선택·진행과 재사용 시각을 맡는다. [공격 전략 구조](../Architecture/Attack_Strategy_Architecture.md#보스-공격)
+- 2026-12-14. Inspector에서 기존 공격을 조합하고 조합별 간격을 조정할 수 있도록 패턴 SO와 개체별 Runner를 연결했다. 슬롯·Animator 타입·공격 SO 복제 수명은 기존 경로에 두고, Runner가 패턴 선택·진행과 재사용 시각을 맡는다. [공격 전략 구조](../../Architecture/02_Attack_Strategy.md#보스-공격)
 - Unity에서 패턴 6개, Animator 태그 6개, 사각형 타격 항목 4개와 Missing Script 0개를 확인했다. 보스방 Play에서 단독 공격, 두 연계, 동일 SO 재진입, 실제 착지 탄환과 검기, 착지 시간 초과, 구역 이탈·재진입, 비활성화·재활성화, 모션 완료 직후 보스 사망을 확인했다. 연계 B의 쿨타임이 남은 상태에서도 단독 BigAttack이 시작됐다.
 - 런타임 대상 교체는 임시 Player 준비 단계에서 중단됐다. 초기화를 마친 Player를 사용하는 재검증은 4.61절과 결과 문서에 기록했다. [공격 패턴화 결과](../Work/Result/Boss_Attack_Sequence_Result.md#검증)
 
 ### 4.61 보스 취소 판단과 몬스터 공격 선택 분리
 
 - 보스 패턴의 취소 판단을 `BossAttackHandler.UpdateSequence`로 옮겼다. Handler가 초기화 시 받은 체력·구역 참조를 조회하고, Controller는 전이 평가 전에 호출한다. 취소는 Attack 종료 전에 처리돼, 진행 중인 단계가 Runner의 완료 경로로 들어오는 방어 분기를 제거했다.
-- 두 몬스터가 공유하는 자동 후보 선택과 쿨타임을 `MonsterAttackHandler`에 뒀다. 보스는 공통 슬롯 등록과 직접 예약을 사용한다. 중복 장착은 복제 전에 제외하고, Editor Play 초기화에 한해 중복 원본과 제외 패턴을 한 경고에 모은다. [공격 전략 구조](../Architecture/Attack_Strategy_Architecture.md)
+- 두 몬스터가 공유하는 자동 후보 선택과 쿨타임을 `MonsterAttackHandler`에 뒀다. 보스는 공통 슬롯 등록과 직접 예약을 사용한다. 중복 장착은 복제 전에 제외하고, Editor Play 초기화에 한해 중복 원본과 제외 패턴을 한 경고에 모은다. [공격 전략 구조](../../Architecture/02_Attack_Strategy.md)
 - 2026-12-14. 본 변경의 Unity 컴파일과 데몬 슬라임 Prefab의 참조·Missing Script를 확인했다. 보스방 Play 한 세션에서 Cleave·연계 B, 모션 중·단계 사이 이탈, Player·보스 사망, 보스 비활성화·재활성화, 실행 중 Player 교체를 확인했다. 잘못된 패턴 구성은 경고 한 번과 후보 제외로 확인했다. Goblin과 Flying Eye는 사거리 안의 후보로 공격하고 재사용 시각 이후 다음 공격을 시작했다.
 - 마무리에서 `MonsterAttackHandler`를 GUID를 유지해 `Monster/Attack/`으로 옮겼다. 제외 사유는 Editor 전용 메서드에 모았다. `HasSequence`는 Player 교체로 취소한 뒤 Idle 전이 전까지 들어올 수 있는 물리 실행과 Animation Event를 막는다. 업데이트된 연계와 경고, Prefab 세 종의 확인 결과는 결과 문서에 남겼다. [공격 패턴화 결과](../Work/Result/Boss_Attack_Sequence_Result.md#검증)
 - 미검증 항목 없음.
 
 ### 4.62 보스 패턴 등록 경고 단순화
 
-- 패턴 등록 중에만 단계의 장착 슬롯을 검사한다. 개별 제외 사유를 모으는 `WarnInvalidSetup`을 제거하고, 등록된 패턴이 0개일 때만 Editor Play 초기화에서 한 번 경고한다. [공격 전략 구조](../Architecture/Attack_Strategy_Architecture.md#보스-공격)
+- 패턴 등록 중에만 단계의 장착 슬롯을 검사한다. 개별 제외 사유를 모으는 `WarnInvalidSetup`을 제거하고, 등록된 패턴이 0개일 때만 Editor Play 초기화에서 한 번 경고한다. [공격 전략 구조](../../Architecture/02_Attack_Strategy.md#보스-공격)
 - 2026-12-15. Unity 컴파일이 통과했다. 보스방 Play에서 중복 장착으로 제외되는 패턴과 정상 패턴을 함께 지정했을 때 후보 1개·경고 0회, 제외되는 패턴만 지정했을 때 후보 0개·경고 1회를 확인했다. 시험 설정은 Play 중에만 적용했다.
 
 ### 4.63 데몬 슬라임 거리별 패턴 선택

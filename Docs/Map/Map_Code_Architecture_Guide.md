@@ -28,7 +28,7 @@ Chunk 원본·카탈로그 → 맵 경로와 Chunk 선택 → Chunk 내부 선�
 | `RoomMapFactory`, `GeneratedMapInfo`, `MapManager` | 생성 결과를 맵 정보로 연결하고 현재 맵을 관리한다. `MapManager`는 현재 `Managers`와 Title 씬에 연결돼 있지 않다. |
 | `RoomMapGeneratorWindow` | 같은 생성 흐름으로 에디터 미리보기를 만든다. |
 
-현재 Run은 고정 맵 Scene을 사용한다. 연결 구조는 [고정 맵 Scene 로드 구조](Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md)를 따른다.
+현재 Run은 고정 맵 Scene을 사용한다. 연결 구조는 [고정 맵 Scene 로드 구조](../Architecture/05_Map_Scene_Loading.md)를 따른다.
 
 ## Chunk 내부 조합에 사용하는 주요 클래스
 

@@ -1,8 +1,10 @@
 # 공격 전략과 SO 실행 구조
 
+[목차](README.md) · 이전: [01 Agent FSM](01_Agent_FSM.md) · 다음: [03 투사체 풀](03_Projectile_Pooling.md)
+
 AttackHandler는 장착 공격을 고르고 State와 연결한다. 공격 SO는 그 전략의 모션·타격·이동·발사를 실행한다. 장착 원본은 설정만 갖고, 실행 상태는 개체별 복제본에 둔다.
 
-이전 구조와 개선 과정은 [공격 SO·Player 콤보 리팩토링](../../Portfolio/ProjectRE/Attack_SO_Refactoring.md)에 있다.
+이전 구조와 개선 과정은 [공격 SO·Player 콤보 리팩토링](../Portfolio/ProjectRE/Attack_SO_Refactoring.md)에 있다.
 
 ## 규칙
 
@@ -80,7 +82,7 @@ flowchart LR
 | 비행 몬스터 | `FlyingMonsterAttackContext` | 장착 항목별 Animator 공격 타입 |
 | 보스 | `BossAttackContext` | — |
 
-[AgentAttackHandler](../../../Assets/Scripts/FSM/Agent/Combat/AgentAttackHandler.cs) · [AgentAttackSO](../../../Assets/Scripts/FSM/Agent/Combat/AgentAttackSO.cs)
+[AgentAttackHandler](../../Assets/Scripts/FSM/Agent/Combat/AgentAttackHandler.cs) · [AgentAttackSO](../../Assets/Scripts/FSM/Agent/Combat/AgentAttackSO.cs)
 
 ## Player 공격
 
@@ -95,7 +97,7 @@ flowchart LR
 - 접지 상태에 따라 지상 3단 콤보 또는 공중 공격을 선택한다. 지상 콤보는 공격이 끝나도 유지 시간 안에는 다음 타부터 잇는다. 마지막 타는 능력(`ComboFinisher`)을 해금해야 나간다.
 - State는 Animation Event의 타격 단계를 전략에 보낸다.
 
-[AttackTransition](../../../Assets/Scripts/FSM/Agent/StateControl/TransitionRules/Attack/AttackTransition.cs) · [PlayerAttackHandler](../../../Assets/Scripts/FSM/Player/Attack/PlayerAttackHandler.cs)
+[AttackTransition](../../Assets/Scripts/FSM/Agent/StateControl/TransitionRules/Attack/AttackTransition.cs) · [PlayerAttackHandler](../../Assets/Scripts/FSM/Player/Attack/PlayerAttackHandler.cs)
 
 ## 일반 몬스터 공격
 
@@ -122,7 +124,7 @@ flowchart LR
 | 클래스 | 역할 |
 | --- | --- |
 | `EnemyAttackHandler<TAttack>` | `RegisterAttackSlot`으로 실행 복제본을 장착한다. 현재 공격과 예약을 따로 보관하고 `EnemyAttackSO`에 갱신·Animation Event·종료를 전달한다. 공격을 시작할 때 `IEnemyAttackEvents.AttackBegan`으로 시작한 SO를 알린다. 효과음은 SO의 `StartSound`를 `MonsterSoundEmitter`가 재생한다. |
-| [MonsterAttackSO](../../../Assets/Scripts/FSM/Monster/Attack/MonsterAttackSO.cs) | 지상·비행 공격의 자동 선택에 필요한 `MaxAttackDistance`를 제공한다. |
+| [MonsterAttackSO](../../Assets/Scripts/FSM/Monster/Attack/MonsterAttackSO.cs) | 지상·비행 공격의 자동 선택에 필요한 `MaxAttackDistance`를 제공한다. |
 | `MonsterAttackHandler<TAttack>` | `RegisterSelectableAttack`으로 장착한 공격을 후보에 넣고, 거리·재사용 시각을 충족한 후보 중 하나를 예약한다. 개체 안의 후보는 재사용 시각을 공유한다. |
 
 | 대상 | 선택 | 간격 시작 |
@@ -133,7 +135,7 @@ flowchart LR
 | Flying Eye | XY 거리로 후보를 고른다. Attack1은 몸통 돌진, Attack2는 돌진 중 사각형 타격, Attack3은 투사체다. | Attack1·2는 후퇴 종료, Attack3은 모션 종료. 후퇴 예정 공격 완료 시 대상이 없으면 상실 대기 전환 |
 | 유령 | XY 거리로 후보를 고른다. 관통 돌진은 맞은 대상을 뚫고 지나가고, 에너지 발사는 투사체다. | 모두 모션 종료. 후퇴하지 않는다 |
 
-[EnemyAttackHandler](../../../Assets/Scripts/FSM/Agent/Combat/EnemyAttackHandler.cs) · [MonsterAttackHandler](../../../Assets/Scripts/FSM/Monster/Attack/MonsterAttackHandler.cs)
+[EnemyAttackHandler](../../Assets/Scripts/FSM/Agent/Combat/EnemyAttackHandler.cs) · [MonsterAttackHandler](../../Assets/Scripts/FSM/Monster/Attack/MonsterAttackHandler.cs)
 
 ## 보스 공격
 
@@ -248,7 +250,7 @@ flowchart LR
 - **지상 전략 공유:** Strike·JumpAttack은 방향 정렬·정지·타격 표시를 공유한다. JumpAttack은 보스가 준 콜백으로 공중 모션을 바꾸고, 바닥 접촉과 벽 감지는 `BodyTerrainProbe2D`에 맡긴다. 비행 몬스터 돌진·후퇴의 벽 거리 검사도 같은 Probe를 쓴다.
 - **적중 알림:** `AgentAttackBox2D`는 피해를 준 대상마다 `TargetHit`으로 맞은 위치를, 한 번이라도 맞으면 `HitLanded`를 알린다. 맞은 위치는 타격 범위와 대상 몸통이 겹친 부분의 가운데다. Player는 `PlayerEffectEmitter`가 위치마다 적중 효과를 만들고 `PlayerHitFeedback`이 히트 스톱과 화면 흔들림을 걸며 `PlayerSoundEmitter`가 타격음을 낸다.
 - **지상 몬스터 모션 공유:** `GroundedMonsterMotionAttackSO`가 방향 정렬, 정지, 공격 모션의 시작과 종료를 맡는다. `GroundedMonsterMeleeAttackSO`는 근접 타격과 범위 표시를, `GroundedMonsterProjectileAttackSO`는 생성 위치와 발사 방향을 정한다. 투사체의 피해 대상은 `AgentAttackBox2D.TargetLayer`를, 벽은 `ProjectileDataSO.ObstacleMask`를 쓴다.
-- **몬스터 투사체 발사:** `GroundedMonsterProjectileAttackSO`와 `FlyingProjectileAttackSO`는 위치와 방향만 정하고, 만들어 쏘는 일은 `ProjectileLauncher2D`가 맡는다. 관계는 [투사체 구조](Projectile_Pooling_Architecture.md#클래스-관계)에 있다.
+- **몬스터 투사체 발사:** `GroundedMonsterProjectileAttackSO`와 `FlyingProjectileAttackSO`는 위치와 방향만 정하고, 만들어 쏘는 일은 `ProjectileLauncher2D`가 맡는다. 관계는 [투사체 구조](03_Projectile_Pooling.md#클래스-관계)에 있다.
 - **지상 타격 번호:** `GroundedMonsterMeleeAttackSO`는 Event 번호를 `Hits`의 순서로 쓴다. 한 클립에 여러 타격을 둘 수 있다.
 - **지상 돌진:** `GroundedMonsterRushAttackSO`가 근접 공격을 상속한다. 시작할 때 방향을 고정하고, 준비 클립의 1번 Event에서 달리기 시작해 멈추면 상위의 타격으로 끝낸다. 벽과 낭떠러지는 `GroundedMonsterMovementHandler2D.Move`가 판단한다. 공용 지상 Animator의 `AttackPhase`(준비 0, 돌진 1, 마무리 2)로 Attack2, Attack2_Rush, Attack2_End를 넘긴다.
 - **동작 도중의 소리:** 공격 시작음 말고 타격이나 돌진 순간에 내는 소리는 클립의 `PlaySound` Event에 `SoundCue`를 지정하고 `AnimationSoundRelay`가 재생한다. 왕과 잿불 악마의 도약음은 공중 클립의 첫 프레임에 있어 뛸 때마다 난다. 잿불 악마가 피해 없이 자리만 옮기는 착지음은 `Cinder_JumpTouchdown`에 있다.
@@ -274,9 +276,9 @@ flowchart LR
 - **내리꽂기** `BossDiveAttackSO`는 Player 위에 나타나 겨눈다. 겨누는 동안에는 자리를 바꾸지 않는다. 겨눔이 끝나면 바닥까지 내려가고, 닿는 순간 `AttackStep`을 2로 바꿔 꽂히는 모션을 시작하며 지팡이가 찍은 자리에 큰 불기둥을 세운다. 동시에 `FirePillarSpread`가 찍은 자리부터 양쪽 끝까지 불씨를 차례로 놓고, 불씨는 1초 뒤 관보다 낮은 불길로 타오른다. 불길은 벽에 매달리거나 관 위에 서서 피한다. 피해는 불기둥과 불길만 준다. 둘 다 바닥 성화와 같은 `FirePillar2D`이다. 불길은 `DamageZone2D`에 거인의 번개 내려찍기처럼 `Hits Repeatedly`를 켜고 넉백을 0으로 두어, 맞은 Player를 묶고 무적 시간(0.5초)마다 다시 맞힌다. 맞을 때마다 `DamageZoneHitEffect`가 0.6초짜리 불(`HighPriest_Engulf`)을 Player의 몸에 붙여 다음 타격까지 끊기지 않는다. 꽂히는 모션이 끝나면 대기 그림으로 기다리다가 마지막 불길이 꺼질 때 공격을 마친다. 그로기처럼 도중에 끝나면 불도 함께 꺼진다.
 - **바닥 성화** `BossPillarRowSO`는 바닥을 찍는 신호에서 시작해, 보스 뒤쪽 벽부터 Player 쪽 벽까지 같은 간격의 자리를 차례로 지나며 `FirePillarPool`에 불기둥을 요청한다. 정한 수마다 한 자리를 비우며, 비우는 자리는 공격할 때마다 무작위로 정한다. 찍는 모션이 끝나면 대기 그림으로 기다리다가 마지막 기둥이 꺼질 때 공격을 마친다. 공격이 도중에 끝나면 불씨는 지우고 솟은 기둥은 꺼지는 모션으로 넘긴다.
 - **지면 파편과 먼지** `GroundedBossBoxAttackSO.SpawnParticles()`가 보스가 보는 쪽으로 정한 만큼 떨어진 자리에 파티클을 한 번 생성한다. `PlayImpact()`는 이를 써서 타격음과 함께 지면 파편을, 돌진은 먼지를 띄운다. `CinderSlam`은 공격 방향으로 1.8유닛 앞, `CinderJumpAttack`과 `CinderBounceAttack`은 발밑에 `CinderGroundDebris`를 생성한다. 준비 착지와 시간 초과에는 타격이 없다. 왕의 착지 충격(`FallenKing_Impact`)은 꽂힌 칼끝에 생긴다. 왕의 착지 충격과 먼지는 입자 하나가 시트를 장별 시간대로 재생하는 Prefab이라 따로 클래스가 없다. 모두 재생을 마치면 스스로 제거된다.
-- **후속 공격:** 주 전략이 타격 판정 직후 `ExecuteFollowUp()`으로 `BossFollowUpAttackSO`를 실행한다. 잿불 악마는 던지는 순간 불덩이를, 실제 착지 타격 직후 어깨 탄환을 시작한다. 탄환 전략은 체력 구간을 고르고 `PooledBulletEmitter2D`에 발사를 요청한다. [투사체 ObjectPool](Projectile_Pooling_Architecture.md)
+- **후속 공격:** 주 전략이 타격 판정 직후 `ExecuteFollowUp()`으로 `BossFollowUpAttackSO`를 실행한다. 잿불 악마는 던지는 순간 불덩이를, 실제 착지 타격 직후 어깨 탄환을 시작한다. 탄환 전략은 체력 구간을 고르고 `PooledBulletEmitter2D`에 발사를 요청한다. [투사체 ObjectPool](03_Projectile_Pooling.md)
 
-[BossAttackHandler](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackHandler.cs) · [BossAttackSequenceSO](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackSequenceSO.cs) · [BossAttackSequenceRunner](../../../Assets/Scripts/FSM/Boss/Attack/BossAttackSequenceRunner.cs)
+[BossAttackHandler](../../Assets/Scripts/FSM/Boss/Attack/BossAttackHandler.cs) · [BossAttackSequenceSO](../../Assets/Scripts/FSM/Boss/Attack/BossAttackSequenceSO.cs) · [BossAttackSequenceRunner](../../Assets/Scripts/FSM/Boss/Attack/BossAttackSequenceRunner.cs)
 
 **여러 발 쏘기의 구성:** 공통 부모가 언제 몇 번 쏠지를, 자식이 어디로 쏠지를 정한다. 탄을 꺼내 쏘는 일은 발사기가 맡는다.
 
@@ -297,7 +299,7 @@ classDiagram
     BossConvergingVolleySO --> ProjectileCurve : 탄마다 길 지정
 ```
 
-[BossVolleySO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossVolleySO.cs) · [BossRadialVolleySO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossRadialVolleySO.cs) · [BossConvergingVolleySO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossConvergingVolleySO.cs) · [ProjectileCurve](../../../Assets/Scripts/Projectile/ProjectileCurve.cs) · [RadialShotPattern](../../../Assets/Scripts/Projectile/RadialShotPattern.cs) · [RadialProjectileLauncher2D](../../../Assets/Scripts/Projectile/RadialProjectileLauncher2D.cs)
+[BossVolleySO](../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossVolleySO.cs) · [BossRadialVolleySO](../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossRadialVolleySO.cs) · [BossConvergingVolleySO](../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossConvergingVolleySO.cs) · [ProjectileCurve](../../Assets/Scripts/Projectile/ProjectileCurve.cs) · [RadialShotPattern](../../Assets/Scripts/Projectile/RadialShotPattern.cs) · [RadialProjectileLauncher2D](../../Assets/Scripts/Projectile/RadialProjectileLauncher2D.cs)
 
 **순간이동 공격의 구성:** 공통 부모가 사라져서 나타나기까지를, 자식이 그 뒤를 맡는다. 몸을 옮기는 일은 Motor가 한다.
 
@@ -332,7 +334,7 @@ classDiagram
     FirePillarSpread --> BossEncounter : 구역 양 끝
 ```
 
-[BossWarpAttackSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossWarpAttackSO.cs) · [BossTeleportSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossTeleportSO.cs) · [BossDiveAttackSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossDiveAttackSO.cs) · [FirePillarSpread](../../../Assets/Scripts/Projectile/FirePillarSpread.cs) · [BossWarpMotor2D](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossWarpMotor2D.cs) · [BossAnimator](../../../Assets/Scripts/FSM/Boss/Controller/BossAnimator.cs)
+[BossWarpAttackSO](../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossWarpAttackSO.cs) · [BossTeleportSO](../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossTeleportSO.cs) · [BossDiveAttackSO](../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossDiveAttackSO.cs) · [FirePillarSpread](../../Assets/Scripts/Projectile/FirePillarSpread.cs) · [BossWarpMotor2D](../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossWarpMotor2D.cs) · [BossAnimator](../../Assets/Scripts/FSM/Boss/Controller/BossAnimator.cs)
 
 **바닥 성화의 구성:** SO가 언제 어디에 세울지를, 풀이 재사용과 한꺼번에 끄기를, 기둥이 자신의 모션을, 판정 영역이 피해를 맡는다.
 
@@ -351,7 +353,7 @@ classDiagram
     FirePillar2D --> DamageZone2D : 솟아 있는 동안 열기
 ```
 
-[BossPillarRowSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossPillarRowSO.cs) · [FirePillarPool](../../../Assets/Scripts/Projectile/FirePillarPool.cs) · [FirePillar2D](../../../Assets/Scripts/Projectile/FirePillar2D.cs) · [DamageZone2D](../../../Assets/Scripts/Projectile/DamageZone2D.cs)
+[BossPillarRowSO](../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossPillarRowSO.cs) · [FirePillarPool](../../Assets/Scripts/Projectile/FirePillarPool.cs) · [FirePillar2D](../../Assets/Scripts/Projectile/FirePillar2D.cs) · [DamageZone2D](../../Assets/Scripts/Projectile/DamageZone2D.cs)
 
 **도약과 충격파의 구성:** 도약은 언제 착지했는지를, 후속 공격은 어디에 놓을지를, 충격파는 번짐을, 판정 영역은 피해를 맡는다.
 
@@ -369,7 +371,7 @@ classDiagram
     DamageZone2D --> DamageUtility2D : 피해 적용
 ```
 
-[GroundedBossJumpAttackSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/GroundedBossJumpAttackSO.cs) · [BossShockwaveFollowUpSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/FollowUp/BossShockwaveFollowUpSO.cs) · [GroundShockwave2D](../../../Assets/Scripts/Projectile/GroundShockwave2D.cs) · [DamageZone2D](../../../Assets/Scripts/Projectile/DamageZone2D.cs)
+[GroundedBossJumpAttackSO](../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/GroundedBossJumpAttackSO.cs) · [BossShockwaveFollowUpSO](../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/FollowUp/BossShockwaveFollowUpSO.cs) · [GroundShockwave2D](../../Assets/Scripts/Projectile/GroundShockwave2D.cs) · [DamageZone2D](../../Assets/Scripts/Projectile/DamageZone2D.cs)
 
 **손 타격과 전류의 구성:** 클립이 언제 어디를 칠지를, 공격이 어느 손으로 치고 맞았는지를, 후속 공격이 전류를 어디서 보낼지를 맡는다.
 
@@ -388,13 +390,13 @@ classDiagram
     BossFloorCurrentFollowUpSO --> AgentProjectile2D : 양옆에 하나씩 생성
 ```
 
-[RootedBossStrikeSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/RootedBossStrikeSO.cs) · [BossFloorCurrentFollowUpSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/FollowUp/BossFloorCurrentFollowUpSO.cs) · [TwoHandedBossAnimator](../../../Assets/Scripts/FSM/Boss/Rooted/Controller/TwoHandedBossAnimator.cs) · [AgentAttackBox2D](../../../Assets/Scripts/FSM/Agent/Handler/AgentAttackBox2D.cs) · [AgentProjectile2D](../../../Assets/Scripts/Projectile/AgentProjectile2D.cs)
+[RootedBossStrikeSO](../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/RootedBossStrikeSO.cs) · [BossFloorCurrentFollowUpSO](../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/FollowUp/BossFloorCurrentFollowUpSO.cs) · [TwoHandedBossAnimator](../../Assets/Scripts/FSM/Boss/Rooted/Controller/TwoHandedBossAnimator.cs) · [AgentAttackBox2D](../../Assets/Scripts/FSM/Agent/Handler/AgentAttackBox2D.cs) · [AgentProjectile2D](../../Assets/Scripts/Projectile/AgentProjectile2D.cs)
 
 ## 확장
 
 | 추가할 것 | 할 일 |
 | --- | --- |
-| Player 공격 | `PlayerAttackSO` 파생을 만들고 `PlayerAttackHandler`에 장착한다. [Player 공격 확장](../ProjectSkill/Player_Attack_Extension_Guide.md) |
+| Player 공격 | `PlayerAttackSO` 파생을 만들고 `PlayerAttackHandler`에 장착한다. [Player 공격 확장](../FSM/ProjectSkill/Player_Attack_Extension_Guide.md) |
 | 일반 몬스터 공격 | 이동 방식에 맞는 `EnemyAttackSO` 파생(지상·비행)을 만들어 장착한다. 기존 State·Handler는 고치지 않는다. |
 | 보스 공격·후속 공격 | `BossAttackSO` 또는 `BossFollowUpAttackSO` 파생을 만들어 슬롯에 장착한다. |
 | 다른 부채꼴 발사 | `BossRadialVolleySO` 에셋을 만들어 쏘는 자리, 각도, 탄 수, 반복, Player를 겨눌지를 정한다. 돌아서는 보스는 구성 클래스가 `BossAttackContext`에 돌아서는 동작을 넘긴다. |
@@ -404,4 +406,4 @@ classDiagram
 | 거인의 다른 손 타격 | `RootedBossStrikeSO` 에셋에 범위 목록을 정하고, 클립의 `OnFrame`에서 범위 번호와 -1을 부른다. 계속 맞힐지, 넉백, 적중 이펙트도 에셋에서 정한다. 코드는 고치지 않는다. |
 | 사라졌다가 나타나 하는 다른 공격 | `BossWarpAttackSO` 파생을 만들어 나타난 뒤의 동작만 쓴다. |
 | 보스 공격 패턴 | `BossAttackSequenceSO`에 장착된 공격 원본의 순서와 시작 구간·허용 페이즈를 설정하고 보스의 패턴 목록에 추가한다. Handler에서 근거리·중거리 상한을 정하고 선택한 보스의 Gizmo에서 구간별 후보를 확인한다. |
-| 공격 편집 | 장착한 공격은 [Combat Editor](Combat_Editor_Architecture.md)에 나온다. 공통 타격 배열과 `IAttackBoxSource`를 쓰면 사각형 범위도 편집한다. |
+| 공격 편집 | 장착한 공격은 [Combat Editor](04_Combat_Editor.md)에 나온다. 공통 타격 배열과 `IAttackBoxSource`를 쓰면 사각형 범위도 편집한다. |

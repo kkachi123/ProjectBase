@@ -15,7 +15,7 @@
 | 복귀 지점 | 없었다. | `HazardReturnPoint`를 `Map_02`·`Map_05`의 구덩이 4곳과 F2·F3·F4·FT·V6·V7의 가시 양옆에 두었다. |
 | 절차 | 맵 이동·리스폰만 있었다. | `HazardReturnFlow`가 같은 `ScreenTransition`·`PlayerSpawnManager`로 맵을 다시 로드하지 않고 옮긴다. |
 
-현재 구조는 [씬 로드 구조](../../Architecture/Fixed_Map_Scene_Loading_Architecture.md#가시-복귀), 배치 규칙은 [맵 Scene 제작 Guide](../../ProjectSkill/Fixed_Map_Scene_Creation_Guide.md#가시-복귀-지점)를 따른다.
+현재 구조는 [씬 로드 구조](../../../../Architecture/05_Map_Scene_Loading.md#가시-복귀), 배치 규칙은 [맵 Scene 제작 Guide](../../ProjectSkill/Fixed_Map_Scene_Creation_Guide.md#가시-복귀-지점)를 따른다.
 
 ## 결정
 

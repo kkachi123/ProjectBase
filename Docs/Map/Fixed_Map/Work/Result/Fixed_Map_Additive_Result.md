@@ -47,4 +47,4 @@ flowchart LR
 
 실제 키 입력으로 이동하며 화면 떨림을 보는 확인, 몬스터·함정 피격에 의한 사망, 저장하지 않은 맵 Scene에서 Play할 때의 저장 확인 창은 확인하지 않았다. 랜덤 맵은 프로젝트 범위 밖이라 EditMode 테스트를 삭제했다.
 
-[현재 구조](../../Architecture/Fixed_Map_Scene_Loading_Architecture.md) · [맵 Scene 제작 가이드](../../ProjectSkill/Fixed_Map_Scene_Creation_Guide.md) · [고정 맵 진행 현황](../../Fixed_Map_Progress.md)
+[현재 구조](../../../../Architecture/05_Map_Scene_Loading.md) · [맵 Scene 제작 가이드](../../ProjectSkill/Fixed_Map_Scene_Creation_Guide.md) · [고정 맵 진행 현황](../../Fixed_Map_Progress.md)

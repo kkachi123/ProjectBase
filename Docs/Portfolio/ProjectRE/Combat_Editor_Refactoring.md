@@ -2,7 +2,7 @@
 
 캐릭터에 장착된 원본 공격 SO의 사각형 타격(피해·오프셋·크기)을 애니메이션 미리보기와 Scene Handle로 편집하는 Editor 창이다. 공격 SO 구조가 바뀔 때마다 편집 경로를 맞췄고, Handler별 Inspector 진입점, SO별 직렬화 경로, 적 Handler별 장착 목록 코드를 각각 하나로 줄였다. 이후 공격의 나머지 설정까지 편집하게 하고, 창 하나에 모였던 역할을 나눴다.
 
-Notion 절: 06 CombatEditor 제작과 현재 SO 구조 대응 · 현재 구조: [Agent Combat Editor](../../FSM/Architecture/Combat_Editor_Architecture.md)
+Notion 절: 06 CombatEditor 제작과 현재 SO 구조 대응 · 현재 구조: [Agent Combat Editor](../../Architecture/04_Combat_Editor.md)
 
 ## 작업 구간과 작성 방식
 

@@ -1,8 +1,10 @@
 # Agent Combat Editor
 
+[목차](README.md) · 이전: [03 투사체 풀](03_Projectile_Pooling.md) · 다음: [05 맵 로드](05_Map_Scene_Loading.md)
+
 캐릭터에 장착된 원본 공격 SO의 **타격(피해량·오프셋·크기)과 나머지 설정(시작 거리·간격·돌진 속도 등)**을 편집한다. 애니메이션 미리보기와 Scene Handle로 범위를 확인하고 `Save to SO`로 저장한다.
 
-진입점과 편집 경로를 하나로 줄인 과정은 [Combat Editor 리팩토링](../../Portfolio/ProjectRE/Combat_Editor_Refactoring.md)에 있다.
+진입점과 편집 경로를 하나로 줄인 과정은 [Combat Editor 리팩토링](../Portfolio/ProjectRE/Combat_Editor_Refactoring.md)에 있다.
 
 ## 규칙
 
@@ -166,4 +168,4 @@ classDiagram
 | 새 적 Handler | `EnemyAttackHandler`를 상속하고 `AttackSources`로 장착한 원본을 알려 주면 Inspector 버튼과 목록이 생긴다. |
 | 새 오프셋 기준 | `AttackBoxOffsetMode`에 값을 추가하고 `AttackBoxGeometry2D`에 계산을 넣는다. 편집과 판정이 함께 바뀐다. |
 
-[AgentCombatEditor](../../../Assets/Editor/AgentCombat/AgentCombatEditor.cs) · [공격 편집 계약](../../../Assets/Scripts/FSM/Agent/Combat/AttackEditingContracts.cs) · [공격 전략과 SO](Attack_Strategy_Architecture.md)
+[AgentCombatEditor](../../Assets/Editor/AgentCombat/AgentCombatEditor.cs) · [공격 편집 계약](../../Assets/Scripts/FSM/Agent/Combat/AttackEditingContracts.cs) · [공격 전략과 SO](02_Attack_Strategy.md)

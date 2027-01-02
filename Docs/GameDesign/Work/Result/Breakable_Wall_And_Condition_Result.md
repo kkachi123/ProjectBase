@@ -14,7 +14,7 @@
 | 숲 체력 조각 | 보물상자였다 | 오라가 도는 붉은 보석이다. V4 숨은 방에도 하나를 놓았다 |
 | V2 뒷문 | 임시로 열려 있었다 | 벽 점프를 얻어야 열린다. 문과 촛불 그림도 함께 바뀐다 |
 
-구조는 [진행 시스템 구조](../../../Progression/Architecture/Progression_Architecture.md), 배치 방법은 [맵 Scene 제작 Guide](../../../Map/Fixed_Map/ProjectSkill/Fixed_Map_Scene_Creation_Guide.md)에 있다.
+구조는 [진행 시스템 구조](../../../Architecture/06_Progression.md), 배치 방법은 [맵 Scene 제작 Guide](../../../Map/Fixed_Map/ProjectSkill/Fixed_Map_Scene_Creation_Guide.md)에 있다.
 
 ## 결정
 

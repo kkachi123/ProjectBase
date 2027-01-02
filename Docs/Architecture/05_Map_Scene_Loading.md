@@ -1,5 +1,7 @@
 # 고정 맵 Scene 로드 구조
 
+[목차](README.md) · 이전: [04 Combat Editor](04_Combat_Editor.md) · 다음: [06 진행과 저장](06_Progression.md)
+
 Run은 상주하는 Play 씬 위에 고정 맵 Scene 하나를 Additive로 로드한다. Player·카메라·UI는 Play 씬에, 지형·입장 위치·문·맵 오브젝트는 맵 Scene에 둔다. 시작·맵 이동·리스폰은 모두 같은 맵 진입 경로(`MapEntryService`)를 쓴다.
 
 ## 규칙
@@ -10,7 +12,7 @@ Run은 상주하는 Play 씬 위에 고정 맵 Scene 하나를 Additive로 로�
 - **Scene 간 참조:** 직렬화할 수 없으므로 맵 Scene의 `MapRoot`가 `Awake`에서 상주 로더에 자신을 등록한다. 런타임 탐색(`Find`, `GetComponentsInChildren`)은 쓰지 않는다.
 - **실패 복구 없음:** 맵 제작 오류는 원인이 드러나게 남긴다. Build Settings에 없는 Scene은 Unity 로드 오류, 입장 id 오타는 `MapRoot.GetEntryPosition`의 오류 로그(위치는 `MapRoot` 위치로 대체)로 확인한다.
 
-맵 Scene 제작 규칙은 [고정 맵 Scene 제작 가이드](../ProjectSkill/Fixed_Map_Scene_Creation_Guide.md)를 따른다.
+맵 Scene 제작 규칙은 [고정 맵 Scene 제작 가이드](../Map/Fixed_Map/ProjectSkill/Fixed_Map_Scene_Creation_Guide.md)를 따른다.
 
 ## Scene 구성
 
@@ -58,7 +60,7 @@ flowchart LR
 | --- | --- | --- |
 | `SceneFlowManager` | Title `Managers` | Title↔Play 전환과 페이드·로딩. Play 로드 후 `StartRun`을 기다리고, `Playing`이 아니면 Title로 돌아간다. |
 | `AdventureRunManager` | Title `Managers` | Run 상태와 시작·이동·종료 분기. 시작 맵(`_startMapScene`)·입장 id(`_startEntryId`)를 가지며, `Start`에서 아래 절차 객체를 조립한다. 공개 API는 `StartRun`·`TravelTo`·`EndRun`·`FailRun`·`ClearRun`. |
-| `MapEntryService` | Run 절차(C#) | 맵 Scene 교체, 입장 위치 확인(`EntryPosition`), 카메라 경계 지정. 가시 복귀 지점(`HazardReturnPosition`)을 보관하고 맵에 들어올 때 입장 위치로 초기화한다. 들어온 맵은 [지도](../../../UI/Architecture/UI_Architecture.md#지도)가 읽도록 `WorldState`에 방문으로 기록한다. |
+| `MapEntryService` | Run 절차(C#) | 맵 Scene 교체, 입장 위치 확인(`EntryPosition`), 카메라 경계 지정. 가시 복귀 지점(`HazardReturnPosition`)을 보관하고 맵에 들어올 때 입장 위치로 초기화한다. 들어온 맵은 [지도](07_UI.md#지도)가 읽도록 `WorldState`에 방문으로 기록한다. |
 | `RunPlayerSpawner` | Run 절차(C#) | Player 생성, Play 씬 이동, 한 프레임 뒤 등록·카메라 연결. |
 | `MapTravelFlow`·`RespawnFlow`·`HazardReturnFlow` | Run 절차(C#) | 맵 이동, 사망 복귀, 가시 복귀 절차. |
 | `ArrivalGrace` | Run 절차(C#) | 도착 후 감지 유예. 절차가 시작될 때 켜지고, 끝난 뒤 `AdventureRunManager._arrivalGraceTime`(1.5초)이 지나거나 Player가 공격하면 끝난다. 일반 적의 `MonsterTargetHandler`가 `IsArrivalGraceActive`로 확인하며 보스에는 적용하지 않는다. |
@@ -84,13 +86,13 @@ flowchart LR
 | `BossArenaCamera` | 보스방의 `BossArena` | 구역이 잠기면 경계를 장벽 외곽으로 좁혀 Player를 수평 추적한다. 추적 대상과 확대율은 유지한다. 풀리면 `MapRoot.CameraBounds`로 복구한다. |
 | `BossArenaBgm` | C5의 `BossArena` | 구역이 잠기면 배경음을 전투 곡으로 바꾼다. 풀릴 때는 바꾸지 않는다. Player가 죽으면 맵을 다시 불러와 입장 곡이 나온다. |
 
-체크포인트·지름길 문·보스 처치 기록은 [월드 상태·저장 구조](../../../Progression/Architecture/Progression_Architecture.md#1회성-기록과-체크포인트)에 있다.
+체크포인트·지름길 문·보스 처치 기록은 [월드 상태·저장 구조](06_Progression.md#1회성-기록과-체크포인트)에 있다.
 
-`BossArenaLock`은 [보스의 교전 상태](../../../FSM/Architecture/Agent_FSM_Architecture.md#지상-보스-행동)를, 장벽, 카메라, 전투 배경음은 `BossArenaLock`을 구독한다. `BossArena.Bounds`는 진입과 이동에 쓰는 월드 영역(F6은 X 14~38, Y 2~8)이다. `CameraFollow2D.SetBounds()`에는 좌우 장벽 폭까지 더한 X 13.5~38.5와 고정 중심 Y 5.5를 전달한다.
+`BossArenaLock`은 [보스의 교전 상태](01_Agent_FSM.md#지상-보스-행동)를, 장벽, 카메라, 전투 배경음은 `BossArenaLock`을 구독한다. `BossArena.Bounds`는 진입과 이동에 쓰는 월드 영역(F6은 X 14~38, Y 2~8)이다. `CameraFollow2D.SetBounds()`에는 좌우 장벽 폭까지 더한 X 13.5~38.5와 고정 중심 Y 5.5를 전달한다.
 
 V7은 구역(X 6.6~39.4)이 화면보다 넓어 입구에서 보스가 보이지 않는다. `BossArena.EngageInset`을 9.4로 두어 Player가 X 30 안쪽까지 들어왔을 때 교전을 시작한다. 장벽과 카메라는 그대로 구역 양 끝을 쓴다. F6과 C5는 0이다.
 
-[BossArenaLock](../../../../Assets/Scripts/Map/FixedMap/BossArenaLock.cs) · [BossArenaBarriers](../../../../Assets/Scripts/Map/FixedMap/BossArenaBarriers.cs) · [BossArenaCamera](../../../../Assets/Scripts/Map/FixedMap/BossArenaCamera.cs) · [BossArenaBgm](../../../../Assets/Scripts/Map/FixedMap/BossArenaBgm.cs)
+[BossArenaLock](../../Assets/Scripts/Map/FixedMap/BossArenaLock.cs) · [BossArenaBarriers](../../Assets/Scripts/Map/FixedMap/BossArenaBarriers.cs) · [BossArenaCamera](../../Assets/Scripts/Map/FixedMap/BossArenaCamera.cs) · [BossArenaBgm](../../Assets/Scripts/Map/FixedMap/BossArenaBgm.cs)
 
 ## Run 시작
 
@@ -160,9 +162,9 @@ flowchart LR
 
 | 추가 대상 | 작업 |
 | --- | --- |
-| 새 맵 | [고정 맵 Scene 제작 가이드](../ProjectSkill/Fixed_Map_Scene_Creation_Guide.md)대로 만들고 Build Settings에 등록한다. 다른 맵의 `MapDoor`나 `MapEdgeExit`에서 Scene 이름과 입장 id로 연결한다. |
+| 새 맵 | [고정 맵 Scene 제작 가이드](../Map/Fixed_Map/ProjectSkill/Fixed_Map_Scene_Creation_Guide.md)대로 만들고 Build Settings에 등록한다. 다른 맵의 `MapDoor`나 `MapEdgeExit`에서 Scene 이름과 입장 id로 연결한다. |
 | 새 출구 방식 | `MapExit`을 상속해 나가는 조건에서 `TryTravel`을 호출한다. |
 | 새 문 통과 조건 | 진행 조건이면 `ConditionDoorLock`에 연결하고, 아니면 `DoorLock`을 상속해 `TryUnlock`을 구현한다. 잠금은 `MapDoor._lock`에 연결한다. |
 | 새 맵 전환 절차 | `ScreenTransition`과 `MapEntryService`를 받아 쓰는 절차 클래스를 추가하고 `AdventureRunManager`에서 조립한다. |
 
-작업 의도·전후 비교·검증은 [고정 맵 Additive 구성 결과](../Work/Result/Fixed_Map_Additive_Result.md), 단계별 판단과 수치는 [고정 맵 로그](../Refactoring_Log/Fixed_Map_Refactoring_Log.md), Run 절차 분리는 [진행 시스템 1주 차 결과](../../../Progression/Work/Result/Progression_System_Week1_Result.md)에 있다.
+작업 의도·전후 비교·검증은 [고정 맵 Additive 구성 결과](../Map/Fixed_Map/Work/Result/Fixed_Map_Additive_Result.md), 단계별 판단과 수치는 [고정 맵 로그](../Map/Fixed_Map/Refactoring_Log/Fixed_Map_Refactoring_Log.md), Run 절차 분리는 [진행 시스템 1주 차 결과](../Progression/Work/Result/Progression_System_Week1_Result.md)에 있다.

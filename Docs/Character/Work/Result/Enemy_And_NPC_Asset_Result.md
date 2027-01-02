@@ -55,7 +55,7 @@
 | Mushroom 들이받기 | 2 | 1.8 | 0.5초 | 앞을 한 번 친다 |
 | Mushroom 포자 | 1 | 5 | 0.58초에 발사 | 속도 5 |
 
-공격 SO의 구조와 확장 방법은 [공격 전략 구조](../../../FSM/Architecture/Attack_Strategy_Architecture.md#일반-몬스터-공격), 코드 변경의 이유는 FSM 로그의 [유령](../../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#482-유령과-비행-돌진-공용화), [파란 마법사](../../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#483-파란-마법사와-지상-공격-모션-공용화), [흑기사](../../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#488-흑기사와-지상-돌진-공격) 절에 있다. Mushroom은 새 코드 없이 기존 공격 SO를 재사용했다.
+공격 SO의 구조와 확장 방법은 [공격 전략 구조](../../../Architecture/02_Attack_Strategy.md#일반-몬스터-공격), 코드 변경의 이유는 FSM 로그의 [유령](../../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#482-유령과-비행-돌진-공용화), [파란 마법사](../../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#483-파란-마법사와-지상-공격-모션-공용화), [흑기사](../../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md#488-흑기사와-지상-돌진-공격) 절에 있다. Mushroom은 새 코드 없이 기존 공격 SO를 재사용했다.
 
 ## 연결한 사운드
 

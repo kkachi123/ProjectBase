@@ -26,7 +26,7 @@
 | `PlayerEffectEmitter` | Player의 피격·적중·벽 점프 이펙트를 한곳에서 띄운다. 기존 두 클래스를 합쳤다 |
 | `PickupAbsorbEffect` | 조각을 모으는 일만 맡고 얻는 처리는 알지 못한다 |
 
-현재 구조는 [사운드 구조](../../Architecture/Sound_Architecture.md), [Player 이펙트](../../../FSM/Architecture/Agent_FSM_Architecture.md#이펙트), [진행 시스템](../../../Progression/Architecture/Progression_Architecture.md#1회성-기록과-체크포인트)에 있다.
+현재 구조는 [사운드 구조](../../../Architecture/08_Sound.md), [Player 이펙트](../../../Architecture/01_Agent_FSM.md#이펙트), [진행 시스템](../../../Architecture/06_Progression.md#1회성-기록과-체크포인트)에 있다.
 
 ## 연결한 소리
 
@@ -51,7 +51,7 @@
 
 ### 신규 적과 보스
 
-신규 적 4종의 `Hurt`·`Death`는 각 Prefab의 `MonsterSoundEmitter`에 연결했다. 공격 소리는 [연결한 사운드 표](../../../Character/Work/Result/Enemy_And_NPC_Asset_Result.md#연결한-사운드)를 따른다. 보스의 소리는 동작과 타격 시점에 맞춰 [기존 재생 구조](../../Architecture/Sound_Architecture.md#agent-소리)로 연결했다.
+신규 적 4종의 `Hurt`·`Death`는 각 Prefab의 `MonsterSoundEmitter`에 연결했다. 공격 소리는 [연결한 사운드 표](../../../Character/Work/Result/Enemy_And_NPC_Asset_Result.md#연결한-사운드)를 따른다. 보스의 소리는 동작과 타격 시점에 맞춰 [기존 재생 구조](../../../Architecture/08_Sound.md#agent-소리)로 연결했다.
 
 | 대상 | 연결한 Cue |
 | --- | --- |
@@ -68,7 +68,7 @@
 
 ### 바닥별 발걸음 구성
 
-바닥을 고르는 방법과 클래스는 [사운드 구조](../../Architecture/Sound_Architecture.md#바닥-고르기)를 따른다.
+바닥을 고르는 방법과 클래스는 [사운드 구조](../../../Architecture/08_Sound.md#바닥-고르기)를 따른다.
 
 | 바닥 | 발걸음 2개 · 착지 1개 | 배정 위치 |
 | --- | --- | --- |

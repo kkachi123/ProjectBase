@@ -135,7 +135,7 @@ ProjectBase로 만드는 2D 횡스크롤 탐험 액션 게임의 기획 기준�
 
 ## 5. 시스템
 
-MVP 시스템의 동작 기준이다. 구현 구조는 [진행 시스템 구조](../Progression/Architecture/Progression_Architecture.md)와 [고정 맵 Scene 로드 구조](../Map/Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md)에 있다.
+MVP 시스템의 동작 기준이다. 구현 구조는 [진행 시스템 구조](../Architecture/06_Progression.md)와 [고정 맵 Scene 로드 구조](../Architecture/05_Map_Scene_Loading.md)에 있다.
 
 ### 진행 흐름
 

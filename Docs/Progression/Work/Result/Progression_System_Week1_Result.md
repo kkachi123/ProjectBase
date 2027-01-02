@@ -16,7 +16,7 @@
 | Title | 시작·옵션·종료 버튼만 있었다. | 이어하기(저장이 있을 때만 표시)와 새 게임 덮어쓰기 확인창을 추가했다. Run은 저장된 체크포인트에서 시작한다. |
 | Dash | 처음부터 사용할 수 있었다. | Dash 전이 3곳을 `AbilityGatedTransition`으로 감쌌다. `Map_Second`의 획득 지점에 닿아야 쓸 수 있다. |
 
-구조는 [월드 상태·저장·능력 해금 구조](../../Architecture/Progression_Architecture.md)와 [고정 맵 Scene 로드 구조](../../../Map/Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md)에 정리했다.
+구조는 [월드 상태·저장·능력 해금 구조](../../../Architecture/06_Progression.md)와 [고정 맵 Scene 로드 구조](../../../Architecture/05_Map_Scene_Loading.md)에 정리했다.
 
 ## 개선 효과
 

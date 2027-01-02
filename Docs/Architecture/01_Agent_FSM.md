@@ -1,8 +1,12 @@
 # Agent FSM 실행과 행동 구조
 
+[목차](README.md) · 다음: [02 공격 전략](02_Attack_Strategy.md)
+
 Player는 입력에 따라, 일반 몬스터와 보스는 감지·거리·전투 상태에 따라 전이한다. Setup이 부품을 조립하고, Factory가 State와 전이 규칙을 구성하며, `AgentController`가 현재 State를 실행한다.
 
-이전 구조와 개선 과정은 [FSM 전이·조립 리팩토링](../../Portfolio/ProjectRE/FSM_Transition_Refactoring.md)과 [보스 Controller 책임 분리](../../Portfolio/ProjectRE/Boss_Controller_Refactoring.md)에 있다.
+이전 구조와 개선 과정은 [FSM 전이·조립 리팩토링](../Portfolio/ProjectRE/FSM_Transition_Refactoring.md)과 [보스 Controller 책임 분리](../Portfolio/ProjectRE/Boss_Controller_Refactoring.md)에 있다.
+
+**문서 안 목차:** [규칙](#규칙) · [공통 실행](#공통-실행) · [Player](#player) · [일반 몬스터](#일반-몬스터) · [보스](#보스) · [실행 기준 비교](#실행-기준-비교) · [확장](#확장)
 
 ## 규칙
 
@@ -116,7 +120,7 @@ classDiagram
 - 새 파라미터는 데이터 SO의 이름, 해시 필드, 함수를 하나씩 더해 추가한다.
 - Animator에 없는 이름을 쓰면 값이 들어가지 않고 Console에 경고가 나온다.
 
-[AgentController](../../../Assets/Scripts/FSM/Agent/Controller/AgentController.cs) · [AgentAnimator](../../../Assets/Scripts/FSM/Agent/Controller/AgentAnimator.cs) · [AgentStateFactory](../../../Assets/Scripts/FSM/Agent/StateControl/AgentStateFactory.cs) · [AgentStateBase](../../../Assets/Scripts/FSM/Agent/StateControl/AgentStateBase.cs)
+[AgentController](../../Assets/Scripts/FSM/Agent/Controller/AgentController.cs) · [AgentAnimator](../../Assets/Scripts/FSM/Agent/Controller/AgentAnimator.cs) · [AgentStateFactory](../../Assets/Scripts/FSM/Agent/StateControl/AgentStateFactory.cs) · [AgentStateBase](../../Assets/Scripts/FSM/Agent/StateControl/AgentStateBase.cs)
 
 ## Player
 
@@ -163,7 +167,7 @@ classDiagram
 
 입력 차단에 쓰는 `PlayerInput`은 `PlayerManager.RegisterPlayer`가 Player와 함께 등록한다. Run의 Player 생성은 첫 State 진입 한 프레임 뒤에 Player를 등록하므로, 초기화 순서를 바꿀 때는 HUD가 쓰는 `Health`의 제공 시점과 첫 State 진입 시점을 함께 확인한다.
 
-[PlayerController](../../../Assets/Scripts/FSM/Player/Controller/PlayerController.cs) · [PlayerStateFactory](../../../Assets/Scripts/FSM/Player/StateControl/PlayerStateFactory.cs) · [PlayerAttackHandler](../../../Assets/Scripts/FSM/Player/Attack/PlayerAttackHandler.cs)
+[PlayerController](../../Assets/Scripts/FSM/Player/Controller/PlayerController.cs) · [PlayerStateFactory](../../Assets/Scripts/FSM/Player/StateControl/PlayerStateFactory.cs) · [PlayerAttackHandler](../../Assets/Scripts/FSM/Player/Attack/PlayerAttackHandler.cs)
 
 ### 이펙트
 
@@ -281,7 +285,7 @@ classDiagram
 | 물리 갱신 | 물리 주기에 Setup을 통해 접지를 갱신한다. | 넉백 요청이 있으면 공격·후퇴 갱신을 건너뛰고 State 전환 후 넉백을 적용한다. |
 | 공격 종료 | `GroundedMonsterAttackEndTransition`: 배후 준비 중 대상을 잃으면 상실 대기, 정상 종료 후 대상이 없으면 복귀, 유효하면 재공격 또는 추적 | `FlyingMonsterAttackEndTransition`: 후퇴형 공격은 후퇴 후 추적, 그 밖은 추적, 대상을 잃었으면 상실 대기 |
 
-`IMonsterTarget`은 대상 갱신과 유효성의 공통 계약이고, 공용 `MonsterTargetHandler`가 생존·거리·시야와 [도착 후 감지 유예](../../Map/Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md)를 확인한다. 사망·피격 우선순위와 순찰·대기·복귀 중 재인식 → 추적 등록은 `MonsterTransitionRules`에서 한 번 정의하고, 대기 타이머는 `MonsterWaitState`가 공유한다. 지상 순찰과 복귀는 `GroundedMonsterWalkState`를 상속해 목적지만 정하고, 걷기와 도착 판정은 부모가 맡는다. 길이 끊기면 그 자리를 도착으로 본다. 추적은 끊긴 자리에서 대상을 바라보며 기다리고, 배후 접근은 실패로 끝나 다음 행동을 다시 고른다. Hit 종료와 공격 종료 전이는 각 Factory가 정한다. 지상 Factory는 두 종료 뒤의 다음 State를 `ResolveNextCombatState` 하나로 고른다.
+`IMonsterTarget`은 대상 갱신과 유효성의 공통 계약이고, 공용 `MonsterTargetHandler`가 생존·거리·시야와 [도착 후 감지 유예](05_Map_Scene_Loading.md)를 확인한다. 사망·피격 우선순위와 순찰·대기·복귀 중 재인식 → 추적 등록은 `MonsterTransitionRules`에서 한 번 정의하고, 대기 타이머는 `MonsterWaitState`가 공유한다. 지상 순찰과 복귀는 `GroundedMonsterWalkState`를 상속해 목적지만 정하고, 걷기와 도착 판정은 부모가 맡는다. 길이 끊기면 그 자리를 도착으로 본다. 추적은 끊긴 자리에서 대상을 바라보며 기다리고, 배후 접근은 실패로 끝나 다음 행동을 다시 고른다. Hit 종료와 공격 종료 전이는 각 Factory가 정한다. 지상 Factory는 두 종료 뒤의 다음 State를 `ResolveNextCombatState` 하나로 고른다.
 
 ### 행동 전이
 
@@ -340,7 +344,7 @@ stateDiagram-v2
     Retreat --> LostWait : 대상 상실
 ```
 
-[MonsterController](../../../Assets/Scripts/FSM/Monster/Controller/MonsterController.cs) · [몬스터 전이 등록](../../../Assets/Scripts/FSM/Monster/StateControl/MonsterTransitionRules.cs) · [지상 Setup](../../../Assets/Scripts/FSM/Monster/Grounded/Controller/GroundedMonsterSetup.cs) · [비행 Setup](../../../Assets/Scripts/FSM/Monster/Flying/Controller/FlyingMonsterSetup.cs)
+[MonsterController](../../Assets/Scripts/FSM/Monster/Controller/MonsterController.cs) · [몬스터 전이 등록](../../Assets/Scripts/FSM/Monster/StateControl/MonsterTransitionRules.cs) · [지상 Setup](../../Assets/Scripts/FSM/Monster/Grounded/Controller/GroundedMonsterSetup.cs) · [비행 Setup](../../Assets/Scripts/FSM/Monster/Flying/Controller/FlyingMonsterSetup.cs)
 
 ## 보스
 
@@ -597,7 +601,7 @@ classDiagram
 | `BossEngagement` | 교전 상태를 관리하고 구역 잠금, 등장 시작, 이름 공개, 전투 준비의 시점을 알린다. 시간은 게임 시간 기준이다. |
 | `GroundedBossCombatSetup` · `GroundedBossAttackContext` | 지상 Motor·접지·Collider·Animator·공격을 연결하고 그로기 설정을 Factory에 전달한다. 공격 Context는 재사용 지상 전략에 이동·타격 부품과 공중 모션 콜백을 준다. |
 | `BossEncounter` · `AgentDamageFlash` | Scene의 `BossArena.Bounds`가 전투 구역을, `EngageInset`이 교전 시작 경계를 안으로 당기는 거리를 제공한다. `BossEncounter`가 Player의 생존·구역 진입과 도약 목표의 가로 경계를 판정한다. `AgentDamageFlash`는 비치명 피해의 색상 연출을 맡는다. |
-| `BossAttackHandler` | 패턴 단계의 예약·실행과 전이 전 취소 판단을 맡는다. [보스 공격](Attack_Strategy_Architecture.md#보스-공격) |
+| `BossAttackHandler` | 패턴 단계의 예약·실행과 전이 전 취소 판단을 맡는다. [보스 공격](02_Attack_Strategy.md#보스-공격) |
 | `BossStateFactory` · `BossStateData` | 사망 → 그로기 → 일반 행동 순으로 전이를 평가한다. 보스별 Setup이 공격 시작 조건과 바닥에 있는지를 따로 넘긴다. 페이즈가 있는 보스만 전환 State를 등록한다. |
 | `StationaryBossCombatSetup` · `BossWarpMotor2D` | 걷지 않는 보스의 부품을 연결한다. 접지를 확인하지 않고 Animator가 `Idle`이면 공격을 시작할 수 있다. Motor는 몸을 멈추고, Player 쪽을 보게 하고, 정한 자리로 바로 옮기고, 바닥까지 내린다. 바닥 높이는 맵에 놓인 자리다. 사라진 동안에는 몸통 판정을 끈다. |
 | `RootedBossCombatSetup` | 한자리에 고정되어 돌아서지 않는 보스(거인)의 부품을 연결한다. Motor와 몸통 Collider가 없고, 손의 타격은 `AgentAttackBox2D`로 판정한다. 공격은 Animator가 `Idle`일 때만 시작한다. |
@@ -619,7 +623,7 @@ classDiagram
 
 ### 지상 보스 행동
 
-살아 있는 Player의 위치가 전투 구역 안에 있고 몸통의 좌우 끝이 모두 교전 시작 경계 안에 들어오면 교전을 시작한다. 경계는 기본으로 구역 양 끝이며 `EngageInset`만큼 안으로 당긴다. [장벽과 카메라](../../Map/Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md)가 전환되는 동안 보스는 `Idle`에서 `Preparation Time`만큼 대기한다. Player의 조작은 유지한다.
+살아 있는 Player의 위치가 전투 구역 안에 있고 몸통의 좌우 끝이 모두 교전 시작 경계 안에 들어오면 교전을 시작한다. 경계는 기본으로 구역 양 끝이며 `EngageInset`만큼 안으로 당긴다. [장벽과 카메라](05_Map_Scene_Loading.md)가 전환되는 동안 보스는 `Idle`에서 `Preparation Time`만큼 대기한다. Player의 조작은 유지한다.
 
 그로기는 공격 중이거나 공중에 있어도 조건을 충족하는 즉시 시작한다. 그 밖에는 공격 단계가 끝나면 `Idle`에서 접지와 Animator 재진입을 기다린다. 남은 연계는 기존 순서대로 실행한다. 패턴을 마치면 회복 후(잿불 악마 1.2초, 왕 1.3초) 수평 거리로 다시 선택한다. 잿불 악마는 회복하는 동안 걸어서, 그 뒤에는 JumpAttack으로 접근하고, 원거리에서는 불덩이를 던지거나 BounceAttack으로 횡단한다. 준비 도약과 반복 착지는 한 공격 단계다. 사망·비활성화 시 `GroundedMotor2D`가 수평 이동을 멈춘다.
 
@@ -667,7 +671,7 @@ stateDiagram-v2
 - 사망 모션이 끝나면 `BossController.OnDeathFinished()`가 `DeathFinished`를 알린 뒤 보스를 제거한다.
 - `BossCombatSetup`에서 Health Threshold Percent(0~100, 기본 50)와 Stagger Duration(초, 기본 1)을 설정한다. Hit 클립 종료 후에도 설정 시간이 남으면 마지막 자세를 유지한다. 추가 피해는 종료 시각을 바꾸지 않는다.
 - 정상 종료 시 공통 회복을 다시 시작한다. 이때 State는 바로 `Idle`이 되고, Animator는 일어나는 모션(`Recover`, 0.46초)을 거쳐 `Idle`로 돌아간다. Animator가 `Idle`에 복귀하고 전이가 끝나야 다음 공격을 예약한다.
-- 패턴 선택·단계 결과·Animation Event 처리는 [보스 공격](Attack_Strategy_Architecture.md#보스-공격)에 있다.
+- 패턴 선택·단계 결과·Animation Event 처리는 [보스 공격](02_Attack_Strategy.md#보스-공격)에 있다.
 
 ### 보스의 등장
 
@@ -764,7 +768,7 @@ stateDiagram-v2
 - `BossPhaseShot`은 전환이 시작되면 조작을 멈추고 보스를 비춘다. 카메라가 가는 0.5초, 비추는 2.4초, 돌아오는 0.6초의 합을 전환 길이에 맞췄으므로, 클립 길이를 바꾸면 함께 고친다. 등장과 달리 싸울 때마다 나온다. 그로기 도중 Player가 죽어도 전환 State로 넘어가므로, 교전 중일 때만 비춘다.
 - 페이즈 전환은 그로기 뒤에만 일어나므로 페이즈용 체력 기준을 따로 두지 않는다.
 
-[BossController](../../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [BossEncounter](../../../Assets/Scripts/FSM/Boss/Controller/BossEncounter.cs) · [BossEngagement](../../../Assets/Scripts/FSM/Boss/Controller/BossEngagement.cs) · [GroundedBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Grounded/Controller/GroundedBossCombatSetup.cs) · [StationaryBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/StationaryBossCombatSetup.cs) · [RootedBossCombatSetup](../../../Assets/Scripts/FSM/Boss/Rooted/Controller/RootedBossCombatSetup.cs) · [BossHitPart](../../../Assets/Scripts/FSM/Boss/Controller/BossHitPart.cs) · [AnimationShakeRelay](../../../Assets/Scripts/FSM/Agent/Handler/AnimationShakeRelay.cs) · [BossApproach](../../../Assets/Scripts/FSM/Boss/Grounded/Controller/BossApproach.cs) · [걷기](../../../Assets/Scripts/FSM/Boss/Grounded/StateControl/BossApproachState.cs) · [BossEntranceMotion](../../../Assets/Scripts/FSM/Boss/Controller/BossEntranceMotion.cs) · [BossEntranceShot](../../../Assets/Scripts/FSM/Boss/Controller/BossEntranceShot.cs) · [BossEntranceTurn](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossEntranceTurn.cs) · [BossFloorDescent](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossFloorDescent.cs) · [BossAnimator](../../../Assets/Scripts/FSM/Boss/Controller/BossAnimator.cs) · [TwoHandedBossAnimator](../../../Assets/Scripts/FSM/Boss/Rooted/Controller/TwoHandedBossAnimator.cs) · [BossPhaseClips](../../../Assets/Scripts/FSM/Boss/Controller/BossPhaseClips.cs) · [BossPhaseChangeFeedback](../../../Assets/Scripts/FSM/Boss/Controller/BossPhaseChangeFeedback.cs) · [BossPhaseShot](../../../Assets/Scripts/FSM/Boss/Controller/BossPhaseShot.cs) · [BossStaggerFeedback](../../../Assets/Scripts/FSM/Boss/Controller/BossStaggerFeedback.cs) · [그로기](../../../Assets/Scripts/FSM/Boss/StateControl/States/BossStaggerState.cs) · [페이즈 전환](../../../Assets/Scripts/FSM/Boss/StateControl/States/BossPhaseChangeState.cs) · [보스 Factory](../../../Assets/Scripts/FSM/Boss/StateControl/BossStateFactory.cs)
+[BossController](../../Assets/Scripts/FSM/Boss/Controller/BossController.cs) · [BossEncounter](../../Assets/Scripts/FSM/Boss/Controller/BossEncounter.cs) · [BossEngagement](../../Assets/Scripts/FSM/Boss/Controller/BossEngagement.cs) · [GroundedBossCombatSetup](../../Assets/Scripts/FSM/Boss/Grounded/Controller/GroundedBossCombatSetup.cs) · [StationaryBossCombatSetup](../../Assets/Scripts/FSM/Boss/Stationary/Controller/StationaryBossCombatSetup.cs) · [RootedBossCombatSetup](../../Assets/Scripts/FSM/Boss/Rooted/Controller/RootedBossCombatSetup.cs) · [BossHitPart](../../Assets/Scripts/FSM/Boss/Controller/BossHitPart.cs) · [AnimationShakeRelay](../../Assets/Scripts/FSM/Agent/Handler/AnimationShakeRelay.cs) · [BossApproach](../../Assets/Scripts/FSM/Boss/Grounded/Controller/BossApproach.cs) · [걷기](../../Assets/Scripts/FSM/Boss/Grounded/StateControl/BossApproachState.cs) · [BossEntranceMotion](../../Assets/Scripts/FSM/Boss/Controller/BossEntranceMotion.cs) · [BossEntranceShot](../../Assets/Scripts/FSM/Boss/Controller/BossEntranceShot.cs) · [BossEntranceTurn](../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossEntranceTurn.cs) · [BossFloorDescent](../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossFloorDescent.cs) · [BossAnimator](../../Assets/Scripts/FSM/Boss/Controller/BossAnimator.cs) · [TwoHandedBossAnimator](../../Assets/Scripts/FSM/Boss/Rooted/Controller/TwoHandedBossAnimator.cs) · [BossPhaseClips](../../Assets/Scripts/FSM/Boss/Controller/BossPhaseClips.cs) · [BossPhaseChangeFeedback](../../Assets/Scripts/FSM/Boss/Controller/BossPhaseChangeFeedback.cs) · [BossPhaseShot](../../Assets/Scripts/FSM/Boss/Controller/BossPhaseShot.cs) · [BossStaggerFeedback](../../Assets/Scripts/FSM/Boss/Controller/BossStaggerFeedback.cs) · [그로기](../../Assets/Scripts/FSM/Boss/StateControl/States/BossStaggerState.cs) · [페이즈 전환](../../Assets/Scripts/FSM/Boss/StateControl/States/BossPhaseChangeState.cs) · [보스 Factory](../../Assets/Scripts/FSM/Boss/StateControl/BossStateFactory.cs)
 
 ## 실행 기준 비교
 
@@ -774,15 +778,15 @@ stateDiagram-v2
 | 전투 진입 | 입력·접지 | 거리·시야·허용 높이 | 거리·시야 | 살아 있는 Player의 전투 구역 진입 |
 | 사망 후 | Run 실패 | 개체 제거 | 개체 제거 | 개체 제거 |
 
-공격 선택과 SO 수명은 [공격 전략과 SO](Attack_Strategy_Architecture.md)에 있다.
+공격 선택과 SO 수명은 [공격 전략과 SO](02_Attack_Strategy.md)에 있다.
 
 ## 확장
 
 | 추가할 것 | 할 일 |
 | --- | --- |
-| 같은 행동의 지상·비행 몬스터 | 기반 Prefab의 Variant를 만들고 SO·장착 공격·Animator Override를 바꾼다. [지상 Monster 제작](../ProjectSkill/FSM_Grounded_Monster_Creation_Guide.md) |
-| 새 State·전이 | State를 만들고 해당 Factory에 등록한다. 몬스터 공통 우선순위는 `MonsterTransitionRules`를 쓴다. [State 확장](../ProjectSkill/FSM_State_Extension_Guide.md) |
-| 새 이동 방식의 Agent | `MonsterSetup` 또는 `BossCombatSetup` 파생과 Factory를 만들고 공용 Controller를 재사용한다. [Agent 제작](../ProjectSkill/FSM_Agent_Creation_Guide.md) |
+| 같은 행동의 지상·비행 몬스터 | 기반 Prefab의 Variant를 만들고 SO·장착 공격·Animator Override를 바꾼다. [지상 Monster 제작](../FSM/ProjectSkill/FSM_Grounded_Monster_Creation_Guide.md) |
+| 새 State·전이 | State를 만들고 해당 Factory에 등록한다. 몬스터 공통 우선순위는 `MonsterTransitionRules`를 쓴다. [State 확장](../FSM/ProjectSkill/FSM_State_Extension_Guide.md) |
+| 새 이동 방식의 Agent | `MonsterSetup` 또는 `BossCombatSetup` 파생과 Factory를 만들고 공용 Controller를 재사용한다. [Agent 제작](../FSM/ProjectSkill/FSM_Agent_Creation_Guide.md) |
 | 첫 만남을 카메라로 비출 보스 | Prefab에 `CameraFocusShot`과 `BossEntranceShot`을 가진 자식을 두고 `BossEngagement`에 연결한다. 비추는 시간은 등장 모션 길이에 맞춘다. 코드는 고치지 않는다. |
 | 페이즈 전환을 카메라로 비출 보스 | Prefab에 `CameraFocusShot`을 가진 자식을 두고 루트의 `BossPhaseShot`에 연결한다. 시간의 합은 전환 모션 길이에 맞춘다. 코드는 고치지 않는다. |
 | 보스 페이즈 같은 전투 규칙 | 보스 Factory와 State에 추가한다. `BossController`는 고치지 않는다. |

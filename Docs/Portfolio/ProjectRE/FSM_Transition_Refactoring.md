@@ -2,7 +2,7 @@
 
 State가 Controller를 통해 모든 기능에 접근하고 직접 전환을 호출하던 초기 FSM을, Factory가 필요한 의존성만 주입하고 전이 규칙이 전환을 결정하는 구조로 바꿨다. 이후 Player·일반 몬스터·보스의 실행 수명을 공용 Controller로 모으고, 부품 조립은 Setup으로 분리했다.
 
-Notion 절: 02 FSM 구성과 전환 책임 · 현재 구조: [Agent FSM 실행과 행동 구조](../../FSM/Architecture/Agent_FSM_Architecture.md)
+Notion 절: 02 FSM 구성과 전환 책임 · 현재 구조: [Agent FSM 실행과 행동 구조](../../Architecture/01_Agent_FSM.md)
 
 ## 작업 구간과 작성 방식
 

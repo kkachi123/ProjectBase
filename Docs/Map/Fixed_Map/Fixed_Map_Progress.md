@@ -6,7 +6,7 @@
 
 | 대상 | 상태 | 현재 구성·다음 작업 |
 | --- | --- | --- |
-| Play 씬과 최소 경로 | 완료 | Title에서 Run을 시작하면 Play 씬 위에 시작 맵을 Additive로 로드하고, Run이 끝나면 Title로 돌아간다. 재시작과 실패 복귀를 확인했다. [씬 로드 구조](Architecture/Fixed_Map_Scene_Loading_Architecture.md) |
+| Play 씬과 최소 경로 | 완료 | Title에서 Run을 시작하면 Play 씬 위에 시작 맵을 Additive로 로드하고, Run이 끝나면 Title로 돌아간다. 재시작과 실패 복귀를 확인했다. [씬 로드 구조](../../Architecture/05_Map_Scene_Loading.md) |
 | 맵 이동 | 완료 | 문 상호작용으로 맵 사이를 왕복한다. Player·카메라·UI·Global Light가 같은 인스턴스로 유지된다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#3-맵-이동) |
 | 맵 가장자리 이동 | 완료 | `MapEdgeExit`에 닿으면 이웃 맵으로 이동한다. 통로를 막는 벽은 화면 밖에 둔다. [검증 기록](Refactoring_Log/Fixed_Map_Refactoring_Log.md#8-맵-가장자리-이동) |
 | 가시 피해 복귀 | 완료 | 가시에 닿으면 피해 1을 받고 마지막 복귀 지점으로 돌아간다. 화면이 다 밝아지고 0.2초가 지날 때까지 입력을 막는다. 가시가 있는 맵 6개에 배치했다. [결과](Work/Result/Hazard_Return_Result.md) |
@@ -46,7 +46,7 @@
 
 ## 관련 문서와 갱신
 
-- **기술 구조** — [고정 맵 Scene 로드 구조](Architecture/Fixed_Map_Scene_Loading_Architecture.md)
+- **기술 구조** — [고정 맵 Scene 로드 구조](../../Architecture/05_Map_Scene_Loading.md)
 - **제작 가이드** — [고정 맵 Scene 제작](ProjectSkill/Fixed_Map_Scene_Creation_Guide.md)
 - [고정 맵 Additive 구성 결과](Work/Result/Fixed_Map_Additive_Result.md) · [그레이박스 지역 결과](Work/Result/Greybox_Region_Week2_Result.md) · [고정 맵 로그](Refactoring_Log/Fixed_Map_Refactoring_Log.md)
 - [맵 작업 진행 현황](../Map_Progress.md) · [AI 협업 개발 절차](../../AI_Assisted_Development_Workflow.md) · [Plan 작성 기준](../../Skill/Plan_Guide.md)

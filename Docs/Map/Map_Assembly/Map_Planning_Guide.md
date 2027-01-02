@@ -38,7 +38,7 @@ flowchart LR
 
 `MapGenerator`는 설정으로 계획을 만들고 `MapBuilder`에 전달한다. Builder는 검증된 계획에 따라 비활성 루트 아래에 방과 Goal 프리팹을 생성한다. `RoomMapFactory`는 시작·Goal 좌표를 `GeneratedMapInfo`에 기록한다.
 
-런타임 생성은 `MapManager`가 맡지만, 지금은 어느 Scene에도 놓여 있지 않고 Run은 [고정 맵](../Fixed_Map/Architecture/Fixed_Map_Scene_Loading_Architecture.md)만 쓴다. `MapManager`를 Scene에 놓으면 새 맵의 생성에 성공한 뒤 기존 맵을 교체하고, 실패하면 기존 맵을 유지한다. 시작 좌표에 Player를 놓는 연결은 없다. `MapManager`의 `Use Random Seed`를 켜면 실행 시 seed를 선택하고, 끄면 `Seed`에 지정한 값을 사용한다.
+런타임 생성은 `MapManager`가 맡지만, 지금은 어느 Scene에도 놓여 있지 않고 Run은 [고정 맵](../../Architecture/05_Map_Scene_Loading.md)만 쓴다. `MapManager`를 Scene에 놓으면 새 맵의 생성에 성공한 뒤 기존 맵을 교체하고, 실패하면 기존 맵을 유지한다. 시작 좌표에 Player를 놓는 연결은 없다. `MapManager`의 `Use Random Seed`를 켜면 실행 시 seed를 선택하고, 끄면 `Seed`에 지정한 값을 사용한다.
 
 에디터에서 **Map → Room Map Generator**를 열고 다음과 같이 확인한다.
 

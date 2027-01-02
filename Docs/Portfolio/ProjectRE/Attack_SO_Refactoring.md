@@ -2,7 +2,7 @@
 
 키별로 공격 종류를 고르던 Player 공격을 단일 입력 콤보로 바꾸고, 공격마다 C# 전략과 데이터 SO를 따로 연결하던 구조를 "로직과 수치를 가진 실행 SO"로 합쳤다. 이후 네 Handler에 흩어진 SO 복제·해제와 적 공격 선택을 공용 기반으로 모으고, 타격 데이터와 Player 시작 비용을 분리했다.
 
-Notion 절: 03 공격 SO 전략과 실행 수명 · 현재 구조: [공격 전략과 SO 실행 구조](../../FSM/Architecture/Attack_Strategy_Architecture.md)
+Notion 절: 03 공격 SO 전략과 실행 수명 · 현재 구조: [공격 전략과 SO 실행 구조](../../Architecture/02_Attack_Strategy.md)
 
 ## 작업 구간과 작성 방식
 

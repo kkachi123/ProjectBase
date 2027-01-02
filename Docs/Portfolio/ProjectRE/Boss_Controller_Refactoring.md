@@ -2,7 +2,7 @@
 
 데몬 슬라임 Controller가 전투 구역 판정, 접근 이동, 공격 시도 조건, 피격 연출까지 맡던 구조를 구역·이동·공격 선택·연출 컴포넌트로 나눴다. 이후 보스 실행을 공용 `BossController`와 전투 구성(Setup)으로 분리하고, 착지 후 연사하는 어깨 탄환에 씬 단위 ObjectPool을 도입했다.
 
-Notion 절: 새 절 후보 · 현재 구조: [Agent FSM 실행과 행동 구조](../../FSM/Architecture/Agent_FSM_Architecture.md) · [공격 전략과 SO](../../FSM/Architecture/Attack_Strategy_Architecture.md) · [투사체 ObjectPool](../../FSM/Architecture/Projectile_Pooling_Architecture.md)
+Notion 절: 새 절 후보 · 현재 구조: [Agent FSM 실행과 행동 구조](../../Architecture/01_Agent_FSM.md) · [공격 전략과 SO](../../Architecture/02_Attack_Strategy.md) · [투사체 ObjectPool](../../Architecture/03_Projectile_Pooling.md)
 
 ## 작업 구간과 작성 방식
 

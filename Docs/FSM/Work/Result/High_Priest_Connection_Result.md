@@ -18,7 +18,7 @@
 | V2 뒷문과 제단 | 벽 점프만 있으면 열렸다 | 벽 점프와 대사제 처치를 모두 마쳐야 열린다(`AllMetCondition`) |
 | V1 대사 | 능력 하나만 보았다 | `ProgressDialogueSelector`가 두 조건의 조합에 맞는 대사를 고른다 |
 
-현재 구조는 [보스 FSM](../../Architecture/Agent_FSM_Architecture.md#보스), [보스 공격](../../Architecture/Attack_Strategy_Architecture.md#보스-공격), [투사체](../../Architecture/Projectile_Pooling_Architecture.md)를 따른다.
+현재 구조는 [보스 FSM](../../../Architecture/01_Agent_FSM.md#보스), [보스 공격](../../../Architecture/02_Attack_Strategy.md#보스-공격), [투사체](../../../Architecture/03_Projectile_Pooling.md)를 따른다.
 
 ## 전투 구성
 

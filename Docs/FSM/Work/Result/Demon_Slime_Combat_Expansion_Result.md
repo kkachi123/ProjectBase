@@ -20,7 +20,7 @@
 
 - JumpAttack에 장착한 `DemonSlimeBulletAttack` SO에서 체력 상한 `100%` 행을 포함해 구간을 지정한다. 실제 착지 때 선택한 발사 수와 반복 횟수는 한 연사 동안 사용한다.
 - 펼침 0.2초, 발사 간격 0.12초, 차례 간 대기 0.2초를 사용한다. 실제 착지에서 탄환 발사와 `Jump Landing` 모션을 시작한다. 0.5초 착지 모션의 종료 Cue가 공격을 완료하고 쿨타임을 시작하며, 발사기는 별도로 연사를 계속한다.
-- Fireball의 피해는 1, 속도는 6, 수명은 3초다. Prefab의 원형 트리거 반경은 0.25다. 공용 발사기는 Prefab에 연결한 어깨 위치에서 탄환을 준비하고, 각 탄환은 소멸 후 씬 풀로 돌아간다. [투사체 ObjectPool 구조와 설정](../../Architecture/Projectile_Pooling_Architecture.md)
+- Fireball의 피해는 1, 속도는 6, 수명은 3초다. Prefab의 원형 트리거 반경은 0.25다. 공용 발사기는 Prefab에 연결한 어깨 위치에서 탄환을 준비하고, 각 탄환은 소멸 후 씬 풀로 돌아간다. [투사체 ObjectPool 구조와 설정](../../../Architecture/03_Projectile_Pooling.md)
 
 ## 검증
 
