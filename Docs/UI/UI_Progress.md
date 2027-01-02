@@ -16,7 +16,7 @@ Title·HUD·일시정지·강화·대화·엔딩 화면의 개발·검증 상태
 | 버튼 효과음 | 완료 | `UIButtonSound`가 선택 이동·결정에 `UI_Move`·`UI_Confirm`을 재생한다. 열 때 `UI_Pause`, `Esc`로 닫을 때와 강화 화면 뒤로 버튼은 `UI_Cancel`. Title 새 게임 확인 창 `Deny` 버튼도 `UI_Cancel`이다. |
 | 지도 화면 | 미시작 | 방문한 맵, 현재 위치, 체크포인트를 보여 준다. [계획](Work/Second_Build_UI_Plan.md#4단계-지도) |
 | 상호작용 표시·조작 안내 | 미시작 | 대상 위에 키와 동작을 띄우고, 처음 필요한 곳에서 조작을 알려 준다. [계획](Work/Second_Build_UI_Plan.md#3단계-조작-안내와-대화창) |
-| 강화 단계 표시 | 미시작 | 기사, 검, 보석, 능력으로 강해진 모습을 보여 준다. [계획](Work/Second_Build_UI_Plan.md#2단계-강화-화면) |
+| 강화 화면 | 완료 | 조각과 능력을 모을수록 검, 보석, 기사 뒤의 빛이 채워진다. 새로 얻은 칸은 다음에 열 때 한 번 강조한다. 새 게임과 이어하기에서 확인했다. [구조](Architecture/UI_Architecture.md#강화-화면) |
 | 옵션 창 | 미시작 | 2차 9단계에서 음량·해상도 조절과 설정 저장을 만든다. 음량 적용은 `SoundManager.SetVolume`으로 할 수 있다. 해상도는 Alt+Enter로 창 모드로 돌아올 때 전체 화면 크기가 남는 문제를 함께 다룬다. |
 | UI 디자인 수정 | 완료 | 4주 차 4단계. Title·HUD·일시정지·장비·대화·엔딩·로딩을 기사 컨셉의 배치·외형(Artsystack, `MenuButton`)으로 바꾸고 보스 체력 바를 추가했다. 1920×1080·1280×720에서 전체 흐름을 확인했다. [결과](Work/Result/UI_Design_Revision_Result.md) · [구조](Architecture/UI_Architecture.md) |
 | 방별 목표 UI | 보류 | 랜덤 맵(`RoomObjectiveController`) 전용 계획이다. 랜덤 맵이 프로젝트 범위에서 빠져 진행하지 않는다. [방별 진행 목표 설정](../Map/Chunk_Generation/Room_Content_User_Guide.md#방별-진행-목표-설정) |

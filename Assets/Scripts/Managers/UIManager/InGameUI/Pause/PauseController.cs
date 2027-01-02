@@ -24,6 +24,7 @@ namespace ProjectRE
             _navigator.Register(_pauseScreen);
             _navigator.Register(_upgradeScreen);
             _background.SetActive(false);
+            _upgradeScreen.ShowCollected();
 
             _pauseAction.performed += _ => OnPausePressed();
             _pauseScreen.ContinueRequested += Resume;
