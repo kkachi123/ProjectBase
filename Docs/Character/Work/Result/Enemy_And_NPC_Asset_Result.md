@@ -12,11 +12,11 @@
 
 | 대상 | 변경 전 | 변경 후 | 커밋 |
 | --- | --- | --- | --- |
-| 안내 NPC | 전사 모습의 `ArmoredWarrior` | 직접 그린 백발 사제. `GuideNPC.prefab`의 그림과 Animator를 바꿨다 | `15c7dbb9a`, `469785eac` |
-| 유령 | 없음 | [Ghost.prefab](../../../../Assets/Prefabs/Agent/Monster/Flying/Ghost/Ghost.prefab). 관통 돌진, 에너지 볼 | `72bdab23a` |
-| 파란 마법사 | 없음 | [BlueWizard.prefab](../../../../Assets/Prefabs/Agent/Monster/Grounded/BlueWizard/BlueWizard.prefab). 마법 구슬 | `454b6adcf` |
-| 흑기사 | 없음 | [BlackKnight.prefab](../../../../Assets/Prefabs/Agent/Monster/Grounded/BlackKnight/BlackKnight.prefab). 2연타, 돌진 베기 | `bee926416`, `66a5b46e1` |
-| Mushroom | 없음 | [Mushroom.prefab](../../../../Assets/Prefabs/Agent/Monster/Grounded/Mushroom/Mushroom.prefab). 들이받기, 포자 발사 | `6b87e8acf` |
+| 안내 NPC | 전사 모습의 `ArmoredWarrior` | 직접 그린 백발 사제. `GuideNPC.prefab`의 그림과 Animator를 바꿨다 | `306341ee1`, `3501aa601` |
+| 유령 | 없음 | [Ghost.prefab](../../../../Assets/Prefabs/Agent/Monster/Flying/Ghost/Ghost.prefab). 관통 돌진, 에너지 볼 | `bae730a92` |
+| 파란 마법사 | 없음 | [BlueWizard.prefab](../../../../Assets/Prefabs/Agent/Monster/Grounded/BlueWizard/BlueWizard.prefab). 마법 구슬 | `d4955cff3` |
+| 흑기사 | 없음 | [BlackKnight.prefab](../../../../Assets/Prefabs/Agent/Monster/Grounded/BlackKnight/BlackKnight.prefab). 2연타, 돌진 베기 | `44f17983c`, `a50463c2b` |
+| Mushroom | 없음 | [Mushroom.prefab](../../../../Assets/Prefabs/Agent/Monster/Grounded/Mushroom/Mushroom.prefab). 들이받기, 포자 발사 | `018396c29` |
 | 지상 적의 공격 | 근접 공격만 가능 | 투사체, 돌진, 여러 번 때리는 공격도 가능 | — |
 | 비행 적의 돌진 | 맞은 대상 앞에서 멈춤 | 뚫고 지나가는 돌진을 추가 | — |
 

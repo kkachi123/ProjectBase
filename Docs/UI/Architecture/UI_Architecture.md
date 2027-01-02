@@ -267,7 +267,7 @@ classDiagram
 - **메뉴 버튼:** `Assets/Prefabs/UI/MenuButton.prefab`. 상자 없이 글자만 있고, 평소 흰 글자, 선택·마우스 올림은 금색 글자와 `selected_line` 밑줄이다. `UIButtonSound`(`UI_Move`·`UI_Confirm`, 취소 계열은 `UI_Cancel`)와 `UISelectionMarker`(선택된 동안 밑줄, 다시 켜질 때 선택 여부로 맞춤)가 들어 있다.
 - **판:** 확인 창은 `pop_up` 판과 `placeholder` 명판, 일시정지는 `MenuPanel`, 대화창은 `DialogueBox`다. 모험 화면은 판 없이 화면 전체를 어둡게 덮고, 위에 쪽 이름과 넘기는 키를 둔다. 메뉴 아래 가운데에 키 안내를 둔다.
 - **HUD:** 화면 가장자리에서 3% 안쪽. 아래 양쪽 구석에는 나중에 터치 버튼이 들어가므로 새 표시를 두지 않는다. 왼쪽 위 체력 바(숫자 없음), 왼쪽 아래 획득 알림 띠, 오른쪽 아래 저장 표시, 하단 중앙(알림 위) 보스 체력 바. 바는 어두운 바탕, 채움(`red`, Filled), `rank_bar_bg` 금테 순서로 겹친다.
-- **글꼴:** `NotoSansKR-Regular SDF`. 작은 크기로 만든 글꼴이라 한글에 굵게를 켜면 획이 뭉개진다. 배경 위에 바로 쓰는 글자는 `NotoSansKR Outline` 재질로 어두운 외곽을 준다. TMP Settings의 한글 줄바꿈 규칙을 켜 띄어쓰기 단위로 줄을 바꾼다.
+- **글꼴:** `NotoSansKR-Regular SDF`. 작은 크기로 만든 글꼴이라 한글에 굵게를 켜면 획이 뭉개진다. 크게 쓰는 Title 제목은 `NotoSansKR Title SDF`(`Assets/Art/UI/Title`)를 쓴다. 이 글꼴에는 지금 제목의 글자만 들어 있으므로, 제목을 바꾸면 128pt로 다시 만든다. 배경 위에 바로 쓰는 글자는 `NotoSansKR Outline` 재질로 어두운 외곽을 준다. TMP Settings의 한글 줄바꿈 규칙을 켜 띄어쓰기 단위로 줄을 바꾼다.
 - **해상도:** Canvas Scaler는 1920×1080 기준 Scale With Screen Size다. 1280×720에서도 겹치지 않아야 한다.
 
 ## 확장

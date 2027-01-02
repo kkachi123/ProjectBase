@@ -6,7 +6,7 @@
 
 ## 작업 전후
 
-변경 전 기준은 `b4e62d799` 이전이다. Title에서 `InGameChunk` 씬을 Single 로드하고, `AdventureRunManager.StartRun`이 `MapManager.GenerateMap()`으로 방을 조합해 Player를 배치했다.
+변경 전 기준은 `e71edf952` 이전이다. Title에서 `InGameChunk` 씬을 Single 로드하고, `AdventureRunManager.StartRun`이 `MapManager.GenerateMap()`으로 방을 조합해 Player를 배치했다.
 
 ```mermaid
 flowchart LR

@@ -6,7 +6,7 @@ Agent의 부품 초기화와 FSM 실행을 같은 위치에서 찾을 수 있도
 
 ## 작업 전후
 
-변경 전 기준은 `865da4a4`다. Player와 두 일반 몬스터 Controller가 부품을 직접 연결했고, 보스는 `BossCombatSetup`을 통해 상태와 부품을 받았다.
+변경 전 기준은 `f342da1d`다. Player와 두 일반 몬스터 Controller가 부품을 직접 연결했고, 보스는 `BossCombatSetup`을 통해 상태와 부품을 받았다.
 
 ```mermaid
 ---

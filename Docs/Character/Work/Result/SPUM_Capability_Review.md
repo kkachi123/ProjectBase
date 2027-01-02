@@ -25,7 +25,7 @@
 
 ### Knight 콤보 기준
 
-`074839e6e`는 `Animations/Player/ATTACK1.anim`과 `ATTACK2.anim`의 몸통 이동과 발 디딤, 연결 자세를 다듬은 사례다. 두 게임용 클립의 곡선은 현재 `CustomAnimation` 동명 원본과 다르다. 후속 편집에서는 게임용 곡선을 작업 원본에 먼저 반영하고 게임용 Event는 복사본에서 유지한다.
+`5e8784c79`는 `Animations/Player/ATTACK1.anim`과 `ATTACK2.anim`의 몸통 이동과 발 디딤, 연결 자세를 다듬은 사례다. 두 게임용 클립의 곡선은 현재 `CustomAnimation` 동명 원본과 다르다. 후속 편집에서는 게임용 곡선을 작업 원본에 먼저 반영하고 게임용 Event는 복사본에서 유지한다.
 
 | 클립 | 현재 타격 Event | 종료 Event | 연결 포즈 비교 |
 | --- | --- | --- | --- |
@@ -54,4 +54,4 @@ Player·Title의 게임용 Controller가 사용하는 `.anim`과 `.meta`는 Git�
 ## 검증 범위
 
 - **확인함** · SPUM 저장·로드·출력 코드, Addon 구성, 표본 클립 경로, Player·Title·Monster·Boss·NPC 에셋의 직렬화된 연결, Knight의 Git 의존성, 콤보 Event와 전이 설정.
-- **미확인** · 이번 조사에서 Unity Play·포즈 샘플링, 새 체크아웃에서의 임포트, 실제 Prefab 재저장·내보내기, Beta PNG·GIF 출력은 실행하지 않았다. `074839e6e`의 Play 확인 기록은 해당 커밋의 검증이다.
+- **미확인** · 이번 조사에서 Unity Play·포즈 샘플링, 새 체크아웃에서의 임포트, 실제 Prefab 재저장·내보내기, Beta PNG·GIF 출력은 실행하지 않았다. `5e8784c79`의 Play 확인 기록은 해당 커밋의 검증이다.

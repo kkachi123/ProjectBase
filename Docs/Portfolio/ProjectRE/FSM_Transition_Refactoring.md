@@ -10,9 +10,9 @@ Notion 절: 02 FSM 구성과 전환 책임 · 현재 구조: [Agent FSM 실행�
 | --- | --- | --- | --- |
 | 초기 FSM 제작 | 2026-03 ~ 2026-04 | `9281d1b4a` ~ | 미지정 |
 | 1차 구조 전환(전이 규칙·Factory 주입) | 2026-09-20 ~ 2026-10 | `887255a8f` ~ | 미지정 |
-| Agent Controller 공용화 | 2026-12-03 ~ 2026-12-05 | 변경 전 `9cfebe21` | 미지정 |
-| Setup 조립 통일 | 2026-12-06 | 변경 전 `865da4a4` | 미지정 |
-| 코드 규칙 정리(입력 전이·Player 연결) | 2026-12-09 ~ 2026-12-10 | 변경 전 `38e1d007e` | 미지정 |
+| Agent Controller 공용화 | 2026-12-03 ~ 2026-12-05 | 변경 전 `8dd1539d` | 미지정 |
+| Setup 조립 통일 | 2026-12-06 | 변경 전 `f342da1d` | 미지정 |
+| 코드 규칙 정리(입력 전이·Player 연결) | 2026-12-09 ~ 2026-12-10 | 변경 전 `76f5b3826` | 미지정 |
 
 ## 1. 초기 FSM → 전이 규칙과 Factory 주입
 
@@ -51,7 +51,7 @@ Controller -> StateFactory -> State(필요한 의존성만 주입)
 
 ## 2. Controller별 실행 → 공용 Controller와 Setup
 
-### 이전 구조 (`9cfebe21`)
+### 이전 구조 (`8dd1539d`)
 
 지상·비행 몬스터가 같은 Player 연결 부품을 쓰면서도 연결·해제, 공격 종료 전달, 감지 갱신과 대기를 각각 구현했다. 데몬 슬라임은 전투 부품 조립과 FSM 실행이 한 Controller에 있었다.
 
@@ -74,7 +74,7 @@ classDiagram
     DemonSlimeController --> DemonSlimeStateFactory : 상태와 규칙 구성
 ```
 
-공용화 직후(`865da4a4`)에도 Player와 두 일반 몬스터 Controller는 부품을 직접 연결했다.
+공용화 직후(`f342da1d`)에도 Player와 두 일반 몬스터 Controller는 부품을 직접 연결했다.
 
 ```mermaid
 ---

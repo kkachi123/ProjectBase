@@ -9,15 +9,15 @@ Notion 절: 새 절 후보 · 현재 구조: [Agent FSM 실행과 행동 구조]
 | 단계 | 기간 | 기준 커밋 | 작성 방식 |
 | --- | --- | --- | --- |
 | 데몬 슬라임 1차 전투 FSM | 2026-11-30 | — | 미지정 |
-| Controller 책임 분리 | 2026-12-02 | 변경 전 `ef6ecfa4` | 미지정 |
-| 보스 실행과 전투 구성 분리 | 2026-12-04 | 변경 전 `9cfebe21` | 미지정 |
-| 보스 공격 장착 공용화 | 2026-12-06 | `865da4a4` | 미지정 |
-| 어깨 탄환·씬 단위 풀링 | 2026-12-07 ~ 2026-12-08 | `374f3baca` ~ `870505515` | 미지정 |
-| 탄환 책임 분리 | 2026-12-09 ~ 2026-12-10 | 변경 전 `38e1d007e` | 미지정 |
+| Controller 책임 분리 | 2026-12-02 | 변경 전 `100d8653` | 미지정 |
+| 보스 실행과 전투 구성 분리 | 2026-12-04 | 변경 전 `8dd1539d` | 미지정 |
+| 보스 공격 장착 공용화 | 2026-12-06 | `f342da1d` | 미지정 |
+| 어깨 탄환·씬 단위 풀링 | 2026-12-07 ~ 2026-12-08 | `8b09739d8` ~ `034e6598d` | 미지정 |
+| 탄환 책임 분리 | 2026-12-09 ~ 2026-12-10 | 변경 전 `76f5b3826` | 미지정 |
 
 ## 1. Controller 집중 → 역할별 컴포넌트
 
-### 이전 구조 (`ef6ecfa4`)
+### 이전 구조 (`100d8653`)
 
 `DemonSlimeController`가 구역과 Player 상태를 조회하고, 접근 이동과 공격 시도 조건을 판단했다. 피해를 받으면 Sprite 색을 바꾸고, `Recovery` 중이면 경직을 요청했다. State는 `DemonSlimeStateData.Boss`를 거쳐 Controller의 기능을 불렀다.
 
@@ -156,4 +156,4 @@ classDiagram
 
 - [FSM 로그](../../FSM/Refactoring_Log/FSM_Refactoring_Source_Log.md) 4.16·4.20~4.22절(1차 전투와 책임 분리), 4.32·4.38절(공용화), 4.48~4.50절(어깨 탄환)
 - [데몬 슬라임 보스전 확장 결과](../../FSM/Work/Result/Demon_Slime_Combat_Expansion_Result.md) · [FSM 코드 규칙 정리 결과](../../FSM/Work/Result/FSM_Code_Rule_Cleanup_Result.md)
-- 분리 전 소스: `git show ef6ecfa4:Assets/Scripts/FSM/Boss/DemonSlime/Controller/DemonSlimeController.cs`
+- 분리 전 소스: `git show 100d8653:Assets/Scripts/FSM/Boss/DemonSlime/Controller/DemonSlimeController.cs`
