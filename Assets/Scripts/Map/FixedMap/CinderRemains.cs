@@ -1,6 +1,6 @@
 namespace ProjectRE
 {
-    using UniRx;
+    using DG.Tweening;
     using UnityEngine;
 
     /// <summary>보스가 사라진 뒤 마지막 돌무더기 그림을 잠시 보여 준다.</summary>
@@ -34,14 +34,9 @@ namespace ProjectRE
             _remains.flipX = _visual.flipX;
             _remains.color = _visual.color;
             _remains.enabled = true;
-            float fadeAt = Time.time + _holdDuration;
-            Color color = _remains.color;
-            Observable.EveryUpdate().TakeUntilDisable(this).Subscribe(_ =>
-            {
-                color.a = 1f - Mathf.Clamp01((Time.time - fadeAt) / _fadeDuration);
-                _remains.color = color;
-                if (color.a <= 0f) _remains.gameObject.SetActive(false);
-            });
+            _remains.DOFade(0f, _fadeDuration).SetDelay(_holdDuration).SetEase(Ease.Linear)
+                .SetLink(gameObject, LinkBehaviour.KillOnDisable)
+                .OnComplete(() => _remains.gameObject.SetActive(false));
         }
     }
 }
