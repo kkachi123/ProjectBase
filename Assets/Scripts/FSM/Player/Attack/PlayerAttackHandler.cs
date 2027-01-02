@@ -34,19 +34,17 @@ namespace ProjectRE
 
         private readonly Dictionary<PlayerAttackRole, (PlayerAttackSO Strategy, int AnimatorAttackType)> _strategies = new();
         private GroundDetector _groundDetector;
-        private Stamina _stamina;
         private ICombatAnimation _animator;
         // 이번 State에서 고정할 전략·모션 선택값.
         private (PlayerAttackSO Strategy, int AnimatorAttackType) _selectedAttack;
 
         /// <summary>장착 SO를 개체별로 복제·주입 후 역할 등록. 원본 설정 변경은 다음 초기화부터 반영.</summary>
         public void Initialize(
-            GroundDetector groundDetector, Stamina stamina, GroundedMotor2D motor,
+            GroundDetector groundDetector, GroundedMotor2D motor,
             IAgentCombatInput combatInput, IComboAnimation animator, AgentAttackBox2D attackBox,
             IAbilityQuery abilities)
         {
             _groundDetector = groundDetector;
-            _stamina = stamina;
             _animator = animator;
 
             var context = new PlayerAttackContext(motor, combatInput, animator, attackBox, groundDetector, abilities);
@@ -58,24 +56,23 @@ namespace ProjectRE
             }
         }
 
-        /// <summary>전이 평가에서 접지·전략 사용 제한·Stamina를 확인하고 전략만 선택한다. 비용은 State 진입 때 사용한다.</summary>
+        /// <summary>전이 평가에서 접지·전략 사용 제한을 확인하고 전략만 선택한다.</summary>
         public bool TryStartAttack()
         {
             PlayerAttackRole role = _groundDetector.IsGrounded ? PlayerAttackRole.GroundCombo : PlayerAttackRole.AirAttack;
             var attack = _strategies[role];
-            if (!attack.Strategy.CanStart || !_stamina.CanUse(attack.Strategy.UsedStamina))
+            if (!attack.Strategy.CanStart)
                 return false;
 
             _selectedAttack = attack;
             return true;
         }
 
-        /// <summary>선택 모션·전략 시작 및 State 진입 비용 한 번 소비.</summary>
+        /// <summary>선택한 모션과 전략을 시작한다.</summary>
         public void BeginAttack()
         {
             _animator.SetAttackType(_selectedAttack.AnimatorAttackType);
             _selectedAttack.Strategy.Begin();
-            _stamina.Use(_selectedAttack.Strategy.UsedStamina);
         }
 
         /// <summary>현재 전략에 타격 단계 전달.</summary>

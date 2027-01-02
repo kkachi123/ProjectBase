@@ -12,7 +12,7 @@
 | B | 일어나지 않는 상황을 막는 코드, 의미 없는 코드 | 23 | 완료 |
 | C | `Managers`가 없을 때를 위한 검사 | 27곳(파일 23개) | 완료 |
 | D | 런타임 탐색(Find 계열) | 4 | 완료 |
-| E | 중복과 확장에 걸리는 구조 | 13 | E5를 제외한 12건 완료 |
+| E | 중복과 확장에 걸리는 구조 | 13 | 완료 |
 | F | 호출되지 않는 코드 | 10 | F1~F5, F10과 `ParallaxLayer` 완료, 나머지는 유지 |
 | G | 저장, 데이터 보호, 표기 | 5 | G2·G3·G5 완료, 나머지는 관련 작업 직전 |
 
@@ -120,7 +120,7 @@ Managers 없이 Player를 쓰는 Scene은 `SPUM_Player_Test`, `RoomTemplateMovem
 | E2 **완료** | `GetHitTransition:22`, `AgentDamageFlash:34`, `MonsterSoundEmitter:34`, `PlayerSoundEmitter:67`, `PlayerHitFeedback:28` | 체력 감소를 다섯 곳이 각자 계산한다. 치명타를 피격으로 볼지도 달라, 죽을 때 소리는 피격음과 사망음이 함께 난다. | `Health`에 피해와 사망 이벤트를 하나씩 둔다. | B와 함께 |
 | E3 **완료** | `GroundedMonsterAttackEndTransition:31`, `GroundedMonsterStateFactory:64` | 공격 뒤와 피격 뒤의 다음 State 규칙이 똑같이 두 번 있다. | Factory의 함수 하나를 함께 쓴다. | E1과 함께 |
 | E4 **완료** | `BossAttackSO.cs:34` | 후속 공격이 경로 미리보기를 구현했을 때만 복제한다. 미리보기 없이 상태를 가진 후속 공격을 만들면 원본 에셋이 바뀐다. | 후속 공격은 항상 복제한다. | 새 보스 전 |
-| E5 | `Managers/UIManager/InGameUI/HUD/HealthUI/`, `StaminaUI/` | View, ViewModel, Composition 6개가 이름과 시간만 다르다. | 비율 막대 View 하나와 연결 클래스 두 개로 줄인다. | 지도 UI 전 |
+| E5 **완료** | `Managers/UIManager/InGameUI/HUD/HealthUI/`, `StaminaUI/` | View, ViewModel, Composition 6개가 이름과 시간만 다르다. | 비율 막대 View 하나와 연결 클래스 두 개로 줄인다. | 지도 UI 전 |
 | E6 **완료** | `AdventureRunManager.cs:91`, `:109`, `:139` | `IsTraveling`을 켜고 절차를 실행한 뒤 끄는 코드가 세 번 나온다. | 절차를 받는 코루틴 하나로 합친다. | B와 함께 |
 | E7 **완료** | `BossDefeatRecord.cs` | 처치 기록, 체크포인트 등록, 처치한 보스 끄기를 함께 맡는다. | 보스 끄기를 새 클래스로 나눈다. `ProgressStateObjects`로 옮기면 처치를 기록하는 순간 보스가 꺼져 사망 연출이 끊긴다. | 새 보스 전 |
 | E8 **완료** | `InGameUI.cs:32` | `SetHUDActive`가 HUD 표시와 게임 정지를 함께 한다. 이름만 보고는 알 수 없다. | 정지는 대화창이 직접 요청한다. | B와 함께 |

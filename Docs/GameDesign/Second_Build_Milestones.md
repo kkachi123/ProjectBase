@@ -120,7 +120,7 @@
 
 | 작업 | 상태 | 분야 문서 |
 | --- | --- | --- |
-| HUD 정리: 스태미나 제거, 최대 체력만큼 길어지는 체력바, 보스 등장 연출 | 미시작 | [UI 계획](../UI/Work/Second_Build_UI_Plan.md#1단계-hud-정리) |
+| HUD 정리: 스태미나 제거, 최대 체력만큼 길어지는 체력바, 보스 등장 연출 | 완료 | [UI 구조](../UI/Architecture/UI_Architecture.md#hud-표시) |
 | 강화 화면: 조각과 능력을 모을수록 강해지는 모습 | 미시작 | [UI 계획](../UI/Work/Second_Build_UI_Plan.md#2단계-강화-화면) |
 | 상호작용 키 표시, 조작 안내, 대화창 글자 연출과 가독성 | 미시작 | [UI 계획](../UI/Work/Second_Build_UI_Plan.md#3단계-조작-안내와-대화창) |
 | 맵 연결 데이터(지역·맵·가장자리·문 연결)와 방문 기록 저장 | 미시작 | [UI 계획](../UI/Work/Second_Build_UI_Plan.md#4단계-지도) |

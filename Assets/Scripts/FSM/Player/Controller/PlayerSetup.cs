@@ -7,7 +7,7 @@ namespace ProjectRE
     /// <summary>Player의 입력·이동·공격 부품을 조립하고 Factory에 전달한다.</summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(AgentImpactHandler), typeof(PlayerAnimator), typeof(PlayerInput))]
-    [RequireComponent(typeof(AgentAttackBox2D), typeof(Stamina), typeof(PlayerDashHandler2D))]
+    [RequireComponent(typeof(AgentAttackBox2D), typeof(PlayerDashHandler2D))]
     [RequireComponent(typeof(WallDetector), typeof(PlayerJumpRise2D), typeof(FallSpeedLimiter2D))]
     [RequireComponent(typeof(GroundDetector), typeof(GroundedMotor2D), typeof(PlayerAttackHandler))]
     public sealed class PlayerSetup : MonoBehaviour
@@ -27,8 +27,6 @@ namespace ProjectRE
             var attack = GetComponent<PlayerAttackHandler>();
             var animator = GetComponent<PlayerAnimator>();
             animator.Initialize();
-            var stamina = GetComponent<Stamina>();
-            stamina.Initialize(stats.maxStamina, stats.staminaRegenRate);
 
             var input = GetComponent<PlayerInput>();
             var dash = GetComponent<PlayerDashHandler2D>();
@@ -44,7 +42,7 @@ namespace ProjectRE
             wallSlide.SlideStarted += _ => dash.ResetAirDashCount();
             GetComponent<AgentImpactHandler>().Initialize(motor, _motorData.knockbackForce);
             IAbilityQuery abilities = Managers.Instance.World;
-            attack.Initialize(ground, stamina, motor, input, animator, GetComponent<AgentAttackBox2D>(), abilities);
+            attack.Initialize(ground, motor, input, animator, GetComponent<AgentAttackBox2D>(), abilities);
 
             var states = new PlayerStateFactory().CreateStates(new PlayerStateFactoryData
             {
@@ -76,8 +74,7 @@ namespace ProjectRE
                 States = states,
                 InitialState = typeof(GroundedState),
                 Ground = ground,
-                Attack = attack,
-                Stamina = stamina
+                Attack = attack
             };
         }
     }
@@ -88,6 +85,5 @@ namespace ProjectRE
         internal Type InitialState { get; set; }
         internal GroundDetector Ground { get; set; }
         internal PlayerAttackHandler Attack { get; set; }
-        internal Stamina Stamina { get; set; }
     }
 }

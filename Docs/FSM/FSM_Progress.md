@@ -28,7 +28,7 @@ Player, 지상 Monster, Flying Monster와 보스 4종의 동작(FSM) 상태와 �
 현재 Player는 Pixelcore 기사(`Knight_Anim`)이고, 지상 1타·2타 뒤에는 복귀 동작이 있으며 공중 공격은 공중에서 한 번만 쓴다. 공격별 판정은 [Player 기사 교체 결과](../Character/Work/Result/Knight_Player_Replacement_Result.md#최종-공격)에 있다.
 
 - [ ] 지상 콤보 1→2→3에서 빠른 연타와 다음 타 분기 직전·직후 입력이 다음 타를 한 번만 잇고, 최종타 뒤 입력이 새 공격으로 새지 않는다.
-- [ ] 공격·Dash 중 피격과 사망, Hit 종료 후 복귀에서 스태미나·속도·Trigger가 정리된다.
+- [ ] 공격·Dash 중 피격과 사망, Hit 종료 후 복귀에서 속도·Trigger가 정리된다.
 - [ ] 실제 키로 숲(F1~F6)을 지나고 벽 점프 통로를 오르는 난이도가 맞다. C4 위쪽 두 틈은 점프 정점을 지나 Dash해야 건넌다.
 - [ ] Jump·Fall·착지, Dash 반복·벽 접촉·공중 Dash 뒤 착지 초기화가 맞다.
 

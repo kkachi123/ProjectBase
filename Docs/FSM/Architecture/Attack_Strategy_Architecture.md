@@ -9,7 +9,7 @@ AttackHandler는 장착 공격을 고르고 State와 연결한다. 공격 SO는 
 - **원본 SO에는 실행 상태를 남기지 않는다.** 참조·타이머·구독은 `AgentAttackHandler`가 만든 복제본에만 둔다.
 - **새 공격은 새 SO 클래스로 추가한다.** Handler·State에 공격 종류별 분기를 늘리지 않는다.
 - **공격 선택 정책은 Player와 적이 따로 갖는다.** SO 수명과 타격 배열만 공유한다.
-- **타격 수치는 공통 배열에서 편집한다.** Player 시작 비용은 `PlayerAttackSO.UsedStamina`에 따로 둔다.
+- **타격 수치는 공통 배열에서 편집한다.**
 
 ## 핵심 구조
 
@@ -68,7 +68,7 @@ flowchart LR
 | 클래스 | 역할 |
 | --- | --- |
 | `AgentAttackHandler` | 장착 항목별 실행 복제본을 초기화 때 한 번 만들고 추적한다. 재활성화 때 재사용하고, 개체 제거 때 Controller가 State를 종료한 뒤 해제한다. |
-| `PlayerAttackHandler` · `EnemyAttackHandler<TAttack>` | Player는 입력·스태미나로 고른다. 적은 장착 슬롯과 실행을 공유하고 일반 몬스터와 보스가 각자 공격을 선택한다. |
+| `PlayerAttackHandler` · `EnemyAttackHandler<TAttack>` | Player는 입력과 접지로 고른다. 적은 장착 슬롯과 실행을 공유하고 일반 몬스터와 보스가 각자 공격을 선택한다. |
 | `AgentAttackSO` · `AttackHitData` | 타격 배열에 항목마다 피해량·오프셋·크기를 둔다. Player 지상 콤보와 지상 몬스터의 근접 공격은 Animation Event 번호에 맞는 항목을, 나머지는 첫 항목을 읽는다. 번호는 콤보가 1부터, 몬스터가 0부터 센다. |
 
 각 Handler는 개체의 실행 참조를 context 하나로 묶어 모든 복제본에 넘기고, 전략은 필요한 참조만 꺼내 보관한다.
@@ -87,7 +87,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     In["AttackTransition<br>입력 요청"] --> Starter["IAttackStarter<br>시작 허용까지 요청 유지"]
-    Starter --> PH["PlayerAttackHandler<br>역할 선택·스태미나 검사"]
+    Starter --> PH["PlayerAttackHandler<br>역할 선택"]
     PH --> PState["PlayerAttackState 진입<br>비용 1회 차감"]
     PState --> PSO["PlayerAttackSO<br>타격 단계 실행"]
 ```

@@ -150,19 +150,18 @@ classDiagram
     direction LR
     PlayerStateFactory --> PlayerAttackState : 상태 생성
     PlayerAttackState --> PlayerAttackHandler : 시작·타격 전달
-    PlayerAttackHandler --> Stamina : 비용 확인·소비
 ```
 
 | 클래스 | 역할 |
 | --- | --- |
-| `PlayerController` · `PlayerSetup` | Setup이 `Awake`에서 무적 시간·스태미나·이동·입력·공격을 초기화하고 Factory를 호출한다. Controller는 `Start`에서 첫 지상 상태에 들어가 스폰 준비를 알리고, 접지 갱신과 사망 후 Run 실패 통지를 맡는다. |
+| `PlayerController` · `PlayerSetup` | Setup이 `Awake`에서 무적 시간·이동·입력·공격을 초기화하고 Factory를 호출한다. Controller는 `Start`에서 첫 지상 상태에 들어가 스폰 준비를 알리고, 접지 갱신과 사망 후 Run 실패 통지를 맡는다. |
 | `PlayerInput` · `PlayerStateFactory` | 입력이 이동값과 공격·점프·Dash 요청을 제공하고, Factory가 이를 접지·수직 속도·모션 종료 조건과 함께 전이에 연결한다. |
 | `InputRequestTransition` | Attack·Dash·Jump 전이의 입력 구독과 요청 플래그를 공유한다. 공격 요청은 시작될 때까지 유지하고, Dash·Jump 요청은 한 번 평가 후 소비한다. |
 | `GroundedMovementHandler2D` · `GroundedMotor2D` · `PlayerDashHandler2D` | 지상 이동 판단, 실제 물리 이동, Dash 이동·종료 판정을 나눠 맡는다. |
 | `WallSlideHandler2D` · `WallJumpHandler2D` · `WallJumpGrace` | 벽 붙기 판단과 미끄러짐, 벽 점프 실행, 벽에서 떨어진 직후의 벽 점프 허용을 나눠 맡는다. 붙는 순간의 `SlideStarted`를 `PlayerSetup`이 벽 점프 방향과 공중 Dash 횟수 회복에 연결하고, 떨어지는 순간의 `SlideEnded`는 `WallJumpGrace`가 받는다. 탈 수 있는 벽은 `PlayerMotorData`의 `climbableLayers`로 정하며, `Ground` 레이어만 타고 `Wall` 레이어는 막기만 한다. |
-| `PlayerAttackState` · `PlayerAttackHandler` · `Stamina` | State는 공격 시작·타격 프레임·종료를 전달한다. Handler는 접지 상태로 지상 콤보와 공중 공격을 고르고 진입 때 스태미나를 한 번 소비한다. |
+| `PlayerAttackState` · `PlayerAttackHandler` | State는 공격 시작·타격 프레임·종료를 전달한다. Handler는 접지 상태로 지상 콤보와 공중 공격을 고른다. |
 
-입력 차단에 쓰는 `PlayerInput`은 `PlayerManager.RegisterPlayer`가 Player와 함께 등록한다. Run의 Player 생성은 첫 State 진입 한 프레임 뒤에 Player를 등록하므로, 초기화 순서를 바꿀 때는 HUD가 쓰는 `Stamina`의 제공 시점과 첫 State 진입 시점을 함께 확인한다.
+입력 차단에 쓰는 `PlayerInput`은 `PlayerManager.RegisterPlayer`가 Player와 함께 등록한다. Run의 Player 생성은 첫 State 진입 한 프레임 뒤에 Player를 등록하므로, 초기화 순서를 바꿀 때는 HUD가 쓰는 `Health`의 제공 시점과 첫 State 진입 시점을 함께 확인한다.
 
 [PlayerController](../../../Assets/Scripts/FSM/Player/Controller/PlayerController.cs) · [PlayerStateFactory](../../../Assets/Scripts/FSM/Player/StateControl/PlayerStateFactory.cs) · [PlayerAttackHandler](../../../Assets/Scripts/FSM/Player/Attack/PlayerAttackHandler.cs)
 
@@ -772,7 +771,7 @@ stateDiagram-v2
 | 항목 | Player | 지상 몬스터 | 비행 몬스터 | 보스 |
 | --- | --- | --- | --- | --- |
 | 부품 조립 | `Awake`의 `PlayerSetup.Build` | `Awake`의 `Prepare`, `Start`의 `Build` | `Awake`의 `Prepare`, `Start`의 `Build` | `Start`의 `BossCombatSetup.Build` |
-| 전투 진입 | 입력·접지·스태미나 | 거리·시야·허용 높이 | 거리·시야 | 살아 있는 Player의 전투 구역 진입 |
+| 전투 진입 | 입력·접지 | 거리·시야·허용 높이 | 거리·시야 | 살아 있는 Player의 전투 구역 진입 |
 | 사망 후 | Run 실패 | 개체 제거 | 개체 제거 | 개체 제거 |
 
 공격 선택과 SO 수명은 [공격 전략과 SO](Attack_Strategy_Architecture.md)에 있다.

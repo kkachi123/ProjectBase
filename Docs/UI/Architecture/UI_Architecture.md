@@ -64,27 +64,30 @@ classDiagram
 ```mermaid
 flowchart LR
     subgraph PlayerBar["Player 바"]
-        HVC[HealthViewComposition] --> HV[HealthView] --> HVM[HealthViewModel]
-        SVC[StaminaViewComposition] --> SV[StaminaView] --> SVM[StaminaViewModel]
+        HVC[HealthViewComposition] -- "채움" --> HV[HealthView]
+        HVC -- "길이" --> HBL[HealthBarLength]
     end
     subgraph BossBar["보스 바"]
         BE["BossEngagement<br>Revealed"] --> BHS["BossHealthBarSource<br>보스 Prefab"]
         BHS -- "Show · Hide" --> BHB[BossHealthBar] --> HV2["HealthView 재사용"]
-        BHS -- "ShowIntroCaption 사용" --> BC[BossIntroCaption]
+        BHB -- "등장 순서" --> BHI[BossHealthBarIntro]
         BHS --> BP[BossProfile]
     end
 ```
 
 | 구성 | 위치 | 책임 |
 | --- | --- | --- |
-| `HealthViewComposition`·`StaminaViewComposition` | Play `HUDCanvas/HUD` | 현재 Player가 바뀔 때마다 `Health`·`Stamina`를 View에 다시 연결한다. View는 비율로 바를 채운다. |
+| `HealthViewComposition` | Play `HUDCanvas/HUD` | 현재 Player가 바뀔 때마다 `Health`를 `HealthView`와 `HealthBarLength`에 다시 연결한다. |
+| `HealthView` | Player·보스 체력 바 | 현재 체력 비율로 막대를 채운다. |
+| `HealthBarLength` | Player 체력 바 | 최대 체력이 늘면 막대를 오른쪽으로 늘린다. 체력 1에 36px이라 10이면 360px, 18이면 648px이다. 줄이지는 않는다. |
 | `BossEngagement` | `FSM/Boss/Controller`, 보스 Prefab | 보스의 이름과 체력을 보여 줄 때 `Revealed`를 보스 개체당 한 번 알린다. 보통 교전을 시작할 때이고, 카메라로 비추며 등장하는 보스는 모습을 다 드러낸 때다. |
 | `BossProfile` | `FSM/Boss/SOData` | 보스 표시 정보(이름) SO. |
 | `BossHealthBarSource` | `FSM/Boss/Controller`, 보스 Prefab | `Revealed` 때 `InGameUI.BossHealthBar`에 이름과 `Health`를 넘긴다. 사망 1초(실제 시간) 뒤와 보스 비활성화(리스폰·맵 이동) 때 숨긴다. |
-| `BossIntroCaption` | Play `HUD/BossIntroCaption` | `BossHealthBarSource`에서 자막을 켠 인스턴스만 체력 바와 같은 이름을 하단에 표시한다. 보스별로 정한 시간(기본 1초, 대사제 1.5초) 동안 보여 주며 마지막 0.4초에 서서히 지우고, 교전 종료 시 바로 숨긴다. |
-| `BossHealthBar` | Play `HUD/BossHealthBar` | 이름 글자와 `HealthView`를 켜고 끈다. `HUD` 아래라 대화 중에는 함께 숨겨진다. |
+| `BossHealthBarIntro` | Play `HUD/BossHealthBar` | 등장 순서를 재생한다. 이름이 가운데에 크게 나타나 잠시 머물고, 제 크기로 줄어드는 동안 체력 바가 드러난다. 체력은 이때부터 왼쪽에서 차오른다. |
+| `BossHealthBar` | Play `HUD/BossHealthBar` | 보스 이름과 체력을 받아 등장 연출과 `HealthView`를 켜고 끈다. `HUD` 아래라 대화 중에는 함께 숨겨진다. |
 
-- **리스폰:** 새 Player가 생기면 체력·스태미나 바가 새 Player에 다시 연결된다.
+- **리스폰:** 새 Player가 생기면 체력 바가 다시 연결된다. 직후에는 조각 보너스가 아직 붙지 않아 최대 체력이 잠깐 작으므로, 막대 길이는 줄이지 않는다.
+- **보스 등장:** 연출은 보스의 행동과 따로 흐른다. 연출 중에 보스가 맞아도 막대는 그때의 체력까지 찬다.
 
 ## 알림
 
@@ -163,7 +166,7 @@ classDiagram
 - **Import:** 그림체 판은 Bilinear·무압축, 판 테두리는 9-slice. 픽셀 아이콘은 Point·무압축이고 정수 배율(96px)로 표시한다.
 - **메뉴 버튼:** `Assets/Prefabs/UI/MenuButton.prefab`. 상자 없이 글자만 있고, 평소 흰 글자, 선택·마우스 올림은 금색 글자와 `selected_line` 밑줄이다. `UIButtonSound`(`UI_Move`·`UI_Confirm`, 취소 계열은 `UI_Cancel`)와 `UISelectionMarker`(선택된 동안 밑줄, 다시 켜질 때 선택 여부로 맞춤)가 들어 있다.
 - **판:** 확인 창·일시정지·강화는 화면 가운데 `pop_up` 판과 `placeholder` 명판이다. 일시정지·강화는 아래 가운데에 조작 키 안내(↑↓·Enter·Esc)를 둔다.
-- **HUD:** 화면 가장자리에서 3% 안쪽. 왼쪽 위 체력 바(숫자 없음)와 그 아래 짧은 스태미나 바, 왼쪽 아래 획득 알림 띠, 오른쪽 아래 저장 표시, 하단 중앙(알림 위) 보스 체력 바. 바는 어두운 바탕, 채움(`red`·`green`, Filled), `rank_bar_bg` 금테 순서로 겹친다.
+- **HUD:** 화면 가장자리에서 3% 안쪽. 왼쪽 위 체력 바(숫자 없음), 왼쪽 아래 획득 알림 띠, 오른쪽 아래 저장 표시, 하단 중앙(알림 위) 보스 체력 바. 바는 어두운 바탕, 채움(`red`, Filled), `rank_bar_bg` 금테 순서로 겹친다.
 - **글꼴:** `NotoSansKR-Regular SDF`. TMP Settings의 한글 줄바꿈 규칙을 켜 띄어쓰기 단위로 줄을 바꾼다.
 - **해상도:** Canvas Scaler는 1920×1080 기준 Scale With Screen Size다. 1280×720에서도 겹치지 않아야 한다.
 

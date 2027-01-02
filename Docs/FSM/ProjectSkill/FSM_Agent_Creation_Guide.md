@@ -22,7 +22,7 @@
 | 기본 Monster 재사용 사례 | `Monster/Grounded/Controller/`, `StateControl/`, `Attack/`, `Handler/`, `SOData/` |
 | 보스 실행·전투 구성 | `Boss/Controller/`, `Boss/Grounded/Controller/`, `Boss/Stationary/Controller/`, `Boss/StateControl/` |
 | 공용 이동과 센서 | `Agent/Move/2D/Grounded/`, `Agent/Move/2D/Flying/`. 이동 유형별 FactoryData는 `Agent/StateControl/` |
-| 능력치 | 공용 최대 체력은 `Agent/SOData/AgentStatData.cs`. Player 스태미나와 피격 무적 설정은 `Player/SOData/PlayerStatData.cs` |
+| 능력치 | 공용 최대 체력은 `Agent/SOData/AgentStatData.cs`. Player 피격 무적 설정은 `Player/SOData/PlayerStatData.cs` |
 
 Agent 에셋은 `Assets/Prefabs/Agent/` 아래 `Player/`, `Monster/`, `Boss/`로 분류한다. 지상 에셋은 `Assets/Prefabs/Agent/Monster/Grounded/`의 `BasicMonster.prefab`, `Goblin/Goblin.prefab`, `Animations/BasicMonster_Anim.controller`를 확인한다. 지상 일반 Monster는 [현재 제작 가이드](FSM_Grounded_Monster_Creation_Guide.md)를 따른다. 과거 계획·가상 설계를 구현된 기능으로 취급하지 않는다.
 
@@ -71,7 +71,7 @@ Player: 입력 → AttackTransition → PlayerAttackHandler.TryStartAttack
 → GroundedMonsterAttackState → 일반/배후 전략 → 실제 종료 결과 → 다음 행동
 ```
 
-모션 선택값은 Handler의 장착 설정에 둔다. `AgentAttackSO`의 타격 배열에는 피해량·오프셋·크기를 항목별로 입력한다. Player 지상 콤보(1부터)와 지상 몬스터의 근접 공격(0부터)은 타격 Event 번호에 맞는 항목을, 나머지는 첫 항목을 사용한다. Player 시작 비용은 `PlayerAttackSO.UsedStamina`에서 읽는다. 원본 설정은 초기화 때 실행 SO로 복제하고 런타임 상태는 개체별로 보관한다. 공용 `AgentAttackBox2D`에는 선택된 `AttackHitData`를 전달하며 타격·Gizmo·Editor가 같은 범위를 계산한다.
+모션 선택값은 Handler의 장착 설정에 둔다. `AgentAttackSO`의 타격 배열에는 피해량·오프셋·크기를 항목별로 입력한다. Player 지상 콤보(1부터)와 지상 몬스터의 근접 공격(0부터)은 타격 Event 번호에 맞는 항목을, 나머지는 첫 항목을 사용한다. 원본 설정은 초기화 때 실행 SO로 복제하고 런타임 상태는 개체별로 보관한다. 공용 `AgentAttackBox2D`에는 선택된 `AttackHitData`를 전달하며 타격·Gizmo·Editor가 같은 범위를 계산한다.
 
 ## 5. 에셋·Prefab 연결
 

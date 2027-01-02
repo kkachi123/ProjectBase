@@ -11,8 +11,6 @@
         [SerializeField] private PlayerSetup _setup;
         protected override AgentStatData StatData => _statData;
 
-        public Stamina Stamina => _runtime?.Stamina;
-
         private PlayerRuntime _runtime;
 
         protected override void Awake()
