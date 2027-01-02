@@ -12,5 +12,6 @@ namespace ProjectRE
         MenuSelect,
         MenuConfirm,
         MenuBack,
+        MenuPage,
     }
 }

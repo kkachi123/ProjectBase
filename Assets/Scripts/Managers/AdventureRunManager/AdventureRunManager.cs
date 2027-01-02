@@ -41,7 +41,7 @@
         {
             Managers managers = Managers.Instance;
             var transition = new ScreenTransition(managers.Game, managers.UI.Overlay, _travelFadeTime);
-            _mapEntry = new MapEntryService(managers.MapScene, managers.Camera);
+            _mapEntry = new MapEntryService(managers.MapScene, managers.Camera, managers.World);
             _playerSpawner = new RunPlayerSpawner(_playerSpawnManager, managers.Camera);
             _travelFlow = new MapTravelFlow(transition, _mapEntry, _playerSpawnManager, managers.Camera);
             _respawnFlow = new RespawnFlow(transition, _mapEntry, _playerSpawnManager, _playerSpawner);

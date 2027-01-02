@@ -2164,7 +2164,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Find The Throne
+  m_text: "\uAE30\uC0AC\uB294 \uD558\uB8E8\uB97C \uBCF4\uB0B8\uB2E4"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f83c5cd1b3581324682c59efcfecb0d7, type: 2}
   m_sharedMaterial: {fileID: -7344298758659429614, guid: f83c5cd1b3581324682c59efcfecb0d7, type: 2}
@@ -2430,6 +2430,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.SoundManager
   _sfxSourceCount: 8
   _bgmFadeDuration: 1
+  _falloff:
+    _fullVolumeDistance: 4
+    _silentDistance: 16
+    _maxPanDistance: 9
+    _maxPan: 0.5
 --- !u!4 &1001297452
 Transform:
   m_ObjectHideFlags: 0
@@ -3265,6 +3270,7 @@ MonoBehaviour:
   _startEntryId: GameStart
   _travelFadeTime: 0.3
   _hazardInputLockTime: 0.2
+  _arrivalGraceTime: 1.5
 --- !u!1 &1897680844
 GameObject:
   m_ObjectHideFlags: 0

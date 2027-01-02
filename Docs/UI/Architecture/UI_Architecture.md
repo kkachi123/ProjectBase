@@ -35,7 +35,7 @@ flowchart LR
     Nav -- "열기 · 닫기" --> PS[PauseScreen]
     PC --> Gate["GameMenuGate<br>열 수 있는지 확인"]
     AC["AdventureMenuController<br>Tab 입력"] --> Gate
-    AC -- "열기 · 닫기" --> US[UpgradeScreen]
+    AC -- "열기 · 닫기 · 쪽 넘기기" --> US["UpgradeScreen · MapScreen"]
     TS[TitleScreen] -- "새 게임 확인" --> CP[ConfirmPopup]
 ```
 
@@ -50,6 +50,7 @@ classDiagram
     UIScreen <|-- TitleScreen
     UIScreen <|-- PauseScreen
     UIScreen <|-- UpgradeScreen
+    UIScreen <|-- MapScreen
     UIScreen <|-- EndingScreen
 ```
 
@@ -59,7 +60,7 @@ classDiagram
 | `TitleScreen`·`ConfirmPopup`·`VersionLabel` | `UIManager/Title`, Title `TitleCanvas` | 이어하기(저장이 있을 때만)·새 게임·종료. 저장이 있을 때 새 게임은 확인 창을 띄운다(취소 먼저 선택, 두 버튼만 오가는 명시 탐색). 버전은 `v1.0` 형식. |
 | `GameMenuGate` | `UIManager/InGameUI` | 두 메뉴가 함께 쓰는 여닫기 규칙. Run 진행 중이고 이동·사망 중이 아니며 입력이 막혀 있지 않을 때만 열게 하고, 여는 동안 게임 시간과 Player 입력을 멈추고 HUD를 숨긴다. |
 | `PauseController`·`PauseScreen` | Play `PauseCanvas`(정렬 50) | `Esc`로 여는 일시정지. 왼쪽은 계속·Title로, 오른쪽은 조작표다. |
-| `AdventureMenuController` | Play `AdventureCanvas`(정렬 50) | `Tab`으로 여는 모험 화면. 지금은 강화 화면 하나를 보여 준다. |
+| `AdventureMenuController` | Play `AdventureCanvas`(정렬 50) | `Tab`으로 여는 모험 화면. `←→`로 기사(강화 화면)와 지도를 오가고, 다시 열면 마지막에 본 쪽을 보여 준다. |
 | `EndingScreen` | Play `EndingCanvas`(정렬 60) | `EndRun` 뒤 열린다. 입력을 막고 엔딩 배경음을 재생하며 Title로 버튼을 선택한다. 불투명 검정 바탕이라 HUD가 보이지 않는다. |
 
 - **두 메뉴:** 한쪽이 열려 있으면 Player 입력이 막혀 있어 다른 쪽이 열리지 않는다. 대화와 카메라 연출도 같은 이유로 막는다.
@@ -89,6 +90,33 @@ flowchart TB
 
 - **새로 얻은 것:** `AdventureMenuController`가 `Play` Scene을 열 때 `ShowCollected`로 이미 가진 것을 연출 없이 채운다. 그 뒤에 늘어난 것만 다음에 열 때 한 번 강조한다. 보여 준 기록은 저장하지 않는다.
 - **시간:** 게임이 멈춘 동안 열리므로 연출은 모두 실제 시간으로 재생한다. 도중에 닫으면 채워진 상태로 끝낸다.
+
+## 지도
+
+가 본 맵과 길, 얻은 것을 모험 화면의 두 번째 쪽에 보여 준다. 열 때마다 `WorldState`를 읽어 다시 그린다.
+
+```mermaid
+flowchart TB
+    ME["MapEntryService<br>맵에 들어갈 때"] -- "방문 기록" --> WS[("WorldState<br>방문 · 획득 · 체크포인트")]
+    WS --> MS[MapScreen]
+    MS --> NV["MapNodeView<br>맵 한 칸"]
+    MS --> PV["MapPathView<br>두 칸 사이의 길"]
+    MS --> RV["MapRewardView<br>조각 · 능력"]
+```
+
+| 구성 | 위치 | 책임 |
+| --- | --- | --- |
+| `MapScreen` | `AdventureMenu/Map`, Play `AdventureCanvas/MapScreen` | 월드 상태를 읽어 칸, 길, 획득물에 넘기고 종류별 개수를 센다. 현재 위치와 되살아나는 곳 표식은 하나씩만 두고 해당 칸의 자리로 옮긴다. |
+| `MapNodeView` | `Nodes` 아래 19개 | 맵 한 칸. 가 봤으면 그림과 이름을, 이어진 길만 알면 어두운 윤곽을 보여 준다. 지금 있는 맵은 이름이 금색이다. |
+| `MapPathView` | `Paths` 아래 19개 | 두 칸을 잇는 길. 양쪽을 다 가 봤으면 밝게, 한쪽만 가 봤으면 어둡게 그리고 반대쪽 칸의 윤곽을 켠다. |
+| `MapRewardView` | 칸 안의 `Reward_*` 14개 | 획득물 하나. 얻었으면 원래 그림을, 아직이면 그림자를 보여 준다. 능력은 표식 하나로 통일한다. |
+| `ShortcutOpenedCondition` | `Shortcuts` 아래 | 지름길 선은 맵과 같은 `ProgressStateObjects`로 켠다. 문이 다른 Scene에 있어 Id로 확인하며, C3 → C1은 `LeverPulledCondition`을 쓴다. |
+
+- **기록:** 방문은 `Visit/맵 Scene 이름`, 획득물은 맵의 `OneTimePickup`이 남긴 기록을 그대로 읽는다. 지도만 쓰는 저장 항목은 없다.
+- **처음 들어간 맵:** 방문 기록이 저장되므로 저장 표시가 한 번 뜬다.
+- **이 기능 전의 저장:** 다시 들어간 맵부터 칸이 열린다. 획득한 개수와 지름길은 바로 맞게 나온다.
+- **가 보지 않은 맵:** 획득물과 이름을 보여 주지 않는다. 지역 이름은 그 지역에서 처음 들어가는 맵(F1, V1, C1)을 가 봤을 때 나온다.
+- **길이 겹치는 구간:** 가장자리를 모두 뒤에 깔고, 가 본 길을 맨 위로 올려 밝은 선이 가려지지 않게 한다.
 
 ## 조작 표시
 
@@ -234,10 +262,10 @@ classDiagram
 
 ## 외형 규칙
 
-- **에셋:** 판·바·밑줄은 `Artsystack - Fantasy RPG GUI`를 쓴다. 강화 화면은 직접 그린 그림(`Assets/Art/UI/Upgrade`)과 게임의 기사·보석 그림을, 키 그림과 일시정지·대화창 판은 직접 그린 그림(`Assets/Art/UI/Frames`)을 쓴다. 팩에서 쓰는 Sprite는 `Assets/Art/UI/Artsystack`으로 복사해 참조한다. 팩 원본은 `Resources/` 안이라 직접 참조하지 않는다.
-- **Import:** 그림체 판은 Bilinear·무압축, 판 테두리는 9-slice. 픽셀 그림은 Point·무압축이고 1px을 화면 6px로 표시한다.
+- **에셋:** 판·바·밑줄은 `Artsystack - Fantasy RPG GUI`를 쓴다. 강화 화면은 직접 그린 그림(`Assets/Art/UI/Upgrade`)과 게임의 기사·보석 그림을, 지도는 맵 화면에서 잘라 낸 그림과 직접 그린 틀·표식(`Assets/Art/UI/Map`)을, 키 그림과 일시정지·대화창 판은 직접 그린 그림(`Assets/Art/UI/Frames`)을 쓴다. 팩에서 쓰는 Sprite는 `Assets/Art/UI/Artsystack`으로 복사해 참조한다. 팩 원본은 `Resources/` 안이라 직접 참조하지 않는다.
+- **Import:** 그림체 판은 Bilinear·무압축, 판 테두리는 9-slice. 픽셀 그림은 Point·무압축이고 1px을 화면 6px로 표시한다. 지도의 맵 그림과 틀은 1px을 1px로, 표식은 2~3px로 표시하고, 1280×720에서 줄여 보일 때 도트가 빠지지 않도록 맵 그림과 틀만 Bilinear로 둔다.
 - **메뉴 버튼:** `Assets/Prefabs/UI/MenuButton.prefab`. 상자 없이 글자만 있고, 평소 흰 글자, 선택·마우스 올림은 금색 글자와 `selected_line` 밑줄이다. `UIButtonSound`(`UI_Move`·`UI_Confirm`, 취소 계열은 `UI_Cancel`)와 `UISelectionMarker`(선택된 동안 밑줄, 다시 켜질 때 선택 여부로 맞춤)가 들어 있다.
-- **판:** 확인 창은 `pop_up` 판과 `placeholder` 명판, 일시정지는 `MenuPanel`, 대화창은 `DialogueBox`다. 강화 화면은 판 없이 화면 전체를 어둡게 덮는다. 메뉴 아래 가운데에 키 안내를 둔다.
+- **판:** 확인 창은 `pop_up` 판과 `placeholder` 명판, 일시정지는 `MenuPanel`, 대화창은 `DialogueBox`다. 모험 화면은 판 없이 화면 전체를 어둡게 덮고, 위에 쪽 이름과 넘기는 키를 둔다. 메뉴 아래 가운데에 키 안내를 둔다.
 - **HUD:** 화면 가장자리에서 3% 안쪽. 아래 양쪽 구석에는 나중에 터치 버튼이 들어가므로 새 표시를 두지 않는다. 왼쪽 위 체력 바(숫자 없음), 왼쪽 아래 획득 알림 띠, 오른쪽 아래 저장 표시, 하단 중앙(알림 위) 보스 체력 바. 바는 어두운 바탕, 채움(`red`, Filled), `rank_bar_bg` 금테 순서로 겹친다.
 - **글꼴:** `NotoSansKR-Regular SDF`. 작은 크기로 만든 글꼴이라 한글에 굵게를 켜면 획이 뭉개진다. 배경 위에 바로 쓰는 글자는 `NotoSansKR Outline` 재질로 어두운 외곽을 준다. TMP Settings의 한글 줄바꿈 규칙을 켜 띄어쓰기 단위로 줄을 바꾼다.
 - **해상도:** Canvas Scaler는 1920×1080 기준 Scale With Screen Size다. 1280×720에서도 겹치지 않아야 한다.
@@ -253,4 +281,5 @@ classDiagram
 | 새 조작이나 안내 | `ControlAction` 끝에 종류를 더하고 `ControlGlyphSet` 에셋마다 키를 넣는다. 맵의 안내는 `ControlHintTrigger`를 놓고, 코드에서는 `InGameUI.ControlHints.Show`를 부른다. |
 | 새 입력 방식 | `ControlGlyphSet` 에셋을 만들고 방식이 바뀔 때 `ControlDisplay.Use`로 바꾼다. |
 | 새 HUD 알림 | 문구는 `ProgressNotifications`로 보낸다. 알림은 한 줄로 차례대로 나온다. |
-| 새 강화 조각이나 능력 | `Play.unity`의 강화 화면에 `UpgradePieceView`나 `AbilitySlotView`를 배치하고 `UpgradeScreen`의 목록에 넣는다. 조각 수를 늘리면 `UpgradePieceView`의 칸도 늘린다. |
+| 새 강화 조각이나 능력 | `Play.unity`의 강화 화면에 `UpgradePieceView`나 `AbilitySlotView`를 배치하고 `UpgradeScreen`의 목록에 넣는다. 조각 수를 늘리면 `UpgradePieceView`의 칸도 늘린다. 지도의 해당 칸에도 `MapRewardView`를 두고 `MapScreen`의 종류별 목록에 넣는다. |
+| 지도에 새 맵 | `MapScreen`에 `MapNodeView`와 이어진 `MapPathView`를 배치하고 목록에 넣는다. 지름길은 선 오브젝트와 진행 조건, `ProgressStateObjects`로 켠다. |

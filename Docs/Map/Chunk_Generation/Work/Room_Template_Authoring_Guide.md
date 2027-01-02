@@ -115,7 +115,7 @@ DownThrough_RuinedShaft은 북쪽 발판에 착지한 뒤 오른쪽으로 내려
 
 프리팹을 선택하고 **Map → Room Templates → Validate Selected**를 실행하면 방 유형에 필요한 출입구, 경계 지형, 통과 방향 데이터, 변형 영역과 슬롯을 검사한다. 실제 점프·충돌·착지는 Play 확인이 필요하다.
 
-수동 확인 씬: `Assets/Scenes/Tests/RoomTemplateMovementSample.unity`
+수동 확인은 빈 Scene에 Player와 확인할 방 Prefab을 놓고 한다.
 
 1. 씬을 열고 Play한 뒤 방향키로 이동하고 Space로 점프한다. 대쉬는 왼쪽 Shift다.
 2. 시작 방에서 오른쪽 방으로 이동해 경계의 문을 통과하고 바닥에 안정적으로 착지하는지 확인한다.

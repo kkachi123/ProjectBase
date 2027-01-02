@@ -1,6 +1,6 @@
 # UI 작업 진행 현황
 
-Title·HUD·일시정지·강화·대화·엔딩 화면의 개발·검증 상태를 정리한다. 화면 구성 기준은 [게임 기획서](../GameDesign/Game_Design_Document.md), 단계 일정은 [2차 완성본 제작 마일스톤](../GameDesign/Second_Build_Milestones.md)을 따른다.
+Title·HUD·일시정지·강화·지도·대화·엔딩 화면의 개발·검증 상태를 정리한다. 화면 구성 기준은 [게임 기획서](../GameDesign/Game_Design_Document.md), 단계 일정은 [2차 완성본 제작 마일스톤](../GameDesign/Second_Build_Milestones.md)을 따른다.
 
 ## 현재 상태
 
@@ -8,13 +8,13 @@ Title·HUD·일시정지·강화·대화·엔딩 화면의 개발·검증 상태
 | --- | --- | --- |
 | Title | 완료 | `TitleScreen`이 이어하기(저장이 있을 때만 표시)·새 게임·종료 중 이어하기, 없으면 새 게임을 먼저 선택한다. 저장이 있을 때 새 게임은 `ConfirmPopup`(취소 먼저 선택, 확인·취소만 오가는 명시 탐색)으로 확인한다. EventSystem은 `InputSystemUIInputModule`이다. 배경은 [움직이는 그림 한 장](../GameDesign/Work/Title_Background_Plan.md)이다. [3주 차 결과](../GameDesign/Work/Result/Feature_Completion_Week3_Result.md) |
 | HUD | 완료 | 최대 체력만큼 길어지는 체력 바(숫자 없음), 획득 알림(`UINotificationController`), "저장됨" 표시(`UISaveIndicator`). [구조](Architecture/UI_Architecture.md#hud-표시) |
-| 일시정지·모험 화면 | 완료 | `Esc`는 일시정지와 조작표, `Tab`은 모험 화면(지금은 강화 화면)이다. 두 메뉴는 겹쳐 열리지 않는다. [구조](Architecture/UI_Architecture.md#화면-쌓기) |
+| 일시정지·모험 화면 | 완료 | `Esc`는 일시정지와 조작표, `Tab`은 모험 화면(강화 화면과 지도)이다. 두 메뉴는 겹쳐 열리지 않는다. [구조](Architecture/UI_Architecture.md#화면-쌓기) |
 | 대화 | 완료 | 글자가 차례로 나오고, 첫 입력은 문장을 다 보여 주고 다음 입력이 넘긴다. 이름을 판 안으로 옮기고 배경을 진하게 했다. [구조](Architecture/UI_Architecture.md#대화) |
 | 보스 등장 연출 | 완료 | 보스 네 명 모두 이름이 크게 나타난 뒤 체력 바가 차오른다. 이름에 어두운 외곽을 주어 밝은 배경에서도 읽힌다. [구조](Architecture/UI_Architecture.md#hud-표시) |
 | 보스 체력 바 | 완료 | 보스 Prefab의 `BossEngagement`가 교전 시작을 알리면 `BossHealthBarSource`가 `InGameUI.BossHealthBar`에 `BossProfile`의 이름과 `Health`를 넘긴다. 사망 1초 뒤와 보스 비활성화 때 숨긴다. |
 | 엔딩 | 완료 | `Play.unity` `UIRoot/EndingCanvas`(정렬 60, 불투명 검정 바탕). `EndRun` 뒤 `EndingScreen`이 입력을 막고 엔딩 배경음을 재생하며 Title로 버튼을 선택한다. |
 | 버튼 효과음 | 완료 | `UIButtonSound`가 선택 이동·결정에 `UI_Move`·`UI_Confirm`을 재생한다. 열 때 `UI_Pause`, `Esc`로 닫을 때와 강화 화면 뒤로 버튼은 `UI_Cancel`. Title 새 게임 확인 창 `Deny` 버튼도 `UI_Cancel`이다. |
-| 지도 화면 | 미시작 | 방문한 맵, 현재 위치, 체크포인트를 보여 준다. [계획](Work/Second_Build_UI_Plan.md#4단계-지도) |
+| 지도 화면 | 완료 | 모험 화면의 두 번째 쪽. 가 본 맵과 길, 현재 위치, 체크포인트, 지름길, 조각과 능력을 보여 준다. 새 게임, 이어하기, 기존 저장에서 확인했다. [구조](Architecture/UI_Architecture.md#지도) |
 | 상호작용 표시·조작 안내 | 완료 | 대상 위의 키와 동작, F1의 첫 조작 안내, 능력 획득 안내, 조작표. 키 모양은 입력 방식별 묶음으로 바꾼다. [구조](Architecture/UI_Architecture.md#조작-표시) |
 | 강화 화면 | 완료 | 조각과 능력을 모을수록 검, 보석, 기사 뒤의 빛이 채워진다. 새로 얻은 칸은 다음에 열 때 한 번 강조한다. 새 게임과 이어하기에서 확인했다. [구조](Architecture/UI_Architecture.md#강화-화면) |
 | 옵션 창 | 미시작 | 2차 9단계에서 음량·해상도 조절과 설정 저장을 만든다. 음량 적용은 `SoundManager.SetVolume`으로 할 수 있다. 해상도는 Alt+Enter로 창 모드로 돌아올 때 전체 화면 크기가 남는 문제를 함께 다룬다. |

@@ -63,6 +63,7 @@ flowchart LR
     SDL["ShortcutDoorLock"] -- "AddRecord(Shortcut/Id)" --> WS
     BDR["BossDefeatRecord"] -- "AddRecord · SetCheckpoint" --> WS
     MC["MapCheckpoint"] -- "SetCheckpoint" --> WS
+    MES["MapEntryService"] -- "AddRecord(Visit/맵)" --> WS
     BDL["BossDefeatOnLoad"] -- "Awake에서 HasRecord" --> WS
 ```
 
@@ -92,7 +93,7 @@ flowchart LR
 
 | 구성 | 위치 | 책임 |
 | --- | --- | --- |
-| `MapRecordKey` | `Progression/World` | 기록 키 생성. 맵 오브젝트는 `맵 Scene 이름/Id`, 두 맵이 함께 보는 지름길은 `Shortcut/Id`, 다른 맵에서도 확인하는 보스 처치와 만남, 레버는 `Boss/프로필 Id`, `BossMet/프로필 Id`, `Lever/Id`. |
+| `MapRecordKey` | `Progression/World` | 기록 키 생성. 맵 오브젝트는 `맵 Scene 이름/Id`, 두 맵이 함께 보는 지름길은 `Shortcut/Id`, 다른 맵에서도 확인하는 보스 처치와 만남, 레버는 `Boss/프로필 Id`, `BossMet/프로필 Id`, `Lever/Id`, 맵 방문은 `Visit/맵 Scene 이름`. |
 | `OneTimePickup` | `Progression/Pickup` | 획득 지점 기반 클래스(`IInteractable`). 이미 얻었으면 시작할 때 꺼진다. 획득 처리는 `AbilityPickup`(능력 해금과 조작 안내)·`UpgradePickup`(강화 조각 추가)이 구현한다. |
 | `PickupAbsorbEffect` | `Progression/Pickup` | 깨진 조각을 흩뿌렸다가 하나씩 Player의 몸으로 모으고, 닿을 때마다 빛을 낸다. 얻는 처리는 알지 못하며 여는 클립의 Event로만 시작한다. 지금은 `HealthShardPickup`만 쓴다. |
 | `ProgressNotifications` | `Progression` | `Managers.Notifications`. 획득과 잠김 알림 문구를 HUD 알림에 전달한다. 문구는 쌓인 차례대로 2초씩 보인다. |
@@ -101,7 +102,7 @@ flowchart LR
 | `BossDefeatRecord` | `Map/FixedMap` | 보스가 죽으면 처치를 기록하고 지정 입장 위치를 체크포인트로 등록한다. |
 | `GuardDefeatRecord` | `Map/FixedMap` | 지키는 적이 모두 쓰러지면 `맵 Scene 이름/Id`로 기록한다. 일부만 쓰러뜨리고 맵을 떠나면 처음부터 다시 센다. |
 | `BossDefeatOnLoad` | `Map/FixedMap` | `Awake`에서 같은 `BossProfile`의 기록을 한 번 읽고 이미 처치한 보스만 끈다. 사망 중 기록 변경에는 반응하지 않는다. |
-| `ProgressCondition`·`BossDefeatedCondition`·`LeverPulledCondition`·`ShortcutOpenCondition`·`WallBrokenCondition`·`AbilityUnlockedCondition`·`GuardDefeatedCondition`·`AllMetCondition` | `Progression/Condition` | 월드 상태로 판단하는 진행 조건과 보스 처치·레버·지름길·부서진 벽·능력·지키는 적 조건. `AllMetCondition`은 묶은 조건을 모두 만족해야 만족한다. |
+| `ProgressCondition`·`BossDefeatedCondition`·`LeverPulledCondition`·`ShortcutOpenCondition`·`ShortcutOpenedCondition`·`WallBrokenCondition`·`AbilityUnlockedCondition`·`GuardDefeatedCondition`·`AllMetCondition` | `Progression/Condition` | 월드 상태로 판단하는 진행 조건과 보스 처치·레버·지름길·부서진 벽·능력·지키는 적 조건. `AllMetCondition`은 묶은 조건을 모두 만족해야 만족한다. 지름길은 같은 Scene에 문이 있으면 문을 연결하는 `ShortcutOpenCondition`, 지도처럼 문이 없는 Scene에서는 Id를 적는 `ShortcutOpenedCondition`을 쓴다. |
 | `ProgressDialogueSelector` | `Interaction/Dialogue` | 진행 조건으로 [대사](../../UI/Architecture/UI_Architecture.md#대화)를 고른다. |
 | `ProgressReaction` | `Progression/Condition` | 맵이 시작될 때와 `Changed` 때 조건 결과를 구현 클래스에 넘긴다. `ProgressStateObjects`는 오브젝트를 켜고 끄고, `ProgressMover`는 대상을 두 자세 사이에서 움직이며 움직이기 시작할 때 `MoveStarted`를 알리고(`ProgressMoverSoundEmitter`가 받아 소리를 낸다), `ProgressAnimatorState`는 결과를 Animator의 bool 값으로 넘기고, `ProgressSceneBgm`은 조건과 선택적으로 연결한 보스의 교전 상태로 [배경음](../../Sound/Architecture/Sound_Architecture.md)을 고른다. |
 | `PickupSealReveal` | `Progression/Pickup` | `ProgressReaction` 구현. 조건 전에는 빛을 잃은 모습만 보여 주고, 맵 안에서 조건을 만족하면 `CameraFocusShot`으로 비추며 획득물로 바꾼다. 맵에 들어올 때 이미 만족했으면 연출 없이 획득물을 켠다. |

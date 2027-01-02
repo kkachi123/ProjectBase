@@ -58,7 +58,7 @@ flowchart LR
 | --- | --- | --- |
 | `SceneFlowManager` | Title `Managers` | Title↔Play 전환과 페이드·로딩. Play 로드 후 `StartRun`을 기다리고, `Playing`이 아니면 Title로 돌아간다. |
 | `AdventureRunManager` | Title `Managers` | Run 상태와 시작·이동·종료 분기. 시작 맵(`_startMapScene`)·입장 id(`_startEntryId`)를 가지며, `Start`에서 아래 절차 객체를 조립한다. 공개 API는 `StartRun`·`TravelTo`·`EndRun`·`FailRun`·`ClearRun`. |
-| `MapEntryService` | Run 절차(C#) | 맵 Scene 교체, 입장 위치 확인(`EntryPosition`), 카메라 경계 지정. 가시 복귀 지점(`HazardReturnPosition`)을 보관하고 맵에 들어올 때 입장 위치로 초기화한다. |
+| `MapEntryService` | Run 절차(C#) | 맵 Scene 교체, 입장 위치 확인(`EntryPosition`), 카메라 경계 지정. 가시 복귀 지점(`HazardReturnPosition`)을 보관하고 맵에 들어올 때 입장 위치로 초기화한다. 들어온 맵은 [지도](../../../UI/Architecture/UI_Architecture.md#지도)가 읽도록 `WorldState`에 방문으로 기록한다. |
 | `RunPlayerSpawner` | Run 절차(C#) | Player 생성, Play 씬 이동, 한 프레임 뒤 등록·카메라 연결. |
 | `MapTravelFlow`·`RespawnFlow`·`HazardReturnFlow` | Run 절차(C#) | 맵 이동, 사망 복귀, 가시 복귀 절차. |
 | `ArrivalGrace` | Run 절차(C#) | 도착 후 감지 유예. 절차가 시작될 때 켜지고, 끝난 뒤 `AdventureRunManager._arrivalGraceTime`(1.5초)이 지나거나 Player가 공격하면 끝난다. 일반 적의 `MonsterTargetHandler`가 `IsArrivalGraceActive`로 확인하며 보스에는 적용하지 않는다. |
@@ -96,7 +96,7 @@ V7은 구역(X 6.6~39.4)이 화면보다 넓어 입구에서 보스가 보이지
 
 ```mermaid
 flowchart LR
-    A["Play Single 로드"] --> B["Play 씬 기록"] --> C["시작 위치 결정<br>체크포인트 또는 시작 맵"] --> D["MapEntryService.Enter<br>맵 로드 · 입장 위치 · 카메라 경계"] --> E["RunPlayerSpawner.Spawn<br>생성 · 한 프레임 뒤 등록"] --> F[Playing]
+    A["Play Single 로드"] --> B["Play 씬 기록"] --> C["시작 위치 결정<br>체크포인트 또는 시작 맵"] --> D["MapEntryService.Enter<br>맵 로드 · 입장 위치<br>카메라 경계 · 방문 기록"] --> E["RunPlayerSpawner.Spawn<br>생성 · 한 프레임 뒤 등록"] --> F[Playing]
 ```
 
 - 시작 위치는 `ResolveStartPoint`가 정한다. 월드 상태에 체크포인트가 있으면(이어하기) 그 맵·입장 id, 없으면 `_startMapScene`·`_startEntryId`. 리스폰도 같은 규칙을 쓴다.
