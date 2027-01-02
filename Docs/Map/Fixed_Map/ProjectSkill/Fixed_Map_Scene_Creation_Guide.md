@@ -157,10 +157,11 @@ Prefab과 랜드마크의 표시는 자식 SpriteRenderer(`Visual`)가 맡고, �
 - **조건:** `Progress_{조건}` 오브젝트에 같은 Id의 `LeverPulledCondition`을 붙인다. 다른 맵의 레버도 같은 방법으로 확인한다.
 - **켜고 끄기:** `ProgressStateObjects`의 만족 전에 당기기 전 그림과 막는 충돌을, 만족 후에 당긴 뒤 그림을 넣는다. 충돌은 그림과 따로 두며 당기는 순간 바뀐다.
 - **움직임:** `ProgressMover`에 움직일 그림과 닫힌·열린 자세의 빈 오브젝트를 연결한다. 부모 기준 값을 쓰므로 빈 오브젝트는 대상과 같은 부모 아래에 둔다. 맵에 들어올 때는 움직임 없이 맞춘다.
+- **소리:** `ProgressMover`가 있는 오브젝트에 `ProgressMoverSoundEmitter`를 붙이고 Cue를 연결한다. 나무 문은 `SFX_Gate`, 쇠창살은 `SFX_Portcullis`, 도개교는 `SFX_Drawbridge`다. 쿵 하고 멎는 순간이 움직이는 시간(문 0.9초, 다리 0.7초)에 맞춰져 있어 `Duration`을 바꾸면 소리도 다시 맞춘다. 레버의 `_pullSound`는 `SFX_Lever`를 쓴다. 한 장치에 `ProgressMover`가 여러 개면 하나에만 붙인다.
 - **회전:** 회전축에 빈 오브젝트를 두고 그림을 그 자식으로 넣는다. 함께 움직이는 부품은 회전축의 자식으로 두고 `ProgressMover`를 하나 더 붙인다. 시간과 `Ease`는 같게 한다.
 - **밧줄처럼 길이가 변하는 그림:** 움직이는 그림의 자식으로 두고 가장 긴 길이로 고정한 뒤 `SpriteMask`로 넘치는 부분을 가린다.
 
-- **레버로 열리는 문:** 레버가 있는 쪽은 `MapDoorway`를 만족 후에 넣어 열린 뒤에만 켠다. 반대쪽은 `MapDoorway`에 `ConditionDoorLock`을 붙이고 조건과 안내 대사를 연결한 뒤 `MapDoor._lock`에 넣는다. 예시는 C3와 C1의 성문이다.
+- **레버로 열리는 문:** 레버가 있는 쪽은 `MapDoorway`를 만족 후에 넣어 열린 뒤에만 켠다. 반대쪽은 `MapDoorway`에 `ConditionDoorLock`을 붙이고 조건, 안내 대사, 잠긴 소리(`SFX_Locked`)를 연결한 뒤 `MapDoor._lock`에 넣는다. 예시는 C3와 C1의 성문이다.
 - **능력으로 열리는 문:** `Progress_{조건}`에 `AbilityUnlockedCondition`을 붙이고 문에는 `ConditionDoorLock`을 붙인다. 예시는 V2 뒷문이다. 맵을 바로 Play하면 모든 능력을 가진 채 시작하므로 열린 상태로 보인다.
 
 ### 부서지는 벽

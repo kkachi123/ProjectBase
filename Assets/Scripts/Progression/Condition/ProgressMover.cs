@@ -1,5 +1,6 @@
 namespace ProjectRE
 {
+    using System;
     using DG.Tweening;
     using UnityEngine;
 
@@ -14,6 +15,9 @@ namespace ProjectRE
         [Tooltip("움직이는 시간(초)입니다.")]
         [SerializeField, Min(0f)] private float _duration = 0.6f;
         [SerializeField] private Ease _ease = Ease.OutQuad;
+
+        /// <summary>맵에 있는 동안 움직이기 시작할 때마다 알린다. 맵에 들어와 자리를 맞출 때는 알리지 않는다.</summary>
+        public event Action MoveStarted;
 
         private bool _isPlaced;
         private bool _isOpen;
@@ -36,6 +40,7 @@ namespace ProjectRE
         {
             _target.DOLocalMove(point.localPosition, _duration).SetEase(_ease).SetLink(_target.gameObject);
             _target.DOLocalRotateQuaternion(point.localRotation, _duration).SetEase(_ease).SetLink(_target.gameObject);
+            MoveStarted?.Invoke();
         }
     }
 }

@@ -78,7 +78,11 @@ flowchart LR
 |  | `EndingScreen`(`Managers/UIManager/InGameUI`) | 엔딩 표시 |
 | UI | `UIButtonSound`(`Managers/UIManager`) | 버튼 선택 이동·결정. 취소·뒤로 버튼은 결정 Cue가 `UI_Cancel`이다. |
 |  | `PauseController`(`Managers/UIManager/InGameUI/Pause`) | 일시정지 열기, `Esc`로 닫기 |
+|  | `UIDialogueController`(`Managers/UIManager/InGameUI/Dialogue`) | 다음 대사로 넘어갈 때. 대화를 열고 닫을 때는 내지 않는다 |
 | 맵·함정 | `MapCheckpoint`·`MapDoor`(`Map/FixedMap`), `OneTimePickup`(`Progression/Pickup`), `FallingPlatformFeedback`(`Trap`) | 체크포인트 등록, 문 이동, 획득, 발판 붕괴 |
+| 문의 잠금 | `DoorLock`·`ShortcutDoorLock`(`Map/FixedMap`) | 막혔을 때 `SFX_Locked`, 지름길을 처음 열 때 `SFX_Gate`. 처음 열 때는 `MapDoor`의 문 이동음도 함께 난다 |
+| 레버와 연동 장치 | `Lever`(`Map/FixedMap`), `ProgressMoverSoundEmitter`(`Progression/Condition`) | 레버를 당길 때. 문이나 다리가 움직이기 시작할 때(`ProgressMover.MoveStarted`). 맵에 들어와 자리를 맞출 때는 내지 않는다 |
+| 벽·길 안내 | `BreakableWallFeedback`·`BossExitGuide`(`Map/FixedMap`), `SealedPickupNotice`·`PickupSealReveal`(`Progression/Pickup`) | 금 간 벽이 맞거나 부서질 때, 보스 처치 뒤 등불이 켜질 때마다, 잠긴 무기 조각에 상호작용할 때와 잠금이 풀릴 때 |
 
 ## 발걸음 경로
 

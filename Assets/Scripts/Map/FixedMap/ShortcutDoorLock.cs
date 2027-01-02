@@ -9,6 +9,8 @@ namespace ProjectRE
         [SerializeField] private string _shortcutId;
         [Tooltip("이쪽에서 처음 열 수 있으면 켭니다.")]
         [SerializeField] private bool _canOpenFromHere;
+        [Tooltip("처음 열 때 재생합니다.")]
+        [SerializeField] private SoundCue _openSound;
 
         private string RecordKey => MapRecordKey.ForShortcut(_shortcutId);
 
@@ -20,6 +22,7 @@ namespace ProjectRE
             if (!_canOpenFromHere) return false;
 
             world.AddRecord(RecordKey);
+            Managers.Instance.Sound.Play(_openSound);
             return true;
         }
     }

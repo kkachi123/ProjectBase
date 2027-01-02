@@ -2626,6 +2626,7 @@ GameObject:
   - component: {fileID: 483092584}
   - component: {fileID: 483092583}
   - component: {fileID: 483092582}
+  - component: {fileID: 483092586}
   m_Layer: 0
   m_Name: Progress_BridgeLeverPulled
   m_TagString: Untagged
@@ -2718,6 +2719,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.LeverPulledCondition
   _leverId: C3_Drawbridge
+--- !u!114 &483092586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 483092580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1926fedceb4878644924a1e1eda9c807, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.ProgressMoverSoundEmitter
+  _mover: {fileID: 483092583}
+  _move: {fileID: 11400000, guid: ee46826babf50c845be311fec5813581, type: 2}
 --- !u!1 &485988342
 GameObject:
   m_ObjectHideFlags: 0
@@ -5991,7 +6006,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.Lever
   _leverId: C3_Drawbridge
-  _pullSound: {fileID: 11400000, guid: 75b738a2cb35c1a478b1c763dd909572, type: 2}
+  _pullSound: {fileID: 11400000, guid: 209d4e37900d51249b26f850df996a1e, type: 2}
 --- !u!61 &1275928920
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6306,6 +6321,7 @@ GameObject:
   - component: {fileID: 1407359615}
   - component: {fileID: 1407359614}
   - component: {fileID: 1407359613}
+  - component: {fileID: 1407359616}
   m_Layer: 0
   m_Name: Progress_GateLeverPulled
   m_TagString: Untagged
@@ -6377,6 +6393,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.LeverPulledCondition
   _leverId: C3_CastleGate
+--- !u!114 &1407359616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1407359611}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1926fedceb4878644924a1e1eda9c807, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.ProgressMoverSoundEmitter
+  _mover: {fileID: 1407359613}
+  _move: {fileID: 11400000, guid: 57e2b1e49d6169a43abac7004ce3ab32, type: 2}
 --- !u!1 &1410539530
 GameObject:
   m_ObjectHideFlags: 0
@@ -9359,7 +9389,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.Lever
   _leverId: C3_CastleGate
-  _pullSound: {fileID: 11400000, guid: 75b738a2cb35c1a478b1c763dd909572, type: 2}
+  _pullSound: {fileID: 11400000, guid: 209d4e37900d51249b26f850df996a1e, type: 2}
 --- !u!61 &2042996209
 BoxCollider2D:
   m_ObjectHideFlags: 0

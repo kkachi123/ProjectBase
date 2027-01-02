@@ -11,6 +11,8 @@
         [SerializeField] private GameObject _panel;
         [SerializeField] private TextMeshProUGUI _speakerText;
         [SerializeField] private TextMeshProUGUI _contentText;
+        [Tooltip("다음 대사로 넘어갈 때 재생합니다.")]
+        [SerializeField] private SoundCue _advanceSound;
 
         public bool IsOpen { get; private set; }
 
@@ -38,6 +40,7 @@
         public void UpdateContent(string content)
         {
             _contentText.text = content;
+            Managers.Instance.Sound.Play(_advanceSound);
         }
 
         public void Close()

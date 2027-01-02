@@ -9,31 +9,31 @@
 | 단계 | 만들 것 | 수정할 곳 | 상태 |
 | --- | --- | --- | --- |
 | 1. 보스 소리 | 잿불 악마가 무너지는 소리, 거인이 번개를 쥔 동안의 소리 | 두 보스의 클립 Event | 완료 |
-| 2. 지역 배경음 | 마을 `BGM_Village`, 성 `BGM_Castle`을 `SceneBgm`으로 재생 | V1~V6, C1~C4 Scene | 구현 완료/검증 필요 |
-| 3. 장치 소리 | 아래 표의 레버부터 획득물까지와 대화. 장치가 플레이 중에 움직일 때만 소리를 내는 클래스 | 장치 Prefab, F4·C1·C3 Scene | 미시작 |
-| 4. 함정 소리 | 화살, 화염, 스파이크 헤드, 톱날 회전. 화면에 보일 때만 소리를 내는 클래스와 반복 재생 클래스 | 함정 Prefab | 미시작 |
+| 2. 지역 배경음 | 마을 `BGM_Village`, 성 `BGM_Castle`을 `SceneBgm`으로 재생 | V1~V6, C1~C4 Scene | 완료 |
+| 3. 장치 소리 | 아래 표의 레버부터 획득물까지와 대화, V7 등불. 장치가 움직이기 시작할 때 소리를 내는 `ProgressMoverSoundEmitter` | Prefab 6개, F4·C1·C3·V2·V5·V7·`Play`·`InGameChunk` Scene | 완료 |
+| 4. 함정 소리 | 화살, 화염, 스파이크 헤드, 톱날 회전. 화면에 보일 때만 소리를 내는 클래스와 반복 재생 클래스. 거인의 번개 소리를 도중에 멈추는 기능 | 함정 Prefab, 거인 | 미시작 |
 | 5. 바닥별 발걸음 | [바닥별 발걸음 구성](#바닥별-발걸음-구성)의 네 항목 | Player Prefab, 맵 Scene | 미시작 |
 | 6. 남은 이펙트 | 벽 부서짐, 벽 점프 먼지, 체력 조각 획득 | 해당 Prefab | 미시작 |
 
-클래스 이름과 배치는 각 단계를 시작할 때 정한다. V7 등불과 잠긴 무기 조각의 임시음은 3단계에서 확정하거나 교체한다.
+클래스 이름과 배치는 각 단계를 시작할 때 정한다.
 
 ## 기믹·함정·대화 연결
 
 | 대상 | 연결할 Cue | 연결 위치와 재생 조건 |
 | --- | --- | --- |
-| 레버 | `SFX_Lever` | F4·C3 Scene의 `Lever._pullSound` 교체 |
-| 목책 문·도개교 | `SFX_Gate` · `SFX_Drawbridge` | 레버 조작으로 F4 목책 문이 열리거나 C3 도개교가 내려올 때만 재생 |
-| C3 → C1 성문 | `SFX_Gate` | C3 왼쪽 레버로 성문이 열릴 때만 재생 |
-| 지름길 문 | `SFX_Gate` | `ShortcutDoorLock`이 처음 개방을 기록할 때는 `SFX_Gate`만 재생하고 기존 문 이동음(`MapDoor._travelSound`)은 재생하지 않는다. 이후 통과할 때는 기존 문 이동음만 재생한다. |
-| 잠긴 문 | `SFX_Locked` | `DoorLock.TryPass`가 통과를 거부할 때 재생. 통과할 때는 기존 문 이동음 유지 |
-| 금 간 벽 | `SFX_WallCrack` · `SFX_WallBreak` | `BreakableWall` Prefab의 `BreakableWallFeedback`에서 `_crackSound`와 `_breakSound` 교체 |
-| 벽 붙기 | `SFX_WallSlide` | Player Prefab의 `PlayerSoundEmitter._wallSlide` 교체. 벽 점프는 `SFX_Jump` 유지 |
-| 획득물 | `SFX_HealthShard` · `SFX_AbilityPickup` | 체력 조각과 능력 획득물 Prefab의 `_pickupSound` 교체. 무기 조각은 `SFX_Pickup` 유지 |
+| 레버 | `SFX_Lever` | 연결함. F4·C3 Scene의 `Lever._pullSound` |
+| 목책 문·쇠창살·도개교 | `SFX_Gate` · `SFX_Portcullis` · `SFX_Drawbridge` | 연결함. 레버로 F4 목책 문과 C3 성문이 열리거나 C3 도개교가 내려올 때만 재생. 움직이는 시간에 맞춰 가진 음원을 섞었다 |
+| 지름길 문 | `SFX_Gate` | 연결함. `ShortcutDoorLock`이 처음 개방을 기록할 때 문 이동음(`MapDoor._travelSound`)과 함께 재생한다. 이후에는 문 이동음만 난다 |
+| 잠긴 문·잠긴 무기 조각 | `SFX_Locked` | 연결함. `DoorLock.TryPass`가 통과를 거부할 때와 `SealedPickupNotice`가 알릴 때 재생 |
+| 금 간 벽 | `SFX_WallCrack` · `SFX_WallBreak` | 연결함. `BreakableWall` Prefab의 `BreakableWallFeedback` |
+| 벽 붙기 | `SFX_WallSlide` | 연결함. Player Prefab의 `PlayerSoundEmitter._wallSlide`. 벽 점프는 `SFX_Jump` |
+| 획득물 | `SFX_HealthShard` · `SFX_AbilityPickup` | 연결함. 체력 조각과 능력 획득물의 `_pickupSound`. 무기 조각은 `SFX_Pickup` |
+| V7 등불 | `SFX_ExitLantern` | 연결함. 대사제 처치 뒤 `BossExitGuide`가 등불을 켤 때마다 재생 |
 | 보스전 | `SFX_BossBarrier` · `Boss_Stagger` | `BossArenaBarriers`가 구역을 닫을 때와 [그로기 진입](../../FSM/Work/Result/Boss_Battle_Presentation_Result.md) 때 각각 한 번 재생. 보스 네 명의 그로기음과 F6·V7·C5의 장벽 소리를 연결했다 |
 | 화살 | `Trap_ArrowLaunch` · `Trap_ArrowHit` | `ArrowTrapLauncher`의 발사와 `ArrowTrapProjectile`의 충돌을 구분 |
 | 화염·스파이크 헤드 | `Trap_FireJet` · `Trap_SpikeHeadSlam` | `FireTrap`의 분출 시작과 `SpikeHeadTrap`의 바닥 충돌 때 재생 |
 | 톱날 | 선정 전 | 회전하는 동안 반복 재생한다. 화면 밖에서는 내지 않는다 |
-| 대화 | `UI_Dialogue` | `DialogueSequencePlayer`에서 다음 대사로 넘어갈 때 재생 |
+| 대화 | `UI_Dialogue` | 연결함. `UIDialogueController`가 다음 대사로 넘어갈 때 재생 |
 
 ## 신규 적과 보스
 
@@ -50,7 +50,7 @@
 | 거인 등장·피격·사망 | `FallenGiant_Engage`, `FallenGiant_Hurt`, `FallenGiant_Death`, `FallenGiant_Burst`(심장 폭발), `FallenGiant_SwordFall`(검이 꽂힐 때) |
 | 거인 패턴 | `FallenGiant_Slam`, `FallenGiant_Sweep`, `FallenGiant_SmiteCharge`(번개를 쥔 동안), `FallenGiant_Smite`, `FallenGiant_OrbLaunch`, `FallenGiant_OrbHit`(구체와 바닥 전류) |
 
-왕의 검기는 기존 `Boss_SwordWave_Launch`와 `Boss_SwordWave_Hit`를 재사용한다. 거인의 공격음, 왕의 `FallenKing_Impale`, 잿불 악마의 `Cinder_Collapse`는 가진 음원을 섞어 만들고 각 보스 폴더의 `Sound/`에 둔다.
+왕의 검기는 기존 `Boss_SwordWave_Launch`와 `Boss_SwordWave_Hit`를 재사용한다. 거인의 공격음, 왕의 `FallenKing_Impale`, 잿불 악마의 `Cinder_Collapse`는 가진 음원을 섞어 만들고 각 보스 폴더의 `Sound/`에 둔다. 맵 장치의 소리는 `Assets/Prefabs/Map/FixedMap/Sound/`에 둔다.
 
 ## 바닥별 발걸음 구성
 

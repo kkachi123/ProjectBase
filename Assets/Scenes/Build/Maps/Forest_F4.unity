@@ -11832,6 +11832,7 @@ GameObject:
   - component: {fileID: 1065289398}
   - component: {fileID: 1065289397}
   - component: {fileID: 1065289396}
+  - component: {fileID: 1065289399}
   m_Layer: 0
   m_Name: Progress_GateLeverPulled
   m_TagString: Untagged
@@ -11905,6 +11906,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.LeverPulledCondition
   _leverId: F4_PalisadeGate
+--- !u!114 &1065289399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1065289394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1926fedceb4878644924a1e1eda9c807, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.ProgressMoverSoundEmitter
+  _mover: {fileID: 1065289396}
+  _move: {fileID: 11400000, guid: 73c6ad1b3fb006646a745bfe5cafc612, type: 2}
 --- !u!1001 &1074028001
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20173,7 +20188,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.Lever
   _leverId: F4_PalisadeGate
-  _pullSound: {fileID: 11400000, guid: 75b738a2cb35c1a478b1c763dd909572, type: 2}
+  _pullSound: {fileID: 11400000, guid: 209d4e37900d51249b26f850df996a1e, type: 2}
 --- !u!61 &1802876041
 BoxCollider2D:
   m_ObjectHideFlags: 0

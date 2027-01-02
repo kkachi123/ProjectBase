@@ -88,14 +88,14 @@ flowchart LR
 | `MapRecordKey` | `Progression/World` | 기록 키 생성. 맵 오브젝트는 `맵 Scene 이름/Id`, 두 맵이 함께 보는 지름길은 `Shortcut/Id`, 다른 맵에서도 확인하는 보스 처치와 만남, 레버는 `Boss/프로필 Id`, `BossMet/프로필 Id`, `Lever/Id`. |
 | `OneTimePickup` | `Progression/Pickup` | 획득 지점 기반 클래스(`IInteractable`). 이미 얻었으면 시작할 때 꺼진다. 획득 처리는 `AbilityPickup`(능력 해금)·`UpgradePickup`(강화 조각 추가)이 구현한다. |
 | `ProgressNotifications` | `Progression` | `Managers.Notifications`. 획득과 잠김 알림 문구를 HUD 알림에 전달한다. 문구는 쌓인 차례대로 2초씩 보인다. |
-| `DoorLock`·`ShortcutDoorLock`·`ConditionDoorLock` | `Map/FixedMap` | 문의 잠금. `DoorLock`이 막혔을 때의 안내 대사를 맡고, 구현 클래스가 통과 규칙을 정한다. `ShortcutDoorLock`은 여는 쪽 문을 처음 통과할 때 기록하고, `ConditionDoorLock`은 진행 조건을 만족하면 통과시킨다. |
+| `DoorLock`·`ShortcutDoorLock`·`ConditionDoorLock` | `Map/FixedMap` | 문의 잠금. `DoorLock`이 막혔을 때의 소리와 안내 대사를 맡고, 구현 클래스가 통과 규칙을 정한다. `ShortcutDoorLock`은 여는 쪽 문을 처음 통과할 때 기록하며 여는 소리를 내고, `ConditionDoorLock`은 진행 조건을 만족하면 통과시킨다. |
 | `BreakableWall`·`BreakableWallFeedback` | `Map/FixedMap` | `BreakableWall`은 Player 공격을 받은 횟수를 세고 다 맞으면 `맵 Scene 이름/Id`로 기록한다. `BreakableWallFeedback`은 맞을 때와 부서질 때의 파편·소리·화면 흔들림을 낸다. |
 | `BossDefeatRecord` | `Map/FixedMap` | 보스가 죽으면 처치를 기록하고 지정 입장 위치를 체크포인트로 등록한다. |
 | `GuardDefeatRecord` | `Map/FixedMap` | 지키는 적이 모두 쓰러지면 `맵 Scene 이름/Id`로 기록한다. 일부만 쓰러뜨리고 맵을 떠나면 처음부터 다시 센다. |
 | `BossDefeatOnLoad` | `Map/FixedMap` | `Awake`에서 같은 `BossProfile`의 기록을 한 번 읽고 이미 처치한 보스만 끈다. 사망 중 기록 변경에는 반응하지 않는다. |
 | `ProgressCondition`·`BossDefeatedCondition`·`LeverPulledCondition`·`ShortcutOpenCondition`·`WallBrokenCondition`·`AbilityUnlockedCondition`·`GuardDefeatedCondition`·`AllMetCondition` | `Progression/Condition` | 월드 상태로 판단하는 진행 조건과 보스 처치·레버·지름길·부서진 벽·능력·지키는 적 조건. `AllMetCondition`은 묶은 조건을 모두 만족해야 만족한다. |
 | `ProgressDialogueSelector` | `Interaction/Dialogue` | 진행 조건으로 [대사](../../UI/Architecture/UI_Architecture.md#대화)를 고른다. |
-| `ProgressReaction` | `Progression/Condition` | 맵이 시작될 때와 `Changed` 때 조건 결과를 구현 클래스에 넘긴다. `ProgressStateObjects`는 오브젝트를 켜고 끄고, `ProgressMover`는 대상을 두 자세 사이에서 움직이고, `ProgressAnimatorState`는 결과를 Animator의 bool 값으로 넘기고, `ProgressSceneBgm`은 조건과 선택적으로 연결한 보스의 교전 상태로 [배경음](../../Sound/Architecture/Sound_Architecture.md)을 고른다. |
+| `ProgressReaction` | `Progression/Condition` | 맵이 시작될 때와 `Changed` 때 조건 결과를 구현 클래스에 넘긴다. `ProgressStateObjects`는 오브젝트를 켜고 끄고, `ProgressMover`는 대상을 두 자세 사이에서 움직이며 움직이기 시작할 때 `MoveStarted`를 알리고(`ProgressMoverSoundEmitter`가 받아 소리를 낸다), `ProgressAnimatorState`는 결과를 Animator의 bool 값으로 넘기고, `ProgressSceneBgm`은 조건과 선택적으로 연결한 보스의 교전 상태로 [배경음](../../Sound/Architecture/Sound_Architecture.md)을 고른다. |
 | `PickupSealReveal` | `Progression/Pickup` | `ProgressReaction` 구현. 조건 전에는 빛을 잃은 모습만 보여 주고, 맵 안에서 조건을 만족하면 `CameraFocusShot`으로 비추며 획득물로 바꾼다. 맵에 들어올 때 이미 만족했으면 연출 없이 획득물을 켠다. |
 | `SealedPickupNotice` | `Progression/Pickup` | 빛을 잃은 모습에 붙는 `IInteractable`. 상호작용하면 아직 얻을 수 없는 이유를 알린다. 알림이 떠 있는 2초 동안은 다시 보내지 않는다. |
 | `CameraFocusShot` | `Map/FixedMap` | Player 조작을 멈추고 카메라로 지정한 곳을 비춘 뒤 되돌린다. 봉인된 획득물과 보스의 첫 등장(`BossEntranceShot`), 페이즈 전환(`BossPhaseShot`), 처치 뒤 길 안내(`BossExitGuide`)가 함께 쓴다. 도중에 맵이 내려가도 카메라와 조작을 되돌린다. |

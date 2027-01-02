@@ -13,9 +13,9 @@
 | 클립 교체 | 완료 | 모든 Cue의 클립을 골랐다. Mushroom은 제작 전이라 `Mushroom_Attack`만 확인을 미뤘다. [결과](Work/Result/Sound_Reselection_Result.md) · [1차 교체 결과](../GameDesign/Work/Result/Replacement_Polish_Week4_Result.md) |
 | Cue 점검 창 | 완료 | `Window/Custom/Sound Cue Auditor`. [결과](Work/Result/Sound_Clip_Matching_Result.md) · [사용법](Architecture/Sound_Architecture.md#사용법) |
 | 피격 소리 정리 | 완료 | 맞은 쪽이 피격 타격음을 내고 처치 타격에도 낸다. [결과](Work/Result/Sound_Clip_Matching_Result.md) |
-| 추가 재생 지점 | 진행 중 | [플레이에서 찾은 소리](../GameDesign/Work/Playthrough_Feedback_Plan.md#사운드-단계로-넘긴-항목) 중 잿불 악마가 무너지는 소리와 거인이 번개를 쥔 소리를 연결했다. 톱날 회전음은 맞는 클립을 찾아 함정 소리와 함께 넣는다. |
+| 추가 재생 지점 | 진행 중 | [플레이에서 찾은 소리](../GameDesign/Work/Playthrough_Feedback_Plan.md#사운드-단계로-넘긴-항목) 중 잿불 악마가 무너지는 소리와 거인이 번개를 쥔 소리, C3의 쇠창살과 도개교, V7 등불을 연결했다. 톱날 회전음은 맞는 클립을 찾아 함정 소리와 함께 넣는다. |
 | 지역·신규 보스 배경음 | 구현 완료/검증 필요 | 숲, 마을, 성과 보스 네 명의 곡을 모두 연결했다. 마을 곡은 짧게 되풀이되던 33초 곡 대신 61초짜리 Village Green을 쓴다. 왕과 거인의 곡은 반복용이 아니라 끝과 처음 사이에 2~3초 조용하다. |
-| 신규 기믹·적·보스 효과음 | 진행 중 | 소리를 모두 골랐다. 유령·파란 마법사·흑기사와 보스 네 명의 효과음, 보스방의 장벽 소리를 연결했다. 나머지는 [이펙트·사운드 연결 계획](Work/Sound_Effect_Plan.md)에 따라 연결한다. |
+| 신규 기믹·적·보스 효과음 | 진행 중 | 소리를 모두 골랐다. 유령·파란 마법사·흑기사와 보스 네 명의 효과음, 보스방의 장벽 소리, 레버·문·도개교·획득·대화 소리를 연결했다. 함정은 [이펙트·사운드 연결 계획](Work/Sound_Effect_Plan.md)에 따라 연결한다. |
 | 바닥별 발걸음 | 미시작 | 지금은 모든 맵에서 풀 밟는 소리가 난다. [바닥별 발걸음 구성](Work/Sound_Effect_Plan.md#바닥별-발걸음-구성)에 따라 풀·흙·돌·나무·물로 나눈다. 나무 발걸음 2개는 한 걸음씩 잘라야 한다. |
 | 음량 조절 화면 | 미시작 | 2차 9단계에 옵션 창에서 음량 저장과 함께 만든다. [UI 진행 현황](../UI/UI_Progress.md) |
 
@@ -25,7 +25,7 @@
 
 | 대상 | 위치 |
 | --- | --- |
-| Cue | `Assets/Prefabs/@Data/Sound/` — 배경음 10(`BGM_*`), Player·월드 효과음 33(`SFX_*`), UI 5(`UI_*`), 몬스터·보스 81(적 이름 또는 `Boss_*`), 함정 5(`Trap_*`) |
+| Cue | `Assets/Prefabs/@Data/Sound/` — 배경음 10(`BGM_*`), Player·월드 효과음 35(`SFX_*`), UI 5(`UI_*`), 몬스터·보스 81(적 이름 또는 `Boss_*`), 함정 5(`Trap_*`) |
 | Cue별 설명·후보·확인 | `Assets/Editor/Sound/SoundCueReview.asset` — `Window/Custom/Sound Cue Auditor`에서 보고 고친다 |
 | 클립 | `Assets/@tempAssets/9_Sound/` — Fantasy Music Suite·RPG Soundtrack 100 Tracks(배경음), Ancient Game·Empire Game(효과음·UI), Footsteps Pack Expanded(점프·착지·발걸음) |
 
