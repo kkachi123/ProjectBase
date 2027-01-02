@@ -34,7 +34,7 @@
 | 함정·기믹 | 가시덤불, 떨어지는 통나무 발판, 고블린 야영지의 망루·화살 함정, 레버로 여는 목책 문. 거대한 나무 줄기·세로 통로는 벽 점프로 돌아와 여는 선택 경로 |
 | 보스 | 잿불 악마(보스 공터) |
 | 분위기·음악 | 밝은 입구에서 어두운 숲으로 점점 짙어진다. Exploring Ambient·Ancient Ruins 계열 |
-| 배경 에셋 | 직접 제작(pixelcore). 부품 `Forest/`, 원경 `Backgrounds/Forest/`, 지형 `Terrain/Forest_Ground` |
+| 배경 에셋 | pixelcore 제작. 부품 `Forest/`, 원경 `Backgrounds/Forest/`, 지형 `Terrain/Forest_Ground` |
 
 ### 사제들의 마을
 
@@ -48,7 +48,7 @@
 | 함정·기믹 | 빈집 안 숨은 방과 보상, 부서지는 벽, 지붕 위 경로, 묘지 가시 |
 | 보스 | 타락한 대사제(신규, 납골당) |
 | 분위기·음악 | 광장은 조용하고 따뜻하게, 외곽과 묘지는 쓸쓸하게. Village Green·Cathedral 계열 |
-| 배경 에셋 | 직접 제작(pixelcore). 부품 `Village/`, 원경 `Backgrounds/Village/`, 지형 `Terrain/Village_*_Ground`·`Village_*_Plaza` |
+| 배경 에셋 | pixelcore 제작. 부품 `Village/`, 원경 `Backgrounds/Village/`, 지형 `Terrain/Village_*_Ground`·`Village_*_Plaza` |
 
 ### 성
 
@@ -62,7 +62,7 @@
 | 함정·기믹 | 화염, 톱날, 스파이크 헤드, 화살 함정, 도개교·레버, 무너지는 바닥 |
 | 보스 | 타락한 왕(신규, 탑 꼭대기). 2페이즈는 거인 |
 | 분위기·음악 | 웅장하고 긴장감 있게. City Walls·Dungeon 계열 |
-| 배경 에셋 | 직접 제작(pixelcore). 부품 `Castle/`, 원경 `Backgrounds/Castle/` |
+| 배경 에셋 | pixelcore 제작. 부품 `Castle/`, 원경 `Backgrounds/Castle/` |
 
 ## 진행 그래프
 
@@ -131,7 +131,7 @@ flowchart TD
 | 패턴 3. 순간이동 내리꽂기 | 사라졌다가 공중에 나타나 지팡이로 내리꽂는다. 꽂힌 자리에서 큰 불기둥이 솟고, 양옆으로 낮은 불길이 번진다. 관 위에 올라서거나 벽에 매달려 피하고, 맞으면 불이 꺼질 때까지 벗어나기 어렵다(신규 텔레포트·번지는 불) |
 | 특수 패턴. 모이는 탄 | 공중의 오른쪽 위로 텔레포트해 5발씩 4번 쏜다. 한꺼번에 퍼졌다가 쏘는 순간 Player가 있던 자리로 모인다. 2페이즈에서는 왼쪽 위로 옮겨 되풀이한다. 방향을 바꾸며 계속 걸어서 피한다(신규 모이는 탄) |
 | 2페이즈 (체력 50%) | 그로기에서 일어나며 불을 모아 터뜨리고, 카메라가 이 모습을 비춘다. 몸의 불이 거세진다. 성화 탄환 뒤에 바닥 성화를 바로 잇는다(공격 Sequence SO) |
-| 에셋 | 외형, 동작, 이펙트를 pixelcore로 직접 만들어 `Village_V7`에 연결했다 |
+| 에셋 | 외형, 동작, 이펙트를 pixelcore로 만들어 `Village_V7`에 연결했다 |
 
 ### 타락한 왕
 
@@ -150,13 +150,13 @@ flowchart TD
 | 2페이즈 패턴 2. 바닥 쓸기 | 손으로 바닥을 쓸고 주먹으로 잇는다. 쓸기는 점프로 넘는다 |
 | 2페이즈 패턴 3. 번개 내려찍기 | 번개를 움켜쥐고 버티다가 가운데를 찍어 바닥 전체에 전류를 흘린다. 벽에 매달려 피하고, 맞으면 전류가 그칠 때까지 벗어나지 못한다 |
 | 2페이즈 패턴 4. 심장 방전 | 심장에서 전기 구체를 사방으로 두 번 쏜다. 구체 사이로 피한다(신규 부채꼴 발사) |
-| 에셋 | 왕과 거인의 외형, 동작, 이펙트를 pixelcore로 직접 만들어 확정했다. 배경은 `Castle_C5`에 두 페이즈 모두 준비했다. 왕과 거인의 동작을 모두 `Castle_C5`에 연결했다 |
+| 에셋 | 왕과 거인의 외형, 동작, 이펙트를 pixelcore로 만들어 확정했다. 배경은 `Castle_C5`에 두 페이즈 모두 준비했다. 왕과 거인의 동작을 모두 `Castle_C5`에 연결했다 |
 
 - **신규 공격 전략:** 순차 장판 공격, 텔레포트, 부채꼴 발사, 모이는 탄, 돌진 공격을 `BossAttackSO` 구현 클래스로 추가하고, 바닥을 타는 충격파를 후속 공격으로 추가했다. 부채꼴 발사는 대사제와 거인이 수치만 다른 SO로 함께 쓴다. 나머지는 기존 전략과 Sequence SO 조합으로 만들었다.
 
 ## 캐릭터 에셋 기준
 
-Player·보스·NPC와 신규 적은 pixelcore로 직접 제작한다. Goblin·Skeleton·FlyingEye·Mushroom만 가진 픽셀 에셋을 쓴다.
+Player·보스·NPC와 신규 적은 pixelcore로 제작한다. Goblin·Skeleton·FlyingEye·Mushroom만 가진 픽셀 에셋을 쓴다.
 
 | 기준 | 내용 |
 | --- | --- |
@@ -264,7 +264,7 @@ flowchart LR
 
 ## 맵 디자인
 
-맵 19개의 그림은 모두 pixelcore로 직접 만들었다. `Assets/Scenes/Build/Maps`의 맵에 아래 배치대로 콘텐츠를 둔다. Scene·부품 목록과 시험용 오브젝트는 [맵 디자인 결과](Work/Result/Map_Design_Result.md), 배치도와 화면은 [맵 시각 디자인](../Portfolio/ProjectRE/Map_Visual_Design.md)에 있다.
+맵 19개의 그림은 모두 pixelcore로 만들었다. `Assets/Scenes/Build/Maps`의 맵에 아래 배치대로 콘텐츠를 둔다. Scene·부품 목록과 시험용 오브젝트는 [맵 디자인 결과](Work/Result/Map_Design_Result.md), 배치도와 화면은 [맵 시각 디자인](../Portfolio/ProjectRE/Map_Visual_Design.md)에 있다.
 
 ### 그림 규칙
 
@@ -391,7 +391,7 @@ F1·F2는 아침빛 초록이고 F3부터 어두워져 F6이 가장 어둡다. �
 | 입구 | 실내로 들어가는 지역별 문·입구(숲 테마 입구 포함) | 숲·마을·성 | 준비됨. 문 이동도 연결했다 |
 | Player 애니메이션 | 벽 붙기·벽 점프 동작 | 공통 | 준비됨. 벽 붙기는 전용 동작을 쓰고, 벽 점프는 기존 점프 그림을 쓴다 |
 | NPC | 살아남은 사제(숲 야영지·마을에 같은 인물), 마을 광장의 주민 2명 | 숲 야영지·마을 | 준비됨. `Assets/Prefabs/Agent/NPC/`의 `Priest`, `Merchant`(좌판 상인), `Gravekeeper`(묘지기) |
-| 일반 적 | Mushroom, 유령, 흑기사, 파란 마법사의 공격 동작 | 숲·마을·성 | 연결됨. 유령·흑기사·파란 마법사는 직접 만들었고 Mushroom은 가진 픽셀 에셋을 쓴다. 맵 배치까지 마쳤다([제작 결과](../Character/Work/Result/Enemy_And_NPC_Asset_Result.md)) |
+| 일반 적 | Mushroom, 유령, 흑기사, 파란 마법사의 공격 동작 | 숲·마을·성 | 연결됨. 유령·흑기사·파란 마법사는 pixelcore로 만들었고 Mushroom은 가진 픽셀 에셋을 쓴다. 맵 배치까지 마쳤다([제작 결과](../Character/Work/Result/Enemy_And_NPC_Asset_Result.md)) |
 | 보스 | 타락한 대사제, 타락한 왕과 거인의 외형과 패턴 동작 | 마을·성 | 그림 준비됨. 대사제는 V7, 왕과 거인은 C5에 연결했다([디자인 결과](../Character/Work/Result/New_Boss_Design_Result.md)) |
 | 기믹 오브젝트 | 레버, 목책 문, 지름길 문, 도개교, 성문, 금 간 벽, 검 제단, 무기·체력 조각 | 숲·마을·성 | 그림 준비됨. 체력 조각은 오라가 도는 붉은 보석(`HealthShardPickup`)을 쓴다. 무기 조각은 푸른 오라가 도는 은빛 칼끝(`WeaponShardPickup`)을 쓴다. 작동도 연결했다 |
 | 함정 | 가시덤불, 묘지 가시, 화염(기존 화살 함정·톱날·스파이크 헤드·무너지는 발판 재사용) | 숲·마을·성 | 가시덤불·묘지 가시 그림과 성 함정 Prefab(`Castle_SpikeHead`, `Castle_Saw`, `Castle_FlameJet`) 준비됨. 가시는 복귀 판정까지, 성 함정은 배치까지 적용했다 |

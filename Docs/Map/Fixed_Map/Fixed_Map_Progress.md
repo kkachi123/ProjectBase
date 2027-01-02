@@ -1,6 +1,6 @@
 # 고정 맵 개발 진행 현황
 
-손으로 배치한 맵 Scene을 Play 씬 위에 Additive로 로드하는 횡스크롤 탐험 구성의 개발·검증 상태와 다음 작업을 정리한다. 완료한 계획의 결과는 [고정 맵 Additive 구성 결과](Work/Result/Fixed_Map_Additive_Result.md), 상세 변경·검증 이력은 [고정 맵 로그](Refactoring_Log/Fixed_Map_Refactoring_Log.md)를 기준으로 한다.
+미리 만들어 둔 맵 Scene을 Play 씬 위에 Additive로 로드하는 횡스크롤 탐험 구성의 개발·검증 상태와 다음 작업을 정리한다. 완료한 계획의 결과는 [고정 맵 Additive 구성 결과](Work/Result/Fixed_Map_Additive_Result.md), 상세 변경·검증 이력은 [고정 맵 로그](Refactoring_Log/Fixed_Map_Refactoring_Log.md)를 기준으로 한다.
 
 ## 현재 상태
 

@@ -8,7 +8,7 @@
 
 ### 결정
 
-- 랜덤 맵 생성 완성 전에 탐험 진행을 확보하려고 손으로 배치한 맵을 맵별 Scene으로 만들고 Play 씬 위에 Additive로 로드한다.
+- 랜덤 맵 생성 완성 전에 탐험 진행을 확보하려고 미리 만들어 둔 맵을 맵별 Scene으로 만들고 Play 씬 위에 Additive로 로드한다.
 - 기존 `InGameChunk`는 랜덤 맵용으로 남기고 구성을 복사한 `Play.unity`를 새로 만들었다.
 - 책임 분리: `SceneFlowManager`는 앱 상태(Title·Play) 전환, `MapSceneLoader`는 맵 Scene 로드 방식, `AdventureRunManager`는 Run의 맵 진입과 Player 배치를 맡는다. Run 실패 처리와 Player 수명이 `AdventureRunManager`에 있으므로 맵 진입 조율도 Run에 둔다.
 - Scene 간 참조는 직렬화할 수 없어 `MapRoot`가 `Awake`에서 상주 로더에 등록한다. 초기 구현의 `FindObjectsByType`·`GetComponentsInChildren` 탐색은 Inspector 할당과 등록 방식으로 바꿨다.

@@ -12,7 +12,7 @@
 
 | 대상 | 변경 전 | 변경 후 | 커밋 |
 | --- | --- | --- | --- |
-| 안내 NPC | 전사 모습의 `ArmoredWarrior` | 직접 그린 백발 사제. `GuideNPC.prefab`의 그림과 Animator를 바꿨다 | `306341ee1`, `3501aa601` |
+| 안내 NPC | 전사 모습의 `ArmoredWarrior` | pixelcore로 그린 백발 사제. `GuideNPC.prefab`의 그림과 Animator를 바꿨다 | `306341ee1`, `3501aa601` |
 | 유령 | 없음 | [Ghost.prefab](../../../../Assets/Prefabs/Agent/Monster/Flying/Ghost/Ghost.prefab). 관통 돌진, 에너지 볼 | `bae730a92` |
 | 파란 마법사 | 없음 | [BlueWizard.prefab](../../../../Assets/Prefabs/Agent/Monster/Grounded/BlueWizard/BlueWizard.prefab). 마법 구슬 | `d4955cff3` |
 | 흑기사 | 없음 | [BlackKnight.prefab](../../../../Assets/Prefabs/Agent/Monster/Grounded/BlackKnight/BlackKnight.prefab). 2연타, 돌진 베기 | `44f17983c`, `a50463c2b` |
@@ -24,7 +24,7 @@
 
 ## 최종 외형
 
-직접 그린 넷은 모두 Player처럼 비스듬한 정면이다.
+pixelcore로 그린 넷은 모두 Player처럼 비스듬한 정면이다.
 
 | 대상 | 특징 |
 | --- | --- |
@@ -78,7 +78,7 @@
 
 ## 결정
 
-- **그림을 만드는 방식:** 픽셀 캐릭터와 어울리는 가진 에셋이 없는 넷은 직접 그렸다. Mushroom은 Goblin, Skeleton과 크기와 그림체가 같아 그대로 썼다.
+- **그림을 만드는 방식:** 픽셀 캐릭터와 어울리는 가진 에셋이 없는 넷은 pixelcore로 그렸다. Mushroom은 Goblin, Skeleton과 크기와 그림체가 같아 그대로 썼다.
 - **조준 고정:** 투사체의 방향은 공격을 시작할 때의 Player 위치로 정한다. 동작을 보고 움직이면 피할 수 있다.
 - **벽 너머를 보지 않음:** 멀리서 공격하는 적이 벽 뒤에서 먼저 쏘지 않도록 Ground와 Wall이 시야를 막는다.
 - **공격 중 버티는 흑기사:** 첫 타격까지 0.61초라 맞을 때마다 끊기면 한 번도 베지 못한다. 흑기사만 공격 중에 맞아도 멈추지 않는다.

@@ -7,7 +7,7 @@
 - `Assets/Scenes/Build/Maps/`에 `{지역}_{맵 번호}.unity`(예: `Forest_F1`)로 만든다.
 - Build Settings에 등록한다. 등록되지 않은 Scene은 Unity 로드 오류가 난다. 문·체크포인트의 입장 id가 `MapRoot._entryPoints`에 없으면 `MapRoot` 오류 로그가 남는다.
 - 카메라, Global Light, EventSystem, Player, `Managers`를 넣지 않는다. 새 Scene 기본 템플릿에 포함된 카메라·조명은 삭제한다.
-- 지형·배경·소품은 `Assets/Art/Map/FixedMap/`의 직접 만든 그림을 쓴다. 그림 규칙과 공용 신호는 [월드 설계서](../../../GameDesign/World_Design.md#맵-디자인), 맵별 부품 이름은 [맵 디자인 결과](../../../GameDesign/Work/Result/Map_Design_Result.md#맵별-scene과-부품)를 따른다.
+- 지형·배경·소품은 `Assets/Art/Map/FixedMap/`의 pixelcore로 만든 그림을 쓴다. 그림 규칙과 공용 신호는 [월드 설계서](../../../GameDesign/World_Design.md#맵-디자인), 맵별 부품 이름은 [맵 디자인 결과](../../../GameDesign/Work/Result/Map_Design_Result.md#맵별-scene과-부품)를 따른다.
 - 불·등불·안개처럼 여러 맵에 놓는 소품은 `Assets/Prefabs/Map/Environment/`의 `Forest_*`·`Village_*`·`Castle_*` Prefab을 쓴다.
 
 ## 2. 필수 구성

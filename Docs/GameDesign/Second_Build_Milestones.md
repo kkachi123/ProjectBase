@@ -54,7 +54,7 @@
 
 ## 캐릭터 외형 교체 (12-22 ~ 12-23)
 
-1차 완성본의 Player와 보스를 Pixelcore로 직접 만든 캐릭터로 바꿨다. 숲 맵 그림과 어울리게 하고, 공격이 보이는 궤적에서만 맞도록 판정을 다시 맞췄다.
+1차 완성본의 Player와 보스를 Pixelcore로 만든 캐릭터로 바꿨다. 숲 맵 그림과 어울리게 하고, 공격이 보이는 궤적에서만 맞도록 판정을 다시 맞췄다.
 
 | 작업 | 상태 | 분야 문서 |
 | --- | --- | --- |
@@ -88,7 +88,7 @@
 | 작업 | 상태 | 분야 문서 |
 | --- | --- | --- |
 | **코드 정리:** 후속 공격 복제, 보스 처치 기록, Animator 이름 관리를 정리한다. 새 보스 두 체가 이 구조를 쓴다 | 완료 | [코드 규칙 점검](../QA/Code_Rule_Audit.md) |
-| 보스 외형·동작·이펙트 그림(직접 제작) | 완료 | [신규 보스 디자인 결과](../Character/Work/Result/New_Boss_Design_Result.md) |
+| 보스 외형·동작·이펙트 그림(pixelcore 제작) | 완료 | [신규 보스 디자인 결과](../Character/Work/Result/New_Boss_Design_Result.md) |
 | 공용 전이·그로기·페이즈별 패턴 선택 정리 | 완료 | [보스 전투와 연출 결과](../FSM/Work/Result/Boss_Combat_And_Presentation_Result.md#작업-전후) |
 | 타락한 대사제(마을 납골당) 패턴 3개와 특수 패턴·2페이즈, 순차 장판·텔레포트·부채꼴 발사, 장벽·카메라 연결. V2 뒷문과 제단에 처치 조건을 더한다 | 완료 | [대사제 연결 결과](../FSM/Work/Result/High_Priest_Connection_Result.md) |
 | 타락한 왕(성 꼭대기, 임시로 둔 잿불 악마를 교체) 패턴 4개·2페이즈 거인 패턴 4개, 패턴 사이 접근·돌진·충격파, 장벽·카메라·페이즈 전환·엔딩 연결 | 완료 | [왕 연결 결과](../FSM/Work/Result/Fallen_King_Connection_Result.md) · [거인 연결 결과](../FSM/Work/Result/Fallen_Giant_Connection_Result.md) |
