@@ -166,6 +166,32 @@ classDiagram
 
 [PlayerController](../../../Assets/Scripts/FSM/Player/Controller/PlayerController.cs) · [PlayerStateFactory](../../../Assets/Scripts/FSM/Player/StateControl/PlayerStateFactory.cs) · [PlayerAttackHandler](../../../Assets/Scripts/FSM/Player/Attack/PlayerAttackHandler.cs)
 
+### 이펙트
+
+`PlayerEffectEmitter`가 Player의 이펙트를 모두 띄운다. 각 동작은 일어난 순간만 알리고 이펙트를 알지 못한다. 이펙트는 Particle System Prefab이며 재생이 끝나면 스스로 사라진다.
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    PlayerEffectEmitter --> Health : 피해 알림
+    PlayerEffectEmitter --> AgentAttackBox2D : 적중 위치
+    PlayerEffectEmitter --> PlayerController : State 진입
+    PlayerEffectEmitter --> PlayerMotorData : 탈 수 있는 벽
+```
+
+| 때 | Prefab | 자리와 방향 |
+| --- | --- | --- |
+| `Health.Damaged` | `PlayerDamagedBurst` | 몸통 가운데 |
+| `AgentAttackBox2D.TargetHit` | `PlayerHitImpact` | 맞은 대상마다 맞은 자리. 때린 방향으로 돌린다 |
+| `WallJumpState` 진입 | `PlayerWallJumpDust` | 발 옆에서 찾은 벽. 오른쪽 벽이면 좌우를 뒤집는다 |
+
+- 벽 점프는 벽에서 떨어진 직후에도 되므로, 먼지는 Player의 자리가 아니라 등 뒤로 찾은 벽에 띄운다. 발 옆에 벽이 없으면 띄우지 않는다.
+
 ### 피격 연출
 
 Player가 맞으면 게임이 잠깐 멈추고 화면이 흔들리며 몸에서 파열이 터진다. 이어서 무적이 끝날 때까지 몸이 깜빡인다. 네 클래스가 `Health.Damaged`를 각자 구독하므로 서로를 알지 못한다.
@@ -179,7 +205,7 @@ config:
 classDiagram
     direction LR
     PlayerHitFeedback --> Health : 피해 알림
-    PlayerDamagedEffect --> Health : 피해 알림
+    PlayerEffectEmitter --> Health : 피해 알림
     AgentDamageFlash --> Health : 피해 알림
     PlayerInvulnerabilityBlink --> Health : 피해 알림, 무적 여부
 ```
@@ -187,7 +213,7 @@ classDiagram
 | 클래스 | 역할 |
 | --- | --- |
 | `PlayerHitFeedback` | 맞으면 히트 스톱(0.12초)과 화면 흔들림을 건다. 적을 맞혔을 때의 히트 스톱과 흔들림도 맡는다. 수치는 `HitFeedbackSettings`에 있다. |
-| `PlayerDamagedEffect` | 몸통 Collider의 가운데에 `PlayerDamagedBurst`를 띄운다. 효과는 재생이 끝나면 스스로 사라진다. |
+| `PlayerEffectEmitter` | 몸통 Collider의 가운데에 `PlayerDamagedBurst`를 띄운다. 적중과 벽 점프의 이펙트도 맡는다. [이펙트](#이펙트) |
 | `AgentDamageFlash` | 몸을 0.12초 동안 붉게 바꾼다. 몬스터와 보스도 함께 쓴다. |
 | `PlayerInvulnerabilityBlink` | `Health.IsHitInvulnerable`인 동안 0.08초마다 몸을 흐리게 했다가 되돌린다. `AgentDamageFlash`가 색을 되돌린 뒤에 불투명도를 정하도록 `LateUpdate`에서 바꾼다. |
 

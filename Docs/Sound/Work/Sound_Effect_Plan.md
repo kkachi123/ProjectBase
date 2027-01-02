@@ -13,7 +13,7 @@
 | 3. 장치 소리 | 아래 표의 레버부터 획득물까지와 대화, V7 등불. 장치가 움직이기 시작할 때 소리를 내는 `ProgressMoverSoundEmitter` | Prefab 6개, F4·C1·C3·V2·V5·V7·`Play`·`InGameChunk` Scene | 완료 |
 | 4. 함정 소리 | 화살, 화염, 스파이크 헤드, 톱날 회전. 거리에 따라 작아지는 소리(`SoundFalloff`)와 이어지는 소리(`SustainedSoundEmitter`). 그로기 때 거인의 번개 소리 멈춤 | 함정 Prefab 6개, 거인 Prefab과 클립 | 완료 |
 | 5. 효과음 교체 | 가볍거나 다른 대상과 겹치는 소리를 섞어 만든 소리로 바꾼다. 아래 [효과음 교체](#효과음-교체)의 순서를 따른다 | Cue, `PlayerSoundEmitter`, Player Prefab | 완료 |
-| 6. Player 피격 연출 | 맞는 순간 멈춤, 화면 흔들림 강화, 타격 이펙트, 무적 시간 깜빡임 | `PlayerHitFeedback`, `PlayerDamagedEffect`, `PlayerInvulnerabilityBlink`, Player Prefab, `HitFeedbackSettings` | 완료 |
+| 6. Player 피격 연출 | 맞는 순간 멈춤, 화면 흔들림 강화, 타격 이펙트, 무적 시간 깜빡임 | `PlayerHitFeedback`, `PlayerEffectEmitter`, `PlayerInvulnerabilityBlink`, Player Prefab, `HitFeedbackSettings` | 완료 |
 | 7. 바닥별 발걸음 | 밟은 바닥에 따라 발걸음과 착지음을 바꾼다. [바닥별 발걸음 구성](#바닥별-발걸음-구성) | Player Prefab, 맵 Scene | 완료 |
 | 8. 남은 이펙트 | 벽 부서짐, 벽 점프 먼지, 체력 조각 획득. [남은 이펙트 구성](#남은-이펙트-구성) | 아래 표 | 진행 중 |
 
@@ -90,7 +90,7 @@
 | 이펙트 | 구성 | 수정할 곳 | 상태 |
 | --- | --- | --- | --- |
 | 벽 부서짐 | `BreakableWallFeedback`이 부서질 때 벽마다 정한 무너지는 그림을 벽 바닥에 맞춰 띄운다. 맞을 때의 작은 파편도 그 벽에서 잘라낸 그림을 쓴다 | `BreakableWall` Prefab, F2·V4 Scene | 완료 |
-| 벽 점프 먼지 | 새 클래스 `PlayerEffectEmitter`가 Player의 피격·적중·벽 점프 이펙트를 모두 띄운다. `PlayerDamagedEffect`와 `PlayerHitImpact`를 합친다. 먼지는 발 옆에서 찾은 실제 벽에 띄우고, 벽이 없으면 띄우지 않는다 | Player Prefab | 미시작 |
+| 벽 점프 먼지 | `PlayerEffectEmitter`가 Player의 피격·적중·벽 점프 이펙트를 모두 띄운다. 먼지는 발 옆에서 찾은 실제 벽에 띄우고, 벽이 없으면 띄우지 않는다 | Player Prefab | 완료 |
 | 체력 조각 획득 | `OneTimePickup`이 획득한 순간을 알리고, 새 클래스 `PickupAbsorbEffect`가 조각을 Player에게 모은다. 여는 애니메이션은 체력 조각용을 따로 만든다 | 체력 조각 Prefab | 미시작 |
 
 ## 검증 기준

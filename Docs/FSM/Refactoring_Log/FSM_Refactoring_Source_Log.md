@@ -1447,6 +1447,13 @@ Unity에서 Variant 상속·필수 참조·Animator Override·Event 수신 함�
 - 바닥의 소리는 새 클래스 `PlayerGroundSurface`가 찾고 `PlayerSoundEmitter`는 받은 소리를 낸다. `PlayerSoundEmitter`의 `_footsteps`와 `_land`는 `GroundSoundSet` 에셋으로 옮겼다.
 - **확인:** [고정 맵 로그 50절](../../Map/Fixed_Map/Refactoring_Log/Fixed_Map_Refactoring_Log.md#50-바닥별-발걸음).
 
+### 4.149 Player 이펙트를 한 클래스로
+
+- 벽을 차는 순간 먼지가 없어 튕겨 나가는 힘이 약했다. 먼지를 띄우는 클래스를 따로 두면 비슷한 클래스가 셋이 되므로, `PlayerDamagedEffect`와 `PlayerHitImpact`를 지우고 `PlayerEffectEmitter` 하나로 모았다(사용자). 소리를 모두 맡는 `PlayerSoundEmitter`와 같은 방식이다.
+- 벽 부서짐의 이펙트는 합치지 않았다. 같은 부분이 `Instantiate` 한 줄뿐이고, 합치면 한 클래스가 벽과 Player를 모두 알아야 한다.
+- 벽 점프는 벽에서 떨어진 뒤 0.12초까지 된다. 먼지가 허공에 뜨지 않도록 발 높이에서 벽을 찾아 그 자리에 띄운다. 벽 점프 코드는 바꾸지 않았다.
+- **확인:** Play에서 F3·C4의 양쪽 벽, V7의 왼쪽 벽, F3의 벽에서 떨어진 직후에 벽 점프를 했다. 먼지가 모두 벽면에 붙어 나왔고 오른쪽 벽에서 뒤집혔으며 끝나면 사라졌다. F2에서 고블린을 양쪽에서 때리고 피해를 받았을 때의 이펙트는 전과 같은 자리와 방향이었다.
+
 ## 5. 검증 상태
 
 아래 완료 기록은 당시 검증 이력이다. Controller 상속 변경 후 Player·몬스터·보스 회귀는 4.28절에 기록한다. 공격별 피해량·범위와 전체 경계 조건의 검증 상태는 FSM 진행 현황을 참고한다.
