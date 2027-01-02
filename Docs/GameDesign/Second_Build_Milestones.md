@@ -114,7 +114,7 @@
 | Title 배경 교체: 외부 에셋 배경과 모닥불을 F1 야영지의 밤 그림으로 바꾼다. UI는 그대로 둔다 | 완료 | [교체 계획](Work/Title_Background_Plan.md) |
 | 신규 기믹·보스 이펙트 | 진행 중. 신규 보스 이펙트는 4단계에서 연결했다 | [월드 설계서](World_Design.md#에셋-목록) |
 | 잿불 악마 기본 연출과 신규 보스별 연출·배경음·효과음 연결(4단계에서 먼저 진행) | 완료 | [보스 전투와 연출 결과](../FSM/Work/Result/Boss_Combat_And_Presentation_Result.md) · [기본 연출 결과](../FSM/Work/Result/Boss_Battle_Presentation_Result.md) |
-| 지역별 배경음·나머지 효과음 연결, 바닥별 발걸음, [피드백에서 찾은 소리](Work/Playthrough_Feedback_Plan.md#사운드-단계로-넘긴-항목) | 미시작 | [사운드 진행 현황](../Sound/Sound_Progress.md) · [효과음 구현·연결](../Sound/Work/Sound_Effect_Plan.md) |
+| 지역별 배경음·나머지 효과음 연결, 바닥별 발걸음, [피드백에서 찾은 소리](Work/Playthrough_Feedback_Plan.md#사운드-단계로-넘긴-항목) | 진행 중 | [사운드 진행 현황](../Sound/Sound_Progress.md) · [이펙트·사운드 연결 계획](../Sound/Work/Sound_Effect_Plan.md) |
 
 ## 7단계 — UI
 

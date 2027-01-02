@@ -1,12 +1,21 @@
-# 효과음 구현·연결 계획
+# 이펙트·사운드 연결 계획
 
-[전체 사운드 재선정](Result/Sound_Reselection_Result.md)에서 고른 Cue를 실제 동작에 연결한다. 기믹·함정·대화·전투의 재생 지점을 보완하고 밟은 바닥에 따라 발걸음과 착지음을 바꾼다.
+[전체 사운드 재선정](Result/Sound_Reselection_Result.md)에서 고른 Cue를 실제 동작에 연결한다. 지역 배경음과 기믹·함정·대화의 재생 지점을 채우고, 밟은 바닥에 따라 발걸음과 착지음을 바꾼다. 남은 이펙트 세 가지도 이 계획에서 마친다.
 
 ## 구현 순서
 
-- [x] [마일스톤](../../GameDesign/Second_Build_Milestones.md) 3~4단계에서 신규 적과 보스의 동작에 맞춰 공격·피격·사망과 투사체 재생 지점을 연결한다.
-- [ ] 맵 배치가 끝난 뒤 6단계에서 바닥별 발걸음 구조를 구현하고 Scene과 Prefab에 바닥을 지정한다.
-- [ ] 6단계에서 임시 Cue를 교체하고 빠진 재생 지점을 추가한 뒤 게임에서 확인한다.
+신규 적과 보스의 소리는 연결을 마쳤다. 나머지는 단계마다 확정받고 커밋한다.
+
+| 단계 | 만들 것 | 수정할 곳 | 상태 |
+| --- | --- | --- | --- |
+| 1. 보스 소리 | 잿불 악마가 무너지는 소리, 거인이 번개를 쥔 동안의 소리 | 두 보스의 클립 Event | 구현 완료/검증 필요 |
+| 2. 지역 배경음 | 마을 `BGM_Village`, 성 `BGM_Castle`을 `SceneBgm`으로 재생 | V1~V6, C1~C4 Scene | 미시작 |
+| 3. 장치 소리 | 아래 표의 레버부터 획득물까지와 대화. 장치가 플레이 중에 움직일 때만 소리를 내는 클래스 | 장치 Prefab, F4·C1·C3 Scene | 미시작 |
+| 4. 함정 소리 | 화살, 화염, 스파이크 헤드, 톱날 회전. 화면에 보일 때만 소리를 내는 클래스와 반복 재생 클래스 | 함정 Prefab | 미시작 |
+| 5. 바닥별 발걸음 | [바닥별 발걸음 구성](#바닥별-발걸음-구성)의 네 항목 | Player Prefab, 맵 Scene | 미시작 |
+| 6. 남은 이펙트 | 벽 부서짐, 벽 점프 먼지, 체력 조각 획득 | 해당 Prefab | 미시작 |
+
+클래스 이름과 배치는 각 단계를 시작할 때 정한다. V7 등불과 잠긴 무기 조각의 임시음은 3단계에서 확정하거나 교체한다.
 
 ## 기믹·함정·대화 연결
 
@@ -23,6 +32,7 @@
 | 보스전 | `SFX_BossBarrier` · `Boss_Stagger` | `BossArenaBarriers`가 구역을 닫을 때와 [그로기 진입](../../FSM/Work/Result/Boss_Battle_Presentation_Result.md) 때 각각 한 번 재생. 보스 네 명의 그로기음과 F6·V7·C5의 장벽 소리를 연결했다 |
 | 화살 | `Trap_ArrowLaunch` · `Trap_ArrowHit` | `ArrowTrapLauncher`의 발사와 `ArrowTrapProjectile`의 충돌을 구분 |
 | 화염·스파이크 헤드 | `Trap_FireJet` · `Trap_SpikeHeadSlam` | `FireTrap`의 분출 시작과 `SpikeHeadTrap`의 바닥 충돌 때 재생 |
+| 톱날 | 선정 전 | 회전하는 동안 반복 재생한다. 화면 밖에서는 내지 않는다 |
 | 대화 | `UI_Dialogue` | `DialogueSequencePlayer`에서 다음 대사로 넘어갈 때 재생 |
 
 ## 신규 적과 보스
@@ -31,15 +41,16 @@
 
 | 대상 | 연결한 Cue |
 | --- | --- |
+| 잿불 악마 사망 | `Boss_Death`, `Cinder_Collapse`(불이 꺼지고 몸이 무너질 때) |
 | 대사제 등장·피격·사망 | `HighPriest_Engage`, `HighPriest_Hurt`, `HighPriest_Death` |
 | 대사제 패턴 | `HighPriest_HolyFire_Launch`, `HighPriest_HolyFire_Hit`, `HighPriest_PillarBurst`, `HighPriest_Teleport`, `HighPriest_Slam` |
 | 대사제 페이즈 전환 | `HighPriest_FirePillar` |
 | 왕 등장·피격·쓰러짐 | `FallenKing_Engage`, `FallenKing_Hurt`, `FallenKing_Death`, `FallenKing_Impale`(가슴에 칼이 박힐 때) |
 | 왕 패턴·왕좌 홀 붕괴 | `FallenKing_Slash`, `FallenKing_Charge`, `FallenKing_Leap`, `FallenKing_Slam`, `FallenKing_PhaseChange` |
 | 거인 등장·피격·사망 | `FallenGiant_Engage`, `FallenGiant_Hurt`, `FallenGiant_Death`, `FallenGiant_Burst`(심장 폭발), `FallenGiant_SwordFall`(검이 꽂힐 때) |
-| 거인 패턴 | `FallenGiant_Slam`, `FallenGiant_Sweep`, `FallenGiant_Smite`, `FallenGiant_OrbLaunch`, `FallenGiant_OrbHit`(구체와 바닥 전류) |
+| 거인 패턴 | `FallenGiant_Slam`, `FallenGiant_Sweep`, `FallenGiant_SmiteCharge`(번개를 쥔 동안), `FallenGiant_Smite`, `FallenGiant_OrbLaunch`, `FallenGiant_OrbHit`(구체와 바닥 전류) |
 
-왕의 검기는 기존 `Boss_SwordWave_Launch`와 `Boss_SwordWave_Hit`를 재사용한다. 거인의 공격음과 왕의 `FallenKing_Impale`은 가진 음원을 섞어 만들고 각 보스 폴더의 `Sound/`에 둔다.
+왕의 검기는 기존 `Boss_SwordWave_Launch`와 `Boss_SwordWave_Hit`를 재사용한다. 거인의 공격음, 왕의 `FallenKing_Impale`, 잿불 악마의 `Cinder_Collapse`는 가진 음원을 섞어 만들고 각 보스 폴더의 `Sound/`에 둔다.
 
 ## 바닥별 발걸음 구성
 
@@ -60,7 +71,7 @@
 | 나무 | `SFX_Footstep_Wood_1·2`, `SFX_Land_Wood` | V4 빈집, FT 나무 위 길, F3 가지, F4 망루, V1 통로, V3 지붕, V5 발판, C3 도개교, 떨어지는 통나무·널빤지 |
 | 얕은 물 | `SFX_Footstep_Water_1·2`, `SFX_Land_Water` | F1 개울, F5 사당 물, C3 도개교 아래 물길 |
 
-맵의 실제 바닥 그림에 맞춰 배정을 확정한다. F1과 F5는 물 바닥과 땅의 Collider가 하나로 합쳐져 있어 Collider만으로 물을 구별할 수 없다. 물이 있는 자리에 별도 구역을 두며, 자세한 방식은 6단계 구현 전에 정한다. 나무 발걸음은 임시 연속 녹음을 한 걸음짜리 클립으로 교체한 뒤 연결한다.
+맵의 실제 바닥 그림에 맞춰 배정을 확정한다. F1과 F5는 물 바닥과 땅의 Collider가 하나로 합쳐져 있어 Collider만으로 물을 구별할 수 없다. 물이 있는 자리에 별도 구역을 두며, 자세한 방식은 5단계를 시작할 때 정한다. 나무 발걸음은 임시 연속 녹음을 한 걸음짜리 클립으로 교체한 뒤 연결한다.
 
 ## 검증 기준
 
