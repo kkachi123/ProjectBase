@@ -103,7 +103,7 @@
 | 작업 | 상태 | 분야 문서 |
 | --- | --- | --- |
 | 벽 타기 조작 개선과 투명 벽 정리 | 완료 | [수정 계획](Work/Playthrough_Feedback_Plan.md) |
-| 대사제 내리꽂기에 번지는 불길 추가 | 진행 중 | [수정 계획](Work/Playthrough_Feedback_Plan.md) |
+| 대사제 내리꽂기에 번지는 불길 추가 | 완료 | [수정 계획](Work/Playthrough_Feedback_Plan.md) |
 | V6 입구, 대사제 처치 뒤 길 안내, 잠긴 무기 조각 표시 | 미시작 | [수정 계획](Work/Playthrough_Feedback_Plan.md) |
 
 ## 6단계 — 이펙트·사운드

@@ -206,7 +206,7 @@ flowchart LR
 | 성화 탄환 | 3발 한 번 | 1 |
 | 성화 탄환 → 바닥 성화 | 5발 한 번 → 불기둥 | 2 |
 | 바닥 성화 | 불기둥 | 1 |
-| 순간이동 내리꽂기 | 사라짐 → 겨눔 → 하강 → 꽂힘 | 1, 2 |
+| 순간이동 내리꽂기 | 사라짐 → 겨눔 → 하강 → 꽂힘 → 번지는 불 | 1, 2 |
 | 특수 패턴(짧게) | 텔레포트(오른쪽) → 모이는 탄 → 텔레포트(바닥) | 1 |
 | 특수 패턴 | 텔레포트(오른쪽) → 모이는 탄 → 텔레포트(왼쪽) → 모이는 탄 → 텔레포트(바닥) | 2 |
 
@@ -271,7 +271,7 @@ flowchart LR
 - **부채꼴 발사** `BossRadialVolleySO`는 대사제의 성화 탄환과 거인의 심장 방전이 함께 쓴다. `Aims At Player`를 켜면 쏘는 순간 Player 쪽으로 돌아서서 가운데 탄이 Player를 향하고, 끄면 정한 각도로 쏜다. 성화 탄환은 켠다. 쏘는 자리가 보스 앞 3.2유닛이라, 붙어 있는 Player에게는 보스 쪽으로 되돌아 쏜다. 탄 사이는 3발과 5발 모두 17도다. 5발을 이보다 좁히면 붙어 있거나 멀리 있을 때 피할 방법이 없다. 심장 방전은 끄고, 심장(오른쪽 0.5, 높이 2.8)에서 30도 간격으로 12개를 쏘고, 0.605초 뒤 20도 돌려 한 번 더 쏜다. 15도면 구역 양쪽 구석이 비어 서 있기만 해도 피해진다. 두 손은 들고 있는 동안 맞지 않는다.
 - **모이는 탄** `BossConvergingVolleySO`는 대사제가 공중으로 텔레포트한 뒤 쓴다. 쏠 때마다 Player 쪽으로 돌아서서 그 순간의 위치를 기억하고, 5발을 한꺼번에 벌렸다가 1초 뒤 그 자리에 모은다. 1.1초 간격으로 네 번 쏜다. 다섯 발이 한 점에 모이고 Player는 맞은 뒤 0.5초 동안 무적이라, 한 번에 한 발만 맞는다. 가만히 서 있거나 보스 밑에 있으면 네 번 모두 맞고, 방향을 바꾸며 계속 걸으면 모두 피한다. `Spread`를 5 이상으로 넓히면 걸어서 피하지 못하는 때가 생긴다.
 - **순간이동 공통** `BossWarpAttackSO`는 사라지는 모션이 끝나면 몸통 판정을 끈다. 정한 시간 뒤 Player의 현재 위치에서 정한 만큼 떨어진 자리로 옮기고, 판정을 켜며 `AttackStep`을 1로 바꿔 나타나는 모션을 시작한다. 정한 쪽이 전투 구역 경계에 막히면 반대쪽에 나타난다. 사라진 동안 공격이 취소되면 그 자리에 다시 나타난다. 텔레포트 `BossTeleportSO`는 나타나는 모션이 끝나면 바로 마친다.
-- **내리꽂기** `BossDiveAttackSO`는 Player 위에 나타나 겨눈다. 겨누는 동안에는 자리를 바꾸지 않는다. 겨눔이 끝나면 바닥까지 내려가고, 닿는 순간 `AttackStep`을 2로 바꿔 꽂히는 모션을 시작하며 지팡이가 찍은 자리에 큰 불기둥을 세운다. 피해는 불기둥만 준다. 큰 불기둥은 바닥 성화와 같은 `FirePillar2D`이고, 불씨 예고가 없는 클립을 쓴다.
+- **내리꽂기** `BossDiveAttackSO`는 Player 위에 나타나 겨눈다. 겨누는 동안에는 자리를 바꾸지 않는다. 겨눔이 끝나면 바닥까지 내려가고, 닿는 순간 `AttackStep`을 2로 바꿔 꽂히는 모션을 시작하며 지팡이가 찍은 자리에 큰 불기둥을 세운다. 동시에 `FirePillarSpread`가 찍은 자리부터 양쪽 끝까지 불씨를 차례로 놓고, 불씨는 1초 뒤 관보다 낮은 불길로 타오른다. 불길은 벽에 매달리거나 관 위에 서서 피한다. 피해는 불기둥과 불길만 준다. 둘 다 바닥 성화와 같은 `FirePillar2D`이다. 불길은 `DamageZone2D`에 거인의 번개 내려찍기처럼 `Hits Repeatedly`를 켜고 넉백을 0으로 두어, 맞은 Player를 묶고 무적 시간(0.5초)마다 다시 맞힌다. 맞을 때마다 `DamageZoneHitEffect`가 0.6초짜리 불(`HighPriest_Engulf`)을 Player의 몸에 붙여 다음 타격까지 끊기지 않는다. 꽂히는 모션이 끝나면 대기 그림으로 기다리다가 마지막 불길이 꺼질 때 공격을 마친다. 그로기처럼 도중에 끝나면 불도 함께 꺼진다.
 - **바닥 성화** `BossPillarRowSO`는 바닥을 찍는 신호에서 시작해, 보스 뒤쪽 벽부터 Player 쪽 벽까지 같은 간격의 자리를 차례로 지나며 `FirePillarPool`에 불기둥을 요청한다. 정한 수마다 한 자리를 비우며, 비우는 자리는 공격할 때마다 무작위로 정한다. 찍는 모션이 끝나면 대기 그림으로 기다리다가 마지막 기둥이 꺼질 때 공격을 마친다. 공격이 도중에 끝나면 불씨는 지우고 솟은 기둥은 꺼지는 모션으로 넘긴다.
 - **지면 파편과 먼지** `GroundedBossBoxAttackSO.SpawnParticles()`가 보스가 보는 쪽으로 정한 만큼 떨어진 자리에 파티클을 한 번 생성한다. `PlayImpact()`는 이를 써서 타격음과 함께 지면 파편을, 돌진은 먼지를 띄운다. `CinderSlam`은 공격 방향으로 1.8유닛 앞, `CinderJumpAttack`과 `CinderBounceAttack`은 발밑에 `CinderGroundDebris`를 생성한다. 준비 착지와 시간 초과에는 타격이 없다. 왕의 착지 충격(`FallenKing_Impact`)은 꽂힌 칼끝에 생긴다. 왕의 착지 충격과 먼지는 입자 하나가 시트를 장별 시간대로 재생하는 Prefab이라 따로 클래스가 없다. 모두 재생을 마치면 스스로 제거된다.
 - **후속 공격:** 주 전략이 타격 판정 직후 `ExecuteFollowUp()`으로 `BossFollowUpAttackSO`를 실행한다. 잿불 악마는 던지는 순간 불덩이를, 실제 착지 타격 직후 어깨 탄환을 시작한다. 탄환 전략은 체력 구간을 고르고 `PooledBulletEmitter2D`에 발사를 요청한다. [투사체 ObjectPool](Projectile_Pooling_Architecture.md)
@@ -316,11 +316,25 @@ classDiagram
     BossWarpAttackSO --> BossAnimator : 모션 단계 전환
 ```
 
-`BossDiveAttackSO`는 여기에 더해 Motor에 하강을, `FirePillarPool`에 큰 불기둥을 요청한다.
+`BossDiveAttackSO`는 여기에 더해 Motor에 하강을 요청하고 불을 놓는다. 불길이 번지는 순서와 시간은 `FirePillarSpread`가 맡는다.
 
-[BossWarpAttackSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossWarpAttackSO.cs) · [BossTeleportSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossTeleportSO.cs) · [BossDiveAttackSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossDiveAttackSO.cs) · [BossWarpMotor2D](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossWarpMotor2D.cs) · [BossAnimator](../../../Assets/Scripts/FSM/Boss/Controller/BossAnimator.cs)
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+    BossDiveAttackSO --> FirePillarPool : 큰 불기둥 세우기, 끄기
+    BossDiveAttackSO --> FirePillarSpread : 번짐 시작, 진행, 중단
+    FirePillarSpread --> FirePillarPool : 낮은 불 놓기, 모두 끄기
+    FirePillarSpread --> BossEncounter : 구역 양 끝
+```
 
-**바닥 성화의 구성:** SO가 언제 어디에 세울지를, 풀이 재사용과 한꺼번에 끄기를, 기둥이 자신의 모션과 피해를 맡는다.
+[BossWarpAttackSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossWarpAttackSO.cs) · [BossTeleportSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossTeleportSO.cs) · [BossDiveAttackSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossDiveAttackSO.cs) · [FirePillarSpread](../../../Assets/Scripts/Projectile/FirePillarSpread.cs) · [BossWarpMotor2D](../../../Assets/Scripts/FSM/Boss/Stationary/Controller/BossWarpMotor2D.cs) · [BossAnimator](../../../Assets/Scripts/FSM/Boss/Controller/BossAnimator.cs)
+
+**바닥 성화의 구성:** SO가 언제 어디에 세울지를, 풀이 재사용과 한꺼번에 끄기를, 기둥이 자신의 모션을, 판정 영역이 피해를 맡는다.
 
 ```mermaid
 ---
@@ -334,11 +348,12 @@ classDiagram
     BossPillarRowSO --> BossWarpMotor2D : 방향 전환, 바닥 높이
     BossPillarRowSO --> FirePillarPool : 세우기, 모두 끄기
     FirePillarPool --> FirePillar2D : 재사용
+    FirePillar2D --> DamageZone2D : 솟아 있는 동안 열기
 ```
 
-[BossPillarRowSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossPillarRowSO.cs) · [FirePillarPool](../../../Assets/Scripts/Projectile/FirePillarPool.cs) · [FirePillar2D](../../../Assets/Scripts/Projectile/FirePillar2D.cs)
+[BossPillarRowSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/BossPillarRowSO.cs) · [FirePillarPool](../../../Assets/Scripts/Projectile/FirePillarPool.cs) · [FirePillar2D](../../../Assets/Scripts/Projectile/FirePillar2D.cs) · [DamageZone2D](../../../Assets/Scripts/Projectile/DamageZone2D.cs)
 
-**도약과 충격파의 구성:** 도약은 언제 착지했는지를, 후속 공격은 어디에 놓을지를, 충격파는 번짐과 피해를 맡는다.
+**도약과 충격파의 구성:** 도약은 언제 착지했는지를, 후속 공격은 어디에 놓을지를, 충격파는 번짐을, 판정 영역은 피해를 맡는다.
 
 ```mermaid
 ---
@@ -350,10 +365,11 @@ classDiagram
     direction LR
     GroundedBossJumpAttackSO --> BossShockwaveFollowUpSO : 착지할 때 실행
     BossShockwaveFollowUpSO --> GroundShockwave2D : 양옆에 하나씩 생성
-    GroundShockwave2D --> AgentAttackHitUtility2D : 피해 적용
+    GroundShockwave2D --> DamageZone2D : 번지는 동안 열기
+    DamageZone2D --> AgentAttackHitUtility2D : 피해 적용
 ```
 
-[GroundedBossJumpAttackSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/GroundedBossJumpAttackSO.cs) · [BossShockwaveFollowUpSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/FollowUp/BossShockwaveFollowUpSO.cs) · [GroundShockwave2D](../../../Assets/Scripts/Projectile/GroundShockwave2D.cs)
+[GroundedBossJumpAttackSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/GroundedBossJumpAttackSO.cs) · [BossShockwaveFollowUpSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/FollowUp/BossShockwaveFollowUpSO.cs) · [GroundShockwave2D](../../../Assets/Scripts/Projectile/GroundShockwave2D.cs) · [DamageZone2D](../../../Assets/Scripts/Projectile/DamageZone2D.cs)
 
 **손 타격과 전류의 구성:** 클립이 언제 어디를 칠지를, 공격이 어느 손으로 치고 맞았는지를, 후속 공격이 전류를 어디서 보낼지를 맡는다.
 

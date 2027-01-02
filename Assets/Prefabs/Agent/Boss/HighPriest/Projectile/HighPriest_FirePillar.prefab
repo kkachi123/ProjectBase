@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6893277679009304134}
   - component: {fileID: 1574543011359382040}
   - component: {fileID: 6530977083019828385}
+  - component: {fileID: 3454816205221009639}
   m_Layer: 0
   m_Name: HighPriest_FirePillar
   m_TagString: Untagged
@@ -176,3 +177,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.FirePillar2D
   _burstSound: {fileID: 11400000, guid: 31d768f6f6b430940afb3c61901ea3a2, type: 2}
+--- !u!114 &3454816205221009639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6325588866006852627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dda53758d8983dd4082ffe8569f40fca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.DamageZone2D
+  _hitsRepeatedly: 0
+  _knockbackMultiplier: 1

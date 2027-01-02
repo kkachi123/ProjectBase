@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7031299041958514751}
   - component: {fileID: 8304306888742409291}
   - component: {fileID: 4724259111402125831}
+  - component: {fileID: 1720595815593380063}
   m_Layer: 0
   m_Name: FallenKing_Shockwave
   m_TagString: Untagged
@@ -175,3 +176,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99db48fcc590e6f4096743319c5ffb84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.GroundShockwave2D
+--- !u!114 &1720595815593380063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2851248660941732394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dda53758d8983dd4082ffe8569f40fca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectRE.DamageZone2D
+  _hitsRepeatedly: 0
+  _knockbackMultiplier: 1
