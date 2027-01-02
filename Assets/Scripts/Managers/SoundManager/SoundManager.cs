@@ -11,6 +11,9 @@ namespace ProjectRE
         [Tooltip("배경음 교차 전환 시간(초, 실제 시간)입니다.")]
         [SerializeField, Min(0f)] private float _bgmFadeDuration = 1f;
 
+        [Header("거리에 따른 소리")]
+        [SerializeField] private SoundFalloff _falloff;
+
         private AudioSource[] _sfxSources;
         private readonly AudioSource[] _bgmSources = new AudioSource[2];
         // 효과음 AudioSource별 마지막 재생 시작 시각(실제 시간).
@@ -36,16 +39,40 @@ namespace ProjectRE
                 _bgmSources[i] = CreateSource(loop: true);
         }
 
-        /// <summary>효과음을 재생한다. 쉬는 AudioSource를 먼저 쓰고, 모두 재생 중이면 가장 먼저 시작한 소리를 끊는다.</summary>
+        /// <summary>효과음을 재생한다.</summary>
         public void Play(SoundCue cue)
         {
-            int index = PickSfxSourceIndex();
-            AudioSource source = _sfxSources[index];
-            _sfxStartTimes[index] = Time.unscaledTime;
-
+            AudioSource source = TakeSfxSource();
+            ApplyOutput(source, cue);
             source.clip = PickClip(cue);
-            source.volume = cue.Volume * _sfxVolume * _masterVolume;
             source.Play();
+        }
+
+        /// <summary>효과음을 위치에서 나는 것처럼 재생한다. 크기와 좌우 비율은 재생을 시작할 때 정한다.</summary>
+        public void PlayAt(SoundCue cue, Vector2 position)
+        {
+            // 들리지 않을 소리가 재생 중인 다른 소리를 끊지 않게 한다.
+            if (_falloff.GetVolume(GetOffsetFromView(position)) <= 0f) return;
+
+            AudioSource source = TakeSfxSource();
+            ApplyOutputAt(source, cue, position);
+            source.clip = PickClip(cue);
+            source.Play();
+        }
+
+        /// <summary>효과음의 현재 음량을 적용한다.</summary>
+        public void ApplyOutput(AudioSource source, SoundCue cue)
+        {
+            source.volume = cue.Volume * _sfxVolume * _masterVolume;
+            source.panStereo = 0f;
+        }
+
+        /// <summary>효과음의 현재 음량에 위치에 따른 크기와 좌우 비율을 더해 적용한다.</summary>
+        public void ApplyOutputAt(AudioSource source, SoundCue cue, Vector2 position)
+        {
+            Vector2 offset = GetOffsetFromView(position);
+            source.volume = cue.Volume * _sfxVolume * _masterVolume * _falloff.GetVolume(offset);
+            source.panStereo = _falloff.GetPan(offset);
         }
 
         /// <summary>배경음을 교차 전환한다. 이미 재생 중인 곡이면 그대로 둔다.</summary>
@@ -103,6 +130,17 @@ namespace ProjectRE
             from.Stop();
             to.volume = BgmTargetVolume;
             _bgmFade = null;
+        }
+
+        private static Vector2 GetOffsetFromView(Vector2 position) =>
+            position - (Vector2)Managers.Instance.Camera.CurrentCamera.transform.position;
+
+        // 쉬는 AudioSource를 먼저 쓰고, 모두 재생 중이면 가장 먼저 시작한 소리를 끊는다.
+        private AudioSource TakeSfxSource()
+        {
+            int index = PickSfxSourceIndex();
+            _sfxStartTimes[index] = Time.unscaledTime;
+            return _sfxSources[index];
         }
 
         private int PickSfxSourceIndex()

@@ -19,6 +19,9 @@ namespace ProjectRE
         [SerializeField, Min(0.01f)] private float _returnSpeed = 2f;
         [SerializeField, Min(0f)] private float _cooldownDuration = 1f;
         [SerializeField] private Color _warningColor = new Color(1f, 0.3f, 0.3f, 1f);
+        [SerializeField] private SoundCue _slamSound;
+        [Tooltip("시작점으로 올라가는 동안 냅니다. 꺼 둔 채로 연결합니다.")]
+        [SerializeField] private SustainedSoundEmitter _returnSound;
 
         private readonly Collider2D[] _detected = new Collider2D[8];
         private readonly RaycastHit2D[] _groundHits = new RaycastHit2D[1];
@@ -64,13 +67,19 @@ namespace ProjectRE
                     }
                     break;
                 case Phase.Dropping:
-                    if (Drop()) _phase = Phase.Returning;
+                    if (Drop())
+                    {
+                        _phase = Phase.Returning;
+                        Managers.Instance.Sound.PlayAt(_slamSound, _body.position);
+                        _returnSound.enabled = true;
+                    }
                     break;
                 case Phase.Returning:
                     if (MoveTo(_start, _returnSpeed))
                     {
                         _phase = Phase.Cooldown;
                         _remaining = _cooldownDuration;
+                        _returnSound.enabled = false;
                     }
                     break;
                 case Phase.Cooldown:

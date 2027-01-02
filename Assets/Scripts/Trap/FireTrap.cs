@@ -11,6 +11,7 @@ namespace ProjectRE
         [SerializeField] private Sprite _offSprite;
         [Tooltip("불이 켜져 있는 동안에만 보이는 그림입니다. 주변 벽에 비친 빛에 사용합니다.")]
         [SerializeField] private SpriteRenderer[] _burningVisuals;
+        [SerializeField] private SustainedSoundEmitter _burningSound;
 
         private SpriteRenderer _spriteRenderer;
         private Animator _animator;
@@ -44,6 +45,7 @@ namespace ProjectRE
             _contactDamage.enabled = value;
             _damageCollider.enabled = value;
             _animator.enabled = value;
+            _burningSound.enabled = value;
             foreach (SpriteRenderer visual in _burningVisuals)
                 visual.enabled = value;
             if (value)

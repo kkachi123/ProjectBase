@@ -11,7 +11,7 @@
 | 1. 보스 소리 | 잿불 악마가 무너지는 소리, 거인이 번개를 쥔 동안의 소리 | 두 보스의 클립 Event | 완료 |
 | 2. 지역 배경음 | 마을 `BGM_Village`, 성 `BGM_Castle`을 `SceneBgm`으로 재생 | V1~V6, C1~C4 Scene | 완료 |
 | 3. 장치 소리 | 아래 표의 레버부터 획득물까지와 대화, V7 등불. 장치가 움직이기 시작할 때 소리를 내는 `ProgressMoverSoundEmitter` | Prefab 6개, F4·C1·C3·V2·V5·V7·`Play`·`InGameChunk` Scene | 완료 |
-| 4. 함정 소리 | 화살, 화염, 스파이크 헤드, 톱날 회전. 화면에 보일 때만 소리를 내는 클래스와 반복 재생 클래스. 거인의 번개 소리를 도중에 멈추는 기능 | 함정 Prefab, 거인 | 미시작 |
+| 4. 함정 소리 | 화살, 화염, 스파이크 헤드, 톱날 회전. 거리에 따라 작아지는 소리(`SoundFalloff`)와 이어지는 소리(`SustainedSoundEmitter`). 그로기 때 거인의 번개 소리 멈춤 | 함정 Prefab 6개, 거인 Prefab과 클립 | 완료 |
 | 5. 바닥별 발걸음 | [바닥별 발걸음 구성](#바닥별-발걸음-구성)의 네 항목 | Player Prefab, 맵 Scene | 미시작 |
 | 6. 남은 이펙트 | 벽 부서짐, 벽 점프 먼지, 체력 조각 획득 | 해당 Prefab | 미시작 |
 
@@ -30,9 +30,10 @@
 | 획득물 | `SFX_HealthShard` · `SFX_AbilityPickup` | 연결함. 체력 조각과 능력 획득물의 `_pickupSound`. 무기 조각은 `SFX_Pickup` |
 | V7 등불 | `SFX_ExitLantern` | 연결함. 대사제 처치 뒤 `BossExitGuide`가 등불을 켤 때마다 재생 |
 | 보스전 | `SFX_BossBarrier` · `Boss_Stagger` | `BossArenaBarriers`가 구역을 닫을 때와 [그로기 진입](../../FSM/Work/Result/Boss_Battle_Presentation_Result.md) 때 각각 한 번 재생. 보스 네 명의 그로기음과 F6·V7·C5의 장벽 소리를 연결했다 |
-| 화살 | `Trap_ArrowLaunch` · `Trap_ArrowHit` | `ArrowTrapLauncher`의 발사와 `ArrowTrapProjectile`의 충돌을 구분 |
-| 화염·스파이크 헤드 | `Trap_FireJet` · `Trap_SpikeHeadSlam` | `FireTrap`의 분출 시작과 `SpikeHeadTrap`의 바닥 충돌 때 재생 |
-| 톱날 | 선정 전 | 회전하는 동안 반복 재생한다. 화면 밖에서는 내지 않는다 |
+| 화살 | `Trap_ArrowLaunch` · `Trap_ArrowHit` | 연결함. `ArrowTrapLauncher`가 쏠 때와 `ArrowTrapProjectile`이 벽·바닥에 박힐 때. Player가 맞으면 피격음만 낸다 |
+| 화염 | `Trap_FireJet` | 연결함. `FireTrap`이 불을 켠 2초 동안 이어진다 |
+| 스파이크 헤드 | `Trap_SpikeHeadSlam` · `Trap_SpikeHeadReturn` | 연결함. `SpikeHeadTrap`이 바닥을 찍을 때와 체인에 감겨 올라가는 동안 |
+| 톱날 | `Trap_SawSpin` | 연결함. 도는 동안 반복하며 가까울수록 커진다 |
 | 대화 | `UI_Dialogue` | 연결함. `UIDialogueController`가 다음 대사로 넘어갈 때 재생 |
 
 ## 신규 적과 보스

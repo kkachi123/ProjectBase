@@ -8,6 +8,8 @@ namespace ProjectRE
     {
         [SerializeField] private LayerMask _targetLayers;
         [SerializeField] private LayerMask _terrainLayers;
+        [Tooltip("벽이나 바닥에 박힐 때 냅니다. 대상이 맞을 때는 맞은 쪽의 피격음만 납니다.")]
+        [SerializeField] private SoundCue _terrainHitSound;
 
         private ArrowTrapLauncher _owner;
         private Rigidbody2D _body;
@@ -49,6 +51,7 @@ namespace ProjectRE
             }
             else if (!other.isTrigger && (_terrainLayers.value & layer) != 0)
             {
+                Managers.Instance.Sound.PlayAt(_terrainHitSound, _body.position);
                 ReturnToPool();
             }
         }

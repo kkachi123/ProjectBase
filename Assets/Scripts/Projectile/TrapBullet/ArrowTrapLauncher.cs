@@ -16,6 +16,7 @@ namespace ProjectRE
         [SerializeField, Min(0.01f)] private float _projectileSpeed = 5f;
         [SerializeField, Min(0f)] private float _damage = 1f;
         [SerializeField, Min(0.01f)] private float _projectileLifetime = 4f;
+        [SerializeField] private SoundCue _launchSound;
 
         private readonly HashSet<ArrowTrapProjectile> _projectiles = new();
         private ObjectPool<ArrowTrapProjectile> _projectilePool;
@@ -46,6 +47,7 @@ namespace ProjectRE
                 projectile.transform.SetPositionAndRotation(_firePoint.position, Quaternion.identity);
                 _projectiles.Add(projectile);
                 projectile.Launch(this, direction, _projectileSpeed, _damage, _projectileLifetime);
+                Managers.Instance.Sound.PlayAt(_launchSound, _firePoint.position);
                 yield return new WaitForSeconds(_fireInterval);
             }
         }
