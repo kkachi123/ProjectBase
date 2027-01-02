@@ -27,7 +27,7 @@ namespace ProjectRE
         public GroundedMotor2D Motor { get; }
         public GroundDetector Ground { get; }
         public Collider2D Body { get; }
-        public AgentMeleeHitHandler2D HitHandler { get; }
+        public AgentAttackBox2D AttackBox { get; }
         public Action<bool> SetJumpAirborne { get; }
         public Action<bool> SetTravelLanding { get; }
         public Action<int> SetAttackStep { get; }
@@ -35,14 +35,14 @@ namespace ProjectRE
 
         // 지상 공격에 필요한 부품과 투사체 경로 표시기를 연결한다.
         public GroundedBossAttackContext(Transform owner, BossEncounter encounter, Health health, GroundedMotor2D motor,
-            GroundDetector ground, Collider2D body, AgentMeleeHitHandler2D hitHandler, Action<bool> setJumpAirborne,
+            GroundDetector ground, Collider2D body, AgentAttackBox2D attackBox, Action<bool> setJumpAirborne,
             Action<bool> setTravelLanding, Action<int> setAttackStep, AttackRangeIndicator2D projectilePathIndicator)
             : base(owner, encounter, health)
         {
             Motor = motor;
             Ground = ground;
             Body = body;
-            HitHandler = hitHandler;
+            AttackBox = attackBox;
             SetJumpAirborne = setJumpAirborne;
             SetTravelLanding = setTravelLanding;
             SetAttackStep = setAttackStep;

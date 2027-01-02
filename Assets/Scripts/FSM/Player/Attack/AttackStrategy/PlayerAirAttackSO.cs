@@ -6,14 +6,14 @@ namespace ProjectRE
     [CreateAssetMenu(fileName = "PlayerAirAttack", menuName = "ProjectRE/Player/Attack/Air")]
     public class PlayerAirAttackSO : PlayerAttackSO
     {
-        private AgentMeleeHitHandler2D _hitHandler;
+        private AgentAttackBox2D _attackBox;
         private bool _usedInAir;
 
         public override bool CanStart => !_usedInAir;
 
         public override void Initialize(PlayerAttackContext context)
         {
-            _hitHandler = context.HitHandler;
+            _attackBox = context.AttackBox;
             // 착지하면 다시 쓸 수 있다. 감지기는 같은 Player에 있어 함께 사라진다.
             context.GroundDetector.OnGroundedChanged += grounded =>
             {
@@ -28,11 +28,11 @@ namespace ProjectRE
         public override void OnAttackFrame(int attackStep)
         {
             var hit = FirstHit;
-            _hitHandler.SetPreviewData(hit);
-            _hitHandler.PerformAttack(hit);
+            _attackBox.SetPreviewData(hit);
+            _attackBox.PerformAttack(hit);
         }
 
         /// <summary>공격 종료·중단 시 범위 표시 정리.</summary>
-        public override void End() => _hitHandler.ClearPreview();
+        public override void End() => _attackBox.ClearPreview();
     }
 }

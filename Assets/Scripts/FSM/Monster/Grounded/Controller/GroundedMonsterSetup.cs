@@ -2,7 +2,7 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    [RequireComponent(typeof(GroundedMonsterAnimator), typeof(AgentMeleeHitHandler2D), typeof(GroundedMonsterAttackHandler))]
+    [RequireComponent(typeof(GroundedMonsterAnimator), typeof(AgentAttackBox2D), typeof(GroundedMonsterAttackHandler))]
     [RequireComponent(typeof(GroundDetector), typeof(GroundedMotor2D), typeof(PlayerDetector))]
     [RequireComponent(typeof(LedgeDetector), typeof(WallDetector))]
     /// <summary>지상 부품과 Factory를 연결하고 접지 상태를 갱신한다.</summary>
@@ -16,7 +16,7 @@ namespace ProjectRE
         private GroundedMotor2D _motor;
         private GroundedMovementHandler2D _movement;
         private GroundDetector _groundDetector;
-        private AgentMeleeHitHandler2D _combatHandler;
+        private AgentAttackBox2D _attackBox;
         private PlayerDetector _detector;
         private Collider2D _bodyCollider;
 
@@ -29,7 +29,7 @@ namespace ProjectRE
             _motor = GetComponent<GroundedMotor2D>();
             _movement = new GroundedMonsterMovementHandler2D(_motor, _motorData,
                 GetComponent<LedgeDetector>(), GetComponent<WallDetector>());
-            _combatHandler = GetComponent<AgentMeleeHitHandler2D>();
+            _attackBox = GetComponent<AgentAttackBox2D>();
             _detector = GetComponent<PlayerDetector>();
             _bodyCollider = GetComponent<Collider2D>();
         }
@@ -38,7 +38,7 @@ namespace ProjectRE
         internal override MonsterRuntime Build(Health health, IAnimationEventSource animationEvents)
         {
             var target = new GroundedMonsterTargetHandler(_detector, _bodyCollider, _behaviorData.MaxTargetHeightDifference);
-            _attackHandler.Initialize(_motor, _movement, target, _monsterAnimator, _combatHandler, _behaviorData.ArrivalDistance);
+            _attackHandler.Initialize(_motor, _movement, target, _monsterAnimator, _attackBox, _behaviorData.ArrivalDistance);
             var states = new GroundedMonsterStateFactory().CreateStates(new GroundedMonsterStateFactoryData
             {
                 Owner = transform,

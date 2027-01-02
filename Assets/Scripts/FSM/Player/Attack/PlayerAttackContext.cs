@@ -6,17 +6,17 @@ namespace ProjectRE
         public GroundedMotor2D Motor { get; }
         public IAgentCombatInput CombatInput { get; }
         public IComboAnimation Animator { get; }
-        public AgentMeleeHitHandler2D HitHandler { get; }
+        public AgentAttackBox2D AttackBox { get; }
         public GroundDetector GroundDetector { get; }
         public IAbilityQuery Abilities { get; }
 
         public PlayerAttackContext(GroundedMotor2D motor, IAgentCombatInput combatInput, IComboAnimation animator,
-            AgentMeleeHitHandler2D hitHandler, GroundDetector groundDetector, IAbilityQuery abilities)
+            AgentAttackBox2D attackBox, GroundDetector groundDetector, IAbilityQuery abilities)
         {
             Motor = motor;
             CombatInput = combatInput;
             Animator = animator;
-            HitHandler = hitHandler;
+            AttackBox = attackBox;
             GroundDetector = groundDetector;
             Abilities = abilities;
         }

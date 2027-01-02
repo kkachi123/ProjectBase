@@ -546,7 +546,7 @@ classDiagram
 | `BossAttackHandler` | 패턴 단계의 예약·실행과 전이 전 취소 판단을 맡는다. [보스 공격](Attack_Strategy_Architecture.md#보스-공격) |
 | `BossStateFactory` · `BossStateData` | 사망 → 그로기 → 일반 행동 순으로 전이를 평가한다. 보스별 Setup이 공격 시작 조건과 바닥에 있는지를 따로 넘긴다. 페이즈가 있는 보스만 전환 State를 등록한다. |
 | `StationaryBossCombatSetup` · `BossWarpMotor2D` | 걷지 않는 보스의 부품을 연결한다. 접지를 확인하지 않고 Animator가 `Idle`이면 공격을 시작할 수 있다. Motor는 몸을 멈추고, Player 쪽을 보게 하고, 정한 자리로 바로 옮기고, 바닥까지 내린다. 바닥 높이는 맵에 놓인 자리다. 사라진 동안에는 몸통 판정을 끈다. |
-| `RootedBossCombatSetup` | 한자리에 고정되어 돌아서지 않는 보스(거인)의 부품을 연결한다. Motor와 몸통 Collider가 없고, 손의 타격은 `AgentMeleeHitHandler2D`로 판정한다. 공격은 Animator가 `Idle`일 때만 시작한다. |
+| `RootedBossCombatSetup` | 한자리에 고정되어 돌아서지 않는 보스(거인)의 부품을 연결한다. Motor와 몸통 Collider가 없고, 손의 타격은 `AgentAttackBox2D`로 판정한다. 공격은 Animator가 `Idle`일 때만 시작한다. |
 | `BossHitPart` | 몸의 한 부위가 받은 피해를 본체 `Health`에 넘긴다. 부위의 위치와 맞을 수 있는 때는 클립이 Collider로 정한다. |
 | `AnimationShakeRelay` | 클립의 `Shake` Event가 고른 번호의 화면 흔들림을 재생한다. 거인의 손 짚기와 벼락, 폭발, 번개 내려찍기, 심장 방전, 잿불 악마의 등장에 쓴다. |
 | `BossAnimator` · `BossAnimationDataSO` | 모든 보스가 쓰는 등장(`IsEntered`), 공격, 공격 안의 단계(`AttackStep`) 모션 값과 `Idle` 복귀 확인을 맡는다. 걷지 않는 보스는 이 클래스를 그대로 붙인다. 파라미터 이름은 데이터 SO에서 읽는다. |

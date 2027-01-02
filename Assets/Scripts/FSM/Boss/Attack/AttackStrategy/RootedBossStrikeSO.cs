@@ -31,7 +31,7 @@ namespace ProjectRE
 
         private Transform _owner;
         private TwoHandedBossAnimator _animator;
-        private AgentMeleeHitHandler2D _hitHandler;
+        private AgentAttackBox2D _attackBox;
         private BossEncounter _encounter;
         private ParticleSystem _activeHitParticles;
         private int _window;
@@ -43,7 +43,7 @@ namespace ProjectRE
         {
             _owner = context.Owner;
             _animator = _owner.GetComponent<TwoHandedBossAnimator>();
-            _hitHandler = _owner.GetComponent<AgentMeleeHitHandler2D>();
+            _attackBox = _owner.GetComponent<AgentAttackBox2D>();
             _encounter = context.Encounter;
         }
 
@@ -61,7 +61,7 @@ namespace ProjectRE
                 PlayImpact();
 
             if (_window == Closed)
-                _hitHandler.ClearPreview();
+                _attackBox.ClearPreview();
             else
                 TryHit();
         }
@@ -78,7 +78,7 @@ namespace ProjectRE
 
         public override void End()
         {
-            _hitHandler.ClearPreview();
+            _attackBox.ClearPreview();
             if (_activeHitParticles != null)
                 Destroy(_activeHitParticles.gameObject);
         }
@@ -92,11 +92,11 @@ namespace ProjectRE
             AttackHitData hit = Hits[_window];
             // 거인은 돌아서지 않으므로 범위만 치는 손 쪽으로 옮긴다.
             hit.offset.x *= AttackDirection;
-            _hitHandler.SetPreviewData(hit);
+            _attackBox.SetPreviewData(hit);
             if (_hasLanded && !_hitsRepeatedly)
                 return;
 
-            if (!_hitHandler.PerformAttack(hit, _knockbackMultiplier, pushDirection: PushDirection))
+            if (!_attackBox.PerformAttack(hit, _knockbackMultiplier, pushDirection: PushDirection))
                 return;
 
             _hasLanded = true;

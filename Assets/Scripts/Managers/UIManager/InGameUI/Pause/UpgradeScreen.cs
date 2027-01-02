@@ -30,7 +30,7 @@ namespace ProjectRE
         private void Refresh()
         {
             PlayerController player = Managers.Instance.Player.CurrentPlayer;
-            _attackText.text = $"+{player.GetComponent<AgentMeleeHitHandler2D>().DamageBonus:0}";
+            _attackText.text = $"+{player.GetComponent<AgentAttackBox2D>().DamageBonus:0}";
             _maxHealthText.text = $"{player.Health.MaxHealth:0}";
         }
     }

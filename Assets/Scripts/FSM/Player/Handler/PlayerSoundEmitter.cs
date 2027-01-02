@@ -5,7 +5,7 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>Player의 상태 진입·이동·공격·피격·사망을 효과음으로 연결한다.</summary>
-    [RequireComponent(typeof(PlayerController), typeof(AgentMeleeHitHandler2D), typeof(Rigidbody2D))]
+    [RequireComponent(typeof(PlayerController), typeof(AgentAttackBox2D), typeof(Rigidbody2D))]
     public class PlayerSoundEmitter : MonoBehaviour
     {
         [SerializeField] private SoundCue _jump;
@@ -25,7 +25,7 @@ namespace ProjectRE
         [SerializeField, Min(0f)] private float _footstepMinSpeed = 0.5f;
 
         private PlayerController _controller;
-        private AgentMeleeHitHandler2D _hitHandler;
+        private AgentAttackBox2D _attackBox;
         private Rigidbody2D _body;
         private SoundManager _sound;
         private Dictionary<Type, SoundCue> _enterCues;
@@ -35,7 +35,7 @@ namespace ProjectRE
         private void Awake()
         {
             _controller = GetComponent<PlayerController>();
-            _hitHandler = GetComponent<AgentMeleeHitHandler2D>();
+            _attackBox = GetComponent<AgentAttackBox2D>();
             _body = GetComponent<Rigidbody2D>();
 
             // 첫 State 진입(PlayerController.Start)도 받도록 Awake에서 구독한다.
@@ -53,7 +53,7 @@ namespace ProjectRE
         // Health 초기화(AgentController.Awake)가 끝난 뒤 구독한다.
         private void Start()
         {
-            _hitHandler.Performed += OnAttackPerformed;
+            _attackBox.Performed += OnAttackPerformed;
             _footstepRelay.Stepped += OnFootstep;
             _controller.Health.Damaged += OnDamaged;
             _controller.Health.Died += OnDied;
@@ -62,7 +62,7 @@ namespace ProjectRE
         private void OnDestroy()
         {
             _controller.StateChanged -= OnStateChanged;
-            _hitHandler.Performed -= OnAttackPerformed;
+            _attackBox.Performed -= OnAttackPerformed;
             _footstepRelay.Stepped -= OnFootstep;
             _controller.Health.Damaged -= OnDamaged;
             _controller.Health.Died -= OnDied;

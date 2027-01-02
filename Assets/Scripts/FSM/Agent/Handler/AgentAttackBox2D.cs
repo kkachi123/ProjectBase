@@ -2,8 +2,8 @@ namespace ProjectRE
 {
     using UnityEngine;
 
-    /// <summary>data에 정의된 범위로 2D 근접 공격 처리.+ 범위 표시(Gizmos).</summary>
-    public class AgentMeleeHitHandler2D : MonoBehaviour
+    /// <summary>몸을 기준으로 잡은 사각형 안의 대상에게 피해와 넉백을 주고, 그 범위를 Gizmo로 표시한다.</summary>
+    public class AgentAttackBox2D : MonoBehaviour
     {
         [Tooltip("타격 사각형 안에서 피해·넉백 대상으로 조회할 Collider2D 레이어입니다.")]
         [SerializeField] private LayerMask _targetLayer;
@@ -49,15 +49,15 @@ namespace ProjectRE
                 Vector2 hitPoint = GetOverlapCenter(center, size, target.bounds);
                 bool damaged;
                 if (pushDirection is Vector2 push)
-                    damaged = AgentAttackHitUtility2D.ApplyWithKnockback(target, damage, push, knockbackMultiplier);
+                    damaged = DamageUtility2D.ApplyWithKnockback(target, damage, push, knockbackMultiplier);
                 else if (pushHorizontally)
                 {
                     float offsetX = target.bounds.center.x - transform.position.x;
                     float side = Mathf.Sign(offsetX == 0f ? transform.localScale.x : offsetX);
-                    damaged = AgentAttackHitUtility2D.ApplyWithKnockback(target, damage, Vector2.right * side, knockbackMultiplier);
+                    damaged = DamageUtility2D.ApplyWithKnockback(target, damage, Vector2.right * side, knockbackMultiplier);
                 }
                 else
-                    damaged = AgentAttackHitUtility2D.Apply(target, damage, transform.position, knockbackMultiplier);
+                    damaged = DamageUtility2D.Apply(target, damage, transform.position, knockbackMultiplier);
 
                 if (!damaged) continue;
                 landed = true;

@@ -3,30 +3,30 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>Player 적중을 히트 스톱과 화면 흔들림으로, 피격을 화면 흔들림으로 연결한다.</summary>
-    [RequireComponent(typeof(PlayerController), typeof(AgentMeleeHitHandler2D))]
+    [RequireComponent(typeof(PlayerController), typeof(AgentAttackBox2D))]
     public class PlayerHitFeedback : MonoBehaviour
     {
         [SerializeField] private HitFeedbackSettings _settings;
 
-        private AgentMeleeHitHandler2D _hitHandler;
+        private AgentAttackBox2D _attackBox;
         private PlayerController _controller;
 
         private void Awake()
         {
-            _hitHandler = GetComponent<AgentMeleeHitHandler2D>();
+            _attackBox = GetComponent<AgentAttackBox2D>();
             _controller = GetComponent<PlayerController>();
         }
 
         // Health 초기화(AgentController.Awake)가 끝난 뒤 구독한다.
         private void Start()
         {
-            _hitHandler.HitLanded += OnHitLanded;
+            _attackBox.HitLanded += OnHitLanded;
             _controller.Health.Damaged += OnDamaged;
         }
 
         private void OnDestroy()
         {
-            _hitHandler.HitLanded -= OnHitLanded;
+            _attackBox.HitLanded -= OnHitLanded;
             _controller.Health.Damaged -= OnDamaged;
         }
 

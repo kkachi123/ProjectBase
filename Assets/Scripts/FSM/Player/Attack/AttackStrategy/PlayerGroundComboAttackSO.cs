@@ -15,7 +15,7 @@ namespace ProjectRE
         private GroundedMotor2D _motor;
         private IAgentCombatInput _combatInput;
         private IComboAnimation _animator;
-        private AgentMeleeHitHandler2D _hitHandler;
+        private AgentAttackBox2D _attackBox;
         private IAbilityQuery _abilities;
         private int _lastStep;
         private float _endedTime;
@@ -25,7 +25,7 @@ namespace ProjectRE
             _motor = context.Motor;
             _combatInput = context.CombatInput;
             _animator = context.Animator;
-            _hitHandler = context.HitHandler;
+            _attackBox = context.AttackBox;
             _abilities = context.Abilities;
         }
 
@@ -50,8 +50,8 @@ namespace ProjectRE
         {
             _lastStep = attackStep;
             AttackHitData hit = Hits[attackStep - 1];
-            _hitHandler.SetPreviewData(hit);
-            _hitHandler.PerformAttack(hit);
+            _attackBox.SetPreviewData(hit);
+            _attackBox.PerformAttack(hit);
         }
 
         /// <summary>콤보 입력·미소비 Trigger·범위 표시 정리.</summary>
@@ -59,7 +59,7 @@ namespace ProjectRE
         {
             _endedTime = Time.time;
             _combatInput.OnAttackRequested -= HandleComboInput;
-            _hitHandler.ClearPreview();
+            _attackBox.ClearPreview();
             _animator.ResetComboTrigger();
         }
 

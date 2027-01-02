@@ -42,14 +42,14 @@ namespace ProjectRE
         /// <summary>장착 SO를 개체별로 복제·주입 후 역할 등록. 원본 설정 변경은 다음 초기화부터 반영.</summary>
         public void Initialize(
             GroundDetector groundDetector, Stamina stamina, GroundedMotor2D motor,
-            IAgentCombatInput combatInput, IComboAnimation animator, AgentMeleeHitHandler2D hitHandler,
+            IAgentCombatInput combatInput, IComboAnimation animator, AgentAttackBox2D attackBox,
             IAbilityQuery abilities)
         {
             _groundDetector = groundDetector;
             _stamina = stamina;
             _animator = animator;
 
-            var context = new PlayerAttackContext(motor, combatInput, animator, hitHandler, groundDetector, abilities);
+            var context = new PlayerAttackContext(motor, combatInput, animator, attackBox, groundDetector, abilities);
             foreach (AttackDefinition definition in _attackDefinitions)
             {
                 PlayerAttackSO strategy = CreateRuntimeAttack(definition.Attack);

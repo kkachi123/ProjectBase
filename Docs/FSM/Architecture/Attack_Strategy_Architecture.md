@@ -246,8 +246,8 @@ flowchart LR
 ### 전략 실행
 
 - **지상 전략 공유:** Strike·JumpAttack은 방향 정렬·정지·타격 표시를 공유한다. JumpAttack은 보스가 준 콜백으로 공중 모션을 바꾸고, 바닥 접촉과 벽 감지는 `BodyTerrainProbe2D`에 맡긴다. 비행 몬스터 돌진·후퇴의 벽 거리 검사도 같은 Probe를 쓴다.
-- **적중 알림:** `AgentMeleeHitHandler2D`는 피해를 준 대상마다 `TargetHit`으로 맞은 위치를, 한 번이라도 맞으면 `HitLanded`를 알린다. 맞은 위치는 타격 범위와 대상 몸통이 겹친 부분의 가운데다. Player는 `PlayerHitImpact`가 위치마다 적중 효과를 만들고 `PlayerHitFeedback`이 히트 스톱과 화면 흔들림을 건다.
-- **지상 몬스터 모션 공유:** `GroundedMonsterMotionAttackSO`가 방향 정렬, 정지, 공격 모션의 시작과 종료를 맡는다. `GroundedMonsterMeleeAttackSO`는 근접 타격과 범위 표시를, `GroundedMonsterProjectileAttackSO`는 생성 위치와 발사 방향을 정한다. 투사체의 피해 대상은 `AgentMeleeHitHandler2D.TargetLayer`를, 벽은 `ProjectileDataSO.ObstacleMask`를 쓴다.
+- **적중 알림:** `AgentAttackBox2D`는 피해를 준 대상마다 `TargetHit`으로 맞은 위치를, 한 번이라도 맞으면 `HitLanded`를 알린다. 맞은 위치는 타격 범위와 대상 몸통이 겹친 부분의 가운데다. Player는 `PlayerHitImpact`가 위치마다 적중 효과를 만들고 `PlayerHitFeedback`이 히트 스톱과 화면 흔들림을 건다.
+- **지상 몬스터 모션 공유:** `GroundedMonsterMotionAttackSO`가 방향 정렬, 정지, 공격 모션의 시작과 종료를 맡는다. `GroundedMonsterMeleeAttackSO`는 근접 타격과 범위 표시를, `GroundedMonsterProjectileAttackSO`는 생성 위치와 발사 방향을 정한다. 투사체의 피해 대상은 `AgentAttackBox2D.TargetLayer`를, 벽은 `ProjectileDataSO.ObstacleMask`를 쓴다.
 - **몬스터 투사체 발사:** `GroundedMonsterProjectileAttackSO`와 `FlyingProjectileAttackSO`는 위치와 방향만 정하고, 만들어 쏘는 일은 `ProjectileLauncher2D`가 맡는다. 관계는 [투사체 구조](Projectile_Pooling_Architecture.md#클래스-관계)에 있다.
 - **지상 타격 번호:** `GroundedMonsterMeleeAttackSO`는 Event 번호를 `Hits`의 순서로 쓴다. 한 클립에 여러 타격을 둘 수 있다.
 - **지상 돌진:** `GroundedMonsterRushAttackSO`가 근접 공격을 상속한다. 시작할 때 방향을 고정하고, 준비 클립의 1번 Event에서 달리기 시작해 멈추면 상위의 타격으로 끝낸다. 벽과 낭떠러지는 `GroundedMonsterMovementHandler2D.Move`가 판단한다. 공용 지상 Animator의 `AttackPhase`(준비 0, 돌진 1, 마무리 2)로 Attack2, Attack2_Rush, Attack2_End를 넘긴다.
@@ -366,7 +366,7 @@ classDiagram
     GroundedBossJumpAttackSO --> BossShockwaveFollowUpSO : 착지할 때 실행
     BossShockwaveFollowUpSO --> GroundShockwave2D : 양옆에 하나씩 생성
     GroundShockwave2D --> DamageZone2D : 번지는 동안 열기
-    DamageZone2D --> AgentAttackHitUtility2D : 피해 적용
+    DamageZone2D --> DamageUtility2D : 피해 적용
 ```
 
 [GroundedBossJumpAttackSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/GroundedBossJumpAttackSO.cs) · [BossShockwaveFollowUpSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/FollowUp/BossShockwaveFollowUpSO.cs) · [GroundShockwave2D](../../../Assets/Scripts/Projectile/GroundShockwave2D.cs) · [DamageZone2D](../../../Assets/Scripts/Projectile/DamageZone2D.cs)
@@ -382,13 +382,13 @@ config:
 classDiagram
     direction LR
     RootedBossStrikeSO --> TwoHandedBossAnimator : 치는 손 선택
-    RootedBossStrikeSO --> AgentMeleeHitHandler2D : 구간마다 범위 판정
+    RootedBossStrikeSO --> AgentAttackBox2D : 구간마다 범위 판정
     RootedBossStrikeSO --> BossFloorCurrentFollowUpSO : 주먹이 닿을 때 실행
     RootedBossStrikeSO --> BossEncounter : 적중 이펙트가 따라갈 Player 위치
     BossFloorCurrentFollowUpSO --> AgentProjectile2D : 양옆에 하나씩 생성
 ```
 
-[RootedBossStrikeSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/RootedBossStrikeSO.cs) · [BossFloorCurrentFollowUpSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/FollowUp/BossFloorCurrentFollowUpSO.cs) · [TwoHandedBossAnimator](../../../Assets/Scripts/FSM/Boss/Rooted/Controller/TwoHandedBossAnimator.cs) · [AgentMeleeHitHandler2D](../../../Assets/Scripts/FSM/Agent/Handler/AgentMeleeHitHandler2D.cs) · [AgentProjectile2D](../../../Assets/Scripts/Projectile/AgentProjectile2D.cs)
+[RootedBossStrikeSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/RootedBossStrikeSO.cs) · [BossFloorCurrentFollowUpSO](../../../Assets/Scripts/FSM/Boss/Attack/AttackStrategy/FollowUp/BossFloorCurrentFollowUpSO.cs) · [TwoHandedBossAnimator](../../../Assets/Scripts/FSM/Boss/Rooted/Controller/TwoHandedBossAnimator.cs) · [AgentAttackBox2D](../../../Assets/Scripts/FSM/Agent/Handler/AgentAttackBox2D.cs) · [AgentProjectile2D](../../../Assets/Scripts/Projectile/AgentProjectile2D.cs)
 
 ## 확장
 

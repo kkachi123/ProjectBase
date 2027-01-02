@@ -66,7 +66,7 @@ config:
 classDiagram
     direction LR
     BoxAttackRangeEditor --> AttackBoxGeometry2D : 편집 범위
-    AgentMeleeHitHandler2D --> AttackBoxGeometry2D : 실행 판정
+    AgentAttackBox2D --> AttackBoxGeometry2D : 실행 판정
     FlyingFrameRushAttackSO --> AttackBoxGeometry2D : 실행 판정
     MonsterAttackRangeGizmo --> MonsterAttackSO : 시작 거리
     BossAttackRangeGizmo --> BossAttackHandler : 거리 구간

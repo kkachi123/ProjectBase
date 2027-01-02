@@ -3,19 +3,19 @@ namespace ProjectRE
     using UnityEngine;
 
     /// <summary>월드 상태의 강화 조각 수치를 합쳐 Player 최대 체력과 근접 피해 보정값에 반영한다.</summary>
-    [RequireComponent(typeof(Health), typeof(AgentMeleeHitHandler2D))]
+    [RequireComponent(typeof(Health), typeof(AgentAttackBox2D))]
     public class PlayerUpgradeApplier : MonoBehaviour
     {
         [SerializeField] private UpgradeCatalog _catalog;
 
         private Health _health;
-        private AgentMeleeHitHandler2D _hitHandler;
+        private AgentAttackBox2D _attackBox;
         private float _appliedMaxHealthBonus;
 
         private void Awake()
         {
             _health = GetComponent<Health>();
-            _hitHandler = GetComponent<AgentMeleeHitHandler2D>();
+            _attackBox = GetComponent<AgentAttackBox2D>();
         }
 
         // 체력 초기화(AgentController.Awake)가 끝난 뒤 반영한다.
@@ -41,7 +41,7 @@ namespace ProjectRE
                 maxHealthBonus += definition.MaxHealthBonus;
             }
 
-            _hitHandler.DamageBonus = attackBonus;
+            _attackBox.DamageBonus = attackBonus;
 
             // 조각은 잃지 않으므로 늘어난 보너스만 더한다.
             if (maxHealthBonus > _appliedMaxHealthBonus)

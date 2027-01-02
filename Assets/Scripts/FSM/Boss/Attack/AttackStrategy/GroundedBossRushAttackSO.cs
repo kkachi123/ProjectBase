@@ -96,7 +96,7 @@ namespace ProjectRE
                 LeaveTrail();
 
             if (!_hasLanded)
-                _hasLanded = HitHandler.PerformAttack(Hits[_phase == RushPhase.Run ? 0 : 1]);
+                _hasLanded = AttackBox.PerformAttack(Hits[_phase == RushPhase.Run ? 0 : 1]);
         }
 
         private void LeaveTrail()

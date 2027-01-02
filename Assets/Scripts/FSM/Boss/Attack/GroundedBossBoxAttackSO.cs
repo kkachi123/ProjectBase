@@ -12,7 +12,7 @@ namespace ProjectRE
 
         AttackBoxOffsetMode IAttackBoxSource.BoxOffsetMode => AttackBoxOffsetMode.MirrorHorizontal;
 
-        protected AgentMeleeHitHandler2D HitHandler { get; private set; }
+        protected AgentAttackBox2D AttackBox { get; private set; }
         protected GroundedMotor2D Motor { get; private set; }
         private protected BossEncounter Encounter { get; private set; }
         private bool _hitApplied;
@@ -22,7 +22,7 @@ namespace ProjectRE
         {
             var grounded = (GroundedBossAttackContext)context;
             Motor = grounded.Motor;
-            HitHandler = grounded.HitHandler;
+            AttackBox = grounded.AttackBox;
             Encounter = grounded.Encounter;
             InitializeGrounded(grounded);
         }
@@ -32,7 +32,7 @@ namespace ProjectRE
         protected sealed override void OnBegin(float direction)
         {
             Motor.Move(Vector2.right * direction, 0f);
-            HitHandler.SetPreviewData(FirstHit);
+            AttackBox.SetPreviewData(FirstHit);
             _hitApplied = false;
             OnPrepare();
         }
@@ -41,7 +41,7 @@ namespace ProjectRE
 
         protected void ApplyHit()
         {
-            HitHandler.PerformAttack(FirstHit);
+            AttackBox.PerformAttack(FirstHit);
             PlayImpact();
         }
 
@@ -53,7 +53,7 @@ namespace ProjectRE
                 return false;
 
             _hitApplied = true;
-            HitHandler.PerformAttack(FirstHit, knockbackMultiplier, pushHorizontally);
+            AttackBox.PerformAttack(FirstHit, knockbackMultiplier, pushHorizontally);
             PlayImpact();
             return true;
         }
@@ -87,7 +87,7 @@ namespace ProjectRE
         public override void End()
         {
             Motor.StopHorizontal();
-            HitHandler.ClearPreview();
+            AttackBox.ClearPreview();
         }
     }
 }

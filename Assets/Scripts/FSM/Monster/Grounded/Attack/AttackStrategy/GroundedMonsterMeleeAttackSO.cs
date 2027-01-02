@@ -6,21 +6,21 @@ namespace ProjectRE
     [CreateAssetMenu(fileName = "MonsterMeleeAttack", menuName = "ProjectRE/Monster/Attack/Melee")]
     public class GroundedMonsterMeleeAttackSO : GroundedMonsterMotionAttackSO, IAttackBoxSource
     {
-        private AgentMeleeHitHandler2D _hitHandler;
+        private AgentAttackBox2D _attackBox;
 
         AttackBoxOffsetMode IAttackBoxSource.BoxOffsetMode => AttackBoxOffsetMode.MirrorHorizontal;
 
         public override void Initialize(GroundedMonsterAttackContext context, int animatorAttackType)
         {
             base.Initialize(context, animatorAttackType);
-            _hitHandler = context.HitHandler;
+            _attackBox = context.AttackBox;
         }
 
         /// <summary>공격 모션과 함께 범위 표시 시작.</summary>
         public override void Begin()
         {
             base.Begin();
-            _hitHandler.SetPreviewData(FirstHit);
+            _attackBox.SetPreviewData(FirstHit);
         }
 
         /// <summary>공격 모션의 타격 Event 번호에 해당하는 항목으로 타격.</summary>
@@ -29,15 +29,15 @@ namespace ProjectRE
             if (Status != GroundedMonsterAttackStatus.Attacking)
                 return;
 
-            _hitHandler.SetPreviewData(Hits[intParameter]);
-            _hitHandler.PerformAttack(Hits[intParameter]);
+            _attackBox.SetPreviewData(Hits[intParameter]);
+            _attackBox.PerformAttack(Hits[intParameter]);
         }
 
         /// <summary>모션 정리와 함께 범위 표시 해제.</summary>
         public override void End()
         {
             base.End();
-            _hitHandler.ClearPreview();
+            _attackBox.ClearPreview();
         }
     }
 }

@@ -7,18 +7,18 @@ namespace ProjectRE
         public GroundedMovementHandler2D Movement { get; }
         public GroundedMonsterTargetHandler Target { get; }
         public GroundedMonsterAnimator Animator { get; }
-        public AgentMeleeHitHandler2D HitHandler { get; }
+        public AgentAttackBox2D AttackBox { get; }
         public float ArrivalDistance { get; }
 
         public GroundedMonsterAttackContext(GroundedMotor2D motor, GroundedMovementHandler2D movement,
-            GroundedMonsterTargetHandler target, GroundedMonsterAnimator animator, AgentMeleeHitHandler2D hitHandler,
+            GroundedMonsterTargetHandler target, GroundedMonsterAnimator animator, AgentAttackBox2D attackBox,
             float arrivalDistance)
         {
             Motor = motor;
             Movement = movement;
             Target = target;
             Animator = animator;
-            HitHandler = hitHandler;
+            AttackBox = attackBox;
             ArrivalDistance = arrivalDistance;
         }
     }

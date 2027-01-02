@@ -25,7 +25,7 @@
 | `PlayerEquipmentApplier` | `Progression/Equipment` | Player Prefab. 시작과 `World.Changed` 때 장착 장비 수치를 반영하며 같은 보너스를 두 번 더하지 않는다 |
 | `ProgressNotifications` | `Progression` | 획득 지점의 알림 문구를 HUD 알림으로 전달(`Managers.Notifications`) |
 | `SoundCue`·`SoundManager`·`SceneBgm` | `Managers/SoundManager` | Cue 데이터, 배경음·효과음 재생과 채널 음량(`SetVolume`), Scene 시작 배경음 |
-| `PlayerSoundEmitter` | `FSM/Player/Handler` | 점프·Dash(`AgentController.StateChanged`), 휘두르기·적중(`AgentMeleeHitHandler2D.Performed`·`HitLanded`), 피격·사망(`Health`) |
+| `PlayerSoundEmitter` | `FSM/Player/Handler` | 점프·Dash(`AgentController.StateChanged`), 휘두르기·적중(`AgentAttackBox2D.Performed`·`HitLanded`), 피격·사망(`Health`) |
 | `HitStopService`·`HitFeedbackSettings` | `Managers/HitFeedback` | 히트 스톱 실행과 타격감 수치. 끝날 때 배속이 자신이 설정한 값일 때만 1로 되돌린다 |
 | `CameraShake` | `Managers/CameraManager` | `CameraFollow2D` 뒤(실행 순서 100)에 줄어드는 오프셋을 더한다. 요청은 `CameraManager.Shake` |
 | `PlayerHitFeedback` | `FSM/Player/Handler` | 적중 시 히트 스톱, 사망이 아닌 피격 시 화면 흔들림 |

@@ -53,7 +53,7 @@ namespace ProjectRE
         private void TryHit(Collider2D other)
         {
             if ((_targetMask.value & (1 << other.gameObject.layer)) != 0
-                && AgentAttackHitUtility2D.Apply(other, _damage, transform.position, _knockbackMultiplier))
+                && DamageUtility2D.Apply(other, _damage, transform.position, _knockbackMultiplier))
                 TargetHit?.Invoke(other.transform);
         }
     }

@@ -25,10 +25,10 @@ namespace ProjectRE
 
         /// <summary>장착 SO를 개체별로 복제·주입. 재활성화 때 재생성하지 않음.</summary>
         public void Initialize(GroundedMotor2D motor, GroundedMovementHandler2D movement,
-            GroundedMonsterTargetHandler target, GroundedMonsterAnimator animator, AgentMeleeHitHandler2D hitHandler, float arrivalDistance)
+            GroundedMonsterTargetHandler target, GroundedMonsterAnimator animator, AgentAttackBox2D attackBox, float arrivalDistance)
         {
             _target = target;
-            var context = new GroundedMonsterAttackContext(motor, movement, target, animator, hitHandler, arrivalDistance);
+            var context = new GroundedMonsterAttackContext(motor, movement, target, animator, attackBox, arrivalDistance);
             foreach (AttackDefinition definition in _attackDefinitions)
             {
                 var strategy = RegisterSelectableAttack(definition.Attack, definition.AnimatorAttackType, _cooldown);

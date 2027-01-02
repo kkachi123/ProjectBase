@@ -103,7 +103,7 @@ namespace ProjectRE
             if ((_targetMask.value & layer) == 0 || !other.TryGetComponent<IDamageable>(out _))
                 return;
 
-            AgentAttackHitUtility2D.Apply(other, _damage, _origin);
+            DamageUtility2D.Apply(other, _damage, _origin);
             PlayHitSound();
             BeginDeath();
         }

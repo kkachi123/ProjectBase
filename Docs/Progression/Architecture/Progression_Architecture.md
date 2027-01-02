@@ -111,7 +111,7 @@ flowchart LR
     WS -- "Changed · 시작" --> PUA["PlayerUpgradeApplier<br>Player Prefab"]
     PUA -- Id 조회 --> UC[UpgradeCatalog] --> UD[UpgradeDefinition]
     PUA --> HP["Health 최대치"]
-    PUA --> AT["AgentMeleeHitHandler2D 피해 보정"]
+    PUA --> AT["AgentAttackBox2D 피해 보정"]
 ```
 
 | 구성 | 위치 | 책임 |

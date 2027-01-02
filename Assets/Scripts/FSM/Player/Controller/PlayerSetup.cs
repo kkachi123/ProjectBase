@@ -7,7 +7,7 @@ namespace ProjectRE
     /// <summary>Player의 입력·이동·공격 부품을 조립하고 Factory에 전달한다.</summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(AgentImpactHandler), typeof(PlayerAnimator), typeof(PlayerInput))]
-    [RequireComponent(typeof(AgentMeleeHitHandler2D), typeof(Stamina), typeof(PlayerDashHandler2D))]
+    [RequireComponent(typeof(AgentAttackBox2D), typeof(Stamina), typeof(PlayerDashHandler2D))]
     [RequireComponent(typeof(WallDetector), typeof(PlayerJumpRise2D), typeof(FallSpeedLimiter2D))]
     [RequireComponent(typeof(GroundDetector), typeof(GroundedMotor2D), typeof(PlayerAttackHandler))]
     public sealed class PlayerSetup : MonoBehaviour
@@ -44,7 +44,7 @@ namespace ProjectRE
             wallSlide.SlideStarted += _ => dash.ResetAirDashCount();
             GetComponent<AgentImpactHandler>().Initialize(motor, _motorData.knockbackForce);
             IAbilityQuery abilities = Managers.Instance.World;
-            attack.Initialize(ground, stamina, motor, input, animator, GetComponent<AgentMeleeHitHandler2D>(), abilities);
+            attack.Initialize(ground, stamina, motor, input, animator, GetComponent<AgentAttackBox2D>(), abilities);
 
             var states = new PlayerStateFactory().CreateStates(new PlayerStateFactoryData
             {

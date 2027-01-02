@@ -56,7 +56,7 @@ namespace ProjectRE
             if (hitTarget)
             {
                 _hitConsumed = true;
-                AgentAttackHitUtility2D.Apply(target.collider, Hits[0].damage, Context.Owner.position);
+                DamageUtility2D.Apply(target.collider, Hits[0].damage, Context.Owner.position);
             }
             bool blocked = wallDistance < step && !TryContinueWhenBlocked();
             if (stopsAtTarget || blocked || _remaining <= 0.001f)

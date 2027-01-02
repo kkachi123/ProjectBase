@@ -5,7 +5,7 @@ namespace ProjectRE
 
     /// <summary>지상 보스의 이동 부품·전략·Factory를 공용 보스 실행에 연결한다.</summary>
     [RequireComponent(typeof(GroundedBossAnimator), typeof(GroundedMotor2D), typeof(GroundDetector))]
-    [RequireComponent(typeof(AgentMeleeHitHandler2D), typeof(Collider2D), typeof(BossEncounter))]
+    [RequireComponent(typeof(AgentAttackBox2D), typeof(Collider2D), typeof(BossEncounter))]
     [RequireComponent(typeof(BossAttackHandler), typeof(BossEngagement))]
     public sealed class GroundedBossCombatSetup : BossCombatSetup
     {
@@ -26,7 +26,7 @@ namespace ProjectRE
             animator.Initialize();
             encounter.Initialize(body);
             attack.Initialize(animator, new GroundedBossAttackContext(transform, encounter, health, motor, ground, body,
-                GetComponent<AgentMeleeHitHandler2D>(), animator.SetJumpAirborne, animator.SetTravelLanding,
+                GetComponent<AgentAttackBox2D>(), animator.SetJumpAirborne, animator.SetTravelLanding,
                 animator.SetAttackStep, _projectilePathIndicator));
 
             var states = new BossStateFactory().CreateStates(new BossStateData(animator, motor)

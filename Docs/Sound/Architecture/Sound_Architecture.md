@@ -33,7 +33,7 @@ flowchart LR
 flowchart LR
     subgraph P["Player"]
         PC["PlayerController<br>StateChanged"] --> PSE[PlayerSoundEmitter]
-        PH["AgentMeleeHitHandler2D<br>Performed"] --> PSE
+        PH["AgentAttackBox2D<br>Performed"] --> PSE
         PHP["Health<br>Damaged · Died"] --> PSE
         FR["AnimationFootstepRelay<br>Stepped"] --> PSE
     end

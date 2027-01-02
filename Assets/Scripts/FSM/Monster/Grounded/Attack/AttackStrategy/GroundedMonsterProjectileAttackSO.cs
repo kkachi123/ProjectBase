@@ -15,7 +15,7 @@ namespace ProjectRE
         public override void Initialize(GroundedMonsterAttackContext context, int animatorAttackType)
         {
             base.Initialize(context, animatorAttackType);
-            _targetMask = context.HitHandler.TargetLayer;
+            _targetMask = context.AttackBox.TargetLayer;
         }
 
         /// <summary>대상을 향해 돌아선 뒤 생성 위치에서 대상까지의 방향을 고정한다.</summary>

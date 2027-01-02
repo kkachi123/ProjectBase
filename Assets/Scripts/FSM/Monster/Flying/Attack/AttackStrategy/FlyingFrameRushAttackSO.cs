@@ -44,7 +44,7 @@ namespace ProjectRE
             {
                 if (!target.transform.IsChildOf(Context.Owner)
                     && target.TryGetComponent<IDamageable>(out var damageable) && _hitTargets.Add(damageable))
-                    AgentAttackHitUtility2D.Apply(target, hit.damage, Context.Owner.position);
+                    DamageUtility2D.Apply(target, hit.damage, Context.Owner.position);
             }
         }
 
