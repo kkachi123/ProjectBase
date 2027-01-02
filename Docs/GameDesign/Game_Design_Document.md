@@ -236,7 +236,7 @@ MVP 시스템의 동작 기준이다. 구현 구조는 [진행 시스템 구조]
 | 안내 NPC | Cave `ArmoredWarrior` | 직접 제작한 사제로 교체 완료 |
 | 함정 | 기존 Prefab | 가시와 성 함정 그림은 직접 제작. 나머지는 유지 |
 | UI | Artsystack, RPG Icons, Noto Sans KR | 유지 |
-| 배경음·효과음 | [사운드 진행 현황](../Sound/Sound_Progress.md#에셋-위치) | 지역·신규 보스 배경음과 기믹 효과음 선택 완료. 보스전 사운드는 연결했고, 지역 배경음과 기믹 효과음은 7단계에서 연결한다 |
+| 배경음·효과음 | [사운드 진행 현황](../Sound/Sound_Progress.md#에셋-위치) | 지역·신규 보스 배경음과 기믹 효과음 선택 완료. 보스전 사운드는 연결했고, 지역 배경음과 기믹 효과음은 6단계에서 연결한다 |
 
 - 쓰지 않는 에셋: NovaDevs(`Art/Map/RandomMap/Terrain`의 Nova 타일 포함), RPG&Fantasy Mobile GUI. 고해상도 그림체라 캐릭터와 맞지 않는다. Mossy Cavern도 같은 이유로 쓰지 않는다.
 - **픽셀 크기:** 직접 제작한 맵과 캐릭터는 PPU 32로 맞춘다. 기존 몬스터는 PPU 20이며 차이를 허용한다. 기준은 [캐릭터 에셋 기준](World_Design.md#캐릭터-에셋-기준)을 따른다.

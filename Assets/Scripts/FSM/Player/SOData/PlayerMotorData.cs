@@ -31,11 +31,15 @@ namespace ProjectRE
         [Min(0)] public int maxAirDashCount = 1;
 
         [Header("Wall Settings")]
+        [Tooltip("벽 타기를 할 수 있는 레이어입니다. 막기만 하는 벽은 여기에 없는 레이어에 둡니다.")]
+        public LayerMask climbableLayers;
         [Tooltip("벽에 붙어 내려가는 속도입니다.")]
         [Min(0f)] public float wallSlideSpeed = 2f;
         [Tooltip("벽 점프로 벽 반대쪽으로 밀려나는 속도입니다.")]
         [Min(0f)] public float wallJumpHorizontalSpeed = 5f;
         [Tooltip("벽 점프 직후 방향 입력을 무시하는 시간(초)입니다. 벽 쪽 키를 누른 채 뛰어도 벽에서 떨어지게 합니다.")]
         [Min(0f)] public float wallJumpSteeringLockTime = 0.2f;
+        [Tooltip("벽에서 떨어진 뒤 이 시간(초) 안에는 벽 점프할 수 있습니다.")]
+        [Min(0f)] public float wallJumpGraceTime = 0.12f;
     }
 }

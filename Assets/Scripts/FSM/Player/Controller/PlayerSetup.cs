@@ -39,7 +39,7 @@ namespace ProjectRE
             jumpRise.Initialize(_motorData, input);
             health.Damaged += jumpRise.Stop;
             var wallSlide = new WallSlideHandler2D(_motorData, motor, ground, wallDetector, input);
-            var wallJump = new WallJumpHandler2D(_motorData, motor, jumpRise, ground);
+            var wallJump = new WallJumpHandler2D(_motorData, motor, jumpRise);
             wallSlide.SlideStarted += wallJump.HandleSlideStarted;
             wallSlide.SlideStarted += _ => dash.ResetAirDashCount();
             GetComponent<AgentImpactHandler>().Initialize(motor, _motorData.knockbackForce);
@@ -58,6 +58,7 @@ namespace ProjectRE
                 JumpRise = jumpRise,
                 JumpRequests = new JumpRequestBuffer(_motorData, input),
                 LedgeJumpGrace = new LedgeJumpGrace(_motorData, ground, jumpRise),
+                WallJumpGrace = new WallJumpGrace(_motorData, wallSlide, jumpRise),
                 DashInput = input,
                 DashHandler = dash,
                 WallSlideHandler = wallSlide,

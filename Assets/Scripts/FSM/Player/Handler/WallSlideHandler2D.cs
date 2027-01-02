@@ -16,6 +16,8 @@ namespace ProjectRE
 
         /// <summary>벽에 붙은 순간 벽의 방향(오른쪽 1, 왼쪽 -1)을 전달한다.</summary>
         public event Action<float> SlideStarted;
+        /// <summary>벽에서 떨어진 순간을 전달한다.</summary>
+        public event Action SlideEnded;
 
         public WallSlideHandler2D(PlayerMotorData motorData, GroundedMotor2D motor, GroundDetector groundDetector,
             WallDetector wallDetector, IAgentMovementInput movementInput)
@@ -33,7 +35,7 @@ namespace ProjectRE
             float input = _movementInput.GetMovementInput().x;
             return input != 0f
                 && !_groundDetector.IsGrounded
-                && _wallDetector.IsTouchingWall(Mathf.Sign(input));
+                && _wallDetector.IsTouchingWall(Mathf.Sign(input), _motorData.climbableLayers);
         }
 
         public void BeginSlide()
@@ -42,6 +44,8 @@ namespace ProjectRE
             SlideStarted?.Invoke(_wallDirection);
             ExecuteSlide();
         }
+
+        public void EndSlide() => SlideEnded?.Invoke();
 
         /// <summary>벽 쪽으로 밀어 접촉을 유지하며 일정한 속도로 내려간다.</summary>
         public void ExecuteSlide()

@@ -19,6 +19,7 @@
         public PlayerJumpRise2D JumpRise { get; set; }
         public JumpRequestBuffer JumpRequests { get; set; }
         public LedgeJumpGrace LedgeJumpGrace { get; set; }
+        public WallJumpGrace WallJumpGrace { get; set; }
         public IAgentDashInput DashInput { get; set; }
         public PlayerDashHandler2D DashHandler { get; set; }
         public WallSlideHandler2D WallSlideHandler { get; set; }
@@ -49,7 +50,7 @@
             ITransitionRule Dash() =>
                 new AbilityGatedTransition(new DashTransition(data.DashInput, data.DashHandler), data.Abilities, data.DashAbility);
 
-            // 벽 점프는 벽에 붙은 상태에서만 시작하므로 벽 붙기만 해금 조건으로 막는다.
+            // 벽 점프는 벽에 붙은 뒤에만 시작하므로 벽 붙기만 해금 조건으로 막는다.
             // 방향 입력을 무시하는 동안에는 방금 찬 벽에 다시 붙지 않는다.
             ITransitionRule WallSlide() => new AbilityGatedTransition(
                 new ConditionTransition(typeof(WallSlideState), () => !data.WallJumpHandler.IsSteeringLocked && data.WallSlideHandler.CanSlide()),
@@ -81,6 +82,7 @@
             fall.AddTransition(new GetHitTransition(data.Health));
             fall.AddTransition(Dash());
             fall.AddTransition(new JumpTransition(data.JumpRequests, data.LedgeJumpGrace.IsActive, typeof(JumpState)));
+            fall.AddTransition(new JumpTransition(data.JumpRequests, data.WallJumpGrace.IsActive, typeof(WallJumpState)));
             // 착지 시 수직 속도 오차 허용.
             fall.AddTransition(new ConditionTransition(typeof(GroundedState),
                 () => data.GroundDetector.IsGrounded && data.Motor.VerticalVelocity <= 0.01f));
@@ -89,7 +91,7 @@
 
             var wallSlide = states[typeof(WallSlideState)];
             wallSlide.AddTransition(new GetHitTransition(data.Health));
-            wallSlide.AddTransition(new JumpTransition(data.JumpRequests, data.WallJumpHandler.CanJump, typeof(WallJumpState)));
+            wallSlide.AddTransition(new JumpTransition(data.JumpRequests, () => true, typeof(WallJumpState)));
             wallSlide.AddTransition(new ConditionTransition(typeof(GroundedState), () => data.GroundDetector.IsGrounded));
             wallSlide.AddTransition(new ConditionTransition(typeof(FallState), () => !data.WallSlideHandler.CanSlide()));
 

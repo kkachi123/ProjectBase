@@ -20,6 +20,10 @@ namespace ProjectRE
 
         protected override void OnExecute(float deltaTime) => _slideHandler.ExecuteSlide();
 
-        protected override void OnExit() => _animator.SetWallSlide(false);
+        protected override void OnExit()
+        {
+            _slideHandler.EndSlide();
+            _animator.SetWallSlide(false);
+        }
     }
 }

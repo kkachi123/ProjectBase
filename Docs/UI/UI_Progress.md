@@ -14,8 +14,8 @@ Title·HUD·일시정지·강화·대화·엔딩 화면의 개발·검증 상태
 | 보스 체력 바 | 완료 | 보스 Prefab의 `BossEngagement`가 교전 시작을 알리면 `BossHealthBarSource`가 `InGameUI.BossHealthBar`에 `BossProfile`의 이름과 `Health`를 넘긴다. 사망 1초 뒤와 보스 비활성화 때 숨긴다. |
 | 엔딩 | 완료 | `Play.unity` `UIRoot/EndingCanvas`(정렬 60, 불투명 검정 바탕). `EndRun` 뒤 `EndingScreen`이 입력을 막고 엔딩 배경음을 재생하며 Title로 버튼을 선택한다. |
 | 버튼 효과음 | 완료 | `UIButtonSound`가 선택 이동·결정에 `UI_Move`·`UI_Confirm`을 재생한다. 열 때 `UI_Pause`, `Esc`로 닫을 때와 강화 화면 뒤로 버튼은 `UI_Cancel`. Title 새 게임 확인 창 `Deny` 버튼도 `UI_Cancel`이다. |
-| 지도 화면 | 미시작 | 2차 6단계에서 방문한 맵, 현재 위치, 체크포인트를 보여 주는 화면을 만든다. 방문 기록은 [진행 시스템](../Progression/Progression_Progress.md)이 저장한다. |
-| 조작 키 안내 | 보류 | 화면에 키를 표시하는 방식을 우선 검토하고 모바일 조작과 함께 정한다. 그동안 사제 대사의 키 안내를 유지한다. |
+| 지도 화면 | 미시작 | 2차 7단계에서 방문한 맵, 현재 위치, 체크포인트를 보여 주는 화면을 만든다. 방문 기록은 [진행 시스템](../Progression/Progression_Progress.md)이 저장한다. |
+| 상호작용 표시·조작 안내 | 미시작 | 2차 7단계에서 만든다. 대상 위에 키와 동작을 띄우고, 처음 필요한 곳에서 조작을 알려 준다. [계획](../GameDesign/Work/Playthrough_Feedback_Plan.md#ui-단계로-넘긴-항목) |
 | 강화 단계 표시 | 미시작 | 우선순위는 낮다. 강화 화면에 검과 체력 그림을 두고, 조각을 얻을수록 검이 좋아지고 체력이 늘어나는 모습을 보여 준다. 할로우 나이트 인벤토리의 대못 강화와 가면 조각 구성을 참고한다. 무기 조각 3개(검 4단계), 체력 조각 8개가 기준이다. |
 | 옵션 창 | 미시작 | 2차 9단계에서 음량·해상도 조절과 설정 저장을 만든다. 음량 적용은 `SoundManager.SetVolume`으로 할 수 있다. 해상도는 Alt+Enter로 창 모드로 돌아올 때 전체 화면 크기가 남는 문제를 함께 다룬다. |
 | UI 디자인 수정 | 완료 | 4주 차 4단계. Title·HUD·일시정지·장비·대화·엔딩·로딩을 기사 컨셉의 배치·외형(Artsystack, `MenuButton`)으로 바꾸고 보스 체력 바를 추가했다. 1920×1080·1280×720에서 전체 흐름을 확인했다. [결과](Work/Result/UI_Design_Revision_Result.md) · [구조](Architecture/UI_Architecture.md) |

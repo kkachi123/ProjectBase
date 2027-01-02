@@ -32,7 +32,7 @@
         {
             Vector2 direction = transform.localScale.x > 0 ? Vector2.right : Vector2.left;
 
-            if (HasBlockingContact(direction, float.NegativeInfinity, includePassable: true))
+            if (HasBlockingContact(_contactFilter, direction, float.NegativeInfinity, includePassable: true))
                 return true;
 
             int hitCount = _bodyCollider.Cast(direction, _contactFilter, _castHits, _viewRange);
@@ -47,13 +47,17 @@
         }
 
         /// <summary>몸통 중심 높이 이상에서 해당 방향의 벽에 실제로 닿아 있는지 확인. direction은 오른쪽 1, 왼쪽 -1.</summary>
-        public bool IsTouchingWall(float direction) =>
-            HasBlockingContact(new Vector2(direction, 0f), _bodyCollider.bounds.center.y, includePassable: false);
+        public bool IsTouchingWall(float direction, LayerMask wallMask)
+        {
+            ContactFilter2D wallFilter = _contactFilter;
+            wallFilter.SetLayerMask(wallMask);
+            return HasBlockingContact(wallFilter, new Vector2(direction, 0f), _bodyCollider.bounds.center.y, includePassable: false);
+        }
 
         /// <summary>minHeight 이상의 높이에서 진행 방향을 향한 옆면 접촉 확인. 한쪽 방향 발판 옆면처럼 통과하는 접촉은 비활성 상태로 들어온다.</summary>
-        private bool HasBlockingContact(Vector2 direction, float minHeight, bool includePassable)
+        private bool HasBlockingContact(ContactFilter2D filter, Vector2 direction, float minHeight, bool includePassable)
         {
-            int contactCount = _bodyCollider.GetContacts(_contactFilter, _contacts);
+            int contactCount = _bodyCollider.GetContacts(filter, _contacts);
             for (int i = 0; i < contactCount; i++)
             {
                 ContactPoint2D contact = _contacts[i];

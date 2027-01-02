@@ -13,8 +13,8 @@
 | 클립 교체 | 완료 | 모든 Cue의 클립을 골랐다. Mushroom은 제작 전이라 `Mushroom_Attack`만 확인을 미뤘다. [결과](Work/Result/Sound_Reselection_Result.md) · [1차 교체 결과](../GameDesign/Work/Result/Replacement_Polish_Week4_Result.md) |
 | Cue 점검 창 | 완료 | `Window/Custom/Sound Cue Auditor`. [결과](Work/Result/Sound_Clip_Matching_Result.md) · [사용법](Architecture/Sound_Architecture.md#사용법) |
 | 피격 소리 정리 | 완료 | 맞은 쪽이 피격 타격음을 내고 처치 타격에도 낸다. [결과](Work/Result/Sound_Clip_Matching_Result.md) |
-| 추가 재생 지점 | 보류 | 톱날 회전음(맞는 클립 없음). 2차 완성본 뒤로 미뤘다. |
-| 지역·신규 보스 배경음 | 진행 중 | 곡과 음량을 정했고 숲과 보스 네 명의 곡을 연결했다. 왕과 거인의 곡은 반복용이 아니라 끝과 처음 사이에 2~3초 조용하다. 마을·성의 지역 배경음은 7단계에 연결한다. |
+| 추가 재생 지점 | 미시작 | 톱날 회전음은 맞는 클립을 찾아 6단계에 넣는다. [플레이에서 찾은 소리](../GameDesign/Work/Playthrough_Feedback_Plan.md#사운드-단계로-넘긴-항목)도 함께 연결한다. |
+| 지역·신규 보스 배경음 | 진행 중 | 곡과 음량을 정했고 숲과 보스 네 명의 곡을 연결했다. 왕과 거인의 곡은 반복용이 아니라 끝과 처음 사이에 2~3초 조용하다. 마을·성의 지역 배경음은 6단계에 연결한다. |
 | 신규 기믹·적·보스 효과음 | 진행 중 | 소리를 모두 골랐다. 유령·파란 마법사·흑기사와 보스 네 명의 효과음, 보스방의 장벽 소리를 연결했다. 나머지는 [효과음 구현·연결 계획](Work/Sound_Effect_Plan.md)에 따라 연결한다. |
 | 바닥별 발걸음 | 미시작 | 지금은 모든 맵에서 풀 밟는 소리가 난다. [바닥별 발걸음 구성](Work/Sound_Effect_Plan.md#바닥별-발걸음-구성)에 따라 풀·흙·돌·나무·물로 나눈다. 나무 발걸음 2개는 한 걸음씩 잘라야 한다. |
 | 음량 조절 화면 | 미시작 | 2차 9단계에 옵션 창에서 음량 저장과 함께 만든다. [UI 진행 현황](../UI/UI_Progress.md) |
