@@ -14,9 +14,10 @@ Title·HUD·일시정지·강화·대화·엔딩 화면의 개발·검증 상태
 | 보스 체력 바 | 완료 | 보스 Prefab의 `BossEngagement`가 교전 시작을 알리면 `BossHealthBarSource`가 `InGameUI.BossHealthBar`에 `BossProfile`의 이름과 `Health`를 넘긴다. 사망 1초 뒤와 보스 비활성화 때 숨긴다. |
 | 엔딩 | 완료 | `Play.unity` `UIRoot/EndingCanvas`(정렬 60, 불투명 검정 바탕). `EndRun` 뒤 `EndingScreen`이 입력을 막고 엔딩 배경음을 재생하며 Title로 버튼을 선택한다. |
 | 버튼 효과음 | 완료 | `UIButtonSound`가 선택 이동·결정에 `UI_Move`·`UI_Confirm`을 재생한다. 열 때 `UI_Pause`, `Esc`로 닫을 때와 강화 화면 뒤로 버튼은 `UI_Cancel`. Title 새 게임 확인 창 `Deny` 버튼도 `UI_Cancel`이다. |
-| 지도 화면 | 미시작 | 2차 7단계에서 방문한 맵, 현재 위치, 체크포인트를 보여 주는 화면을 만든다. 방문 기록은 [진행 시스템](../Progression/Progression_Progress.md)이 저장한다. |
-| 상호작용 표시·조작 안내 | 미시작 | 2차 7단계에서 만든다. 대상 위에 키와 동작을 띄우고, 처음 필요한 곳에서 조작을 알려 준다. [계획](../GameDesign/Work/Playthrough_Feedback_Plan.md#ui-단계로-넘긴-항목) |
-| 강화 단계 표시 | 미시작 | 우선순위는 낮다. 강화 화면에 검과 체력 그림을 두고, 조각을 얻을수록 검이 좋아지고 체력이 늘어나는 모습을 보여 준다. 할로우 나이트 인벤토리의 대못 강화와 가면 조각 구성을 참고한다. 무기 조각 3개(검 4단계), 체력 조각 8개가 기준이다. |
+| 지도 화면 | 미시작 | 방문한 맵, 현재 위치, 체크포인트를 보여 준다. [계획](Work/Second_Build_UI_Plan.md#4단계-지도) |
+| 상호작용 표시·조작 안내 | 미시작 | 대상 위에 키와 동작을 띄우고, 처음 필요한 곳에서 조작을 알려 준다. [계획](Work/Second_Build_UI_Plan.md#3단계-조작-안내와-대화창) |
+| HUD 정리 | 미시작 | 스태미나를 없애고, 최대 체력만큼 길어지는 체력바와 보스 등장 연출을 만든다. [계획](Work/Second_Build_UI_Plan.md#1단계-hud-정리) |
+| 강화 단계 표시 | 미시작 | 기사, 검, 보석, 능력으로 강해진 모습을 보여 준다. [계획](Work/Second_Build_UI_Plan.md#2단계-강화-화면) |
 | 옵션 창 | 미시작 | 2차 9단계에서 음량·해상도 조절과 설정 저장을 만든다. 음량 적용은 `SoundManager.SetVolume`으로 할 수 있다. 해상도는 Alt+Enter로 창 모드로 돌아올 때 전체 화면 크기가 남는 문제를 함께 다룬다. |
 | UI 디자인 수정 | 완료 | 4주 차 4단계. Title·HUD·일시정지·장비·대화·엔딩·로딩을 기사 컨셉의 배치·외형(Artsystack, `MenuButton`)으로 바꾸고 보스 체력 바를 추가했다. 1920×1080·1280×720에서 전체 흐름을 확인했다. [결과](Work/Result/UI_Design_Revision_Result.md) · [구조](Architecture/UI_Architecture.md) |
 | 방별 목표 UI | 보류 | 랜덤 맵(`RoomObjectiveController`) 전용 계획이다. 랜덤 맵이 프로젝트 범위에서 빠져 진행하지 않는다. [방별 진행 목표 설정](../Map/Chunk_Generation/Room_Content_User_Guide.md#방별-진행-목표-설정) |
