@@ -103,6 +103,7 @@ flowchart LR
 |  | `EndingScreen`(`Managers/UIManager/InGameUI`) | 엔딩 표시 |
 | UI | `UIButtonSound`(`Managers/UIManager`) | 버튼 선택 이동·결정. 취소·뒤로 버튼은 결정 Cue가 `UI_Cancel`이다. |
 |  | `PauseController`(`Managers/UIManager/InGameUI/Pause`) | 일시정지 열기, `Esc`로 닫기 |
+|  | `AdventureMenuController`(`Managers/UIManager/InGameUI/AdventureMenu`) | 모험 화면 열기와 닫기 |
 |  | `UIDialogueController`(`Managers/UIManager/InGameUI/Dialogue`) | 다음 대사로 넘어갈 때. 대화를 열고 닫을 때는 내지 않는다 |
 | 맵·함정 | `MapCheckpoint`·`MapDoor`(`Map/FixedMap`), `OneTimePickup`(`Progression/Pickup`), `FallingPlatformFeedback`(`Trap`) | 체크포인트 등록, 문 이동, 획득, 발판 붕괴 |
 | 거리에 따라 들리는 함정 | `ArrowTrapLauncher`·`ArrowTrapProjectile`(`Projectile/TrapBullet`), `SpikeHeadTrap`(`Trap`) | 화살을 쏠 때와 벽·바닥에 박힐 때, 스파이크 헤드가 바닥을 찍을 때. 화살이 Player를 맞히면 Player의 피격음만 난다 |

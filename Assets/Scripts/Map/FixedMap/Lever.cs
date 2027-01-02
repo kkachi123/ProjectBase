@@ -10,6 +10,8 @@ namespace ProjectRE
         [SerializeField] private string _leverId;
         [SerializeField] private SoundCue _pullSound;
 
+        public string ActionName => "당기기";
+
         public void Interact()
         {
             Managers.Instance.Sound.Play(_pullSound);

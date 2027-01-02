@@ -5,7 +5,7 @@
 ## 규칙
 
 - 맵 Scene 오브젝트는 Play Scene UI를 Inspector로 이을 수 없으므로 `Managers.Instance.UI.InGameUI`를 거쳐 값을 넘긴다.
-- 게임 안 화면을 여는 입력은 Player 입력이 아니라 화면 관리 쪽(`PauseController`)이 `InputAction`으로 직접 가진다. Player 입력은 일시정지 중 막히고 리스폰마다 새로 만들어진다.
+- 게임 안 화면을 여는 입력은 Player 입력이 아니라 화면 관리 쪽(`PauseController`, `AdventureMenuController`)이 `InputAction`으로 직접 가진다. Player 입력은 일시정지 중 막히고 리스폰마다 새로 만들어진다.
 
 ## 화면 관리
 
@@ -32,7 +32,10 @@ flowchart LR
 ```mermaid
 flowchart LR
     PC["PauseController<br>Esc 입력"] --> Nav[UIScreenNavigator]
-    Nav -- "열기 · 닫기" --> Scr[UIScreen]
+    Nav -- "열기 · 닫기" --> PS[PauseScreen]
+    PC --> Gate["GameMenuGate<br>열 수 있는지 확인"]
+    AC["AdventureMenuController<br>Tab 입력"] --> Gate
+    AC -- "열기 · 닫기" --> US[UpgradeScreen]
     TS[TitleScreen] -- "새 게임 확인" --> CP[ConfirmPopup]
 ```
 
@@ -54,10 +57,13 @@ classDiagram
 | --- | --- | --- |
 | `UIScreen`·`UIScreenNavigator` | `Managers/UIManager` | 화면 기반 클래스(열기·닫기·가리기·되돌리기, 첫 버튼 `Select`)와 화면 쌓기 스택. |
 | `TitleScreen`·`ConfirmPopup`·`VersionLabel` | `UIManager/Title`, Title `TitleCanvas` | 이어하기(저장이 있을 때만)·새 게임·종료. 저장이 있을 때 새 게임은 확인 창을 띄운다(취소 먼저 선택, 두 버튼만 오가는 명시 탐색). 버전은 `v1.0` 형식. |
-| `PauseController`·`PauseScreen`·`UpgradeScreen` | Play `PauseCanvas`(정렬 50) | Run 진행 중이고 이동·사망 중이 아니며 입력이 막혀 있지 않을 때만 연다. 대화와 카메라 연출은 입력을 막는다. |
+| `GameMenuGate` | `UIManager/InGameUI` | 두 메뉴가 함께 쓰는 여닫기 규칙. Run 진행 중이고 이동·사망 중이 아니며 입력이 막혀 있지 않을 때만 열게 하고, 여는 동안 게임 시간과 Player 입력을 멈추고 HUD를 숨긴다. |
+| `PauseController`·`PauseScreen` | Play `PauseCanvas`(정렬 50) | `Esc`로 여는 일시정지. 왼쪽은 계속·Title로, 오른쪽은 조작표다. |
+| `AdventureMenuController` | Play `AdventureCanvas`(정렬 50) | `Tab`으로 여는 모험 화면. 지금은 강화 화면 하나를 보여 준다. |
 | `EndingScreen` | Play `EndingCanvas`(정렬 60) | `EndRun` 뒤 열린다. 입력을 막고 엔딩 배경음을 재생하며 Title로 버튼을 선택한다. 불투명 검정 바탕이라 HUD가 보이지 않는다. |
 
-- **일시정지:** 일시정지 → 강화 순서로 쌓인다. Esc와 돌아가기는 한 화면씩 닫고 이전 화면의 버튼을 다시 선택하며, 마지막 Esc는 게임을 재개한다.
+- **두 메뉴:** 한쪽이 열려 있으면 Player 입력이 막혀 있어 다른 쪽이 열리지 않는다. 대화와 카메라 연출도 같은 이유로 막는다.
+- **닫기:** 일시정지는 `Esc`, 모험 화면은 `Tab`이나 `Esc`로 닫는다. Player 입력은 다음 프레임에 풀린다. 바로 풀면 모험 화면을 닫은 `Esc`가 일시정지를 연다.
 
 ## 강화 화면
 
@@ -75,14 +81,52 @@ flowchart TB
 
 | 구성 | 위치 | 책임 |
 | --- | --- | --- |
-| `UpgradeScreen` | Play `PauseCanvas/UpgradeScreen` | 얻은 조각과 능력을 읽어 아래 표시에 넘긴다. 공격력 보너스와 최대 체력은 Player에 실제 적용된 값을 쓴다. |
+| `UpgradeScreen` | Play `AdventureCanvas/UpgradeScreen` | 얻은 조각과 능력을 읽어 아래 표시에 넘긴다. 공격력 보너스와 최대 체력은 Player에 실제 적용된 값을 쓴다. |
 | `UpgradePieceView` | `Weapon`(3칸), `Health`(8칸) | 조각 한 종류를 얻은 수만큼 앞에서부터 켠다. 지난번에 보여 준 수보다 늘어난 칸을 차례로 강조한다. |
 | `AbilitySlotView` | `Ability_*` 3개 | 얻은 능력은 그림과 이름을, 얻기 전에는 그림자와 `?`를 보여 준다. |
 | `UpgradeAuraView` | `Aura` | 모은 조각의 비율만큼 빛을 키운다. |
 | `UpgradeReveal` | 조각과 능력의 칸마다 | 칸을 켜고 끈다. 새로 얻었으면 크게 나타나 제자리에 내려앉으며 번쩍인다. |
 
-- **새로 얻은 것:** `PauseController`가 `Play` Scene을 열 때 `ShowCollected`로 이미 가진 것을 연출 없이 채운다. 그 뒤에 늘어난 것만 다음에 열 때 한 번 강조한다. 보여 준 기록은 저장하지 않는다.
+- **새로 얻은 것:** `AdventureMenuController`가 `Play` Scene을 열 때 `ShowCollected`로 이미 가진 것을 연출 없이 채운다. 그 뒤에 늘어난 것만 다음에 열 때 한 번 강조한다. 보여 준 기록은 저장하지 않는다.
 - **시간:** 게임이 멈춘 동안 열리므로 연출은 모두 실제 시간으로 재생한다. 도중에 닫으면 채워진 상태로 끝낸다.
+
+## 조작 표시
+
+문구에는 키 이름을 쓰지 않고 조작의 종류만 담는다. 키를 알릴 필요가 없는 표시는 그림 하나로 통일한다. 어떤 키 모양으로 보일지는 지금 입력 방식의 묶음이 정한다.
+
+**키 모양**
+
+```mermaid
+flowchart LR
+    GS[("ControlGlyphSet<br>입력 방식별 키 모양")] --> CD["ControlDisplay<br>지금 쓰는 묶음"]
+    CD -- "바뀌면 다시 그린다" --> CR["ControlHintRow<br>키와 문구 한 줄"]
+```
+
+**표시하는 곳**
+
+```mermaid
+flowchart LR
+    PI[PlayerInteractionHandler] -- "쓸 수 있는 대상" --> IP["InteractionPromptView<br>대상 위"]
+    CT["ControlHintTrigger<br>F1의 안내 자리"] --> CV["ControlHintView<br>화면 아래 가운데"]
+    AP["AbilityPickup<br>능력 획득"] --> CV
+    AH["AdventureMenuHint<br>첫 조각"] --> CV
+```
+
+| 구성 | 위치 | 책임 |
+| --- | --- | --- |
+| `ControlAction`·`ControlHint` | `UIManager/InGameUI/Controls` | 조작의 종류와, 종류에 문구를 더한 안내 한 줄. |
+| `ControlGlyphSet` | `Controls`, 에셋은 `Assets/Prefabs/@Data/UI/` | 입력 방식 하나에서 조작마다 보여 줄 키 그림과 글자. 지금은 `ControlGlyphs_Keyboard` 하나다. |
+| `ControlDisplay` | Play `UIRoot` | 지금 쓰는 묶음을 알려 준다. `Use`로 바꾸면 켜져 있는 표시가 모두 바뀐다. |
+| `ControlHintRow` | `Assets/Prefabs/UI/ControlHintRow.prefab` | 키와 문구 한 줄을 그린다. 상호작용 표시, 조작 안내, 조작표, 메뉴 아래 키 안내가 함께 쓴다. |
+| `InteractionPromptView` | Play `HUD/InteractionPrompt` | `PlayerInteractionHandler.AvailableTarget` 위에 키와 `IInteractable.ActionName`을 띄운다. 공중, 사망, 이동, 대화 중에는 대상이 없어 숨는다. |
+| `ControlHintView` | Play `HUD/ControlHint` | 안내를 4.5초 보여 준다. 새로 받으면 바꿔 보여 준다. |
+| `ControlHintTrigger` | `Progression/Hint`, F1 `ControlHints` | Player가 처음 들어오면 안내를 보내고 1회성 기록을 남긴다. 이동은 시작 지점, 점프는 첫 턱 앞, 공격은 F4로 가는 문 앞이다. |
+| `AdventureMenuHint` | Play `AdventureCanvas` | 첫 강화 조각을 얻으면 모험 화면을 여는 키를 알린다. |
+| `AbilityControlRow` | 조작표의 `Ability_*` | 대시와 벽 점프 줄을 얻은 뒤에만 보여 준다. |
+
+- **능력의 안내:** `AbilityDefinition`이 이름과 함께 조작 안내를 담는다. 획득할 때와 조작표가 같은 문구를 쓴다.
+- **새 게임의 첫 안내:** Player는 시작 지점 안에 생긴 다음 프레임에 등록된다. 들어온 순간만 보면 놓치므로 `ControlHintTrigger`는 안에 있는 동안 확인한다.
+- **모바일:** 터치용 `ControlGlyphSet`을 만들고 입력 방식이 바뀔 때 `ControlDisplay.Use`를 부른다. 화면 버튼과 나머지 할 일은 [UI 계획](../Work/Second_Build_UI_Plan.md#모바일-조작)에 있다.
 
 ## HUD 표시
 
@@ -167,7 +211,7 @@ classDiagram
 | `DialogueDataSO` | `Interaction/Dialogue`, 에셋은 `Assets/Prefabs/@Data/Dialogue/` | 화자 이름과 문장 목록만 담는다. |
 | `DoorLock` | `Map/FixedMap` | 통과를 막았을 때 지정한 안내 대사를 재생한다. |
 | `DialogueSequencePlayer` | `UIManager/InGameUI/Dialogue` | 문장을 순서대로 넘기고 마지막 문장 뒤에 대화창을 닫는다. 이미 열린 대화가 있으면 시작하지 않는다. NPC나 문이 꺼지면 대화를 취소한다. |
-| `UIDialogueController` | Play `DialogueCanvas` | 화자·대사 표시와 Enter·Space·클릭 진행. 열린 동안 Player 입력을 막고, 게임을 멈추고, HUD를 숨긴다. 닫을 때 Player 입력은 다음 프레임에 푼다. 바로 풀면 대화를 닫은 Space가 점프로도 처리된다. |
+| `UIDialogueController` | Play `DialogueCanvas` | 대화창을 여닫고 Enter·Space·클릭을 받는다. 문장은 DOTween의 `DOMaxVisibleCharacters`로 1초에 30자씩 보여 준다. 나오는 중에 누르면 문장을 다 보여 주고, 다 나왔으면 다음 대사로 넘긴다. 열린 동안 Player 입력을 막고, 게임을 멈추고, HUD를 숨긴다. 닫을 때 Player 입력은 다음 프레임에 푼다. 바로 풀면 대화를 닫은 Space가 점프로도 처리된다. |
 
 **배치된 대사**
 
@@ -181,18 +225,21 @@ classDiagram
 | V2 뒷문, C1 성문, 지름길 문 | 잠금 안내 하나 |
 
 - 조건 목록에서는 더 구체적인 조건을 위에 둔다. "둘 다 완료"가 "벽 점프 획득"보다 아래에 있으면 나오지 않는다.
+- **글자 연출:** 문장을 먼저 다 넣고 보이는 글자 수만 늘린다. 한 글자씩 붙이는 `DOText`는 줄 끝의 단어가 나오다가 아랫줄로 옮겨 가서 쓰지 않는다. 게임이 멈춰 있으므로 실제 시간으로 재생한다.
+- **다음 화살표:** 문장이 다 나오면 나타나 까딱인다. 키 이름이 없어 입력 방식과 관계없이 같은 표시를 쓴다.
+- 대사에는 키 이름을 쓰지 않는다. 대사는 입력 방식에 따라 바뀌지 않는다.
 - 대사 선택은 월드 상태만 읽고, 대화한 기록은 저장하지 않는다. 조건은 [진행 조건](../../Progression/Architecture/Progression_Architecture.md#1회성-기록과-체크포인트)에서 정한다.
 
 [NPCDialogue](../../../Assets/Scripts/Interaction/Dialogue/NPCDialogue.cs) · [DialogueSelector](../../../Assets/Scripts/Interaction/Dialogue/DialogueSelector.cs) · [AbilityDialogueSelector](../../../Assets/Scripts/Interaction/Dialogue/AbilityDialogueSelector.cs) · [ProgressDialogueSelector](../../../Assets/Scripts/Interaction/Dialogue/ProgressDialogueSelector.cs) · [DialogueDataSO](../../../Assets/Scripts/Interaction/Dialogue/DialogueDataSO.cs) · [DoorLock](../../../Assets/Scripts/Map/FixedMap/DoorLock.cs) · [DialogueSequencePlayer](../../../Assets/Scripts/Managers/UIManager/InGameUI/Dialogue/DialogueSequencePlayer.cs) · [UIDialogueController](../../../Assets/Scripts/Managers/UIManager/InGameUI/Dialogue/UIDialogueController.cs)
 
 ## 외형 규칙
 
-- **에셋:** 판·바·밑줄은 `Artsystack - Fantasy RPG GUI`를 쓴다. 강화 화면은 직접 그린 그림(`Assets/Art/UI/Upgrade`)과 게임의 기사·보석 그림을 쓴다. 팩에서 쓰는 Sprite는 `Assets/Art/UI/Artsystack`으로 복사해 참조한다. 팩 원본은 `Resources/` 안이라 직접 참조하지 않는다.
+- **에셋:** 판·바·밑줄은 `Artsystack - Fantasy RPG GUI`를 쓴다. 강화 화면은 직접 그린 그림(`Assets/Art/UI/Upgrade`)과 게임의 기사·보석 그림을, 키 그림과 일시정지·대화창 판은 직접 그린 그림(`Assets/Art/UI/Frames`)을 쓴다. 팩에서 쓰는 Sprite는 `Assets/Art/UI/Artsystack`으로 복사해 참조한다. 팩 원본은 `Resources/` 안이라 직접 참조하지 않는다.
 - **Import:** 그림체 판은 Bilinear·무압축, 판 테두리는 9-slice. 픽셀 그림은 Point·무압축이고 1px을 화면 6px로 표시한다.
 - **메뉴 버튼:** `Assets/Prefabs/UI/MenuButton.prefab`. 상자 없이 글자만 있고, 평소 흰 글자, 선택·마우스 올림은 금색 글자와 `selected_line` 밑줄이다. `UIButtonSound`(`UI_Move`·`UI_Confirm`, 취소 계열은 `UI_Cancel`)와 `UISelectionMarker`(선택된 동안 밑줄, 다시 켜질 때 선택 여부로 맞춤)가 들어 있다.
-- **판:** 확인 창·일시정지는 화면 가운데 `pop_up` 판과 `placeholder` 명판이다. 강화 화면은 판 없이 화면 전체를 어둡게 덮는다. 일시정지·강화는 아래 가운데에 조작 키 안내(↑↓·Enter·Esc)를 둔다.
-- **HUD:** 화면 가장자리에서 3% 안쪽. 왼쪽 위 체력 바(숫자 없음), 왼쪽 아래 획득 알림 띠, 오른쪽 아래 저장 표시, 하단 중앙(알림 위) 보스 체력 바. 바는 어두운 바탕, 채움(`red`, Filled), `rank_bar_bg` 금테 순서로 겹친다.
-- **글꼴:** `NotoSansKR-Regular SDF`. TMP Settings의 한글 줄바꿈 규칙을 켜 띄어쓰기 단위로 줄을 바꾼다.
+- **판:** 확인 창은 `pop_up` 판과 `placeholder` 명판, 일시정지는 `MenuPanel`, 대화창은 `DialogueBox`다. 강화 화면은 판 없이 화면 전체를 어둡게 덮는다. 메뉴 아래 가운데에 키 안내를 둔다.
+- **HUD:** 화면 가장자리에서 3% 안쪽. 아래 양쪽 구석에는 나중에 터치 버튼이 들어가므로 새 표시를 두지 않는다. 왼쪽 위 체력 바(숫자 없음), 왼쪽 아래 획득 알림 띠, 오른쪽 아래 저장 표시, 하단 중앙(알림 위) 보스 체력 바. 바는 어두운 바탕, 채움(`red`, Filled), `rank_bar_bg` 금테 순서로 겹친다.
+- **글꼴:** `NotoSansKR-Regular SDF`. 작은 크기로 만든 글꼴이라 한글에 굵게를 켜면 획이 뭉개진다. 배경 위에 바로 쓰는 글자는 `NotoSansKR Outline` 재질로 어두운 외곽을 준다. TMP Settings의 한글 줄바꿈 규칙을 켜 띄어쓰기 단위로 줄을 바꾼다.
 - **해상도:** Canvas Scaler는 1920×1080 기준 Scale With Screen Size다. 1280×720에서도 겹치지 않아야 한다.
 
 ## 확장
@@ -200,8 +247,10 @@ classDiagram
 | 추가 대상 | 작업 |
 | --- | --- |
 | 새 화면 | `UIScreen`을 상속하고 `OnEnter`에서 첫 버튼을 `Select`한다. 다른 화면 위에 겹치면 `UIScreenNavigator`로 쌓고, 자동 탐색이 뒤 화면으로 빠질 수 있으면 버튼 탐색을 명시 지정한다. 버튼은 `MenuButton`을 쓴다. |
-| 게임 안 화면 열기 입력 | 화면 관리 쪽 컴포넌트가 `InputAction`을 직접 가진다(`PauseController` 방식). |
+| 게임 안 화면 열기 입력 | 화면 관리 쪽 컴포넌트가 `InputAction`을 직접 가지고, `GameMenuGate`로 여닫는다(`AdventureMenuController` 방식). |
 | 새 보스 | `BossProfile` 에셋을 만들고 보스 Prefab에 `BossEngagement`·`BossHealthBarSource`를 붙여 연결한다. 표 형식 관리가 필요하면 Editor에서 표를 읽어 이 에셋을 채우는 가져오기 도구를 붙이고, 실행 코드는 계속 SO를 참조한다. |
 | 새 대사 | `DialogueDataSO` 에셋을 만들고 NPC의 선택기에 연결한다. 진행 상황에 따라 바뀌면 `ProgressDialogueSelector`의 목록에 조건과 대사를 추가한다. 다른 기준이 필요하면 `DialogueSelector`를 상속해 `Select`를 구현하고 `NPCDialogue._selector`에 연결한다. |
+| 새 조작이나 안내 | `ControlAction` 끝에 종류를 더하고 `ControlGlyphSet` 에셋마다 키를 넣는다. 맵의 안내는 `ControlHintTrigger`를 놓고, 코드에서는 `InGameUI.ControlHints.Show`를 부른다. |
+| 새 입력 방식 | `ControlGlyphSet` 에셋을 만들고 방식이 바뀔 때 `ControlDisplay.Use`로 바꾼다. |
 | 새 HUD 알림 | 문구는 `ProgressNotifications`로 보낸다. 알림은 한 줄로 차례대로 나온다. |
 | 새 강화 조각이나 능력 | `Play.unity`의 강화 화면에 `UpgradePieceView`나 `AbilitySlotView`를 배치하고 `UpgradeScreen`의 목록에 넣는다. 조각 수를 늘리면 `UpgradePieceView`의 칸도 늘린다. |

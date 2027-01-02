@@ -14,6 +14,8 @@ namespace ProjectRE
 
         private float _nextNoticeTime;
 
+        public string ActionName => "살펴보기";
+
         public void Interact()
         {
             if (Time.time < _nextNoticeTime) return;

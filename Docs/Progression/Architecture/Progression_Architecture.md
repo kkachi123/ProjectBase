@@ -48,7 +48,7 @@ flowchart LR
 
 | 구성 | 위치 | 책임 |
 | --- | --- | --- |
-| `AbilityDefinition` | `Progression/Ability` | 능력 Id·표시 이름 SO. Id가 저장 키다. |
+| `AbilityDefinition` | `Progression/Ability` | 능력 Id·표시 이름·조작 안내 SO. Id가 저장 키다. |
 | `IAbilityQuery` | `Progression/Ability` | 해금 조회 계약. `WorldState`가 구현하고 `PlayerSetup`이 전이와 공격에 넘긴다. |
 | `AbilityGatedTransition` | `FSM/Agent/StateControl/TransitionRules` | 감싼 전이에 해금 조건을 더한다. 잠긴 동안에도 감싼 규칙을 평가해 입력 요청을 소비한다. |
 | `AbilityDialogueSelector` | `Interaction/Dialogue` | 해금 여부로 [대사](../../UI/Architecture/UI_Architecture.md#대화)를 고른다. |
@@ -93,7 +93,7 @@ flowchart LR
 | 구성 | 위치 | 책임 |
 | --- | --- | --- |
 | `MapRecordKey` | `Progression/World` | 기록 키 생성. 맵 오브젝트는 `맵 Scene 이름/Id`, 두 맵이 함께 보는 지름길은 `Shortcut/Id`, 다른 맵에서도 확인하는 보스 처치와 만남, 레버는 `Boss/프로필 Id`, `BossMet/프로필 Id`, `Lever/Id`. |
-| `OneTimePickup` | `Progression/Pickup` | 획득 지점 기반 클래스(`IInteractable`). 이미 얻었으면 시작할 때 꺼진다. 획득 처리는 `AbilityPickup`(능력 해금)·`UpgradePickup`(강화 조각 추가)이 구현한다. |
+| `OneTimePickup` | `Progression/Pickup` | 획득 지점 기반 클래스(`IInteractable`). 이미 얻었으면 시작할 때 꺼진다. 획득 처리는 `AbilityPickup`(능력 해금과 조작 안내)·`UpgradePickup`(강화 조각 추가)이 구현한다. |
 | `PickupAbsorbEffect` | `Progression/Pickup` | 깨진 조각을 흩뿌렸다가 하나씩 Player의 몸으로 모으고, 닿을 때마다 빛을 낸다. 얻는 처리는 알지 못하며 여는 클립의 Event로만 시작한다. 지금은 `HealthShardPickup`만 쓴다. |
 | `ProgressNotifications` | `Progression` | `Managers.Notifications`. 획득과 잠김 알림 문구를 HUD 알림에 전달한다. 문구는 쌓인 차례대로 2초씩 보인다. |
 | `DoorLock`·`ShortcutDoorLock`·`ConditionDoorLock` | `Map/FixedMap` | 문의 잠금. `DoorLock`이 막혔을 때의 소리와 안내 대사를 맡고, 구현 클래스가 통과 규칙을 정한다. `ShortcutDoorLock`은 여는 쪽 문을 처음 통과할 때 기록하며 여는 소리를 내고, `ConditionDoorLock`은 진행 조건을 만족하면 통과시킨다. |

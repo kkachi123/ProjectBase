@@ -16,6 +16,8 @@ namespace ProjectRE
                 Complete();
         }
 
+        public string ActionName => "살펴보기";
+
         public void Interact()
         {
             if (mode == TriggerMode.Interact) Complete();

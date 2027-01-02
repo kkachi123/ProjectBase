@@ -2,6 +2,7 @@
 {
     using UnityEngine;
 
+    /// <summary>가까운 상호작용 대상을 찾아, 지금 쓸 수 있는 대상을 알려 주고 입력을 받으면 실행한다.</summary>
     public class PlayerInteractionHandler : MonoBehaviour
     {
         [SerializeField] private float _interactRadius = 2f;
@@ -14,6 +15,12 @@
         private readonly Collider2D[] _hitBuffer = new Collider2D[8];
         private ContactFilter2D _contactFilter;
         private IInteractable _nearbyTarget;
+
+        /// <summary>지금 입력하면 실행할 대상. 없거나 쓸 수 없는 상태면 null이다.</summary>
+        public IInteractable AvailableTarget => CanInteract() ? _nearbyTarget : null;
+
+        /// <summary>`AvailableTarget`의 상호작용 영역.</summary>
+        public Bounds TargetBounds { get; private set; }
 
         private void Awake()
         {
@@ -52,19 +59,23 @@
                 if (dist >= minDist) continue;
                 minDist = dist;
                 _nearbyTarget = interactable;
+                TargetBounds = _hitBuffer[i].bounds;
             }
         }
 
         private void TryInteract()
         {
-            if (Managers.Instance.Game.State != GameManager.GameState.Playing) return;
-            // 쓰러진 뒤 리스폰을 기다리는 동안에는 상호작용하지 않는다.
-            if (_health.IsDead.Value) return;
-            // 탐지는 지형에 막히지 않으므로, 지붕이나 턱 아래에서 뛰어 위쪽 대상을 쓰지 못하게 땅에서만 받는다.
-            if (!_groundDetector.IsGrounded) return;
-            if (_nearbyTarget == null) return;
-            _nearbyTarget.Interact();
+            if (CanInteract()) _nearbyTarget.Interact();
         }
+
+        // 쓰러진 뒤 리스폰을 기다리는 동안에는 상호작용하지 않는다.
+        // 탐지는 지형에 막히지 않으므로, 지붕이나 턱 아래에서 뛰어 위쪽 대상을 쓰지 못하게 땅에서만 받는다.
+        private bool CanInteract() =>
+            _nearbyTarget != null
+            && !_playerInput.IsInputBlocked
+            && Managers.Instance.Game.State == GameManager.GameState.Playing
+            && !_health.IsDead.Value
+            && _groundDetector.IsGrounded;
 
         private void OnDrawGizmosSelected()
         {

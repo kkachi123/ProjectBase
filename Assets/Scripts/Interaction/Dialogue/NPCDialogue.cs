@@ -19,6 +19,8 @@ namespace ProjectRE
             _sequencePlayer.UnregisterDialogue();
         }
 
+        public string ActionName => "대화하기";
+
         public void Interact()
         {
             _sequencePlayer.Play(_selector.Select());

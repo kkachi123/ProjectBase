@@ -31,6 +31,8 @@
             Reach();
         }
 
+        public string ActionName => "나가기";
+
         public void Interact()
         {
             if (_reachMode != ReachMode.Interact) return;

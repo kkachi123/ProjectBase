@@ -10,7 +10,6 @@ namespace ProjectRE
         [Tooltip("일시정지 동안 게임 화면을 어둡게 가리는 배경입니다.")]
         [SerializeField] private GameObject _background;
         [SerializeField] private PauseScreen _pauseScreen;
-        [SerializeField] private UpgradeScreen _upgradeScreen;
         [SerializeField] private SoundCue _openSound;
         [Tooltip("Esc로 화면을 하나 닫거나 게임을 재개할 때 재생합니다.")]
         [SerializeField] private SoundCue _backSound;
@@ -22,15 +21,11 @@ namespace ProjectRE
         private void Awake()
         {
             _navigator.Register(_pauseScreen);
-            _navigator.Register(_upgradeScreen);
             _background.SetActive(false);
-            _upgradeScreen.ShowCollected();
 
             _pauseAction.performed += _ => OnPausePressed();
             _pauseScreen.ContinueRequested += Resume;
-            _pauseScreen.UpgradeRequested += _navigator.Push<UpgradeScreen>;
             _pauseScreen.TitleRequested += ReturnToTitle;
-            _upgradeScreen.BackRequested += _navigator.Pop;
         }
 
         private void OnEnable() => _pauseAction.Enable();
@@ -48,28 +43,12 @@ namespace ProjectRE
                 return;
             }
 
-            if (CanOpen()) Open();
-        }
-
-        // 플레이 중이고 이동·사망 중이 아닐 때만 연다. 대화나 카메라 연출이 입력을 막은 동안 열면 재개할 때 그 입력까지 풀린다.
-        private static bool CanOpen()
-        {
-            Managers managers = Managers.Instance;
-            AdventureRunManager run = managers.AdventureRun;
-            PlayerController player = managers.Player.CurrentPlayer;
-            return run.State == AdventureRunManager.RunState.Playing
-                && !run.IsTraveling
-                && managers.Game.State == GameManager.GameState.Playing
-                && player != null
-                && !managers.Player.Input.IsInputBlocked
-                && !player.Health.IsDead.Value;
+            if (GameMenuGate.TryOpen()) Open();
         }
 
         private void Open()
         {
             IsOpen = true;
-            Managers.Instance.Game.Pause();
-            Managers.Instance.Player.Input.SetInputBlocked(true);
             _background.SetActive(true);
             _navigator.Push<PauseScreen>();
             Managers.Instance.Sound.Play(_openSound);
@@ -78,13 +57,14 @@ namespace ProjectRE
         private void Resume()
         {
             Close();
-            Managers.Instance.Player.Input.SetInputBlocked(false);
+            GameMenuGate.Close();
         }
 
         // Run을 정리하고 Title로 간다. 진행은 이미 변경 때마다 저장돼 있어 따로 저장하지 않는다.
         private void ReturnToTitle()
         {
             Close();
+            Managers.Instance.Game.Resume();
             Managers.Instance.AdventureRun.ClearRun();
             Managers.Instance.SceneFlow.GoToTitle();
         }
@@ -94,7 +74,6 @@ namespace ProjectRE
             IsOpen = false;
             _navigator.Clear();
             _background.SetActive(false);
-            Managers.Instance.Game.Resume();
         }
     }
 }

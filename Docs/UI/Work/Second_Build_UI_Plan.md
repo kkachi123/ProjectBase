@@ -10,7 +10,7 @@
 
 - [x] **1. HUD 정리:** 스태미나를 없애고, 최대 체력만큼 길어지는 체력바와 보스 등장 연출을 만든다.
 - [x] **2. 강화 화면:** 기사, 검, 보석, 능력으로 지금까지 강해진 모습을 보여 준다.
-- [ ] **3. 조작 안내와 대화창:** 강화를 일시정지에서 떼어 내고, 상호작용 키, 첫 조작 안내, 조작표, 차례로 나오는 대사를 만든다.
+- [x] **3. 조작 안내와 대화창:** 강화를 일시정지에서 떼어 내고, 상호작용 키, 첫 조작 안내, 조작표, 차례로 나오는 대사를 만든다.
 - [ ] **4. 지도:** 맵마다 대표하는 장소 그림으로 방문한 맵과 현재 위치, 체크포인트를 보여 준다.
 
 ## 1단계. HUD 정리
@@ -112,9 +112,9 @@
 | `InteractionPromptView` | 추가 | 대상 위에 키와 동작을 띄운다 |
 | `ControlHintTrigger` | 추가 | Player가 처음 들어오면 조작 안내를 보내고 기록한다 |
 | `ControlHintView` | 추가 | 받은 조작 안내를 잠깐 보여 준다 |
-| `AbilityDefinition`·`AbilityPickup`·`UpgradePickup` | 수정 | 능력의 조작 안내를 담고, 얻었을 때 보낸다. 첫 조각이면 모험 화면 안내를 보낸다 |
-| `DialogueTypewriter` | 추가 | 문장을 한 글자씩 보여 주고 끝났는지 알린다 |
-| `UIDialogueController` | 수정 | 키 입력을 전체 표시와 다음 대사로 나눈다 |
+| `AbilityDefinition`·`AbilityPickup` | 수정 | 능력의 조작 안내를 담고, 얻었을 때 보낸다 |
+| `AdventureMenuHint` | 추가 | 첫 조각을 얻으면 모험 화면을 여는 키를 알린다 |
+| `UIDialogueController` | 수정 | DOTween으로 문장을 한 글자씩 보여 주고, 다 나오면 화살표를 띄운다. 키 입력을 전체 표시와 다음 대사로 나눈다 |
 
 - **에셋:** 키보드 표시 묶음과 키 그림, 능력 에셋 3개, 사제 대사 2개(`GuideNPC_Default`, `GuideNPC_DashUnlocked`).
 - **Scene 저장:** `Play`, `Forest_F1`, `InGameChunk`(대화창 연결).

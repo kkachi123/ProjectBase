@@ -10,6 +10,8 @@ namespace ProjectRE
         [Tooltip("맵 이동을 시작할 때 재생합니다.")]
         [SerializeField] private SoundCue _travelSound;
 
+        public string ActionName => "들어가기";
+
         public void Interact()
         {
             if (_lock != null && !_lock.TryPass()) return;
